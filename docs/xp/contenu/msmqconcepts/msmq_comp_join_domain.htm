@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Se joindre à un domaine à partir d'un groupe de travail</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+<p class="proclabel">Jonction à un domaine à partir d'un groupe de travail</p>
+<ol><a name="OL_759465144"></a>
+<li>Dans le Panneau de configuration, ouvrez le composant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Système</a>.</li>
+<li>Dans la page <b>Nom de l'ordinateur</b>, cliquez sur <b>Modifier</b>.</li>
+<li>Sous <b>Membre de</b>, cliquez sur <b>Domaine</b>, tapez le nom du domaine, puis cliquez sur <b>OK</b>.</li>
+<li>Lorsque vous y êtes invité, entrez un nom d'utilisateur et un mot de passe valides.</li>
+<li>Lorsque le système vous le demande, redémarrez votre ordinateur pour appliquer les modifications.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_759465316"></a>
+<li>Pour ouvrir le composant Système, cliquez sur <b>Démarrer</b>, pointez sur <b>Paramètres</b>, puis cliquez sur <b>Panneau de configuration</b>.</li>
+<li>Utilisez cette procédure si vous exécutez Message&nbsp;Queuing dans un environnement de groupe de travail et souhaitez vous joindre à un domaine (ou le joindre à nouveau). Lorsque vous vous joignez à un domaine, l'ordinateur peut accéder aux files d'attente publiques répertoriées dans Active Directory.</li>
+<li>Pour plus d'informations sur cette procédure, consultez la rubrique <a id="specLoc" href="../sysdm/sysdm_ident_join_domain.htm">Jonction d'un domaine</a> dans l'aide en ligne du système.</li>
+<li>Pour effectuer cette procédure, le sous-composant Intégration Active&nbsp;Directory doit être sélectionné lors de l'installation. Si ce sous-composant n'est pas installé, Message&nbsp;Queuing peut uniquement fonctionner en mode groupe de travail.</li>
+<li>Vous pouvez utiliser cette procédure pour vous joindre à un groupe de travail à partir d'un domaine. Dans ce cas, cliquez sur <b>Groupe de travail</b> sous <b>Membre de</b>, puis tapez le nom du groupe de travail. Vous serez déconnecté du domaine.</li>
+<li>Vous pouvez utiliser cette procédure pour déplacer un ordinateur d'un domaine à l'autre au sein de votre forêt. Dans ce cas, si vous laissez l'objet msmq (Configuration&nbsp;MSMQ) dans l'ancien domaine, l'ordinateur continuera d'utiliser l'ancien objet. Dans le cas contraire, il créera un objet msmp dans le nouveau domaine.</li>
+<li>Une fois que vous avez rejoint un domaine à partir d'un groupe de travail ou d'un autre domaine, une période de 20 à 30&nbsp;minutes est nécessaire pour permettre la réplication des modifications dans Active&nbsp;Directory.</li>
+</ul>
+
+</body>
+</html>
+

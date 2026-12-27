@@ -1,0 +1,516 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Descriptions de l'état du volume</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="dm_status_disk">Descriptions de l'état du volume</a></h1>
+
+
+
+<p>Dans Gestion des disques, l'une des descriptions de l'état du volume suivantes s'affichera toujours dans la représentation graphique du volume et dans la colonne <b>État</b> du volume en mode liste.</p>
+
+
+
+<p><a class="deplier" href="#">Échec</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Échec</b> se produit lorsqu'un volume de base ou dynamique ne peut pas être démarré automatiquement, lorsque le disque est endommagé ou que le système de fichiers est corrompu. Cet état se produit également après l'importation d'un volume présentant l'état <b>Données incomplètes</b>. Une icône d'erreur s'affiche sur le volume qui a échoué. À moins que le disque ou le système de fichiers puisse être réparé, l'état <b>Échec</b> indique une perte de données.</p>
+
+
+
+<p>Si le volume est un volume de base, assurez-vous que le disque physique sous-jacent est mis sous tension, branché et lié à l'ordinateur. Aucune autre action de l'utilisateur n'est possible pour les volumes de base.</p>
+
+
+
+<p>Si le volume est un volume dynamique, assurez-vous que les disques dynamiques sous-jacents sont connectés. Si les disques ne sont pas connectés, réactivez-les. Si la réactivation du disque réussit, le volume est réparé automatiquement et retrouve l'état <b>Sain</b>. Pour des instructions permettant de ramener un disque en ligne, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour réactiver un disque dynamique absent ou hors connexion</a>.</p>
+
+
+
+<p>Si le disque dynamique sous-jacent retourne à l'état <b>Connexion</b>, mais que le volume dynamique ne retrouve pas l'état <b>Sain</b>, vous pouvez réactiver le volume manuellement. Pour plus d'informations sur la procédure de réactivation d'un volume, consultez <a id="specLoc" href="dm_reactivate_volume.htm">Pour réactiver un volume dynamique</a>.</p>
+
+
+
+<p>Si le volume est un volume en miroir ou RAID-5 contenant des données anciennes, la réactivation du disque sous-jacent réactive automatiquement le volume. Si des disques contenant des données actuelles sont déconnectés, vous devez d'abord les réactiver (afin que les données puissent être synchronisées). Autrement, réactivez le volume en miroir ou RAID-5 manuellement, puis exécutez Chkdsk.exe.</p>
+
+
+
+<p>Pour plus d'informations sur la procédure de réactivation d'un volume, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour réactiver un volume dynamique</a>. Pour exécuter Chkdsk.exe, cliquez sur <b>Démarrer</b>, sur <b>Exécuter</b>, tapez <b>chkdsk</b>, puis cliquez sur <b>OK</b>.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un volume présentant l'état <b>Échec</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Échec de la redondance</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Échec de la redondance</b> se produit lorsque les données d'un volume en miroir ou RAID-5 ne sont plus <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérantes aux pannes</a> car l'un des disques sous-jacents n'est pas en ligne. Une icône d'avertissement s'affiche sur le volume présentant un échec de la redondance.</p>
+
+
+
+<p>Les volumes présentant l'état <b>Échec de la redondance</b> affichent souvent un sous-état associé (entre parenthèses). Un volume ne peut afficher qu'un seul sous-état à la fois. Le sous-état est affiché suivant l'ordre dans lequel ils figurent dans le tableau ci-dessous. Par exemple, si vous n'avez qu'un seul volume qui sert de volume d'amorçage, de volume système, de volume actif, de fichier d'échange et de fichier de vidage sur incident, son état indique <b>Échec de la redondance (Système)</b>. Toutefois, si une erreur se produit sur un volume en miroir ou RAID-5, le sous-état <b>(Courant un risque)</b> s'affichera en priorité.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th><nobr>Échec de la redondance (sous-états)</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Système</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Amorçage</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier d'échange</td>
+
+<td>Indique que le volume contient le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a>. Pour plus d'informations sur le fichier d'échange, consultez <a id="specLoc" href="../sysprop/sysprop_overview_01.htm">Vue d'ensemble des propriétés système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Vidage sur incident</td>
+
+<td>Indique le que volume contient le fichier de vidage sur incident, également appelé image mémoire. L'image mémoire permet d'enregistrer le contenu de la mémoire système en cas d'arrêt brutal de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Pour plus d'informations sur les différents types d'images mémoire, consultez <a id="specLoc" href="../sysprop/sysprop_to_specify_what_happens_when_the_system_stops_unexpectedly.htm">Spécifier ce qui se produit en cas d'arrêt brutal du système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Courant un risque</td>
+
+<td>Indique que les données d'un volume en miroir ou RAID-5 ne sont plus tolérantes aux pannes car un des disques a échoué et des erreurs E/S ont été détectées sur les autres autres disques dynamiques. Si des erreurs d'E/S sont détectées sur une partie d'un disque, une icône d'avertissement s'affiche sur tous les volumes dynamiques du disque. Seuls les volumes dynamiques qui ne bénéficient pas de la tolérance de pannes affichent l'état <b>Sain (Courant un risque)</b>.
+
+<p>Lorsque l'état du volume prend la valeur <b>Échec de la redondance (Courant un risque)</b>, l'état du disque sous-jacent est généralement <b>Connexion (erreurs)</b>. Vous devez réactiver le disque pour le ramener à l'état <b>Connexion</b>. L'état du volume doit passer ensuite à <b>Échec de la redondance</b>.</p></td>
+
+</tr>
+
+</table>
+
+
+
+<p>Vous pouvez continuer d'accéder au volume à l'aide des autres disques qui sont connectés, mais si un deuxième disque contenant le volume échoue, vous perdrez ce dernier, ainsi que les données qu'il contient. Pour éviter une telle perte, vous devez essayer de réparer le volume aussitôt que possible.</p>
+
+
+
+<ul>
+
+<li>Si un disque sous-jacent n'est pas connecté, réactivez le disque (cliquez avec le bouton droit sur le disque, puis cliquez sur <b>Réactiver le disque</b>). Si la réactivation du disque réussit, le volume est réparé automatiquement et retrouve l'état <b>Sain</b>. Un volume en miroir est réparé automatiquement en resynchronisant les données contenues dans les miroirs qui le composent. Un volume RAID-5 est réparé automatiquement en régénérant sa parité et les données qu'il contient.</li>
+
+<li>Si le disque revient à l'état <b>Connexion</b>, mais que le volume ne retourne pas à l'état <b>Sain</b>, vous pouvez réactiver le volume manuellement (cliquez avec le bouton droit sur le volume, puis cliquez sur <b>Réactiver le volume</b>).</li>
+
+<li>Si le disque ne revient pas à l'état <b>Connexion</b> et que le volume ne retourne pas à l'état <b>Sain</b>, il est possible qu'il y ait un problème avec le disque. Vous devez remplacer la région du disque RAID-5 ou le miroir qui a échoué. Pour remplacer le miroir qui a échoué dans un volume en miroir, cliquez avec le bouton droit sur le miroir qui a échoué, cliquez sur <b>Supprimer le disque miroir</b>, cliquez avec le bouton droit sur le disque, puis cliquez sur <b>Ajouter un disque miroir</b> pour créer un nouveau miroir sur un autre disque. Pour remplacer la région du disque qui a échoué dans un volume RAID-5, cliquez avec le bouton droit sur le volume RAID-5, puis cliquez sur <b>Réparer le volume</b>.</li>
+
+</ul>
+
+
+
+<p>Pour plus d'informations sur la réparation des volumes en miroir ou RAID-5 présentant l'état <b>Échec de la redondance</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Formatage</a></p>
+
+
+
+<div class="expand"> 
+
+<p>L'état <b>Formatage</b> est un état temporaire qui se produit uniquement lorsqu'un volume est formaté avec un système de fichiers. À mesure que le volume est formaté, la quantité de volume formatée apparaît sous forme de pourcentage. Une fois le formatage terminé, l'état du volume prend la valeur <b>Sain</b>.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Sain</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Sain</b> est l'état de volume normal sur les volumes de base et dynamiques lorsque le volume est accessible et ne présente aucun problème connu. Aucune action de l'utilisateur n'est nécessaire.</p>
+
+
+
+<p>Les volumes présentant l'état <b>Sain</b> affichent souvent un sous-état associé (entre parenthèses). Un volume ne peut afficher qu'un seul sous-état à la fois. Le sous-état est affiché suivant l'ordre dans lequel il figure dans le tableau ci-dessous. Par exemple, si vous n'avez qu'un seul volume qui sert de volume d'amorçage, de volume système, de volume actif, de fichier d'échange et de fichier de vidage sur incident, son état indique <b>Sain (Système)</b>. Toutefois, si une erreur se produit sur un volume dynamique, le sous-état <b>(Courant un risque)</b> s'affichera en priorité.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th><nobr>Sain (sous-états)</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Système</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Amorçage</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier d'échange</td>
+
+<td>Indique que le volume contient le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a>. Pour plus d'informations sur le fichier d'échange, consultez <a id="specLoc" href="../sysprop/sysprop_overview_01.htm">Vue d'ensemble des propriétés système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Actif</td>
+
+<td>Indique que le volume est un <a class="glossaire" role="button" tabindex="0" title="Volume de démarrage de l&#x27;ordinateur. Le volume actif doit être un volume simple d&#x27;un disque dynamique. Vous ne pouvez pas activer un volume dynamique existant mais vous parvenez par compte à activer un disque de base contenant la partition active. Une fois le disque activé et devenu dynamique, la partition devient un volume simple actif.">volume actif</a> sur un disque de base. Pour plus d'informations sur la procédure permettant de faire d'un volume un volume actif, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Marquer une partition comme active</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Vidage sur incident</td>
+
+<td>Indique le que volume contient le fichier de vidage sur incident, également appelé image mémoire. L'image mémoire permet d'enregistrer le contenu de la mémoire système en cas d'arrêt brutal de <noloc>Windows&nbsp;XP</noloc> ou de <noloc><span class="reuse" id="Windows">XOX</span></noloc>. Pour plus d'informations sur les différents types d'images mémoire, consultez <a id="specLoc" href="../sysprop/sysprop_to_specify_what_happens_when_the_system_stops_unexpectedly.htm">Spécifier ce qui se produit en cas d'arrêt brutal du système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Partition de mise en veille prolongée</td>
+
+<td>Indique que le volume est une partition de mise en veille prolongée OEM (Original Equipment Manufacturer), qui permet sur certains ordinateurs portables d'enregistrer l'état courant du système au cours d'une mise en veille prolongée. Pour plus d'informations sur la mise en veille prolongée, consultez <a id="specLoc" href="../pwrmn/pwrmn_mng_pwr_portable.htm">Gestion de l'énergie sur un ordinateur portable</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Partition GPT Protective</td>
+
+<td>Sur les ordinateurs x86, indique que le volume est un disque <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. La partition GPT Protective contient le <a class="glossaire" role="button" tabindex="0" title="Premier secteur d&#x27;un disque à table de partition GTP (GUID partition table) qui est structuré comme le premier secteur d&#x27;un disque MBR (Master Boot Record) pour empêcher les utilitaires de disque de type x86 de détruire les partitions GPT. Le MBR Protectif contient une partition qui réserve l&#x27;ensemble de l&#x27;espace utilisé sur le disque par les partitions GPT.">MBR protectif</a> pour éviter aux utilitaires de disque des ordinateurs x86 de détruire les partitions GPT par accident.</td>
+
+</tr>
+
+<tr>
+
+<td>Partition système EFI</td>
+
+<td>Indique que le volume est la <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">partition système EFI (Extensible Firmware Interface)</a> sur un disque GPT.</td>
+
+</tr>
+
+<tr>
+
+<td>Configuration EISA</td>
+
+<td>Indique que le volume est une partition OEM (Original Equipment Manufacturer).</td>
+
+</tr>
+
+<tr>
+
+<td>Partition inconnue</td>
+
+<td>Indique que la partition n'est pas reconnue.
+
+<p>Les partitions sur disques MBR (Master Boot Record) ou GPT (GUID partition table) présentant l'état <b>Sain (Partition inconnue)</b> peuvent être des partitions OEM (Original Equipment Manufacturer) non reconnues, des partitions OEM ou des partitions de systèmes d'exploitation non-<noloc><span class="reuse" id="Windows">XOX</span></noloc>. Vous ne pouvez pas formater, affecter de lettres de lecteur ou de points de montage à, ou accéder aux données sur des partitions présentant l'état <b>Sain (Partition inconnue)</b>. Vous pouvez toutefois supprimer ces partitions à l'aide de Gestion des disques ou de la commande DiskPart. Pour des instructions de suppression de ces partitions, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour supprimer une partition ou un lecteur logique</a>.</p>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Courant un risque</td>
+
+<td>Indique que le volume dynamique est actuellement accessible, mais que des erreurs d'E/S ont été détectées sur le disque dynamique sous-jacent. Si une erreur d'E/S est détectée sur une partie d'un disque dynamique, tous les volumes de ce disque afficheront l'état <b>Sain (Courant un risque)</b> et une icône d'avertissement apparaîtra sur le volume
+
+<p>Lorsque l'état du volume prend la valeur <b>Sain (Courant un risque)</b>, l'état du disque sous-jacent est généralement <b>Connexion (erreurs)</b>. Vous devez réactiver le disque sous-jacent pour le ramener à l'état <b>Connexion</b>. L'état du volume doit ensuite redevenir <b>Sain</b>. Si l'état <b>Sain (Courant un risque)</b> persiste, le disque est peut-être en train d'échouer. Sauvegardez les données et remplacez le disque sans attendre.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un disque présentant l'état <b>Sain (Courant un risque)</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Régénération</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Régénération</b> se produit lorsque vous ajoutez un miroir, lorsque vous importez un volume en miroir, lorsqu'un disque manquant est réactivé et lorsque les données et la <a class="glossaire" role="button" tabindex="0" title="Valeur calculée utilisée pour reconstituer des données après une défaillance. Les volumes RAID-5 agrègent par bande les données et la parité de manière intermittente sur un jeu de disques. En cas de défaillance d&#x27;un disque, certains systèmes d&#x27;exploitation recréent les données sur le disque défaillant à partir des informations de parité et des données des bons disques.">parité</a> sont en cours de régénération pour un volume RAID-5. Aucune action de l'utilisateur n'est nécessaire. Une fois la régénération terminée, l'état du volume reprend la valeur <b>Sain</b>. Vous pouvez accéder à un volume RAID-5 pendant le processus de régénération des données et de la parité.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Resynchronisation en cours</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Resynchronisation</b> se produit lorsque vous créez un miroir ou que vous redémarrez un ordinateur avec un volume en miroir ou RAID-5, ou lorsqu'un volume en miroir est resynchronisé pour que les deux miroirs contiennent des données identiques. Aucune action de l'utilisateur n'est nécessaire. Une fois la resynchronisation terminée, l'état du volume en miroir reprend la valeur <b>Sain</b>. La resynchronisation peut être longue, selon la taille du volume en miroir. Bien que vous puissiez accéder à un volume en miroir pendant le processus de resynchronisation, vous devez éviter d'apporter des modifications à la configuration (par exemple, briser un miroir) pendant ce temps.</p>
+
+
+
+<p>Les volumes présentant l'état <b>Resynchronisation</b> affichent souvent un sous-état associé (entre parenthèses). Le tableau ci-dessous répertorie les sous-états que peuvent afficher les volumes avec l'état <b>Resynchronisation</b>&nbsp;:</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th><nobr>Resynchronisation (sous-états)</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Système</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Amorçage</td>
+
+<td>Indique que le volume est le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier d'échange</td>
+
+<td>Indique que le volume contient le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a>. Pour plus d'informations sur le fichier d'échange, consultez <a id="specLoc" href="../sysprop/sysprop_overview_01.htm">Vue d'ensemble des propriétés système</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Vidage sur incident</td>
+
+<td>Indique le que volume contient le fichier de vidage sur incident, également appelé image mémoire. L'image mémoire permet d'enregistrer le contenu de la mémoire système en cas d'arrêt brutal de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Pour plus d'informations sur les différents types d'images mémoire, consultez <a id="specLoc" href="../sysprop/sysprop_to_specify_what_happens_when_the_system_stops_unexpectedly.htm">Spécifier ce qui se produit en cas d'arrêt brutal du système</a>.</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Inconnu</a></p>
+
+
+
+<div class="expand">	
+
+<p>L'état <b>Inconnu</b> se produit lorsque le secteur d'amorçage du volume est corrompu (pour cause de virus, par exemple) et que vous ne pouvez plus accéder aux données du volume. L'état <b>Inconnu</b> se produit également lorsque vous installez un nouveau disque mais que vous ne suivez pas l'assistant pour créer une signature de disque.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un volume présentant l'état <b>Inconnu</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+<p>Lorsque vous importez des disques, tous les volumes sur ces disques affichent la condition <b>OK</b> dans la boîte de dialogue <b>Volumes disques étrangers</b> sauf si des problèmes se posent avec les volumes. Lorsque vous importez des volumes en miroir ou RAID-5, ces problèmes peuvent être <b>Données incomplètes</b>, <b>Données non redondantes</b> ou <b>Données périmées</b>.</p>
+
+
+
+<p><a class="deplier" href="#">Données incomplètes</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Données incomplètes</b> s'affiche dans la boîte de dialogue <b>Volumes disques étrangers</b> et se produit lorsque des données sont fractionnées sur plusieurs disques mais que tous les disques n'ont pas été déplacés. Les données qui se trouvent sur ce volume seront détruites à moins que vous ne déplaciez les disques restants qui contiennent ce volume, puis que vous importiez tous les disques en même temps. Vous ne pouvez pas importer ultérieurement les disques manquants pour restaurer les données.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un volume présentant l'état <b>Données incomplètes</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Données non redondantes</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Données non redondantes</b> s'affiche dans la boîte de dialogue <b>Volumes disques étrangers</b> lorsque vous importez tous les disques d'un volume en miroir ou RAID-5, sauf un. Dans Gestion des disques, la moitié importée du volume en miroir reçoit l'état <b>Échec de la redondance</b>, tandis que le disque qui contient la moitié du miroir qui n'a pas été importée reçoit l'état <b>Manquant</b>. Les volumes RAID-5 reçoivent l'état <b>Échec de la redondance</b>.</p>
+
+
+
+<p>Pour éviter l'apparition de l'état <b>Données non redondantes</b>, connectez tous les disques qui appartiennent au volume en miroir ou RAID-5 à l'ordinateur en même temps, puis importez tous les disques ensemble. Pour les volumes en miroir, vous pouvez importer le disque <b>Manquant</b> ultérieurement, pour restaurer la redondance.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un volume présentant l'état <b>Données non redondantes</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Données périmées</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>L'état <b>Données périmées</b> s'affiche dans la boîte de dialogue <b>Volumes disques étrangers</b> et se produit lorsqu'un volume en miroir ou RAID-5 possède des informations de miroir périmées, des informations de parité périmées ou des erreurs E/S.</p>
+
+
+
+<p>Pour des instructions permettant de résoudre la situation d'un volume en miroir ou RAID-5 présentant l'état <b>Données périmées</b>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Résolution des problèmes</a>.</p>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
+
+ 
+

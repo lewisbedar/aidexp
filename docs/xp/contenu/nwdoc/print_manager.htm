@@ -1,0 +1,270 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Se connecter à une imprimante reliée à un serveur NetWare</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour se connecter à une imprimante reliée à un serveur NetWare</p>
+
+
+
+<p><a class="deplier" href="#">Utiliser l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Imprimantes et télécopieurs</a>.</li>
+
+<li>Double-cliquez sur <b>Ajout d'imprimante</b>, puis cliquez sur <b>Suivant</b>.</li>
+
+<li>Suivez les instructions qui s'affichent dans l'Assistant Ajout d'imprimante.</li> 
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="printing6">XOX</span></noloc></li>
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+<li>Si un pilote d'imprimante n'est pas disponible localement pour une imprimante NetWare, vous êtes invité à en installer un.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Utiliser une ligne de commandes</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Effectuez l'une des actions suivantes&nbsp;: </li>
+
+
+
+<p><a class="deplier" href="#">Pour rediriger une impression depuis un port vers une file d'impression</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net use</b> <i>Nom_serveur</i> <b>\\</b><i>File_Impression</i></p>
+
+<p>Par exemple, pour rediriger une impression qui doit s'effectuer à partir du port&nbsp;LPT1 vers la file d'impression NetWare appelée Mémos et située sur le serveur&nbsp;Nw4, tapez ce qui suit&nbsp;: </p>
+
+<p><b>net use lpt1 \\nw4\memos</b></p>
+
+<p>Elle équivaut à la ligne de commandes NetWare <b>capture q=memos s=nw4 l=1 </b>.</p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour diriger des fichiers ne demandant aucun formatage vers le port LPT1</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>Redirigez l'impression avec la commande <b>net use</b>, puis, à l'invite de commandes, tapez ce qui suit&nbsp;:
+
+<p><b>copy</b> <i>Nom_fichier</i> <i>Nom_serveur</i></p>
+
+<p>Exemple&nbsp;:</p>
+
+<p><b>copy monfichier.txt lpt1</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour copier un fichier directement dans une file d'impression</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>Redirigez l'impression avec la commande <b>net use</b>, puis, à l'invite de commandes, tapez ce qui suit&nbsp;:
+
+<p><b>copy</b> <i>Nom_fichier</i><b>\\</b><i>File_impression</i></p>
+
+<p>Exemple&nbsp;:</p>
+
+<p> <b>copy monfichier.txt \\nw4\memos</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour se connecter à une imprimante dans une arborescence NDS (Novell Directory Services)</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net use</b> <i>lecteur</i><b>: \\</b><i>Nom_arborescence</i><b>\</b><i>imprimante</i><b>.</b><i>NomOrg</i><b>.</b><i>NomOrg</i> [<b>/u:</b><i>Nom_utilisateur</i><b>.</b><i>NomOrg</i><b>.</b><i>NomOrg</i> [<i>mot_de_passe</i>]]</p>
+
+</li>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><i>Nom_arborescence</i></td>
+
+<td>Nom du <i>volume</i> de l'arborescence.</td>
+
+</tr>
+
+<tr>
+
+<td><i>NomOrg</i></td>
+
+<td>Emplacement de l'arborescence à laquelle vous voulez vous connecter.</td>
+
+</tr><tr>
+
+<td><i>Nom_utilisateur.NomOrg.NomOrg</i></td>
+
+<td>Nom de l'utilisateur et contexte pour cette arborescence (excepté s'il s'agit de votre arborescence par défaut).</td>
+
+</tr>
+
+</table>
+
+</ul>
+
+</div>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li> <noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+<li>Vous pouvez taper le chemin d'accès à une ressource <a class="glossaire" role="button" tabindex="0" title="Sur les réseaux exécutant Novell NetWare 4.0, base de données distribuée qui tient à jour des informations sur chacune des ressources du réseau et qui permet l&#x27;accès à ces ressources.">NDS</a> avec ou sans noms (soit, <b>cn=</b>, <b>ou=</b>, <b>o=</b>).</li>
+
+<li>Lorsque vous exécutez une application, quelle qu'elle soit, qui écrit directement sur un port prédéfini, la commande <b>net use</b> fonctionne comme l'utilitaire NetWare <b>capture</b>, en associant la file d'impression NetWare à ce port. </li>
+
+<li>Si vous exécutez le Service client pour NetWare et utilisez une invite de commandes, vous devez utiliser la version 32&nbsp;bits (Cmd.exe), disponible à partir du menu <b>Programmes</b>, et non pas la version 16&nbsp;bits (Command.com).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nwc_print_options.htm">Paramétrer les options d&#x27;impression</a></li><li><a href="../printfnd/print_find_printers.htm">Rechercher une imprimante</a></li><li><a href="install_nwlink.htm">Installer le protocole de transport compatible NWLink IPX/SPX/NetBIOS</a></li><li><a href="install_csnw.htm">Installer le Service client pour NetWare</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

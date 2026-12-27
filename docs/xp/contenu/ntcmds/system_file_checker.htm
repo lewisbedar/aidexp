@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Vérificateur des fichiers système (sfc)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Vérificateur des fichiers système (sfc)</h1>
+
+
+
+<p>Ce composant permet de numériser et de vérifier les versions de tous les fichiers système protégés après le redémarrage des ordinateurs.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>sfc</b> <wbr>[<b>/scannow</b>] <wbr>[<b>/scanonce</b>] <wbr>[<b>/scanboot</b>] <wbr>[<b>/revert</b>] <wbr>[<b>/purgecache</b>] <wbr>[<b>/cachesize=x</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/scannow</b></dt>
+
+
+
+	<dd>Numérise immédiatement tous les fichiers système protégés.</dd>
+
+
+
+	<dt><b>/scanonce</b></dt>
+
+
+
+	<dd>Numérise une seule fois tous les fichiers système protégés.</dd>
+
+	
+
+	<dt><b>/scanboot</b></dt>
+
+
+
+	<dd>Numérise tous les fichiers système protégés à chaque redémarrage de l'ordinateur.</dd>
+
+	
+
+	<dt><b>/revert</b></dt>
+
+
+
+	<dd>Annule le résultat de l'opération de numérisation.</dd>
+
+	
+
+	<dt><b>/purgecache</b></dt>
+
+
+
+	<dd>Purge le cache du fichier Protection de fichiers Windows et numérise immédiatement tous les fichiers système protégés.</dd>
+
+	
+
+	<dt><b>/cachesize=x</b></dt>
+
+
+
+	<dd>Définit la taille, en Mo, du cache du fichier Protection de fichiers Windows.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+	Pour exécuter la commande <b>sfc</b>, vous devez avoir ouvert une session en tant que membre du groupe Administrateurs.
+
+	</li>
+
+	<li>
+
+	Si le Vérificateur des fichiers système détecte qu'un fichier protégé a été remplacé, il récupère la version correcte du fichier dans le dossier <nobr>%systemroot%</nobr>\system32\dllcache, puis remplace le fichier incorrect.
+
+	</li>
+
+	<li>
+
+	Si le dossier <nobr>%systemroot%</nobr>\system32\dllcache est corrompu ou inutilisable, utilisez la commande <b>sfc /scannow</b>, <b>sfc /scanonce</b> ou <b>sfc /scanboot</b> pour réparer le contenu du répertoire Dllcache.
+
+	</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../misc/system_file_protection.htm">Protection de fichiers Windows</a></li><li><a href="../misc/sig_verification_tool.htm">Utilisation de Vérification des signatures de fichiers</a></li><li><a href="../sysdm/code_signing.htm">Signature du pilote pour Windows</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>

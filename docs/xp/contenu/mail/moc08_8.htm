@@ -1,0 +1,62 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Insuffisance de m&eacute;moire</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo8_outofmemory"></a>Insuffisance de m&eacute;moire</h3>
+<p>
+</p>
+<p><table>
+<tr>
+<td>
+<img src="xmo_05.gif" alt="Problème"></td>
+<td>
+Les messages re&ccedil;us ne peuvent pas &ecirc;tre envoy&eacute;s &agrave; l'ext&eacute;rieur pour &ecirc;tre remis, ce qui signifie qu'ils restent dans la file d'attente. Chaque message re&ccedil;u est d&eacute;sign&eacute; comme un objet de messagerie dans la m&eacute;moire. Lorsqu'un message est d&eacute;pos&eacute; dans le r&eacute;pertoire de d&eacute;p&ocirc;t, il est supprim&eacute; de la m&eacute;moire. Si les messages ne peuvent pas &ecirc;tre remis et que le nombre par d&eacute;faut de 100&nbsp;000 objets est atteint, le syst&egrave;me g&eacute;n&egrave;re une erreur du type &laquo;&nbsp;M&eacute;moire insuffisante&nbsp;&raquo;.  </td>
+</tr>
+<tr>
+<td>
+<img src="xmo_06.gif" alt="Résolution"></td>
+<td>
+Contr&ocirc;lez les compteurs de performances suivants&nbsp;:<p>
+</p>
+
+<p class="indent">Longueur file d'attente locale</p>
+
+<p class="indent">Longueur file d'attente distante</p>
+
+<p class="indent">Longueur de la file d'attente des tentatives locales</p>
+
+<p class="indent">Longueur file d'attente tentatives distantes</p>
+
+<p>
+Si la valeur des deux premiers compteurs est &eacute;gale&nbsp;&agrave;&nbsp;0, cela signifie que les messages sont remis imm&eacute;diatement apr&egrave;s leur r&eacute;ception. Si la valeur est sup&eacute;rieure &agrave;&nbsp;0, cela signifie qu'il existe un d&eacute;lai.</p>
+<p>
+Si les valeurs des compteurs des files d'attente de tentatives sont &eacute;lev&eacute;es, cela signifie que les messages ne peuvent pas &ecirc;tre remis. Ouvrez les fichiers .rtr pour d&eacute;terminer l'origine du probl&egrave;me. </p>
+<p>
+Par exemple, si un serveur distant est en panne, il se peut que la valeur du compteur Longueur file d'attente tentatives soit &eacute;lev&eacute;e et que les fichiers .rtr stock&eacute;s dans le r&eacute;pertoire Queue contiennent des messages d'erreur du type &laquo;&nbsp;L'h&ocirc;te est introuvable&nbsp;&raquo;. </p>
+</td>
+</tr>
+</table></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

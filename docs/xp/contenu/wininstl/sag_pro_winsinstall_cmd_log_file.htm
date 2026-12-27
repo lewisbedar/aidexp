@@ -1,0 +1,159 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+					  
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Créer un fichier journal d'installation à l'aide de la ligne de commande</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="procLabel">Pour créer un fichier journal d'installation à l'aide de la ligne de commande</p>
+
+
+
+<ol>
+
+
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+
+
+<li>Dans la fenêtre de commande, tapez <b>msiexec /i </b><i>lot</i> [<b>/L</b>][<b>i</b>][<b>w</b>][<b>e</b>][<b>a</b>][<b>r</b>][<b>u</b>][<b>c</b>][<b>m</b>][<b>p</b>][<b>v</b>][<b>+</b>][<b>!</b>] <i>fichier journal</i><b>.txt</b>, puis appuyez sur <b>ENTRÉE</b>.
+
+</li>
+
+
+
+<p>Dans cette syntaxe&nbsp;:</p>
+
+<p><i>lot</i> est le nom du lot Windows Installer.</p>
+
+<p><b>/L</b> indique l'enregistrement des informations. Les indicateurs suivants précisent les informations à enregistrer&nbsp;:</p>
+
+<p class="indent"><b>i</b> - Messages d'état</p>
+
+<p class="indent"><b>w</b> - Avertissements non critiques</p>
+
+<p class="indent"><b>e</b> - Tous les messages d'erreur</p>
+
+<p class="indent"><b>a</b> - Démarrage des actions</p>
+
+<p class="indent"><b>r</b> - Enregistrements spécifiques à certaines actions</p>
+
+<p class="indent"><b>u</b> - Requêtes de l'utilisateur</p>
+
+<p class="indent"><b>c</b> - Paramètres d&rsquo;interface de l&rsquo;utilisateur initial</p>
+
+<p class="indent"><b>m</b> - Mémoire insuffisante</p>
+
+<p class="indent"><b>p</b> - Propriétés du terminal</p>
+
+<p class="indent"><b>v</b> - Mode documenté</p>
+
+<p class="indent"><b>+</b> - Ajouter au fichier journal existant</p>
+
+<p class="indent"><b>!</b> - Forcer l&rsquo;écriture de chaque ligne dans le fichier journal</p>
+
+<p class="indent"><b>*</b> - Caractère générique&nbsp;: enregistrer toutes les informations, à l'exception de l'option <b>v</b>.</p>
+
+<p><i>fichier journal</i><b>.txt</b> - nom et chemin d'accès du fichier journal au format texte.</p>
+
+
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc>.</li>
+
+    <li>
+
+   Les commutateurs de ligne de commandes de Windows Installer ne respectent pas la casse.
+
+    </li>
+
+	
+
+	<li>Pour insérer l'option <b>v</b> dans un fichier journal à l'aide de l'indicateur de caractère générique, tapez <b>/L*v</b> à l'invite de commande.</li>
+
+	
+
+	<li>Les options du fichier journal de Windows Installer peuvent aussi être utilisées avec les processus de désinstallation et de réparation.</li>
+
+	
+
+	<li>Pour plus d'informations sur les options de ligne de commande, consultez Rubriques connexes.</li>
+
+
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_wininstall_command_line_syntax.htm">Options de ligne de commande</a></li><li><a href="sag_pro_winsinstall_cmd_advertise.htm">Publier un lot à l&#x27;aide d&#x27;une ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+
+ 

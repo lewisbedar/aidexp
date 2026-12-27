@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Loadfix</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Loadfix</h1>
+
+
+
+<p>S'assure qu'un programme est chargé au-dessus des premiers 64&nbsp;Ko de mémoire conventionnelle et exécute le programme.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>loadfix</b> [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>]</dt>
+
+
+
+	<dd>Indique le lecteur et le répertoire du programme.</dd>
+
+
+
+	<dt><i>NomFichier</i></dt>
+
+
+
+	<dd>Indique le nom du programme.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    Pour utiliser <b>loadfix</b>, ajoutez-le au début de la commande qui lance le programme.
+
+    </li>
+
+    <li>
+
+    Lorsque la totalité ou une partie d'un programme est chargée dans les premiers 64&nbsp;Ko de mémoire conventionnelle et que toute exécution est impossible, certains programmes affichent le message suivant&nbsp;:
+
+	<pre><code>Fichier compressé endommagé</code></pre>
+
+	<p>En règle générale, cette erreur se produit lorsque vous chargez des pilotes de périphérique dans la zone de mémoire supérieure, libérant ainsi une plus grande partie des premiers 64&nbsp;Ko de mémoire conventionnelle. Si ce message s'affiche, utilisez la commande <b>loadfix</b> pour vous assurer que le programme est chargé au-dessus des premiers 64 Ko de mémoire virtuelle conventionnelle.</p>
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemple</h2>
+
+
+
+<p>
+
+Pour charger un programme nommé MonApp.exe (dans le répertoire Apps du lecteur C) et utiliser l'option de ligne de commande <b>/c</b> (par exemple, pour charger le programme en mode caractères), tapez&nbsp;:</p>
+
+<p>
+
+<b>loadfix c:\apps\monapp.exe /c</b></p>
+
+
+
+<p>Vous pouvez également inclure cette commande dans un programme de commandes.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+

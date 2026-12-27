@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: fsinfo</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: fsinfo</h1>
+
+<p>Généralement utilisé par les personnels de support technique. Affiche la liste de tous les lecteurs, fournit des informations sur le type de lecteur, le volume, les spécificités liées aux volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> ou les statistiques sur le système de fichiers.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil fsinfo</b> [<b>drives</b>]</nobr></p>
+
+<p><nobr><b>fsutil fsinfo</b> [<b>drivetype</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil fsinfo</b> [<b>ntfsinfo</b>] <i>CheminRacine</i></nobr></p>
+
+<p><nobr><b>fsutil fsinfo</b> [<b>statistics</b>] <i>CheminVolume</i></nobr></p>
+
+<p><nobr><b>fsutil fsinfo</b> [<b>volumeinfo</b>] <i>CheminRacine</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>drives</b></dt>
+
+<dd>Affiche tous les lecteurs de l'ordinateur.</dd>
+
+
+
+<dt><b>drivetype</b></dt>
+
+<dd>Interroge un lecteur et affiche son type, par exemple lecteur de CD-ROM.</dd>
+
+
+
+<dt><b>ntfsinfo</b></dt>
+
+<dd>Affiche des informations spécifiques à NTFS concernant le volume spécifié, par exemple le nombre de secteurs, le nombre total de clusters, les clusters libres, ainsi que le début et la fin de la zone MFT.</dd>
+
+
+
+<dt><b>statistics</b></dt>
+
+<dd>Affiche des statistiques sur le système de fichiers concernant le volume spécifié, par exemple les métadonnées, le fichier journal ou les lectures et écritures MFT.</dd>
+
+
+
+<dt><b>volumeinfo</b></dt>
+
+<dd>Affiche des informations sur le volume spécifié, par exemple le système de fichiers ainsi que la prise en charge ou non par le volume des noms de fichiers respectant la casse, des caractères Unicode dans les noms de fichiers ou des quotas de disque.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><i>CheminRacine</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie d'un signe deux-points) du lecteur racine.</dd>
+
+
+
+<dt><i>CheminVolume</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour déterminer le type du lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil fsinfo drivetype C:</b></p>
+
+<p>Résultats possibles&nbsp;:</p>
+
+<ul>
+
+<li>Lecteur inconnu</li>
+
+<li>Ce répertoire racine n'existe pas</li>
+
+<li>Lecteur amovible, par exemple une disquette</li>
+
+<li>Lecteur fixe</li>
+
+<li>Lecteur réseau ou à distance</li>
+
+<li>Lecteur de CD-ROM</li>
+
+<li>Disque virtuel</li>
+
+</ul>
+
+
+
+<p>Pour obtenir les informations relatives au volume E, tapez&nbsp;:</p>
+
+<p><b>fsinfo volumeinfo E:\</b></p>
+
+<p>Exemple de sortie&nbsp;:</p>
+
+<p><code>Nom du volume&nbsp;:<br> Numéro de série du volume&nbsp;: 0xd0b634d9<br> Longueur maximale du composant&nbsp;: 255<br> Nom du système de fichiers&nbsp;: NTFS<br> Prend en charge les noms de fichiers respectant la casse<br> Préserve la casse des noms de fichiers<br> Prend en charge Unicode dans les noms de fichiers<br> Préserve et Applique les ACL<br> Prend en charge la compression de fichier<br> Prend en charge les quotas de disque<br> Prend en charge les fichiers fragmentés<br> Prend en charge les points d'analyse<br> Prend en charge les identificateurs d'objets<br> Prend en charge le système de fichiers cryptés<br> Prend en charge les flux nommés</code></p>
+
+
+
+<p>Pour interroger le lecteur F et obtenir des informations spécifiques à NTFS, tapez&nbsp;:</p>
+
+<p><b>fsutil fsinfo ntfsinfo F:\</b></p>
+
+<p>Exemple de sortie&nbsp;:</p>
+
+<p><code>NTFS Volume Serial Number :       0xe660d46a60d442cb<br> Number Sectors :                  0x00000000010ea04f<br> Total Clusters :                  0x000000000021d409<br> Free Clusters  :                  0x00000000000f222a<br> Total Reserved :                  0x0000000000003550<br> Bytes Per Sector  :               512<br> Bytes Per Cluster :               4096<br> Bytes Per FileRecord Segment    : 1024<br> Clusters Per FileRecord Segment : 0<br> Mft Valid Data Length :           0x0000000003eab000<br> Mft Start Lcn  :                  0x0000000000000004<br> Mft2 Start Lcn :                  0x000000000010ea04<br> Mft Zone Start :                  0x0000000000003ea0<br> Mft Zone End   :                  0x0000000000004700</code></p>
+
+
+
+<p>Pour interroger le lecteur E et obtenir des statistiques relatives au système de fichiers, tapez&nbsp;:</p>
+
+<p><b>fsinfo statistics E:</b></p>
+
+<p>Exemple de sortie&nbsp;:</p>
+
+<p><code>File System Type :     NTFS<br> Version :              1<br> UserFileReads :        75021<br> UserFileReadBytes :    1305244512<br> UserDiskReads :        71213<br> UserFileWrites :       8037<br> UserFileWriteBytes :   207685440<br> UserDiskWrites :       5278<br> MetaDataReads :        14377<br> MetaDataReadBytes :    58888192<br> MetaDataDiskReads :    14773<br> MetaDataWrites :       18705<br> MetaDataWriteBytes :   138108928<br> MetaDataDiskWrites :   21464</code></p>
+
+
+
+<p><code>MftReads :             9394<br> MftReadBytes :         38477824<br> MftWrites :            17061<br> MftWriteBytes :        115359744<br> Mft2Writes :           0<br> Mft2WriteBytes :       0<br> RootIndexReads :       0<br> RootIndexReadBytes :   0<br> RootIndexWrites :      0<br> RootIndexWriteBytes :  0<br> BitmapReads :          136<br> BitmapReadBytes :      557056<br> BitmapWrites :         1180<br> BitmapWriteBytes :     11161600<br> MftBitmapReads :       4<br> MftBitmapReadBytes :   16384<br> MftBitmapWrites :      118<br> MftBitmapWriteBytes :  491520<br> UserIndexReads :       2938<br> UserIndexReadBytes :   12034048<br> UserIndexWrites :      2738<br> UserIndexWriteBytes :  20615168<br> LogFileReads :         4<br> LogFileReadBytes :     16384<br> LogFileWrites :        8407<br> LogFileWriteBytes :    180936704</code></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

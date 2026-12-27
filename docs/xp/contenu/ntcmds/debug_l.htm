@@ -1,0 +1,273 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: l (load)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: l (load)</h1>
+
+
+
+<p>Charge un fichier ou le contenu de secteurs spécifiques du disque en mémoire. Utilisée sans paramètre, la sous-commande <b>l</b> charge le fichier désigné sur la ligne de commande <b>debug</b> en mémoire à partir de l'adresse CS:100. Debug.exe assigne aussi aux registres BX et CX le nombre d'octets chargés. En l'absence d'un nom de fichier sur la ligne de commande <b>debug</b>, le fichier chargé est le fichier le plus récemment désigné au moyen de la sous-commande <b>n</b> (name).</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>l </b>[<i>adresse</i>]</nobr></p>
+
+<p><nobr><b>l</b> [<i>adresse</i>] [<i>Lecteur</i>] [<i>PremierSecteur</i>] [<i>nombre</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse </i></dt>
+
+
+
+	<dd>Désigne l'adresse mémoire où vous voulez charger le fichier ou le contenu des secteurs. En l'absence de ce paramètre, Debug.exe utilise l'adresse actuelle dans le registre CS. </dd>
+
+
+
+	<dt><i>Lecteur</i></dt>
+
+
+
+	<dd>Désigne le lecteur qui contient le disque dont vous voulez lire des secteurs spécifiques. Cette valeur est numérique&nbsp;: 0 = A, 1 = B, 2 = C, etc. </dd>
+
+	
+
+	<dt><i>PremierSecteur </i></dt>
+
+
+
+	<dd>Représente, sous forme hexadécimale, le numéro du premier secteur à partir duquel vous voulez charger le contenu.</dd>
+
+	
+
+	<dt><i>nombre</i></dt>
+
+
+
+	<dd>Représente, sous forme hexadécimale, le nombre de secteurs consécutifs dont vous voulez charger le contenu. Utilisez uniquement <i>Lecteur</i>, <i>PremierSecteur</i> et <i>nombre</i> si vous voulez charger le contenu de secteurs spécifiques au lieu du fichier spécifié sur la ligne de commande <b>debug</b> ou dans la sous-commande <b>n</b> (name) la plus récente.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+<li>Pour charger à partir d'un fichier sur disque le contenu des octets dont le nombre est spécifié par les registres BX:CX, utilisez la syntaxe suivante&nbsp;:
+
+<p><nobr><b>l </b>[<i>adresse</i>]</nobr></p></li>
+
+
+
+<li>Pour court-circuiter le système de fichiers et charger directement le contenu de secteurs spécifiques, utilisez la syntaxe ci-dessous&nbsp;:
+
+<p><nobr><b>l</b> [<i>adresse</i>] [<i>Lecteur</i>] [<i>PremierSecteur</i>] [<i>nombre</i>]</nobr></p></li>
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un signe deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+	<li>
+
+	Utilisation du paramètre <i>adresse</i>
+
+	<p>Si vous utilisez la sous-commande <b>l</b> avec le paramètre <i>adresse</i>, Debug.exe commence à charger le fichier ou le contenu des secteurs spécifiés à l'emplacement mémoire désigné par cette <i>adresse</i>. </p>
+
+	</li>
+
+	<li>
+
+	Emploi de tous les paramètres
+
+	<p>Si vous utilisez la sous-commande <b>l</b> avec tous les paramètres, Debug.exe charge le contenu de secteurs de disque spécifiques au lieu de charger un fichier. </p>
+
+	</li>
+
+	<li>
+
+	Chargement du contenu de secteurs spécifiques
+
+	<p>
+
+Chaque secteur de la plage spécifiée est lu à partir du <i>Lecteur</i>. Debug.exe commence par charger le secteur <i>PremierSecteur</i>, puis continue à charger les secteurs suivants jusqu'à concurrence du <i>nombre</i> spécifié. </p>
+
+	</li>
+
+	<li>
+
+	Chargement d'un fichier .exe
+
+	<p>
+
+Debug.exe ne tient pas compte du paramètre <i>adresse</i> avec des fichiers .exe. Si vous désignez un tel fichier, Debug.exe le replace à l'adresse de chargement indiquée dans l'en-tête du fichier .exe. Comme cet en-tête est lui-même supprimé du fichier .exe avant le chargement du fichier en mémoire, la taille d'un fichier .exe sur disque est différente de sa taille en mémoire. Si vous désirez examiner un fichier .exe complet, renommez-le en lui donnant une extension différente. </p>
+
+	</li>
+
+	<li>
+
+	Ouverture d'un fichier .hex
+
+	<p>
+
+Debug.exe suppose que les fichiers dotés de l'extension .hex se présentent sous le format hexadécimal. Utilisée sans paramètre, la sous-commande <b>l</b> charge un fichier hexadécimal à partir de l'adresse spécifiée dans ce fichier. Si la sous-commande <b>l</b> que vous tapez inclut le paramètre <i>adresse</i>, Debug.exe ajoute l'adresse spécifiée à celle qui se trouve dans le fichier hexadécimal afin de déterminer l'adresse de début. </p>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur la spécification d'un fichier à l'aide de la sous-commande <b>n</b> (name), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'écriture d'un fichier en cours de débogage sur un disque à l'aide de la sous-commande <b>w</b> (write), consultez Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+À l'invite de commandes, tapez&nbsp;: </p>
+
+<p><b>debug</b></p>
+
+<p>Tapez&nbsp;: </p>
+
+<p>
+
+<b>nfichier.com</b> </p>
+
+<p>
+
+Pour charger Fichier.com, tapez&nbsp;: </p>
+
+
+
+<p><b>l</b></p>
+
+
+
+<p>Debug.exe charge le fichier et affiche l'invite <b>debug</b>. </p>
+
+<p>
+
+Pour charger le contenu de 109 (6Dh) secteurs du lecteur&nbsp;C à partir du secteur logique 15 (0Fh) en mémoire depuis l'adresse 04BA:0100, tapez&nbsp;: </p>
+
+<p>
+
+<b>l04ba:100 2 0f 6d </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug_n.htm">Debug : n (name)</a></li><li><a href="debug_w.htm">Debug : w (write)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

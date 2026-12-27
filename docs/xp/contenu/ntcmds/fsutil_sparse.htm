@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: sparse</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: sparse</h1>
+
+<p>Gère les <a class="glossaire" role="button" tabindex="0" title="Fichier qui est traité d&#x27;une manière qui utilise beaucoup moins d&#x27;espace disque qu&#x27;il n&#x27;est normalement nécessaire. La prise en charge éparpillée permet à une application de créer des fichiers très volumineux sans mobiliser de l’espace disque pour les portions de fichiers qui ne contiennent que des zéros. Par exemple, vous pouvez utiliser une prise en charge éparpillée pour travailler avec un fichier de 42‑Go dans lequel vous devez écrire des données uniquement sur les 64 premiers Ko.">fichiers fragmentés</a>. Un fichier fragmenté est un fichier dont une ou plusieurs zones contiennent des données non allouées. Une application récupérera ces zones non allouées qui contiennent des octets possédant des valeurs nulles, mais aucun espace disque n'est effectivement utilisé pour représenter ces valeurs nulles. Autrement dit, toutes les données non nulles ou significatives sont allouées, alors que toutes les données non significatives (longues chaînes de données constituées de zéros) ne sont pas allouées. Lorsqu'un fichier fragmenté est lu, les données allouées sont renvoyées sous la forme de données stockées et les données non allouées sont renvoyées par défaut sous la forme de valeurs nulles conformément à la spécification d'exigence de sécurité C2. La prise en charge des fichiers fragmentés permet de supprimer l'allocation de données à n'importe quel emplacement du fichier.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil sparse</b> [<b>queryflag</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil sparse</b> [<b>queryrange</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil sparse</b> [<b>setflag</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil sparse</b> [<b>setrange</b>] <i>Chemin</i> <i>OffsetDébut</i> <i>Longueur</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>queryflag</b></dt>
+
+<dd>Identifie la fragmentation.</dd>
+
+
+
+<dt><b>queryrange</b></dt>
+
+<dd>Analyse un fichier à la recherche de plages pouvant contenir des données différentes de zéro. </dd>
+
+
+
+<dt><b>setflag</b></dt>
+
+<dd>Marque le fichier indiqué comme étant fragmenté. </dd>
+
+
+
+<dt><b>setrange</b></dt>
+
+<dd>Remplit la plage spécifiée à l'aide de zéros. </dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><i>OffsetDébut</i></dt>
+
+<dd>Offset du fichier à marquer comme étant fragmenté.</dd>
+
+
+
+<dt><i>Longueur</i></dt>
+
+<dd>Longueur de la zone du fichier à marquer comme étant fragmentée, en octets.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Dans un fichier fragmenté, les plages de zéros de grande taille ne nécessitent pas d'allocation de disque. L'espace réservé aux données différentes de zéro est alloué autant que nécessaire lors de l'écriture du fichier. </li>
+
+
+
+<li>Seuls les fichiers compressés ou  fragmentés peuvent posséder des plages de zéros identifiables par le système d'exploitation. </li>
+
+
+
+<li>Si le fichier est fragmenté ou compressé, <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> peut supprimer l'allocation d'espace disque dans le fichier. Cela permet d'attribuer des zéros à la plage d'octets sans étendre la taille du fichier. </li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour marquer un fichier comme étant fragmenté, tapez&nbsp;:</p>
+
+<p><b>fsutil sparse setflag C:\Temp\Exemple.txt</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

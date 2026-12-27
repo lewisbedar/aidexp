@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Intervalle d'actualisation de la stratégie de groupe pour les contrôleurs de domaine</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Intervalle d'actualisation de la stratégie de groupe pour les contrôleurs de domaine</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Stratégie de groupe\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie la fréquence de mise à jour de la stratégie de groupe sur les contrôleurs de domaine pendant qu'ils sont en cours d'utilisation (en tâche de fond). Les mises à jour spécifiées par ce paramètre ont lieu en plus des mises à jour effectuées au démarrage du système.</p><p>Par défaut, la stratégie de groupe sur les contrôleurs de domaine est mise à jour toutes les 5 minutes.</p><p>Vous pouvez spécifier une fréquence de mise à jour comprise entre 0 et 64 800 minutes (45 jours). Si vous sélectionnez 0 minutes, le contrôleur de domaine tente de mettre à jour la stratégie de groupe toutes les 7 secondes. Cependant, des intervalles trop courts ne sont pas recommandés pour la plupart des installations car les mises à jour peuvent interférer avec le travail de l'utilisateur et augmenter le trafic réseau.</p><p>Si vous désactivez ce paramètre, la stratégie de groupe est mise à jour toutes les 5 minutes (par défaut). Pour indiquer que la stratégie de groupe pour les utilisateurs ne doit jamais être mise à jour pendant que l'ordinateur est en cours d'utilisation, sélectionnez le paramètre Désactiver l'actualisation en tâche de fond des stratégies de groupe.</p><p>Ce paramètre vous permet également de spécifier de combien varie l'intervalle de mise à jour actuel. Pour empêcher les contrôleurs de domaine qui ont le même intervalle de mise à jour d'effectuer des requêtes de mise à jour simultanées, le système décale l'intervalle de mise à jour de chaque client d'un certain nombre de minutes. Le nombre entré dans la boîte de dialogue de durée aléatoire définit la limite supérieure de ce décalage. Par exemple, si vous entrez 30 minutes, le système sélectionne une variance de 0 à 30 minutes. Un nombre élevé définit une étendue importante et diminue les risques de requêtes simultanées. Cependant, les mises à jour peuvent être retardées de manière significative.</p><p>Remarque : ce paramètre n'est utilisé que lorsque vous établissez une stratégie pour un domaine, un site, une unité d'organisation ou un groupe personnalisé. Si vous établissez un paramètre pour un ordinateur local seulement, le système ignore ce paramètre.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

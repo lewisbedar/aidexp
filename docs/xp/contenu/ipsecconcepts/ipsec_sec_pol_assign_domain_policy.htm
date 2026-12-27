@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+ 
+<title>Attribuer une stratégie IPSec ou supprimer son attribution dans une stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_sec_pol_assign_domain">Pour attribuer une stratégie IPSec ou supprimer son attribution dans une stratégie de groupe </a></p>
+
+
+<ul>
+<li>
+Dans le cas d'une stratégie de groupe Active Directory&nbsp;:
+</li>
+
+<ol>
+
+<li>
+Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>. 
+</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur le domaine ou l'unité d'organisation dont vous souhaitez définir la stratégie de groupe.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory [<i>NomContrôleurDomaine.NomDomaine</i>]</li>
+
+			<li class="branch"><i>Domaine</i></li> 
+
+			<li class="branch"><i>UnitéOrganisation</i></li> 
+	
+			<li class="branch"><i>UnitéOrganisationEnfant...</i></li>
+
+			
+		</ul>
+	</div>
+	</li>
+
+<li>Cliquez sur <b>Propriétés</b>, puis sur l'onglet <b>Stratégie de groupe</b>. </li>
+<li>
+Cliquez sur <b>Modifier</b> pour ouvrir l'<a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> à modifier. Vous pouvez également créer un nouvel objet Stratégie de groupe en cliquant sur <b>Nouveau</b>, puis sur <b>Modifier</b>.
+</li>
+
+<li>Dans l'arborescence de la console Stratégie de groupe, cliquez sur <b>Stratégies de sécurité IP sur Active Directory</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Stratégie <i>NomStratégie</i> [<i>NomOrdinateur</i>] </li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Paramètres de sécurité</li>
+
+			<li class="branch">Stratégies de sécurité IP sur Active Directory</li>
+
+		</ul>
+	</div>
+	</li>
+
+<li>Dans le volet d'informations, cliquez avec le bouton droit sur la stratégie à attribuer, puis cliquez sur <b>Attribuer</b>. Pour supprimer l'attribution de la stratégie IPSec existante, cliquez avec le bouton droit sur celle-ci, puis cliquez sur <b>Supprimer l'attribution</b>.</li>
+
+
+</ol>
+
+
+<li>
+Dans le cas d'une stratégie de l'ordinateur local&nbsp;:
+</li>
+
+<ol>
+<li>Cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b> et tapez <b>MMC</b>. Cliquez ensuite sur <b>OK</b>.</li>
+
+<li>Dans la console <b>MMC</b>, cliquez sur <b>Fichier</b>, puis sur <b>Ajouter/Supprimer un composant logiciel enfichable</b> et ensuite sur <b>Ajouter</b>.</li>
+
+<li>Cliquez sur <b>Éditeur d'objets de stratégie de groupe</b>, puis sur <b>Ajouter</b>.</li>
+
+<li>Cliquez sur <b>Terminer</b>, sur <b>Fermer</b>, puis sur <b>OK</b>.</li>
+
+<li>Dans l'arborescence de la console Stratégie de groupe, cliquez sur <b>Stratégies de sécurité IP sur Ordinateur local</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Stratégie Ordinateur local</li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Paramètres de sécurité</li>
+
+			<li class="branch">Stratégies de sécurité IP sur Ordinateur local</li>
+
+		</ul>
+	</div>
+	</li>
+
+<li>Dans le volet d'informations, cliquez avec le bouton droit sur la stratégie à attribuer, puis cliquez sur <b>Attribuer</b>. Pour supprimer l'attribution de la stratégie IPSec existante, cliquez avec le bouton droit sur celle-ci, puis cliquez sur <b>Supprimer l'attribution</b>.</li>
+
+</ol>
+</ul>
+
+<p class="important">Important</p>
+<ul>
+<li>Une stratégie IPSec peut rester active, même après sa suppression ou celle de l'objet Stratégie de groupe auquel elle est attribuée. Avant de supprimer une stratégie IPsec ou son objet Stratégie de groupe, vous devez par conséquent supprimer son attribution. Pour éviter tout problème, procédez comme suit&nbsp;:</li>
+
+<ol>
+<li>
+Supprimez l'attribution de la stratégie IPSec dans l'objet Stratégie de groupe.
+</li>
+<li>
+Attendez 24&nbsp;heures, pour être certain que la modification a été propagée.
+</li>
+<li>
+Supprimez la stratégie IPSec ou l'objet Stratégie de groupe.
+</li>
+</ol>
+
+<p>Si vous supprimez la stratégie IPSec ou l'objet Stratégie de groupe sans respecter cette procédure, les ordinateurs qui figurent dans le conteneur Active Directory auquel est attribuée la stratégie IPSec risquent de traiter celle-ci comme étant impossible à localiser et de continuer à utiliser une copie en cache de la stratégie.</p>
+</ul>
+
+
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour démarrer Utilisateurs et ordinateurs Active Directory, ouvrez une <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau à distance</a> vers un contrôleur de domaine Windows&nbsp;2000 ou un serveur membre sur lequel les Outils d'administration Windows&nbsp;2000 sont installés. Vous devez ouvrir une session en tant qu'administrateur du domaine sur le serveur pour effectuer cette procédure.</li>
+
+<li>Vous ne pouvez pas administrer une stratégie IPSec basée sur Active Directory à partir d'un ordinateur Windows&nbsp;XP Édition familiale.</li>
+
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+
+<li>Ces paramètres deviendront effectifs à la prochaine actualisation de la stratégie de groupe.</li>
+
+<li>Si vous attribuez une nouvelle stratégie à un ordinateur alors qu'une stratégie lui est déjà affectée, l'attribution de stratégie existante est automatiquement supprimée.</li>
+
+<li>Vous ne pouvez pas attribuer une stratégie à partir du composant logiciel enfichable Stratégies de sécurité IP sur Active Directory, mais seulement la configurer. Pour attribuer une stratégie pour des conteneurs Active Directory, vous devez recourir aux Stratégies de sécurité IP sur Active Directory du composant logiciel enfichable Stratégie de groupe.</li>
+
+<li>Si vous devez désactiver IPSec pour un ordinateur seulement, vous pouvez désactiver le service <b>Services IPSEC</b> sur cet ordinateur.</li>
+
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_sec_pol_create.htm">Ajouter ou modifier des stratégies IPSec</a></li><li><a href="sag_ipsecpolassign.htm">Attribution d&#x27;une stratégie IPSec</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>
+ 

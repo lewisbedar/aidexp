@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Service Agent de stratégie IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Service Agent de stratégie IPSec</h1>
+
+<p>La fonction de l'Agent de stratégie IPSec consiste à récupérer les informations sur les stratégies et à les transmettre aux autres composants IPSec qui en ont besoin pour assurer des services de sécurité, comme le montre l'illustration suivante.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Agent de stratégie IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s02ag_ipsecconcepts.gif"></span>
+	 
+<p>L'Agent de stratégie IPSec est un service qui réside sur chaque ordinateur <noloc>Windows&nbsp;XP</noloc>. Il porte le nom de <b>Services IPSEC</b> dans la liste des services système du composant logiciel enfichable Services et effectue les tâches suivantes&nbsp;:</p>
+
+<ul>
+<li>
+Il récupère la stratégie IPSec appropriée (si une stratégie a été attribuée) à partir d'Active Directory si l'ordinateur est membre d'un domaine ou à partir du Registre local si l'ordinateur ne fait pas partie d'un domaine.
+</li>
+<li>
+Il interroge Active Directory afin d'obtenir les éventuels changements apportés à la configuration de la stratégie (dans le cas d'une stratégie basée sur un domaine).
+</li>
+<li>
+Il envoie au pilote IPSec des informations sur la stratégie IPSec attribuée.
+</li>
+</ul>
+
+<p>Si l'ordinateur fait partie d'un domaine, la récupération des stratégies a lieu au moment du démarrage du système, selon l'intervalle spécifié dans la stratégie IPSec et selon l'intervalle d'interrogation par défaut de Winlogon. Vous pouvez également interroger manuellement Active Directory relativement à la stratégie à l'aide de la commande <b>gpupdate /target:computer</b>.</p>
+
+<p>Voici d'autres considérations relatives au fonctionnement de la stratégie IPSec d'un ordinateur faisant partie d'un domaine&nbsp;:</p>
+
+<ul>
+<li>
+Si les informations d'une stratégie IPSec sont configurées de façon centralisée pour des ordinateurs membres de domaines, elles sont stockées dans Active Directory et mises en cache dans le Registre local de l'ordinateur auquel elle s'applique.
+</li>
+<li>
+Si l'ordinateur se déconnecte provisoirement du domaine et que la stratégie est mise en cache, de nouvelles informations de stratégie pour cet ordinateur remplacent les anciennes informations en cache au moment où l'ordinateur se reconnecte au domaine.
+</li>
+<li>
+Si l'ordinateur est un ordinateur autonome ou faisant partie d'un domaine qui ne stocke pas les stratégies dans Active Directory, la stratégie IPSec est enregistrée dans le Registre local.
+</li>
+</ul>
+
+<p>L'Agent de stratégie IPSec démarre automatiquement en même temps que le système. Si aucune stratégie IPSec ne figure dans Active Directory ou dans le Registre, ou si l'Agent de stratégie IPSec ne parvient pas à se connecter à Active Directory, l'agent attend qu'une stratégie soit attribuée ou activée.</p>
+
+
+</body>
+</html>
+
+ 

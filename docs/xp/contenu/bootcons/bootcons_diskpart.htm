@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Diskpart</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<a name="bootcons_diskpart"></a>
+
+<h1>Diskpart</h1>
+
+<p>
+
+Crée et supprime des partitions sur un disque dur. La commande <b>diskpart</b> n'est disponible que si vous utilisez la <a class="glossaire" role="button" tabindex="0" title="Interface de ligne de commande qui propose un jeu restreint de commandes d&#x27;administration utiles pour réparer un ordinateur.">console de récupération</a>.</p>
+
+<p>
+
+<b>diskpart</b> [<b>/add</b> | <b>/delete</b>] [<i>nom_du_périphérique</i> | <i>nom_du_lecteur</i> | <i>nom_de_partition</i>] [<i>taille</i>]</p>
+
+<p>
+
+<b>Paramètres</b></p>
+
+<p>Aucun</p>
+
+<p>
+
+Utilisée sans paramètres, la commande <b>diskpart</b> démarre la version de <b>diskpart</b> en mode caractères de Windows.</p>
+
+<p>
+
+<b>/add</b></p>
+
+<p>
+
+Crée une nouvelle partition.</p>
+
+<p>
+
+<b>/delete</b></p>
+
+<p>
+
+Supprime une partition existante.</p>
+
+<p><i>nom_du_périphérique</i></p>
+
+<p>Périphérique sur lequel vous souhaitez créer ou supprimer une partition. Ce nom peut être obtenu à partir de la sortie de la commande <b>map</b>. Exemple de nom de périphérique correct&nbsp;:</p>
+
+<p><b>\Device\HardDisk0</b></p>
+
+<p><i>nom_du_lecteur</i></p>
+
+<p>Partition à supprimer, désignée par une lettre de lecteur. Utilisé uniquement avec <b>/delete</b>. Exemple de nom de lecteur&nbsp;:</p>
+
+<p><b> D:</b></p>
+
+<p><i>nom_de_partition</i></p>
+
+<p>Partition à supprimer, désignée par un nom de partition. Peut être utilisé à la place du <i>nom_du_lecteur</i>. Utilisé uniquement avec <b>/delete</b>. Exemple de nom de partition&nbsp;:</p> <p><b>\Device\HardDisk0\Partition1</b></p>
+
+<p><i>taille</i></p>
+
+<p>Taille en mégaoctets (Mo) de la partition que vous souhaitez créer. Utilisé uniquement avec <b>/add</b>.</p>
+
+<p><b>Exemples</b></p>
+
+<p>Les exemples suivants suppriment une partition&nbsp;:</p>
+
+<p><b>diskpart /delete \Device\HardDisk0\Partition3</b></p>
+
+<p><b>diskpart /delete F: </b></p>
+
+<p>L'exemple suivant ajoute une partition de 20&nbsp;Mo à votre disque dur&nbsp;:</p>
+
+<p><b>diskpart /add \Device\HardDisk0 20</b></p> 
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="recovery_console_overview.htm">Vue d&#x27;ensemble de la console de récupération</a></li><li><a href="recovery_run_console.htm">Démarrer l&#x27;ordinateur et utiliser la console de récupération</a></li><li><a href="recovery_install_console.htm">Installer la console de récupération comme option de démarrage</a></li><li><a href="recovery_delete_console.htm">Supprimer la console de récupération</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

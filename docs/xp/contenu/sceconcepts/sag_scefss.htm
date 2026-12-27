@@ -1,0 +1,138 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Système de fichiers, Registre, services système</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Système de fichiers, Registre, services système</h1>
+
+<h2>Système de fichiers et clés de registre</h2>
+
+<p>Vous pouvez configurer les attributs de sécurité à l'aide du Gestionnaire de configuration de sécurité pour tous les fichiers, dossiers et clés de registre du système de fichiers local :</p>
+
+<ul>
+
+<li><b>Propager les autorisations pouvant être héritées à tous les sous-dossiers et les fichiers (ou les sous-clés)</b>. Tous les objets enfants de cet objet héritent des paramètres de sécurité de l'objet parent, dans la mesure où les objets enfants ne sont pas protégés de l'héritage. En cas de conflit, les autorisations explicites de l'objet enfant remplacent les autorisations héritées de l'objet parent.</li>
+
+<li><b>Remplacer les autorisations dans tous les sous-dossiers et les fichiers (ou les sous-clés) disposant d'autorisations pouvant être héritées</b>. Dans ce cas, les entrées d'autorisation de l'objet parent écrasent tous les paramètres de sécurité de l'objet enfant, quels qu'ils soient. L'objet enfant dispose alors des mêmes entrées de contrôle d'accès que l'objet parent.
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>
+
+      Si vous activez cette option, puis cliquez sur <b>Appliquer</b>, vous écrasez tous les paramètres de sécurité de l'objet enfant. Vous ne pourrez pas rétablir les paramètres de sécurité de l'objet enfant en désactivant la cache à cocher.
+
+    </li>
+
+</ul></li>
+
+<li><b>Interdire le remplacement des autorisations de ce fichier (ou de cette clé)</b>. Utilisez cette option si vous ne voulez ni configurer, ni analyser la sécurité de cet objet ou de ces objets enfants.</li>
+
+</ul>
+
+<p>
+
+Pour plus d'informations sur les autorisations de fichiers et de dossiers, consultez <a id="specLoc" href="../aclui/acl_special_permissions.htm">Autorisations de fichiers et de dossiers</a>.</p>
+
+
+
+<h2>Services système</h2>
+
+Vous pouvez sélectionner cette option si le mode de démarrage est :
+
+<ul><li><b>Automatique</b> : Il démarre automatiquement au redémarrage de l'ordinateur.</li>
+
+<li><b>Manuel</b> : Il ne démarre pas tant qu'un utilisateur ne le fait pas manuellement.</li>
+
+<li><b>Désactivé</b> : Le service ne peut pas être démarré.</li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+Vous pouvez aussi modifier les propriétés de sécurité de l'objet, par exemple quels comptes d'utilisateur ou de groupe bénéficient de l'autorisation de lire, d'écrire, de supprimer ou d'exécuter des paramètres d'héritage ou de l'autorisation d'audit et de propriété en cliquant sur<b>Modifier la sécurité</b>.
+
+    </li>
+
+    <li>
+
+Si vous définissez le démarrage du service système sur <b>Automatique</b>, effectuez un test approprié pour vous assurer que le service peut démarrer sans intervention de l'utilisateur.</li>
+
+
+
+<li>Vous devez assurer le suivi des services système utilisés sur un ordinateur. Pour optimiser les performances, paramétrez les services non nécessaires ou inutilisés sur Manuel.</li>
+
+</ul>
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+ 
+

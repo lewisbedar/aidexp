@@ -1,0 +1,259 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Messages d'&eacute;v&eacute;nements du service d'indexation</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_78">Messages d'&eacute;v&eacute;nements du service d'indexation</a></h1>
+<p> Le tableau ci-dessous r&eacute;pertorie les messages d'&eacute;v&eacute;nements qui peuvent s'inscrire dans le journal des &eacute;v&eacute;nements. Les initiales CI repr&eacute;sentent le service d'indexation.</p>
+<table>
+<tr>
+<td><b>Num&eacute;ro de message</b></td>
+<td><b>Message</b></td>
+<td><b>Remarques</b></td>
+</tr>
+<tr>
+<td>4097</td>
+<td>Le service CI a &eacute;t&eacute; d&eacute;marr&eacute; avec succ&egrave;s.</td>
+<td>Aucune action requise. Ce message s'affiche &agrave; chaque d&eacute;marrage du service d'indexation.</td>
+</tr>
+<tr>
+<td>4098</td>
+<td>Le service CI a &eacute;t&eacute; arr&ecirc;t&eacute;.</td>
+<td>Aucune action requise. Ce message s'affiche &agrave; chaque arr&ecirc;t du service d'indexation.</td>
+</tr>
+<tr>
+<td>4101</td>
+<td>Le filtre de l'index du contenu pour le fichier &lt;chemin complet du fichier&gt; a g&eacute;n&eacute;r&eacute; des donn&eacute;es de contenu d'une taille au moins &lt;n&gt; fois sup&eacute;rieure &agrave; celle du fichier.</td>
+<td>Le fichier &lt;chemin complet du fichier&gt; n'a pas &eacute;t&eacute; index&eacute; parce qu'il a g&eacute;n&eacute;r&eacute; trop de donn&eacute;es relatives &agrave; la taille physique du fichier. Ce fichier appara&icirc;tra dans la liste des fichiers non filtr&eacute;s.
+<p>Ce r&eacute;sultat est peut-&ecirc;tre normal, mais peut aussi provenir d'un probl&egrave;me au niveau du filtre utilis&eacute;. Si le probl&egrave;me ne provient pas du filtre, vous pouvez augmenter la quantit&eacute; de donn&eacute;es que le service d'indexation autorise pour chaque document. Pour ce faire, consultez Microsoft Platform Software Development Kit (SDK) afin d'obtenir des informations sur l'activation du param&egrave;tre du Registre MaxFilesizeMultiplier.</p>
+</td>
+</tr>
+<tr>
+<td>4102</td>
+<td>La fusion principale a d&eacute;marr&eacute; sur &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4103</td>
+<td>La fusion principale a d&eacute;marr&eacute; sur &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4104</td>
+<td>La fusion principale a &eacute;t&eacute; suspendue sur &lt;chemin du catalogue&gt; &agrave; cause de l'erreur &lt;code d'erreur&gt;. Elle sera reprogramm&eacute;e plus tard.</td>
+<td>Aucune action requise. Le service d'indexation n'a pas pu terminer une fusion principale en raison de &lt;erreur&gt;, mais la fusion red&eacute;marrera automatiquement. Le probl&egrave;me provient du manque d'espace disque.</td>
+</tr>
+<tr>
+<td>4105</td>
+<td>La fusion principale ne peut pas &ecirc;tre d&eacute;marr&eacute;e sur &lt;chemin du catalogue&gt; &agrave; cause de l'erreur &lt;code d'erreur&gt;.</td>
+<td>Aucune action requise. Le service d'indexation n'a pas pu d&eacute;marrer une fusion principale en raison de &lt;erreur&gt;, mais la fusion red&eacute;marrera automatiquement. Le probl&egrave;me provient du manque d'espace disque.</td>
+</tr>
+<tr>
+<td>4106</td>
+<td>La fusion principale ne peut pas &ecirc;tre red&eacute;marr&eacute;e sur &lt;chemin du catalogue&gt; &agrave; cause de l'erreur &lt;code d'erreur&gt;.</td>
+<td>Aucune action requise. Il n'a pas &eacute;t&eacute; possible de red&eacute;marrer la fusion principale apr&egrave;s une pause en raison de &lt;code d'erreur&gt;, mais la fusion red&eacute;marrera automatiquement. Le probl&egrave;me provient du manque d'espace disque.</td>
+</tr>
+<tr>
+<td>4107</td>
+<td>L'index du contenu n'a pas pu filtrer le fichier &lt;chemin complet du fichier&gt;. L'op&eacute;ration de filtre a &eacute;t&eacute; tent&eacute;e &lt;n&gt; fois sans succ&egrave;s.</td>
+<td>Le fichier &lt;chemin complet du fichier&gt; sera plac&eacute; dans la liste des fichiers non filtr&eacute;s. Ce message d'&eacute;v&eacute;nement peut signaler la pr&eacute;sence d'un fichier d&eacute;t&eacute;rior&eacute; ou d'un probl&egrave;me au niveau du filtre de document.</td>
+</tr>
+<tr>
+<td>4108</td>
+<td>La fusion principale a &eacute;t&eacute; d&eacute;marr&eacute;e sur &lt;chemin du catalogue&gt; parce que la taille des index secondaires fait plus de &lt;n%&gt; du disque.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4109</td>
+<td>La fusion principale a &eacute;t&eacute; d&eacute;marr&eacute;e sur &lt;chemin du catalogue&gt; parce que plus de &lt;n&gt; documents ont chang&eacute; depuis la derni&egrave;re fusion principale.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4110</td>
+<td>La fusion principale a &eacute;t&eacute; d&eacute;marr&eacute;e sur &lt;chemin du catalogue&gt; parce que l'espace disque restant est inf&eacute;rieur &agrave; &lt;n%&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4111</td>
+<td>Le service filtre NTFS a &eacute;chou&eacute; avec le code d'erreur &lt;code d'erreur&gt;.</td>
+<td>Contactez les Services de Support Technique de Microsoft.</td>
+</tr>
+<tr>
+<td>4112</td>
+<td>Le service filtre n'a pas pu s'ex&eacute;cuter parce que le fichier &lt;chemin complet du fichier&gt; n'a pas &eacute;t&eacute; trouv&eacute; dans votre syst&egrave;me.</td>
+<td>Contactez les Services de Support Technique de Microsoft.</td>
+</tr>
+<tr>
+<td>4118</td>
+<td>Une analyse compl&egrave;te n'a pas pu &ecirc;tre effectu&eacute;e sur &lt;r&eacute;pertoire&gt;.</td>
+<td>Il est possible que des fichiers appartenant &agrave; &lt;r&eacute;pertoire&gt; ne figurent pas dans l'index. D&eacute;marrez une analyse compl&egrave;te manuellement.</td>
+</tr>
+<tr>
+<td>4119</td>
+<td>Au moins un &eacute;l&eacute;ment int&eacute;gr&eacute; au fichier &lt;chemin et nom du fichier&gt; n'a pu &ecirc;tre filtr&eacute;.</td>
+<td>Aucune action requise. Le document en cours d'indexation contient un autre document incorpor&eacute; pour lequel il n'existe pas de filtre.</td>
+</tr>
+<tr>
+<td>4120</td>
+<td>Classe pour l'extension &lt;extension&gt; inconnue. Exemple de fichier&nbsp;: &lt;chemin complet du fichier&gt;</td>
+<td>Si vous indexez des fichiers dont l'extension est inconnue, ce message permet d'identifier les extensions inconnues.</td>
+</tr>
+<tr>
+<td>4121</td>
+<td>La fusion principale a red&eacute;marr&eacute; sur &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4122</td>
+<td>Le d&eacute;mon du filtre CI s'est termin&eacute; pr&eacute;matur&eacute;ment et sera red&eacute;marr&eacute; par la suite.</td>
+<td>L'ex&eacute;cution du programme CIDaemon.exe s'est interrompue, probablement parce qu'il tentait d'indexer un document pour lequel il ne poss&eacute;dait pas de filtre.</td>
+</tr>
+<tr>
+<td>4123</td>
+<td>Les m&eacute;ta-donn&eacute;es de l'index du contenu sur le lecteur &lt;lecteur&gt; sont endommag&eacute;es. L'index va &ecirc;tre restaur&eacute; automatiquement. Il est recommand&eacute; d'ex&eacute;cuter chkdsk /f.</td>
+<td>Les m&eacute;ta-donn&eacute;es sont endommag&eacute;es. Vous pouvez attendre que le service d'indexation r&eacute;indexe le contenu automatiquement, ou bien, si vous avez une copie de sauvegarde de l'index, vous pouvez restaurer ce dernier.</td>
+</tr>
+<tr>
+<td>4124</td>
+<td>L'index de contenu sur &lt;chemin du catalogue&gt; est endommag&eacute;. Veuillez arr&ecirc;ter et red&eacute;marrer le service d'indexation (cisvc).</td>
+<td>Les informations d'indexation sont endommag&eacute;es et le service d'indexation ne peut pas r&eacute;indexer le contenu automatiquement. Arr&ecirc;tez et red&eacute;marrez le service d'indexation.</td>
+</tr>
+<tr>
+<td>4126</td>
+<td>Nettoyage des m&eacute;ta-donn&eacute;es endommag&eacute;es de l'index de contenu sur &lt;chemin du catalogue&gt;. L'index sera automatiquement restaur&eacute; en refiltrant tous les documents.</td>
+<td>Les m&eacute;ta-donn&eacute;es sont endommag&eacute;es. Vous pouvez attendre que le service d'indexation r&eacute;indexe le contenu automatiquement, ou bien, si vous avez une copie de sauvegarde de l'index, vous pouvez restaurer ce dernier.</td>
+</tr>
+<tr>
+<td>4127</td>
+<td>L'index du contenu sur &lt;chemin du catalogue&gt; n'a pas pu &ecirc;tre initialis&eacute;. Erreur &lt;code d'erreur&gt;.</td>
+<td>Contactez les Services de Support Technique de Microsoft.</td>
+</tr>
+<tr>
+<td>4128</td>
+<td>Erreur &lt;code d'erreur&gt; d&eacute;tect&eacute;e dans l'index du contenu sur &lt;chemin du catalogue&gt;.</td>
+<td>Contactez les Services de Support Technique de Microsoft.</td>
+</tr>
+<tr>
+<td>4129</td>
+<td>La r&eacute;cup&eacute;ration d&eacute;marre sur PropertyStore dans le catalogue &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise. Le service d'indexation a trouv&eacute; des donn&eacute;es endommag&eacute;es dans la m&eacute;moire des propri&eacute;t&eacute;s et tente de les rectifier.</td>
+</tr>
+<tr>
+<td>4130</td>
+<td>La r&eacute;cup&eacute;ration s'est d&eacute;roul&eacute;e correctement sur PropertyStore dans le catalogue &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4131</td>
+<td>Incoh&eacute;rence de PropertyStore d&eacute;tect&eacute;e dans le catalogue &lt;chemin du catalogue&gt;.</td>
+<td>La pr&eacute;sence de donn&eacute;es endommag&eacute;es a &eacute;t&eacute; d&eacute;tect&eacute;e dans la m&eacute;moire des propri&eacute;t&eacute;s.</td>
+</tr>
+<tr>
+<td>4132</td>
+<td>&lt;n&gt; incoh&eacute;rences ont &eacute;t&eacute; d&eacute;tect&eacute;es dans PropertyStore pendant la r&eacute;cup&eacute;ration du catalogue &lt;chemin du catalogue&gt;.</td>
+<td>&lt;n&gt; enregistrements endommag&eacute;s ont &eacute;t&eacute; trouv&eacute;s dans la m&eacute;moire des propri&eacute;t&eacute;s. Le service d'indexation va reconstruire automatiquement la m&eacute;moire des propri&eacute;t&eacute;s.</td>
+</tr>
+<tr>
+<td>4133</td>
+<td>Espace disque tr&egrave;s faible d&eacute;tect&eacute; sur le lecteur &lt;lecteur&gt;. Veuillez lib&eacute;rer au moins &lt;n&gt;&nbsp;Mo pour que l'indexation du contenu continue.</td>
+<td>L'indexation s'est interrompue en raison d'une insuffisance d'espace disque.</td>
+</tr>
+<tr>
+<td>4134</td>
+<td>Les notifications de modification de fichier pour l'&eacute;tendue &lt;r&eacute;pertoire&gt; ne sont pas activ&eacute;es &agrave; cause de l'erreur &lt;code d'erreur&gt;. Cette &eacute;tendue sera analys&eacute;e p&eacute;riodiquement.</td>
+<td>En g&eacute;n&eacute;ral ce message provient d'un probl&egrave;me de r&eacute;seau. Essayez d'arr&ecirc;ter et de red&eacute;marrer le service d'indexation.</td>
+</tr>
+<tr>
+<td>4135</td>
+<td>Les notifications de modification de fichier pour l'&eacute;tendue &lt;r&eacute;pertoire&gt; ne sont pas activ&eacute;es &agrave; cause de l'erreur &lt;code d'erreur&gt;. Cette &eacute;tendue sera analys&eacute;e p&eacute;riodiquement.</td>
+<td>En g&eacute;n&eacute;ral ce message provient d'un probl&egrave;me de r&eacute;seau. Essayez d'arr&ecirc;ter et de red&eacute;marrer le service d'indexation.</td>
+</tr>
+<tr>
+<td>4136</td>
+<td>&lt;composant&gt; n'a pas pu ouvrir une session pour &lt;nom de l'utilisateur&gt; &agrave; cause de l'erreur &lt;code d'erreur&gt;.</td>
+<td>Ce message signifie g&eacute;n&eacute;ralement que vous avez entr&eacute; un mot de passe erron&eacute; pour un catalogue UNC (<i>Universal Naming Convention</i>, convention d'affectation des noms).</td>
+</tr>
+<tr>
+<td>4137</td>
+<td>CI a d&eacute;marr&eacute; pour le catalogue &lt;chemin du catalogue&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4138</td>
+<td>Endommagement de l'index du contenu d&eacute;tect&eacute; dans le composant &lt;composant&gt; du catalogue &lt;chemin du catalogue&gt;. La trace de la pile est &lt;trace de la pile&gt;.</td>
+<td>Si ce message se reproduit, contactez les Services de Support Technique de Microsoft en vous munissant de la trace de la pile.</td>
+</tr>
+<tr>
+<td>4139</td>
+<td>Le chemin d'acc&egrave;s &lt;r&eacute;pertoire&gt; est trop long pour l'index du contenu.</td>
+<td>Les chemins d'acc&egrave;s &agrave; un catalogue sont limit&eacute;s &agrave; ~250 caract&egrave;res.</td>
+</tr>
+<tr>
+<td>4140</td>
+<td>Les notifications ne sont pas activ&eacute;es sur &lt;r&eacute;pertoire&gt; parce que c'est un partage sensible &agrave; DFS. Cette &eacute;tendue sera analys&eacute;e p&eacute;riodiquement.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4141</td>
+<td>Veuillez v&eacute;rifier l'heure de votre syst&egrave;me. Elle est peut-&ecirc;tre r&eacute;gl&eacute;e sur une valeur non valide.</td>
+<td>Contr&ocirc;lez l'heure syst&egrave;me.</td>
+</tr>
+<tr>
+<td>4142</td>
+<td>La racine virtuelle &lt;racine virtuelle&gt; a &eacute;t&eacute; ajout&eacute;e &agrave; l'index. Mapp&eacute;e sur &lt;r&eacute;pertoire&gt;.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4143</td>
+<td>La racine virtuelle &lt;racine virtuelle&gt; a &eacute;t&eacute; supprim&eacute;e de l'index.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4144</td>
+<td>L'&eacute;tendue &lt;r&eacute;pertoire&gt; a &eacute;t&eacute; ajout&eacute;e &agrave; l'index.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4145</td>
+<td>L'&eacute;tendue &lt;r&eacute;pertoire&gt; a &eacute;t&eacute; supprim&eacute;e de l'index.</td>
+<td>Aucune action requise.</td>
+</tr>
+<tr>
+<td>4146</td>
+<td>Le compte &lt;nom de l'utilisateur&gt; n'a pas le privil&egrave;ge d'ouverture de session interactive sur cet ordinateur. Vous pouvez accorder ce privil&egrave;ge &agrave; &lt;nom de l'utilisateur&gt; &agrave; l'aide de l'outil d'administration Gestionnaire des utilisateurs.</td>
+<td>Donnez &agrave; &lt;nom de l'utilisateur&gt; l'autorisation d'ouverture de session interactive ou choisissez un autre compte lorsque vous vous connectez.</td>
+</tr>
+<tr>
+<td>4147</td>
+<td>Le service IISADMIN n'est pas disponible, emp&ecirc;chant ainsi l'indexation des racines virtuelles.</td>
+<td>D&eacute;marrez le service Administration de IIS (ou examinez pourquoi il ne d&eacute;marre pas). Si vous n'avez plus besoin de IIS, vous pouvez &eacute;galement supprimer le suivi des racines virtuelles du service d'indexation.</td>
+</tr>
+<tr>
+<td>4148</td>
+<td>L'effacement du fichier &lt;chemin complet du fichier&gt; a relanc&eacute; une scrutation car il s'agissait peut-&ecirc;tre d'un nom de fichier court. &Eacute;vitez d'utiliser les noms comportant le caract&egrave;re "~" ou d&eacute;sactivez la cr&eacute;ation de noms "8&nbsp;POINT&nbsp;3".</td>
+<td>Ex&eacute;cutez l'action indiqu&eacute;e par le message.</td>
+</tr>
+<tr>
+<td>4149</td>
+<td>La lecture du journal USN pour le volume NTFS &lt;lecteur&gt; a &eacute;chou&eacute; avec le code d'erreur &lt;code d'erreur&gt;. Le volume demeurera hors connexion tant que le service d'indexation (cisvc) ne sera pas red&eacute;marr&eacute;.</td>
+<td>Contactez les Services de Support Technique de Microsoft.</td>
+</tr>
+<tr>
+<td>4150</td>
+<td>Le service d'indexation a tent&eacute; de d&eacute;marrer mais a &eacute;t&eacute; supprim&eacute; car le param&egrave;tre du Registre DonotStartCiSvc [Ne pas d&eacute;marrer le service CI] &eacute;tait activ&eacute;.</td>
+<td>Consultez Microsoft Platform Software Development Kit (SDK) afin d'obtenir des informations sur la suppression du param&egrave;tre du Registre DonotStartCiSvc.</td>
+</tr>
+</table>
+<p>Pour plus d'informations concernant la modification des performances du service d'indexation, consultez <a href="ismain-concepts_80.htm">R&eacute;glage des performances du service d'indexation</a>.</p>
+<p>Pour plus d'informations concernant le contr&ocirc;le des performances du service d'indexation, consultez <a href="ismain-concepts_25.htm">Analyse des performances</a>.</p>
+</body>
+</html>

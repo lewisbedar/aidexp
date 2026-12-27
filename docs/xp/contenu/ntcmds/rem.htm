@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rem</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Rem</h1>
+
+
+
+<p>Permet d'inclure des commentaires (des remarques) dans un fichier de commandes ou dans vos fichiers de configuration.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>rem </b>[<i>commentaire</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>commentaire</i></dt>
+
+
+
+	<dd>Représente toute chaîne de caractères à inclure comme commentaire.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Emploi de la commande echo pour afficher les commentaires
+
+	<p>
+
+La commande <b>rem</b> n'affiche pas les commentaires à l'écran. Vous devez utiliser la commande <b>echo</b> <b>on </b>dans votre fichier de commandes ou votre fichier Config.nt pour afficher les commentaires à l'écran. </p>
+
+    </li>
+
+    <li>
+
+    Restrictions relatives aux commentaires des fichiers de commandes
+
+	<p>
+
+Il est impossible d'utiliser un caractère de redirection &ldquo;&nbsp;(&nbsp;&rdquo;, &ldquo;&nbsp;)&nbsp;&rdquo; ou &ldquo;&nbsp;|&nbsp;&rdquo; dans un commentaire de fichier de commandes. </p>
+
+    </li>
+
+    <li>
+
+    Emploi de <b>rem</b> pour ajouter un espace vertical
+
+	<p>
+
+Bien que <b>rem</b> puisse être utilisée sans commentaire pour ajouter un espace vertical à un fichier de commandes, vous pouvez aussi utiliser des lignes vierges. Les lignes vierges sont ignorées lors du traitement du programme de commandes. </p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+L'exemple suivant représente un fichier de commandes qui utilise des remarques à titre d'explication et pour l'espacement vertical&nbsp;: </p>
+
+<p>
+
+<code>@echo off <br> rem  Ce programme de commandes formate et vérifie les nouvelles disquettes. <br> rem Il est appelé verinouv.bat. <br> rem <br> echo Insérez une nouvelle disquette dans le lecteur B. <br> pause <br> format b: /v <br> chkdsk b: </code></p>
+
+<p>
+
+Supposez que vous souhaitiez inclure dans votre fichier Config.nt un commentaire explicatif avant la commande <b>prompt</b>. Pour cela, ajoutez les lignes suivantes dans le fichier Config.nt&nbsp;: </p>
+
+<p>
+
+<code>rem Crée une invite indiquant le répertoire en cours<br> prompt $p$g</code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="echo.htm">Echo</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

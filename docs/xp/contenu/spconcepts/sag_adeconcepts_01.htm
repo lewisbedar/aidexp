@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Présentation du composant Installation de logiciel</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="wr_sag_ADEconcepts_01">Présentation du composant Installation de logiciel</a></h1>
+<p>Pour utiliser Installation de logiciel dès maintenant, consultez <a id="specLoc" href="appmgr_start.htm">Pour ouvrir le composant logiciel enfichable Installation de logiciel</a>.</p>
+
+<p>Le composant logiciel enfichable Installation de logiciel, qui est une fonctionnalité de gestion de logiciel, est le principal outil d'un administrateur pour gérer les logiciels pendant leur cycle de vie au sein d'une organisation. Pour plus d'informations sur le composant Installation de logiciel, consultez <a id="specLoc" href="ade.htm">Installation de logiciel</a>.</p>
+
+<p>Le composant Installation de logiciel fonctionne en association avec la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> et <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Il s'agit de l'un des trois composants d'installation et de maintenance de logiciels décrits dans le tableau ci-dessous.</p>
+
+<table>
+<tr>
+<th>Composant</th>
+<th>Rôle</th>
+</tr>
+
+<tr>
+<td>Extension Installation de logiciel du composant logiciel enfichable Stratégie de groupe</td>
+<td>Utilisé par les administrateurs pour gérer les logiciels</td>
+</tr>
+<tr>
+<td>Windows Installer</td>
+<td>Installe les logiciels fournis dans les fichiers Windows Installer</td>
+</tr>
+<tr>
+<td>Ajout/Suppression de programmes du Panneau de configuration
+<p>Pour plus d'informations, consultez <a id="specloc" href="sag_adeconcepts_08.htm">Fonction Ajout/Suppression de programmes du Panneau de configuration</a>.</p></td>
+<td>Utilisé par les utilisateurs pour gérer les logiciels sur leurs propres ordinateurs</td>
+</tr>
+</table>
+
+<h2><a name="H2_52300669"></a>Attribution aux utilisateurs</h2>
+<p>Lorsque vous attribuez une application à un utilisateur, l'application est annoncée à l'utilisateur la prochaine fois qu'il ouvre une session sur une station de travail. L'annonce de l'application suit l'utilisateur quel que soit l'ordinateur physique sur lequel il travaille réellement. Cette application s'installe la première fois que l'utilisateur l'active sur l'ordinateur, soit en la sélectionnant dans le menu <b>Démarrer</b> soit en activant un document associé à l'application.</p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="appmgr_assignapp.htm">Pour attribuer une application</a>.</p>
+
+<h2><a name="H2_52301242"></a>Attribution aux ordinateurs
+</h2>
+<p>Lorsque vous attribuez une application à l'ordinateur, elle est annoncée et son installation intervient au moment le plus sûr (en général, lors du démarrage de l'ordinateur pour éviter tout conflit entre plusieurs processus).</p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="appmgr_assignapp.htm">Pour attribuer une application</a>.</p>
+
+<h2><a name="H2_52301528"></a>Publication aux utilisateurs</h2>
+<p>Lorsque vous publiez une application auprès d'utilisateurs, elle n'apparaît pas comme installée sur leurs ordinateurs. Aucun raccourci ne s'affiche sur le Bureau ou dans le menu <b>Démarrer</b> et aucune modification n'est apportée au Registre local de chaque ordinateur. Les applications publiées stockent les attributs de leurs annonces dans Active Directory. Des informations, telles que le nom de l'application et les associations de fichiers, sont exposées aux utilisateurs dans le conteneur Active Directory. L'utilisateur peut alors installer l'application à l'aide de l'utilitaire Ajout/Suppression de programmes du Panneau de configuration ou en cliquant sur un fichier associé à l'application (par exemple, un fichier .xls pour Microsoft Excel).</p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="appmgr_publish.htm">Pour publier une application</a>.</p>
+ 
+<h2><a name="H2_52302244"></a>Scripts d'attribution des applications</h2>
+
+<p>Les scripts d'attribution des applications constituent l'un des types de fichiers le plus souvent rencontrés dans Installation de logiciel. Pour chaque application publiée ou attribuée dans un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> spécifique, un script d'attribution d'application (fichier .aas) est généré et stocké dans l'objet Stratégie de groupe de ce domaine. Ces fichiers de script contiennent les informations d'annonce relatives à la configuration de l'application.</p>
+Pour plus d'informations, consultez <a id="specloc" href="ade_types.htm">Types de fichiers le plus souvent rencontrés dans Installation de logiciel</a>.
+
+<h2><a name="H2_52302643"></a>Active Directory</h2>
+<p>Active Directory est composé d'une collection hiérarchique de conteneurs et d'un <a class="glossaire" role="button" tabindex="0" title="Description des classes d&#x27;objets et des attributs stockés dans Active Directory. Pour chaque classe d&#x27;objets, le schéma définit les attributs d&#x27;une classe d&#x27;objets, les attributs supplémentaires qu&#x27;il peut utiliser et sa classe parente. &lt;p&gt;Le schéma Active Directory peut être mis à jour dynamiquement. Par exemple, une application peut étendre le schéma grâce à de nouveaux attributs et de nouvelles classes et utiliser ces extensions immédiatement. Les mises à jour du schéma peuvent être réalisées en créant ou en modifiant les objets schéma stockés dans Active Directory. Comme tous les objets de Active Directory, les objets schémas utilisent une liste de contrôle d&#x27;accès, afin que seuls les utilisateurs autorisés puissent modifier le schéma.&lt;/p&gt;">schema</a> extensible. Les conteneurs Active Directory incluent des sites, des domaines, des unités d'organisation, des utilisateurs, des ordinateurs et des imprimantes. Étant donné que le schéma définit les propriétés des objets Active Directory et qu'il peut être étendu pour définir de nouveaux objets Active Directory, vous pouvez l'utiliser pour stocker n'importe quel objet arbitraire.</p> 
+
+<p>La gestion des logiciels fournit des objets au schéma étendu dans Active Directory. Ces objets stockent les informations requises pour mapper divers paramètres de classe aux packages d'applications qui prennent en charge ces paramètres de classe.
+</p>
+
+<h2><a name="H2_52303390"></a>Affichage utilisateur du composant Installation de logiciel</h2>
+<p>Sur l'ordinateur de l'utilisateur, les composants système, notamment Winlogon, le shell, <a class="glossaire" role="button" tabindex="0" title="Moyen de transfert et de partage d&#x27;informations entre des applications en prenant des informations créées dans une application et en les collant dans un document créé dans une autre application, notamment une feuille de calcul ou un fichier de traitement de texte.">la liaison et l'incorporation d'objets (OLE, Object Linking and Embedding)</a>, le client <a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;accès principal pour Active Directory. Le protocole LDAP (Lightweight Directory Access Protocol) version 3 est défini par un ensemble de documents standard préliminaires dans IETF (Internet Engineering Task Force) RFC 2251.">LDAP (Lightweight Directory Access Protocol)</a> et le Registre local, affichent les informations relatives à l'Installation de logiciel pour l'utilisateur. Winlogon est l'agent chargé d'appliquer la stratégie d'installation de logiciel. Le shell et OLE sont compatibles avec Active Directory et communiquent avec Windows Installer pour effectuer les actions d'installation. Le client LDAP donne la possibilité d'effectuer des recherches et d'exécuter des requêtes dans Active Directory.</p>
+
+ <p>À l'aide de l'utilitaire Ajout/Suppression de programmes, un utilisateur peut rechercher et installer un logiciel à partir d'Active Directory dans un environnement géré ou à partir d'un support local (si l'environnement n'est pas géré ou à partir d'un support local dans un environnement géré si la stratégie l'y autorise).</p>
+
+<p>Cette section aborde les sujets suivants&nbsp;:</p>
+<ul>
+<li><a id="specloc" href="sag_adeconcepts_02.htm">Affichage administrateur du composant Installation de logiciel</a></li>
+<li><a id="specloc" href="sag_adeconcepts_08.htm">Fonction Ajout/Suppression de programmes du Panneau de configuration</a></li>
+<li><a id="specloc" href="ade_types.htm">Types de fichiers le plus souvent rencontrés dans Installation de logiciel</a></li>
+
+</ul>
+</body>
+</html>
+
+
+
+

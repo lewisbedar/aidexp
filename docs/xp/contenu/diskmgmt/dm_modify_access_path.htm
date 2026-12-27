@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer un lecteur monté</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_modify_access_path">Pour créer un lecteur monté</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur la partition ou le volume à installer, puis cliquez sur <b>Modifier la lettre de lecteur et les chemins d'accès</b>.</li>
+
+<li>Effectuez l'une des actions suivantes&nbsp;:</li>
+
+<ul>
+
+<li>Pour monter un volume, cliquez sur <b>Ajouter</b>. Cliquez sur <b>Monter dans le dossier NTFS vide suivant</b>, tapez le chemin d'accès d'un dossier vide dans un volume <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> ou cliquez sur <b>Parcourir</b> pour le sélectionner.</li>
+
+<li>Pour désinstaller un volume, cliquez dessus, puis sur <b>Supprimer</b>.</li>
+
+</ul>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Lorsque vous installez un lecteur local dans un dossier vide sur un volume NTFS, Gestion des disques attribue un chemin d'accès au lecteur au lieu d'une lettre de lecteur. Les chemins d'accès de lecteur sont disponibles uniquement pour les dossiers vides sur des volumes NTFS de base ou dynamiques.</li>
+
+<li>Si vous administrez un ordinateur local ou distant, vous pouvez parcourir les dossiers NTFS qu'il contient.</li>
+
+<li>Lorsque vous utilisez des <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs indépendants désignés sous le nom de noeuds, qui fonctionnent comme s&#x27;ils constituaient un système unique afin que les ressources et les applications critiques demeurent à la disposition des clients. Un cluster serveur est le type de cluster mis en oeuvre par le service de cluster.">clusters de serveurs</a>, veillez à créer des lecteurs montés uniques afin qu'ils n'entrent pas en conflit avec les lecteurs locaux existants sur les nœuds du <a class="glossaire" role="button" tabindex="0" title="Dans le stockage de données, le plus petit espace disque qui peut être alloué pour la sauvegarde d&#x27;un fichier. Tous les systèmes de fichiers utilisés par Windows organisent les disques durs en clusters, qui sont composés d&#x27;un ou plusieurs secteurs contigus. Plus la taille des clusters est petite, plus le stockage des informations s&#x27;avère efficace. Si aucune taille de cluster n&#x27;est spécifiée lors du formatage, Windows choisit une valeur par défaut en fonction de la taille du volume. Ces valeurs par défaut sont sélectionnées en vue de réduire l&#x27;espace perdu et la fragmentation du volume. Un cluster est également appelé une unité d&#x27;allocation. &lt;p&gt;Dans le cadre d&#x27;un réseau d&#x27;ordinateur, groupe d&#x27;ordinateurs indépendants qui fonctionnent ensemble afin de fournir un ensemble commun de services et de présenter l&#x27;image d&#x27;un système unique aux clients. L&#x27;utilisation d&#x27;un cluster améliore la disponibilité des services et l&#x27;adaptabilité ainsi que la gérabilité du système d&#x27;exploitation qui fournit ces services.&lt;/p&gt;">cluster</a>.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, ne créez pas de lecteurs montés entre les disques du périphérique de <a class="glossaire" role="button" tabindex="0" title="Stockage sur lequel un ou plusieurs disques connectés contient des données utilisées par des applications serveur qui s&#x27;exécutent sur le cluster ou par des applications de gestion de cluster. Chaque disque sur le stockage de cluster est la propriété d&#x27;un seul noeud du cluster. La propriété des disques se déplace d&#x27;un noeud à l&#x27;autre lorsque le groupe de disque bascule ou se déplace sur l&#x27;autre noeud.">stockage du cluster</a> (disques de cluster) et les disques locaux.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, ne créez pas de lecteurs montés à partir du disque du cluster qui contient la <a class="glossaire" role="button" tabindex="0" title="Ressource capable de quorum qui est sélectionnée pour gérer les données de configuration nécessaires à la récupération du cluster. Ces données contiennent des informations détaillées sur toutes les modifications qui ont été appliquées à la base de données de clusters. La ressource de quorum est généralement accessible aux autres ressources de cluster afin que tout noeud de cluster puisse accéder aux modifications les plus récentes de la base de données. Par défaut, il n&#x27;y a qu&#x27;une seule ressource de quorum par cluster.">ressource quorum</a> (le disque quorum). Vous pouvez toutefois créer un lecteur monté à partir d'un disque de cluster sur le disque quorum.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, les lecteurs montés à partir d'un disque de cluster sur un autre doivent appartenir au même groupe de ressource de cluster, et doivent être dépendants sur le disque racine.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>À partir du dossier/lecteur NTFS que vous voulez monter ailleurs, tapez&nbsp;:
+
+<p><b>diskpart</b>.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list volume</b></p>
+
+
+
+<p>Notez le numéro du volume simple que vous voulez monter ailleurs.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select volume</b> <i>n</i></p>
+
+
+
+<p>Sélectionnez le volume simple, <i>n</i>, que vous voulez monter ailleurs.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:</li>
+
+
+
+<p><nobr><b>assign</b> [<b>mount=</b><i>chemin</i>]</nobr></p>
+
+
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list volume</b></nobr></td>
+
+<td>Affiche la liste des volumes <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">de base</a> et <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">dynamiques</a> de tous les disques.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select volume</b></nobr></td>
+
+<td>Sélectionne le volume spécifié, où <i>n</i> indique le numéro du volume, et lui transfère le focus. Si aucun volume n'est spécifié, la commande <b>select</b> répertorie le volume qui possède actuellement le focus. Vous pouvez spécifier le volume par numéro, par lettre de lecteur ou par chemin de point de montage. Sur un disque de base, sélectionner un volume donne également le focus à la partition correspondante.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>assign</b></nobr></td>
+
+<td>Affecte une lettre de lecteur ou un point de montage au volume qui a le focus. Si aucune lettre de lecteur ou aucun point de montage n'est spécifié, la première lettre de lecteur disponible est affectée. Si la lettre de lecteur ou le point de montage est déjà utilisé, une erreur est générée.
+
+<p>À l'aide de la commande <b>assign</b>, vous pouvez changer la lettre de lecteur associée à un lecteur amovible.</p>
+
+
+
+<p>Vous ne pouvez pas affecter de lettres de lecteur aux volumes système, volumes d'amorçage ou aux volumes contenant le fichier d'échange. De plus, vous ne pouvez pas affecter de lettre de lecteur à une partition OEM (Original Equipment Manufacturer) ou à une partition GPT autre qu'une partition MSDATA de base.</p></td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>mount=</b><i>chemin</i></nobr></td>
+
+<td>Spécifie un dossier NTFS vide existant où le lecteur monté résidera.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Les chemins d'accès de lecteur sont disponibles uniquement pour les dossiers vides sur des volumes NTFS de base ou dynamiques.</li>
+
+<li>Pour modifier un chemin d'accès de lecteur, supprimez celui-ci puis créez-en un nouveau à partir du nouvel emplacement. Le chemin d'accès d'un lecteur ne peut pas être directement modifié.</li>
+
+<li>Lorsque vous utilisez des <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs indépendants désignés sous le nom de noeuds, qui fonctionnent comme s&#x27;ils constituaient un système unique afin que les ressources et les applications critiques demeurent à la disposition des clients. Un cluster serveur est le type de cluster mis en oeuvre par le service de cluster.">clusters de serveurs</a>, veillez à créer des lecteurs montés uniques afin qu'ils n'entrent pas en conflit avec les lecteurs locaux existants sur les nœuds du <a class="glossaire" role="button" tabindex="0" title="Dans le stockage de données, le plus petit espace disque qui peut être alloué pour la sauvegarde d&#x27;un fichier. Tous les systèmes de fichiers utilisés par Windows organisent les disques durs en clusters, qui sont composés d&#x27;un ou plusieurs secteurs contigus. Plus la taille des clusters est petite, plus le stockage des informations s&#x27;avère efficace. Si aucune taille de cluster n&#x27;est spécifiée lors du formatage, Windows choisit une valeur par défaut en fonction de la taille du volume. Ces valeurs par défaut sont sélectionnées en vue de réduire l&#x27;espace perdu et la fragmentation du volume. Un cluster est également appelé une unité d&#x27;allocation. &lt;p&gt;Dans le cadre d&#x27;un réseau d&#x27;ordinateur, groupe d&#x27;ordinateurs indépendants qui fonctionnent ensemble afin de fournir un ensemble commun de services et de présenter l&#x27;image d&#x27;un système unique aux clients. L&#x27;utilisation d&#x27;un cluster améliore la disponibilité des services et l&#x27;adaptabilité ainsi que la gérabilité du système d&#x27;exploitation qui fournit ces services.&lt;/p&gt;">cluster</a>.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, ne créez pas de lecteurs montés entre les disques du périphérique de <a class="glossaire" role="button" tabindex="0" title="Stockage sur lequel un ou plusieurs disques connectés contient des données utilisées par des applications serveur qui s&#x27;exécutent sur le cluster ou par des applications de gestion de cluster. Chaque disque sur le stockage de cluster est la propriété d&#x27;un seul noeud du cluster. La propriété des disques se déplace d&#x27;un noeud à l&#x27;autre lorsque le groupe de disque bascule ou se déplace sur l&#x27;autre noeud.">stockage du cluster</a> (disques de cluster) et les disques locaux.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, ne créez pas de lecteurs montés à partir du disque du cluster qui contient la <a class="glossaire" role="button" tabindex="0" title="Ressource capable de quorum qui est sélectionnée pour gérer les données de configuration nécessaires à la récupération du cluster. Ces données contiennent des informations détaillées sur toutes les modifications qui ont été appliquées à la base de données de clusters. La ressource de quorum est généralement accessible aux autres ressources de cluster afin que tout noeud de cluster puisse accéder aux modifications les plus récentes de la base de données. Par défaut, il n&#x27;y a qu&#x27;une seule ressource de quorum par cluster.">ressource quorum</a> (le disque quorum). Vous pouvez toutefois créer un lecteur monté à partir d'un disque de cluster sur le disque quorum.</li>
+
+<li>Lorsque vous utilisez des clusters de serveurs, les lecteurs montés à partir d'un disque de cluster sur un autre doivent appartenir au même groupe de ressource de cluster, et doivent être dépendants sur le disque racine.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+<li>Vous pouvez également créer un lecteur monté à l'aide de la commande <b>mountvol</b>. Pour plus d'informations sur <b>mountvol</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_drive_letter.htm">Affecter, modifier ou supprimer une lettre de lecteur</a></li><li><a href="dm_mounted_drives.htm">Utilisation de lecteurs montés NTFS</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li><li><a href="../ntcmds/mountvol.htm">Mountvol</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

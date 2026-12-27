@@ -1,0 +1,271 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: a (assemble)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: a (assemble)</h1>
+
+
+
+<p>Assemble les codes mnémoniques des 8086/8087/8088 directement dans la mémoire.  Utilisée sans paramètre, la sous-commande <b>a</b> commence l'assemblage où il s'était arrêté précédemment.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>a</b> [<i>adresse</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse </i></dt>
+
+
+
+	<dd>Indique l'emplacement où vous tapez les codes mnémoniques du langage d'assemblage. Utilisez des valeurs hexadécimales pour l'<i>adresse</i> et tapez chaque valeur sans le caractère <b>h</b> à droite.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un signe deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+    <li>Spécification des préfixes mnémoniques
+
+    
+
+<p>Spécifiez un préfixe mnémonique à gauche du code opération (opcode) auquel il se réfère. La sous-commande <b>a</b> crée un code machine exécutable à partir d'instructions en langage d'assemblage. Toutes les valeurs numériques sont en notation hexadécimale et vous devez les taper sous forme de suite de 1 à 4 caractères.</p>
+
+    </li>
+
+    <li>
+
+    Emploi de codes mnémoniques
+
+	<p>Les codes mnémoniques qui ignorent les segments sont <b>cs:</b>, <b>ds:</b>, <b>es:</b> et <b>ss:</b>. Celui du retour far est <b>retf</b>. Les codes mnémoniques de manipulation de chaîne doivent indiquer explicitement la taille de la chaîne. Utilisez, par exemple, <b>movsw<b></b></b> pour déplacer des chaînes de mots (16&nbsp;bits) et <b>movsb</b> pour déplacer des chaînes d'octets (8&nbsp;bits).</p>
+
+    </li>
+
+	<li>
+
+	Assemblage de sauts et d'appels
+
+	<p>
+
+L'assembleur assemble automatiquement les sauts ou les appels (court, near ou far) selon le déplacement en octets vers l'adresse de destination. 	Pour procéder à des sauts ou à des appels différents, vous pouvez utiliser un préfixe <b>near</b> ou <b>far</b>. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>-a0100:0500 <br> 0100:0500 jmp  502        ; saut court de 2 octets <br> 0100:0502 jmp  near 505   ; saut near de 3 octets <br> 0100:0505 jmp  far  50a   ; saut far de 5 octets </code></p>
+
+<p>
+
+Vous pouvez abréger le préfixe <b>near</b> sous la forme <b>ne</b>. </p>
+
+	</li>
+
+	<li>
+
+	Distinction des emplacements mémoire du type mot et du type octet
+
+	<p>
+
+Lorsqu'un opérande renvoie à un emplacement mémoire du type mot ou octet, vous devez spécifier le type des données au moyen du préfixe <b>word ptr</b> ou <b>byte ptr</b>, qu'il est possible d'abréger respectivement en <b>wo</b> et <b>by</b>. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>dec     wo [si] <br> neg     byte ptr [128] </code></p>
+
+	</li>
+
+	<li>
+
+	Spécification des opérandes
+
+	<p>
+
+Debug.exe utilise la convention courante qui veut qu'un opérande encadré par des crochets [ ] renvoie à un emplacement mémoire. C'est la seule façon dont Debug.exe peut distinguer un opérande immédiat d'un opérande représentant un emplacement mémoire. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>mov     ax,21     ; charge AX avec 21h <br> mov     ax,[21]   ; charge dans AX le contenu de <br> ; <br> ; l'emplacement mémoire 21h </code></p>
+
+	</li>
+
+	<li>
+
+	Emploi de pseudo-instructions
+
+	<p>
+
+Deux pseudo-instructions courantes sont disponibles avec la sous-commande <b>a</b>&nbsp;: le code opération <b>db</b>, qui assemble les valeurs d'octets directement dans la mémoire, et le code opération <b>dw</b>, qui assemble les mots directement en mémoire. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>db      1,2,3,4,&quot;VOICI UN EXEMPLE&quot; <br> db      VOICI DES GUILLEMETS&nbsp;: &quot;' <br> db      &quot;VOICI UNE APOSTROPHE&nbsp;: '&quot; <br> dw      1000,2000,3000,&quot;BACH&quot; </code></p>
+
+	</li>
+
+    <li>Entrée de données dans des octets spécifiques
+
+    
+
+<p>Pour plus d'informations sur l'entrée de données dans des octets spécifiques à l'aide de la sous-commande <b>e</b> (enter), consultez Rubriques connexes.</p>
+
+	</li>
+
+	<li>Désassemblage des octets
+
+    
+
+<p>Pour plus d'informations sur le désassemblage des octets à l'aide de la sous-commande <b>u</b> (unassemble), consultez Rubriques connexes.</p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+La sous-commande <b>a</b> prend en charge toutes les formes de commandes indirectes sur registres. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>add     bx,34[bp+2].[si-1] <br> pop     [bp+di] <br> push    [si] )</code></p>
+
+<p>
+
+La sous-commande <b>a</b> prend également en charge tous les synonymes des codes opération. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>loopz   100 <br> loope   100 <br> ja      200 <br> jnbe    200 </code></p>
+
+<p>
+
+Pour les codes opération du 8087, vous devez utiliser le préfixe <b>wait</b> ou <b>fwait</b>. Par exemple&nbsp;: </p>
+
+<p>
+
+<code>fwait fadd st,st(3)       ; cette ligne assemble <br> ; un préfixe fwait </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_e.htm">Debug : e (enter)</a></li><li><a href="debug_u.htm">Debug : u (unassemble)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

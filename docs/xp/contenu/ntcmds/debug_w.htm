@@ -1,0 +1,259 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: w (write)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Debug&nbsp;: w (write)</h1>
+
+
+
+<p>Écrit un fichier ou des secteurs spécifiques sur le disque. Utilisée sans paramètre, la sous-commande <b>w</b> démarre à CS:100.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>w</b> [<i>adresse</i>]</nobr></p>
+
+<p><nobr><b>w</b> [<i>adresse</i>] [<i>Lecteur</i>] [<i>premier_secteur</i>] [<i>nombre</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse</i></dt>
+
+
+
+	<dd>Spécifie le début de l'adresse mémoire du fichier ou de la partie du fichier que vous souhaitez écrire dans un fichier sur disque. </dd>
+
+
+
+	<dt><i>Lecteur</i></dt>
+
+
+
+	<dd>Désigne le lecteur qui contient le disque de destination. Cette valeur est numérique&nbsp;: 0 = A, 1 = B, 2 = C, etc.</dd>
+
+
+
+	<dt><i>premier_secteur</i></dt>
+
+	
+
+	<dd>Spécifie le numéro hexadécimal du premier secteur de destination de l'écriture.</dd>
+
+	
+
+	<dt><i>nombre</i></dt>
+
+	
+
+	<dd>Indique le nombre de secteurs de destination de l'écriture.</dd>
+
+	
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>Pour écrire le contenu du nombre d'octets spécifiés dans les registres BX:CX dans un fichier sur disque, utilisez la syntaxe suivante&nbsp;:
+
+<p><nobr><b>w</b> [<i>adresse</i>]</nobr></p></li>
+
+<li>Pour court-circuiter le système de fichiers et écrire directement dans des secteurs spécifiques, utilisez la syntaxe ci-dessous&nbsp;:
+
+<p><nobr><b>w</b> [<i>adresse</i>] [<i>Lecteur</i>] [<i>premier_secteur</i>] [<i>nombre</i>]</nobr></p></li>
+
+
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un signe deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+	<li>Spécification du nom du fichier sur disque. Vous devez spécifier le nom du fichier sur disque lorsque vous démarrez Debug.exe ou dans la sous-commande <b>n </b> (name) la plus récente. Ces deux méthodes mettent correctement en forme le nom de fichier d'un bloc de gestion de fichier à l'adresse CS:5C. 
+
+	</li>
+
+	<li>
+
+	Réinitialisation de BX:CX avant l'emploi de <b>w</b> sans paramètre
+
+	<p>
+
+Si vous utilisez la sous-commande <b>g</b> (go), <b>t</b> (trace), <b>p</b> (proceed) ou <b>r</b> (register), vous devez réinitialiser les registres BX:CX avant d'employer la sous-commande <b>w</b> sans paramètre. </p>
+
+	</li>
+
+	<li>
+
+	Écriture d'un fichier modifié sur disque
+
+	<p>
+
+Si vous modifiez le fichier sans changer le nom, la longueur ou l'adresse de début, Debug.exe peut écrire correctement le fichier à l'emplacement d'origine du disque. </p>
+
+	</li>
+
+	<li>
+
+	Écriture de fichiers .exe ou .hex
+
+	<p>
+
+Cette commande ne permet pas d'écrire un fichier .exe ou .hex. </p>
+
+<p class="warning">Avertissement</p> 
+
+<ul>
+
+<li>
+
+L'écriture de secteurs spécifiques est extrêmement délicate car elle court-circuite le gestionnaire de fichier <noloc>Windows&nbsp;XP</noloc>. La structure des fichiers du disque peut être endommagée par la frappe de valeurs erronées.
+
+</li>
+
+</ul>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur la spécification d'un fichier à l'aide de la sous-commande <b>n</b> (name), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur le chargement en mémoire du contenu d'un fichier ou de secteurs de fichier à l'aide de la sous-commande <b>l</b> (load), consultez Rubriques connexes.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour écrire le contenu de la mémoire, à partir de l'adresse CS:100, sur le disque placé dans le lecteur&nbsp;B et recueillir les données depuis le numéro de secteur logique du disque 37h jusqu'aux 2Bh secteurs, tapez&nbsp;: </p>
+
+<p>
+
+<b>wcs:100 1 37 2b </b></p>
+
+<p>
+
+Une fois l'opération d'écriture terminée, Debug.exe affiche à nouveau l'invite <b>debug</b>. </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Spécifier l'emplacement intranet du service de Mise à jour Microsoft</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Spécifier l'emplacement intranet du service de Mise à jour Microsoft</h1>
+<h2>Configuration requise : Windows Server 2003, XP SP1, 2000 SP3</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Windows Update\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie un serveur intranet qui héberge les mises à jour provenant des sites de Mise à jour Microsoft. Vous pouvez ensuite utiliser ce service de Mise à jour pour mettre à jour automatiquement les ordinateurs du réseau.</p><p>Ce paramètre vous permet de spécifier un serveur de votre réseau qui fonctionne comme un service de Mise à jour interne. Le client Mises à jour automatiques recherchera dans ce service toutes les mises à jour qui s'appliquent à votre réseau.</p><p>Pour utiliser ce paramètre, vous devez définir deux noms de serveurs : celui à partir duquel le client Mises à jour automatiques détecte et télécharge les mises à jour, et celui vers lequel les stations de travail mises à jour renvoient les statistiques. Vous pouvez aussi définir un seul serveur qui effectue les deux fonctions.</p><p>Si Activé est sélectionné, le client Mises à jour automatiques se connecte au service intranet de Mise à jour Microsoft spécifié, à la place du site Windows Update, recherche les mises à jour et les télécharge. Si vous activez ce paramètre, les utilisateurs au sein de votre organisation n'ont pas besoin de passer par un pare-feu pour obtenir les mises à jour, ce qui vous donne la possibilité de tester les mises à jour avant de les déployer.</p><p>Si Désactivé ou Non configuré est sélectionné et si le service Mises à jour automatiques n'est pas désactivé par une stratégie ou une préférence utilisateur, le client Mises à jour automatiques se connecte directement au site Windows Update sur Internet.</p><p>Remarque : si la stratégie Configuration du service Mises à jour automatiques est désactivée, cette stratégie est sans effet.
+</p>
+
+<h2>Fichier ADM&nbsp;: wuau.adm</h2>
+</body>
+</html>

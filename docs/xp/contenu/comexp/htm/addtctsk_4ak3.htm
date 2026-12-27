@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Manually Resolving Transactions</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_manually_resolving_transactions"></a>Résolution manuelle des transactions</h2>
+
+<p>Il peut occasionnellement s'avérer nécessaire de forcer la validation ou l'annulation d'une transaction afin de libérer des verrous et de rendre des ressources de bases de données disponibles pour les autres utilisateurs et applications du réseau.</p>
+
+<p><b>Pour résoudre manuellement les transactions</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, double-cliquez sur l'ordinateur pour lequel vous voulez afficher la liste de transactions.<br><br></li>
+
+	<li>Double-cliquez sur le dossier <b>Distributed Transaction Coordinator</b>, puis sur <b>Liste de transactions</b>.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur la transaction que vous voulez résoudre, pointez sur <b>Résoudre</b>, puis cliquez sur <b>Valider</b>, <b>Annuler</b> ou <b>Oublier</b>. </li>
+</ol>
+
+<p>Vous pouvez déterminer s'il convient de valider, d'annuler ou d'oublier une transaction en consultant les procédures ci-après.</p>
+
+<p><b>Résolution de l'état Incertaine</b></p>
+
+<p>L'état <b>Incertaine</b> indique que la transaction se trouve sur un DTC subordonné et que le DTC supérieur est inaccessible. </p>
+
+<p><b>Pour résoudre une transaction présentant l'état Incertaine</b>
+
+<ol>
+	<li>Utilisez la Liste de transactions pour localiser le parent immédiat de la transaction incertaine. Pour plus d'informations sur l'affichage des propriétés de transaction, consultez <a href="addtctsk_6vce.htm">Affichage des informations sur les transactions</a>.<br><br></li>
+
+	<li>Localisez le système DTC supérieur et utilisez la Liste de transactions sur ce système pour déterminer le résultat de la transaction incertaine, de la façon suivante&nbsp;:
+<ul type="disc">
+	<li>Si la transaction n'apparaît pas dans la page <b>Transactions</b>, elle a été annulée et vous pouvez annuler manuellement la transaction sur le système subordonné.<br><br></li>
+
+	<li>Si la transaction apparaît sur le système supérieur sous la forme <b>Impossible de notifier la validation</b>, elle a été validée et vous pouvez valider manuellement la transaction sur le système subordonné.<br><br></li>
+
+	<li>Si la transaction apparaît sur le système supérieur sous la forme <b>Impossible de notifier l'annulation</b>, elle a été annulée et vous pouvez annuler manuellement la transaction sur le système subordonné.<br><br></li>
+
+	<li>Si la transaction s'affiche sous la forme <b>Incertaine</b> sur le système supérieur, utilisez la page <b>Transactions</b> sur ce système pour localiser le supérieur immédiat suivant de la transaction. Continuez de suivre la transaction dans l'arborescence de validation jusqu'à ce que vous localisiez le système supérieur sur lequel la transaction n'est pas affichée (ce qui indique qu'elle a été annulée), présente l'état <b>Impossible de notifier l'annulation</b> (ce qui indique qu'elle a été annulée) ou présente l'état <b>Impossible de notifier la validation</b> (ce qui indique qu'elle a été validée). Si la transaction est annulée sur le système supérieur, forcez manuellement l'annulation de la transaction sur le subordonné immédiat de cet ordinateur. Si la transaction est validée sur le système supérieur, forcez manuellement la validation de la transaction sur le système subordonné.</li>
+</ul>
+</li>
+
+	<li>Lorsque vous avez manuellement validé ou annulé la transaction sur le système subordonné, forcez manuellement le supérieur immédiat à oublier la transaction.</li>
+</ol>
+
+<p><b>Résolution de l'état Impossible de notifier l'annulation</b></p>
+
+<p>L'état <b>Impossible de notifier l'annulation</b> indique que la transaction a été annulée, mais qu'un gestionnaire de transactions subordonné n'a pas été informé du résultat de la transaction. Vous pouvez résoudre manuellement la transaction de la façon suivante.</p>
+
+<p class="indent"><b>Attention</b>&nbsp;&nbsp;&nbsp;Vous ne devez pas oublier manuellement une transaction tant que tous les DTC subordonnés n'ont pas été informés du résultat de la transaction.</p>
+
+<p><b>Pour afficher une transaction présentant l'état Impossible de notifier l'annulation</b>
+
+<ol>
+	<li>Cliquez avec le bouton droit sur la transaction dont l'état est <b>Impossible de notifier l'annulation</b>. Cette opération permet d'afficher le DTC supérieur ainsi que les gestionnaires de transactions subordonnés de la transaction.<br><br></li>
+
+	<li>Une fois que vous avez localisé les gestionnaires de transactions subordonnés, forcez l'annulation de la transaction sur chacun des systèmes subordonnés. <br><br></li>
+
+	<li>Une fois que vous avez annulé manuellement la transaction sur tous les systèmes subordonnés, revenez au DTC qui affiche la transaction avec l'état <b>Impossible de notifier l'annulation</b>, puis forcez ce DTC à oublier la transaction.</li>
+</ol>
+
+<p><b>Résolution de l'état Impossible de notifier la validation</b></p>
+
+<p>L'état <b>Impossible de notifier la validation</b> indique que la transaction a été validée, mais que certains gestionnaires de transactions ou gestionnaires de ressources DTC subordonnés n'ont pas été informés du résultat de la transaction. Vous pouvez résoudre manuellement la transaction.</p>
+
+<p class="indent"><b>Attention</b>&nbsp;&nbsp;&nbsp;Vous ne devez pas oublier manuellement une transaction tant que tous les DTC subordonnés n'ont pas été informés du résultat de la transaction.</p>
+
+<p><b>Pour résoudre une transaction présentant l'état Impossible de notifier la validation</b>
+
+<ol>
+	<li>Cliquez avec le bouton droit sur la transaction dont l'état est <b>Impossible de notifier la validation</b>. Cette opération permet d'afficher les gestionnaires de transactions DTC supérieurs et subordonnés de la transaction.<br><br></li>
+
+	<li>Une fois que vous avez localisé les gestionnaires de transactions DTC subordonnés, forcez la validation de la transaction sur chacun des systèmes subordonnés. <br><br></li>
+
+	<li>Une fois que vous avez validé manuellement la transaction sur tous les systèmes subordonnés, revenez au DTC qui affiche la transaction avec l'état <b>Impossible de notifier la validation</b>, puis forcez ce DTC à oublier la transaction.</li>
+</ol>
+<br>
+</body>
+</html>

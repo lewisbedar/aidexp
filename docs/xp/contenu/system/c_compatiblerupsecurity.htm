@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Ne pas vérifier les utilisateurs propriétaires des dossiers Profils itinérants</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Ne pas vérifier les utilisateurs propriétaires des dossiers Profils itinérants</h1>
+<h2>Configuration requise : Au moins Microsoft Windows 2000 Service Pack 4, Microsoft Windows XP Professionnel Service Pack 1, ou la famille Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Ce paramètre désactive le paramètre par défaut le plus sécurisé pour le dossier des profils itinérants de l'utilisateur.</p><p>Une fois qu'un administrateur a configuré le profil itinérant d'un utilisateur, ce profil est créé lors de la prochaine connexion de l'utilisateur, à l'emplacement indiqué par l'administrateur.</p><p>Pour les systèmes d'exploitation Windows 2000 Professionnel antérieurs au SP4 et Windows XP antérieurs au SP1, les autorisations de fichiers par défaut pour le nouveau profil sont l'accès avec contrôle total pour l'utilisateur et aucun droit d'accès aux fichiers pour le groupe des administrateurs. Aucune vérification des autorisations appropriées n'est effectuée si le dossier des profils existe déjà. Pour la famille Windows Server 2003, Windows 2000 Professionnel SP4 et Windows XP SP1, le comportement par défaut consiste à vérifier les autorisations appropriées dans le dossier si le dossier des profils existe déjà et non pas à copier les fichiers depuis ou dans le dossier des profils itinérants si les autorisations ne sont pas correctes.</p><p>En configurant ce paramètre, vous pouvez modifier ce comportement.</p><p>Si vous activez ce paramètre, Windows ne vérifie pas les autorisations pour le dossier au cas où celui-ci existerait.</p><p>Si vous désactivez ou ne configurez pas ce paramètre ET que le dossier des profils itinérants existe ET que le groupe des utilisateurs ou des administrateurs n'est pas propriétaire du dossier, Windows NE copie PAS les fichiers depuis ou dans le dossier des profils itinérants. Un message d'erreur s'affiche à l'intention de l'utilisateur et une entrée est écrite dans le journal des événements. Le profil mis en cache de l'utilisateur est utilisé ou, à défaut, un profil temporaire est émis. </p><p>Remarque : pour être pris en compte, le paramètre doit être configuré sur l'ordinateur client et non pas sur le serveur, car c'est le client qui définit les autorisations de partage de fichiers pour le profil itinérant au moment de sa création.</p><p>Remarque : lorsque ce paramètre est activé, le comportement est totalement identique à celui dans Windows 2000 Professionnel antérieur au SP4 et Windows XP Professionnel
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

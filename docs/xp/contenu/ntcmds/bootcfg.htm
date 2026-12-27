@@ -1,0 +1,1094 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Bootcfg</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Bootcfg</h1>
+
+
+
+<p>Configure, interroge ou modifie les paramètres du fichier boot.ini.</p>
+
+
+
+<p>Cliquez sur une commande pour afficher la syntaxe correspondante&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">bootcfg addsw</a></p>
+
+
+
+<div class="expand">
+
+<p>Ajoute des options de chargement de système d'exploitation pour l'entrée spécifiée du système d'exploitation.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>bootcfg</b> <nobr><b>/addsw</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/mm</b> <i>RAMMaximale</i>]</nobr> <nobr>[<b>/bv</b>]</nobr> <nobr>[<b>/so</b>]</nobr> <nobr>[<b>/ng</b>]</nobr>  <nobr><b>/id</b> <i>NumLigneEntréeSE</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/mm</b> <i>RAMMaximale</i></dt>
+
+<dd>Ajoute l'option /maxmem à la valeur <i>NumLigneEntréeSE</i> spécifiée et définit la quantité maximale de RAM (mémoire vive) utilisable par le système d'exploitation.</dd>
+
+
+
+<dt><b>/bv</b></dt>
+
+<dd>Ajoute l'option /basevideo à la valeur <i>NumLigneEntréeSE</i> spécifiée et indique au système d'exploitation d'utiliser le mode VGA standard pour le pilote vidéo installé.</dd>
+
+
+
+<dt><b>/so</b></dt>
+
+<dd>Ajoute l'option /sos à la valeur <i>NumLigneEntréeSE</i> spécifiée et indique au système d'exploitation d'afficher les noms des pilotes de périphériques pendant leur chargement.</dd>
+
+
+
+<dt><b>/ng</b></dt>
+
+<dd>Ajoute l'option /noguiboot à la valeur <i>NumLigneEntréeSE</i> spécifiée et désactive la barre de progression Windows&nbsp;XP Professionnel qui s'affiche avant l'invite d'ouverture CTRL+ALT+SUPPR.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini auquel sont ajoutées les options de chargement du système d'exploitation. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /addsw</b>&nbsp;:</p>
+
+<p><b>bootcfg /addsw /mm 64 /id 2<br> bootcfg /addsw /so /id 3<br> bootcfg /addsw /so /ng /s srvmain /u hiropln /id 2<br> bootcfg /addsw /ng /id 2<br> bootcfg /addsw /mm 96 /ng /s srvmain /u maindom\hiropln /p p@ssW23 /id 2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg copy</a></p>
+
+
+
+<div class="expand">
+
+<p>Crée une copie de l'instance du système d'exploitation, pour laquelle des options peuvent être ajoutées.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/copy</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/d</b> <i>Description</i>]</nobr> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/d</b> <i>Description</i></dt>
+
+<dd>Spécifie la description de la nouvelle entrée du système d'exploitation.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini à copier. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /copy</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /copy /d &quot;\ABC Server\&quot; /id 1</nobr><br> <nobr>bootcfg /copy /s srvmain /u maindom\hiropln /p p@ssW23 /d &quot;Windows&nbsp;XP&quot; /id 2</nobr><br> <nobr>bootcfg /copy /u hiropln /p p@ssW23 /d &quot;AB Ver 1.001&quot; /id  2</nobr></b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg dbg1394</a></p>
+
+
+
+<div class="expand">
+
+<p>Configure le débogage de port 1394 pour l'entrée de système d'exploitation spécifiée.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/dbg1394</b> {<b>ON</b>|<b>OFF</b>|<b>EDIT</b>}</nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/ch</b> <i>canal</i>]</nobr> <nobr><b>/id</b> <i>NumLigneEntréeSE</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>ON</b>|<b>OFF</b>|<b>EDIT</b></dt>
+
+<dd>Spécifie la valeur du débogage de port 1394.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>ON</b></td>
+
+<td>Active la prise en charge du débogage à distance en ajoutant l'option /dbg1394 à la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>OFF</b></td>
+
+<td>Désactive la prise en charge du débogage à distance en supprimant l'option /dbg1394 de la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>EDIT</b></td>
+
+<td>Permet de modifier les paramètres de port et de débit en bauds par le biais des valeurs de canal associées à l'option /dbg1394 de la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><nobr><b>/ch</b> <i>canal</i></nobr></dt>
+
+<dd>Spécifie le canal à utiliser pour le débogage. Les valeurs admises sont les entiers compris entre 1 et 64. N'utilisez pas le paramètre <b>/ch</b> <i>canal</i> si vous désactivez le débogage de port 1394.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini auquel sont ajoutées les options de débogage de port 1394. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /dbg1394</b>&nbsp;:</p>
+
+<p><b>bootcfg /dbg1394 /id 2<br> bootcfg /dbg1394 on /ch 1 /id 3<br> bootcfg /dbg1394 edit /ch 8 /id 2<br> bootcfg /s srvmain /u maindom\hiropln /p p@ssW23 /dbg1394 off /id 2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg debug</a></p>
+
+
+
+<div class="expand">
+
+<p>Ajoute ou modifie les paramètres de débogage de l'entrée spécifiée du système d'exploitation.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/debug</b> {<b>ON</b>|<b>OFF</b>|<b>EDIT</b>}</nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/port</b> {<b>COM1</b>|<b>COM2</b>|<b>COM3</b>|<b>COM4</b>}]</nobr> <nobr>[<b>/baud</b> {<b>9600</b>|<b>19200</b>|<b>38400</b>|<b>57600</b>|<b>115200</b>}]</nobr> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>ON</b>|<b>OFF</b>|<b>EDIT</b></dt>
+
+<dd>Spécifie la valeur du débogage.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>ON</b></td>
+
+<td>Active la prise en charge du débogage à distance en ajoutant l'option /debug à la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>OFF</b></td>
+
+<td>Désactive la prise en charge du débogage à distance en supprimant l'option /debug de la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>EDIT</b></td>
+
+<td>Permet de modifier les paramètres de port et de débit en bauds par le biais des valeurs associées à l'option /debug de la valeur <i>NumLigneEntréeSE</i> spécifiée.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><nobr><b>/port</b> {<b>COM1</b>|<b>COM2</b>|<b>COM3</b>|<b>COM4</b>}</nobr></dt>
+
+<dd>Spécifie le port COM à utiliser pour le débogage. N'utilisez pas le paramètre <b>/port</b> si vous désactivez le débogage.</dd>
+
+
+
+<dt><nobr><b>/baud</b> {<b>9600</b>|<b>19200</b>|<b>38400</b>|<b>57600</b>|<b>115200</b>}</nobr></dt>
+
+<dd>Spécifie le débit en bauds à utiliser pour le débogage. N'utilisez pas le paramètre <b>/baud</b> si vous désactivez le débogage.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini auquel sont ajoutées les options de débogage. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Si le débogage de port 1394 est requis, utilisez la commande <b>bootcfg /dbg1394</b>.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /debug</b>&nbsp;:</p>
+
+<p><b>bootcfg /debug on /port com1 /id 2<br> bootcfg /debug edit /port com2 /baud 19200 /id 2<br> bootcfg /s srvmain /u maindom\hiropln /p p@ssW23 /debug off /id 2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg default</a></p>
+
+
+
+<div class="expand">
+
+<p>Spécifie l'entrée du système d'exploitation désignée comme entrée par défaut.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/default</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini à désigner comme valeur par défaut. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /default</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /default /id 2</nobr><br> <nobr>bootcfg /default /s srvmain /u maindom\hiropln /p p@ssW23 /id 2</nobr></b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">bootcfg delete</a></p>
+
+
+
+<div class="expand">
+
+<p>Supprime une entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/delete</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini à supprimer. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /delete</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /delete /id 1</nobr><br> <nobr>bootcfg /delete /s srvmain /u maindom\hiropln /p p@ssW23 /id 3</nobr></b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg ems</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet à l'utilisateur d'ajouter ou de modifier les paramètres de redirection de la console EMS vers un ordinateur distant. L'activation d'EMS ajoute une ligne «&nbsp;redirect=Port#&nbsp;» dans la section [boot loader] du fichier Boot.ini et une option /redirect dans la ligne d'entrée spécifiée du système d'exploitation. La fonctionnalité EMS n'est activée que sur les serveurs.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/ems</b> {<b>ON</b>|<b>OFF</b>|<b>EDIT</b>}</nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/port</b> {<b>COM1</b>|<b>COM2</b>|<b>COM3</b>|<b>COM4</b>|<b>BIOSSET</b>}]</nobr> <nobr>[<b>/baud</b> {<b>9600</b>|<b>19200</b>|<b>38400</b>|<b>57600</b>|<b>115200</b>}]</nobr> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>ON</b>|<b>OFF</b>|<b>EDIT</b></dt>
+
+<dd>Spécifie la valeur de la redirection EMS.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>ON</b></td>
+
+<td>Active la génération de données à distance pour la valeur <i>NumLigneEntréeSE</i> spécifiée. Ajoute une option /redirect à la valeur <i>NumLigneEntréeSE</i> spécifiée et un paramètre redirect=com<i>X</i> dans la section [boot loader]. La valeur de com<i>X</i> est définie par le paramètre <b>/port</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>OFF</b></td>
+
+<td>Désactive la génération de données vers un ordinateur distant. Supprime l'option /redirect de la valeur <i>NumLigneEntréeSE</i> spécifiée et le paramètre redirect=com<i>X</i> de la section [boot loader].</td>
+
+</tr>
+
+<tr>
+
+<td><b>EDIT</b></td>
+
+<td>Permet de modifier les paramètres de port par le biais du paramètre redirect=com<i>X</i> de la section [boot loader]. Le paramètre com<i>X</i> prend la valeur du paramètre <b>/port</b>.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><nobr><b>/port</b> {<b>COM1</b>|<b>COM2</b>|<b>COM3</b>|<b>COM4</b>|<b>BIOSSET</b>}</nobr></dt>
+
+<dd>Spécifie le port COM à utiliser pour la redirection. <b>BIOSSET</b> indique à EMS de déterminer à partir des paramètres BIOS le port à utiliser pour la redirection. N'utilisez pas le paramètre <b>/port</b> si vous désactivez la génération de donner à distance.</dd>
+
+
+
+<dt><nobr><b>/baud</b> {<b>9600</b>|<b>19200</b>|<b>38400</b>|<b>57600</b>|<b>115200</b>}</nobr></dt>
+
+<dd>Spécifie le débit en bauds à utiliser pour la redirection. N'utilisez pas le paramètre <b>/baud</b> si vous désactivez la génération de donner à distance.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation auquel l'option EMS est ajoutée dans la section [operating systems] du fichier Boot.ini. La première ligne après l'en-tête de section [operating systems] est&nbsp;1. Ce paramètre est requis si EMS a pour valeur <b>ON</b> ou <b>OFF</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Pour plus d'informations sur EMS (Emergency Management Services), consultez l'aide et le Support technique.
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /ems</b>&nbsp;:</p>
+
+<p><b>bootcfg /ems on /port com1 /baud 19200 /id 2<br> bootcfg /ems on /port biosset /id 3<br> bootcfg /s srvmain /ems off /id 2<br> bootcfg /ems edit /port com2 /baud 115200<br> bootcfg /s srvmain /u maindom\hiropln /p p@ssW23 /ems off /id 2</b></p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<p><a class="deplier" href="#">bootcfg query</a></p>
+
+
+
+<div class="expand">
+
+<p>Interroge et affiche les entrées des sections [boot loader] et [operating systems] du fichier Boot.ini.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/query</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le texte suivant est un exemple de code issu de la commande <b>bootcfg /query</b>&nbsp;:
+
+<pre><code>Paramètres du chargeur de démarrage
+
+--------------------
+
+timeout: 30
+
+default: multi(0)disk(0)rdisk(0)partition(1)\WINDOWS
+
+
+
+Entrées de démarrage
+
+------------
+
+Boot entry ID:   1
+
+Nom complet&nbsp;:   &quot;Microsoft Windows&nbsp;XP&nbsp;Professionnel&quot;
+
+Chemin&nbsp;:            multi(0)disk(0)rdisk(0)partition(1)\WINDOWS
+
+Options de chargement du système d'exploitation&nbsp;: /fastdetect /debug /debugport=com1:</code></pre></li>
+
+<li>La partie Boot Loader Settings du résultat de la commande <b>bootcfg query</b> affiche chaque entrée de la section [boot loader] du fichier Boot.ini.</li>
+
+<li>La partie Boot Entries du résultat de la commande <b>bootcfg query</b> affiche les informations suivantes pour chaque entrée du système d'exploitation de la section [operating systems] du fichier Boot.ini&nbsp;: Boot entry ID, Friendly Name, Path et OS Load Options.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /query</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /query</nobr><br> <nobr>bootcfg /query /s srvmain /u maindom\hiropln /p p@ssW23</nobr><br> <nobr>bootcfg /query /u hiropln /p p@ssW23</nobr></b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg raw</a></p>
+
+
+
+<div class="expand">
+
+<p>Ajoute sous la forme d'une chaîne les options de chargement de système d'exploitation à une entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr><b>/raw</b></nobr> <i>ChaîneOptionsChargementSE</i> <nobr>[<b>/id</b> <i>NumLigneEntréeSE</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><i>ChaîneOptionsChargementSE</i></dt>
+
+<dd>Spécifie les options de chargement de système d'exploitation à ajouter à l'entrée du système d'exploitation. Ces options de chargement remplacent toutes les options de chargement associées à l'entrée du système d'exploitation. Le paramètre <i>ChaîneOptionsChargementSE</i> ne fait l'objet d'aucune validation.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini à mettre à jour. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li><b>Bootcfg raw</b> permet d'ajouter du texte à la fin d'une entrée du système d'exploitation à la place des options existantes. Ce texte doit contenir des options de chargement du système d'exploitation valides, telles que /debug, /fastdetect, /nodebug, /baudrate, /crashdebug et /sos. Par exemple, la commande suivante ajoute «&nbsp;/debug /fastdetect&nbsp;» à la fin de la première entrée du système d'exploitation à la place de toutes les options précédentes&nbsp;:
+
+<p><b>bootcfg /raw &quot;/debug /fastdetect&quot; /id 1</b></p></li> 
+
+<li>Pour plus d'informations sur les options facultatives de chargement du système d'exploitation et sur la façon dont Windows utilise le fichier Boot.ini au cours du démarrage, consultez l'article Q170756, «&nbsp;Available Switch Options for Windows&nbsp;NT Boot.ini File&nbsp;» dans la <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=521" title="http://www.microsoft.com/" target="_blank" rel="noopener">Base de connaissances Microsoft</a>. <span class="printOnly">(http://www.microsoft.com/)</span>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /raw</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /raw &quot;/debug /sos&quot; /id 2</nobr><br> <nobr>bootcfg /raw /s srvmain /u maindom\hiropln /p p@ssW23 &quot;/crashdebug &quot; /id 2</nobr></b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg rmsw</a></p>
+
+
+
+<div class="expand">
+
+<p>Supprime des options de chargement de système d'exploitation pour l'entrée spécifiée du système d'exploitation.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>bootcfg</b> <nobr><b>/rmsw</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> <nobr>[<b>/mm</b>]</nobr> <nobr>[<b>/bv</b>]</nobr> <nobr>[<b>/so</b>]</nobr> <nobr>[<b>/ng</b>]</nobr>  <nobr><b>/id</b> <i>NumLigneEntréeSE</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/mm</b></dt>
+
+<dd>Supprime de la valeur <i>NumLigneEntréeSE</i> spécifiée l'option /maxmem et la valeur de mémoire maximale associée. L'option /maxmem spécifie la quantité maximale de RAM (mémoire vive) utilisable par le système d'exploitation.</dd>
+
+
+
+<dt><b>/bv</b></dt>
+
+<dd>Supprime l'option /basevideo de la valeur <i>NumLigneEntréeSE</i> spécifiée. L'option /basevideo indique au système d'exploitation d'utiliser le mode VGA standard pour le pilote vidéo installé.</dd>
+
+
+
+<dt><b>/so</b></dt>
+
+<dd>Supprime l'option /sos de la valeur <i>NumLigneEntréeSE</i> spécifiée. L'option /sos indique au système d'exploitation d'afficher les noms des pilotes de périphériques pendant leur chargement.</dd>
+
+
+
+<dt><b>/ng</b></dt>
+
+<dd>Supprime l'option /noguiboot de la valeur <i>NumLigneEntréeSE</i> spécifiée. L'option /noguiboot désactive la barre de progression Windows&nbsp;XP Professionnel qui s'affiche avant l'invite d'ouverture CTRL+ALT+SUPPR.</dd>
+
+
+
+<dt><b>/id</b> <i>NumLigneEntréeSE</i></dt>
+
+<dd>Spécifie le numéro de ligne d'entrée du système d'exploitation dans la section [operating systems] du fichier Boot.ini auquel dont sont supprimées les options de chargement du système d'exploitation. La première ligne après l'en-tête de section [operating systems] est&nbsp;1.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /rmsw</b>&nbsp;:</p>
+
+<p><b>bootcfg /rmsw /mm 64 /id 2<br> bootcfg /rmsw /so /id 3<br> bootcfg /rmsw /so /ng /s srvmain /u hiropln /id 2<br> bootcfg /rmsw /ng /id 2<br> bootcfg /rmsw /mm 96 /ng /s srvmain /u maindom\hiropln /p p@ssW23 /id 2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">bootcfg timeout</a></p>
+
+
+
+<div class="expand">
+
+<p>Modifie le délai de sélection du système d'exploitation.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bootcfg</b></nobr> <nobr><b>/timeout</b> <i>Délai</i></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>Mot_de_passe</i>]]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+
+
+<dt><i>Délai</i></dt>
+
+<dd> Spécifie le délai indiqué dans la section [boot loader]. Cette valeur représente le nombre de secondes dont dispose l'utilisateur pour sélectionner un système d'exploitation à partir de l'écran de chargement de démarrage avant que NTLDR ne charge le système d'exploitation par défaut. Si la valeur est 0, NTLDR démarre le système d'exploitation par défaut sans afficher l'écran de démarrage.</dd>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (n'utilisez pas de barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. Il s'agit par défaut des autorisations de l'utilisateur actuellement connecté sur l'ordinateur où est émise la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>Mot_de_passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent l'utilisation de la commande <b>bootcfg /timeout</b>&nbsp;:</p>
+
+<p><b><nobr>bootcfg /timeout 30</nobr><br> <nobr>bootcfg /s srvmain /u maindom\hiropln /p p@ssW23 /timeout 50</nobr></b></p>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+</body>
+
+</html>
+

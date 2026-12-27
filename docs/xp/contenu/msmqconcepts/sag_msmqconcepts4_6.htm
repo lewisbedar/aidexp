@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Administration des ordinateurs Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_52613224"></a>Administration des ordinateurs Message Queuing</h1>
+
+
+<p>Cette section décrit la configuration et la gestion des ordinateurs Message Queuing sur votre réseau. En règle générale, vous utilisez les composants logiciels enfichables Gestion de l'ordinateur et Utilisateurs et ordinateurs Active Directory pour effectuer les tâches d'administration au niveau de l'ordinateur.</p>
+
+<h2><a name="wr_workgroupconsiderations">Jonction à un domaine à partir d'un groupe de travail</a></h2>
+
+<p>Message Queuing peut être utilisé dans un environnement qui ne fait pas partie d'un domaine <noloc>Windows&nbsp;2000</noloc>, par exemple un ordinateur qui fait partie d'un groupe de travail <noloc>Windows&nbsp;XP</noloc>. Si Message Queuing est exécuté sur un ordinateur qui fait partie d'un groupe de travail, cet ordinateur peut ultérieurement se joindre à un domaine. Un ordinateur Message Queuing peut également faire partie d'un domaine, puis se joindre à un groupe de travail. Un tel ordinateur peut ensuite rejoindre le même domaine ou un nouveau domaine ultérieurement. Un ordinateur <noloc>Windows&nbsp;XP</noloc> exécutant Message Queuing peut rejoindre n'importe quel nouveau domaine <noloc>Windows&nbsp;2000</noloc>. Pour qu'un ordinateur <noloc>Windows&nbsp;XP</noloc> exécutant Message Queuing puisse rejoindre un nouveau domaine, un contrôleur de domaine doit être disponible dans son site. Il est également conseillé que le contrôleur de domaine soit configuré en tant que serveur de catalogue global. En outre, les ordinateurs Message Queuing ne peuvent se joindre qu'à des domaines <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations sur la jonction à un domaine à partir d'un groupe de travail, consultez&nbsp;<a id="specLoc" href="msmq_comp_join_domain.htm">Jonction d'un domaine à partir d'un groupe de travail</a>.</p>
+
+<p>Dans <noloc>Windows&nbsp;2000</noloc>, la fonctionnalité de service d'annuaire est configurée par l'utilisateur. Lorsqu'un serveur Message Queuing a été configuré avec la fonctionnalité de service d'annuaire, celle-ci est assurée dès que cet ordinateur est promu au rang de contrôleur de domaine.</p>
+
+<p>Pour plus d'informations sur les restrictions d'exploitation pour l'exécution de Message Queuing dans un environnement qui n'est pas un environnement de domaine, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_workgroupconsiderations">Mode de groupe de travail</a>.</p>
+
+<h2><a name="wr_Changingtheroutingserverusedbyindependentclients">Affectation de serveurs de routage en entrée et en sortie</a></h2>
+
+<p>Les serveurs Message Queuing, appelés serveurs de routage en entrée ou serveurs de routage en sortie, peuvent être utilisé pour router les messages sur un site. Chaque client indépendant (ou serveur Message Queuing sans le routage activé) peut être configuré pour utiliser jusqu'à trois serveurs de routage d'entrée et de sortie pour router les messages à sa place.</p>
+
+<p>Les serveurs de routage d'entrée et de sortie doivent être utilisés pour les clients mobiles qui sont déconnectés du réseau la plupart du temps ou connectés au réseau à l'aide d'un serveur d'accès distant.</p>
+
+<p>Le même serveur Message Queuing peut être utilisé comme serveur de routage en entrée et en sortie. Cependant, tous ces serveurs doivent être situés sur le site d'origine du client (le site sur lequel le client a été installé). Lorsqu'un client mobile est déplacé sur un autre site, ces serveurs de routage en entrée-en sortie ne sont pas utilisés pour le routage des messages tant que le client ne revient pas sur son site d'origine.</p>
+
+<p>Pour la redondance, il est recommandé de configurer les clients de manière à utiliser plus d'un serveur de routage d'entrée ou de sortie.</p>
+
+<p>Pour plus d'informations sur l'indication ou la modification des serveurs de routage en entrée ou en sortie qu'un client peut utiliser, consultez&nbsp;<a id="specLoc" href="msmq_comp_change_ind_client_rs.htm">Modifier les serveurs de routage en entrée ou en sortie</a>.</p>
+
+<h2><a name="wr_Addingorremovingacomputerfromasitelist">Ajout ou suppression de sites de la liste des sites où réside un serveur de routage</a></h2>
+
+<p>Dans la plupart des cas, Message Queuing détermine automatiquement les sites dans lesquels les serveurs résident. Message Queuing propose également des procédures d'ajout et de suppression manuelles de sites dans la liste des sites où un serveur Message Queuing avec routage activé, également appelé serveur de routage, réside. Tout serveur de routage qui réside dans un site spécifique peut être configuré en tant que serveur de routage d'entrée ou de sortie pour les ordinateurs résidants dans ce site. Les serveurs de routage de ce type peuvent également être configurés comme des portails de site dans les liens de routage vers ce site. Un serveur de routage peut résider dans plusieurs sites, et peut être configuré comme un serveur de routage d'entrée, un serveur de routage de sortie ou un portail de site, indépendamment de chaque site dans lequel il réside.</p>
+
+<p>Pour plus d'informations sur les procédures d'ajout de sites dans la liste des sites où un serveur Message Queuing avec routage activé réside, consultez <a id="specLoc" href="msmq_net_add_site.htm">Ajout de sites dans la liste de sites d'un serveur Message Queuing</a>.</p>
+
+<p>Pour plus d'informations sur les procédures de suppression de sites dans la liste des sites où un serveur Message Queuing avec routage activé réside, consultez <a id="specLoc" href="msmq_net_remove_site.htm">Suppression de sites dans la liste de sites d'un serveur Message Queuing</a>.</p>
+
+<h2><a name="wr_Movingindependentclientstoanewsite">Déplacement d'ordinateurs mobiles vers un nouveau site</a></h2>
+
+<p>Les ordinateurs <noloc>Windows&nbsp;XP</noloc> peuvent être déplacés vers d'autres sites <noloc>Windows&nbsp;2000</noloc>. Lorsque vous déplacez un ordinateur vers un nouveau site, Message Queuing détecte automatiquement les contrôleurs de domaine dans son nouveau site et les utilise pour les services d'information. Il met ensuite à jour le service d'annuaire avec le nouveau site dans lequel l'ordinateur réside. Une fois le nouveau site établi, tous les messages qui ont été envoyés à l'ordinateur alors qu'il était déconnecté sont automatiquement reroutés du site précédent vers le nouveau site. Dès que l'ordinateur se connecte au nouveau site, ses messages sont routés directement vers lui sur ce site. Si l'ordinateur est un serveur de routage Message Queuing, il recouvre automatiquement sa fonctionnalité dans le nouveau site.</p>
+
+<p>Un ordinateur <noloc>Windows&nbsp;XP</noloc> qui utilise un contrôleur de site MSMQ&nbsp;1.0 comme serveur d'information n'est pas capable de révéler automatiquement son nouveau site. Dans ce cas, vous pouvez fournir le nom du nouveau site soit avant de déconnecter l'ordinateur du réseau, soit après l'avoir reconnecté au réseau. Sélectionner un nouveau site permet à votre ordinateur de se connecter au serveur de contrôleurs le plus proche et d'optimiser ainsi l'accès à la base de données MQIS. Si vous spécifiez le nouveau site avant la déconnexion du réseau, les messages qui sont envoyés à l'ordinateur pendant qu'il est déconnecté sont routés directement vers le nouveau site alors que l'ordinateur est en route. Si le nouveau site de l'ordinateur n'est pas spécifié, Message Queuing essaiera d'utiliser un contrôleur de site de son ancien site. Tout message envoyé à cet ordinateur sera routé vers son ancien site. Cela s'applique uniquement aux clients Message Queuing indépendants et aux serveurs Message Queuing sans routage activé. Les serveurs Message Queuing avec routage activé (qui fournissent des services de routage aux clients) ne sont pas pris en charge dans un environnement de contrôleurs de site MSMQ&nbsp;1.0.</p>
+
+<p>Pour plus d'informations sur la spécification d'un nouveau site pour les ordinateurs mobiles, consultez&nbsp;<a id="specLoc" href="msmq_comp_mobile_client.htm">Spécifier un nouveau site pour les ordinateurs mobiles</a>.</p>
+
+<h2><a name="wr_msmqrasconnectivityservice">Utilisation de l'accès distant avec les clients</a></h2>
+
+<p>Les clients Message Queuing à connexion d'accès à distance peuvent se connecter à votre réseau via un ordinateur configuré comme un serveur d'accès distant.  Pour réduire les coûts d'appels longue distance et vous assurer que les clients distants sont toujours connectés au même site, il est conseillé de configurer un serveur d'accès distant pour chaque site. Bien qu'il soit possible de configurer des clients pour qu'ils se connectent à votre réseau par l'intermédiaire d'un serveur d'accès distant sur un site, cette configuration ne fournit pas les mêmes avantages.</p>
+
+<p>Un serveur d'accès distant doit être configuré avec une seule adresse IP. Si l'ordinateur est configuré avec plus d'une adresse IP, la reconnaissance automatique de site effectuée par certains clients peut échouer. Il en résulte que les clients qui se connectent à votre réseau à l'aide d'un accès distant peuvent subir des performances de messagerie de mauvaise qualité ou ne pas être en mesure d'envoyer ou de recevoir des messages.</p>
+
+<p>Lors de l'utilisation de l'accès distant pour les clients, il est conseillé de prendre les précautions suivantes&nbsp;:</p><ul><a name="UL_758334824"></a>
+<li>
+Les clients ne doivent pas être configurés pour utiliser le protocole NetBEUI lors de l'utilisation de l'accès distant. La configuration d'un client pour utiliser NetBEUI entraîne la résolution de nom du client en l'adresse IP du serveur, plutôt qu'en l'adresse IP de l'ordinateur client. La prise en charge du protocole NetBEUI est désactivée par défaut.
+</li>
+<li>
+Vous ne pouvez pas appeler à la suite deux sites différents sur une ligne d'accès à distance sans arrêter et redémarrer le service Message Queuing sur le client.
+</li>
+</ul>
+
+<p>Pour plus d'informations sur les serveurs d'accès distant, consultez «&nbsp;Accès à distance » dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<h2><a name="wr_Changingthesupportingserverforadependentclient"></a><a name="H2_758334856"></a>Modification du serveur de prise en charge pour un client dépendant</h2>
+
+<p>Les clients dépendants nécessitent un accès synchrone à un serveur Message Queuing, appelé un <i>serveur de prise en charge</i>. Tout <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> fonctionnant en mode de domaine avec au moins la fonctionnalité de client indépendant peut servir de serveur de prise en charge pour un client dépendant, préférablement dans le site local, mais aussi dans un site à proximité. Lorsque vous installez un client dépendant, vous indiquez son serveur de prise en charge. Vous pouvez également changer ultérieurement le serveur de prise en charge.</p>
+
+<p>Pour plus d'informations sur la modification d'un serveur de prise en charge pour un client dépendant, consultez&nbsp;<a id="specLoc" href="msmq_comp_change_supporting_server.htm">Modifier le serveur de prise en charge pour un client dépendant</a>.</p>
+
+<p>Pour plus d'informations sur l'affichage d'une liste des clients dépendants actuellement pris en charge par un serveur Message Queuing, consultez&nbsp;<a id="specLoc" href="msmq_comp_view_dep_client_list.htm">Affichage de la liste de clients dépendants pour un serveur</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+Si vous utilisez une version précédente d'un client dépendant exécutée sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et que vous souhaitez changer son serveur de prise en charge en serveur Message Queuing s'exécutant sur <noloc>Windows&nbsp;2000</noloc>, le Service Pack&nbsp;4 de <noloc>Windows</noloc>&nbsp;NT doit être installé sur le client dépendant ou la messagerie transactionnelle ne fonctionnera pas.
+    </li>
+</ul>
+
+<h2><a name="wr_Settingcomputerquotasformessages">Définition des quotas de l'ordinateur pour les messages</a></h2>
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, limite de la taille de stockage des messages sur un ordinateur, calculée d&#x27;après la taille totale des messages. Quand le quota d&#x27;un ordinateur est atteint, Message Queuing ne peut plus envoyer de message à cet ordinateur aussi longtemps qu&#x27;un ou plusieurs messages n&#x27;ont pas été supprimés des files d&#x27;attente. Message Queuing applique le quota de l&#x27;ordinateur avant d&#x27;appliquer le quota de la file d&#x27;attente sur un ordinateur.">quotas de l'ordinateur</a> indiquent la limite cumulée de tous les messages stockés dans toutes les files d'attente situées sur un ordinateur. Lorsque le quota d'un ordinateur est atteint, les messages ne peuvent plus être envoyés à l'ordinateur tant qu'un ou plusieurs messages n'ont pas été supprimés (lus) d'une file d'attente sur l'ordinateur.</p>
+
+<p>Les quotas de l'ordinateur sont définis pour les serveurs Message Queuing et les clients indépendants. Les quotas de l'ordinateur définis sur les serveurs Message Queuing qui prennent en charge des clients dépendants, s'appliquent à ce serveur et à tous ses clients dépendants.</p>
+
+<p>Pour des informations générales sur les quotas, consultez <a id="specLoc" href="sag_msmqconcepts1_8.htm#wr_queueandcomputerquotas">Quotas pour les messages</a>.</p>
+
+<p>Pour plus d'informations sur la définition du quota d'un ordinateur pour les messages normaux, consultez&nbsp;<a id="specLoc" href="msmq_mes_set_message_total.htm">Définir la taille du stockage des messages pour les ordinateurs</a>.</p>
+
+<p>Pour plus d'informations sur la définition du quota d'un ordinateur pour les messages journaux, consultez&nbsp;<a id="specLoc" href="msmq_comp_set_journal_total.htm">Définir la taille du stockage du journal pour les ordinateurs</a>.</p>
+
+
+<h2><a name="H2_52622678"></a>Stockage des fichiers de messages sur plusieurs disques</h2>
+
+<p>Les clients indépendants et les serveurs Message Queuing peuvent améliorer leurs performances de messagerie en stockant les différents fichiers utilisés pour implémenter la messagerie sur plusieurs disques physiques. Message Queuing peut utiliser jusqu'à trois disques différents pour implémenter les fonctions de message. Pour des performances de messagerie accrues sur les serveurs Message Queuing, placez les fichiers de messagerie (*.mq), les fichiers journaux de messages et les fichiers journaux des transactions sur des disques physiques séparés.</p>
+
+<p>Pour plus d'informations sur le nombre de disques à utiliser, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_numberofdisks">Nombre de disques</a>.</p>
+
+<p>Pour plus d'informations sur le stockage des fichiers de messages sur plusieurs disques, consultez&nbsp;<a id="specLoc" href="msmq_comp_set_multiple_disk_drives.htm">Stocker les messages sur plusieurs lecteurs de disque</a>.</p>
+
+<h2><a name="wr_settingdnsproperties">Configuration des paramètres DNS</a></h2>
+
+<p>Si vous fonctionnez dans un environnement qui nécessite la résolution de noms de domaines DNS, comme un environnement dans lequel des requêtes sont envoyées à Active Directory, alors les paramètres DNS (par exemple, les adresses de serveur DNS) doivent être configurés correctement sur chaque ordinateur pour que Message Queuing puisse résoudre les noms des ordinateurs.</p>
+
+<p>Vérifiez également que chaque ordinateur est défini à l'aide d'un nom complet DNS, sinon certaines opérations Message Queuing risquent d'échouer. Cette propriété est généralement définie de façon automatique par le service Connexion réseau, sur chaque ordinateur d'un domaine <noloc>Windows&nbsp;2000</noloc>. Pour vérifier cette propriété, ouvrez Utilisateurs et ordinateurs Active Directory. Dans l'arborescence de la console, cliquez avec le bouton droit sur l'objet ordinateur souhaité, cliquez sur <b>Propriétés</b>, puis dans la page <b>Général</b>, examinez le contenu de la zone <b>Nom DNS</b>.</p>
+
+<p>Pour plus d'informations sur la configuration des propriétés DNS pour Message Queuing, consultez&nbsp;<a id="specLoc" href="msmq_comp_set_dns.htm">Définir les propriétés DNS pour Message Queuing</a>.</p>
+
+<h2><a name="wr_checkingcomputerstatus">Test de la connectivité</a></h2>
+
+<p>Message Queuing dispose d'un test MQPing, qui possède quelques similarités avec la commande <b>ping</b> prise en charge par le protocole TCP/IP. Vous pouvez utiliser MQPing pour déterminer si le service Message Queuing est exécuté sur l'ordinateur que vous testez et si l'ordinateur est actuellement connecté au réseau. Lorsqu'un ordinateur exécutant Message Queuing reçoit une demande MQPing, il renvoie un message de réponse à une <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente crée par l&#x27;application émettrice et utilisée par l&#x27;application réceptrice pour répondre aux messages. Une application peut, par exemple, envoyer un message de réponse à une file d&#x27;attente de réponses chaque fois qu&#x27;elle reçoit un message.">file d'attente de réponse</a> sur l'ordinateur qui a envoyé la demande MQPing. Par conséquent, contrairement à la commande <b>ping</b>, MQPing ne teste pas la connectivité IP directe entre deux ordinateurs, mais vérifie que des messages peuvent être envoyés entre eux en prévoyant la possibilité de routage.</p>
+
+<p>Pour plus d'informations sur l'utilisation de MQPing, consultez&nbsp;<a id="specLoc" href="msmq_mon_mqping.htm">Tester la connectivité à l'aide de MQPing</a>.</p>
+
+</body>
+</html>
+

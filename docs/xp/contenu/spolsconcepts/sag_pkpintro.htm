@@ -1,0 +1,51 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Vue d'ensemble des stratégies de clé publique</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Vue d'ensemble des stratégies de clé publique</h1>
+
+<p>Vous pouvez utiliser les paramètres de stratégie de clé publique dans la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> pour&nbsp;:</p>
+<ul>
+    <li>
+<p>Faire en sorte que des ordinateurs soumettent automatiquement une demande de certificat à une Autorité de certification d'entreprise et installent le <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> fourni. Ceci sert à garantir que les ordinateurs disposent bien des certificats dont ils ont besoin pour effectuer des opérations de cryptage avec une clé publique au sein de votre organisation, par exemple pour la sécurité du protocole Internet (IPSec) ou pour l'authentification d'un client. Pour plus d'informations sur l'inscription automatique de certificats par des ordinateurs, consultez <a id="specLoc" href="sag_pkpuncerten.htm">Paramètres des demandes automatiques de certificat</a>.</p>
+    </li>
+    <li>
+<p>Créer et distribuer une <a class="glossaire" role="button" tabindex="0" title="Liste signée de certificats émis par des Autorités de certification racine qu&#x27;un administrateur estime dignes de confiance pour des rôles désignés, tels que l&#x27;authentification du client ou la messagerie électronique sécurisée.">liste de certificats de confiance (CTL)</a>. Une liste de certificats de confiance est une liste signée de certificats émanant d'une <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">Autorité de certification (CA)</a><a class="glossaire" role="button" tabindex="0" title="Autorité de certification située au sommet de la hiérarchie de certification. L&#x27;autorité de certification racine possède un certificat auto-signé. Egalement appelée autorité de certification racine.">racine</a> qui est considérée comme digne de confiance par un administrateur pour certains objectifs précis, comme l'authentification des clients ou le courrier électronique sécurisé. Par exemple, si vous voulez approuver les certificats d'une Autorité de certification pour IPSec, mais pas pour l'authentification des clients, vous pouvez mettre en œuvre cette relation de confiance avec une liste de certificats de confiance. Pour plus d'informations sur les listes de certificats de confiance, consultez <a id="specLoc" href="sag_pkpunctl.htm">Stratégie d'approbation d'entreprise</a>.</p></li>
+    <li>
+   <p> Établir des Autorités de certification racines de confiance communes. Vous pouvez utiliser ce paramètre de stratégie pour faire en sorte que des ordinateurs et des utilisateurs soient soumis à des Autorités de certification racines communes (en plus de celles qu'ils ont déjà approuvées individuellement). Il n'est pas nécessaire d'utiliser ce paramètre de stratégie pour des Autorités de certification dans un domaine, parce qu'elles sont déjà approuvées par tous les utilisateurs et tous les ordinateurs du domaine. Ce paramètre est principalement utilisé pour établir une approbation avec une Autorité de certification racine qui ne fait pas partie de votre organisation. Pour plus d'informations sur les Autorités de certification racines, consultez <a id="specLoc" href="sag_pkpuncertroot.htm">Stratégies pour établir l'approbation d'Autorités de certification racines</a>.</p>
+    </li>
+	<li>
+    Ajouter des agents de récupération des données cryptées et modifier les paramètres de stratégie de récupération des données cryptées. Pour plus d'informations sur ce paramètre de stratégie, consultez <a id="specLoc" href="../encrypt/encrypt_recovery_overview.htm">Restauration des données</a>. Pour une présentation générale du <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">Système de fichiers de cryptage (EFS)</a>, consultez <a id="specLoc" href="../encrypt/encrypt_overview.htm">Vue d'ensemble du Système de fichiers de cryptage</a>.
+    </li>
+</ul>
+Il ne vous est pas nécessaire d'utiliser ces paramètres de stratégie de clé publique dans la stratégie de groupe pour déployer une infrastructure de clé publique dans votre organisation. Cependant, ces paramètres vous donnent davantage de souplesse et de contrôle quand vous établissez une approbation avec des Autorités de certification, quand vous distribuez des certificats aux ordinateurs et quand vous déployez EFS sur un domaine.
+
+</body>
+</html>
+
+
+
+ 

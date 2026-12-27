@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Liste de recherche de suffixes DNS</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Liste de recherche de suffixes DNS</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Réseau\Client DNS\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine les suffixes DNS à attacher à un nom simple non qualifié avant de soumettre une demande DNS pour ce nom.</p><p>Un nom simple non qualifié ne contient pas de points, tel que exemple. Il est différent d'un nom de domaine pleinement qualifié, tel que exemple.microsoft.com..</p><p>Si ce paramètre est activé, lorsqu'un utilisateur soumet une demande pour un nom simple, tel que exemple, un client DNS local attache un suffixe, tel que microsoft.com, ce qui transformerait la demande en exemple.microsoft.com, avant d'envoyer la demande à un serveur DNS.</p><p>Si vous activez ce paramètre, vous pouvez spécifier les suffixes DNS à attacher avant de soumettre une demande pour un nom simple non qualifié. Les valeurs des suffixes DNS dans ce paramètre peuvent être définies en utilisant des chaînes séparées par des virgules, tel que microsoft.com,serverua.microsoft.com,office.microsoft.com. Un suffixe DNS est attaché pour chaque soumission d'une demande. Si une demande ne réussit pas, un nouveau suffixe DNS est ajouté à la place du suffixe en erreur et cette nouvelle demande est soumise. Les valeurs sont utilisées dans l'ordre dans lesquelles elles apparaissent dans la chaîne, en commençant par la valeur la plus à gauche et en continuant vers la droite.</p><p>Si vous activez ce paramètre, vous devez spécifier au moins un suffixe.</p><p>Si vous désactivez ce paramètre, le suffixe DNS principal et les suffixes DNS spécifiques à la connexion réseau sont ajoutés au demandes non qualifiées.</p><p>Si ce paramètre n'est pas configuré, il ne sera appliqué à aucun ordinateur et les ordinateurs utiliseront leur configuration locale.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

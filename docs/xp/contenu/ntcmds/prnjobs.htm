@@ -1,0 +1,323 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prnjobs.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prnjobs.vbs</h1>
+
+
+
+<p>Interrompt, reprend, annule et répertorie les travaux d'impression. Utilisée sans paramètres, <b>prnjobs.vbs</b> affiche l'aide de la ligne de commande correspondant à la commande <b>prnjobs.vbs</b>.</p>
+
+
+
+<p><a class="deplier" href="#">Pour interrompre un travail d'impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnjobs</b> <b>-z</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i> <b>-j</b> <i>NuméroTâche</i> <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-z</b> </dt>
+
+<dd>Requis. Spécifie que vous voulez interrompre un travail d'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant auquel la tâche d'impression interrompue a été envoyée. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante qui doit imprimer le travail d'impression que vous voulez interrompre.</dd>
+
+<dt><b>-j</b> <i>NuméroTâche</i></dt>
+
+<dd>Requis. Spécifie le numéro d'identification de la tâche d'impression que vous voulez interrompre.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur auquel la tâche d'impression que vous voulez interrompre a été envoyée, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Pour afficher la liste des travaux d'impression et leurs numéros d'identification, utilisez cette commande avec le paramètre <b>-l</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour interrompre une tâche d'impression dont l'identificateur est 27 et qui a été envoyée à l'ordinateur distant appelé ServeurHR en vue de son impression sur une imprimante couleur appelée ImprimanteCouleur, tapez&nbsp;:</p>
+
+<p><b>cscript prnjobs.vbs -z -s ServeurHR -p ImprimanteCouleur -j 27</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour reprendre un travail d'impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnjobs</b> <b>-m</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i> <b>-j</b> <i>NuméroTâche</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-m</b></dt>
+
+<dd>Requis. Spécifie que vous voulez reprendre une tâche d'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant auquel la tâche d'impression que vous voulez reprendre a été envoyée. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante qui doit imprimer le travail d'impression que vous voulez reprendre.</dd>
+
+<dt><b>-j</b> <i>NuméroTâche</i></dt>
+
+<dd>Requis. Spécifie le numéro d'identification du travail d'impression que vous voulez reprendre.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur auquel le travail d'impression que vous voulez reprendre a été envoyé, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Pour afficher une liste de travaux d'impression et leurs numéros d'identification, utilisez cette commande avec le paramètre <b>-l</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour annuler un travail d'impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnjobs</b> <b>-x</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i> <b>-j</b> <i>NuméroTâche</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-x</b></dt>
+
+<dd>Requis. Spécifie que vous voulez annuler une tâche d'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant auquel la tâche d'impression que vous voulez annuler a été envoyée. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante qui devrait imprimer le document que vous voulez annuler.</dd>
+
+<dt><b>-j</b> <i>NuméroTâche</i></dt>
+
+<dd>Requis. Spécifie le numéro d'identification de la tâche d'impression que vous voulez annuler.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur auquel la tâche d'impression que vous voulez annuler a été envoyée, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Pour afficher la liste des travaux d'impression et leurs numéros d'identification, utilisez cette commande avec le paramètre <b>-l</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour répertorier les travaux d'impression dans une file d'attente d'impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnjobs</b> <b>-l</b> [<b>-s</b> <i>OrdinateurDistant</i>] [<b>-p</b> <i>NomImprimante</i><wbr>] [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-l</b></dt>
+
+<dd>Requis. Spécifie que vous voulez répertorier tous les travaux d'impression d'une file d'attente d'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant qui héberge la file d'attente d'impression dont vous voulez répertorier les travaux d'impression. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Spécifie le nom de l'imprimante dont la file d'attente d'impression contient les travaux d'impression que vous voulez répertorier. Si vous ne spécifiez aucune imprimante, tous les travaux d'impression situés dans les files d'attente d'impression sont répertoriés.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur qui héberge la file d'attente d'impression dont vous voulez répertorier les travaux d'impression, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Pour afficher la liste des travaux d'impression et leurs numéros d'identification, utilisez cette commande avec le paramètre <b>-l</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour répertorier tous les travaux d'impression en cours dans la file d'attente de l'imprimante locale nommée ImprimanteCouleur_2, tapez&nbsp;:</p>
+
+<p><b>cscript prnjobs.vbs -l -p ImprimanteCouleur_2</b></p>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prncnfg.htm">Prncnfg.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prnmngr.htm">Prnmngr.vbs</a></li><li><a href="prnport.htm">Prnport.vbs</a></li><li><a href="prnqctl.htm">Prnqctl.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../wmic/wmi_overview.htm">Vue d&#x27;ensemble de WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Liste des attributions de sites aux zones</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Liste des attributions de sites aux zones</h1>
+<h2>Configuration requise : au moins Internet Explorer v6.0 dans Windows XP Service Pack 2</h2>
+<h2>Emplacement&nbsp;: Configuration utilisateur\Composants Windows\Internet Explorer\Panneau de configuration de Internet\Onglet Sécurité\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Ce paramètre de stratégie vous permet de gérer la liste des sites que vous souhaitez associer à une zone de sécurité particulière. Ces numéros de zones ont des paramètres de sécurité associés, qui s'appliquent à tous les sites de la zone.</p><p>Internet Explorer gère 4 zones de sécurité, numérotées de 1 à 4 et utilisées par ce paramètre de stratégie pour associer des sites aux zones. Ces zones sont les suivantes : (1) zone Intranet, (2) zone Sites approuvés, (3) zone Internet et (4) zone Sites sensibles. Les paramètres de sécurité peuvent être activés pour chaque zone à l'aide d'autres paramètres de stratégie, et leurs paramètres par défaut sont les suivants : zone Sites approuvés (modèle Bas), zone Intranet (modèle Moyennement bas), zone Internet (modèle Moyen) et zone Sites sensibles (modèle Élevé). (la zone Ordinateur local et son équivalent verrouillé disposent de paramètres de sécurité spécifiques afin d'aider à protéger votre ordinateur local.)</p><p>Si vous activez ce paramètre de stratégie, vous pouvez entrer une liste de sites et leurs numéros de zones associés. L'association d'un site à une zone vous garantit que les paramètres de sécurité de la zone spécifiée sont appliqués au site. Pour chaque entrée que vous ajoutez à la liste, entrez les informations suivantes :</p><p>Nom_de_valeur – Nom de l'hôte d'un site intranet, ou nom de domaine pleinement qualifié d'autres sites. Le Nom_de_valeur doit également comporter un protocole spécifique. Par exemple, si vous entrez http://www.contoso.fr comme nom de valeur, les autres protocoles ne seront pas affectés. Si vous entrez www.contoso.fr, tous les protocoles de ce site seront affectés, par exemple http, https, ftp, etc. Vous pouvez également entrer le site sous la forme d'une adresse IP (par exemple, 127.0.0.1) ou d'une plage d'adresses (par exemple, 127.0.0.1-10). Pour éviter tout conflit de stratégies, n'entrez pas de caractères après le nom du domaine, tels que des barres obliques ou des URL. Par exemple, les paramètres de stratégie pour www.contoso.fr et www.contoso.fr/mail seraient traités comme un seul et même paramètre de stratégie par Internet Explorer, ce qui créerait un conflit.</p><p>Valeur - Chiffre indiquant la zone à laquelle ce site doit être associé pour les paramètres de sécurité. Les zones Internet Explorer décrites ci-dessus ont une valeur numérique allant de 1 à 4.</p><p>Si vous désactivez ce paramètre de stratégie, cette liste est supprimée et aucune liaison sites-zones n'est autorisée.</p><p>Si ce paramètre de stratégie n'est pas configuré, les utilisateurs peuvent choisir leurs propres liaisons sites-zones.
+</p>
+
+<h2>Fichier ADM&nbsp;: inetres.adm</h2>
+</body>
+</html>

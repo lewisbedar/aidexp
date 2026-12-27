@@ -1,0 +1,117 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Importation et exportation de certificats</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="a_sag_CMimportExport">Importation et exportation de certificats</a></h1>
+<p>
+Le composant logiciel enfichable Certificats offre des outils d'administration pour exporter et importer des <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificats</a>, y compris leurs <a class="glossaire" role="button" tabindex="0" title="Chaîne d&#x27;approbation ininterrompue, composée de certificats émis par des autorités de certification fiables, entre un certificat particulier et l&#x27;autorité de certification source dans une hiérarchie de certification.">chemins d'accès de certification</a> et leurs <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clés privées</a>, le cas échéant. Vous pouvez exporter ou importer des certificats vers ou à partir des fichiers <a class="glossaire" role="button" tabindex="0" title="Personal Information Exchange Syntax Standard, développé et géré par RSA Data Security, Inc. Cette norme de syntaxe spécifie un format portable pour le stockage ou le transport des clés privées, des certificats et de divers secrets d&#x27;un utilisateur.">PKCS&nbsp;#12</a> ou <a class="glossaire" role="button" tabindex="0" title="Standard de syntaxe de message cryptographique. Il s&#x27;agit d&#x27;une syntaxe générale, développée et gérée par RSA Data Security, Inc., pour les données auxquelles la cryptographie peut être appliquée, notamment les signatures numériques et le cryptage. Fournit également une syntaxe pour la dissémination des certificats ou des listes de révocation de certificats.">PKCS&nbsp;#7</a> et des fichiers de certificats binaires codés X.509.</p>
+<h2><a name="H2_357958807">Importation d'un certificat</a></h2>
+
+<p>Vous pouvez importer un certificat&nbsp;:</p>
+
+<ul>
+<li>Pour installer un certificat que vous avez reçu dans un fichier envoyé par un autre utilisateur, un autre ordinateur ou une autre <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorité de certification</a>.</li>
+<li>Pour restaurer un certificat endommagé ou perdu dont vous avez conservé une copie de sauvegarde.</li>
+<li>Pour installer un certificat et la clé privée correspondante à partir d'un ordinateur que le détenteur du certificat a utilisé précédemment.</li>
+</ul>
+
+<p>
+Lorsque vous importez un certificat, vous copiez celui-ci à partir d'un fichier utilisant un format de stockage de certificat standard vers un <a class="glossaire" role="button" tabindex="0" title="En général, stockage permanent qui renferme les certificats, les listes de révocation de certificats et les listes de certificats de confiance.">magasin de certificats</a> de votre compte d'utilisateur ou de votre compte d'ordinateur.
+</p>
+<h2><a name="H2_357959654">Exportation d'un certificat</a></h2>
+
+<p>Vous pouvez exporter un certificat&nbsp;:</p>
+<ul>
+<li>Pour sauvegarder un certificat.</li>
+<li>Pour sauvegarder un certificat et la clé privée correspondante.</li>
+<li>Pour copier un certificat à utiliser sur un autre ordinateur.</li>
+<li>Pour supprimer un certificat et la clé privée correspondante de l'ordinateur actuel du détenteur du certificat afin de les installer sur un autre ordinateur.</li>
+</ul>
+<p>Lorsque vous exportez un certificat, vous copiez celui-ci à partir du magasin de certificats vers un fichier utilisant un format de stockage de certificat standard.</p>
+
+<h2><a name="H2_357960223">Formats de stockage de certificat standard</a></h2>
+<p>Vous pouvez importer et exporter les certificats dans les formats suivants&nbsp;:</p>
+<ul>
+<li><b>Échange d'informations personnelles (PKCS&nbsp;#12)</b>
+<p>
+Le format Échange d'informations personnelles (PFX, <i>Personal Information Exchange format</i>), également appelé PKCS&nbsp;#12, permet de transférer les certificats et les clés privées correspondantes d'un ordinateur à un autre ou d'un ordinateur à un média amovible.</p>
+<p>
+Le format PKCS (Public Key Cryptography Standard) #12 convient particulièrement au transport ou à la sauvegarde et à la restauration d'un certificat et de la clé privée correspondante. Il est utilisable entre les produits d'un même fournisseur ou de fournisseurs différents.</p>
+
+<p>Pour que vous puissiez utiliser le format PKCS&nbsp;#12, le <a class="glossaire" role="button" tabindex="0" title="Code qui exécute les services d&#x27;authentification, de codage et de cryptage auxquels les applications Windows accèdent par l&#x27;intermédiaire de CryptoAPI. Un fournisseur de services cryptographiques est chargé de créer les clés, de les détruire et de les utiliser pour diverses opérations cryptographiques. Chaque fournisseur de service cryptographique fournit une mise en oeuvre différente de CryptoAPI. Certains proposent des algorithmes cryptographiques plus puissants tandis que d&#x27;autres contiennent des composants matériels, notamment des cartes à puce.">cryptographic service provider (CSP)</a> doit reconnaître le certificat et les clés comme étant exportables. Lorsqu'un certificat a été émis par une autorité de certification <noloc>Windows&nbsp;2000</noloc>, la clé privée correspondante ne peut être exportée que si l'une des conditions suivantes est satisfaite&nbsp;:
+<ul>
+<li>
+Le certificat est destiné à un <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">système EFS (Encrypting File System)</a> ou à une récupération EFS.</li>
+<li>Le certificat a été demandé via la page Web Demande de certificat avancée de l'autorité de certification et la case à cocher <b>Marquer les clés comme étant exportables</b> était activée.</li>
+</ul>
+</p>
+<p>
+Étant donné qu'une clé privée peut être exposée à des parties indésirables lors de son exportation, le format PKCS&nbsp;#12 est le seul format pris en charge par <noloc>Windows&nbsp;XP</noloc> pour l'exportation d'un certificat et de la clé privée associée.</p></li>
+
+<li><b>Standard de syntaxe de message cryptographique (PKCS&nbsp;#7)</b>
+<p>
+Le format PKCS&nbsp;#7 permet de transférer un certificat et tous les autres certificats contenus dans son chemin d'accès de certification depuis un ordinateur vers un autre ordinateur ou vers un média amovible. Les fichiers PKCS&nbsp;#7 présentent généralement l'extension .p7b et sont compatibles avec la norme ITU-T&nbsp;X.509. <br><br> PKCS&nbsp;#7 permet l'association aux signatures d'attributs tels que des contre-signatures. Les attributs tels que l'heure de signature peuvent être authentifiés en même temps que le contenu du message. <br><br> Pour plus d'informations sur PKCS&nbsp;#7, consultez la page PKCS&nbsp;#7 sur le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=243" title="Lien vers le site Web RSA Labs" target="_blank" rel="noopener">site Web RSA Labs</a>.
+</p></li>
+
+<li><b>Binaire codé DER X.509</b>
+<p>
+Le codage DER (Distinguished Encoding Rules) pour ASN.1, défini dans la recommandation ITU-T&nbsp;X.509, est plus restrictif que le codage BER (Basic Encoding Rules) pour ASN.1, défini dans la recommandation ITU-T&nbsp;X.209, sur lequel il se fonde.  Les normes BER et DER fournissent toutes les deux une méthode indépendante de la plate-forme pour coder les objets (certificats, messages, etc.) en vue de leur transmission entre des périphériques et des applications.</p>
+
+<p>Pour coder un certificat, la plupart des applications utilisent DER parce qu'une partie du certificat (les informations de requête de certification de la requête de certification) doit être codée DER pour être signée.</p>
+
+<p>Ce format peut être utilisé par des autorités de certification installées sur des serveurs non équipés de <noloc>Windows&nbsp;2000</noloc> de sorte qu'il est pris en charge pour l'interopérabilité.  Les fichiers de certificats DER utilisent l'extension .cer.</p>
+
+<p>Pour plus d'informations, consultez le document «&nbsp;ITU-T Recommendation X.509, Information Technology&nbsp;&mdash; Open Systems Interconnection&nbsp;&mdash; The Directory: Authentication Framework&nbsp;» sur le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=221" title="Lien vers site web (ITU) International Telecommunication Union" target="_blank" rel="noopener">site Web ITU (International Telecommunication Union)</a>.</p>
+</li>
+
+<li><b>Crypté en Base64 X.509</b>
+<p>
+Cette méthode de codage a été développée pour être utilisée avec S/MIME (Secure/Multipurpose Internet Mail Extensions) qui est une méthode standard de transfert de pièces jointes binaires sur Internet. Base64 code les fichiers en format texte ASCII, ce qui diminue les risques d'altération lorsque les fichiers sont envoyés via des passerelles Internet, et S/MIME fournit des services de sécurité cryptographique pour les applications de messagerie électronique&nbsp;: non-répudiation de l'origine à l'aide de signatures numérique, confidentialité et sécurité des données grâce au cryptage, authentification et intégrité des messages.</p>
+
+<p>La spécification MIME (Multipurpose Internet Mail Extensions) (RFC&nbsp;1341 et suivantes) définit un mécanisme de codage d'informations binaires arbitraires en vue de leur transmission par courrier électronique.</p>
+
+<p>Comme tous les clients compatibles MIME peuvent décoder des fichiers Base64, ce format peut être utilisé par des autorités de certification ne se trouvant pas sur des serveurs <noloc>Windows&nbsp;2000</noloc>, de sorte qu'il est pris en charge pour l'interopérabilité.  Les fichiers de certificats Base64 utilisent l'extension .cer.</p>
+
+<p>Pour plus d'informations, consultez «&nbsp;RFC&nbsp;2633 S/MIME Version&nbsp;3 Message Specification, 1999&nbsp;» sur <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=226" title="Lien vers site web (IETF) The Internet Engineering Task Force" target="_blank" rel="noopener">le site Web IETF (Internet Engineering Task Force)</a> et «&nbsp;A Layman's Guide to a Subset of ASN.1, BER and DER&nbsp;», une note technique de <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=222" title="Lien vers A Layman&#x27;s Guide to a Subset of ASN.1, BER and DER" target="_blank" rel="noopener">RSA Laboratories</a>.</p>
+</li>
+
+</ul>
+<h2>Choix d'un format d'exportation</h2>
+
+<p>Si vous exportez des certificats en vue de les importer sur un ordinateur exécutant Windows, le format PKCS&nbsp;#7 est la meilleure solution, essentiellement parce qu'il préserve la chaîne des autorités de certification (chemin d'accès de certification) de tous les certificats qui comprennent des contre-signatures associées aux signatures.</p>
+
+<p>Si vous exportez des certificats en vue de les importer sur un ordinateur exécutant un autre système d'exploitation, il est possible que le format PKCS&nbsp;#7 soit pris en charge.  Dans le cas contraire, les formats Binaire codé DER et Crypté en Base64 sont fournis pour assurer l'interopérabilité.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_cmprocsimport.htm">Pour importer un certificat</a>, <a id="specLoc" href="sag_cmprocsexport.htm">Pour exporter un certificat</a>, <a id="specLoc" href="sag_cmprocsexportpriv.htm">Pour exporter un certificat avec la clé privée</a> et <a id="specLoc" href="sag_cmprocsviewserstore.htm">To view the certificates in a PKCS&nbsp;#7 file</a>.
+</p>
+
+<p><noloc><span class="reuse" id="para5">XOX</span></noloc></p>
+
+</body>
+</html>
+
+
+
+
+ 

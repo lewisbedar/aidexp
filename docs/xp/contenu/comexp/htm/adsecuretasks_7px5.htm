@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring an Account for Delegation Using Active Directory</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h3><a name="_comad_configuring_an_account_for_delegation_using_active_directory"></a>Configuration d'un compte pour la délégation avec Active Directory</h3>
+
+<p>Dans la mesure où l'emprunt d'identité du niveau Délégué est une fonctionnalité très puissante, comportant des risques potentiels de sécurité, le comportement de délégation est contrôlé administrativement par le biais du service Active Directory. Lorsqu'une application cliente accorde à un serveur l'autorisation de procéder à un emprunt d'identité de niveau Délégué, les deux conditions suivantes doivent être remplies pour que cela fonctionne&nbsp;:
+
+<ul type="disc">
+	<li>L'application serveur doit être exécutée sous une identité marquée comme étant «&nbsp;Approuvé pour la délégation&nbsp;» dans Active Directory.<br><br></li>
+
+	<li>L'application cliente doit être exécutée sous une identité qui ne porte pas le marquage «&nbsp;Le compte est sensible et ne peut pas être délégué&nbsp;» dans Active Directory. </li>
+</ul>
+
+<p><b>Pour définir un compte d'utilisateur afin qu'il utilise la délégation</b>
+
+<ol>
+	<li>Sur le serveur que vous avez désigné comme contrôleur de domaine, cliquez sur l'outil d'administration <b>Utilisateurs et ordinateurs Active Directory</b>.<br><br></li>
+
+	<li>Sous votre domaine, cliquez sur le dossier <b>Utilisateurs</b>.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le compte d'utilisateur que vous autorisez à utiliser la délégation, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>Compte</b>.<br><br></li>
+
+	<li>Pour autoriser le compte à s'exécuter sous l'identité d'un serveur pouvant utiliser l'emprunt d'identité de niveau Délégué, sous <b>Options de compte</b>, activez la case à cocher <b>Le compte est approuvé pour la délégation</b>.<br><br></li>
+
+	<li>Pour autoriser le compte à s'exécuter sous l'identité d'un client pouvant utiliser l'emprunt d'identité de niveau Délégué, sous <b>Options de compte</b>, désactivez la case à cocher <b>Le compte est sensible et ne peut pas être délégué</b>.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Les nouveaux paramètres du compte d'utilisateur sont pris en compte à la prochaine mise à jour du schéma Active Directory (qui intervient généralement dans les 5&nbsp;minutes en l'absence de problèmes réseau).</p>
+
+<p>Si le processus serveur est exécuté sous un compte d'utilisateur, le compte principal est celui de l'ordinateur dans Active Directory. Dans ce cas, le compte d'ordinateur doit être défini pour utiliser la délégation. </p>
+
+<p><b>Pour définir un compte d'ordinateur afin qu'il utilise la délégation</b>
+
+<ol>
+	<li>Sur le serveur que vous avez désigné comme contrôleur de domaine, cliquez sur l'outil d'administration <b>Utilisateurs et ordinateurs Active Directory</b>.<br><br></li>
+
+	<li>Sous votre domaine, cliquez sur le dossier <b>Ordinateurs</b>.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le compte d'ordinateur que vous autorisez à utiliser la délégation, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Sous l'onglet <b>Général</b>, activez la case à cocher <b>Approuver l'ordinateur pour la délégation</b>.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Les nouveaux paramètres du compte d'ordinateur sont pris en compte à la prochaine mise à jour du schéma Active Directory (qui intervient généralement dans les 5&nbsp;minutes en l'absence de problèmes réseau).</p>
+
+<p>Pour plus d'informations sur l'activation de la délégation dans Active Directory, consultez l'aide associée à l'outil d'administration Utilisateurs et ordinateurs Active Directory.</p>
+
+<p>Pour obtenir des instructions pas à pas sur le paramétrage du niveau d'emprunt d'identité des applications serveur COM+, consultez <a href="adsecuretasks_0q3j.htm">Paramétrage d'un niveau d'emprunt d'identité dans COM+</a>.</p>
+<br>
+</body>
+</html>

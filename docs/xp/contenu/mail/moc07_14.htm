@@ -1,0 +1,76 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Comparaison entre les formats de fichiers journaux</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo7_tranlogformatcomparison"></a>Comparaison entre les formats de fichiers journaux</h3>
+<p>
+Les exemples suivants indiquent, pour chacun des quatre formats, le mode d'enregistrement et d'affichage des donn&eacute;es des transactions relatives aux messages utilis&eacute;. Les entr&eacute;es de journal pour les transmissions SMTP comportent g&eacute;n&eacute;ralement plusieurs enregistrements. Un seul enregistrement est affich&eacute; pour chaque format, de telle sorte que vous puissiez observer les diff&eacute;rences entre les formats.</p>
+<p>
+</p>
+<p>
+Marieb de Nwtraders.com envoie un message &eacute;lectronique &agrave; un coll&egrave;gue chez Microsoft le 18 ao&ucirc;t 1997 vers 13:17.</p>
+<h3>Format de fichier journal Microsoft&nbsp;IIS</h3>
+<pre>10.456.789.1, Nwtraders.com, 8/18/97, 13:17:37, SMTPSVC1, MAIL01, 10.200.200.1, 90, 42, 0, 250, 0, MAIL FROM, -, FROM:&lt;marieb@Nwtraders.com&gt;,</pre>
+<h3>Format de fichier journal commun du NCSA</h3>
+<pre>10.456.789.1 - Nwtraders.com [18/Aug/1997:13:17:37 - 0800] &quot;MAIL FROM -? FROM: marieb HTTP/1.0 250 0</pre>
+<h3>Format de fichier journal &eacute;tendu W3C</h3>
+<p>
+L'exemple suivant contient uniquement les &eacute;l&eacute;ments par d&eacute;faut&nbsp;: vous pouvez en ajouter d'autres.</p>
+<pre>13:17:37 10.456.789.1 MAIL FROM - 250 </pre>
+<h3>Fichier journal ODBC</h3>
+<p>
+La base de donn&eacute;es contient les enregistrements suivants&nbsp;:
+<ul>
+<li>
+Adresse IP du client</li>
+<li>
+Nom de domaine du client</li>
+<li>
+Date et heure de connexion</li>
+<li>
+Service IIS</li>
+<li>
+Nom de l'ordinateur serveur</li>
+<li>
+Adresse IP du serveur</li>
+<li>
+Temps de traitement en millisecondes</li>
+<li>
+Octets re&ccedil;us par le serveur</li>
+<li>
+Octets envoy&eacute;s par le serveur</li>
+<li>
+Code r&eacute;ponse du protocole SMTP</li>
+<li>
+&Eacute;tat ou code d'erreur Win32</li>
+<li>
+Commande du protocole SMTP</li>
+<li>
+Destinataire</li>
+<li>
+Param&egrave;tres</li>
+</ul></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

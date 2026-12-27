@@ -1,0 +1,171 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Méthodes conseillées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1>Méthodes conseillées</h1>
+
+
+
+<ul>
+
+
+
+<li><b>Définition de catégories d'application pour votre organisation.</b><br> L'utilisation de catégories facilite la recherche d'applications dans Ajout/Suppression de programmes (Panneau de configuration). Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour spécifier les catégories pour les applications à gérer</a>.</li>
+
+
+
+
+
+<li>
+
+<b>Les transformations sont appliquées lors du déploiement.</b><br> Les transformations, ou fichiers .mst, sont des personnalisations appliquées aux packages d'installation Windows Installer. Elles sont appliquées lors de l'affectation ou de la publication, et non à l'installation. D'un point de vue pratique, cela signifie que vous devez vous assurer que l'onglet <b>Modifications</b>, dans la boîte de dialogue des propriétés du lot, est configuré comme vous le voulez avant de cliquer sur <b>OK</b>. Si vous négligez cette étape et déployez un lot transformé de manière incorrect, vous devrez supprimer le logiciel et le redéployer ou le mettre à niveau en utilisant une version correctement transformée. Pour connaître les procédures à suivre, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Supprimer une application prise en charge</a> et <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Mettre à niveau une application prise en charge</a>.</li>
+
+
+
+<li><b>Attribution ou publication d'un lot une fois seulement par objet Stratégie de groupe.</b><br> Un lot Windows Installer doit être attribué ou publié une fois seulement dans un même objet Stratégie de groupe. Par exemple, vous pouvez attribuer Microsoft Office aux ordinateurs auxquels un objet Stratégie de groupe a été affecté, et ne pas le publier ou l'attribuer aux utilisateurs affectés par l'objet.</li>
+
+
+
+<li><b>Avantages des outils de création.</b> <br>Les développeurs familiers avec les fichiers, les entrées de Registre et les autres conditions nécessaires au bon fonctionnement d'une application peuvent créer des lots Windows Installer natifs à l'aide d'outils disponibles auprès de divers distributeurs de logiciels.</li>
+
+
+
+<li><b>Reconditionnement de logiciels existants.</b> <br>Vous pouvez utiliser les outils disponibles dans le commerce pour créer des lots Windows Installer pour des logiciels ne comportant pas de fichiers .msi créés en mode natif. Ceux-ci comparent l'état d'un ordinateur avant et après l'installation. Pour des résultats optimaux, effectuez une nouvelle installation.
+
+</li>
+
+<li><b>Utilisation de SMS (System Management Server) et du système de fichiers distribués (DFS).</b> <br>Microsoft Systems Management Server et le Système de fichiers distribués (DFS, <i>Distributed File System</i>) Windows sont utiles dans le cadre de la gestion des points de distribution des logiciels, à savoir les partages réseau à partir desquels les utilisateurs installent leur logiciel géré. </li>
+
+
+
+<li><b>Attribution ou publication à un niveau élevé dans la hiérarchie Active Directory.</b> <br>Exploitez la fonctionnalité d'héritage pour diffuser l'application au sein de l'organisation. Utilisez les descripteurs de sécurité, ou entrées de contrôle d'accès (ACE, access control entry), sur l'objet Stratégie de groupe afin de mieux contrôler les destinataires du logiciel. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation des groupes de sécurité pour filtrer la stratégie de groupe</a>.
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+   Les <b>utilisateurs authentifiés</b> doivent disposer des entrées de contrôle d'accès (ACE, access control entry) <b>Lire</b> et <b>Appliquer la stratégie de groupe</b> pour pouvoir procéder à l'installation à partir du point de distribution du logiciel (SDP).
+
+    </li>
+
+    <li>
+
+    Les <b>administrateurs</b> doivent disposer de l'entrée de contrôle d'accès <b>Contrôle total</b> pour gérer le logiciel.
+
+    </li>
+
+    
+
+</ul>
+
+</li>
+
+
+
+<li><b>Utilisation des propriétés d'installation de logiciels pour un contrôle étendu.</b> <br>Dans la console Stratégie de groupe, cliquez avec le bouton droit sur <b>Installation de logiciels</b>, puis cliquez sur <b>Propriétés</b> dans le menu contextuel.
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch"><i>Nom de la stratégie applicable</i></li>
+
+
+
+			<li class="branch">Configuration de l'ordinateur (ou Configuration de l'utilisateur)</li> 
+
+
+
+			<li class="branch">Paramètres de logiciel</li> 
+
+	        <li class="branch">Installation de logiciel</li> 
+
+
+
+		</ul>
+
+	</div>
+
+
+
+	</li><p>Cette procédure simplifie l'administration de l'attribution ou de la publication d'un grand nombre de packages d'installation grâce à la définition de propriétés similaires dans un seul objet Stratégie de groupe &mdash; par exemple, lorsque l'ensemble du logiciel est publié, à partir d'un seul point de distribution de logiciels.</p>
+
+
+
+<li><b>Utilisation des propriétés du package d'installation Windows Installer pour affiner le contrôle.</b> <br>Placez-vous dans le noeud Installation de logiciels, comme décrit précédemment, puis cliquez avec le bouton droit sur le package d'installation dans le volet Détails, puis cliquez sur <b>Propriétés</b>. Utilisez cette procédure pour attribuer ou publier un package d'installation unique. 
+
+	</li>
+
+
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 

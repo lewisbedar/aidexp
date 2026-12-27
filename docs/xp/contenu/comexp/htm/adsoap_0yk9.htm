@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>COM+ SOAP Service Security Considerations</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_web_services_security"></a>Questions de sécurité relatives au service SOAP COM+</h1>
+
+<p>Si vous utilisez&nbsp;.NET Framework version&nbsp;1.1, le service Web XML que vous avez créé à l'aide du service SOAP COM+ applique tous les paramètres de sécurité basée sur les rôles de l'application COM+ correspondante. Ces paramètres vous permettent de crypter les communications entre le client et le serveur ainsi que d'exiger l'authentification basée sur les certificats des identités des clients. Pour plus d'informations sur les paramètres de sécurité basée sur les rôles COM+, consultez <a href="adsecureconcepts_27eh.htm">Administration de la sécurité de l'application</a>.</p>
+
+<p>En désactivant l'authentification de paquets et la sécurité basée sur les rôles pour votre application COM+, vous pouvez permettre un accès anonyme au service Web XML correspondant à partir de tous les clients disposant d'un accès réseau à votre ordinateur.</p>
+
+<p>Si vous activez l'authentification de paquets et la sécurité basée sur les rôles pour votre application COM+, le service Web XML correspondant n'est accessible qu'aux clients COM+ autorisés. En mode sécurisé, l'accès anonyme est désactivé et le fichier WSDL n'est pas publié. Lorsqu'un service Web XML est créé en mode sécurisé, il est impossible de le faire passer à un mode non sécurisé.</p>
+
+<p>Par défaut, les communications SOAP non cryptées sont reçues sur le port HTTP (80) et les communications SOAP cryptées sont reçues sur le port HTTPS (443). Pour qu'un client puisse accéder à un service Web XML, tout pare-feu entre le client et le serveur doit être configuré pour permettre aux paquets SYN TCP d'atteindre le port de serveur adéquat. Inversement, un administrateur de pare-feu peut fermer ces ports pour limiter l'accès aux services Web XML.</p>
+
+<p>Pour obtenir des instructions détaillées sur la configuration de paramètres spécifiques de sécurité des services Web XML, consultez <a href="adsoap_90s3.htm">Sécurisation des services Web XML</a>.</p>
+<br>
+</body>
+</html>

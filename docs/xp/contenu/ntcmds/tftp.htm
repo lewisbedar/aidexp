@@ -1,0 +1,194 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tftp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Tftp</h1>
+
+
+
+<p>Permet le transfert de fichiers depuis et vers un ordinateur distant, qui en général fonctionne sous UNIX et exécute le service ou le démon TFTP (Trivial File Transfer Protocol). Utilisée sans paramètres, la commande <b>tftp</b> permet d'afficher l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tftp</b> [<b>-i</b>] [<i>Hôte</i>] [{<b>get</b> | <b>put</b>}] [<i>Source</i>] [<i>Destination</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-i</b></dt>
+
+
+
+	<dd>Spécifie le mode de transfert d'images binaires (aussi appelé mode octet). En mode image binaire, le fichier est transféré par unité de un octet. Ce mode sert à transférer les fichiers binaires. Si le paramètre <b>-i</b> est omis, le fichier est transmis en mode ASCII. Il s'agit du mode de transfert par défaut. Ce mode convertit les caractères EOL dans le format qui est approprié pour l'ordinateur spécifié. Ce mode sert à transférer les fichiers texte. Lorsque le transfert de fichier est correct, le taux de transfert est affiché.</dd>
+
+
+
+	<dt><i>Hôte</i></dt>
+
+
+
+	<dd>Spécifie l'ordinateur local ou distant.</dd>
+
+	
+
+	<dt><b>put</b></dt>
+
+
+
+	<dd>Effectue le transfert entre la <i>Destination</i> (ordinateur local) et la <i>Source</i> (ordinateur distant). Le protocole TFTP ne gérant pas l'authentification des utilisateurs, l'utilisateur doit être connecté sur l'ordinateur distant et les fichiers accessibles en écriture sur l'ordinateur distant.</dd>
+
+	
+
+	<dt><b>get</b></dt>
+
+
+
+	<dd>Effectue le transfert entre la <i>Destination</i> (ordinateur distant) et la <i>Source</i> (ordinateur local).</dd>
+
+	
+
+	<dt><i>Source</i></dt>
+
+
+
+	<dd>Spécifie le fichier à transférer.</dd>
+
+	
+
+	<dt><i>Destination</i></dt>
+
+
+
+	<dd>Spécifie l'emplacement où transférer le fichier.  Si le paramètre <i>Destination</i> est omis, il est supposé posséder le même nom que le paramètre <i>Source</i>.</dd>
+
+		
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation du paramètre <b>get</b>
+
+	<p>Spécifiez <b>put</b> si vous transférez le fichier <i>FichierDeux</i> de l'ordinateur local vers le fichier <i>FichierUn</i> de l'ordinateur distant. Spécifiez <b>get</b> si vous transférez le fichier <i>FichierDeux</i> de l'ordinateur distant vers le fichier <i>FichierUn</i> de l'ordinateur distant.</p>
+
+    </li>
+
+    <li>
+
+<noloc>Windows&nbsp;XP</noloc> ou Windows&nbsp;2000 ne fournissent pas un service de serveur TFTP pour une utilisation générale. Windows&nbsp;2000 contient un service de serveur TFTP uniquement pour fournir les fonctionnalités d'amorçage aux ordinateurs clients <noloc>Windows&nbsp;XP</noloc> et Windows&nbsp;2000. 
+
+    </li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+    </ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour transférer le fichier Utilisateurs.txt de l'ordinateur local dans le fichier Utilisateurs19.txt de l'ordinateur distant nommé vax1, tapez&nbsp;:</p>
+
+<p><b>tftp vax1 put utilisateurs.txt utilisateurs19.txt</b></p>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de volumes simples</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+ 
+
+<h1><a name="sag_diskconcepts_sqdn"></a>Utilisation de volumes simples</h1>
+
+
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">volume simple</a> est une portion de disque physique qui fonctionne comme une unité physique séparée. Les volumes simples sont l'équivalent de stockage dynamique des partitions principales de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> ou antérieur. Lorsque vous possédez un disque dynamique unique, ce sont les seuls types de volumes que vous pouvez créer.</p>
+
+
+
+<h2><a name="sag_diskconcepts_vqpw"></a>Création et extension de volumes simples</h2>
+
+
+
+<p>Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes simples ne peuvent contenir de partitions ou de lecteurs logiques, et ne sont pas accessibles aux systèmes d'exploitation <noloc><nobr>MS-DOS</nobr></noloc> ou <noloc>Windows</noloc> autres que <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Vous devez créer des partitions au lieu de volumes dynamiques si votre ordinateur exécute également <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> ou une version antérieure, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc> ou <noloc><nobr>MS-DOS</nobr></noloc>.</p>
+
+
+
+<p>Vous pouvez augmenter la taille d'un volume simple existant en étendant le volume sur un espace non alloué sur le même disque ou sur un disque différent. Pour étendre un volume simple, celui-ci doit être non formaté ou formaté avec la version de <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> utilisée dans <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Dans <noloc><span class="reuse" id="pro">XOX</span></noloc>, les volumes simples peuvent être étendus sauf s'il s'agit de partitions système, de partitions d'amorçage ou de volumes simples qui étaient au départ des partitions sur des disques de base convertis en disques dynamiques à l'aide de <noloc>Windows&nbsp;2000</noloc>. En étendant le volume simple sur le même disque, le volume reste un volume simple que vous pouvez mettre en miroir.</p>
+
+
+
+<p>Vous pouvez également étendre un volume simple aux régions d'autres disques dynamiques sur le même ordinateur. Lorsque vous étendez un volume simple à un ou plusieurs disques, il devient un <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué d&#x27;espace disque réparti sur plusieurs disques physiques. Vous pouvez augmenter la taille d&#x27;un volume fractionné en l&#x27;étendant sur des disques dynamiques supplémentaires. Vous pouvez créer des volumes fractionnés uniquement sur des disques dynamiques. Les volumes fractionnés ne sont pas tolérants aux pannes et ne peuvent pas être mis en miroir.">volume fractionné</a>. Une fois qu'un volume fractionné est étendu, il n'est plus possible d'en supprimer une partie sans en supprimer la totalité. Les volumes fractionnés ne peuvent pas être en miroir ou agrégés par bande.</p>
+
+
+
+<p>Pour connaître les procédures de création et d'extension des volumes simples, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gérer les volumes simples</a>.</p>
+
+
+
+<h2><a name="sag_diskconcepts_urre"></a>Affectation de lettres de lecteurs</h2>
+
+
+
+<p>Vous pouvez créer plus de 26&nbsp;volumes avec Windows, mais vous ne pouvez pas affecter plus de 26&nbsp;lettres de lecteur pour accéder à ces volumes. Les lettres de lecteur A et B sont réservés aux lecteurs de disquettes, mais vous pouvez affecter ces lettres aux lecteurs amovibles si votre ordinateur ne possède pas de lecteur de disquettes. Les lecteurs de disque dur reçoivent les lettres C à Z, tandis que les lecteurs réseau mappés reçoivent les lettres dans l'ordre inverse (Z à B).</p>
+
+
+
+<p>Windows autorise l'attribution statique des lettres de lecteur. Cela signifie que les lettres de lecteur sont affectées définitivement à un disque dur et à un volume spécifiques. Quand un nouveau disque dur est ajouté à un système déjà configuré, l'opération n'affecte pas les lettres de lecteur assignées de manière statique.</p>
+
+
+
+<p>Un soin particulier doit être apporté à l'attribution des lettres de lecteur, car de nombreux programmes <noloc><nobr>MS-DOS</nobr></noloc> et <noloc>Windows</noloc> font référence à une lettre de lecteur spécifique. La variable d'environnement <i>chemin</i> comprend des lettres de lecteur spécifiques, associées à des noms de programme.</p>
+
+
+
+<p>Les volumes créés après l'utilisation de la 26è lettre de lecteur ne sont accessibles qu'à l'aide de points de montage de volume, comme le décrit la rubrique <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation de lecteurs montés NTFS</a>.</p>
+
+
+
+<h2><a name="sag_diskconcepts_mbij"></a>Formatage et création de nom de volumes</h2>
+
+
+
+<p>Avant de pouvoir stocker des fichiers et des répertoires sur les volumes que vous avez créés, vous devez d'abord formater chaque volume à utiliser avec le système de fichiers de votre choix. À ce stade, vous pouvez également attribuer des noms de volume évocateurs.</p>
+
+
+
+<p>Si un volume utilise le formatage NTFS, vous pouvez activer la compression des données. Avant de pouvoir formater un volume, vous devez lui affecter une lettre de lecteur ou un point de montage, si nécessaire.</p>
+
+
+
+<p>Pour formater un volume, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour formater un volume dynamique</a>.</p>
+
+
+
+<h2><a name="sag_diskconcepts_ayqt"></a>Suppression de volumes</h2>
+
+
+
+<p>Avant de supprimer des volumes, assurez-vous que les informations qu'ils contiennent sont correctement sauvegardées sur un autre support de stockage, ou que ces informations ne vous sont plus utiles. <noloc><span class="reuse" id="pro">XOX</span></noloc> ne vous permet de pas de supprimer le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a> ou le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 

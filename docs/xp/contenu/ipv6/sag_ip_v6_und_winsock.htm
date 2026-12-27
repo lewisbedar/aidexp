@@ -1,0 +1,80 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Prise en charge de Windows Sockets</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_IP_v6_und_winsock">Prise en charge de Windows Sockets</a></h1>
+
+<p>Les modifications apportées aux fonctions Windows Sockets existantes pour IPv6 sont décrites dans le document RFC&nbsp;2553, «&nbsp;Basic Socket Interface Extensions for IPv6&nbsp;». Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> prend en charge le document RFC&nbsp;2553, aux exceptions près suivantes&nbsp;: </p>
+
+<ul>
+<li>
+Les fichiers d'en-tête répertoriés dans le document RFC ne s'appliquent pas à <noloc>Windows&nbsp;XP</noloc>. Les fichiers d'en-tête <noloc>Windows&nbsp;XP</noloc> sont Winsock2.h et Ws2tcpip.h.
+</li>
+<li>
+La structure de socket <noloc>Windows&nbsp;XP</noloc> ne comprend pas le membre <b>sa_len</b>. Par conséquent, la section&nbsp;3.3 s'applique, mais pas la section&nbsp;3.4. 
+</li>
+<li>
+Le mappage IPv4 des adresses décrit dans la section&nbsp;3.7 n'est pas pris en charge. 
+</li>
+<li>
+Les fonctions d'identification d'interface décrites dans la section&nbsp;4 ne sont pas prises en charge. 
+</li>
+<li>
+Les sections&nbsp;6.1 à 6.3 et 6.6 ne sont pas prises en charge car l'IETF (Internet Engineering Task Force) est en train de les rendre caduques. 
+</li>
+</ul>
+
+<h2>Outils de développement d'applications IPv6</h2>
+
+<p>Le développement d'applications IPv6 Winsock requiert les éléments suivants&nbsp;:</p>
+
+<ul>
+<li>
+Kit de développement Platform SDK de Microsoft (janvier&nbsp;2000 ou version ultérieure)
+</li>
+<li>
+Microsoft Visual C++ 6.0
+</li>
+<li>
+Protocole IPv6 pour <noloc>Windows&nbsp;XP</noloc>
+</li>
+</ul>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+
+
+
+

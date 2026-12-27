@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Analyse de l'activité du disque</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_esvr"></a>Analyse de l'activité du disque</h1>
+
+<p>
+
+Les statistiques d'utilisation des disques vous aident à équilibrer la charge de travail des serveurs réseau. Le Moniteur système fournit des <i>compteurs de disque physique</i> pour la résolution des problèmes, pour la planification des capacités et pour mesurer l'activité sur un volume physique.</p>
+
+<p>
+
+Vous devez analyser au minimum les compteurs suivants&nbsp;:</p>
+
+<ul>
+
+<li>Disque physique\ Lectures disque/s et Écritures disque/s</li>
+
+<li>Disque physique\Longueur de file d'attente du disque actuel</li>
+
+<li>Disque physique\% Temps du disque</li>
+
+<li>Disque logique\%&nbsp;Espace libre</li>
+
+</ul>
+
+<p>
+
+Lors du test des performances du disque, enregistrez les données de performances dans le journal sur un autre disque ou sur un autre ordinateur, afin qu'elles n'interfèrent pas avec le disque que vous testez.</p>
+
+<p>
+
+Vous pouvez observer d'autres compteurs, notamment Disque physique\Moy. disque s/transfert, Moy. disque octets/transfert et Octets disque/s.</p>
+
+
+
+<p>Le Le compteur Moy. disque s/transfert reflète le temps nécessaire à un disque pour satisfaire des demandes. Une valeur élevée peut indiquer que le contrôleur de disque tente continuellement de relancer le disque à la suite d'échecs. Ces échecs augmentent le temps de transfert moyen du disque. Pour la plupart des disques, des temps moyens de transfert élevés correspondent à des valeurs supérieures à&nbsp;0,3&nbsp;seconde. </p>
+
+<p>
+
+Vous pouvez aussi contrôler la valeur du compteur Moy. disque, octets/transfert. Une valeur supérieure à 20&nbsp;Ko indique que, dans l'ensemble, le lecteur de disque s'exécute correctement. En revanche, des valeurs faibles sont obtenues si une application accède à un disque de manière inefficace. Par exemple, les applications qui accèdent à un disque de manière aléatoire, augmentent leurs temps Disque s/transfert car les transferts aléatoires demandent un temps de recherche plus long. </p>
+
+<p>Octets disque/s vous donne le taux de débit de votre système de disque.</p>
+
+<p>
+
+Étant donné que les compteurs de disque peuvent légèrement augmenter le temps d'accès au disque, <noloc>Windows&nbsp;XP</noloc> ne les active pas automatiquement au démarrage du système.</p>
+
+
+
+<h2><a name="sag_mpmonperf_zimw"></a>Détermination de l'équilibre de la charge de travail</h2>
+
+<p>
+
+Pour équilibrer les charges sur les serveurs réseau, vous devez connaître le niveau d'activité des lecteurs de disque des serveurs. Utilisez le compteur Disque physique\% Temps du disque, qui indique la durée en pourcentage pendant laquelle un lecteur est actif. Si la valeur de %&nbsp;Temps du disque est élevée (supérieure à 90 pour cent), vérifiez le compteur Disque physique\Longueur de la file d'attente du disque actuel pour voir combien de demandes systèmes sont en attente d'accès au disque.  Le nombre de demandes d'E/S en attente doit rester inférieur à&nbsp;1,5 à 2&nbsp;fois le nombre de piles qui composent le disque physique.</p>
+
+
+
+<p>La plupart des disques ont une pile, bien que les disques RAID&nbsp;(Redundant Array of Inexpensive Disks) en aient généralement davantage. Un périphérique matériel RAID apparaît sous la forme d'un disque physique dans le Moniteur système, tandis que des périphériques RAID créés au moyen d'un logiciel apparaissent sous la forme de plusieurs lecteurs (instances). Vous pouvez soit analyser les compteurs Disque physique pour chaque lecteur de disque (autre que RAID), soit utiliser l'instance&nbsp;_Total pour analyser les données des lecteurs pour tous les ordinateurs.</p>
+
+<p>
+
+Utilisez les valeurs des compteurs Long. de file d'attente du disque actuel et %&nbsp;Temps du disque pour détecter les engorgements du sous-système du disque. Si les valeurs des compteurs Long. de file d'attente du disque actuel et %&nbsp;Temps du disque sont régulièrement élevées, vous devez envisager de mettre à niveau le lecteur de disque ou de déplacer certains fichiers vers un autre disque ou serveur.</p>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>Les compteurs de l'objet Disque logique ont été supprimés. Le système mappe les lecteurs physiques vers des lecteurs logiques en utilisant le même nom d'instance. En conséquence, si vous avez un volume dynamique qui comporte plusieurs disques physiques, il se peut que les instances apparaissent sous la forme &quot;Disque&nbsp;0 C:&quot;, &quot;Disque&nbsp;1 C:&quot; et &quot;Disque&nbsp;2 D:&quot;, où C: est constitué des lecteurs physiques&nbsp;0 et&nbsp;1. Si vous avez deux partitions logiques sur un disque, l'instance apparaît sous la forme &quot;0 C:&nbsp; D:.&quot;</li>
+
+<li>Pour les agrégats par bandes activés sur le matériel, les statistiques par disque ne sont pas disponibles. Vous ne pouvez obtenir ces données que lorsque l'analyse d'agrégats par bandes est activée dans les logiciels. </li>
+
+<li>
+
+Si vous utilisez un périphérique RAID, il est possible que le compteur %&nbsp;Temps du disque indique une valeur supérieure à 100&nbsp;pour cent. Si tel est le cas, utilisez le compteur&nbsp; Long. moy. de file d'attente du disque pour déterminer le nombre moyen de demandes système en attente d'accès au disque.</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

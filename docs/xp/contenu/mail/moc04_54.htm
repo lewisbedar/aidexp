@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Configuration de l'authentification pour un domaine distant</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h3><a name="mo4_configuringoutgoingdomainauthentication"></a>Configuration de l'authentification pour un domaine distant</h3>
+<p>
+Vous pouvez configurer le serveur virtuel SMTP (Simple Mail Transfer Protocol) de mani&egrave;re &agrave; ce qu'il fournisse les r&eacute;f&eacute;rences d'authentification requises par le domaine distant. Il existe deux options d'authentification&nbsp;: de base (texte en clair) et authentification int&eacute;gr&eacute;e Windows. L'option d'authentification de base permet de transmettre le nom de compte et le mot de passe du serveur auquel vous vous connectez sous la forme de texte en clair. L'option authentification int&eacute;gr&eacute;e Windows n&eacute;cessite l'utilisation d'un nom de compte et d'un mot de passe Windows. L'authentification peut &eacute;galement &ecirc;tre d&eacute;sactiv&eacute;e, ce qui constitue l'option par d&eacute;faut.</p>
+<p>
+L'option s&eacute;lectionn&eacute;e remplace le param&egrave;tre correspondant du serveur virtuel SMTP indiqu&eacute; sous l'onglet <b>Acc&egrave;s</b>. Le tableau suivant contient plusieurs exemples de configurations. </p>
+<p><table>
+<tr>
+<th valign="bottom">Transmissions du serveur virtuel SMTP</th>
+<th valign="bottom">Option d'authentification</th>
+</tr>
+<tr>
+<td>
+Les messages sont g&eacute;n&eacute;ralement envoy&eacute;s &agrave; plusieurs adresses.</td>
+<td>
+D&eacute;sactivez l'authentification pour le serveur virtuel SMTP. Lorsqu'un message n'a pu &ecirc;tre remis en raison des conditions d'authentification requises, ajoutez un nom de domaine distant &agrave; l'adresse. S&eacute;lectionnez pour le domaine un niveau d'authentification identique &agrave; celui requis par le serveur.</td>
+</tr>
+<tr>
+<td>
+Les messages sont g&eacute;n&eacute;ralement envoy&eacute;s &agrave; une seule adresse, qui n&eacute;cessite l'authentification.</td>
+<td>
+D&eacute;terminez le niveau d'authentification requis pour la connexion. S&eacute;lectionnez le m&ecirc;me niveau d'authentification pour le serveur virtuel SMTP. Si vous souhaitez ensuite envoyer des messages &agrave; d'autres adresses, configurez des domaines distants et s&eacute;lectionnez d'autres options d'authentification. Si vous sp&eacute;cifiez cette m&ecirc;me option, le nom de compte utilis&eacute; est probablement celui qui d&eacute;signe le serveur configur&eacute; comme l'h&ocirc;te actif.</td>
+</tr>
+</table></p>
+
+<h3>Pour d&eacute;sactiver l'authentification pour les messages sortants</h3>
+<ol>
+<li>
+D&eacute;veloppez le serveur virtuel SMTP, puis cliquez sur <b>Domaines</b>.
+</li>
+<li>
+Dans le volet de d&eacute;tails, cliquez sur le domaine distant &agrave; modifier. Dans le menu <b>Action </b>, cliquez sur <b>Propri&eacute;t&eacute;s</b>.
+</li>
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.
+</li>
+<li>
+Cliquez sur <b>Connexions anonymes</b>, puis sur <b>OK</b>.</li>
+</ol>
+
+<h3>Pour activer l'authentification de base pour les messages sortants</h3>
+<ol>
+<li>
+D&eacute;veloppez le serveur virtuel SMTP, puis cliquez sur <b>Domaines</b>.
+</li>
+<li>
+Dans le volet de d&eacute;tails, cliquez sur le domaine distant &agrave; modifier. Dans le menu <b>Action </b>, cliquez sur <b>Propri&eacute;t&eacute;s</b>.
+</li>
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.
+</li>
+<li>Cliquez sur <b>Authentification de base</b>.</li>
+<li>
+Tapez le nom d'utilisateur et le mot de passe du serveur auquel vous vous connectez.</li>
+<li>
+Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<h3>Pour activer l'authentification int&eacute;gr&eacute;e Windows pour les messages sortants</h3>
+<ol>
+<li>
+D&eacute;veloppez le serveur virtuel SMTP, puis cliquez sur <b>Domaines</b>.
+</li>
+<li>
+Dans le volet de d&eacute;tails, cliquez sur le domaine distant &agrave; modifier. Dans le menu <b>Action </b>, cliquez sur <b>Propri&eacute;t&eacute;s</b>.
+</li>
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.
+</li>
+<li>
+Cliquez sur <b>Authentification int&eacute;gr&eacute;e Windows</b>.</li>
+<li>
+Tapez le nom de compte et le mot de passe Windows.</li>
+<li>Cliquez sur <b>OK</b>.
+</li>
+</ol>
+</body>
+</html>
+ 

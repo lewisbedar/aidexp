@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Création d'un réseau privé virtuel avec IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSectunnel">Création d'un réseau privé virtuel avec IPSec</a></h1>
+
+<p>Le tunneling est le processus complet qui regroupe l'encapsulation, le routage et la décapsulation. Le tunneling emballe, ou encapsule, le paquet d'origine dans un nouveau paquet. Ce nouveau paquet peut comporter de nouvelles informations d'adressage et de routage, qui lui permettent de parcourir le réseau. Lorsque le tunneling est combiné à la confidentialité des données, les données du paquet d'origine (ainsi que la source et la destination d'origine) ne sont pas révélées à ceux qui écoutent le trafic sur le réseau. Le réseau peut être n'importe quel réseau d'interconnexion&nbsp;: un intranet privé ou Internet. Une fois que les paquets encapsulés ont atteint leur destination, l'en-tête d'encapsulation est retiré et l'en-tête du paquet d'origine est utilisé pour transférer le paquet vers sa destination finale. </p>
+<p>Le tunnel à proprement parler est le chemin de données logique que parcourent les paquets encapsulés. Entre la source d'origine et son homologue de destination, le tunnel est généralement transparent et ressemble à n'importe quelle autre connexion point à point du chemin d'accès réseau. Les homologues ignorent la présence des routeurs, commutateurs, serveurs proxy ou autres passerelles de sécurité situées entre le point de départ et le point de terminaison du tunnel. Lorsque le tunneling est combiné à la confidentialité des données, il permet de créer un réseau privé virtuel (VPN, <i>Virtual Private Network</i>).</p>
+
+<p><noloc>Windows&nbsp;XP</noloc> propose deux types de tunneling utilisant IPSec&nbsp;: </p>
+<ol>
+<li>Combinaison de L2TP (Layer Two Tunneling Protocol) et d'IPSec (L2TP/IPSec). L2TP est utilisé pour transférer les données via un tunnel sur un réseau partagé ou public comme Internet et le protocole IPSec ESP (Encapsulating Security Payload) pour crypter les données. L2TP/IPSec peut être utilisé afin de créer un tunnel pour le trafic IP ou IPX (Internetwork Packet Exchange).</li> 
+<li>IPSec en mode de tunnel, où IPSec assure l'encapsulation du trafic IP uniquement.</li>
+</ol>
+
+<p>Les paquets encapsulés sont transférés sur le réseau à l'intérieur du tunnel (dans cet exemple, Internet représente le réseau). La passerelle peut être une passerelle frontalière implantée entre le réseau externe (Internet en l'occurrence) et le réseau privé. Cette passerelle frontalière peut être un routeur, un pare-feu, un serveur proxy ou d'autres passerelles de sécurité. De même, deux passerelles peuvent être utilisées dans le réseau privé pour protéger le trafic sur les portions de réseau peu fiables.</p>
+
+<h2><a name="H2_358269799">L2TP et IPSec</a></h2>
+
+<p>IPSec et L2TP sont combinés pour assurer le tunneling et la sécurité des paquets IP, IPX et d'autres protocoles sur n'importe quel réseau&nbsp;IP. IPSec peut également effectuer le tunneling sans L2TP. Cette option est recommandée à des fins d'interopérabilité seulement, lorsque L2TP ou PPTP n'est pas pris en charge par l'une des passerelles. </p>
+
+<p>L2TP encapsule une première fois les paquets d'origine dans une trame PPP (en utilisant la compression si possible), puis dans un message UDP à l'aide du port&nbsp;1701. Dans la mesure où ce message UDP constitue une charge utile IP, L2TP recourt à IPSec pour sécuriser le tunnel. Le protocole IPSec IKE (Internet Key Exchange) négocie la sécurité du tunnel L2TP à l'aide de l'authentification par certificat ou par clé pré-partagée. Si des associations de sécurité de mode rapide et de mode principal IPSec peuvent être établies, L2TP négocie le tunnel, et notamment ses options de compression et d'authentification des utilisateurs, puis procède à l'authentification des utilisateurs avec le protocole PPP.</p>
+
+<p>La configuration des clients VPN d'accès distant L2TP/IPSec s'effectue à l'aide de la fonctionnalité <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>. La configuration du serveur VPN d'accès distant et des tunnels de passerelle à passerelle s'effectue à l'aide de la console Routage et accès distant.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Transmettre des paquets via une connexion tunnel à l'aide de L2TP et IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s15ag_ipsecconcepts.gif"></span>
+
+<p>Le paquet d'origine, représenté dans l'illustration comme la <b>charge utile PPP</b>, comprend les adresses source et de destination d'origine et finales utilisées sur le réseau privé. L'en-tête IP externe, représenté comme l'<b>en-tête IP</b>, contient les adresses source et de destination du serveur VPN et du client VPN sur le réseau public. L'en-tête L2TP comporte des informations de contrôle du tunnel L2TP. L'en-tête PPP identifie le protocole du paquet d'origine, par exemple IP ou IPX.</p>
+
+<p>Pour plus d'informations sur l'utilisation de L2TP et d'IPSec, consultez <a id="specLoc" href="sag_ipsecdialin.htm">Communications à distance</a> et <a id="specLoc" href="sag_ipsecbpspecial.htm">Considérations relatives à IPSec</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="ipx32">XOX</span></noloc>
+</li>
+</ul>
+
+
+<h2><a name="H2_358270729">Tunneling IPSec</a></h2>
+
+<p>Le principal motif qui justifie l'utilisation du mode de tunnel IPSec est l'interopérabilité avec d'autres routeurs, passerelles ou systèmes de terminaison qui ne prennent pas en charge la technologie de tunneling VPN L2TP/IPSec ou PPTP. Le mode de tunnel IPSec n'est pris en charge que pour le tunneling de passerelle à passerelle et pour certaines configurations de type serveur à serveur ou serveur à passerelle, en tant que fonctionnalité avancée. Le mode de tunnel IPSec n'est pas pris en charge dans les configurations VPN d'accès distant. En effet, les connexions VPN d'accès distant nécessitent l'emploi de L2TP/IPSec ou de PPTP.</p>
+
+<p>Pour plus d'informations sur le mode de tunnel IPSec et sur la configuration de tunnels IPSec, consultez <a id="specLoc" href="sag_ipsec_und11.htm">Mode de tunnel</a>.</p>
+
+
+</body>
+</html>
+ 

@@ -1,0 +1,241 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Append</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Append</h1>
+
+
+
+<p>Permet aux programmes d'ouvrir des fichiers de données se trouvant dans les dossiers spécifiés comme s'ils figuraient dans le dossier en cours. Utilisée sans paramètres, la commande <b>append</b> affiche la liste des répertoires ajoutés.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>append</b> [<b>;</b>] <wbr>[[<i>Lecteur</i><b>:</b>]<i>Chemin</i>[<b>;</b>...]]<wbr> [<b>/x:</b>{<b>on</b>|<b>off</b>}]<wbr>[<b>/path:</b>{<b>on</b>|<b>off</b>}]<wbr> [<b>/e</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>;</b></dt>
+
+
+
+	<dd>Annule la liste des dossiers ajoutés.</dd>
+
+	
+
+	<dt>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></dt>
+
+
+
+	<dd>Désigne le lecteur et le dossier à ajouter au dossier en cours. Si vous n'indiquez pas de lecteur, le lecteur en cours est le lecteur par défaut. Il est possible de spécifier plusieurs entrées <nobr>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></nobr> en les séparant par des points-virgules.</dd>
+
+	
+
+	<dt><b>/x:</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si le sous-système <nobr>MS-DOS</nobr> doit effectuer des recherches dans les dossiers ajoutés lorsqu'il exécute des programmes. La syntaxe <b>/x:on</b> parcourt les dossiers ajoutés. La syntaxe <b>/x:off</b> ne parcourt pas les dossiers ajoutés. </dd>
+
+	
+
+	<dt><nobr><b>/path:</b>{<b>on</b>|<b>off</b>}</nobr></dt>
+
+
+
+	<dd>Indique si un programme doit chercher un fichier de données dans les dossiers ajoutés lorsqu'un chemin d'accès est déjà inclus avec le nom du fichier. Le paramètre par défaut est <b>/path:on</b>.</dd>
+
+	
+
+	<dt><b>/e</b></dt>
+
+
+
+	<dd>Assigne la liste des dossiers ajoutés à une variable d'environnement nommée APPEND. Cette option de ligne de commande ne fonctionne que lors du premier emploi de la commande <b>append</b> après le démarrage du système.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+ 	<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>Stockage de la liste des dossiers ajoutés
+
+	<p>L'option de ligne de commande <b>/e</b> employé avec <b>append</b> permet d'assigner à une variable d'environnement nommée APPEND la liste des dossiers ajoutés. Pour ce faire, utilisez d'abord la commande <b>append</b> avec l'option de ligne de commande <b>/e</b> seulement. Réexécutez ensuite la commande <b>append</b> et incluez les dossiers à ajouter. Il est impossible de spécifier <b>/e</b> et <nobr>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></nobr> sur la même ligne de commande.</p>
+
+    </li>
+
+    <li>
+
+    Ajout de plusieurs dossiers
+
+	<p>Pour ajouter plusieurs dossiers, séparez chacune des entrées par des points-virgules. Si vous réexécutez la commande <b>append</b> avec les paramètres <nobr>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></nobr>, le ou les dossiers spécifiés se substituent à tous ceux qui étaient désignés au moyen d'une commande <b>append</b> précédente.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de <b>dir</b>
+
+	<p>Lorsque vous tapez <b>dir</b> pour afficher la liste des fichiers et des sous-répertoires d'un répertoire, le résultat de la commande <b>dir</b> ne comprend pas les noms des fichiers appartenant aux dossiers ajoutés.</p>
+
+	</li>
+
+   <li>
+
+    Résolution des conflits de noms de fichiers
+
+	<p>Si un fichier appartenant à un dossier ajouté porte le même nom qu'un fichier du dossier en cours, les programmes ouvrent le fichier du dossier en cours.</p>
+
+	</li>
+
+   <li>
+
+    Emploi d'<b>append</b> avec des programmes créant des fichiers 
+
+	<p>Lorsqu'un programme ouvre un fichier stocké dans un dossier ajouté, ce fichier peut être trouvé comme s'il appartenait au dossier en cours. Si, lorsque ce programme enregistre le fichier, il en crée un autre sous le même nom, celui-ci est placé dans le dossier en cours et non pas dans le dossier ajouté. Vous pouvez utiliser la commande <b>append</b> pour les fichiers de données qui ne doivent pas être modifiés ou qui doivent l'être sans que de nouvelles copies ne soient créées. Les programmes de gestion de bases de données, par exemple, modifient souvent les fichiers de données sans créer de nouvelles copies. Les éditeurs de texte et les programmes de traitement de texte enregistrent généralement les fichiers de données modifiés en créant de nouvelles copies. Pour éviter toute confusion, il est préférable de ne pas utiliser <b>append</b> avec ces programmes.</p>
+
+	</li>
+
+    <li>
+
+    Utilisation de <b>/x:on</b> avec <b>path</b> 
+
+	<p>Lorsque vous utilisez <b>/x:on </b>, vous pouvez exécuter un programme situé dans un dossier ajouté en tapant le nom du programme à l'invite de commandes. Généralement, vous utilisez la commande <b>path</b> pour spécifier des dossiers qui contiennent des programmes&nbsp;; toutefois, vous n'avez pas besoin de l'utiliser pour indiquer un dossier ajouté contenant des programmes.  Le sous-système <nobr>MS-DOS</nobr> trouve un programme dans un dossier ajouté en suivant l'ordre normal de recherche d'un programme&nbsp;: d'abord dans le dossier en cours, puis dans les dossiers ajoutés et enfin dans le chemin de recherche.</p>
+
+	</li>
+
+<li>Abréviation de <b>/x:on</b> en <b>/x</b>
+
+<p>Vous pouvez abréger la syntaxe <b>/x:on</b> en <b>/x</b>. Pour ce faire, indiquez <b>/x:on</b> lors du premier emploi de la commande <b>append</b> après le démarrage du système. Ensuite, vous pouvez permuter les commutateurs <b>/x:on</b> et <b>/x:off</b>.</p></li>
+
+<li>Utilisation de <b>/e</b> avec <b>set</b>
+
+<p>Vous pouvez utiliser <b>/e</b> avec la commande <b>set</b> pour afficher la liste des dossiers ajoutés. Pour plus d'informations sur les variables d'environnement et <b>set</b>, consultez Rubriques connexes.</p></li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour autoriser des programmes à ouvrir des fichiers de données dans B:\Lettres et A:\Rapports, comme si ces fichiers se trouvaient dans le dossier en cours, tapez la syntaxe suivante&nbsp;:</p>
+
+<p>
+
+<b>append b:\lettres;a:\rapports </b></p>
+
+<p>
+
+Pour ajouter les mêmes dossiers et conserver une copie de la liste des dossiers ajoutés dans l'environnement <noloc>Windows&nbsp;XP</noloc> (à condition qu'il s'agisse de la première exécution de la commande <b>append</b> après le démarrage du système), tapez la syntaxe suivante&nbsp;: </p>
+
+<p>
+
+<b>append /e</b> </p>
+
+<p>
+
+<b>append b:\lettres;a:\rapports </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="set.htm">Set</a></li><li><a href="dir.htm">Dir</a></li><li><a href="path.htm">Path</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

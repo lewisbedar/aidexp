@@ -1,0 +1,92 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Arrêter l'ordinateur lorsque le journal de sécurité est plein</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+ 
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="procLabel"><a name="els_halt_computer_howto"></a>Pour arrêter l'ordinateur lorsque le journal de sécurité est plein</p>
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Sécurité</b>, puis cliquez sur <b>Propriétés</b>.</li>
+<li>Sous l'onglet <b>Général</b>, cliquez soit sur <b>Remplacer les événements datant de plus de <i>n</i> jours</b>, soit sur <b>Ne pas remplacer les événements (nettoyage manuel du journal)</b>.</li>
+<li>Utilisez l'Éditeur du Registre pour créer ou attribuer la valeur de clé du Registre suivante&nbsp;:
+<p><table>
+<tr>
+<td>Ruche&nbsp;:</td>
+<td>HKEY_LOCAL_MACHINE<wbr>\SYSTEM</td>
+</tr>
+<tr>
+<td>Clé&nbsp;:</td>
+<td>\CurrentControlSet\Control\Lsa</td>
+</tr>
+<tr>
+<td>Nom&nbsp;:</td>
+<td>CrashOnAuditFail</td>
+</tr>
+<tr>
+<td>Type&nbsp;:</td>
+<td>REG_DWORD</td>
+</tr>
+<tr>
+<td>Valeur&nbsp;:</td>
+<td>1</td>
+</tr>
+</table>
+</p></li>
+<li>Redémarrez l'ordinateur.</li>
+</ol>
+
+<p class="caution">Attention</p>
+<ul>
+<li>Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, il est conseillé de sauvegarder les données importantes stockées dans l'ordinateur.</li>
+</ul>
+
+<p class="important">Important</p>
+<ul>
+<li>Une fois exécutée cette procédure, <noloc>Windows&nbsp;XP</noloc> cessera de répondre et affichera le message «&nbsp;L'audit a échoué&nbsp;» lorsque le journal de sécurité arrivera à saturation. Pour effectuer une récupération du système après cet arrêt de <noloc>Windows&nbsp;XP</noloc>, il est indispensable d'effacer le contenu du journal de sécurité. Pour plus d'informations, consultez Rubriques connexes.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+<li><span class="smart" id="eventviewer">XOX</span>
+</li>
+<li>Vous devez être connecté en tant qu'administrateur ou membre du groupe Administrateurs afin d'effectuer cette procédure.</li>
+<li>Si Windows&nbsp;XP s'arrête suite à la saturation d'un journal de sécurité, vous devez redémarrer le système et exécuter de nouveau cette procédure pour que la saturation du journal arrête l'ordinateur dans l'avenir.</li>
+<li>Pour démarrer l'Éditeur du Registre, cliquez sur <b>Démarrer</b>, <b>Exécuter</b>, tapez <b>regedit</b>, puis cliquez sur <b>OK</b>. Pour plus d'informations sur l'Éditeur du Registre, dans le menu <b>?</b> de l'Éditeur du Registre, cliquez sur <b>Rubriques d'aide</b>.</li>
+</ul>
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="nt_recovingingnthalts_how_ev.htm">Effectuer une opération de récupération en cas d&#x27;arrêt du système d&#x27;exploitation</a></li><li><a href="event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="els_specify_filefolder_audit.htm">Spécifier les fichiers et dossiers à auditer</a></li><li><a href="els_start_filefolder_audit.htm">Configurer l&#x27;audit des fichiers et des dossiers</a></li><li><a href="els_start_security_log.htm">Activer l&#x27;enregistrement de la sécurité</a></li><li><a href="els_start_security_log_dc.htm">Activer l&#x27;enregistrement de la sécurité pour un contrôleur de domaine</a></li><li><a href="sag_evmonevents_15.htm">Surveillance des événements de sécurité de Windows XP</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 
+ 
+ 
+ 

@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+<title>Protection de fichiers Windows</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="system_file_protection">Protection de fichiers <noloc>Windows</noloc></a></h1>
+
+<p>Dans les versions de <noloc>Windows</noloc> antérieures à <noloc>Windows</noloc>&nbsp;2000, installer un logiciel en plus du système d'exploitation pouvait entraîner le remplacement des fichiers système partagés tels que les bibliothèques de liens dynamiques (fichiers .dll) et les fichiers exécutables (fichiers .exe). Lorsque des fichiers système sont remplacés, les performances du système deviennent imprévisibles, les programmes se comportent de façon erratique et le système d'exploitation est défectueux.</p>
+
+<p>Dans <noloc>Windows</noloc>&nbsp;2000 et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, le composant Protection de fichiers <noloc>Windows</noloc> empêche le remplacement des fichiers système protégés, comme les fichiers .sys, .dll, .ocx, .ttf, .fon et .exe. Ce composant est exécuté en arrière-plan et protège tous les fichiers installés par le programme d'installation de <noloc>Windows</noloc>.</p>
+
+<p>Le composant Protection de fichiers <noloc>Windows</noloc> détecte les tentatives de remplacement ou de déplacement d'un fichier système protégé par d'autres programmes. Le composant Protection de fichiers <noloc>Windows</noloc> contrôle la signature numérique du fichier afin de déterminer si le nouveau fichier correspond à la version correcte de <noloc>Microsoft</noloc>. Si le fichier ne correspond pas à la version correcte, le composant Protection de fichiers <noloc>Windows</noloc> remplace le fichier à partir de la sauvegarde stockée dans le dossier Dllcache ou à partir du CD-ROM <noloc>Windows</noloc>. Si le composant Protection de fichiers <noloc>Windows</noloc> ne peut pas détecter le fichier adéquat, il vous invite à indiquer son emplacement. Le composant Protection de fichiers <noloc>Windows</noloc> écrit également un événement dans le journal des événements et note la tentative de remplacement de fichier.</p>
+
+<p>Par défaut, la protection de fichiers <noloc>Windows</noloc> est toujours activée et permet aux fichiers <noloc>Windows</noloc> signés numériquement de remplacer les fichiers existants. Actuellement, les fichiers signés sont distribués par le biais&nbsp;:</p>
+
+<ul>
+<li>de Service Packs <noloc>Windows</noloc>&nbsp;;</li>
+<li>de la distribution de correctifs&nbsp;;</li>
+<li>des mises à niveau du système d'exploitation&nbsp;;</li>
+<li>de <noloc>Windows</noloc> Update&nbsp;;</li>
+<li>de gestionnaire de périphériques/de l'installeur de classe <noloc>Windows</noloc>.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../sysdm/code_signing.htm">Signature du pilote pour Windows</a></li><li><a href="sig_verification_tool.htm">Utilisation de Vérification des signatures de fichiers</a></li></ul></p>
+
+</body>
+</html>

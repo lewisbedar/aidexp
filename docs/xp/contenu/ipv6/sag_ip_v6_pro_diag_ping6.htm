@@ -1,0 +1,89 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tester la configuration IPv6 à l'aide de la commande ping6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour tester une configuration IPv6 à l'aide de la commande ping6</p>
+
+<ol>
+<li>Pour connaître la configuration IPv6 d'un ordinateur, ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>, puis tapez <b>ipv6 if</b>. Si IPv6 n'est pas installé, cliquez sur Rubriques connexes.</li>
+
+<li>
+À l'invite de commandes, exécutez une commande ping sur l'adresse de bouclage à l'aide de la syntaxe <b>ping6 ::1</b>.
+</li>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez que l'adresse ::1 est affectée à l'interface nommée pseudo-interface de bouclage.</p>
+
+<li>
+À l'aide de la syntaxe suivante, exécutez une commande ping sur une adresse IPv6 de l'ordinateur lien-local&nbsp;:
+</li>
+<p><b>ping6</b> <i>Adresse</i><b>%</b><i>IDÉtendue</i></p>
+
+<p>où <i>Adresse</i> représente l'adresse lien-local et <i>IDÉtendue</i> l'index de l'interface à laquelle l'adresse lien-local est affectée. Une adresse lien-local commence par FE80.</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse et l'index d'interface.</p>
+
+<li>
+À l'aide de la syntaxe suivante, exécutez une commande ping sur l'adresse lien-local d'un autre hôte de la liaison (également appelée sous-réseau)&nbsp;:
+</li>
+
+<p><b>ping6</b> <i>Adresse</i><b>%</b><i>IDÉtendue</i></p>
+
+<p>où <i>Adresse</i> représente l'adresse lien-local de l'autre hôte et <i>IDÉtendue</i> l'index de l'interface à partir de laquelle vous souhaitez envoyer les paquets ping6.</p>
+
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse lien-local de l'autre hôte et l'ID d'étendue.</p>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="smart" id="command">XOX</span></noloc>
+    </li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_ip_v6_und_icmp.htm">ICMPv6 (Internet Control Message Protocol pour IPv6)</a></li><li><a href="sag_ip_v6_und_nr.htm">Résolution de noms</a></li><li><a href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a></li><li><a href="sag_ip_v6_imp_conf3.htm">Trafic IPv6 entre nœuds de sous-réseaux différents d&#x27;une interconnexion IPv6</a></li><li><a href="sag_ip_v6_tro_topnode.htm">Résolution des problèmes</a></li><li><a href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></li><li><a href="sag_ip_v6_pro_diag_tracert.htm">Suivre un chemin à l&#x27;aide de la commande tracert6</a></li><li><a href="sag_ip_v6_pro_diag_ifconf.htm">Afficher la configuration de l&#x27;interface</a></li><li><a href="sag_ip_v6_pro_inst.htm">Installer le protocole IPv6</a></li><li><a href="sag_ip_v6_pro_diag_ping6_conn.htm">Tester la connectivité IPv6 à l&#x27;aide de la commande ping6</a></li></ul></p>
+
+
+</body>
+</html>
+ 
+ 

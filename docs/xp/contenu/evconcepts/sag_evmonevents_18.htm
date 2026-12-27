@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Arrêt de l'ordinateur lorsque le journal de sécurité est plein</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_evmonevents_18"></a>Arrêt de l'ordinateur lorsque le journal de sécurité est plein</h1>
+<p>Vous pouvez arrêter le système lorsque le journal de sécurité est saturé pour faire en sorte que les activités placées sous audit soient enregistrées. Pour cela, placez le journal de sécurité soit sur <b>Remplacer les événements datant de plus de <i>n</i> jours</b>, soit sur <b>Ne pas remplacer les événements (nettoyage manuel du journal)</b>. Utilisez ensuite l'Éditeur du Registre pour créer ou attribuer la valeur de clé du Registre suivante&nbsp;:</p>
+<table>
+<tr>
+<td>Ruche&nbsp;:</td>
+<td>HKEY_LOCAL_MACHINE<wbr>\SYSTEM</td>
+</tr>
+<tr>
+<td>Clé&nbsp;:</td>
+<td>\CurrentControlSet\Control\Lsa</td>
+</tr>
+<tr>
+<td>Nom&nbsp;:</td>
+<td>CrashOnAuditFail</td>
+</tr>
+<tr>
+<td>Type&nbsp;:</td>
+<td>REG_DWORD</td>
+</tr>
+<tr>
+<td>Valeur&nbsp;:</td>
+<td>1</td>
+</tr>
+</table>
+<p>Les modifications prennent effet après le redémarrage de l'ordinateur. </p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Si <noloc>Windows&nbsp;XP</noloc> s'arrête parce que son journal de sécurité est saturé, le système doit être redémarré et reconfiguré pour éviter que des activités placées sous audit s'exécutent de nouveau tant que le journal est saturé.</li>
+<li>Après que le système a été redémarré, seuls les administrateurs peuvent ouvrir une session tant que le contenu du journal n'a pas été effacé.</li>
+<li>Pour que les modifications du Registre soient incorporées dans vos procédures de sauvegarde, veillez à inclure les données sur l'état du système dans le jeu de sauvegarde lorsque vous exécutez l'utilitaire de sauvegarde. </li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p>
+
+
+
+<ul>
+<li><a id="specLoc" href="nt_viewdetail_how_ev.htm">Afficher des détails supplémentaires sur un événement</a></li>
+<li><a id="specLoc" href="nt_archivelog_how_ev.htm">Archiver un journal des événements</a></li>
+<li><a id="specLoc" href="nt_eventsettings_how_ev.htm">Définir les options d'enregistrement des événements</a></li>
+<li><a id="specLoc" href="sag_evmonevents_5.htm">Description d'un événement</a></li>
+<li><a id="specLoc" href="sag_evmonevents_13.htm">Définition des options pour l'enregistrement des événements</a></li>
+</ul>
+
+</body>
+</html>
+
+
+ 
+ 
+ 
+ 

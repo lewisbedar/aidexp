@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Application Identity</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_application_identity"></a>Identité de l'application</h2>
+
+<p>L'identité de l'application correspond au compte d'utilisateur sous lequel l'application est exécutée. Lorsque vous installez une application serveur COM+ (c'est-à-dire une application COM+ s'exécutant dans son propre espace de processus), vous devez définir une identité sous laquelle elle est exécutée. L'identité peut avoir l'une des valeurs suivantes&nbsp;: utilisateur interactif (c'est-à-dire n'importe quel utilisateur qui a ouvert une session sur l'ordinateur exécutant l'application), utilisateur de service local (c'est-à-dire un compte disposant des autorisations minimales pour exécuter un service accessible localement), utilisateur de service réseau (c'est-à-dire un compte disposant des autorisations de l'utilisateur de service local et d'un accès réseau) ou compte d'utilisateur spécifique (ce qui nécessite un mot de passe valide pour le compte). Il n'est pas nécessaire de définir d'identité pour les applications bibliothèque COM+ qui sont exécutées dans l'espace de processus de l'hôte, sous l'identité de l'hôte.</p>
+
+<p>L'identité détermine le contexte de sécurité pour les appels que l'application effectue lors de son exécution. Lorsque l'application effectue des appels à d'autres applications, elle utilise son identité (à condition qu'elle n'emprunte pas l'identité d'un client lorsqu'elle effectue des appels au nom du client). L'application recevant l'appel utilise l'identité de l'application appelante pour procéder à sa propre vérification de sécurité afin de valider l'appel.</p>
+
+<p><b>Identité à spécifier</b></p>
+
+<p>Il est généralement préférable de spécifier un utilisateur spécifique plutôt que d'utiliser l'identité d'utilisateur interactif. Lorsque l'identité d'un utilisateur spécifique est utilisée, le serveur peut fonctionner même en l'absence de session ouverte sur l'ordinateur sur lequel l'application est exécutée.</p>
+
+<p>L'attribution d'une identité d'utilisateur spécifique est plus sécurisée que l'attribution d'un utilisateur interactif, car elle ne peut être attribuée à l'application que par une personne possédant le mot de passe de l'utilisateur spécifique. Par ailleurs, le choix de l'identité d'utilisateur interactif comporte d'autres risques en matière de sécurité&nbsp;; en effet, l'application est exécutée sous l'identité de l'utilisateur ayant ouvert la session, sans que cet utilisateur en ait connaissance ou ait donné son consentement. Par exemple, si l'application est exécutée sur un ordinateur pendant qu'un administrateur a ouvert une session, l'application est exécutée sous l'identité de l'administrateur et peut donc potentiellement effectuer des appels en tant que tel au nom de clients.</p>
+
+<p>Si l'application ne nécessite pas d'accès à des fichiers privés d'un utilisateur spécifique, une exécution sous le compte de service local ou réseau constitue généralement l'option la plus sécurisée, car ces comptes ont des autorisations d'accès encore plus limitées que les comptes d'utilisateurs.</p>
+
+<p>Si l'identité a la valeur d'utilisateur interactif, l'application ne peut être exécutée que lorsqu'un utilisateur a ouvert une session. L'identité d'utilisateur interactif est la seule identité permettant au client de voir une interface utilisateur graphique fournie par l'application.</p>
+
+<p><b>Conditions requises pour le fonctionnement de la délégation</b></p>
+
+<p>Lorsque vous définissez l'identité pour une application COM+ qui doit être en mesure d'effectuer la délégation au nom des clients, si vous attribuez pour valeur l'identité d'un utilisateur spécifique, cet utilisateur doit correspondre à un compte d'utilisateur de domaine qui est approuvé pour la délégation. Si l'identité d'utilisateur interactif est utilisée, tout utilisateur ayant ouvert une session doit être approuvé pour la délégation.</p>
+
+<p>Si l'identité de l'application n'est pas approuvée pour la délégation, l'appel échoue lorsque l'application tente d'emprunter l'identité d'un client sur le réseau.</p>
+
+<p>Pour obtenir une vue d'ensemble de l'emprunt d'identité et de la délégation dans COM+, consultez <a href="adsecureconcepts_1p27.htm">Emprunt d'identité et délégation dans COM+</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la définition de l'identité, consultez <a href="adsecuretasks_9p89.htm">Définition de l'identité de l'application</a>.</p>
+<br>
+</body>
+</html>

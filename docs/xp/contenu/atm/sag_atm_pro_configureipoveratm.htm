@@ -1,0 +1,77 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Configurer une connexion avancée TCP/IP sur ATM</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">
+<a name="sag_ATM_pro_ConfigureIpOverAtm">Pour configurer une connexion avancée TCP/IP sur ATM</a>
+</p>
+
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.</li>
+
+<li>Cliquez sur la connexion ATM correspondant à la carte réseau ATM installée sur l'ordinateur.</li>
+
+<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Propriétés</b>.</li>
+
+<li>Dans <b>Les composants sélectionnés sont utilisés par cette connexion</b>, activez la case à cocher <b>Protocole Internet (TCP/IP)</b>, puis cliquez sur <b>Propriétés</b>.</li>
+
+<li>Pour une connexion utilisant un circuit virtuel permanent (PVC, <i>permanent virtual circuit</i>), spécifiez dans <b>Propriétés du protocole Internet (TCP/IP)</b> l'adresse IP à utiliser avec cette connexion ATM. Par défaut, la connexion TCP/IP utilise un serveur DHCP pour obtenir une adresse IP.</li>
+
+<li>Cliquez sur <b>Avancé</b>, puis sur l'onglet <b>Client ATM ARP</b>.</li>
+
+<li>Si vous souhaitez utiliser TCP/IP uniquement au-dessus de circuits virtuels permanents (PVC) configurés à l'aide du Gestionnaire d'appels ATM, sélectionnez <b>PVC seulement</b>. Pour que cette option fonctionne, vous devez configurer le PVC avec le type d'application <b>ATM ARP</b> dans le Gestionnaire d'appels ATM.</li>
+
+<li>Pour une connexion utilisant un circuit virtuel commuté (SVC, <i>switched virtual circuit</i>)&nbsp;: dans les zones  <b>Liste des adresses des serveurs ARP</b> et <b>Liste des adresses MARS</b>, utilisez les boutons <b>Ajouter</b>, <b>Modifier</b> et <b>Supprimer</b> pour ajouter, renommer ou supprimer une ou plusieurs adresses de serveurs ATM ARP ou de serveurs ATM MARS (<i>Multicast Address Resolution Service</i>) de votre réseau. Si plusieurs adresses sont répertoriées, utilisez les boutons fléchés <b>Haut</b> et <b>Bas</b> pour réorganiser la liste.</li>
+<li>Lorsque vous avez terminé de configurer ces propriétés, cliquez sur <b>OK</b>.</li>
+
+<li>Configurez les autres propriétés TCP/IP avancées susceptibles d'être utilisées par cette connexion ATM, telles que les adresses IP multiples, les serveurs DNS ou WINS, puis cliquez sur <b>OK</b>.</li>
+
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+
+<li>Concernant les listes de serveurs ATM ARP ou MARS, vous pouvez soit utiliser l'adresse par défaut, soit ajouter des entrées désignant d'autres ordinateurs et commutateurs du réseau. Les entrées ajoutées à la liste peuvent éventuellement comporter les adresses ATM d'autres commutateurs ATM offrant un service ARP/MARS comparable.</li>
+
+<li>Si vous ajoutez plusieurs adresses à la liste des serveurs ARP ou MARS, le client ATM ARP essaie la première adresse de la liste. S'il ne parvient pas à se connecter à cette adresse, le client essaie chaque adresse dans l'ordre de la liste.</li>
+
+<li>Dans la plupart des cas, les paramètres par défaut des clients permettent une configuration rapide et les clients ATM ARP  sont préconfigurés avec des adresses ARP/MARS par défaut. Il ne sera donc peut-être pas nécessaire de réaliser une configuration avancée du client. </li> 
+
+<li>Un seul serveur ATM ARP/MARS peut utiliser l'adresse par défaut.  Si les clients rencontrent des difficultés pour se connecter au serveur sur ATM, consultez le journal des erreurs du serveur ATM ARP/MARS pour obtenir des informations plus détaillées.</li>
+
+<li>Par défaut, l'unité de transmission maximale (MTU, <i>maximum transmission unit</i>) est 9180. L'unité de transmission maximale doit être identique pour tous les clients utilisant le même serveur.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_atm_pro_createpvc.htm">Créer un circuit virtuel permanent à l&#x27;aide d&#x27;ATM</a></li><li><a href="sag_atm_pro_enableipoveratm.htm">Activer une connexion TCP/IP sur ATM simple</a></li><li><a href="../tcpip/sag_tcpip_pro_manualconfig.htm">Configurer TCP/IP pour l&#x27;adressage statique</a></li><li><a href="../tcpip/sag_tcpip_pro_dynamicconfig.htm">Configurer TCP/IP pour l&#x27;adressage dynamique</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 
+ 

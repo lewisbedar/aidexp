@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="Encrypting File System: Best Practices">Méthodes conseillées</a></h1>
+
+
+
+<h2>Veiller à ce que les fichiers destinés au cryptage soient créés cryptés et demeurent tels</h2>
+
+<ul>
+
+
+
+<li>Pour une sécurité maximale, cryptez les dossiers avant d'y créer des fichiers sensibles. Ainsi, les fichiers sont créés dans l'état crypté et leurs données ne sont jamais écrites sur le disque sous forme de texte brut.</li>
+
+
+
+<li>Cryptez le dossier Mes documents si vous y enregistrez la plupart de vos documents. De cette façon, vos documents personnels sont cryptés par défaut.  Dans le cas des profils d'utilisateurs itinérants, ne réalisez cette opération que lorsque le dossier Mes documents est redirigé vers un emplacement réseau.</li>
+
+
+
+<li>Cryptez les dossiers au lieu des fichiers individuels de façon à ce que tout fichier temporaire créé par un programme au cours de la modification d'un document soit également crypté.</li>
+
+
+
+</ul>
+
+
+
+<h2>Gérer les clés privées pour garantir la sécurité des fichiers</h2>
+
+<ul>
+
+<li>L'agent de récupération désigné doit exporter le certificat de récupération des données et la clé privée sur disque, les mettre en sécurité dans un endroit sûr et supprimer la clé privée de récupération des données du système. Ainsi, la seule personne en mesure de récupérer les données pour le système est celle qui dispose de l'accès physique à la clé privée de récupération des données.</li>
+
+
+
+<li>Le nombre d'agents de récupération désignés doit être le plus faible possible. Cela réduit le nombre de clés exposées aux attaques cryptographiques et le risque de décryptage inapproprié des données cryptées.</li>
+
+
+
+<li>Utilisez les services de certificats Microsoft pour gérer les clés privées et les certificats EFS et d'agent de récupération de données (DRA, Data Recovery Agent).</li>
+
+</ul>
+
+
+
+<h2>Garantir en permanence la sécurité et la fiabilité des données</h2>
+
+<ul>
+
+
+
+<li>Cryptez les données sensibles stockées sur les ordinateurs membres d'un domaine. Les données sont ainsi protégées contre les attaques cryptographiques hors connexion.</li>
+
+
+
+<li>Utilisez IPSec pour que les données demeurent cryptées pendant leur transmission sur le réseau. En outre, le système de fichiers EFS peut être utilisé conjointement avec WebDAV (Web Distributed Authoring and Versioning) pour stocker sur Internet des données cryptées.</li>
+
+
+
+<li>Sauvegardez régulièrement la totalité du serveur dédié au stockage de données cryptées. En cas de récupération de données, cela permet de restaurer les profils comprenant des clés de décryptage.</li>
+
+
+
+</ul>
+
+
+
+<h2>Crypter les fichiers une fois l'utilitaire de restauration du système désactivé</h2>
+
+<ul>
+
+
+
+<li>Désactivez l'utilitaire de restauration du système avant de crypter les fichiers qu'il gère. Une fois les fichiers cryptés, activez l'utilitaire. Cela empêche la restauration des fichiers cryptés dans un état non crypté. </li>
+
+
+
+<li>Si vous cryptez des fichiers gérés par l'utilitaire de restauration du système, placez-les sur un volume non géré par celui-ci. Pour plus d'informations, consultez <a id="specLoc" href="../sysrestore/app_system_restore_hss_overview.htm">Vue d'ensemble de la Restauration du système</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+

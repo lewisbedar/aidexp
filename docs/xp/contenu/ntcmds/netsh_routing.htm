@@ -1,0 +1,4780 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Netsh pour le routage</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Commandes Netsh pour le routage</h1>
+
+
+
+<p>Vous pouvez utiliser les commandes Netsh pour le routage pour administrer le routage de serveurs &agrave; partir de la ligne de commande, plut&ocirc;t que par le biais de la console de routage et d'acc&egrave;s distant. L'administration de serveurs &agrave; partir de la ligne de commande pr&eacute;sente les avantages suivants&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Ce type d'administration est plus rapide qu'en cas d'utilisation d'une console. Cette caract&eacute;ristique est particuli&egrave;rement importante si vous utilisez une liaison r&eacute;seau &agrave; faible vitesse, par exemple une connexion sur un r&eacute;seau &eacute;tendu (WAN, Wide Area Network).</li>
+
+<li>Ce type d'administration vous permet &eacute;galement de g&eacute;rer le routage des serveurs de mani&egrave;re plus coh&eacute;rente, en int&eacute;grant ces commandes dans un script que vous pouvez ex&eacute;cuter sur de nombreux serveurs.</li>
+
+</ul>
+
+
+
+<p>Vous pouvez utiliser les commandes suivantes &agrave; l'invite de commandes du contexte Netsh appropri&eacute; (distinct de l'invite de commandes <noloc>Windows&nbsp;XP</noloc>) afin d'administrer le routage des serveurs. Pour ex&eacute;cuter ces commandes Netsh sur un ordinateur distant fonctionnant sous Windows&nbsp;2000&nbsp;Server, vous devez tout d'abord utiliser Connexion au Bureau &agrave; distance pour vous connecter &agrave; un ordinateur fonctionnant sous Windows&nbsp;2000&nbsp;Server qui ex&eacute;cute Terminal Server. Des diff&eacute;rences fonctionnelles peuvent appara&icirc;tre entre les commandes du contexte Netsh sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+
+
+
+   <p>Pour plus d'informations sur Netsh, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation de Netsh</a>.</p>
+
+
+
+
+
+<h2>Commandes Netsh de routage IP IGMP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP IGMP.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+			<p>Configure IGMP sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i><wbr> [[<b>IgmpPrototype=</b>]{<b>igmprtrv1</b> | <b>igmprtrv2</b> | <b>igmprtrv3</b> | <b>igmpproxy</b>}]<wbr> [[<b>IfEnabled=</b>]{<b>enable</b> | <b>disable</b>}] [[<b>RobustVar</b>=]<i>Entier</i>]<wbr> [[<b>GenQueryInterval=</b>]<i>Entier</i>] [[<b>GenQueryRespTime=</b>]<i>Entier</i>] [[<b>StartUpQueryCount=</b>]<i>Entier</i>]<wbr> [[<b>StartUpQueryInterval=</b>]<i>Entier</i>] [[<b>LastMemQueryCount=</b>]<i>Entier</i>]<wbr> [[<b>LastMemQueryInterval=</b><i>Entier</i>] [[<b>AccNonRtrAlertPkts=</b>]{<b>yes</b> | <b>no</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+     <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	 <dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez configurer IGMP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+     <dt>[<b>IgmpPrototype=</b>]{<b>igmprtrv1</b> | <b>igmprtrv2</b> | <b>igmprtrv3</b> | <b>igmpproxy</b>}</dt>
+
+	 <dd>Indique le type de protocole &agrave; configurer sur l'interface. Le type par d&eacute;faut est igmprtrv2.</dd>
+
+     <dt>[<b>IfEnabled=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	 <dd>Sp&eacute;cifie si le protocole que vous configurez doit &ecirc;tre activ&eacute; ou d&eacute;sactiv&eacute;. Le protocole est activ&eacute; par d&eacute;faut.</dd>
+
+     <dt>[<b>RobustVar=</b>]=<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie la variable de robustesse. La valeur doit &ecirc;tre sup&eacute;rieure &agrave; z&eacute;ro (0). La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>GenQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en secondes, auquel les requ&ecirc;tes g&eacute;n&eacute;rales doivent &ecirc;tre envoy&eacute;es sur l'interface. La valeur par d&eacute;faut est 125&nbsp;secondes.</dd>
+
+     <dt>[<b>GenQueryRespTime=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le d&eacute;lai de r&eacute;ponse maximal (exprim&eacute; en secondes) au terme duquel les h&ocirc;tes doivent avoir r&eacute;pondu &agrave; une requ&ecirc;te g&eacute;n&eacute;rale. La valeur par d&eacute;faut est 10&nbsp;secondes.</dd>
+
+     <dt>[<b>StartUpQueryCount=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le nombre de requ&ecirc;tes g&eacute;n&eacute;rales qui seront envoy&eacute;es lors du d&eacute;marrage. La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>StartUpQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en secondes, entre les requ&ecirc;tes g&eacute;n&eacute;rales envoy&eacute;es lors du d&eacute;marrage. La valeur par d&eacute;faut est 31&nbsp;secondes.</dd>
+
+     <dt>[<b>LastMemQueryCount=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le nombre de requ&ecirc;tes propres au groupe envoy&eacute;es &agrave; la r&eacute;ception d'une notification de d&eacute;part d'un h&ocirc;te du groupe. La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>LastMemQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en millisecondes, entre les requ&ecirc;tes propres au groupe. La valeur par d&eacute;faut est 1000&nbsp;ms.</dd>
+
+     <dt>[<b>AccNonRtrAlertPkts=</b>]{<b>yes</b> | <b>no</b>}</dt>
+
+	 <dd>Sp&eacute;cifie s'il faut accepter les paquets IGMP dont l'option d'alerte du routeur n'est pas d&eacute;finie. La valeur par d&eacute;faut est <b>yes</b>.</dd>
+
+ </dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour modifier l'intervalle de requ&ecirc;te au d&eacute;marrage par d&eacute;faut &agrave; la valeur de 21&nbsp;secondes, en vue d'une utilisation avec la configuration IGMP de l'interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+     <p><b>add interface &quot;Connexion au réseau local&quot; startupqueryinterval=21</b></p>
+
+
+
+
+
+
+
+     </div><p><a class="deplier" href="#">install</a></p> <div class="expand">
+
+			<p>Installe un routeur/proxy IGMP et d&eacute;finit l'enregistrement global. Utilis&eacute;e sans param&egrave;tres, la commande <b>install</b> installe le routeur/proxy IGMP et sp&eacute;cifie l'enregistrement des erreurs relatives &agrave; IGMP mais pas celui des autres &eacute;v&eacute;nements IGMP.</p>
+
+
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>install</b> [[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+<dd>Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; IGMP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; IGMP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; IGMP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; IGMP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+			<p>Supprime un routeur ou un proxy IGMP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+    <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer un routeur ou un proxy IGMP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p><b>delete interface &quot;Connexion au réseau local&quot;</b></p> </div>
+
+
+
+<p><a class="deplier" href="#">uninstall</a></p> <div class="expand">
+
+<p>Supprime le routeur/proxy IGMP de toutes les interfaces.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>uninstall</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+<p>Modifie les param&egrave;tres de configuration d'interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i><wbr> [[<b>IgmpPrototype=</b>]{<b>igmprtrv1</b> | <b>igmprtrv2</b> | <b>igmprtrv3</b> | <b>igmpproxy</b>}]<wbr> [[<b>IfEnabled=</b>]{<b>enable</b> | <b>disable</b>}] [[<b>RobustVar=</b>]<i>Entier</i>]<wbr> [[<b>GenQueryInterval=</b>]<i>Entier</i>] [[<b>GenQueryRespTime=</b>]<i>Entier</i>] [[<b>StartUpQueryCount=</b>]<i>Entier</i>] <wbr>[[<b>StartUpQueryInterval=</b>]<i>Entier</i>] [[<b>LastMemQueryCount=</b>]<i>Entier</i>] [[<b>LastMemQueryInterval=</b>]<i>Entier</i>] <wbr>[[<b>AccNonRtrAlertPkts=</b>]{<b>yes</b> | <b>no</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+     <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	 <dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez configurer IGMP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).
+
+</dd>
+
+     <dt>[<b>IgmpPrototype=</b>]{<b>igmprtrv1</b> | <b>igmprtrv2</b> | <b>igmprtrv3</b> | <b>igmpproxy</b>}</dt>
+
+	 <dd>Indique le type de protocole &agrave; configurer sur l'interface. Le type par d&eacute;faut est igmprtrv2.</dd>
+
+     <dt>[<b>IfEnabled=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	 <dd>Sp&eacute;cifie si le protocole que vous configurez doit &ecirc;tre activ&eacute; ou d&eacute;sactiv&eacute;. Le protocole est activ&eacute; par d&eacute;faut.</dd>
+
+     <dt>[<b>RobustVar=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie la variable de robustesse. La valeur doit &ecirc;tre sup&eacute;rieure &agrave; z&eacute;ro (0). La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>GenQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en secondes, auquel les requ&ecirc;tes g&eacute;n&eacute;rales doivent &ecirc;tre envoy&eacute;es sur l'interface. La valeur par d&eacute;faut est 125&nbsp;secondes.</dd>
+
+     <dt>[<b>GenQueryRespTime=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le d&eacute;lai de r&eacute;ponse maximal (exprim&eacute; en secondes) au terme duquel les h&ocirc;tes doivent avoir r&eacute;pondu &agrave; une requ&ecirc;te g&eacute;n&eacute;rale. La valeur par d&eacute;faut est 10&nbsp;secondes.</dd>
+
+     <dt>[<b>StartUpQueryCount=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le nombre de requ&ecirc;tes g&eacute;n&eacute;rales qui seront envoy&eacute;es lors du d&eacute;marrage. La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>StartUpQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en secondes, entre les requ&ecirc;tes g&eacute;n&eacute;rales envoy&eacute;es lors du d&eacute;marrage. La valeur par d&eacute;faut est 31&nbsp;secondes.</dd>
+
+     <dt>[<b>LastMemQueryCount=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie le nombre de requ&ecirc;tes propres au groupe envoy&eacute;es &agrave; la r&eacute;ception d'une notification de d&eacute;part d'un h&ocirc;te du groupe. La valeur par d&eacute;faut est 2.</dd>
+
+     <dt>[<b>LastMemQueryInterval=</b>]<i>Entier</i></dt>
+
+	 <dd>Sp&eacute;cifie l'intervalle, en millisecondes, entre les requ&ecirc;tes propres au groupe. La valeur par d&eacute;faut est 1.000&nbsp;ms.</dd>
+
+     <dt>[<b>AccNonRtrAlertPkts=</b>]{<b>yes</b> | <b>no</b>}</dt>
+
+	 <dd>Sp&eacute;cifie s'il faut accepter les paquets IGMP dont l'option d'alerte du routeur n'est pas d&eacute;finie. L'option par d&eacute;faut est d'accepter ces paquets.</dd>
+
+ </dl>
+
+
+
+ <h3>Exemples</h3>
+
+<p>Pour modifier l'intervalle de requ&ecirc;te au d&eacute;marrage par d&eacute;faut &agrave; la valeur de 21&nbsp;secondes, en vue d'une utilisation avec la configuration IGMP d'une interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+ <p><b>set interface &quot;Connexion au réseau local&quot; startupqueryinterval=21</b></p>
+
+
+
+      </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+			<p>D&eacute;finit les param&egrave;tres IGMP globaux. Utilis&eacute;e sans param&egrave;tres, la commande <b>set global</b> sp&eacute;cifie que les avertissements sont enregistr&eacute;s, contrairement &agrave; tous les autres &eacute;v&eacute;nements relatifs &agrave; IGMP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; IGMP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; IGMP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; IGMP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; IGMP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+			<p>Affiche la configuration IGMP de l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show interface</b> affiche les informations de configuration IGMP de toutes les interfaces.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+			<p>Affiche les param&egrave;tres IGMP globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show global</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show ifstats</a></p> <div class="expand">
+
+	 <p>Affiche les statistiques IGMP de l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifstats</b> affiche une seule fois les statistiques IGMP de toutes les interfaces.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifstats</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie un nombre identifiant l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour afficher les statistiques IGMP toutes les 5&nbsp;secondes d'une interface de valeur d'index &eacute;gale &agrave; 1001, tapez&nbsp;:</p>
+
+<p><b>show ifstats index=1001 rr=5</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show iftable</a></p> <div class="expand">
+
+	 <p>Affiche les groupes d'h&ocirc;tes IGMP d'une interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show iftable</b> affiche une seule fois les groupes d'h&ocirc;tes IGMP de toutes les interfaces.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show iftable</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique le num&eacute;ro d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les groupes d'h&ocirc;tes IGMP toutes les 5&nbsp;secondes d'une interface de valeur d'index &eacute;gale &agrave; 1001, tapez&nbsp;:</p>
+
+<p><b>show iftable index=1001 rr=5</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show grouptable</a></p> <div class="expand">
+
+	 <p>Affiche la table de groupe d'h&ocirc;tes IGMP pour un groupe de multidiffusion. Utilis&eacute;e sans param&egrave;tres, la commande <b>show grouptable</b> affiche une seule fois les tables de groupe d'h&ocirc;tes IGMP pour tous les groupes de multidiffusion sur toutes les interfaces associ&eacute;es au routeur.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show grouptable</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique l'adresse IP du groupe de multidiffusion &agrave; propos duquel vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la table de groupe d'h&ocirc;tes IGMP toutes les 5&nbsp;secondes pour un groupe de multidiffusion IGMP identifi&eacute; par l'adresse IP 192.168.100.239, tapez&nbsp;:</p>
+
+<p><b>show grouptable index=192.168.100.239 rr=5</b></p>
+
+
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show rasgrouptable</a></p> <div class="expand">
+
+	 <p>Affiche la table de groupe d'h&ocirc;tes pour une interface client d'acc&egrave;s distant. Utilis&eacute;e sans param&egrave;tres, la commande <b>show rasgrouptable</b> affiche une seule fois les tables de groupe d'h&ocirc;tes pour toutes les interfaces client d'acc&egrave;s distant.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show rasgrouptable</b> [[<b>Index</b>=]<i>AdresseIP</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>AdresseIP</i></dt>
+
+<dd>Indique l'adresse IP de l'interface client d'acc&egrave;s distant &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la table de groupe d'h&ocirc;tes pour une interface client d'acc&egrave;s distant d'adresse IP 10.10.1.100 et actualiser les informations toutes les cinq secondes, tapez&nbsp;:</p>
+
+<p><b>show rasgrouptable index=10.10.1.100 rr=5</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show proxygrouptable</a></p> <div class="expand">
+
+	 <p>Affiche la table de groupe d'h&ocirc;tes IGMP pour une interface proxy IGMP. Utilis&eacute;e sans param&egrave;tres, la commande <b>show proxygrouptable</b> affiche une seule fois les informations pour toutes les interfaces.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show proxygrouptable</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les tables de groupes d'h&ocirc;tes IGMP pour toutes les interfaces proxy IGMP et actualiser les informations toutes les cinq secondes, tapez&nbsp;:</p>
+
+<p><b>show proxygrouptable rr=5</b></p>
+
+
+
+</div>
+
+
+
+<h2>Commandes Netsh de routage IP D&eacute;couverte de routeurs</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP D&eacute;couverte de routeurs</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+   <p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+			<p>Configure la d&eacute;couverte de routeurs pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>Disc=</b>]{<b>enable</b> | <b>disable</b>}]<wbr> [[<b>MinInt=</b>]<i>Entier</i>] [[<b>MaxInt=</b>]<i>Entier</i>] [[<b>Life=</b>]<i>Entier</i>] [[<b>Level=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+                    <dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer la d&eacute;couverte de routeurs. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>Disc=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si la d&eacute;couverte de routeurs doit avoir lieu sur cette interface. Le param&egrave;tre <b>enable</b> indique que la d&eacute;couverte de routeurs doit avoir lieu, tandis que le param&egrave;tre <b>disable</b> d&eacute;sactive la d&eacute;couverte de routeurs sur cette interface.</dd>
+
+      <dt>[<b>MinInt=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un intervalle minimal, en minutes, entre l'envoi de paquets de d&eacute;couverte de routeurs.</dd>
+
+      <dt>[<b>MaxInt=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un intervalle maximal, en minutes, entre l'envoi de paquets de d&eacute;couverte de routeurs.</dd>
+
+      <dt>[<b>Life=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie le d&eacute;lai de validit&eacute;, en minutes, d'un paquet de d&eacute;couverte de routeurs envoy&eacute; par ce routeur ou serveur.</dd>
+
+      <dt>[<b>Level=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un nombre indiquant le niveau de pr&eacute;f&eacute;rence d'utilisation de cette interface comme passerelle par d&eacute;faut. Si plusieurs interfaces sont activ&eacute;es pour la d&eacute;couverte de routeurs, un nombre &eacute;lev&eacute; indique un niveau de pr&eacute;f&eacute;rence sup&eacute;rieur.</dd>
+
+	  </dl>
+
+<h3>Remarques</h3>
+
+<ul><li>Une fois ajout&eacute;es, les annonces de d&eacute;couverte de routeurs sont envoy&eacute;es &agrave; des moments al&eacute;atoires, d&eacute;limit&eacute;s par les intervalles minimal et maximal d&eacute;finis.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour activer la d&eacute;couverte de routeurs pour l'interface Connexion au réseau local, avec un intervalle minimal de 7&nbsp;minutes, un intervalle maximal de 10&nbsp;minutes, une dur&eacute;e de vie de 30&nbsp;minutes pour les paquets de d&eacute;couverte de routeurs et une valeur &eacute;gale &agrave; z&eacute;ro (0) pour le niveau de pr&eacute;f&eacute;rence, tapez&nbsp;:</p>
+
+<p><b>add interface &quot;Connexion au réseau local&quot; enable 7 10 30 0</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+			<p>Configure la d&eacute;couverte de routeurs pour une interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>Disc=</b>]{<b>enable</b> | <b>disable</b>}]<wbr> [[<b>MinInt=</b>]<i>Entier</i>] [[<b>MaxInt=</b>]<i>Entier</i>] [[<b>Life=</b>]<i>Entier</i>] [[<b>Level=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+                    <dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer la d&eacute;couverte de routeurs. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>Disc=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si la d&eacute;couverte de routeurs doit avoir lieu sur cette interface. Le param&egrave;tre <b>enable</b> indique que la d&eacute;couverte de routeurs doit avoir lieu, tandis que le param&egrave;tre <b>disable</b> d&eacute;sactive la d&eacute;couverte de routeurs sur cette interface.</dd>
+
+      <dt>[<b>MinInt=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un intervalle minimal, en minutes, entre l'envoi de paquets de d&eacute;couverte de routeurs.</dd>
+
+      <dt>[<b>MaxInt=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un intervalle maximal, en minutes, entre l'envoi de paquets de d&eacute;couverte de routeurs.</dd>
+
+      <dt>[<b>Life=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie le d&eacute;lai de validit&eacute;, en minutes, d'un paquet de d&eacute;couverte de routeurs envoy&eacute; par ce routeur ou serveur.</dd>
+
+      <dt>[<b>Level=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie un nombre indiquant le niveau de pr&eacute;f&eacute;rence d'utilisation de cette interface comme passerelle par d&eacute;faut. Un nombre &eacute;lev&eacute; indique un niveau de pr&eacute;f&eacute;rence sup&eacute;rieur.</dd>
+
+	  </dl>
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour activer la d&eacute;couverte de routeurs pour l'interface Connexion au réseau local, avec un intervalle minimal de 7&nbsp;minutes, un intervalle maximal de 10&nbsp;minutes, une dur&eacute;e de vie de 30&nbsp;minutes pour les paquets de d&eacute;couverte de routeurs et une valeur &eacute;gale &agrave; z&eacute;ro (0) pour le niveau de pr&eacute;f&eacute;rence, tapez&nbsp;:</p>
+
+<p><b>set interface &quot;Connexion au réseau local&quot; enable 7 10 30 0</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+			<p>Supprime la configuration de d&eacute;couverte de routeurs.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer la configuration de d&eacute;couverte de routeurs. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour supprimer la configuration de d&eacute;couverte de routeurs pour une interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+<p><b>delete interface name=&quot;Connexion au réseau local&quot;</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+			<p>Affiche les informations de d&eacute;couverte de routeurs. Utilis&eacute;e sans param&egrave;tres, la commande <b>show interface</b> affiche des informations pour toutes les interfaces.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	  <dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les informations de d&eacute;couverte de routeurs pour une interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+<p><b>show interface &quot;Connexion au réseau local&quot;</b></p>
+
+
+
+</div>
+
+
+
+<h2>Commandes Netsh de routage IP RIP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP RIP.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add peerfilter</a></p> <div class="expand">
+
+			<p>Ajoute un filtre pour les serveurs qui peuvent &ecirc;tre accept&eacute;s comme des homologues.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add peerfilter</b> [<b>Server</b>=]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Server</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du serveur homologue dont vous voulez filtrer le trafic.</dd>
+
+ </dl> </div>
+
+
+
+<p><a class="deplier" href="#">add acceptfilter</a></p> <div class="expand">
+
+	 <p>Ajoute un filtre d'acceptation pour les itin&eacute;raires re&ccedil;us sur une interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add acceptfilter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une paire d'adresses IP. La premi&egrave;re adresse correspond &agrave; l'adresse IP basse et la seconde &agrave; l'adresse IP haute, elles sont utilis&eacute;es pour construire le filtre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour ajouter un filtre d'acceptation pour une interface nomm&eacute;e Connexion au réseau local et une plage d'adresses IP allant de 10.0.0.2 &agrave; 10.11.21.154, tapez&nbsp;:</p>
+
+<p><b>add acceptfilter &quot;Connexion au réseau local&quot; 10.0.0.2 10.11.21.154</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add announcefilter</a></p> <div class="expand">
+
+	 <p>Ajoute un filtre pour les itin&eacute;raires annonc&eacute;s sur une interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add announcefilter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une paire d'adresses IP. La premi&egrave;re adresse correspond &agrave; l'adresse IP basse et la seconde &agrave; l'adresse IP haute, elles sont utilis&eacute;es pour construire le filtre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour ajouter un filtre pour les itin&eacute;raires annonc&eacute;s sur une interface nomm&eacute;e Connexion au réseau local et une plage d'adresses IP allant de 10.0.0.2 &agrave; 10.11.21.154, tapez&nbsp;:</p>
+
+<p><b>add announcefilter Connexion au réseau local 10.0.0.2 10.11.21.154</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add neighbor</a></p> <div class="expand">
+
+	 <p>Ajoute un voisin RIP sur une interface.</p>
+
+
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add neighbor</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>addr=</b>]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>addr=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du voisin RIP que vous voulez ajouter.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour ajouter un voisin RIP situ&eacute; &agrave; l'adresse IP 10.0.0.2 pour une interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+<p><b>add neighbor &quot;Connexion au réseau local&quot; 10.0.0.2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+	 <p>Ajoute RIP &agrave; une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>Metric=</b>]<i>Entier</i>]<wbr> [[<b>UpdateMode=</b>]{<b>demand</b> | <b>periodic</b>}] [[<b>Announce=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}]<wbr> [[<b>Accept=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}]<wbr> [[<b>Expire=</b>]<i>Entier</i>] [[<b>Remove=</b>]<i>Entier</i>] [[<b>Update=</b>]<i>Entier</i>]<wbr> [[<b>AuthMode=</b>]{<b>authnone</b> | <b>authsimplepassword</b>}] [[<b>Tag=</b>]<i>Entier</i>] [[<b>Unicast=</b>]{<b>also</b> | <b>only</b> | <b>disable</b>}]<wbr> [[<b>AccFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}]<wbr> [[<b>AnnFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}] [[<b>Password=</b>]<i>Cha&icirc;ne</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; laquelle vous souhaitez ajouter RIP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>Metric=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie une valeur m&eacute;trique pour les itin&eacute;raires bas&eacute;s sur cette interface.</dd>
+
+
+
+	  <dt>[<b>UpdateMode=</b>]{<b>demand</b> | <b>periodic</b>}</dt>
+
+	  <dd>Sp&eacute;cifie &agrave; quel moment les mises &agrave; jour doivent avoir lieu. Le param&egrave;tre <b>demand</b> indique que les mises &agrave; jour doivent &ecirc;tre effectu&eacute;es sur demande. Le param&egrave;tre <b>periodic</b> indique que les mises &agrave; jour doivent &ecirc;tre effectu&eacute;es &agrave; des intervalles r&eacute;guliers.</dd>
+
+      <dt>[<b>Announce=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels itin&eacute;raires doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>none</b> indique que tous les itin&eacute;raires doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>rip1</b> indique que seuls les itin&eacute;raires RIP version&nbsp;1 doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>rip1compat</b> indique que les annonces doivent &ecirc;tre effectu&eacute;es en utilisant le mode compatible des versions RIP. Le param&egrave;tre <b>rip2</b> indique que seuls les itin&eacute;raires RIP version&nbsp;2 doivent &ecirc;tre annonc&eacute;s.</dd>
+
+      <dt>[<b>Accept=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels itin&eacute;raires doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>none</b> indique que tous les itin&eacute;raires doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>rip1</b> indique que seuls les itin&eacute;raires RIP version&nbsp;1 doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>rip1compat</b> indique que les itin&eacute;raires doivent &ecirc;tre accept&eacute;s en utilisant le mode compatible des versions RIP. Le param&egrave;tre <b>rip2</b> indique que seuls les itin&eacute;raires RIP version&nbsp;2 doivent &ecirc;tre accept&eacute;s.</dd>
+
+      <dt>[<b>Expire=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle d'expiration d'itin&eacute;raire, en secondes.</dd>
+
+      <dt>[<b>Remove=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle de suppression d'itin&eacute;raire, en secondes.</dd>
+
+      <dt>[<b>Update=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle de mise &agrave; jour compl&egrave;te, en secondes.</dd>
+
+      <dt>[<b>AuthMode=</b>]{<b>authnone</b> | <b>authsimplepassword</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si l'autorisation doit &ecirc;tre requise. Le param&egrave;tre <b>authnone</b> indique qu'aucune autorisation n'est requise. Le param&egrave;tre <b>authsimplepassword</b> indique que l'autorisation par mot de passe doit &ecirc;tre requise.</dd>
+
+      <dt>[<b>Tag=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie l'indicateur d'itin&eacute;raire.</dd>
+
+      <dt>[<b>Unicast=</b>]{<b>also</b> | <b>only</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie l'utilisation du mode monodiffusion. Le param&egrave;tre <b>also</b> indique que le mode monodiffusion est &eacute;galement utilis&eacute;. Le param&egrave;tre <b>only</b> indique que seul le mode monodiffusion est utilis&eacute;. Le param&egrave;tre <b>disable</b> indique que le mode monodiffusion doit &ecirc;tre d&eacute;sactiv&eacute;.</dd>
+
+      <dt>[<b>AccFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si les filtres d'acceptation doivent &ecirc;tre inclus, exclus ou d&eacute;sactiv&eacute;s. Le param&egrave;tre <b>include</b> indique que les filtres d'acceptation doivent &ecirc;tre inclus. Le param&egrave;tre <b>exclude</b> indique que les filtres d'acceptation doivent &ecirc;tre exclus. Le param&egrave;tre <b>disable</b> indique que les filtres d'acceptation doivent &ecirc;tre d&eacute;sactiv&eacute;s.</dd>
+
+      <dt>[<b>AnnFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si les filtres d'annonce doivent &ecirc;tre inclus, exclus ou d&eacute;sactiv&eacute;s. Le param&egrave;tre <b>include</b> indique que les filtres d'annonce doivent &ecirc;tre inclus. Le param&egrave;tre <b>exclude</b> indique que les filtres d'annonce doivent &ecirc;tre exclus. Le param&egrave;tre <b>disable</b> indique que les filtres d'annonce doivent &ecirc;tre d&eacute;sactiv&eacute;s.</dd>
+
+      <dt>[<b>Password=</b>]<i>Cha&icirc;ne</i></dt>
+
+	  <dd>Sp&eacute;cifie un mot de passe en texte brut de 16&nbsp;caract&egrave;res maximum.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add helper</a></p> <div class="expand">
+
+	 <p>Installe une DLL d'application d'assistance sous RIP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add helper</b> <i>NomDLL</i></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt><i>NomDLL</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie une DLL qui prend en charge ce contexte.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete peerfilter</a></p> <div class="expand">
+
+	<p> Supprime un filtre pour un serveur homologue accept&eacute;.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete peerfilter</b> [<b>Server</b>=]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Server</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du serveur homologue dont vous ne voulez pas filtrer le trafic.</dd>
+
+ </dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete acceptfilter</a></p> <div class="expand">
+
+	 <p>Supprime un filtre d'acceptation pour les itin&eacute;raires re&ccedil;us sur une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete acceptfilter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une paire d'adresses IP. La premi&egrave;re adresse correspond &agrave; l'adresse IP basse et la seconde &agrave; l'adresse IP haute, elles sont utilis&eacute;es pour construire le filtre.</dd>
+
+</dl>
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour supprimer un filtre d'acceptation pour une interface nomm&eacute;e Connexion au réseau local et une plage d'adresses IP allant de 10.0.0.2 &agrave; 10.11.21.154, tapez&nbsp;:</p>
+
+<p><b>delete acceptfilter &quot;Connexion au réseau local&quot; 10.0.0.2 10.11.21.154</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete announcefilter</a></p> <div class="expand">
+
+	 <p>Supprime un filtre d'annonce d&eacute;fini pour une interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete announcefilter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>Addr=</b>]<i>AdresseIP1</i> <i>AdresseIP2</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une paire d'adresses IP. La premi&egrave;re adresse correspond &agrave; l'adresse IP basse et la seconde &agrave; l'adresse IP haute, elles sont utilis&eacute;es pour construire le filtre.</dd>
+
+</dl>
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour supprimer un filtre d'annonce pour une interface nomm&eacute;e Connexion au réseau local et une plage d'adresses IP allant de 10.0.0.2 &agrave; 10.11.21.154, tapez&nbsp;:</p>
+
+
+
+<p><b>delete announcefilter &quot;Connexion au réseau local&quot; 10.0.0.2 10.11.21.154</b></p> </div>
+
+
+
+<p><a class="deplier" href="#">delete neighbor</a></p> <div class="expand">
+
+	 <p>Supprime un voisin RIP d'une interface. </p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete neighbor</b> [<b>InterfaceName=</b>]<i>NomInterface</i> <i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom d'une interface sur laquelle RIP est disponible. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du voisin RIP &agrave; supprimer.</dd>
+
+</dl>
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour supprimer un voisin RIP situ&eacute; &agrave; l'adresse IP 10.0.0.2 pour une interface nomm&eacute;e Connexion au réseau local, tapez&nbsp;:</p>
+
+<p><b>delete neighbor &quot;Connexion au réseau local&quot; 10.0.0.2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+	 <p>Supprime RIP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer RIP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete helper</a></p> <div class="expand">
+
+	<p>Supprime une DLL d'application d'assistance sp&eacute;cifi&eacute;e de Netsh.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete helper</b> <i>NomApplicationAssistance</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>NomApplicationAssistance</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de fichier de la DLL d'application d'assistance &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+	<p> Configure RIP sur une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>Metric=</b>]<i>Entier</i>]<wbr> [[<b>UpdateMode=</b>]{<b>demand</b> | <b>periodic</b>}]<wbr> [[<b>Announce=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}] [[<b>Accept=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}]<wbr> [[<b>Expire=</b>]<i>Entier</i>] [[<b>Remove=</b>]<i>Entier</i>] [[<b>Update=</b>]<i>Entier</i>]<wbr> [[<b>AuthMode=</b>]{<b>authnone</b> | <b>authsimplepassword</b>}] <wbr> [[<b>Tag=</b>]<i>Entier</i>] [[<b>Unicast=</b>]{<b>also</b> | <b>only</b> | <b>disable</b>}]<wbr> [[<b>AccFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}]<wbr> [[<b>AnnFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}] [[<b>Password=</b>]<i>Cha&icirc;ne</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez configurer RIP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>Metric=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie une valeur m&eacute;trique pour les itin&eacute;raires bas&eacute;s sur cette interface.</dd>
+
+
+
+	  <dt>[<b>UpdateMode=</b>]{<b>demand</b> | <b>periodic</b>}</dt>
+
+	  <dd>Sp&eacute;cifie &agrave; quel moment les mises &agrave; jour doivent avoir lieu. Le param&egrave;tre <b>demand</b> indique que les mises &agrave; jour doivent &ecirc;tre effectu&eacute;es sur demande. Le param&egrave;tre <b>periodic</b> indique que les mises &agrave; jour doivent &ecirc;tre effectu&eacute;es &agrave; des intervalles r&eacute;guliers.</dd>
+
+      <dt>[<b>Announce=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels itin&eacute;raires doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>none</b> indique que tous les itin&eacute;raires doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>rip1</b> indique que seuls les itin&eacute;raires RIP version&nbsp;1 doivent &ecirc;tre annonc&eacute;s. Le param&egrave;tre <b>rip1compat</b> indique que les annonces doivent &ecirc;tre effectu&eacute;es en utilisant le mode compatible des versions RIP. Le param&egrave;tre <b>rip2</b> indique que seuls les itin&eacute;raires RIP version&nbsp;2 doivent &ecirc;tre annonc&eacute;s.</dd>
+
+      <dt>[<b>Accept=</b>]{<b>none</b> | <b>rip1</b> | <b>rip1compat</b> | <b>rip2</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels itin&eacute;raires doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>none</b> indique que tous les itin&eacute;raires doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>rip1</b> indique que seuls les itin&eacute;raires RIP version&nbsp;1 doivent &ecirc;tre accept&eacute;s. Le param&egrave;tre <b>rip1compat</b> indique que les itin&eacute;raires doivent &ecirc;tre accept&eacute;s en utilisant le mode compatible des versions RIP. Le param&egrave;tre <b>rip2</b> indique que seuls les itin&eacute;raires RIP version&nbsp;2 doivent &ecirc;tre accept&eacute;s.</dd>
+
+      <dt>[<b>Expire=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle d'expiration d'itin&eacute;raire, en secondes.</dd>
+
+      <dt>[<b>Remove=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle de suppression d'itin&eacute;raire, en secondes.</dd>
+
+      <dt>[<b>Update=</b>]<i>Entier</i></dt>
+
+	  <dd>Indique la valeur de l'intervalle de mise &agrave; jour compl&egrave;te, en secondes.</dd>
+
+      <dt>[<b>AuthMode=</b>]{<b>authnone</b> | <b>authsimplepassword</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si l'autorisation doit &ecirc;tre requise. Le param&egrave;tre <b>authnone</b> indique qu'aucune autorisation n'est requise. Le param&egrave;tre <b>authsimplepassword</b> indique que l'autorisation par mot de passe doit &ecirc;tre requise.</dd>
+
+      <dt>[<b>Tag=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie l'indicateur d'itin&eacute;raire.</dd>
+
+      <dt>[<b>Unicast=</b>]{<b>also</b> | <b>only</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie l'utilisation du mode monodiffusion. Le param&egrave;tre <b>also</b> indique que le mode monodiffusion est &eacute;galement utilis&eacute;. Le param&egrave;tre <b>only</b> indique que seul le mode monodiffusion est utilis&eacute;. Le param&egrave;tre <b>disable</b> indique que le mode monodiffusion doit &ecirc;tre d&eacute;sactiv&eacute;.</dd>
+
+      <dt>[<b>AccFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si les filtres d'acceptation doivent &ecirc;tre inclus, exclus ou d&eacute;sactiv&eacute;s. Le param&egrave;tre <b>include</b> indique que les filtres d'acceptation doivent &ecirc;tre inclus. Le param&egrave;tre <b>exclude</b> indique que les filtres d'acceptation doivent &ecirc;tre exclus. Le param&egrave;tre <b>disable</b> indique que les filtres d'acceptation doivent &ecirc;tre d&eacute;sactiv&eacute;s.</dd>
+
+      <dt>[<b>AnnFiltMode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si les filtres d'annonce doivent &ecirc;tre inclus, exclus ou d&eacute;sactiv&eacute;s. Le param&egrave;tre <b>include</b> indique que les filtres d'annonce doivent &ecirc;tre inclus. Le param&egrave;tre <b>exclude</b> indique que les filtres d'annonce doivent &ecirc;tre exclus. Le param&egrave;tre <b>disable</b> indique que les filtres d'annonce doivent &ecirc;tre d&eacute;sactiv&eacute;s.</dd>
+
+      <dt>[<b>Password=</b>]<i>Cha&icirc;ne</i></dt>
+
+	  <dd>Sp&eacute;cifie un mot de passe en texte brut de 16&nbsp;caract&egrave;res maximum.</dd></dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour modifier la configuration RIP sur l'interface nomm&eacute;e Connexion au réseau local, en sp&eacute;cifiant une valeur m&eacute;trique &eacute;gale &agrave; 2 et l'ex&eacute;cution des mises &agrave; jour sur demande, tapez&nbsp;:</p>
+
+<p><b>set interface &quot;Connexion au réseau local&quot; metric=2 updatemode=periodic</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set flags</a></p> <div class="expand">
+
+	<p> D&eacute;finit les indicateurs RIP pour une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set flags</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>clear,</b>][<b>splithorizon,</b>][<b>poisonreverse,</b>][<b>triggeredupdates,</b>][<b>cleanupupdates</b>]<wbr>[<b>accepthostroutes,</b>][<b>acceptdefaultroutes,</b>][<b>senddefaultroutes,</b>][<b>nosubnetsummary</b>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez d&eacute;finir les indicateurs. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>clear,</b>][<b>splithorizon,</b>][<b>poisonreverse,</b>][<b>triggeredupdates,</b>][<b>cleanupupdates,</b>][<b>accepthostroutes,</b>][<b>acceptdefaultroutes,</b>][<b>senddefaultroutes,</b>][<b>nosubnetsummary</b>]</dt>
+
+      <dd>Sp&eacute;cifie les strat&eacute;gies utilis&eacute;es pour les indicateurs RIP. Le param&egrave;tre <b>clear</b> indique qu'il faut effacer tous les indicateurs RIP d&eacute;finis. Le param&egrave;tre <b>splithorizon</b> indique qu'il faut activer RIP pour le d&eacute;coupage d'horizon. Le param&egrave;tre <b>poisonreverse</b> indique qu'il faut activer RIP pour l'anti-poison. Le param&egrave;tre <b>triggeredupdates</b> indique que les mises &agrave; jour d&eacute;clench&eacute;es pour RIP doivent avoir lieu. Le param&egrave;tre <b>cleanupupdates</b> indique que les mises &agrave; jour de nettoyage pour RIP doivent avoir lieu. Le param&egrave;tre <b>accepthostroutes</b> indique qu'il faut accepter les itin&eacute;raires d'h&ocirc;tes. Le param&egrave;tre <b>acceptdefaultroutes</b> indique qu'il faut accepter les itin&eacute;raires par d&eacute;faut. Le param&egrave;tre <b>senddefaultroutes</b> indique qu'il faut envoyer les itin&eacute;raires par d&eacute;faut. Le param&egrave;tre <b>nosubnetsummary</b> indique qu'il faut d&eacute;sactiver le r&eacute;sum&eacute; de sous-r&eacute;seau.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+
+
+<ul>
+
+<li>Il ne faut pas placer de virgule apr&egrave;s le dernier param&egrave;tre de strat&eacute;gie.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>D&eacute;finit les param&egrave;tres RIP globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> {[[<b>loglevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}] | <wbr>[[<b>mintrig</b>=]<i>Entier</i>] | [[<b>peermode</b>=]{<b>include</b> | <b>exclude</b> | <b>disable</b>}]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>loglevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+         <dd>Sp&eacute;cifie quels &eacute;v&eacute;nements RIP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement RIP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; RIP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; RIP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; RIP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+<dt>[<b>mintrig</b>=]<i>Entier</i></dt>
+
+        <dd>Indique le d&eacute;lai minimal, en minutes, qui doit s'&eacute;couler entre les d&eacute;clencheurs.</dd>
+
+<dt>[<b>peermode=</b>]{<b>include</b> | <b>exclude</b> | <b>disable</b>}</dt>
+
+<dd>Sp&eacute;cifie si les homologues doivent &ecirc;tre inclus et si le mode homologue doit &ecirc;tre d&eacute;sactiv&eacute;. Le param&egrave;tre <b>include</b> indique que les homologues doivent &ecirc;tre inclus. Le param&egrave;tre <b>exclude</b> indique que les homologues doivent &ecirc;tre exclus. Le param&egrave;tre <b>disable</b> indique que le mode homologue doit &ecirc;tre d&eacute;sactiv&eacute;.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	<p> Affiche la configuration RIP de l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show interface</b> affiche les informations de configuration de toutes les interfaces.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show flags</a></p> <div class="expand">
+
+	 <p>Affiche les indicateurs RIP d&eacute;finis pour une interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show flags</b> affiche des informations pour toutes les interfaces.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show flags</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+	 <p>Affiche les param&egrave;tres RIP globaux.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show ifstats</a> </p> <div class="expand">
+
+	 <p>Affiche les statistiques RIP pour une interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifstats</b> affiche une seule fois des informations pour toutes les interfaces.</p>
+
+
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifstats</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique le num&eacute;ro d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+
+
+<ul>
+
+<li>Pour afficher la liste des valeurs d'index de chaque interface, utilisez la commande <b>show interface</b> dans le contexte Netsh d'interface IP.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les statistiques RIP toutes les 5&nbsp;secondes d'une interface de valeur d'index &eacute;gale &agrave; 1, tapez&nbsp;:</p>
+
+<p><b>show ifstats index=1 rr=5</b></p>
+
+
+
+ </div>
+
+
+
+<p><a class="deplier" href="#">show ifbinding</a></p> <div class="expand">
+
+	 <p>Affiche les liens d'adresse IP pour les interfaces RIP. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifbinding</b> affiche une seule fois les informations pour toutes les interfaces.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifbinding</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr</b>=]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique le num&eacute;ro d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+      <dt>[<b>Rr</b>=]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul><li>Pour afficher la liste des valeurs d'index de chaque interface, utilisez la commande <b>show interface</b> dans le contexte Netsh d'interface IP.</li></ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les liens toutes les 5&nbsp;secondes pour une interface de valeur d'index &eacute;gale &agrave; 1, tapez&nbsp;:</p>
+
+<p><b>show ifbinding index=1 rr=5</b></p>
+
+
+
+</div>
+
+<h2>Commandes Netsh de routage IP de relais</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP de relais.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add dhcpserver</a></p> <div class="expand">
+
+	 <p>Ajoute un serveur DHCP &agrave; la liste des serveurs DHCP dont les messages seront transf&eacute;r&eacute;s par l'agent relais DHCP.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>add dhcpserver</b> <i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt><i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du serveur DHCP que vous voulez ajouter.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+	 <p>Active l'agent relais DHCP sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous voulez activer l'agent relais DHCP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+	 <p>D&eacute;sactive l'agent relais DHCP sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous voulez d&eacute;sactiver l'agent relais DHCP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete dhcpserver</a></p> <div class="expand">
+
+	 <p>Supprime un serveur DHCP de la liste des serveurs DHCP dont les messages seront transf&eacute;r&eacute;s par l'agent relais DHCP. </p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete dhcpserver</b> <i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt><i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du serveur DHCP &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>D&eacute;finit les param&egrave;tres globaux d'enregistrement pour la configuration de l'agent relais DHCP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>LogLevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>LogLevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie quels &eacute;v&eacute;nements de l'agent relais DHCP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; l'agent relais DHCP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; l'agent relais DHCP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; l'agent relais DHCP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; l'agent relais DHCP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+	<p> Met &agrave; jour la configuration de l'agent relais DHCP sur chaque interface.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>relaymode=</b>]{<b>enable</b> | <b>disable</b>}<wbr> [[<b>maxhop=</b>]<i>Entier</i>] [[<b>minsecs=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+     <dd>Requis. Indique le nom de l'interface sur laquelle vous voulez mettre &agrave; jour la configuration de l'agent relais DHCP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>relaymode=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie si l'agent relais DHCP est activ&eacute; ou d&eacute;sactiv&eacute;. Le param&egrave;tre <b>enable</b> indique que l'agent relais DHCP doit &ecirc;tre activ&eacute; pour cette interface. Le param&egrave;tre <b>disable</b> d&eacute;sactive l'agent relais DHCP pour cette interface.</dd>
+
+    <dt>[<b>maxhop=</b>]<i>Entier</i></dt>
+
+	<dd>Sp&eacute;cifie le nombre de sauts qu'un paquet DHCP peut effectuer avant de devoir &ecirc;tre supprim&eacute; et ne plus pouvoir &ecirc;tre relay&eacute;.</dd>
+
+    <dt>[<b>minsecs=</b>]<i>Entier</i></dt>
+
+	<dd>Sp&eacute;cifie le d&eacute;lai minimal, en secondes, depuis l'amor&ccedil;age qui doit appara&icirc;tre dans un paquet DHCP avant de devoir &ecirc;tre envoy&eacute; &agrave; un serveur DHCP contenu dans la liste des serveurs dont les messages seront transf&eacute;r&eacute;s par l'agent relais DHCP.</dd>
+
+ </dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour mettre &agrave; jour la configuration de l'agent relais DHCP sur l'interface nomm&eacute;e Connexion au réseau local avec un nombre maximal de sauts &eacute;gal &agrave; 16 et une valeur de 4&nbsp;secondes pour le d&eacute;lai minimal depuis l'amor&ccedil;age, tapez&nbsp;:</p>
+
+<p><b>set interface &quot;Connexion au réseau local&quot; enable 16 4</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	 <p>Affiche les informations de configuration pour l'agent relais DHCP sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+	 <p>Affiche la configuration globale de l'agent relais DHCP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b> [[<b>Rr=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Rr=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show ifconfig</a></p> <div class="expand">
+
+	 <p>Affiche les informations de configuration de l'agent relais DHCP pour l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifconfig</b> affiche une seule fois les informations pour toutes les interfaces o&ugrave; l'agent relais DHCP est activ&eacute;.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifconfig</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique la valeur d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+    <dt>[<b>Rr=</b>]<i>Entier</i></dt>
+
+	<dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show ifbinding</a></p> <div class="expand">
+
+	 <p>Affiche les liens d'adresse IP pour l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifbinding</b> affiche une seule fois les informations pour toutes les interfaces o&ugrave; l'agent relais DHCP est activ&eacute;.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifbinding</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique la valeur d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+    <dt>[<b>Rr=</b>]<i>Entier</i></dt>
+
+	<dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show ifstats</a></p> <div class="expand">
+
+	 <p>Affiche les statistiques de l'agent relais DHCP pour l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ifstats</b> affiche une seule fois les informations pour toutes les interfaces o&ugrave; l'agent relais DHCP est activ&eacute;.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show ifstats</b> [[<b>Index</b>=]<i>Entier</i>] [[<b>Rr=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>Index</b>=]<i>Entier</i></dt>
+
+<dd>Indique la valeur d'index de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.</dd>
+
+    <dt>[<b>Rr=</b>]<i>Entier</i></dt>
+
+	<dd>Sp&eacute;cifie, en secondes, la fr&eacute;quence d'actualisation des informations.</dd>
+
+</dl> </div>
+
+
+
+<h2>Commandes Netsh de routage IP OSPF</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP OSPF.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>Le protocole OSPF n'est pas disponible sur <noloc>Windows&nbsp;XP &Eacute;dition 64&nbsp;bits</noloc>.</li>
+
+</ul>
+
+
+
+<p><a class="deplier" href="#">add range</a></p> <div class="expand">
+
+	<p>Ajoute la paire adresse IP / masque qui d&eacute;finit une plage d'adresses appartenant &agrave; cette zone. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add range</b> [<b>Areaid=</b>]<i>AdresseIP</i> [<b>Range=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl><dt>[<b>Areaid=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone &agrave; laquelle la plage est ajout&eacute;e.</dd>
+
+<dt>[<b>Range=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP et le masque de la plage &agrave; ajouter.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Les plages OSPF sont utilis&eacute;es pour r&eacute;sumer les itin&eacute;raires au sein de la zone OSPF.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">add area</a></p> <div class="expand">
+
+	 <p>Ajoute un ID pour la zone. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add area</b> [<b>Areaid=</b>]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl><dt>[<b>Areaid=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone &agrave; laquelle vous voulez ajouter la plage.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le param&egrave;tre <b>Areaid</b> est un nombre 32&nbsp;bits exprim&eacute; en notation d&eacute;cimale point&eacute;e, qui identifie la zone OSPF. L'ID de zone ne doit pas forc&eacute;ment correspondre &agrave; une adresse IP ou &agrave; un ID de r&eacute;seau IP. L'ID de zone &eacute;gal &agrave; 0.0.0.0 est r&eacute;serv&eacute; au segment principal du r&eacute;seau. Si la zone repr&eacute;sente un r&eacute;seau mis en sous-r&eacute;seau, vous pouvez utiliser le num&eacute;ro de r&eacute;seau IP du r&eacute;seau mis en sous-r&eacute;seau comme ID pour cette zone.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">add virtif</a></p> <div class="expand">
+
+	<p>Ajoute une interface virtuelle &agrave; un routeur.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add virtif</b> [<b>transareaid=</b>]<i>IDZoneTransition</i> [<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i></nobr></p>
+
+
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>transareaid=</b>]<i>IDZoneTransition</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone de transition utilis&eacute;e pour l'&eacute;change des informations de routage entre le routeur de limite de zone du segment principal et le routeur de limite de zone de la zone non contigu&euml;.</dd>
+
+<dt>[<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'ID de routeur du voisin virtuel &agrave; ajouter.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">add neighbor</a></p> <div class="expand">
+
+	 <p>Ajoute un voisin OSPF &agrave; l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add neighbor</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>addr</b>=]<i>AdresseIP</i><wbr> [<b>nbraddr</b>=]<i>AdresseIP</i> [<b>nbrprio=</b>]<i>Priorit&eacute;</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface &agrave; laquelle vous voulez ajouter un voisin. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>addr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'interface OSPF.</dd>
+
+<dt>[<b>nbraddr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du voisin que vous voulez ajouter.</dd>
+
+<dt>[<b>nbrprio=</b>]<i>Priorit&eacute;</i></dt>
+
+<dd>Requis. Sp&eacute;cifie la priorit&eacute; de routeur OSPF du voisin que vous voulez ajouter.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+	 <p>Configure OSPF sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>areaid</b>=]<i>AdresseIP</i><wbr> [<b>addr</b>=]<i>AdresseIP</i> [<b>mask</b>=]<i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface sur laquelle vous voulez ajouter OSPF. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>areaid</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone &agrave; laquelle l'interface appartient.</dd>
+
+<dt>[<b>addr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'interface &agrave; ajouter.</dd>
+
+<dt>[<b>mask</b>=]<i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le masque de sous-r&eacute;seau de l'interface &agrave; ajouter.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add routefilter</a></p> <div class="expand">
+
+	 <p>Ajoute un filtre d'itin&eacute;raire OSPF.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>add routefilter</b> [<b>Filter=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>Filter=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP et le masque de sous-r&eacute;seau de l'itin&eacute;raire que vous voulez filtrer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add protofilter</a></p> <div class="expand">
+
+	<p>Ajoute un filtre de protocole OSPF.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>add protofilter</b> [<b>filter=</b>]<wbr>{<b>autostatic</b> | <b>local</b> | <b>rip</b> | <b>snmp</b> | <b>nondod</b> | <b>static</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>filter=</b>]{<b>autostatic</b> | <b>local</b> | <b>rip</b> | <b>snmp</b> | <b>nondod</b> | <b>static</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie le filtre de protocole que vous voulez ajouter. Le param&egrave;tre <b>autostatic</b> indique un itin&eacute;raire autostatique RIP. Le param&egrave;tre <b>local</b> indique un itin&eacute;raire ajout&eacute; par le r&eacute;seau auquel l'ordinateur est connect&eacute;. Le param&egrave;tre <b>rip</b> indique que le filtre est ajout&eacute; &agrave; l'aide de RIP. Le param&egrave;tre <b>snmp</b> indique que l'itin&eacute;raire est ajout&eacute; &agrave; l'aide de SNMP. Le param&egrave;tre <b>nondod</b> indique un itin&eacute;raire RTM qui est pr&eacute;sent uniquement lorsqu'une interface DOD est connect&eacute;e. Le param&egrave;tre <b>static</b> indique un itin&eacute;raire RTM.</dd></dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La commande <b>add protofilter</b> est utilis&eacute;e sur un routeur OSPF agissant en tant que routeur de limites de syst&egrave;mes autonomes. Les filtres que vous ajoutez filtrent les autres sources d'itin&eacute;raires par source de protocole, comme les itin&eacute;raires statiques et RIP, de mani&egrave;re &agrave; ce que ces itin&eacute;raires ne soient pas redistribu&eacute;s dans le syst&egrave;me autonome OSPF.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">install</a></p> <div class="expand">
+
+	<p>Installe OSPF.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>install</b></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">delete range</a></p> <div class="expand">
+
+	 <p>Supprime la plage sp&eacute;cifi&eacute;e pour l'ID de zone.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete range</b> [<b>Areaid=</b>]<i>AdresseIP</i> [<b>Range=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+<dt>[<b>Areaid=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone que vous voulez supprimer.</dd>
+
+<dt>[<b>Range=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP et le masque de sous-r&eacute;seau de la zone que vous voulez supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete area</a></p> <div class="expand">
+
+	 <p>Supprime la zone sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete area</b> [<b>Areaid=</b>]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl><dt>[<b>Areaid=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone que vous voulez supprimer.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<p>L'ID de zone est un nombre 32&nbsp;bits exprim&eacute; en notation d&eacute;cimale point&eacute;e, qui identifie la zone OSPF. L'ID de zone ne doit pas forc&eacute;ment correspondre &agrave; une adresse IP ou &agrave; un ID de r&eacute;seau IP. L'ID de zone &eacute;gal &agrave; 0.0.0.0 est r&eacute;serv&eacute; au segment principal du r&eacute;seau. Si la zone repr&eacute;sente un r&eacute;seau mis en sous-r&eacute;seau, vous pouvez utiliser le num&eacute;ro de r&eacute;seau IP du r&eacute;seau mis en sous-r&eacute;seau comme ID pour cette zone.</p> </div>
+
+
+
+<p><a class="deplier" href="#">delete virtif</a></p> <div class="expand">
+
+	 <p>Supprime l'interface virtuelle sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete virtif</b> [<b>transareaid=</b>]<i>IDZoneTransition</i> [<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i></nobr></p>
+
+
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>transareaid=</b>]<i>IDZoneTransition</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone de transition utilis&eacute;e pour l'&eacute;change des informations de routage entre le routeur de limite de zone du segment principal et le routeur de limite de zone de la zone non contigu&euml;.</dd>
+
+<dt>[<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'ID de routeur du voisin virtuel &agrave; supprimer.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete neighbor</a></p> <div class="expand">
+
+	 <p>Supprime le voisin OSPF sp&eacute;cifi&eacute;.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete neighbor</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>addr</b>=]<i>AdresseIP</i><wbr> [<b>nbraddr</b>=]<i>AdresseIP</i> [<b>nbrprio=</b>]<i>Priorit&eacute;</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface de laquelle vous voulez supprimer un voisin. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>addr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'interface de laquelle vous voulez supprimer un voisin.</dd>
+
+<dt>[<b>nbraddr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP du voisin &agrave; supprimer.</dd>
+
+<dt>[<b>nbrprio=</b>]<i>Priorit&eacute;</i></dt>
+
+<dd>Requis. Sp&eacute;cifie la priorit&eacute; de routeur OSPF du voisin &agrave; supprimer.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+	<p>Supprime OSPF de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>addr</b>=]<i>AdresseIP</i> [<b>mask</b>=]<i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface de laquelle vous voulez supprimer OSPF. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>addr</b>=]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'interface &agrave; supprimer.</dd>
+
+<dt>[<b>mask</b>=]<i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le masque de sous-r&eacute;seau de l'interface &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete routefilter</a></p> <div class="expand">
+
+	 <p>Supprime le filtre d'itin&eacute;raire OSPF sp&eacute;cifi&eacute;.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete routefilter</b> [<b>Filter=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>Filter=</b>]<i>AdresseIP</i> <i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP et le masque de sous-r&eacute;seau du filtre d'itin&eacute;raire que vous voulez supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete protofilter</a></p> <div class="expand">
+
+	<p> Supprime le filtre de protocole OSPF sp&eacute;cifi&eacute;.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete protofilter</b> [<b>filter=</b>]<wbr>{<b>autostatic</b> | <b>local</b> | <b>rip</b> | <b>snmp</b> | <b>nondod</b> | <b>static</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>filter=</b>]{<b>autostatic</b> | <b>local</b> | <b>rip</b> | <b>snmp</b> | <b>nondod</b> | <b>static</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie le filtre de protocole que vous voulez supprimer. Le param&egrave;tre <b>autostatic</b> indique un itin&eacute;raire autostatique RIP. Le param&egrave;tre <b>local</b> indique un itin&eacute;raire ajout&eacute; par le r&eacute;seau auquel l'ordinateur est connect&eacute;. Le param&egrave;tre <b>rip</b> indique que le filtre est ajout&eacute; &agrave; l'aide de RIP. Le param&egrave;tre <b>snmp</b> indique que l'itin&eacute;raire est ajout&eacute; &agrave; l'aide de SNMP. Le param&egrave;tre <b>nondod</b> indique un itin&eacute;raire RTM qui est pr&eacute;sent uniquement lorsqu'une interface DOD est connect&eacute;e. Le param&egrave;tre <b>static</b> indique un itin&eacute;raire RTM.</dd></dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La commande <b>delete protofilter</b> est utilis&eacute;e sur un routeur OSPF agissant en tant que routeur de limites de syst&egrave;mes autonomes. Les filtres que vous ajoutez filtrent les autres sources d'itin&eacute;raires par source de protocole, comme les itin&eacute;raires statiques et RIP (Routing Information Protocol), de mani&egrave;re &agrave; ce que ces itin&eacute;raires ne soient pas redistribu&eacute;s dans le syst&egrave;me autonome OSPF.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">uninstall</a></p> <div class="expand">
+
+	<p>Supprime OSPF.</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set area</a></p> <div class="expand">
+
+	 <p>Modifie les param&egrave;tres de la zone sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set area</b> [<b>areaid=</b>]<i>IDZone</i> [[<b>auth=</b>]{<b>none</b> | <b>password</b>}]<wbr> [[<b>stubarea</b>=]{<b>yes</b> | <b>no</b>}] [[<b>metric</b>=]<i>M&eacute;triqueStub</i>] [[<b>sumadv</b>=]{<b>yes</b> | <b>no</b>}]</nobr></p>
+
+
+
+
+
+<h3>Param&egrave;tres</h3>
+
+             <dl><dt>[<b>areaid=</b>]<i>IDZone</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone OSPF dont vous voulez modifier les param&egrave;tres.</dd>
+
+             <dt>[<b>auth=</b>]{<b>none</b> | <b>password</b>}</dt>
+
+<dd>Sp&eacute;cifie si la zone requiert des mots de passe. Si la zone requiert des mots de passe, toutes les interfaces qui se trouvent dans la m&ecirc;me zone et sur le m&ecirc;me segment de r&eacute;seau doivent utiliser le m&ecirc;me mot de passe, tandis que toutes les interfaces qui se trouvent dans la m&ecirc;me zone mais sur des segments de r&eacute;seau diff&eacute;rents peuvent avoir des mots de passe diff&eacute;rents. Par d&eacute;faut, les mots de passe sont requis et le mot de passe est 12345678. Les mots de passe &eacute;tant transmis en texte brut, cette option sert &agrave; l'identification et non &agrave; la s&eacute;curit&eacute;.</dd>
+
+             <dt>[<b>stubarea</b>=]{<b>yes</b> | <b>no</b>}</dt>
+
+<dd>Sp&eacute;cifie si cette zone est configur&eacute;e comme une zone de stub, &agrave; savoir une zone OSPF qui n'&eacute;num&egrave;re pas d'itin&eacute;raires externes. Les itin&eacute;raires provenant de l'ext&eacute;rieur du syst&egrave;me autonome OSPF ne sont pas r&eacute;partis dans ou via les zones de stub. Le routage vers les destinations externes au syst&egrave;me autonome dans ces zones s'effectue uniquement sur la base d'un itin&eacute;raire r&eacute;sum&eacute; par d&eacute;faut. Cela permet de r&eacute;duire le temps syst&egrave;me pour les routeurs dans la zone de stub.</dd>
+
+             <dt>[<b>metric</b>=]<i>M&eacute;triqueStub</i></dt>
+
+<dd>Sp&eacute;cifie le co&ucirc;t de l'itin&eacute;raire r&eacute;sum&eacute; par d&eacute;faut annonc&eacute; par le routeur dans la zone de stub.</dd>
+
+             <dt>[<b>sumadv</b>=]{<b>yes</b> | <b>no</b>}</dt>
+
+<dd>Sp&eacute;cifie s'il faut importer les annonces de r&eacute;sum&eacute;.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set virtif</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres de l'interface virtuelle sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set virtif</b> [<b>transareaid=</b>]<i>IDZoneTransition</i> [<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i><wbr> [[<b>transdelay=</b>]<i>D&eacute;laiTransition</i>] [[<b>retrans=</b>]<i>IntervalleRetransmission</i>]<wbr> [[<b>hello=</b>]<i>IntervalleSalutation</i>] [[<b>dead=</b>]<i>IntervalleInactivit&eacute;</i>] [[<b>password=</b>]<i>MotDePasse</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>transareaid=</b>]<i>IDZoneTransition</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de la zone de transition.</dd>
+
+<dt>[<b>virtnbrid=</b>]<i>IDVoisinVirtuel</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'ID de routeur du voisin virtuel.</dd>
+
+ <dt>[<b>transdelay=</b>]<i>D&eacute;laiTransition</i></dt>
+
+<dd>Sp&eacute;cifie la dur&eacute;e estim&eacute;e en secondes pour la transmission d'un paquet de mise &agrave; jour de l'&eacute;tat des liaisons sur cette interface. Si vous ne sp&eacute;cifiez aucune valeur pour ce param&egrave;tre, le d&eacute;lai estim&eacute; est de 1&nbsp;seconde.
+
+</dd>
+
+<dt>[<b>retrans=</b>]<i>IntervalleRetransmission</i></dt>
+
+<dd>Sp&eacute;cifie la dur&eacute;e en secondes entre les retransmissions des annonces de l'&eacute;tat des liaisons pour les &eacute;l&eacute;ments adjacents qui appartiennent &agrave; cette interface. Une valeur typique de ce param&egrave;tre pour un LAN est 5&nbsp;secondes.</dd>
+
+<dt>[<b>hello=</b>]<i>IntervalleSalutation</i></dt>
+
+<dd>Sp&eacute;cifie, en secondes, l'intervalle entre les transmissions des paquets de salutation par le routeur sur l'interface. La valeur de ce param&egrave;tre doit &ecirc;tre identique pour tous les routeurs connect&eacute;s &agrave; un m&ecirc;me r&eacute;seau. Une valeur typique de ce param&egrave;tre pour un LAN est 10&nbsp;secondes.</dd>
+
+<dt>[<b>dead=</b>]<i>IntervalleInactivit&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie, en secondes, le d&eacute;lai pendant lequel un routeur peut ne pas r&eacute;pondre avant qu'un routeur voisin consid&egrave;re ce routeur comme d&eacute;faillant. Ce param&egrave;tre doit &ecirc;tre un multiple entier de l'intervalle de salutation (en g&eacute;n&eacute;ral&nbsp;4). La valeur de ce param&egrave;tre doit &ecirc;tre identique pour tous les routeurs OSPF connect&eacute;s &agrave; un m&ecirc;me segment de r&eacute;seau.</dd>
+
+<dt>[<b>password=</b>]<i>MotDePasse</i></dt>
+
+<dd>Sp&eacute;cifie le mot de passe pour cette interface, si des mots de passe sont requis pour la zone. Toutes les interfaces qui se trouvent dans la m&ecirc;me zone et sur le m&ecirc;me r&eacute;seau doivent utiliser le m&ecirc;me mot de passe. Par d&eacute;faut, les mots de passe sont requis et le mot de passe est 12345678.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres OSPF pour une interface.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>interfacename=</b>]<i>NomInterface</i> [<b>addr=</b>]<i>AdresseIP</i> [<b>mask=</b>]<i>MasqueSousR&eacute;seau</i><wbr> [[<b>state=</b>]{<b>enable</b> | <b>disable</b>}] [[<b>areaid=</b>]<i>IDZone</i>] [[<b>type=</b>]{<b>nbma</b> | <b>p2p</b> | <b>broadcast</b>}]<wbr> [[<b>prio=</b>]<i>Priorit&eacute;</i>] [[<b>transdelay=</b>]<i>D&eacute;laiTransition</i>] [[<b>retrans=</b>]<i>IntervalleRetransmission</i>]<wbr> [[<b>hello=</b>]<i>IntervalleSalutation</i>] [[<b>dead=</b>]<i>IntervalleInactivit&eacute;</i>] [[<b>poll=</b>]<i>IntervalleInterrogation</i>]<wbr> [[<b>metric=</b>]<i>M&eacute;trique</i>] [[<b>password=</b>]<i>MotDePasse</i>] [[<b>mtu=</b>]<i>TailleMTU</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl><dt>[<b>interfacename=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer les param&egrave;tres. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+
+
+ <dt>[<b>addr=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie l'adresse IP de l'interface.</dd>
+
+
+
+<dt>[<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le masque de sous-r&eacute;seau de l'interface.</dd>
+
+
+
+<dt> [<b>state=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+<dd>Sp&eacute;cifie si l'interface est activ&eacute;e. Le param&egrave;tre <b>enable</b> active l'interface. Le param&egrave;tre <b>disable</b> d&eacute;sactive l'interface.</dd>
+
+
+
+<dt> [<b>areaid=</b>]<i>IDZone</i></dt>
+
+<dd>Sp&eacute;cifie l'adresse IP de la zone d'interface.</dd>
+
+
+
+<dt>[<b>type=</b>]{<b>nbma</b> | <b>p2p</b> | <b>broadcast</b>}</dt>
+
+<dd>Sp&eacute;cifie le type d'interface OSPF pour lequel vous voulez configurer les param&egrave;tres. Le param&egrave;tre <b>nbma</b> d&eacute;signe une interface OSPF de type NBMA (Non-Broadcast Multiple Access). Le param&egrave;tre <b>p2p</b> d&eacute;signe une interface OSPF de type point &agrave; point. Le param&egrave;tre <b>broadcast</b> d&eacute;signe une interface OSPF de type diffusion.</dd>
+
+
+
+<dt>[<b>prio=</b>]<i>Priorit&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie la priorit&eacute; d'interface.</dd>
+
+
+
+<dt>[<b>transdelay=</b>]<i>D&eacute;laiTransition</i></dt>
+
+<dd> Sp&eacute;cifie la dur&eacute;e estim&eacute;e en secondes pour la transmission d'un paquet de mise &agrave; jour de l'&eacute;tat des liaisons sur cette interface. Si vous ne sp&eacute;cifiez aucune valeur pour ce param&egrave;tre, le d&eacute;lai estim&eacute; est de 1&nbsp;seconde.</dd>
+
+
+
+<dt>[<b>retrans=</b>]<i>IntervalleRetransmission</i></dt>
+
+<dd>Sp&eacute;cifie la dur&eacute;e en secondes entre les retransmissions des annonces de l'&eacute;tat des liaisons pour les &eacute;l&eacute;ments adjacents qui appartiennent &agrave; cette interface. Une valeur typique de ce param&egrave;tre pour un LAN est 5&nbsp;secondes.</dd>
+
+
+
+<dt>[<b>hello=</b>]<i>IntervalleSalutation</i></dt>
+
+<dd>Sp&eacute;cifie, en secondes, l'intervalle entre les transmissions des paquets de salutation par le routeur sur l'interface. La valeur de ce param&egrave;tre doit &ecirc;tre identique pour tous les routeurs connect&eacute;s &agrave; un m&ecirc;me r&eacute;seau. Une valeur typique de ce param&egrave;tre pour un LAN est 10&nbsp;secondes.</dd>
+
+
+
+<dt>[<b>dead=</b>]<i>IntervalleInactivit&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie, en secondes, le d&eacute;lai pendant lequel un routeur peut ne pas r&eacute;pondre avant qu'un routeur voisin consid&egrave;re ce routeur comme d&eacute;faillant. Ce param&egrave;tre doit &ecirc;tre un multiple entier de l'intervalle de salutation (en g&eacute;n&eacute;ral&nbsp;4). La valeur de ce param&egrave;tre doit &ecirc;tre identique pour tous les routeurs OSPF connect&eacute;s &agrave; un m&ecirc;me segment de r&eacute;seau.</dd>
+
+
+
+<dt>[<b>poll=</b>]<i>IntervalleInterrogation</i></dt>
+
+<dd>Sp&eacute;cifie le d&eacute;lai en secondes entre les interrogations r&eacute;seau OSPF pour les interfaces NBMA (Non-Broadcast Multiple Access) uniquement. Vous devez d&eacute;finir l'intervalle d'interrogation &agrave; au moins le double de la valeur de l'intervalle d'inactivit&eacute;. Une valeur typique pour un r&eacute;seau X.25 est deux minutes.</dd>
+
+
+
+<dt>[<b>metric=</b>]<i>M&eacute;trique</i></dt>
+
+<dd>Sp&eacute;cifie le co&ucirc;t de l'envoi d'un paquet depuis cette interface. La valeur d&eacute;finie ici est publi&eacute;e comme &eacute;tant le co&ucirc;t de la liaison pour cette interface dans l'annonce de l'&eacute;tat des liaisons effectu&eacute;e par le routeur. Les interfaces rapides sont g&eacute;n&eacute;ralement moins co&ucirc;teuses. La valeur maximale pour ce param&egrave;tre est 32&nbsp;767.</dd>
+
+
+
+<dt>[<b>password=</b>]<i>MotDePasse</i></dt>
+
+<dd>Sp&eacute;cifie le mot de passe pour cette interface, si des mots de passe sont requis pour la zone. Toutes les interfaces qui se trouvent dans la m&ecirc;me zone et sur le m&ecirc;me r&eacute;seau doivent utiliser le m&ecirc;me mot de passe. Par d&eacute;faut, les mots de passe sont requis et le mot de passe est 12345678.</dd>
+
+
+
+<dt>[<b>mtu=</b>]<i>TailleMTU</i></dt>
+
+<dd>Indique la taille maximale, en octets, des paquets IP contenant les informations OSPF qui peuvent &ecirc;tre envoy&eacute;es sans fragmentation. La valeur par d&eacute;faut de la taille IP MTU pour un r&eacute;seau Ethernet est de 1.500&nbsp;octets.</dd></dl> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres OSPF globaux.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>routerid=</b>]<i>AdresseIP</i> [<b>asborder=</b>]{<b>yes</b> | <b>no</b>}<wbr> [[<b>loglevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>routerid=</b>]<i>AdresseIP</i></dt>
+
+<dd>Requis. Indique l'adresse IP du routeur dont vous souhaitez configurer les param&egrave;tres.</dd>
+
+<dt>[<b>asborder=</b>]{<b>yes</b> | <b>no</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie si le routeur fonctionne comme un routeur de fronti&egrave;re de syst&egrave;me autonome.</dd>
+
+<dt>[<b>loglevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+<dd>Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; OSPF. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; OSPF doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; OSPF doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; OSPF doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set routefilter</a></p> <div class="expand">
+
+	 <p>Configure l'action de filtrage d'itin&eacute;raire OSPF.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set routefilter</b> [<b>action=</b>]{<b>drop</b> | <b>accept</b>}</nobr></p>
+
+
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>action=</b>]{<b>drop</b> | <b>accept</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie si le filtre d'itin&eacute;raire rejette ou accepte les paquets. Le param&egrave;tre <b>drop</b> indique que les paquets doivent &ecirc;tre rejet&eacute;s. Le param&egrave;tre <b>accept</b> indique que les paquets doivent &ecirc;tre accept&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set protofilter</a></p> <div class="expand">
+
+	 <p>Configure l'action de filtrage de protocole OSPF.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set protofilter</b> [<b>action=</b>]{<b>drop</b> | <b>accept</b>}</nobr></p>
+
+
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>action=</b>]{<b>drop</b> | <b>accept</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie si le filtre de protocole rejette ou accepte les paquets. Le param&egrave;tre <b>drop</b> indique que les paquets doivent &ecirc;tre rejet&eacute;s. Le param&egrave;tre <b>accept</b> indique que les paquets doivent &ecirc;tre accept&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+	 <p>Affiche les param&egrave;tres OSPF globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show area</a></p> <div class="expand">
+
+	 <p>Affiche les param&egrave;tres de zone.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show area</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show virtif</a></p> <div class="expand">
+
+	 <p>Affiche les param&egrave;tres de toutes les interfaces virtuelles.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show virtif</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	 <p>Affiche les informations de configuration OSPF pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show routefilter</a></p> <div class="expand">
+
+	 <p>Affiche les informations relatives au filtrage d'itin&eacute;raire OSPF.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show routefilter</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show protofilter</a></p> <div class="expand">
+
+	 <p>Affiche les informations relatives au filtrage de protocole OSPF.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show protofilter</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show area</a></p> <div class="expand">
+
+	 <p>Affiche les informations relatives aux zones OSPF.</p>
+
+
+
+	  <h3>Syntaxe</h3>
+
+<p><nobr><b>show area</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show virtif</a></p> <div class="expand">
+
+	 <p>Affiche les informations relatives aux interfaces virtuelles OSPF.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>show virtif</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<h2>Commandes Netsh de routage IP Autodhcp</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP Autodhcp.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add exclusion</a></p> <div class="expand">
+
+	 <p>Ajoute une exclusion &agrave; l'&eacute;tendue de l'allocateur DHCP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>add exclusion</b> <i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une adresse IP &agrave; exclure de l'&eacute;tendue de l'allocateur DHCP.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete exclusion</a></p> <div class="expand">
+
+	<p>Supprime une exclusion de l'&eacute;tendue de l'allocateur DHCP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete exclusion</b> <i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>AdresseIP</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une adresse IP d&eacute;j&agrave; exclue de l'&eacute;tendue de l'allocateur DHCP.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">install</a></p> <div class="expand">
+
+	<p>Installe le protocole de routage sous IP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>install</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres globaux pour l'allocation DHCP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> {[[<b>scopenetwork=</b>]<i>AdresseIP</i>] | [[<b>scopemask=</b>]<i>MasqueSousR&eacute;seau</i>] | <wbr>[[<b>leasetime=</b>]<i>Minutes</i>] | [[<b>loglevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>scopenetwork=</b>]<i>AdresseIP</i></dt>
+
+<dd>Sp&eacute;cifie l'adresse IP pour l'&eacute;tendue de l'allocateur DHCP.</dd>
+
+      <dt>[<b>scopemask=</b>]<i>MasqueSousR&eacute;seau</i></dt>
+
+	  <dd>Sp&eacute;cifie le masque de sous-r&eacute;seau associ&eacute; &agrave; l'adresse IP pour l'&eacute;tendue.</dd>
+
+      <dt>[<b>leasetime=</b>]<i>Minutes</i></dt>
+
+	  <dd>Sp&eacute;cifie, en minutes, la dur&eacute;e du bail.</dd>
+
+      <dt>[<b>LogLevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; DHCP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; DHCP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; DHCP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; DHCP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour d&eacute;finir le r&eacute;seau IP pour l'allocation DHCP &agrave; 10.10.10.0, avec un masque de sous-r&eacute;seau d'&eacute;tendue associ&eacute; de 255.255.255.0, une dur&eacute;e de bail de 11.520&nbsp;minutes (8&nbsp;jours) et l'enregistrement des informations pour tous les &eacute;v&eacute;nements apparent&eacute;s, tapez&nbsp;:</p>
+
+<p><b>set global 10.10.10.0 255.255.255.0 11520 info</b></p>
+
+<p>Pour ajuster uniquement la dur&eacute;e de bail de mani&egrave;re globale pour toutes les &eacute;tendues sur toutes les interfaces &agrave; la valeur de 4320&nbsp;minutes (3&nbsp;jours), tapez&nbsp;:</p>
+
+<p><b>set global leasetime=4320</b></p>
+
+
+
+ </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres de l'allocateur DHCP pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>enable</b> | <b>disable</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez configurer les param&egrave;tres. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>mode=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie si l'allocation DHCP est activ&eacute;e ou d&eacute;sactiv&eacute;e pour l'interface.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+	 <p>Affiche la configuration globale de l'allocateur DHCP.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	 <p>Affiche la configuration de l'allocateur DHCP pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">uninstall</a></p> <div class="expand">
+
+	<p>Supprime le protocole de routage sous IP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><b>uninstall</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<h2>Commandes Netsh de routage IP Dnsproxy</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP Dnsproxy.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>D&eacute;finit les param&egrave;tres de proxy DNS globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>querytimeout=</b>]<i>Entier</i> [[<b>dnsmode=</b>]{<b>enable</b> | <b>disable</b>}]<wbr> [[<b>winsmode=</b>]{<b>enable</b> | <b>disable</b>}] [[<b>loglevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>querytimeout=</b>]<i>Entier</i></dt>
+
+<dd>Requis. Sp&eacute;cifie un d&eacute;lai d'expiration, en secondes, pour les requ&ecirc;tes de proxy DNS.</dd>
+
+      <dt>[<b>dnsmode=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si l'op&eacute;ration de proxy DNS est activ&eacute;e ou d&eacute;sactiv&eacute;e.</dd>
+
+      <dt>[<b>winsmode=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si l'op&eacute;ration de proxy WINS est activ&eacute;e ou d&eacute;sactiv&eacute;e.</dd>
+
+	  <dt>[<b>loglevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+	  <dd>Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif au proxy DNS. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives au proxy DNS doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs au proxy DNS doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs au proxy DNS doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl>
+
+
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour sp&eacute;cifier un d&eacute;lai d'expiration de 10&nbsp;secondes pour les requ&ecirc;tes, activer l'op&eacute;ration de proxy DNS et de proxy WINS, et d&eacute;sactiver l'enregistrement des &eacute;v&eacute;nements relatifs au proxy DNS, tapez&nbsp;:</p>
+
+<p><b>set global 10 enable enable none</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">install</a></p> <div class="expand">
+
+	<p>Installe le protocole de routage sous IP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><b>install</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a> </p> <div class="expand">
+
+	<p>Configure les param&egrave;tres de proxy DNS pour une interface.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>mode=</b>]{<b>enable</b> | <b>disable</b> | <b>default</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer les param&egrave;tres. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>mode=</b>]{<b>enable</b> | <b>disable</b> | <b>default</b>}</dt>
+
+	  <dd>Sp&eacute;cifie si le proxy DNS est activ&eacute;, d&eacute;sactiv&eacute;, ou d&eacute;fini &agrave; la valeur par d&eacute;faut pour l'interface sp&eacute;cifi&eacute;e. Le param&egrave;tre <b>enable</b> indique que le proxy DNS est activ&eacute;. Le param&egrave;tre <b>disable</b> indique que le proxy DNS est d&eacute;sactiv&eacute;. Le param&egrave;tre <b>default</b> indique que le proxy DNS est d&eacute;fini &agrave; la valeur par d&eacute;faut pour l'interface.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand"> Affiche la configuration globale du proxy DNS.
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	 <p>Affiche la configuration du proxy DNS pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">uninstall</a></p> <div class="expand">
+
+	<p>Supprime le protocole de routage sous IP.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><b>uninstall</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<h2>Commandes Netsh de routage IP NAT</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IP NAT.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add addressmapping</a></p> <div class="expand">
+
+	 <p>Ajoute un mappage d'adresse IP au pool d'adresses NAT (Network Address Translation) pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>add addressmapping</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>public=</b>]<i>AdresseIP</i><wbr> [<b>private=</b>]<i>AdresseIP</i> [<b>inboundsessions=</b>]{<b>enable</b> | <b>disable</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface sur laquelle vous voulez utiliser NAT. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>public=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie l'adresse IP utilis&eacute;e sur un r&eacute;seau public.</dd>
+
+      <dt>[<b>private=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie l'adresse IP dans le pool des adresses disponibles sur le r&eacute;seau priv&eacute;.</dd>
+
+     <dt>[<b>inboundsessions=</b>]{<b>enable</b> | <b>disable</b>}</dt>
+
+	 <dd>Requis. Sp&eacute;cifie si les sessions entrantes sont activ&eacute;es ou d&eacute;sactiv&eacute;es. Le param&egrave;tre <b>enable</b> indique que les sessions entrantes sont activ&eacute;es. Le param&egrave;tre <b>disable</b> indique que les sessions entrantes sont d&eacute;sactiv&eacute;es.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour mapper l'adresse IP publique 10.11.11.1 sur l'adresse IP priv&eacute;e 10.10.10.1 et d&eacute;sactiver les sessions entrantes pour ce mappage de table NAT, tapez&nbsp;:</p>
+
+<p><b>add addressmapping &quot;Connexion au réseau local&quot; 10.11.11.1 10.10.10.1 disable</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add addressrange</a></p> <div class="expand">
+
+	 <p>Ajoute une plage d'adresses au pool d'adresses NAT pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>add addressrange</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>start=</b>]<i>AdresseIP</i> [<b>end=</b>]<i>AdresseIP</i><wbr> [<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez ajouter une plage d'adresses au pool d'adresses.</dd>
+
+      <dt>[<b>start=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie l'adresse IP de d&eacute;but de la plage d'adresses.</dd>
+
+      <dt>[<b>end=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie l'adresse IP de fin de la plage d'adresses.</dd>
+
+      <dt>[<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie le masque de sous-r&eacute;seau IP associ&eacute; &agrave; la plage r&eacute;seau d&eacute;limit&eacute;e par les adresses IP de d&eacute;but et de fin.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand">
+
+	 <p>Configure NAT sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>mode=</b>]{<b>full</b> | <b>addressonly</b> | <b>private</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface sur laquelle vous voulez configurer NAT. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>mode=</b>]{<b>full</b> | <b>addressonly</b> | <b>private</b>}</dt>
+
+	  <dd>Indique le type de mode utilis&eacute; par l'interface (int&eacute;gral, adresse uniquement ou priv&eacute;).</dd>
+
+ </dl> </div>
+
+
+
+<p><a class="deplier" href="#">add portmapping</a></p> <div class="expand">
+
+	 <p>Ajoute un mappage de port de protocole sur l'interface NAT.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>add portmapping</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>proto=</b>]{<b>tcp</b> | <b>udp</b>} [<b>publicip=</b>]{<i>AdresseIP</i> | <b>0.0.0.0</b>}<wbr> [<b>publicport=</b>]<i>Entier</i> [<b>privateip=</b>]<i>AdresseIP</i> [<b>privateport=</b>]<i>Entier</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+	  <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	  <dd>Requis. Indique le nom de l'interface &agrave; laquelle vous souhaitez ajouter un mappage de port. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>proto=</b>]{<b>tcp</b> | <b>udp</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie si le type de protocole est TCP ou UDP.</dd>
+
+      <dt>[<b>publicip=</b>]{<i>AdresseIP</i> | <b>0.0.0.0</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie soit une adresse IP externe sur le r&eacute;seau public, soit 0.0.0.0 pour indiquer toutes les adresses IP non sp&eacute;cifi&eacute;es dans la plage d'adresses du r&eacute;seau priv&eacute;.</dd>
+
+      <dt>[<b>publicport=</b>]<i>Entier</i></dt>
+
+	  <dd> Requis. Sp&eacute;cifie le port de protocole public &agrave; l'aide d'un nombre compris entre 0 et 9999.</dd>
+
+      <dt>[<b>privateip=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie une adresse IP dans la plage d'adresses du r&eacute;seau priv&eacute;.</dd>
+
+      <dt>[<b>privateport=</b>]<i>Entier</i></dt>
+
+	  <dd>Requis. Sp&eacute;cifie le port de protocole priv&eacute; &agrave; l'aide d'un nombre compris entre 0 et 9999.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete addressmapping</a></p> <div class="expand">
+
+	 <p>Supprime un mappage d'adresse du pool d'adresses NAT pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete addressmapping</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>public=</b>]<i>AdresseIP</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer un mappage d'adresse. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>public=</b>]<i>AdresseIP</i></dt>
+
+<dd>Sp&eacute;cifie l'adresse IP &agrave; supprimer. Si vous ne sp&eacute;cifiez aucune adresse, tous les mappages d'adresses du pool d'adresses NAT sont supprim&eacute;s de l'interface.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete addressrange</a></p> <div class="expand">
+
+	 <p>Supprime une plage d'adresses du pool d'adresses NAT pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete addressrange</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>start=</b>]<i>AdresseIP</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer une plage d'adresses. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>start=</b>]<i>AdresseIP</i></dt>
+
+	  <dd>Requis. Indique l'adresse IP du d&eacute;but de la plage &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand">
+
+	 <p>Supprime NAT (Network Address Translation) de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface pour laquelle vous voulez supprimer l'utilisation de NAT. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete portmapping</a></p> <div class="expand">
+
+	 <p>Supprime un mappage de port de protocole de l'interface NAT sp&eacute;cifi&eacute;e.</p>
+
+
+
+ <h3>Syntaxe</h3>
+
+<p><nobr><b>delete portmapping</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>proto=</b>]{<b>tcp</b> | <b>udp</b>}]<wbr> [<b>publicip=</b>]{<i>AdresseIP</i> | <b>0.0.0.0</b>}] [[<b>publicport=</b>]<i>Entier</i>] [[<b>privateip=</b>]<i>AdresseIP</i>] [<b>privateport=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+	  <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	  <dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer un mappage de port. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+      <dt>[<b>proto=</b>]{<b>tcp</b> | <b>udp</b>}</dt>
+
+	  <dd>Sp&eacute;cifie le type de protocole. Le param&egrave;tre <b>tcp</b> indique que le type de protocole est TCP (Transmission Control Protocol). Le param&egrave;tre <b>udp</b> indique que le type de protocole est UDP (User Datagram Protocol).</dd>
+
+      <dt>[<b>publicip=</b>]{<i>AdresseIP</i> | <b>0.0.0.0</b>}</dt>
+
+	  <dd>Sp&eacute;cifie soit une adresse IP externe sur le r&eacute;seau public, soit 0.0.0.0 pour indiquer toutes les adresses IP non sp&eacute;cifi&eacute;es dans la plage d'adresses du r&eacute;seau priv&eacute;.</dd>
+
+      <dt>[<b>publicport=</b>]<i>Entier</i></dt>
+
+	  <dd>Sp&eacute;cifie le port de protocole public &agrave; l'aide d'un nombre compris entre 0 et 9999.</dd>
+
+<dt>[<b>privateip=</b>]<i>AdresseIP</i></dt>
+
+<dd>Sp&eacute;cifie une adresse IP dans la plage d'adresses du r&eacute;seau priv&eacute;.</dd>
+
+<dt>[<b>privateport=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le port de protocole priv&eacute; &agrave; l'aide d'un nombre compris entre 0 et 9999.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+	 <p>D&eacute;finit les param&egrave;tres NAT globaux.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> {[[<b>tcptimeoutmins=</b>]<i>Entier</i>] | [[<b>udptimeoutmins=</b>]<i>Entier</i>] | <wbr>[[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>tcptimeoutmins=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie, en minutes, la valeur du d&eacute;lai d'expiration pour les mappages TCP.</dd>
+
+<dt>[<b>udptimeoutmins=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie, en minutes, la valeur du d&eacute;lai d'expiration pour les mappages UDP.</dd>
+
+<dt>[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+<dd>Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; NAT. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; NAT doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; NAT doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; NAT doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand">
+
+	 <p>Configure les param&egrave;tres NAT pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<i>Full</i> | <i>AddressOnly</i> | <i>Private</i>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer les param&egrave;tres. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>mode=</b>]{<i>Full</i> | <i>AddressOnly</i> | <i>Private</i>}</dt>
+
+<dd>Requis. Indique le type de mode utilis&eacute; par l'interface (int&eacute;gral, adresse uniquement ou priv&eacute;).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+	 <p>Affiche la configuration globale de l'interface NAT (Network Address Translation).</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand">
+
+	 <p>Affiche la configuration NAT (Network Address Translation) pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+  <h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+
+
+<h2>Commandes Netsh de routage IPX</h2>
+
+
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IPX.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand"><p>Affiche les informations de configuration pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add interface</a></p> <div class="expand"><p>Ajoute des entr&eacute;es d'interface &agrave; la configuration IPX.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Sp&eacute;cifie le nom de l'interface &agrave; laquelle vous voulez ajouter des entr&eacute;es. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete interface</a></p> <div class="expand"><p>Supprime des entr&eacute;es d'interface de la configuration IPX.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer des entr&eacute;es. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand"><p>Met &agrave; jour la configuration IPX sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+	 <h3>Syntaxe</h3>
+
+<p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}] |<wbr> [[<b>wanprotocol=</b>]{<b>ppp</b> | <b>ipxwan</b>}]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez mettre &agrave; jour la configuration IPX.  Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+	<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;admstate&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute; sur l'interface.</dd>
+
+    <dt>[<b>wanprotocol=</b>]{<b>ppp</b> | <b>ipxwan</b>}</dt>
+
+	<dd>Sp&eacute;cifie le protocole sur l'interface, PPP ou ipxwan.</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show route</a></p> <div class="expand"><p>Affiche des informations de routage pour une adresse r&eacute;seau sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show route</b> <i>AdresseR&eacute;seau</i></nobr></p>
+
+
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show staticroute</a></p> <div class="expand"><p>Affiche des informations de configuration.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show staticroute</b> [<b>InterfaceName=</b>]<i>NomInterface</i> <i>AdresseR&eacute;seau</i></nobr></p>
+
+
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations.  Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Requis. Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add staticroute</a></p> <div class="expand"><p>Ajoute des entr&eacute;es &agrave; la configuration IPX de l'interface sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add staticroute</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i>] | [[<b>ticks=</b>]<i>Entier</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez ajouter des entr&eacute;es &agrave; la configuration IPX. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i></dt>
+
+<dd>Sp&eacute;cifie une adresse MAC de tron&ccedil;on suivant sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>ticks=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de cycles sous la forme d'un entier d&eacute;cimal.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete staticroute</a></p> <div class="expand"><p>Supprime une entr&eacute;e de la configuration IPX de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete staticroute</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i>] | [[<b>ticks=</b>]<i>Entier</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer une entr&eacute;e.  Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i></dt>
+
+<dd>Sp&eacute;cifie une adresse MAC de tron&ccedil;on suivant sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>ticks=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de cycles sous la forme d'un entier d&eacute;cimal.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set staticroute</a></p> <div class="expand"><p>Met &agrave; jour la configuration IPX de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set staticroute</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i>] | [[<b>ticks=</b>]<i>Entier</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface dont vous souhaitez mettre &agrave; jour la configuration IPX.  Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>nexthopmacaddress=</b>]<i>AdresseMAC</i></dt>
+
+<dd>Sp&eacute;cifie une adresse MAC de tron&ccedil;on suivant sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>ticks=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de cycles sous la forme d'un entier d&eacute;cimal.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show service</a></p> <div class="expand"><p>Affiche des informations de configuration de noms de services. Utilis&eacute;e sans param&egrave;tres, la commande <b>show service</b> affiche tous les types et noms de services.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show service</b> [<i>TypeService</i>] [<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>TypeService</i></dt>
+
+<dd>Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt><i>NomService</i></dt>
+
+<dd>Indique le nom du service &agrave; propos duquel vous souhaitez afficher des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show staticservice</a></p> <div class="expand"><p>Affiche des informations de configuration &agrave; propos du service d'itin&eacute;raire statique.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show staticservice</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<i>TypeService</i>] [<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>TypeService</i></dt>
+
+<dd>Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt><i>NomService</i></dt>
+
+<dd>Sp&eacute;cifie un nom de service.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add staticservice</a></p> <div class="expand"><p>Ajoute des entr&eacute;es &agrave; la configuration IPX d'une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add staticservice</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>TypeService</i>] | [<i>NomService</i>] | [<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>node=</b>]<i>AdresseN&oelig;ud</i>] | [[<b>socket=</b>]<i>AdresseSocket</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez ajouter des entr&eacute;es &agrave; la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>TypeService</i></dt>
+
+<dd>Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt><i>NomService</i></dt>
+
+<dd>Sp&eacute;cifie un nom de service.</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>node=</b>]<i>AdresseN&oelig;ud</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>socket=</b>]<i>AdresseSocket</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete staticservice</a></p> <div class="expand"><p>Supprime une entr&eacute;e de la configuration IPX d'une interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete staticservice</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>TypeService</i>] | [<i>NomService</i>] | [<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>node=</b>]<i>AdresseN&oelig;ud</i>] | [[<b>socket=</b>]<i>AdresseSocket</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer une entr&eacute;e de la configuration IPX. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>TypeService</i></dt>
+
+<dd>Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt><i>NomService</i></dt>
+
+<dd>Sp&eacute;cifie un nom de service.</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>node=</b>]<i>AdresseN&oelig;ud</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>socket=</b>]<i>AdresseSocket</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set staticservice</a></p> <div class="expand"><p>Met &agrave; jour la configuration d'itin&eacute;raire statique IPX.</p>
+
+
+
+	 <h3>Syntaxe</h3>
+
+<p><nobr><b>set staticservice</b> [<b>InterfaceName=</b>]<i>NomInterface</i> {[<i>TypeService</i>] | [<i>NomService</i>] | [<i>AdresseR&eacute;seau</i>] | <wbr>[[<b>node=</b>]<i>AdresseN&oelig;ud</i>] | [[<b>socket=</b>]<i>AdresseSocket</i>] | [[<b>hops=</b>]<i>Entier</i>]}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface dont vous souhaitez mettre &agrave; jour la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt><i>TypeService</i></dt>
+
+<dd>Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt><i>NomService</i></dt>
+
+<dd>Sp&eacute;cifie un nom de service.</dd>
+
+<dt><i>AdresseR&eacute;seau</i></dt>
+
+<dd>Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>node=</b>]<i>AdresseN&oelig;ud</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 12&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>socket=</b>]<i>AdresseSocket</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>hops=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le nombre de tron&ccedil;ons sous la forme d'un entier d&eacute;cimal.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set filter</a></p> <div class="expand"><p>Met &agrave; jour la configuration du filtre du routeur IPX.</p>
+
+
+
+	 <h3>Syntaxe</h3>
+
+<p><nobr><b>set filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>mode=</b>]{<b>input</b> | <b>output</b>}] <wbr>[[<b>action=</b>]{<b>permit</b> | <b>deny</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface dont vous souhaitez mettre &agrave; jour la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+	<dd>Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+    <dt>[<b>action=</b>]{<b>permit</b> | <b>deny</b>}</dt>
+
+	<dd>Sp&eacute;cifie l'action (autoriser ou refuser).</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show filter</a></p> <div class="expand">
+
+	 <p>Affiche des informations de configuration de filtre IPX pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add filter</a></p> <div class="expand"><p>Ajoute des entr&eacute;es de filtre de routeur &agrave; la configuration IPX.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[[<b>srcnet=</b>]<i>SousR&eacute;seauSource</i>] [[<b>srcnode=</b>]<i>N&oelig;udSource</i>] [[<b>srcsocket=</b>]<i>SocketSource</i>]<wbr> [[<b>dstnet=</b>]<i>SousR&eacute;seauDestination</i>] [[<b>dstnode=</b>]<i>N&oelig;udDestination</i>] [[<b>dstsocket=</b>]<i>SocketDestination</i>]<wbr> [[<b>pkttype=</b>]<i>TypePaquet</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+    <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	<dd>Requis. Indique le nom de l'interface &agrave; laquelle vous souhaitez ajouter des entr&eacute;es de filtre. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+    <dd>Requis. Sp&eacute;cifie le mode.</dd>
+
+	<dt>[<b>srcnet=</b>]<i>SousR&eacute;seauSource</i></dt>
+
+	<dd>Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>srcnode=</b>]<i>N&oelig;udSource</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>srcsocket=</b>]<i>SocketSource</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>dstnet=</b>]<i>SousR&eacute;seauDestination</i></dt>
+
+	<dd>Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>dstnode=</b>]<i>N&oelig;udDestination</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>dstsocket=</b>]<i>SocketDestination</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>pkttype=</b>]<i>TypePaquet</i></dt>
+
+<dd>Sp&eacute;cifie un type de paquet sur 1&nbsp;octet dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete filter</a></p> <div class="expand"><p>Supprime des entr&eacute;es de filtre de routeur de la configuration IPX.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[[<b>srcnet=</b>]<i>SousR&eacute;seauSource</i>] [[<b>srcnode=</b>]<i>N&oelig;udSource</i>] [[<b>srcsocket=</b>]<i>SocketSource</i>]<wbr> [[<b>dstnet=</b>]<i>SousR&eacute;seauDestination</i>] [[<b>dstnode=</b>]<i>N&oelig;udDestination</i>] [[<b>dstsocket=</b>]<i>SocketDestination</i>]<wbr> [[<b>pkttype=</b>]<i>TypePaquet</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+    <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer une entr&eacute;e de filtre. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+    <dd>Requis. Sp&eacute;cifie le mode.</dd>
+
+	<dt>[<b>srcnet=</b>]<i>SousR&eacute;seauSource</i></dt>
+
+	<dd>Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>srcnode=</b>]<i>N&oelig;udSource</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>srcsocket=</b>]<i>SocketSource</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>dstnet=</b>]<i>SousR&eacute;seauDestination</i></dt>
+
+	<dd>Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>dstnode=</b>]<i>N&oelig;udDestination</i></dt>
+
+	<dd>Sp&eacute;cifie une adresse de n&oelig;ud sur 6&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>dstsocket=</b>]<i>SocketDestination</i></dt>
+
+<dd>Sp&eacute;cifie une adresse de socket sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>pkttype=</b>]<i>TypePaquet</i></dt>
+
+<dd>Sp&eacute;cifie un type de paquet sur 1&nbsp;octet dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand"><p>Affiche les informations de configuration IPX globale.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand"><p>Configure les param&egrave;tres IPX globaux.</p>
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>set global</b> [<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3><dl>
+
+<dt>[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; IPX. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; IPX doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; IPX doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; IPX doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<h2>Commandes Netsh de routage IPX NetBIOS</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IPX NetBIOS.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand"><p>Affiche la propagation des diffusions et du trafic IPX NetBIOS sur les interfaces de routage.</p>
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>show interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand"><p>Configure la propagation des diffusions et du trafic IPX NetBIOS sur les interfaces de routage.</p>
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>bcastaccept=</b>]{<b>enabled</b> | <b>disabled</b>}]<wbr> [[<b>bcastdeliver=</b>]{<b>enabled</b> | <b>disabled</b> | <b>staticonly</b> | <b>onlywhenup</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+     <dt>[<b>InterfaceName=</b>]<i>NomInterface</i> </dt>
+
+	<dd>Requis. Indique le nom de l'interface sur laquelle vous souhaitez configurer la propagation. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>bcastaccept=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+	<dd>Sp&eacute;cifie si l'interface de routage doit accepter les diffusions et le trafic NetBIOS.</dd>
+
+    <dt>[<b>bcastdeliver=</b>]{<b>enabled</b> | <b>disabled</b> | <b>staticonly</b> | <b>onlywhenup</b>}</dt>
+
+	<dd>Sp&eacute;cifie si et comment l'interface de routage doit d&eacute;livrer les diffusions et le trafic NetBIOS. Si le param&egrave;tre <b>bcastdeliver</b> est activ&eacute;, toutes les diffusions et le trafic sont transf&eacute;r&eacute;s. Si le param&egrave;tre <b>bcastdeliver</b> est d&eacute;sactiv&eacute;, aucune diffusion et aucun trafic n'est transf&eacute;r&eacute;. Le param&egrave;tre <b>onlywhenup</b> indique que les diffusions et le trafic sont transf&eacute;r&eacute;s uniquement lorsque l'interface est active. Le param&egrave;tre <b>staticonly</b> indique que les diffusions et le trafic sont transf&eacute;r&eacute;s uniquement pour les itin&eacute;raires statiques.
+
+</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show nbname</a></p> <div class="expand"><p>Affiche les noms NetBIOS statiques sur l'interface de routage sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>show nbname</b> [<b>InterfaceName=</b>]<i>NomInterface</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add nbname</a></p> <div class="expand"><p>Ajoute un nom NetBIOS statique &agrave; l'interface de routage sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>add nbname</b> [<b>InterfaceName=</b>]<i>NomInterface</i> <i>NomNetBIOS</i> [[<b>nbtype=</b>]<i>Type</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	<dd>Requis. Indique le nom de l'interface &agrave; laquelle vous souhaitez ajouter un nom. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt><i>NomNetBIOS</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie le nom NetBIOS que vous voulez ajouter.</dd>
+
+    <dt>[<b>nbtype=</b>]<i>Type</i></dt>
+
+	<dd>Sp&eacute;cifie un type de nom NetBIOS sur 1&nbsp;octet dont la longueur n'est pas sup&eacute;rieure &agrave; 2&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete nbname</a></p> <div class="expand"><p>Supprime un nom NetBIOS statique de l'interface de routage sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+    <p><nobr><b>delete nbname</b> [<b>InterfaceName=</b>]<i>NomInterface</i> <i>NomNetBIOS</i> [<b>nbtype=</b>]<i>Type</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+      <dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+	<dd>Requis. Indique le nom de l'interface de laquelle vous souhaitez supprimer un nom. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt><i>NomNetBIOS</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie le nom NetBIOS que vous voulez supprimer.</dd>
+
+    <dt>[<b>nbtype=</b>]<i>Type</i></dt>
+
+	<dd>Sp&eacute;cifie un type de nom NetBIOS sur 1&nbsp;octet dont la longueur n'est pas sup&eacute;rieure &agrave; 2&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+</dl> </div>
+
+
+
+<h2>Commandes Netsh de routage IPX RIP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IPX RIP.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand"><p>Affiche l'&eacute;tat IPX RIP de l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show interface</b> affiche des informations pour toutes les interfaces.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>]</nobr></p>
+
+
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand"><p>Configure des interfaces IPX RIP.</p>
+
+<h3>Syntaxe</h3>
+
+ <p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}] <wbr>[[<b>advertise=</b>]{<b>enabled</b> | <b>disabled</b>}] [[<b>listen=</b>]{<b>enabled</b> | <b>disabled</b>}] [[<b>gnsreply=</b>]{<b>enabled</b> | <b>disabled</b>}]<wbr> [[<b>updatemode=</b>]{<b>standard</b> | <b>none</b> | <b>autostatic</b>}] [[<b>interval=</b>]<i>Entier</i>] [[<b>agemultiplier=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+ <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i> </dt>
+
+<dd>Requis. Indique le nom de l'interface que vous voulez configurer. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;admstate&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>advertise=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;advertise&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>listen=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;listen&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>gnsreply=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;gnsreply&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>updatemode=</b>]{<b>standard</b> | <b>none</b> | <b>autostatic</b>}</dt>
+
+<dd>Sp&eacute;cifie &agrave; quel moment et de quelle mani&egrave;re les mises &agrave; jour se produisent.</dd>
+
+<dt>[<b>interval=</b>]<i>Entier</i> </dt>
+
+<dd>Indique la valeur de l'intervalle de mise &agrave; jour, en secondes.</dd>
+
+<dt>[<b>agemultiplier=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le multiplicateur de services.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+<p>Affiche les param&egrave;tres IPX RIP globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+<p>Configure les param&egrave;tres IPX RIP globaux.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+	  <dl><dt>[<b>LogLevel</b>=]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+	  <dd>Requis. Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; IPX RIP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; IPX RIP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; IPX RIP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; IPX RIP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set filter</a></p> <div class="expand"><p>Configure IPX RIP sur l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+	 <h3>Syntaxe</h3>
+
+<p><nobr><b>set filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>}  <wbr>[<b>action=</b>]{<b>permit</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface dont vous souhaitez mettre &agrave; jour la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+	<dt>[<b>action=</b>]{<b>permit</b> | <b>deny</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie l'action (autoriser ou refuser).</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show filter</a></p> <div class="expand">
+
+	 <p>Affiche les informations de configuration IPX RIP.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>mode=</b>]{<b>input</b> | <b>output</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+	<dd>Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add filter</a></p> <div class="expand"><p>Ajoute une entr&eacute;e de filtre de routage &agrave; la configuration IPX RIP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[<b>net=</b>]<i>AdresseR&eacute;seau</i> [<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez ajouter des entr&eacute;es &agrave; la configuration IPX RIP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+    <dt>[<b>net=</b>]<i>AdresseR&eacute;seau</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete filter</a></p> <div class="expand"><p>Supprime une entr&eacute;e de filtre de routage de la configuration IPX RIP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[<b>net=</b>]<i>AdresseR&eacute;seau</i> [<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl><dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer une entr&eacute;e de la configuration IPX RIP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+    <dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+    <dt>[<b>net=</b>]<i>AdresseR&eacute;seau</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie une adresse r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+    <dt>[<b>mask=</b>]<i>MasqueSousR&eacute;seau</i></dt>
+
+	<dd>Requis. Sp&eacute;cifie un masque de r&eacute;seau sur 4&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 8&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+	</dl> </div>
+
+
+
+<h2>Commandes Netsh de routage IPX SAP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles dans le contexte Netsh de routage IPX SAP.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">show interface</a></p> <div class="expand"><p>Affiche l'&eacute;tat IPX SAP pour l'interface sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show interface</b> affiche des informations pour toutes les interfaces.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show interface</b> [[<b>InterfaceName=</b>]<i>NomInterface</i>]</nobr></p>
+
+
+
+    <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set interface</a></p> <div class="expand"><p>Configure des interfaces IPX SAP.</p>
+
+<h3>Syntaxe</h3>
+
+ <p><nobr><b>set interface</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}] <wbr>[[<b>advertise=</b>]{<b>enabled</b> | <b>disabled</b>}] [[<b>listen=</b>]{<b>enabled</b> | <b>disabled</b>}] [[<b>gnsreply=</b>]{<b>enabled</b> | <b>disabled</b>}]<wbr> [[<b>updatemode=</b>]{<b>standard</b> | <b>none</b> | <b>autostatic</b>}] [[<b>interval=</b>]<i>Entier</i>] [[<b>agemultiplier=</b>]<i>Entier</i>]</nobr></p>
+
+
+
+ <h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i> </dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez configurer IPX SAP. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>admstate=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;admstate&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>advertise=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;advertise&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>listen=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;listen&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>gnsreply=</b>]{<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie si le param&egrave;tre &laquo;&nbsp;gnsreply&nbsp;&raquo; est activ&eacute; ou d&eacute;sactiv&eacute;.</dd>
+
+<dt>[<b>updatemode=</b>]{<b>standard</b> | <b>none</b> | <b>autostatic</b>} </dt>
+
+<dd>Sp&eacute;cifie &agrave; quel moment et de quelle mani&egrave;re les mises &agrave; jour se produisent.</dd>
+
+<dt>[<b>interval=</b>]<i>Entier</i></dt>
+
+<dd>Indique la valeur de l'intervalle de mise &agrave; jour, en secondes.</dd>
+
+<dt>[<b>agemultiplier=</b>]<i>Entier</i></dt>
+
+<dd>Sp&eacute;cifie le multiplicateur de services.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show global</a></p> <div class="expand">
+
+<p>Affiche les param&egrave;tres IPX SAP globaux.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show global</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set global</a></p> <div class="expand">
+
+<p>Configure les param&egrave;tres IPX SAP globaux.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set global</b> [<b>LogLevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>LogLevel=</b>]{<b>none</b> | <b>error</b> | <b>warn</b> | <b>info</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie quels &eacute;v&eacute;nements doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>none</b> indique qu'il ne faut enregistrer aucun &eacute;v&eacute;nement relatif &agrave; IPX SAP. Le param&egrave;tre <b>error</b> indique que seules les erreurs relatives &agrave; IPX SAP doivent &ecirc;tre enregistr&eacute;es. Le param&egrave;tre <b>warn</b> indique que seuls les avertissements relatifs &agrave; IPX SAP doivent &ecirc;tre enregistr&eacute;s. Le param&egrave;tre <b>info</b> indique que tous les &eacute;v&eacute;nements relatifs &agrave; IPX SAP doivent &ecirc;tre enregistr&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set filter</a></p> <div class="expand"><p>Met &agrave; jour la configuration IPX SAP.</p>
+
+	 <h3>Syntaxe</h3>
+
+<p><nobr><b>set filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>}  <wbr>[<b>action=</b>]{<b>permit</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface dont vous souhaitez mettre &agrave; jour la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+<dt>[<b>action=</b>]{<b>permit</b> | <b>deny</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie l'action (autoriser ou refuser).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show filter</a></p> <div class="expand">
+
+	 <p>Affiche les informations de configuration IPX SAP pour l'interface sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [[<b>mode=</b>]{<b>input</b> | <b>output</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface &agrave; propos de laquelle vous souhaitez afficher des informations. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+<dd>Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add filter</a></p> <div class="expand"><p>Ajoute des entr&eacute;es &agrave; la configuration IPX SAP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[<b>svtype=</b>]<i>TypeService</i> [<b>svname=</b>]<i>NomService</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez ajouter des entr&eacute;es &agrave; la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+<dt>[<b>svtype=</b>]<i>TypeService</i></dt>
+
+<dd>Requis. Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>svname=</b>]<i>NomService</i></dt>
+
+<dd>Requis. Sp&eacute;cifie un nom de service.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete filter</a></p> <div class="expand"><p>Supprime des entr&eacute;es de configuration de filtre de la configuration IPX SAP de l'interface sp&eacute;cifi&eacute;e.</p>
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete filter</b> [<b>InterfaceName=</b>]<i>NomInterface</i> [<b>mode=</b>]{<b>input</b> | <b>output</b>} <wbr>[<b>svtype=</b>]<i>TypeService</i> [<b>svname=</b>]<i>NomService</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>InterfaceName=</b>]<i>NomInterface</i></dt>
+
+<dd>Requis. Indique le nom de l'interface pour laquelle vous souhaitez supprimer des entr&eacute;es de la configuration. Le param&egrave;tre <i>NomInterface</i> doit correspondre au nom de l'interface sp&eacute;cifi&eacute; dans Connexions r&eacute;seau. Si <i>NomInterface</i> contient des espaces, placez le texte entre guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;d'interface</i><b>&quot;</b>).</dd>
+
+<dt>[<b>mode=</b>]{<b>input</b> | <b>output</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie le mode (entr&eacute;e ou sortie).</dd>
+
+<dt>[<b>svtype=</b>]<i>TypeService</i></dt>
+
+<dd>Requis. Sp&eacute;cifie un type de service sur 2&nbsp;octets dont la longueur n'est pas sup&eacute;rieure &agrave; 4&nbsp;chiffres hexad&eacute;cimaux. Les z&eacute;ros d'en-t&ecirc;te sont facultatifs.</dd>
+
+<dt>[<b>svname=</b>]<i>NomService</i></dt>
+
+<dd>Requis. Sp&eacute;cifie un nom de service.</dd>
+
+</dl> </div>
+
+
+
+<h2>Exemple de routage avec Netsh</h2>
+
+<p>Pour activer la d&eacute;couverte de routeurs pour l'interface nomm&eacute;e Connexion au réseau local, avec un intervalle minimal de 7&nbsp;minutes, un intervalle maximal de 10&nbsp;minutes, une dur&eacute;e de vie de 30&nbsp;minutes pour les paquets de d&eacute;couverte de routeurs et une valeur &eacute;gale &agrave; z&eacute;ro (0) pour le niveau de pr&eacute;f&eacute;rence, tapez&nbsp;:</p>
+
+<p><b>add interface &quot;Connexion au réseau local&quot; enable 7 10 30 0</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+</body>
+
+</html>
+

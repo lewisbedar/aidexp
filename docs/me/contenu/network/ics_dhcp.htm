@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+	<title>Utilisation de DHCP avec le Partage de connexion Internet</title> <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+</head>
+
+<body>
+
+<h1><a name="ics_dhcp">Utilisation de DHCP avec le Partage de connexion Internet</a>
+</h1>
+
+<p>Le protocole réseau le plus connu actuellement, <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">TCP/IP</a>, exige que chaque ordinateur du réseau soit identifié par un numéro unique appelé <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">adresse IP</a>. Si votre ordinateur est équipé de deux <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">cartes réseau</a>, chacune d'elles doit avoir une adresse IP différente. Ainsi, lorsque vous vous connectez à Internet, votre modem <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">DSL</a> ou <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">câblé</a> a une adresse IP différente de celle de la carte réseau connectée au réseau domestique.</p>
+
+<p>Les adresses IP sont hiérarchiques par nature. Un numéro appelé <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">masque de sous-réseau</a> est associé à l'adresse IP pour permettre la segmentation d'un réseau de grande taille en plusieurs réseaux plus petits. L'important est de retenir la plage de numéros utilisée dans votre réseau domestique.</p>
+
+<p>Il existe des groupes d'adresses IP réservés aux petits réseaux. L'un de ces groupes d'adresses IP est utilis&eacute; par le Partage de connexion Internet (ICS) — 192.168.x.1 et 192.168.x.254 o&ugrave; <i>x</i> repr&eacute;sente un nombre entre 0 et 255.</p>
+
+<p>Ces nombres sont utilis&eacute;s en association avec un masque de sous-r&eacute;seau de 255.255.255.0. Ce masque de sous-r&eacute;seau particulier est connu comme un sous-r&eacute;seau de classe C. </p>
+
+<p>Comprendre le principe d'adressage IP et son fonctionnement peut &ecirc;tre difficile. Le Partage de connexion Internet automatise l'affectation de num&eacute;ros IP pour les clients de l'ICS sur votre r&eacute;seau au moyen du service de serveur <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">DHCP</a> (Dynamic Host Configuration Protocol). Le service DHCP active l'ordinateur h&ocirc;te du Partage de connexion Internet afin d'attribuer automatiquement des adresses IP &agrave; ses clients. Par d&eacute;faut, lorsque le Partage de connexion Internet est install&eacute;, le service DHCP commence &agrave; fournir des adresses aux ordinateurs du r&eacute;seau.</p>
+
+<p>Il est possible que votre fournisseur de services Internet (<a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">ISP</a>) utilise un service DHCP pour attribuer une adresse IP &agrave; votre ordinateur lorsque vous vous connectez &agrave; Internet. Dans ce cas-l&agrave;, on parle d'adresses IP dynamique. &Agrave; chaque connexion de votre ordinateur &agrave; Internet, un nombre diff&eacute;rent mais unique lui est attribu&eacute;.</p>
+
+<p>En supposant que votre ordinateur dispose de deux cartes, - l'une pour le p&eacute;riph&eacute;rique de connexion &agrave; Internet, l'autre pour le r&eacute;seau domestique — une adresse IP de 192.168.0.1 est attribu&eacute;e &agrave; la carte r&eacute;seau connect&eacute;e &agrave; votre r&eacute;seau lorsque vous installez le Partage de connexion Internet. Cette adresses est attribu&eacute;e de fa&ccedil;on permanente et est consid&eacute;r&eacute;e comme un adresse IP statique car elle ne change pas. Ensuite, le service DHCP est charg&eacute; dans la m&eacute;moire, de cette fa&ccedil;on, les adresses IP peuvent &ecirc;tre attribu&eacute;es aux ordinateurs du r&eacute;seau.</p>
+
+<p>Chaque ordinateur client doit demander une adresse. Il est important que l'ordinateur h&ocirc;te du Partage de connexion Internet reste sous tension en permanence ou qu'il soit mis sous tension avant les autres ordinateurs du r&eacute;seau. Dans le cas contraire, les ordinateurs clients ne parviendront pas &agrave; obtenir une adresse IP. </p>
+
+<p>Si vous ne souhaitez pas utiliser le service du serveur DHCP, vous pouvez configurer vos clients avec des adresses IP statiques. Si l'ordinateur h&ocirc;te du Partage de connexion Internet ne poss&egrave;de que deux cartes, vous pouvez configurer le r&eacute;seau comme suit :</p>
+
+<ul>
+<li>Ne modifiez pas la configuration de l'ordinateur h&ocirc;te du Partage de connexion Internet</li>
+<li>Attribuez &agrave; chaque ordinateur client une adresse IP unique dans la plage 192.168.0.2 - 192.168.0.254.</li>
+<li>Attribuez &agrave; chaque ordinateur client un masque de sous-r&eacute;seau de 255.255.255.0</li>
+<li>Activez le <b>DNS</b> sur chaque ordinateur client et entrer un nom d'h&ocirc;te unique — le nom de l'ordinateur client comme il appara&icirc;t sous l'onglet Identification des propri&eacute;t&eacute;s R&eacute;seau est conseill&eacute;. Sous <b>Ordre de recherche DNS</b>, ajoutez 192.168.0.1.</li>
+<li>Entrez une <b>passerelle par d&eacute;faut</b> de 192.168.0.1 sur chaque ordinateur client.</li>
+</ul>
+
+<p>Si votre ordinateur h&ocirc;te du Partage de connexion Internet comporte plus de deux cartes, des sous-r&eacute;seaux multiples sont n&eacute;cessaires pour le bon fonctionnement de votre r&eacute;seau et le partage de l'acc&egrave;s &agrave; Internet. Le Partage de connexion Internet configure automatiquement l'ordinateur h&ocirc;te.</p>
+
+
+
+<p class="note">Remarques</p>
+<ul>
+	<li>Le Partage de connexion Internet ne fonctionne pas avec certaines versions de AOL. Contactez AOL pour plus d'informations.
+	</li>
+	<li>Votre fournisseur de services Internet peut vous facturer la connexion de plusieurs ordinateurs &agrave; une seule connexion Internet. Contactez-le pour obtenir plus de d&eacute;tails.
+	</li>
+</ul>
+
+<p><span class="connexes">Voir aussi</span><ul><li><a href="ics_install.htm">Pour installer le Partage de connexion Internet</a></li><li><a href="windows_tcpip_overview.htm">Attribution d&#x27;adresses IP privées pour un réseau simple</a></li><li><a href="configure_simple_tcpip.htm">Pour attribuer une adresse IP privée pour un réseau simple</a></li><li><a href="hnw_overview.htm">Utilisation d&#x27;un réseau domestique</a></li></ul>
+</p>
+
+
+</body>
+</html>

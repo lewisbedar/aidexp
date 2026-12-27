@@ -1,0 +1,38 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>D&eacute;marrage, arr&ecirc;t ou suspension du service SMTP Microsoft</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h2><a name="mo4_startstoppause"></a>D&eacute;marrage, arr&ecirc;t ou suspension du service SMTP Microsoft</h2>
+<p>
+Le service SMTP Microsoft s'ex&eacute;cute comme un service sur Microsoft Windows&nbsp;2000 Server et d&eacute;marre au moment de l'installation. Il n'existe qu'un seul service SMTP Microsoft sur un ordinateur ; cependant, ce dernier peut comporter deux serveurs virtuels SMTP (Simple Mail Transfer Protocol) ou plus. Vous pouvez <a href="moc04_5.htm">d&eacute;marrer, arr&ecirc;ter ou suspendre chacun des serveurs virtuels</a> ind&eacute;pendamment les uns des autres alors que le service SMTP est en cours d'ex&eacute;cution.</p> 
+<p>
+Si un ordinateur h&eacute;berge plusieurs serveurs virtuels SMTP, il est important de tenir compte du fait que suspendre l'ex&eacute;cution du service SMTP Microsoft ou l'arr&ecirc;ter compl&egrave;tement a une incidence sur l'ensemble des serveurs virtuels SMTP.  Si le <i>service</i> est arr&ecirc;t&eacute;, vous ne pouvez pas utiliser Microsoft Management Console pour effectuer des t&acirc;ches d'administration sur un des serveurs virtuels SMTP quel qu'il soit.</p>
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Il existe une seule exception&nbsp;: vous pouvez  proc&eacute;der au <a href="moc04_7.htm">d&eacute;marrage d'un serveur virtuel</a> lorsque le service SMTP Microsoft est arr&ecirc;t&eacute;. Le d&eacute;marrage d'un serveur virtuel SMTP entra&icirc;ne &eacute;galement le red&eacute;marrage du service SMTP Microsoft dans son ensemble. Autre cons&eacute;quence : le d&eacute;marrage de tous les autres serveurs virtuels SMTP qui &eacute;taient en cours d'ex&eacute;cution au moment de l'arr&ecirc;t initial du service SMTP Microsoft.
+<p>
+Lorsque vous d&eacute;marrez le service SMTP Microsoft, celui-ci accepte les nouvelles connexions des utilisateurs. Lorsque vous l'arr&ecirc;tez, il n'accepte pas de nouvelles connexions. Enfin, si vous suspendez son ex&eacute;cution, tous les serveurs virtuels SMTP en cours d'ex&eacute;cution cessent d'accepter de nouvelles connexions mais continuent &agrave; desservir les connexions existantes.</p>
+
+<h3>Pour d&eacute;marrer, arr&ecirc;ter ou interrompre le service SMTP Microsoft &agrave; l'aide des Outils d'administration</h3>
+<ol>
+<li>
+Dans le menu <b>D&eacute;marrer</b>, pointez sur <b>Programmes</b>, puis sur <b>Outils d'administration</b> et cliquez ensuite sur <b>Services de composants</b>.</li>
+<li>
+Dans l'arborescence de la console, s&eacute;lectionnez <b>Services (locaux)</b>.</li>
+<li>
+Dans le volet de d&eacute;tails, cliquez avec le bouton droit sur <b>Simple Mail Transfer Protocol (SMTP)</b>, puis cliquez sur <b>D&eacute;marrer</b>, <b>Arr&ecirc;ter</b> ou <b>Suspendre</b>.</li>
+</ol>
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Lorsque vous red&eacute;marrez le service SMTP Microsoft, tous les serveurs virtuels SMTP en cours d'ex&eacute;cution quand vous avez arr&ecirc;t&eacute; le service sont automatiquement red&eacute;marr&eacute;s. Cependant, un serveur virtuel SMTP qui &eacute;tait d&eacute;j&agrave; arr&ecirc;t&eacute; lors de l'arr&ecirc;t du service le demeure, m&ecirc;me apr&egrave;s le red&eacute;marrage du service SMTP Microsoft.</p> 
+</body>
+</html>
+
+ 

@@ -1,0 +1,11 @@
+/* Ajouté à chaque article d'origine */
+a.indisponible { color: #666 !important; text-decoration: underline dotted; cursor: help; }
+a.glossaire { color: #006600 !important; text-decoration: underline dotted; cursor: pointer; }
+.connexes { display: inline-block; margin-top: 1em; font-weight: bold; }
+/* Les blocs dépliables restent visibles si le script de docs/commun/app.js ne tourne pas */
+div.expand { display: block !important; }
+html.pliable div.expand:not(.ouvert) { display: none !important; }
+html.pliable a.deplier::before { content: "+ "; font-weight: bold; }
+html.pliable a.deplier.ouvert::before { content: "− "; }
+#infobulle { position: absolute; z-index: 9; max-width: 340px; padding: 8px 10px; color: #000; background: #ffffe1; border: 1px solid #000; box-shadow: 2px 2px 4px #0006; white-space: pre-line; font: 12px Tahoma, Verdana, sans-serif; }
+img { max-width: 100%; height: auto; }

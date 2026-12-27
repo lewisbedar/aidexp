@@ -1,0 +1,97 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes de configuration IPv6</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Méthodes de configuration IPv6</h1>
+
+<p> Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> peut utiliser les méthodes de configuration suivantes&nbsp;:</p>
+
+<ul>
+<li>Configuration automatique à l'aide d'adresses sans état</li>
+<li>Configuration manuelle</li>
+</ul>
+
+
+<h2>Configuration automatique</h2>
+
+<p>Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> prend en charge la configuration automatique des adresses sans état, telle que définie dans le document RFC&nbsp;2462, «&nbsp;IPv6 Stateless Address Autoconfiguration&nbsp;». Les noeuds IPv6 (hôtes et routeurs) créent automatiquement des adresses lien-local uniques pour toutes les interfaces LAN qui s'avèrent être des interfaces Ethernet. Les hôtes IPv6 utilisent les messages d'annonce de routeur reçus pour configurer automatiquement&nbsp;:</p>
+
+<ul>
+<li>
+un routeur par défaut&nbsp;;
+</li>
+<li>
+la valeur par défaut du champ Hop Limit de l'en-tête IPv6&nbsp;;
+</li>
+<li>
+l'utilisation ou non par le nœud d'un critère déterminant si le nœud doit utiliser un protocole de configuration d'adresse à mémoire d'état, tel que DHCPv6 (Dynamic Host Configuration Protocol pour IPv6), pour les adresses et d'autres contraintes liées à la configuration. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge DHCPv6 ou tout autre protocole de configuration d'adresse sans état&nbsp;;
+</li>
+<li>
+les compteurs utilisés dans les processus de découverte du voisinage&nbsp;;
+</li>
+<li>
+l'unité de transmission maximale (Maximum Transmission Unit, MTU) de la liaison locale&nbsp;;
+</li>
+<li>
+la liste de préfixes réseau définis pour la liaison. Chaque préfixe réseau contient le préfixe réseau IPv6 et ses durée de vies valide et préférée. Le cas échéant, un préfixe réseau est combiné avec l'identificateur d'interface afin de créer une configuration d'adresse IPv6 sans état pour l'interface de réception. Un préfixe réseau définit également la plage d'adresses des nœuds de la liaison locale.
+</li>
+</ul>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</p>
+
+<p>En outre, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> configure automatiquement&nbsp;:</p>
+
+<ul>
+<li>
+les adresses compatibles IPv4 d'une interface de tunneling automatique&nbsp;;
+</li>
+<li>
+les adresses 6to4 d'une interface de tunneling 6to4 pour toutes les adresses IPv4 publiques affectées à l'ordinateur&nbsp;;
+</li>
+<li>
+les adresses ISATAP (Intrasite Automatic Tunnel Addressing Protocol) d'une interface automatique pour toutes les adresses IPv4 affectées à l'ordinateur&nbsp;;
+</li>
+<li>
+les itinéraires vers les préfixes hors liaison (si le préfixe d'adresse hors liaison est annoncé par un routeur exécutant <noloc>Windows&nbsp;XP</noloc>).
+</li>
+</ul>
+
+
+<h2>Configuration manuelle</h2>
+
+<p>Vous pouvez configurer manuellement les itinéraires et adresses IPv6 à l'aide de l'utilitaire de ligne de commande Ipv6.exe. La configuration manuelle peut s'avérer nécessaire dans un réseau possédant plusieurs segments réseau IPv6 au sein desquels les routeurs IPv6 ne sont pas configurés pour l'envoi d'annonces de routeur.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_conf_manual.htm">Pour configurer le protocole IPv6 avec des adresses manuelles</a> et <a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Pour ajouter un itinéraire IPv6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+ 
+ 

@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+					  
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="procLabel">Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</p>
+
+<ol>
+<li>Ouvrez l'objet Stratégie de groupe dont vous souhaitez filtrer l'étendue.</li>
+
+<li>Cliquez avec le bouton droit sur l'icône ou le nom de l'objet Stratégie de groupe, qui s'affiche comme suit&nbsp;. <br><i>Nom de l'objet Stratégie de groupe</i> Stratégie [<i>nom_contrôleur_domaine.nom_domaine</i>], <br> puis cliquez sur <b>Propriétés</b>.</li>
+<li>Cliquez sur l'onglet <b>Sécurité</b>, puis sur le groupe de sécurité qui servira à filtrer cet objet Stratégie de groupe.
+
+<p>Si vous souhaitez modifier la liste des groupes de sécurité permettant de filtrer l'objet Stratégie de groupe, cliquez sur le bouton <b>Ajouter</b> ou <b>Supprimer</b> pour ajouter ou supprimer des groupes de sécurité.</p></li>
+
+<li>Dans le champ <b>Autorisations</b> du groupe de sécurité sélectionné, activez ou désactivez les cases à cocher appropriées pour définir les autorisations comme l'explique le tableau ci-dessous, puis cliquez sur <b>OK</b>.</li>
+</ol>
+<table>
+<tr>
+<th>Objectif recherché</th>
+<th>Autorisations</th>
+<th>Résultat</th>
+</tr>
+
+<tr>
+<td>Cet objet Stratégie de groupe est appliqué aux membres de ce groupe de sécurité.</td>
+
+<td>Définissez l'option <b>Appliquer la stratégie de groupe</b> à <b>Autoriser</b>.
+<p>Définissez l'option <b>Lire</b> à <b>Autoriser</b>.</p></td>
+<td>Cet objet Stratégie de groupe s'applique aux membres de ce groupe de sécurité sauf s'ils font partie d'au moins un autre groupe de sécurité dont l'option <b>Appliquer la stratégie de groupe</b> ou <b>Lire</b>, ou les deux, est définie à <b>Refuser</b>.</td>
+</tr>
+
+<tr>
+<td>Les membres de ce groupe de sécurité sont exempts de cet objet Stratégie de groupe.</td>
+<td>Définissez l'option <b>Appliquer la stratégie de groupe</b> à <b>Refuser</b>.
+<p>Définissez l'option <b>Lire</b> à <b>Refuser</b>.</p></td>
+<td>Cet objet Stratégie de groupe ne s'applique jamais aux membres de ce groupe de sécurité, quelles que soient les autorisations qui leur sont accordées dans d'autres groupes de sécurité.</td>
+</tr>
+<tr>
+<td>L'appartenance à ce groupe de sécurité ne dépend pas de l'application ou non de l'objet Stratégie de groupe.</td>
+<td>Ne définissez l'option <b>Appliquer la stratégie de groupe</b> ni à <b>Autoriser</b> ni à <b>Refuser</b>.
+<p>Ne définissez l'option <b>Lire</b> ni à <b>Autoriser</b> ni à <b>Refuser</b>.</p></td>
+
+<td>Cet objet Stratégie de groupe s'applique aux membres de ce groupe de sécurité uniquement si leurs deux paramètres <b>Appliquer la stratégie de groupe</b> et <b>Lire</b> sont définis à <b>Autoriser</b> en tant que membres d'au moins un autre groupe de sécurité. Ils ne doivent pas non plus faire partie d'un autre groupe de sécurité dans lequel l'option <b>Appliquer la stratégie de groupe</b> ou <b>Lire</b> est définie à <b>Refuser</b>.</td>
+</tr>
+
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+Pour ouvrir le composant logiciel enfichable <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>, consultez Rubriques connexes.
+</li>
+<li>Les objets Stratégie de groupe ne s'appliquent qu'aux sites, aux domaines et aux unités d'organisation. Les paramètres Stratégie de groupe n'affectent que les utilisateurs et les ordinateurs qu'ils contiennent. Plus particulièrement, les objets Stratégie de groupe ne s'appliquent pas aux groupes de sécurité.</li>
+
+<li>L'emplacement d'un groupe de sécurité dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> n'a aucune relation avec, ni aucun effet sur son utilisation pour le filtrage tel que le décrit cette procédure.</li>
+
+<li>Si un utilisateur ou un ordinateur n'appartient pas à un site, un domaine ou une unité d'organisation soumise à un objet Stratégie de groupe soit directement par liaison, soit indirectement par héritage, l'impact des paramètres Stratégie de groupe sur l'utilisateur ou l'ordinateur en question ne saurait être le fait d'aucune combinaison d'autorisations définies pour un groupe de sécurité quelconque.</li>
+
+<li>Si le filtrage est effectué au niveau de l'objet Stratégie de groupe, comme le décrit cette procédure, l'objet Stratégie de groupe est traité dans son intégralité ou partiellement. Les extensions Installation de logiciel et Redirection de dossiers utilisent des groupes de sécurité pour affiner le contrôle au-delà du niveau objet Stratégie de groupe. À l'exception de la Redirection de dossiers ou de Installation de logiciel, les groupes de sécurité ne sont pas utilisés pour filtrer des paramètres individuels ou des sous-ensembles d'un objet Stratégie de groupe. Pour avoir un contrôle sur des paramètres individuels, il est préférable de modifier ou de créer un objet Stratégie de groupe. </li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="gpedit_start.htm">Méthodes disponibles pour ouvrir le composant logiciel enfichable Stratégie de groupe.</a></li><li><a href="gpedit_startfromds.htm">Ouvrir une stratégie de groupe à partir de Utilisateurs et ordinateurs Active Directory</a></li><li><a href="gpedit_startfromadsitemgr.htm">Ouvrir une stratégie de groupe à partir de Sites et services Active Directory</a></li><li><a href="gpedit_startstandalone.htm">Ouvrir une stratégie de groupe en tant que composant logiciel enfichable MMC autonome</a></li><li><a href="startgpstandaloneenv.htm">Modifier l&#x27;objet Stratégie de groupe local</a></li><li><a href="editgpo.htm">Modifier un objet Stratégie de groupe</a></li><li><a href="createnewgpo.htm">Créer un nouvel objet Stratégie de groupe</a></li></ul></p>
+
+</body>
+</html>
+
+
+

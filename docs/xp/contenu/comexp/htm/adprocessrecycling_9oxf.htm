@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Application Recycling Administration Concepts</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_process_recycling_administration_concepts"></a>Concepts d'administration du recyclage d'application</h1>
+
+<p>Le recyclage d'application peut considérablement améliorer la stabilité générale de vos applications en proposant une solution rapide aux problèmes connus, ainsi qu'une sécurité contre ceux inattendus. Les performances d'une application peuvent se détériorer avec le temps en raison de problèmes tels que les fuites de mémoire, l'utilisation de ressources non évolutives et les défaillances de processus. COM+ propose le recyclage d'application en tant que solution pour arrêter automatiquement un processus puis le redémarrer, ce qui réinitialise un processus défectueux et réalloue la mémoire qu'il utilise. </p>
+
+<p>Le recyclage d'application fonctionne en créant un doublon du processus Dllhost associé à une application. Ce processus Dllhost doublon traite toutes les futures demandes d'objet, ce qui permet à l'ancien processus Dllhost de terminer le traitement des demandes d'objet restantes. L'ancien processus Dllhost est arrêté lorsqu'il détecte la libération de toutes les références externes à des objets du processus ou lorsque la valeur du délai d'expiration est atteinte. Grâce à ce comportement, le recyclage d'application garantit qu'une application cliente n'est jamais confrontée à une interruption de service. </p>
+
+<p>Vous pouvez configurer administrativement le recyclage d'application à l'aide de l'outil d'administration Services de composants ou par programme, par l'intermédiaire du Kit de développement d'administration COM+. Vous pouvez recycler des processus en fonction de plusieurs critères, notamment les suivants&nbsp;:
+
+<ul type="disc">
+	<li>un nombre spécifié de minutes durant lesquelles un processus Dllhost s'exécute avant le recyclage&nbsp;;<br><br></li>
+
+	<li>une quantité spécifiée d'utilisation de la mémoire qu'un processus Dllhost ne peut pas dépasser&nbsp;;<br><br></li>
+
+	<li>le nombre d'appels à des objets configurés dans le processus Dllhost&nbsp;;<br><br></li>
+
+	<li>un nombre spécifié d'activations de processus Dllhost.</li>
+</ul>
+
+<p>Vous pouvez sélectionner plusieurs critères pour le recyclage d'un processus. COM+ recycle le processus une fois que le premier ensemble de critères est rempli. Vous pouvez définir la valeur de délai d'expiration afin de déterminer le temps imparti à un ancien processus Dllhost pour terminer des demandes de service restantes avant qu'il soit arrêté de force. </p>
+
+<p class="indent"><b><b>Remarque&nbsp;&nbsp;&nbsp;</b></b>Vous ne pouvez pas recycler une application COM+ qui a été configurée pour une exécution en tant que service Windows.</p>
+
+<p>Pour obtenir des informations spécifiques sur la configuration du recyclage d'application, consultez <a href="adprocessrecycling_0w2v.htm">Configuration du recyclage d'application</a>.</p>
+<br>
+</body>
+</html>

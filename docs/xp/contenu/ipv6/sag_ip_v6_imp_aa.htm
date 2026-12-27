@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configuration automatique des adresses IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Configuration automatique des adresses IPv6</h1>
+
+<p>Une fonctionnalité particulièrement utile du protocole IPv6 est sa faculté de se configurer automatiquement sans recourir à un protocole de configuration avec état, tel que DHCPv6 (Dynamic Host Configuration Protocol pour IPv6). Par défaut, un hôte IPv6 peut configurer une adresse lien-local par interface. Grâce à la découverte de routeurs, un hôte peut également déterminer les adresses des routeurs, des adresses supplémentaires et d'autres paramètres de configuration. Le message d'annonce de routeur indique si un protocole de configuration d'adresse avec état doit être utilisé.</p>
+
+<p>La configuration automatique des adresses ne peut être réalisée que sur les interfaces compatibles avec la multidiffusion. La configuration automatique des adresses est décrite dans le document RFC 2462, «&nbsp;IPv6 Stateless Address Autoconfiguration&nbsp;».</p>
+
+<h2>États des adresses automatiquement configurées</h2>
+
+<p>Les adresses automatiquement configurées présentent au moins l'un des états suivants&nbsp;:</p>
+
+<ul>
+<li>
+Tentative
+</li>
+<p>L'adresse se trouve dans le processus de vérification de son unicité. La vérification repose sur la détection des adresses en double.</p>
+<li>
+Préféré
+</li>
+<p>Adresse dont l'unicité a été vérifiée. Un nœud peut envoyer (et recevoir) un trafic monodiffusion en direction (et en provenance) d'une adresse préférée. La durée pendant laquelle une adresse peut demeurer dans les états Tentative et Préféré figure dans le message d'annonce de routeur.</p>
+<li>
+Désapprouvé
+</li>
+<p>Adresse toujours valide, mais dont l'utilisation n'est pas recommandée aux nouvelles communications. Les sessions de communication existantes peuvent continuer à utiliser une adresse désapprouvée. Un nœud peut envoyer (et recevoir) un trafic monodiffusion en direction (et en provenance) d'une adresse désapprouvée.</p>
+<li>
+Valide
+</li>
+<p>Adresse pouvant recevoir et émettre du trafic monodiffusion. L'état Valide couvre les deux états Préféré et Désapprouvé. La durée pendant laquelle une adresse demeure dans les états Tentative et Valide figure dans le message d'annonce de routeur. La durée de vie valide doit être supérieure ou égale à la durée de vie préférée.</p>
+<li>
+Non valide
+</li>
+<p>Adresse pour laquelle un nœud ne peut plus envoyer ou recevoir de trafic monodiffusion. Une adresse entre dans l'état Non valide lorsque la durée de vie valide arrive à expiration.</p>
+</ul>
+
+<p>L'illustration suivante montre la relation entre les états d'une adresse configurée automatiquement et les durées de vie préférée et valide.</p>
+ 
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">États et durées de vie d'une adresse automatiquement configurée</a></span>
+
+<span class="printonly"><img src="../ntart/s13ag_ip6.gif"></span>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+      À l'exception des adresses lien-local, la configuration automatique des adresses n'est spécifiée que pour les hôtes. Les routeurs doivent obtenir les paramètres d'adresse et de configuration par le biais d'un autre procédé (par exemple, une configuration manuelle).
+    </li>
+</ul>
+
+<h2>Types de configuration automatique</h2>
+
+<p>Il existe trois types de configuration automatique&nbsp;:</p>
+
+<ol>
+<li>
+Sans état
+</li>
+<p>La configuration des adresses repose sur la réception de messages d'annonce de routeurs. Ces messages comprennent des préfixes d'adresse sans état et leur prise en charge suppose que les hôtes n'utilisent pas de protocole de configuration d'adresse avec état.</p>
+<li>
+Avec état
+</li>
+<p>La configuration repose sur l'utilisation d'un protocole de configuration d'adresse avec état, tel que DHCPv6, pour obtenir des adresses et d'autres options de configuration. Un hôte utilise la configuration d'adresse avec état lorsqu'il reçoit des messages d'annonce de routeurs qui ne comprennent pas de préfixes d'adresse et dont la prise en charge suppose que l'hôte utilise un protocole de configuration d'adresse avec état. Un hôte utilise également un protocole de configuration d'adresse avec état en l'absence de routeurs sur la liaison locale.</p>
+<li>
+Les deux
+</li>
+<p>La configuration repose sur la réception de messages d'annonce de routeurs. Ces messages comprennent des préfixes d'adresse sans état et supposent que les hôtes utilisent un protocole de configuration d'adresse avec état.</p>
+</ol>
+
+<p>Pour tous les types de configuration automatique, une adresse lien-local est toujours configurée. </p>
+
+<h2>Processus de configuration automatique</h2>
+
+<p>Le processus de configuration automatique d'adresse pour un nœud IPv6 est le suivant&nbsp;:</p>
+
+<ol>
+<li>
+Une adresse lien-local en tentative est dérivée à partir du préfixe lien-local FE80::/64 et de l'identificateur d'interface 64&nbsp;bits.
+</li>
+<li>
+La détection d'adresses en double est exécutée pour vérifier l'unicité de l'adresse lien-local en tentative. 
+</li>
+<li>
+Si la détection révèle une adresse en double, une configuration manuelle doit être réalisée sur le nœud.
+</li>
+<li>
+Si la détection ne révèle aucune adresse en double, l'adresse lien-local en tentative est considérée comme étant unique et valide. L'adresse lien-local est initialisée pour l'interface. L'adresse multidiffusion de couche liaison du nœud sollicité correspondante est enregistrée avec la carte réseau.
+</li>
+</ol>
+
+<p>Pour un hôte IPv6, la configuration automatique d'adresse continue comme suit&nbsp;:</p>
+
+<ol>
+<li>
+L'hôte envoie un message de sollicitation de routeur.
+</li>
+<li>
+Si aucun message d'annonce de routeur n'est reçu, l'hôte utilise un protocole de configuration d'adresse avec état pour obtenir des adresses et d'autres paramètres de configuration. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge l'utilisation d'un protocole de configuration d'adresse avec état.
+</li>
+<li>
+Si un message d'annonce de routeur est reçu, les informations de configuration comprises dans le message sont définies sur l'hôte. 
+</li>
+<li>
+Pour chaque préfixe d'adresse à configuration automatique sans état&nbsp;:
+</li>
+
+<ul>
+<li>
+Le préfixe d'adresse et l'identificateur d'interface 64&nbsp;bits approprié sont utilisés pour dériver une adresse en tentative.
+</li>
+<li>
+La détection d'adresses en double est utilisée pour vérifier l'unicité de l'adresse en tentative. 
+</li>
+
+<ul>
+<li>
+Si l'adresse en tentative est en cours d'utilisation, elle n'est pas initialisée pour l'interface. 
+</li>
+<li>
+Si l'adresse en tentative n'est pas utilisée, elle est initialisée&nbsp;: les durées de vie valide et préférée sont définies d'après les informations figurant dans le message d'annonce de routeur.
+</li>
+</ul>
+
+</ul>
+
+<li>
+Si cela est spécifié dans le message d'annonce de routeur, l'hôte utilise un protocole de configuration d'adresse avec état pour obtenir des adresses ou des paramètres de configuration supplémentaires.
+</li>
+</ol>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+</li>
+<li>
+Des normes définissant la configuration d'adresse avec état pour IPv6 sont en cours de développement. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge la configuration d'adresse avec état ou le protocole DHCPv6.
+</li>
+</ul>
+
+</body>
+</html>

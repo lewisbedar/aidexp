@@ -1,0 +1,114 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Stratégie de compte et locales</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Stratégie de compte et locales</h1>
+
+<h2>Stratégies de compte</h2>
+
+<p>Toutes les stratégies de sécurité sont des stratégies d'ordinateur. Les stratégies de compte sont définies sur les ordinateurs, bien qu'elles affectent la façon dont les comptes utilisateur interagissent avec l'ordinateur ou le domaine. Les stratégies de compte sont divisées en trois sous-ensembles :</p>
+
+<ul>
+
+<li><a id="specLoc" href="../spolsconcepts/pptopnode.htm">Stratégie de mot de passe</a>. Utilisée pour les comptes d'utilisateur de domaine ou locaux.  Détermine les paramètres des mots de passe, tels que leur mise en application et leur durée de vie.</li>
+
+<li><a id="specLoc" href="../spolsconcepts/alptopnode.htm">Stratégie de verrouillage du compte</a>. Utilisée pour les comptes d'utilisateur de domaine ou locaux.  Détermine les circonstance et la durée pendant lesquels un compte est rejeté du système </li>
+
+<li><a id="specLoc" href="../spolsconcepts/kptopnode.htm">Stratégie Kerberos</a>. Utilisée pour les comptes utilisateur de domaine. Détermine les paramètres Kerberos, tels que les durées de vie et la mise en application des tickets.  Les stratégies Kerberos n'existent pas dans une stratégie d'ordinateur local.</li>
+
+</ul>
+
+<p>Pour les comptes de domaine, une seule stratégie de compte peut exister.  La stratégie de compte doit être définie dans la stratégie de domaine par défaut et mise en application par les contrôleurs de domaine qui créent le domaine.  Un contrôleur de domaine obtient toujours la stratégie de compte de l'objet Stratégie de groupe de la stratégie de domaine par défaut, même si une stratégie de compte différente est appliquée à l'unité d'organisation qui contient le contrôleur de domaine.  Par défaut, les stations de travail et les serveurs associés à un domaine (par exemple, des ordinateurs membres) recevront également la même stratégie de compte pour leurs comptes locaux.  Toutefois, les stratégies des comptes locaux peuvent être différentes de la stratégie de compte de domaine (par exemple, lorsque vous définissez une stratégie de compte destinée uniquement aux comptes locaux).</p>
+
+ 
+
+<p>
+
+    Dans les options de sécurité, deux stratégies se comportent également comme des stratégies de compte.  Ces stratégies sont les suivantes&nbsp;: 
+
+<ul>
+
+<li>Accès réseau : Permet la traduction de noms/SID anonymes</li>
+
+<li>Sécurité réseau :  Force la fermeture de session quand les horaires de connexion expirent</li>
+
+</ul>
+
+</p>
+
+
+
+
+
+<h2>Stratégies locales</h2>
+
+<p>Ces stratégies, qui s'appliquent à un ordinateur, contiennent les sous-ensembles suivants : </p>
+
+<ul>
+
+<li><a id="specLoc" href="../spolsconcepts/aptopnode.htm">Stratégie d'audit</a>. Détermine si les événements de sécurité sont enregistrés dans le journal de sécurité sur l'ordinateur. Détermine également s'il faut enregistrer les tentatives réussies, les échecs ou les deux. (Le journal de sécurité fait partie de l'Observateur d'événements.)</li>
+
+
+
+<li><a id="specLoc" href="../spolsconcepts/uratopnode.htm">Attribution des droits utilisateur</a>. Détermine les utilisateurs ou les groupes qui bénéficient des droits ou des privilèges d'ouverture de session sur l'ordinateur. </li>
+
+
+
+<li><a id="specLoc" href="../spolsconcepts/sotopnode.htm">Options de sécurité</a>. Active ou désactive les paramètres de sécurité de l'ordinateur tels que la signature numérique des données, les noms de compte Administrateur et Invité, l'accès aux lecteurs de disquette et de CD-ROM, l'installation de pilotes et les invites de connexion.</li>
+
+</ul>
+
+
+
+<p>Étant donné que plusieurs stratégies peuvent être appliquées à un ordinateur, des conflits de paramètres peuvent se produire entre les différentes stratégies de sécurité.  L'ordre des priorités, de la plus élevée à la plus faible est le suivant : unité d'organisation, domaine et ordinateur local.  Pour plus d'informations, consultez <a id="specLoc" href="../secsetconcepts/ss_apply.htm">Application d'une stratégie de sécurité</a>.</p>
+
+
+
+</body>
+
+</html>
+

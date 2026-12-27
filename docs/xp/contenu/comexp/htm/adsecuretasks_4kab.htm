@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Setting a Security Level for Access Checks</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_setting_a_security_level_for_access_checks"></a>Définition d'un niveau de sécurité pour les vérifications d'accès</h2>
+
+<p>Une fois que l'<a href="adsecuretasks_63mv.htm">activation de la vérification d'autorisation basée sur les rôles</a> est effectuée pour votre application COM+, vous devez sélectionner le niveau utilisé pour les vérifications d'accès. Pour obtenir une vue d'ensemble des niveaux de sécurité, consultez <a href="adsecureconcepts_4x83.htm">Niveaux de sécurité pour les vérifications d'accès</a>.</p>
+
+<p><b>Pour sélectionner un niveau de sécurité</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'application COM+ pour laquelle vous voulez sélectionner le niveau de sécurité, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'application, cliquez sur l'onglet <b>Sécurité</b>.<br><br></li>
+
+	<li>Sous <b>Niveau de sécurité</b>, sélectionnez un des éléments suivants&nbsp;:
+<ul type="disc">
+	<li><b>Effectuer les vérifications d'accès uniquement au niveau du processus</b>&nbsp;&nbsp;&nbsp;Ce paramètre indique que les utilisateurs des rôles attribués à l'application sont ajoutés au descripteur de sécurité du processus. Les effets et implications sont les suivants&nbsp;:
+<p class="tl">La vérification de rôle à grain fin est désactivée aux niveaux du composant, de la méthode et de l'interface. Les vérifications de sécurité sont effectuées au niveau de l'application uniquement. </p>
+<p class="tl">La propriété de sécurité n'est pas incluse dans le contexte des objets qui s'exécutent au sein de l'application. Cela garantit que la sécurité n'influence jamais la façon dont les objets sont activés.</p>
+<p class="tl">Le contexte des appels de la sécurité n'est pas disponible. La sécurité par programme qui dépend des informations du contexte des appels de la sécurité ne fonctionne pas.</p></li>
+
+	<li><b>Effectuer les vérifications d'accès au niveau du processus et des composants</b>&nbsp;&nbsp;&nbsp;Ce paramètre indique que les vérifications du descripteur de sécurité au niveau du processus et celles complètes de la sécurité basée sur les rôles sont effectuées. Les effets et implications sont les suivants&nbsp;:
+<p class="tl">Pour activer la vérification de rôle pour des composants donnés, vous devez activer les vérifications d'accès au niveau du composant.</p>
+<p class="tl">La propriété de sécurité est incluse dans le contexte des objets qui s'exécutent au sein de l'application. Si un objet possède une configuration incompatible avec le contexte de son créateur, il est activé dans son propre contexte.</p>
+<p class="tl">Le contexte des appels de la sécurité est disponible. La sécurité basée sur les rôles par programme est activée.</p>
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Pour qu'une vérification d'accès pertinente fonctionne avec des applications bibliothèque COM+, vous devez choisir d'effectuer des vérifications d'accès au niveau du processus et du composant. Les applications bibliothèque dépendent du processus hôte pour la sécurité au niveau du processus. </p></li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Lors du prochain démarrage de l'application, la sécurité est automatiquement vérifiée au niveau spécifié, et seuls les utilisateurs qui ont des rôles attribués à l'application peuvent accéder à cette dernière. </p>
+<br>
+</body>
+</html>

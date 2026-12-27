@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Caract&egrave;res g&eacute;n&eacute;riques</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_46">Caract&egrave;res g&eacute;n&eacute;riques</a></h1>
+<p>Les plus simples requ&ecirc;tes de concordance de mod&egrave;le utilisent un mot ou un fragment de mot et un <a class="glossaire" role="button" tabindex="0" title="Caractère du clavier qui permet de représenter un ou plusieurs caractères lors de l&#x27;exécution d&#x27;une requête. Le point d&#x27;interrogation (?) représente un seul caractère alors que l&#x27;astérisque (*) représente un ou plusieurs caractères.">caract&egrave;re g&eacute;n&eacute;rique</a>. L'utilisation des ast&eacute;risques (<b>*</b>) et des points d'interrogation (<b>?</b>) comme caract&egrave;res g&eacute;n&eacute;riques est autoris&eacute;e dans les <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, instruction structurée qui spécifie les documents à rechercher. La requête la plus simple porte sur un seul mot.">requ&ecirc;tes</a>. L'ast&eacute;risque co&iuml;ncide avec n'importe quelle suite de caract&egrave;res et le point d'interrogation avec tout caract&egrave;re simple.</p>
+<p>Par exemple, la requ&ecirc;te <b>esc*</b> correspond aux mots &laquo;&nbsp;escarpement&nbsp;&raquo;, &laquo;&nbsp;escapade&nbsp;&raquo;, etc. La requ&ecirc;te <b>r?e</b> correspond aux mots &laquo;&nbsp;rue&nbsp;&raquo; et &laquo;&nbsp;rie&nbsp;&raquo;, mais pas au mot &laquo;&nbsp;raie&nbsp;&raquo;.</p>
+<p>Dans le service d'indexation, le signe &eacute;gal (<b>=</b>) indique que les caract&egrave;res g&eacute;n&eacute;riques sont accept&eacute;s. En absence de signe &eacute;gal, le service d'indexation utilise, par d&eacute;faut, l'op&eacute;rateur <b>Contains</b>.</p>
+<p>Le tableau ci-dessous fournit quelques exemples des formes longue et courte des requ&ecirc;tes comportant des caract&egrave;res g&eacute;n&eacute;riques&nbsp;:</p>
+<table>
+<tr>
+<th>Forme courte</th>
+<th>Forme longue</th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>@filename=*.doc</td>
+<td>{prop name=filename}=*.doc{/prop}
+<p>{prop name=filename}{regex}=*.doc{/regex}{/prop}</p></td>
+<td>Tout fichier cr&eacute;&eacute; &agrave; l'aide d'un logiciel de traitement de texte (extension .doc)</td>
+</tr>
+<tr>
+<td>@filename=lisezmoi.*</td>
+<td>{prop name=filename}=lisezmoi.*{/prop}
+<p>{prop name=filename}{regex}=lisezmoi.*{/regex}{/prop}</p></td>
+<td>lisezmoi.fichier, lisezmoi.</td>
+</tr>
+<tr>
+<td>@filename=lisezmoi.???</td>
+<td>{prop name=filename}=lisezmoi.???{/prop}
+<p>{prop name=filename}{regex}=lisezmoi.???{/regex}{/prop}</p></td>
+<td>Lisezmoi.doc, Lisezmoi.txt</td>
+</tr>
+</table>
+</body>
+</html>

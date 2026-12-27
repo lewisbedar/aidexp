@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>D&eacute;finition des noms de propri&eacute;t&eacute;</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_36">D&eacute;finition des noms de propri&eacute;t&eacute;</a></h1>
+<p>Les noms de propri&eacute;t&eacute; peuvent &ecirc;tre d&eacute;finis en forme longue ou courte, comme indiqu&eacute; ci-dessous&nbsp;:</p>
+<table>
+<tr>
+<th>Forme longue</th>
+<th>Exemple</th>
+<th>Forme courte</th>
+<th>Exemple</th>
+</tr>
+<tr>
+<td><b>{prop name=</b><i>name</i><b>}</b></td>
+<td><b>{prop name="</b><i>Nombre de pages</i><b>"}</b></td>
+<td><b>@</b><i>name</i></td>
+<td><b>@"</b><i>Nombre de pages</i><b>"</b></td>
+</tr>
+<tr>
+<td> </td>
+<td><b>{prop name=</b><i>title</i><b>}</b></td>
+<td><b>#</b><i>name</i></td>
+<td><b>#</b><i>title</i></td>
+</tr>
+</table>
+<p>Le nom de propri&eacute;t&eacute; ne distingue pas les majuscules des minuscules. S'il d&eacute;passe le mot, il doit &ecirc;tre plac&eacute; entre guillemets dans toutes les requ&ecirc;tes, qu'elles soient en forme longue ou en forme courte.</p>
+<p>La <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, un ou plusieurs termes qui identifient un élément dans une requête, par exemple un poids, une expression, une propriété ou une expression régulière. Par exemple, la balise {prop name=créé} spécifie la propriété &lt;b&gt;Créé&lt;/b&gt; dans une requête.">balise</a> <b>{/prop}</b> ferme la r&eacute;f&eacute;rence au nom de propri&eacute;t&eacute;. Si plusieurs noms de propri&eacute;t&eacute; sont utilis&eacute;s dans une requ&ecirc;te, la premi&egrave;re balise <b>{/prop}</b> ferme le nom de propri&eacute;t&eacute; le plus proche avant la balise, et le nom de propri&eacute;t&eacute; pr&eacute;c&eacute;dant ce dernier commande la requ&ecirc;te. Par exemple, dans la requ&ecirc;te suivante</p>
+<b>{prop name=all} Excel and {prop name=size} &gt; 1000<br>and &lt; 100000 {/prop} and Microsoft</b>
+<p>la balise <b>{/prop}</b> tag ferme la balise <b>{prop name=size}</b>. La balise <b>{prop name=all}</b> ne comporte pas de balise de fermeture.
+</p>
+<p>Cette requ&ecirc;te permet de rechercher tous les documents de taille comprise entre 1&nbsp;000 et 100&nbsp;000&nbsp;octets contenant les mots &laquo;&nbsp;Excel&nbsp;&raquo; et &laquo;&nbsp;Microsoft&nbsp;&raquo; dans le corps du document ou dans une propri&eacute;t&eacute;.</p>
+<p>Il existe deux noms de propri&eacute;t&eacute; sp&eacute;ciaux&nbsp;: <b>Contents</b> et <b>All</b>. La propri&eacute;t&eacute; <b>Contents</b> indique le contenu du document. Lorsque vous sp&eacute;cifiez <b>Contents</b> dans une requ&ecirc;te, le service d'indexation effectue la recherche uniquement dans le contenu du document. Lorsque vous sp&eacute;cifiez <b>All</b>, le service d'indexation effectue la recherche dans le contenu et les valeurs de propri&eacute;t&eacute; du document. Par exemple, la requ&ecirc;te <b>{prop name=all} football</b> renvoie tous les documents dans lesquels le mot &laquo;&nbsp;football&nbsp;&raquo; figure dans le contenu et dans n'importe quelle propri&eacute;t&eacute; du document&nbsp;; comme le titre.</p>
+<p>Si vous ne pr&eacute;cisez aucune propri&eacute;t&eacute; dans une requ&ecirc;te, le service d'indexation s&eacute;lectionne par d&eacute;faut la propri&eacute;t&eacute; <b>Contents</b>.</p>
+<p>Les propri&eacute;t&eacute;s suivantes sont utilisables pour tous les documents&nbsp;:</p>
+<table>
+<tr>
+<th>Nom de la propri&eacute;t&eacute;</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>All</b></td>
+<td>Toutes les propri&eacute;t&eacute;s y compris <b>Contents</b>. Utilisable uniquement pour les requ&ecirc;tes de texte, non num&eacute;riques.</td>
+</tr>
+<tr>
+<td><b>Contenu</b></td>
+<td>Mots et expressions du document.</td>
+</tr>
+<tr>
+<td><b>Filename</b></td>
+<td>Nom du document.</td>
+</tr>
+<tr>
+<td><b>Size</b></td>
+<td>Taille du document (en octets).</td>
+</tr>
+<tr>
+<td><b>&Eacute;criture</b></td>
+<td>Date et heure de la derni&egrave;re modification du document.</td>
+</tr>
+</table>
+<p>Les valeurs de propri&eacute;t&eacute; ActiveX peuvent &eacute;galement &ecirc;tre utilis&eacute;es dans les requ&ecirc;tes. Les sites Web contenant des fichiers cr&eacute;&eacute;s avec la plupart des applications sensibles &agrave; ActiveX peuvent &ecirc;tre interrog&eacute;s &agrave; l'aide des propri&eacute;t&eacute;s suivantes&nbsp;:</p>
+<table>
+<tr>
+<th>Nom de propri&eacute;t&eacute; ActiveX</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>DocTitle</b></td>
+<td>Titre du document</td>
+</tr>
+<tr>
+<td><b>DocSubject</b></td>
+<td>Sujet du document</td>
+</tr>
+<tr>
+<td><b>DocAuthor</b></td>
+<td>Auteur du document</td>
+</tr>
+<tr>
+<td><b>DocKeywords</b></td>
+<td>Mots cl&eacute;s du document</td>
+</tr>
+<tr>
+<td><b>DocComments</b></td>
+<td>Commentaires relatifs au document.</td>
+</tr>
+</table>
+<p>Pour obtenir une liste compl&egrave;te des noms de propri&eacute;t&eacute; que vous pouvez interroger, consultez <a id="specLoc" href="ismain-concepts_38.htm">Propri&eacute;t&eacute;s d'un document</a>.</p>
+<p>Pour consulter les r&egrave;gles g&eacute;n&eacute;rales de formulation des requ&ecirc;tes, consultez <a id="specLoc" href="ismain-concepts_60.htm">R&egrave;gles g&eacute;n&eacute;rales relatives aux requ&ecirc;tes</a>.</p>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Recover</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Recover</h1>
+
+
+
+<p>Récupère les informations lisibles d'un disque endommagé ou défectueux.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>recover</b> [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier à récupérer.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    La commande <b>recover</b> lit les fichiers secteur par secteur et récupère les données des secteurs en bon état. Les données des secteurs défectueux sont perdues.
+
+    </li>
+
+    <li>
+
+    Restrictions relatives à [Lecteur:][Chemin]NomFichier
+
+	<p>Il n'est pas possible d'utiliser des caractères génériques (* et ?) avec la commande <b>recover</b>. Vous devez obligatoirement désigner un fichier.</p>
+
+    </li>
+
+    <li>
+
+    Réintroduction des données perdues
+
+	<p>
+
+Comme toutes les données des secteurs défectueux sont perdues lors de la récupération des fichiers, vous devez récupérer les fichiers un à un. Vous pouvez alors utiliser cette méthode pour modifier chaque fichier et y réintroduire les données manquantes après la récupération. </p>
+
+    </li>
+
+	<li>
+
+	Récupération des secteurs défectueux
+
+	<p>
+
+Les secteurs défectueux signalés par <b>chkdsk</b> ont été marqués comme tels lors de la préparation initiale du disque. Ils ne présentent aucun danger et <b>recover</b> ne les affecte pas. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour récupérer le fichier MobyDick.txt dans le répertoire \Romans du lecteur&nbsp;D:, tapez&nbsp;:</p>
+
+<p>
+
+<code>recover d:\romans\mobydick.txt</code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="chkdsk.htm">Chkdsk</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

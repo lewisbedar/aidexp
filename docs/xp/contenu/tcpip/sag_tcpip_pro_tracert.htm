@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Suivre un chemin d'acc&egrave;s &agrave; l'aide de la commande tracert</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_Tracert">Pour suivre un chemin d'acc&egrave;s &agrave; l'aide de la commande tracert</a></p>
+
+
+
+<ul>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">invite de commandes</a>, et tapez la commande suivante&nbsp;:
+
+<p><b>tracert</b> <i>nom_h&ocirc;te</i></p>
+
+
+
+<p>Ou bien, tapez <b>tracert</b> <i>adresse_ip</i></p>
+
+
+
+<p>o&ugrave; <i>nom_h&ocirc;te</i> et <i>adresse_ip</i> repr&eacute;sentent, respectivement, le nom d'h&ocirc;te et l'<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a> de l'ordinateur distant.</p></li>
+
+
+
+<p>Par exemple, pour d&eacute;terminer l'itin&eacute;raire d'une connexion entre votre ordinateur et www.microsoft.com, tapez la commande suivante &agrave; l'invite de commandes&nbsp;:</p>
+
+
+
+<b>tracert www.microsoft.com</b>
+
+
+
+<p>Si vous ne souhaitez pas que la commande tracert r&eacute;solve et affiche les noms de tous les routeurs du chemin d'acc&egrave;s, utilisez le param&egrave;tre <b>-d</b>. L'affichage du chemin d'acc&egrave;s est alors acc&eacute;l&eacute;r&eacute;. Par exemple, pour d&eacute;terminer le chemin entre votre ordinateur et www.microsoft.com sans afficher les noms des routeurs, tapez la commande suivante &agrave; l'invite de commandes&nbsp;:</p>
+
+
+
+<b>tracert -d www.microsoft.com</b>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>La commande <b>tracert</b> trace le chemin en envoyant des messages de demande et de r&eacute;ponse d'&eacute;cho <a class="glossaire" role="button" tabindex="0" title="Protocole de maintenance requis dans la suite TCP/IP qui rapporte les erreurs et permet la mise en place d&#x27;une connectivité simple. Le protocole ICMP est utilisé par l&#x27;outil Ping dans ses opérations de dépannage TCP/IP.">ICMP</a> (de fa&ccedil;on similaire &agrave; la commande <b>ping</b>) afin de g&eacute;n&eacute;rer une sortie, sous forme de rapport de ligne de commande, concernant chaque routeur travers&eacute; et le temps de transmission aller-retour (RTT, <i>roundtrip time</i>) pour chaque tron&ccedil;on. La transmission de ce trafic peut &ecirc;tre entrav&eacute;e par des strat&eacute;gies de filtrage des paquets &eacute;ventuellement d&eacute;finies sur les routeurs, les pare-feu ou autres types de passerelles de s&eacute;curit&eacute;.</li>
+
+<li>Si la commande <b>tracert</b> ne fournit pas les renseignements attendus, vous pouvez utiliser la sortie de la commande pour identifier le routeur interm&eacute;diaire au niveau duquel l'acheminement a &eacute;t&eacute; interrompu ou ralenti.</li>
+
+<li>Pour plus de d&eacute;tails sur la transmission de paquets et la perte de paquets sur chaque routeur et liaison du chemin, utilisez la commande <b>pathping</b>.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_ping.htm">Tester une configuration TCP/IP à l&#x27;aide de la commande ping</a></li><li><a href="sag_tcpip_pro_pingconnect.htm">Tester les connexions TCP/IP à l&#x27;aide des commandes ping et net view</a></li><li><a href="../ntcmds/tracert.htm">Tracert</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

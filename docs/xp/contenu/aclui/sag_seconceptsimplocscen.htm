@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+<title>Autorisations sur un serveur de fichiers
+
+</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1>Autorisations sur un serveur de fichiers</h1>
+
+
+
+<p>
+
+La nécessité d'attribuer des autorisations pour les fichiers situés sur un serveur de fichiers constitue un scénario possible pour l'utilisation des autorisations. Par exemple, supposons que vous ayez besoin de définir des autorisations de fichier sur un serveur utilisé par un petit service. Le serveur de fichiers dispose d'un dossier d'applications, de dossiers de base pour chaque utilisateur du service, d'un dossier public, dans lequel les utilisateurs peuvent partager des fichiers et d'un dossier de dépôt, dans lequel les utilisateurs peuvent placer leurs rapports confidentiels de sorte que seul le responsable du groupe puisse les lire.</p>
+
+<p>
+
+<b>Dossier d'applications</b>. Dans ce dossier, configurez tous les programmes exécutables en lecture seule, pour éviter les virus et les Chevaux de Troie. Vous pouvez également attribuer l'autorisation de modification aux membres du groupe Administrateurs, afin que ces derniers puissent s'octroyer l'autorisation d'écriture pour effectuer la mise à jour d'un programme.</p>
+
+<p>
+
+Si aucun de vos programmes n'a besoin d'écrire de fichiers (tels que des fichiers d'initialisation) dans ses propres dossiers, tous les dossiers contenant des programmes doivent être en lecture seule.</p>
+
+<p>
+
+<b>Dossiers de base</b>. Dans ces dossiers, donnez à chaque utilisateur le contrôle total sur son propre dossier et ne donnez à personne l'autorisation d'accéder à d'autres dossiers.</p>
+
+<p>
+
+<b>Dossier public</b>. Dans ce dossier, vous pouvez donner l'autorisation de modification à tous les utilisateurs. L'autorisation de modification est plus appropriée que le contrôle total car celui-ci permet également aux utilisateurs de définir des autorisations pour le dossier public et d'en prendre possession.</p>
+
+<p>
+
+<b>Dossier de dépôt</b>. Pour créer un dossier de dépôt, il suffit d'accorder l'autorisation d'ajout aux groupes intégrés Utilisateurs ou Tout le monde et d'attribuer l'autorisation de modification au responsable qui doit lire les fichiers de ce dossier.</p>
+
+<p>
+
+Seuls les groupes Administrateurs et Opérateurs de serveur doivent pouvoir accéder aux dossiers ou sous-dossiers système locaux.</p>
+
+
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Activer les quotas de disque</title>
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<a name="nt_quota_enable"></a><p class="PROCLABEL">Pour activer les quotas de disque</p>
+
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Poste de travail</a>.</li>
+
+<li>Cliquez avec le bouton droit sur le volume de disque pour lequel vous voulez activer les quotas de disque, puis cliquez sur <b>Propriétés</b>.</li>
+
+<li>Dans la boîte de dialogue <b>Propriétés</b>, cliquez sur l'onglet <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Quota</a>.</li>
+
+<li>Dans la page de propriétés <b>Quota</b>, activez la case à cocher <b>Activer la gestion de quota</b>.</li>
+
+<li>Sélectionnez au moins une des options suivantes, puis cliquez sur <b>OK</b>.</li>
+
+<p><a class="deplier" href="#">Refuser de l'espace disque aux utilisateurs qui dépassent leur limite de quota</a></p>
+<div class="expand">	
+<p>Les utilisateurs qui dépassent leur limite de quota reçoivent une erreur «&nbsp;Espace disque insuffisant&nbsp;» de Windows et ne peuvent plus écrire de données supplémentaires sur le <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volume</a> sans supprimer ou déplacer au préalable certains fichiers existants.</p>
+<p>Chaque programme réagit à sa façon en présence de cette erreur. Pour le programme, tout se passe comme si le volume était saturé. Si vous désactivez cette case à cocher, les utilisateurs peuvent dépasser leur limite de quota. L'activation des quotas sans limitation de l'utilisation de l'espace disque s'avère utile si vous ne voulez pas interdire l'accès à un volume, mais souhaitez suivre l'utilisation de l'espace disque par utilisateur. Vous pouvez également spécifier si le système doit enregistrer un événement lorsque des utilisateurs dépassent leur niveau d'avertissement ou leur limite de quota.</p>
+</div>
+
+<p><a class="deplier" href="#">Limiter l'espace disque à</a></p>
+<div class="expand">	
+<p>Entrez la quantité d'espace disque que les nouveaux utilisateurs du volume sont autorisés à utiliser ainsi que la quantité d'espace disque qui doit être utilisée avant l'écriture d'un événement dans le journal système. Les <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateurs</a> peuvent afficher ces événements dans l'Observateur d'événements. Vous pouvez utiliser des valeurs décimales (par exemple 20,5). Pour l'espace disque et les niveaux d'avertissement, sélectionnez les unités appropriées dans la liste déroulante (par exemple Ko, Mo, Go, etc.). Pour plus d'informations sur l'Observateur d'événements, consultez Rubriques connexes.</p>
+</div>
+
+<p><a class="deplier" href="#">Enregistrer un événement lorsqu'un utilisateur dépasse sa limite de quota</a></p>
+<div class="expand">	
+<p>Si les quotas sont activés, un événement est enregistré dans le journal système de l'ordinateur local lorsque des utilisateurs dépassent leur limite de quota. Les <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateurs</a> peuvent afficher ces événements dans l'Observateur d'événements et les filtrer en fonction des types d'événement disque.</p>
+<p>Par défaut, les événements de quota sont enregistrés toutes les heures dans le journal système de l'ordinateur local. Vous pouvez modifier la fréquence d'écriture des événements de quota dans le journal système de l'ordinateur local à l'aide de la commande <b>fsutil behavior</b>. Pour plus d'informations sur l'Observateur d'événements ou la commande <b>fsutil behavior</b>, consultez Rubriques connexes.</p>
+</div>
+
+<p><a class="deplier" href="#">Enregistrer un événement lorsqu'un utilisateur dépasse son niveau d'avertissement</a></p>
+<div class="expand">	
+<p>Si les quotas sont activés, un événement est enregistré dans le journal système de l'ordinateur local lorsque des utilisateurs dépassent leur niveau d'avertissement de quota. Les <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateurs</a> peuvent afficher ces événements dans l'Observateur d'événements et les filtrer en fonction des types d'événement disque.</p>
+<p>Par défaut, les événements de quota sont enregistrés toutes les heures dans le journal système de l'ordinateur local. Vous pouvez modifier la fréquence d'écriture des événements de quota dans le journal système de l'ordinateur local à l'aide de la commande <b>fsutil behavior</b>. Pour plus d'informations sur l'Observateur d'événements ou la commande <b>fsutil behavior</b>, consultez Rubriques connexes.</p>
+</div>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="para14">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="quota1">XOX</span></noloc></li>
+
+<li>L'Observateur d'événements enregistre chronologiquement les utilisateurs qui dépassent leur niveau d'avertissement de quota et leur limite de quota, ainsi que l'heure et la date de ces événements. Toutefois, il ne vous renseigne pas sur les utilisateurs qui ont actuellement dépassé leur niveau d'avertissement de quota. Pour obtenir cette information, cliquez sur le bouton <b>Entrées de quota</b>.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_quota_disable.htm">Désactiver les quotas de disque</a></li><li><a href="nt_diskquota_start.htm">Afficher les paramètres de quota de disque</a></li><li><a href="nt_quota_assigndefaultlimitwarningtonewusers.htm">Affecter des valeurs de quota par défaut</a></li><li><a href="../evconcepts/event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="../ntcmds/fsutil_behavior.htm">Fsutil: behavior</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 
+ 

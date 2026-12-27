@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tester la connectivité IPv6 à l'aide de la commande ping6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel">Pour tester la connectivité IPv6 à l'aide de la commande ping6</p>
+
+
+<ol>
+<li>Pour connaître la configuration IPv6 d'un ordinateur, ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>, puis tapez <b>ipv6 if</b>. Si IPv6 n'est pas installé, cliquez sur Rubriques connexes.</li>
+
+<li>
+Utilisez l'une des syntaxes suivantes pour adresser une commande ping à un autre noeud IPv6&nbsp;:
+
+</li>
+
+
+<ul>
+<li>
+Pour exécuter une commande ping sur l'adresse lien-local d'un autre noeud de la liaison (également appelée sous-réseau)&nbsp;:
+</li>
+
+<p><b>ping6</b> <i>Adresse</i><b>%</b><i>IDÉtendue</i></p>
+
+<p>où <i>Adresse</i> représente l'adresse lien-local de l'autre noeud et <i>IDÉtendue</i> l'index de l'interface à partir de laquelle vous souhaitez envoyer des paquets ping6. Vous pouvez afficher l'index d'interface en exécutant la commande <b>ipv6 if</b>.</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse lien-local de l'autre noeud et l'ID d'étendue.</p>
+
+<li>
+Pour exécuter une commande ping sur l'adresse site-local d'un autre noeud&nbsp;:
+</li>
+
+<p><b>ping6</b> <i>Adresse</i><b>%</b><i>IDÉtendue</i></p>
+
+<p>où <i>Adresse</i> est l'adresse site-local de l'autre noeud et <i>IDÉtendue</i> l'identificateur de site obtenu suite à l'exécution de la <b>ipv6 if</b>. Si vous n'utilisez pas d'identificateurs de site, la partie <b>%</b><i>IDÉtendue</i> de la commande n'est pas requise.</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse site-local de l'autre noeud et l'ID d'étendue.</p>
+
+<li>
+Pour exécuter une commande ping sur l'adresse globale d'un autre noeud&nbsp;:
+</li>
+
+<p><b>ping6</b> <i>Adresse</i></p>
+
+<p>où <i>Adresse</i> représente l'adresse globale de l'autre noeud.</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse globale de l'autre noeud.</p>
+
+<li>
+Pour adresser une commande ping à un autre noeud d'après son nom&nbsp;:
+</li>
+<p><b>ping6</b> <i>Nom</i></p>
+
+<p>où <i>Nom</i> représente un nom pouvant être résolu en adresse IPv6 à partir des entrées du fichier Hosts local ou des enregistrements de ressources AAAA figurant dans l'infrastructure DNS (Domain Name System).</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez que le nom peut être résolu en adresse IPv6.</p>
+
+<li>
+Pour exécuter une commande ping sur l'adresse compatible IPv4 d'un autre noeud&nbsp;:
+</li>
+<p><b>ping6</b> <b>::</b><i>AdresseIPv4</i></p>
+
+<p>où <i>AdresseIPv4</i> représente l'adresse IPv4 de l'autre noeud.</p>
+
+<p>Si la commande <b>ping6</b> échoue, vérifiez l'adresse IPv4 de l'autre noeud.</p>
+
+</ul>
+
+
+</ol>
+
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="smart" id="command">XOX</span></noloc>
+    </li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_ip_v6_und_icmp.htm">ICMPv6 (Internet Control Message Protocol pour IPv6)</a></li><li><a href="sag_ip_v6_und_nr.htm">Résolution de noms</a></li><li><a href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a></li><li><a href="sag_ip_v6_imp_conf3.htm">Trafic IPv6 entre nœuds de sous-réseaux différents d&#x27;une interconnexion IPv6</a></li><li><a href="sag_ip_v6_tro_topnode.htm">Résolution des problèmes</a></li><li><a href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></li><li><a href="sag_ip_v6_pro_diag_tracert.htm">Suivre un chemin à l&#x27;aide de la commande tracert6</a></li><li><a href="sag_ip_v6_pro_diag_ifconf.htm">Afficher la configuration de l&#x27;interface</a></li><li><a href="sag_ip_v6_pro_inst.htm">Installer le protocole IPv6</a></li><li><a href="sag_ip_v6_pro_diag_ping6.htm">Tester la configuration IPv6 à l&#x27;aide de la commande ping6</a></li></ul></p>
+
+</body>
+</html>

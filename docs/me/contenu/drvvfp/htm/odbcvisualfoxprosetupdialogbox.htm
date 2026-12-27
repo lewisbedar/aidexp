@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>(Untitled)</title>
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body>
+
+
+
+<h2><a name="odbcvisualfoxprosetupdialogbox"></a>Boîte de dialogue Installation ODBC pour Visual FoxPro </h2>
+
+<p>La boîte de dialogue  <b>Installation ODBC pour Visual FoxPro </b> vous permet d'ajouter ou de modifier une source de données Visual FoxPro.</p>
+
+<table border="1" cellpadding="5" frame="below" rules="rows">
+
+<tr valign="top">
+<td class="label" width="41%"><b>Contrôle</b></td>
+<td class="label" width="59%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Nom de la source de données   </b></td>
+<td width="59%">Tapez le nom que vous souhaitez utiliser pour la source de données.  </td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Description</b></td>
+<td width="59%">Description de la source de données.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Type de base de données</b></td>
+<td width="59%">Choisissez le type de base de données auquel vous souhaitez connecter votre source de données.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Base de données Visual FoxPro (.DBC)</b></td>
+<td width="59%">Spécifie que la source de données établit la connexion avec une base de données Visual FoxPro (fichier .dbc) et avec toutes les tables et les vues locales contenues dans la base de données.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Répertoire de tables indépendantes</b></td>
+<td width="59%">Spécifie que la source de données établit la connexion avec un répertoire de tables indépendantes. Toutes les tables de la base de données situées dans le même répertoire sont ignorées par les fonctions du catalogue ODBC, telles que <b>SQLColumns</b> ou <b>SQLTables</b>. Vous pouvez accéder aux tables de la base de données à l'aide des instructions SQL SELECT envoyées par <b>SQLExecute</b> et <b>SQLExecDirect</b>.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Chemin d'accès</b></td>
+<td width="59%">Affiche le chemin d'accès et le nom pour la base de données ou le répertoire de tables indépendantes auquel est connectée la source de données.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Parcourir</b></td>
+<td width="59%">Vous permet de rechercher dans votre système et sur le réseau la base de données ou le répertoire auquel vous souhaitez connecter la source de données..</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Options</b></td>
+<td width="59%">Développe la boîte de dialogue afin que vous puissiez afficher et définir les options du pilote ODBC Visual FoxPro:
+<ul type="disc">
+	<li><b>Ordre de tri</b>&nbsp;&nbsp;&nbsp;Ordre selon lequel les champs sont triés. Les ordres de tri par défaut dépendent des tables de classement prises en charge par la langue de votre système d'exploitation. Pour obtenir une liste des tables de classement prises en charge, consultez la rubrique SET COLLATE.<br><br></li>
+
+	<li><b>Exclusif</b>&nbsp;&nbsp;&nbsp;Si cette case à cocher est activée, le pilote ouvre la base de données Visual FoxPro en mode exclusif lorsque vous accédez à des données en utilisant la source de données. Ainsi, les autres utilisateurs ne peuvent pas accéder à la base de données ou aux tables ouvertes de cette façon. Les tables contenues dans la base de données ouverte en mode exclusif sont ouvertes en mode partagé. Pour ouvrir une table en mode exclusif, utilisez la commande SET EXCLUSIVE. La case à cocher Exclusif est désactivée lorsque le type de base de données <b>Répertoire de tables indépendantes </b>est sélectionné.<br><br></li>
+
+	<li><b>Nul&nbsp;&nbsp;</b>&nbsp;Détermine si les colonnes créées avec ALTER TABLE et CREATE TABLE autorisent les valeurs nulles. Si vous activez Nul, INSERT – SQL insère une valeur nulle pour toute colonne ne faisant pas partie d'une clause INSERT - SQL... VALUE. Si Nul n'est pas activé, la fonction insère un blanc.<br><br></li>
+
+	<li><b>Supprimé</b>&nbsp;&nbsp;&nbsp;Détermine si l'application renvoie les rangées marquées comme supprimées.<br><br></li>
+
+	<li><b>Extraction de données en arrière-plan</b>&nbsp;&nbsp;&nbsp;Détermine si les enregistrements sont extraits en arrière-plan (extraction progressive) ou si votre application doit attendre que tous les enregistrements du jeu de résultats soient extraits.</li>
+</ul>
+</td>
+</tr>
+</table><br>
+
+<p class="indent"></p>
+
+<p class="indent"><b>Important</b>&nbsp;&nbsp;&nbsp;Pour obtenier des informations de programmation détaillées sur le pilote ODBC Visual FoxPro, reportez-vous à msdn.microsoft.com. (Ouvrez la bibliothèque en ligne MSDN, le SDK Platform pour accéder au SDK MDAC, dans lequel vous trouverez une rubrique Pilotes ODBC.)  </p>
+
+<p class="indent"></p>
+
+</body>
+</html>

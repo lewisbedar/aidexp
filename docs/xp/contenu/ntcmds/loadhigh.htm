@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Loadhigh</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Loadhigh</h1>
+
+
+
+<p>Charge un programme dans la zone de mémoire supérieure. Le chargement d'un programme dans la zone de mémoire supérieure permet de libérer de l'espace dans la mémoire conventionnelle pour d'autres programmes. Utilisez le fichier <i>RacineSystème</i>\System32\Config.nt ou le fichier de démarrage équivalent spécifié dans le fichier PIF (fichier d'informations programme) d'un programme, pour désigner les programmes à charger dans la zone de mémoire supérieure.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>loadhigh</b> [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i> [<i>Paramètres</i>]</nobr></p>
+
+
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du programme à charger. <i>NomFichier</i> est obligatoire.</dd>
+
+
+
+	<dt><i>Paramètres</i></dt>
+
+
+
+	<dd>Spécifie les éventuelles informations de la ligne de commande requises par le programme.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+Pour utiliser la commande <b>loadhigh</b>, vous devez obligatoirement inclure la commande <b>dos=umb</b> dans votre fichier Config.nt ou le fichier de démarrage équivalent. Pour plus d'informations sur la commande <b>dos=umb</b>, consultez <b>dos</b> dans les rubriques connexes.</li>
+
+<li>Avant de pouvoir charger un programme dans la zone de mémoire supérieure, vous devez installer le gestionnaire de mémoire étendue Himem.sys. Pour cela, utilisez la commande <b>device</b> dans votre fichier Config.nt ou le fichier de démarrage équivalent.</li>
+
+    <li>
+
+Si vous utilisez la commande <b>loadhigh</b> pour charger un programme, <noloc>Windows&nbsp;XP</noloc> essaie de charger ce dernier dans la zone de mémoire supérieure.  Si l'espace est insuffisant dans la zone de mémoire supérieure, le programme est chargé en mémoire conventionnelle&nbsp;; la zone de mémoire utilisée n'est pas indiquée.</li>
+
+<li>Pour utiliser la commande <b>loadhigh</b>, la méthode la plus pratique consiste à l'inclure dans votre fichier Autoexec.nt ou le fichier de démarrage équivalent.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemple</h2>
+
+
+
+<p>
+
+Pour charger un pilote dans la zone de mémoire haute, incluez la ligne suivante dans votre fichier Autoexec.nt ou le fichier de démarrage équivalent&nbsp;:</p>
+
+<p>
+
+<b>lh <nobr>%RacineSystème%</nobr>\system32\dosx</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dos.htm">Dos</a></li><li><a href="devicehigh.htm">Devicehigh</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

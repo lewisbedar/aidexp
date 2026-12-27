@@ -1,0 +1,256 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Remodifier un disque dynamique en disque de base</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_revert_disk">Pour remodifier un disque dynamique en disque de base</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li>Sauvegardez ou déplacez tous les volumes du disque dynamique que vous voulez convertir en disque de base.</li>
+
+
+
+<p>Pour plus d'informations sur la sauvegarde des volumes, cliquez sur <b>Rubriques connexes</b>.</p>
+
+
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur le disque dynamique que vous voulez convertir en disque de base, puis cliquez sur <b>Supprimer le volume</b> pour chaque volume du disque.</li>
+
+<li>Une fois que tous les volumes du disque ont été supprimés, cliquez avec le bouton droit sur le disque, puis cliquez sur <b>Convertir en disque de base</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Le disque doit être vide avant que vous puissiez le reconvertir en disque de base. Pour conserver vos données, sauvegardez-les ou déplacez-les vers un autre volume avant de convertir le disque en disque de base.</li>
+
+<li>Une fois que vous avez remodifié un disque dynamique en disque de base, vous ne pouvez plus créer sur celui-ci que des partitions et des lecteurs logiques.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Sauvegardez ou déplacez tous les volumes du disque dynamique que vous voulez convertir en disque de base.</li>
+
+
+
+<p>Pour plus d'informations sur la sauvegarde des volumes, cliquez sur <b>Rubriques connexes</b>.</p>
+
+
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list volume</b></p>
+
+
+
+<p>Notez le ou les volumes que vous voulez supprimer.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select volume=</b><i>n</i></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>delete volume</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque que vous voulez convertir en disque de base.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select disk</b> <i>n</i></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>convert basic</b></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list volume</b></nobr></td>
+
+<td>Affiche la liste des volumes <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">de base</a> et <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">dynamiques</a> de tous les disques.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select volume</b></nobr></td>
+
+<td>Sélectionne le volume spécifié, où <i>n</i> indique le numéro du volume, et lui transfère le focus. Si aucun volume n'est spécifié, la commande <b>select</b> répertorie le volume qui possède actuellement le focus. Vous pouvez spécifier le volume par numéro, par lettre de lecteur ou par chemin de point de montage. Sur un disque de base, sélectionner un volume donne également le focus à la partition correspondante.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>delete volume</b></nobr></td>
+
+<td>Supprime le volume sélectionné. Vous ne pouvez pas supprimer le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a>, le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a> ou n'importe quel volume contenant le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> actif ou fichier de vidage sur incident (vidage de la mémoire).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select disk</b></nobr></td>
+
+<td>Sélectionne le disque spécifié, où <i>n</i> indique le numéro du disque, et lui transfère le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>convert basic</b></nobr></td>
+
+<td>Convertir un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a> vide en <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a>.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Le disque doit être vide avant que vous puissiez le reconvertir en disque de base. Pour conserver vos données, sauvegardez-les ou déplacez-les vers un autre volume avant de convertir le disque en disque de base.</li>
+
+<li>Une fois que vous avez remodifié un disque dynamique en disque de base, vous ne pouvez plus créer sur celui-ci que des partitions et des lecteurs logiques.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_diskconcepts_04a.htm">Types de stockage et styles de partition</a></li><li><a href="sag_diskconcepts_19.htm">Utilisation de disques de base</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li><li><a href="../ntbackup/what_is_ntbackup.htm">Vue d&#x27;ensemble de l&#x27;utilitaire de sauvegarde</a></li><li><a href="../ntbackup/ntbackup_file_to_file.htm">Sauvegarder des fichiers dans un fichier ou sur une bande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+

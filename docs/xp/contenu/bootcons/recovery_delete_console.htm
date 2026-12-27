@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Supprimer la console de récupération</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="recovery_delete_console">Pour supprimer la console de récupération</a></p>
+
+<ol>
+
+<li>Ouvrez le <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Poste de travail</a>.</li>
+
+<li>
+
+Double-cliquez sur le disque dur où vous avez installé la console de récupération.
+
+</li>
+
+<li>
+
+Dans le menu <b>Outils</b>, cliquez sur <b>Options des dossiers</b>.
+
+</li>
+
+<li>
+
+Cliquez sur l'onglet <b>Affichage</b>.
+
+</li>
+
+<li>
+
+Cliquez sur <b>Afficher les fichiers et dossiers cachés</b>, désactivez la case à cocher <b>Masquer les fichiers protégés du système d'exploitation</b>, puis cliquez sur <b>OK</b>.</li>
+
+<li>
+
+Dans le répertoire racine, supprimez le dossier \Cmdcons.
+
+</li>
+
+<li>
+
+Dans le répertoire racine, supprimez le fichier Cmldr.
+
+</li>
+
+<li>
+
+Dans le répertoire racine, cliquez avec le bouton droit sur le fichier Boot.ini, puis cliquez sur <b>Propriétés</b>.
+
+</li>
+
+<li>
+
+Désactivez la case à cocher <b>Lecture seule</b>, puis cliquez sur <b>OK</b>.
+
+</li>
+
+<li>
+
+Ouvrez Boot.ini dans le Bloc-notes et supprimez l'entrée relative à la console de récupération.  Cette entrée a l'aspect suivant&nbsp;:
+
+<p>C:\cmdcons\bootsect.dat=&quot;Console de récupération Microsoft Windows&quot; /cmdcons</p>
+
+</li>
+
+<li>
+
+Enregistrez et fermez le fichier.
+
+</li>
+
+</ol>
+
+<p class="warning">Avertissement</p>
+
+<ul>
+
+    <li>
+
+Une modification incorrecte du fichier Boot.ini risque d'empêcher l'ordinateur de redémarrer.  Prenez soin de ne supprimer que l'entrée relative à la console de récupération. 
+
+    </li>
+
+</ul>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="para14">XOX</span></noloc></li>
+
+<li>Après cette procédure, il est recommandé de rétablir l'attribut Lecture seule du fichier Boot.ini. De même, vous pouvez choisir de masquer à nouveau les fichiers système.</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

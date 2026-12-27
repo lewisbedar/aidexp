@@ -1,0 +1,2346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>SC</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>SC</h1>
+
+
+
+<p>Cette commande permet de communiquer avec le contrôleur de services et les services installés. SC.exe extrait et définit les informations de contrôle relatives aux services. Vous pouvez l'utiliser pour tester et déboguer des programmes de service. Les propriétés de service stockées dans le Registre peuvent être paramétrées pour contrôler la façon dont les applications de service sont lancées au démarrage et exécutées en tant que processus d'arrière-plan. Les paramètres de SC.exe peuvent permettre de configurer un service spécifique, extraire le statut courant d'un service et arrêter et lancer un service. Vous pouvez créer des fichiers de commandes qui appellent différentes commandes de SC.exe pour automatiser le démarrage ou la fermeture d'une séquence de services. SC.exe fournit des fonctionnalités similaires à celles de la fonction Services accessible à partir des Outils d'administration du Panneau de configuration. </p>
+
+
+
+<p>Pour connaître la syntaxe de commande, cliquez sur l'une des commandes <b>sc</b>&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">sc boot</a></p>
+
+
+
+<div class="expand">
+
+<p>Indique si le dernier démarrage doit être enregistré en tant que dernière bonne configuration connue ou non.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr>  <b>boot</b> <nobr>[{<b>bad</b>|<b>OK</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit être au format UNC (Universal Naming Convention) (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt>[{<b>bad</b>|<b>OK</b>}]</dt>
+
+<dd>Indique si le dernier démarrage n'était pas correct ou non et s'il doit être enregistré en tant que dernière bonne configuration connue ou non.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc boot</b>&nbsp;:</p>
+
+<p><b>sc boot ok<br> sc boot bad</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">sc config</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de modifier la valeur des entrées d'un service dans le Registre et dans la base de données du gestionnaire de contrôle de services.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>config</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<b>type=</b> {<b>own</b>|<b>share</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>|<b>interact</b> <b>type=</b> {<b>own</b>|<b>share</b>}}]</nobr> <nobr>[<b>start=</b> {<b>boot</b>|<b>system</b>|<b>auto</b>|<b>demand</b>|<b>disabled</b>}]</nobr> <nobr>[<b>error=</b> {<b>normal</b>|<b>severe</b>|<b>critical</b>|<b>ignore</b>}]</nobr> <nobr>[<b>binpath=</b> <i>NomCheminBinaire</i>]</nobr> <nobr>[<b>group=</b> <i>NomGroupeService</i>]</nobr> <nobr>[<b>tag=</b> {<b>yes</b>|<b>no</b>}]</nobr> <nobr>[<b>depend=</b> <i>Dépendances</i>]</nobr> <nobr>[<b>obj=</b> {<i>NomCompte</i>|<i>NomObjet</i>}]</nobr> <nobr>[<b>displayname=</b> <i>NomAffiché</i>]</nobr> <nobr>[<b>password=</b> <i>MotDePasse</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit être au format UNC (Universal Naming Convention) (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><nobr><b>type=</b> {<b>own</b>|<b>share</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>|<b>interact</b> <b>type=</b> {<b>own</b>|<b>share</b>}}</nobr></dt>
+
+<dd>Spécifie le type de service.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr><tr>
+
+<td><b>own</b></td>
+
+<td>Le service s'exécute dans son propre processus. Il ne partage pas de fichier exécutable avec d'autres services. Il s'agit de l'option par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>share</b></td>
+
+<td>Le service s'exécute comme un processus partagé. Il partage un fichier exécutable avec d'autres services.</td>
+
+</tr>
+
+<tr>
+
+<td><b>kernel</b></td>
+
+<td>Pilote.</td>
+
+</tr>
+
+<tr>
+
+<td><b>filesys</b></td>
+
+<td>Pilote de système de fichiers.</td>
+
+</tr>
+
+<tr>
+
+<td><b>rec</b></td>
+
+<td>Permet d'enregistrer le pilote reconnu par le système (identifie les systèmes de fichiers utilisés sur l'ordinateur).</td>
+
+</tr>
+
+<tr>
+
+<td><b>adapt</b></td>
+
+<td>Pilote de carte (permet d'identifier le matériel tel que les claviers, les souris et les lecteurs de disque).</td>
+
+</tr>
+
+<tr>
+
+<td><b>interact</b></td>
+
+<td>Le service peut interagir avec le bureau recevant des données des utilisateurs. Les services interactifs doivent être exécutés sous le compte LocalSystem. Ce type doit être utilisé conjointement avec <b>type= own</b> ou <b>type= shared</b> (par exemple <b>type= interact type= own</b>). Utiliser <b>type=&nbsp;interact</b> proprement dit génère une erreur liée à un paramètre non valide.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>start=</b> {<b>boot</b>|<b>system</b>|<b>auto</b>|<b>demand</b>|<b>disabled</b>}</dt>
+
+<dd>Spécifie le type de démarrage du service. 
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr><tr>
+
+<td><b>boot</b></td>
+
+<td>Pilote de périphérique chargé par le chargeur de démarrage.</td>
+
+</tr>
+
+<tr>
+
+<td><b>system</b></td>
+
+<td>Pilote de périphérique démarré au cours de l'initialisation du noyau.</td>
+
+</tr><tr>
+
+<td><b>auto</b></td>
+
+<td>Service lancé à chaque redémarrage de l'ordinateur, qui s'exécute même si aucun utilisateur ne se connecte à l'ordinateur.</td>
+
+</tr><tr>
+
+<td><b>demand</b></td>
+
+<td>Service devant être démarré manuellement. Il s'agit de la valeur par défaut si <b>start=</b> n'est pas spécifié.</td>
+
+</tr><tr>
+
+<td><b>disabled</b></td>
+
+<td>Service ne pouvant pas être démarré. Pour démarrer un service désactivé, changez le type de démarrage.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>error=</b> {<b>normal</b>|<b>severe</b>|<b>critical</b>|<b>ignore</b>}</dt>
+
+<dd>Spécifie le niveau de gravité de l'erreur si le service ne parvient pas à démarrer lors de l'amorçage.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr><tr>
+
+<td><b>normal</b></td>
+
+<td>L'erreur est consignée et une zone de message s'affiche, informant l'utilisateur qu'un service n'est pas parvenu à démarrer. Le démarrage se poursuit. Il s'agit du paramètre par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>severe</b></td>
+
+<td>L'erreur est consignée dans un journal (si possible). L'ordinateur essaie de redémarrer avec la dernière bonne configuration connue. Il est possible que l'ordinateur puisse redémarrer, mais que le service ne parvienne toujours pas à s'exécuter.</td>
+
+</tr>
+
+<tr>
+
+<td><b>critical</b></td>
+
+<td>L'erreur est consignée dans un journal (si possible). L'ordinateur essaie de redémarrer avec la dernière bonne configuration connue. Si la dernière bonne configuration connue échoue, le démarrage échoue également et le processus d'amorçage est interrompu par une erreur d'arrêt.</td>
+
+</tr>
+
+<tr>
+
+<td><b>ignore</b></td>
+
+<td>L'erreur est consignée et le processus de démarrage se poursuit. Aucun avertissement n'est transmis à l'utilisateur. Seule l'erreur est enregistrée dans le journal des événements.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>binpath=</b> <i>NomCheminBinaire</i></dt>
+
+<dd>Spécifie un chemin d'accès vers le fichier binaire de service. </dd>
+
+
+
+<dt><b>group=</b> <i>NomGroupeService</i></dt>
+
+<dd>Spécifie le nom du groupe auquel appartient ce service. La liste des groupes est stockée dans la sous-clé HKLM\System\CurrentControlSet\Control\ServiceGroupOrder du Registre. La valeur par défaut est Null.</dd>
+
+
+
+<dt><b>tag=</b> {<b>yes</b>|<b>no</b>}</dt>
+
+<dd>Spécifie si la propriété TagId doit être obtenue ou non par l'appel de CreateService. Les étiquettes sont utilisées uniquement pour les pilotes de démarrage système ou d'amorçage.</dd>
+
+
+
+<dt><b>depend=</b> <i>Dépendances</i></dt>
+
+<dd>Spécifie les noms des services ou des groupes qui doivent démarrer avant ce service. Les noms sont séparés par des barres obliques (/).</dd>
+
+
+
+<dt><b>obj=</b> {<i>NomCompte</i>|<i>NomObjet</i>}</dt>
+
+<dd>Spécifie le nom d'un compte dans lequel un service s'exécute ou spécifie le nom d'un objet Pilote Windows dans lequel le pilote s'exécute. Le paramètre par défaut est <b>LocalSystem</b>.</dd>
+
+
+
+<dt><b>displayname=</b> <i>NomAffiché</i></dt>
+
+<dd>Spécifie un nom explicite et convivial qui peut être utilisé dans les programmes possédant une interface utilisateur pour identifier le service auprès des utilisateurs. Prenons l'exemple d'une sous-clé de service qui a pour nom&nbsp;: wuauserv. Ce nom n'est pas parlant pour les utilisateurs mais le nom qui est affiché est&nbsp;: Mises à jour automatiques.</dd>
+
+
+
+<dt><b>password=</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un mot de passe. L'indication d'un mot de passe est obligatoire si un compte autre que le compte LocalSystem est utilisé.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Sans espace entre un paramètre et sa valeur (par exemple, <b>type= own</b> et non <b>type=own</b>), l'opération échoue.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc config</b>&nbsp;:</p>
+
+<p><b>sc config NewService binpath= &quot;ntsd -d c:\windows\system32\NewServ.exe&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">sc continue</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'envoyer la requête de contrôle CONTINUE à un service pour reprendre l'exécution d'un service qui a été interrompue.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr>  <b>continue</b> <nobr>[<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Utilisez la commande <b>continue</b> pour reprendre l'exécution d'un service qui a été interrompue.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc continue</b>&nbsp;:</p>
+
+<p><b>sc continue tapisrv</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">sc control</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'envoyer la commande CONTROL B à un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>sc</b> [<i>NomServeur</i>]</nobr> <b>control</b> <nobr>[<i>NomService</i>]</nobr>  <nobr>[{<b>paramchange</b>|<b>netbindadd</b>|<b>netbindremove</b>|<b>netbindenable</b>|<b>netbinddisable</b>|<i>CommandeControlBDéfinieParUtilisateur</i>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt>{<b>paramchange</b>|<b>netbindadd</b>|<b>netbindremove</b>|<b>netbindenable</b>|<b>netbinddisable</b>|<i>CommandeControlBDéfinieParUtilisateur</i>}</dt>
+
+<dd>Spécifie une commande à envoyer à un service.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">sc create</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de créer une sous-clé et des entrées pour un service dans le Registre et dans la base de données du gestionnaire de contrôle de services.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>create</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<b>type=</b> {<b>own</b>|<b>share</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>|<b>interact</b> <b>type=</b> {<b>own</b>|<b>share</b>}}]</nobr> <nobr>[<b>start=</b> {<b>boot</b>|<b>system</b>|<b>auto</b>|<b>demand</b>|<b>disabled</b>}]</nobr> <nobr>[<b>error=</b> {<b>normal</b>|<b>severe</b>|<b>critical</b>|<b>ignore</b>}]</nobr> <nobr>[<b>binpath=</b> <i>NomCheminBinaire</i>]</nobr> <nobr>[<b>group=</b> <i>NomGroupeService</i>]</nobr> <nobr>[<b>tag=</b> {<b>yes</b>|<b>no</b>}]</nobr> <nobr>[<b>depend=</b> <i>Dépendances</i>]</nobr> <nobr>[<b>obj=</b> {<i>NomCompte</i>|<i>NomObjet</i>}]</nobr> <nobr>[<b>displayname=</b> <i>NomAffiché</i>]</nobr> <nobr>[<b>password=</b> <i>MotDePasse</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><nobr><b>type=</b> {<b>own</b>|<b>share</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>|<b>interact</b> <b>type=</b> {<b>own</b>|<b>share</b>}}</nobr></dt>
+
+<dd>Spécifie le type de service. Le paramètre par défaut est <b>type= own</b>.<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr><tr>
+
+<td><b>own</b></td>
+
+<td>Le service s'exécute dans son propre processus. Il ne partage pas de fichier exécutable avec d'autres services. Il s'agit de l'option par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>share</b></td>
+
+<td>Le service s'exécute comme un processus partagé. Il partage un fichier exécutable avec d'autres services.</td>
+
+</tr>
+
+<tr>
+
+<td><b>kernel</b></td>
+
+<td>Pilote.</td>
+
+</tr>
+
+<tr>
+
+<td><b>filesys</b></td>
+
+<td>Pilote de système de fichiers.</td>
+
+</tr>
+
+<tr>
+
+<td><b>rec</b></td>
+
+<td>Permet d'enregistrer le pilote reconnu par le système (identifie les systèmes de fichiers utilisés sur l'ordinateur).</td>
+
+</tr>
+
+<tr>
+
+<td><b>interact</b></td>
+
+<td>Le service peut interagir avec le bureau recevant des données des utilisateurs. Les services interactifs doivent être exécutés sous le compte LocalSystem. Ce type doit être utilisé conjointement avec <b>type= own</b> ou <b>type= shared</b> (c'est-à-dire <b>type= interact type= own</b>). Utiliser <b>type=&nbsp;interact</b> proprement dit génère une erreur liée à un paramètre non valide.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>start=</b> {<b>boot</b>|<b>system</b>|<b>auto</b>|<b>demand</b>|<b>disabled</b>}</dt>
+
+<dd>Spécifie le type de démarrage du service. Le paramètre par défaut est <b>start= demand</b>.<table>
+
+<tr>
+
+<td><b>boot</b></td>
+
+<td>Pilote de périphérique chargé par le chargeur de démarrage.</td>
+
+</tr>
+
+<tr>
+
+<td><b>system</b></td>
+
+<td>Pilote de périphérique démarré au cours de l'initialisation du noyau.</td>
+
+</tr><tr>
+
+<td><b>auto</b></td>
+
+<td>Service lancé à chaque redémarrage de l'ordinateur, qui s'exécute même si aucun utilisateur ne se connecte à l'ordinateur.</td>
+
+</tr><tr>
+
+<td><b>demand</b></td>
+
+<td>Service devant être démarré manuellement. Il s'agit de la valeur par défaut si <b>start=</b> n'est pas spécifié.</td>
+
+</tr><tr>
+
+<td><b>disabled</b></td>
+
+<td>Service ne pouvant pas être démarré. Pour démarrer un service désactivé, changez le type de démarrage.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>error=</b> {<b>normal</b>|<b>severe</b>|<b>critical</b>|<b>ignore</b>}</dt>
+
+<dd>Spécifie le niveau de gravité de l'erreur si le service ne parvient pas à démarrer lors de l'amorçage. Le paramètre par défaut est <b>error= normal</b>.<table>
+
+<tr>
+
+<td><b>normal</b></td>
+
+<td>L'erreur est consignée et une zone de message s'affiche, informant l'utilisateur qu'un service n'est pas parvenu à démarrer. Le démarrage se poursuit. Il s'agit du paramètre par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>severe</b></td>
+
+<td>L'erreur est consignée dans un journal (si possible). L'ordinateur essaie de redémarrer avec la dernière bonne configuration connue. Il est possible que l'ordinateur puisse redémarrer, mais que le service ne parvienne toujours pas à s'exécuter.</td>
+
+</tr>
+
+<tr>
+
+<td><b>critical</b></td>
+
+<td>L'erreur est consignée dans un journal (si possible). L'ordinateur essaie de redémarrer avec la dernière bonne configuration connue. Si la dernière bonne configuration connue échoue, le démarrage échoue également et le processus d'amorçage est interrompu par une erreur d'arrêt.</td>
+
+</tr>
+
+<tr>
+
+<td><b>ignore</b></td>
+
+<td>L'erreur est consignée et le processus de démarrage se poursuit. Aucun avertissement n'est transmis à l'utilisateur. Seule l'erreur est enregistrée dans le journal des événements.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>binpath=</b> <i>NomCheminBinaire</i></dt>
+
+<dd>Spécifie un chemin d'accès vers le fichier binaire de service. Aucune valeur par défaut n'existe pour le paramètre <b>binpath=</b> et cette chaîne doit obligatoirement être indiquée. </dd>
+
+
+
+<dt><b>group=</b> <i>NomGroupeService</i></dt>
+
+<dd>Spécifie le nom du groupe auquel appartient ce service. La liste des groupes est stockée dans la sous-clé HKLM\System\CurrentControlSet\Control\ServiceGroupOrder du Registre. La valeur par défaut est Null.</dd>
+
+
+
+<dt><b>tag=</b> {<b>yes</b>|<b>no</b>}</dt>
+
+<dd>Spécifie si la propriété TagId doit être obtenue ou non par l'appel de CreateService. Les étiquettes sont utilisées uniquement pour les pilotes de démarrage système ou d'amorçage.</dd>
+
+
+
+<dt><b>depend=</b> <i>Dépendances</i></dt>
+
+<dd>Spécifie les noms des services ou des groupes qui doivent démarrer avant ce service. Les noms sont séparés par des barres obliques (/).</dd>
+
+
+
+<dt><b>obj=</b> {<i>NomCompte</i>|<i>NomObjet</i>}</dt>
+
+<dd>Spécifie le nom d'un compte dans lequel un service s'exécute ou le nom d'un objet Pilote Windows dans lequel le pilote s'exécute.</dd>
+
+
+
+<dt><b>displayname=</b> <i>NomAffiché</i></dt>
+
+<dd>Spécifie un nom convivial qui peut être utilisé dans les programmes possédant une interface utilisateur pour identifier le service.</dd>
+
+
+
+<dt><b>password=</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un mot de passe. L'indication d'un mot de passe est obligatoire si un compte autre que le compte LocalSystem est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Sans espace entre un paramètre et sa valeur (c'est-à-dire, <b>type= own</b> et non <b>type=own</b>), l'opération échoue.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc create</b>&nbsp;:</p>
+
+<p><b><nobr>sc \\monserveur create NewService binpath= c:\windows\system32\NewServ.exe</nobr><br> <nobr>sc create NewService binpath= c:\windows\system32\NewServ.exe type= share start= auto depend= &quot;+TDI Netbios&quot;</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc delete</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de supprimer la sous-clé d'un service du Registre. Si le service est en cours d'exécution ou bien, si un autre processus a un handle ouvert pour ce service, ce service est marqué pour être supprimé.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr>  <b>delete</b> <nobr>[<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Utilisez la fonctionnalité Ajout/Suppression de programmes pour supprimer les services DHCP, DNS ou tout autre service intégré au système d'exploitation. Cette fonctionnalité entraîne non seulement la suppression de la sous-clé du service dans le Registre mais entraîne également la désinstallation du service et la suppression de tous les raccourcis pointant vers lui.
+
+	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc delete</b>&nbsp;:</p>
+
+<p><b>sc delete newserv</b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc description</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de définir la chaîne de description d'un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>description</b> [<i>NomService</i>]  [<i>Description</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>Description</i></dt>
+
+<dd>Spécifie une description pour le service spécifié. Si aucune chaîne n'est spécifiée, la description du service n'est pas modifiée. La description du service peut contenir un nombre illimité de caractères.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc description</b>&nbsp;:</p>
+
+<p><b><nobr>sc description newserv &quot;Exécute le contrôle de la qualité du service.&quot;</nobr></b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">sc enumdepend</a></p>
+
+
+
+<div class="expand">
+
+<p>Affiche la liste des services qui ne peuvent pas être lancés si le service spécifié n'est pas en cours d'exécution.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>enumdepend</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Indique la taille en octets de la mémoire tampon d'énumération. La valeur par défaut est de 1024&nbsp;octets.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Si la mémoire tampon est insuffisante, la commande <b>enumdepend</b> énumère les dépendances en partie seulement et signale la taille de mémoire supplémentaire requise pour énumérer toutes les dépendances. Si l'énumération est tronquée, renouvelez l'opération et spécifiez une taille de mémoire tampon plus importante.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc enumdepend</b>&nbsp;:</p>
+
+<p><b><nobr>sc enumdepend rpcss 5690</nobr><br> <nobr>sc enumdepend tapisrv</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc failure</a></p>
+
+
+
+<div class="expand">
+
+<p>Spécifie l'action à entreprendre après la panne d'un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>failure</b></nobr> <nobr>[<i>NomService</i>]</nobr> <nobr>[<b>reset=</b> <i>PériodeSansErreur</i>]</nobr> <nobr>[<b>reboot=</b> <i>MessageADiffuser</i>]</nobr> <nobr>[<b>command=</b> <i>LigneCommandes</i>]</nobr> <nobr>[<b>actions=</b> <i>ActionsAprèsPanneEtDélaiExécution</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><b>reset=</b> <i>PériodeSansErreur</i></dt>
+
+<dd>Spécifie la durée de la période (en secondes) durant laquelle aucune panne ne se produit et après laquelle le compteur doit être remis à zéro. Ce paramètre doit être utilisé en combinaison avec le paramètre <b>Actions=</b>.</dd>
+
+
+
+<dt><b>reboot=</b> <i>MessageADiffuser</i></dt>
+
+<dd>Spécifie le message à diffuser après la panne d'un service.</dd>
+
+
+
+<dt><b>command=</b> <i>LigneCommandes</i></dt>
+
+<dd>Spécifie la ligne de commandes à exécuter après la panne d'un service. Pour plus d'informations sur la façon de lancer une commande ou un fichier&nbsp;VBS après une panne, consultez la section Remarques.</dd>
+
+
+
+<dt><b>actions=</b> <i>ActionsAprèsPanneEtDélaiExécution</i></dt>
+
+<dd>Spécifie les actions à entreprendre après une panne et leur délai d'exécution (en milisecondes). Ces deux informations doivent être séparées par une barre oblique (/) Les actions autorisées sont les suivantes&nbsp;: <b>run</b>, <b>restart</b> et <b>reboot</b>. Ce paramètre doit être utilisé en combinaison avec le paramètre <b>reset=</b>. Pour qu'aucune action ne soit entreprise après une panne, utilisez la commande <b>actions= &quot;&quot;</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Tous les services n'autorisent pas la modification des options relatives aux actions à entreprendre après des pannes. En effet, certaines options font partie d'un ensemble de services.</li>
+
+	<li>Pour lancer un fichier de commandes après une panne, spécifiez <i>cmd</i><b>.exe</b> <i>Lecteur</i><b>:\</b><i>NomFichier</i><b>.bat</b> pour le paramètre <b>command=</b> , où la chaîne <i>Lecteur</i><b>:\</b><i>NomFichier</i><b>.bat</b> correspond au nom de fichier complet du fichier de commandes.	</li>
+
+	<li>Pour lancer un fichier&nbsp;VBS après une panne, spécifiez le <i>Lecteur</i><b>:\</b><i>monscript</i><b>.vbs</b> pour le paramètre <b>command=</b>, où <i>Lecteur</i><b>:\</b><i>monscript</i><b>.vbs</b> correspond au nom complet du fichier de script.</li>
+
+	<li>Vous avez la possibilité de spécifier trois actions différentes pour le paramètre <b>actions=</b>, qui seront utilisées à la première, à la deuxième, puis à la troisième panne du service.</li>
+
+<li>Sans espace entre un paramètre et sa valeur (c'est-à-dire, <b>type= own</b> et non <b>type=own</b>), l'opération échoue.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc failure</b>&nbsp;:</p>
+
+<p><b><nobr>sc failure msftpsvc reset= 30 actions= restart/5000</nobr><br> <nobr>sc failure dfs reset= 60 command= c:\windows\services\restart_dfs.exe actions= run/5000</nobr><br> <nobr>sc failure dfs reset= 60 actions= reboot/30000</nobr><br> <nobr>sc failure dfs reset= 60 reboot= &quot;Le service Système de fichiers distribués a échoué. L'ordinateur va donc être redémarré dans 30&nbsp;secondes.&quot;  actions= reboot/30000</nobr><br> <nobr>sc failure monservice reset= 3600 reboot= &quot;Panne MonService -- réinitialisation machine&quot; command= &quot;<nobr>%windir%</nobr>\MonServiceRecovery.exe&quot; actions= restart/5000/run/10000/reboot/60000</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc getdisplayname</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'associer le nom d'affichage à un service en particulier.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>getdisplayname</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Spécifie la taille en octets de la mémoire tampon. La valeur par défaut est de 1024&nbsp;octets.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc getdisplayname</b>&nbsp;:</p>
+
+<p><b><nobr>sc getdisplayname clipsrv</nobr><br> <nobr>sc getdisplayname tapisrv</nobr><br> <nobr>sc getdisplayname sharedaccess</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc getkeyname</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'associer le nom de la clé à un service en particulier, en utilisant le nom d'affichage comme entrée.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>sc</b> [<i>NomServeur</i>]</nobr> <b>getkeyname</b> <nobr>[<i>NomAffichageService</i>]</nobr>  <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomAffichageService</i></dt>
+
+<dd>Spécifie le nom d'affichage du service.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Spécifie la taille en octets de la mémoire tampon. La valeur par défaut est de 1024&nbsp;octets.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+	
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Si le paramètre <i>NomAffichageService</i> contient des espaces, encadrez-le de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Affichage&nbsp;Service</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc getkeyname</b>&nbsp;:</p>
+
+<p><b><nobr>sc getkeyname &quot;remote procedure call (rpc)&quot;</nobr><br> <nobr>sc getkeyname &quot;internet connection sharing&quot;</nobr><br> <nobr>sc getkeyname clipbook</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc interrogate</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'envoyer une requête de contrôle INTERROGATE à un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>interrogate</b> <nobr>[<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Lorsqu'une requête INTERROGATE est envoyée à un service, celui-ci met à jour son statut avec le Gestionnaire de contrôle de services.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc interrogate</b>&nbsp;:</p>
+
+<p><b><nobr>sc interrogate sharedaccess</nobr><br> <nobr>sc interrogate rpcss</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc lock</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet de verrouiller la base de données du Gestionnaire de contrôle de services.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>sc</b> [<i>NomServeur</i>] <b>lock</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le verrouillage de la base de données du Gestionnaire de contrôle de services empêche le lancement des services. Utilisez cette commande si vous voulez être certain qu'un service ne sera pas relancé après avoir été arrêté. Cela vous permettra d'effectuer certaines actions (par exemple, de supprimer un service) sans engendrer de conflits.</li>
+
+<li>La commande <b>lock</b> permet de verrouiller la base de données du Gestionnaire de contrôle de services et, associée à l'option <b>u</b>, de la déverrouiller. Vous pouvez également supprimer le processus qui vous a permis de verrouiller la base de données.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc lock</b>&nbsp;:</p>
+
+<p><b>sc lock</b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc pause</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'envoyer une requête de contrôle PAUSE à un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>pause</b> <nobr>[<i>NomService</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Utilisez la commande <b>pause</b> pour suspendre l'exécution d'un service avant de le fermer.</li>
+
+<li>Certains services ne peuvent pas être suspendus.</li>
+
+<li>Tous les services ne se comportent pas de la même façon une fois suspendus. Certains continuent à répondre aux clients existants mais refusent d'accepter de nouveaux clients. D'autres cessent de répondre aux clients existants et refusent également d'en accepter de nouveaux.	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc pause</b>&nbsp;:</p>
+
+<p><b><nobr>sc pause tapisrv</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc qc</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de rechercher les informations de configuration d'un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>qc</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Spécifie la taille en octets de la mémoire tampon. La valeur par défaut est de 1024&nbsp;octets.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La commande <b>qc</b> permet d'afficher les informations suivantes sur un service&nbsp;: Le nom du service (nom de la sous-clé de Registre du service), le type, le contrôle d'erreur, le nom de chemin binaire, le nom de groupe du service, l'indicateur, le nom d'affichage, les dépendances et le nom de démarrage du service.</li>
+
+<li>
+
+<p>La commande SC permet aux administrateurs de déterminer le nom binaire des services et de savoir si les services partagent un <a class="glossaire" role="button" tabindex="0" title="Espace d&#x27;adressage virtuel et les informations de contrôle nécessaires pour l&#x27;exécution d&#x27;un programme.">processus</a> avec d'autres services. Pour cela, ils doivent taper ce qui suit&nbsp;:</p>
+
+
+
+<p><b>sc qc</b> <i>NomService</i></p>
+
+
+
+<p>Grâce à la commande SC, il est possible d'établir une correspondance entre le noeud Services de la console MMC (Microsoft Management Console) et les processus du Moniteur système. Si le nom binaire est Services.exe, alors le service partage le processus Contrôleur de services.</p>
+
+
+
+<p>L'exécutable Services.exe permet de lancer tous les services. Afin de conserver les ressources systèmes, plusieurs services&nbsp;Win32 développés pour Windows sont écrits pour partager le processus Services.exe. Ces services ne sont pas mentionnés comme processus distincts dans le Moniteur système ou le Gestionnaire de tâches. Il en est de même de l'exécutable Svchost.exe, qui est un processus hôte de service que plusieurs services de systèmes d'exploitation partagent.</p>
+
+
+
+<p>Il n'existe pas de processus pour tous les services&nbsp;Win32 car certains services&nbsp;Win32 de tierces-parties peuvent également être configurés pour partager des processus. La commande SC permet également de récupérer les informations relatives à la configuration de ces services. Si un service ne partage pas son processus avec d'autres services, un processus sera toutefois créé pour lui dans le Moniteur système au moment de son exécution.</p>
+
+</li>
+
+<li>
+
+<p>La commande SC peut s'avérer utile pour les développeurs de services car elle permet d'obtenir des informations plus détaillées et plus précises sur les services que ne le permet l'exécutable Services.exe, qui est fourni avec Windows. Cet exécutable peut aider à déterminer si un service fonctionne, s'il est arrêté ou s'il est suspendu. Bien que ces outils soient appropriés au débogage des applications, les informations qu'ils fournissent sur un service en cours de développement peuvent être déroutantes. Par exemple, un service dont le lancement est en cours est signalé comme étant lancé, que l'opération aboutisse ou non au fonctionnement de ce service.</p>
+
+
+
+<p>La commande SC permet de mettre en oeuvre des appels à toutes les fonctions API des applications de contrôle des services Windows. Paramétrez ces fonctions en définissant leurs paramètres dans la ligne de commandes.</p>
+
+
+
+<p>En utilisant la commande SC, vous pouvez rechercher le statut d'un service et extraire les valeurs stockées dans les champs de structure des statuts. L'exécutable Services.exe ne permet pas d'obtenir le statut complet d'un service mais la commande SC indique elle, l'état exact du service ainsi que le dernier numéro du point de vérification et l'indication d'attente. Vous pouvez utiliser le point de contrôle comme outil de débogage car il indique jusqu'à quel point l'initialisation a pu être effectuée avant que le programme ne réponde plus. La commande SC permet également de spécifier le nom de l'ordinateur distant de façon à ce qu'il soit possible d'appeler les fonctions API des services ou de visualiser les structures des statuts des services sur un ordinateur distant.</p>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc qc</b>&nbsp;:</p>
+
+<p><b><nobr>sc qc \\myserver newsrvice</nobr><br> <nobr>sc qc rpcss 248</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc qdescription</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet d'afficher la chaîne de description d'un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>qdescription</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Spécifie la taille en octets de la mémoire tampon. La valeur par défaut est de 1024&nbsp;octets.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc qdescription</b>&nbsp;:</p>
+
+<p><b><nobr>sc qdescription rpcss</nobr><br> <nobr>sc qdescription rpcss 138</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc qfailure</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet d'afficher les actions qui doivent être effectuées si le service spécifié échoue.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>qfailure</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<i>TailleTampon</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>TailleTampon</i></dt>
+
+<dd>Spécifie la taille en octets de la mémoire tampon. La valeur par défaut est de 1024&nbsp;octets.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La commande <b>qfailure</b> permet d'afficher les informations suivantes sur un service&nbsp;: NOM_SERVICE (nom de la sous-clé de Registre du service), PERIODE_REINITIALISATION, MESSAGE_REINITIALISATION, LIGNE_COMMANDE et ACTIONS_APRES_PANNES.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc qfailure</b>&nbsp;:</p>
+
+<p><b><nobr>sc qfailure rpcss</nobr><br> <nobr>sc qfailure rpcss 20</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc query</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'obtenir et d'afficher des informations sur un service, un pilote, le type d'un service ou le type d'un pilote.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>query</b> <nobr>[<i>NomService</i>]</nobr> <nobr>[<b>type=</b> {<b>driver</b>|<b>service</b>|<b>all</b>}]</nobr> <nobr>[<b>type=</b> {<b>own</b>|<b>share</b>|<b>interact</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>}]</nobr> <nobr>[<b>state=</b> {<b>active</b>|<b>inactive</b>|<b>all</b>}]</nobr> <nobr>[<b>bufsize=</b> <i>TailleTampon</i>]</nobr> <nobr>[<b>ri=</b> <i>ReprendreIndex</i>]</nobr> <nobr>[<b>group=</b> <i>NomGroupe</i>]</nobr>
+
+</p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>. Ce paramètre n'est pas utilisé en combinaison avec d'autres paramètres de la commande <b>query</b> (autres paramètres que le paramètre <i>NomServeur</i>).</dd>
+
+
+
+<dt><nobr><b>type=</b> {<b>driver</b>|<b>service</b>|<b>all</b>}</nobr></dt>
+
+<dd>Spécifie les éléments à énumérer. Le type par défaut est <b>service</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>pilote</b></td>
+
+<td>Spécifie que seuls les pilotes sont énumérés.</td>
+
+</tr>
+
+<tr>
+
+<td><b>service</b></td>
+
+<td>Spécifie que seuls les services sont énumérés.</td>
+
+</tr>
+
+<tr>
+
+<td><b>all</b></td>
+
+<td>Spécifie que les pilotes et les services sont énumérés.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><nobr><b>type=</b> {<b>own</b>|<b>share</b>|<b>interact</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>}</nobr></dt>
+
+<dd>Spécifie le type de service ou de pilote à énumérer.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>own</b></td>
+
+<td>Le service s'exécute dans son propre processus. Il ne partage pas de fichier exécutable avec d'autres services. Il s'agit de l'option par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>share</b></td>
+
+<td>Le service s'exécute comme un processus partagé. Il partage un fichier exécutable avec d'autres services.</td>
+
+</tr>
+
+<tr>
+
+<td><b>interact</b></td>
+
+<td>Le service peut interagir avec le bureau recevant des données des utilisateurs. Les services interactifs doivent être exécutés sous le compte LocalSystem.</td>
+
+</tr>
+
+<tr>
+
+<td><b>kernel</b></td>
+
+<td>Pilote.</td>
+
+</tr>
+
+<tr>
+
+<td><b>filesys</b></td>
+
+<td>Pilote de système de fichiers.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><nobr><b>state=</b> {<b>active</b>|<b>inactive</b>|<b>all</b>}</nobr></dt>
+
+<dd>Spécifie l'état de départ du service pour lequel des éléments sont à énumérer. L'état par défaut est <b>active</b>. <table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>active</b></td>
+
+<td>Spécifie l'ensemble des services actifs.</td>
+
+</tr>
+
+<tr>
+
+<td><b>inactive</b></td>
+
+<td>Spécifie l'ensemble des services interrompus ou arrêtés.</td>
+
+</tr><tr>
+
+<td><b>all</b></td>
+
+<td>Spécifie l'ensemble des services.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><nobr><b>bufsize=</b> <i>TailleTampon</i></nobr></dt>
+
+<dd>Indique la taille en octets de la mémoire tampon d'énumération. La taille par défaut équivaut à 1&nbsp;024&nbsp;octets. Augmentez la taille de la mémoire tampon nécessaire à l'énumération lorsque le résultat d'une requête est supérieur à 1024&nbsp;octets.</dd>
+
+
+
+<dt><nobr><b>ri=</b> <i>ReprendreIndex</i></nobr></dt>
+
+<dd>Spécifie le numéro d'index auquel il convient de commencer ou de reprendre l'énumération. La valeur par défaut est&nbsp;0. Utilisez ce paramètre en combinaison avec le paramètre <b>bufsize=</b> lorsque la taille des informations que renvoient le résultat d'une requête est supérieure à la taille de la mémoire tampon par défaut permettant de les afficher.</dd>
+
+
+
+<dt><nobr><b>group=</b> <i>NomGroupe</i></nobr></dt>
+
+<dd>Spécifie le groupe de services à énumérer. Par défaut, il s'agit de tous les groupes.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Sans espace entre un paramètre et sa valeur (c'est-à-dire, <b>type= own</b> et non <b>type=own</b>), l'opération échoue.</li>
+
+<li>La commande <b>query</b> permet d'afficher les informations suivantes sur un service&nbsp;: Le nom du service (nom de la sous-clé de Registre du service), le type, l'état (ainsi que tous les états qui ne sont pas disponibles), WIN32_EXIT_B, SERVICE_EXIT_B, le point de contrôle et l'indication d'attente.</li>
+
+<li>Le paramètre <b>type=</b> peut parfois être utilisé deux fois. La première occurrence du paramètre <b>type=</b> spécifie s'il convient d'interroger des services et/ou des pilotes. La seconde occurrence du paramètre <b>type=</b> spécifie un type d'opération <b>create</b> pour limiter la portée d'une requête.</li>
+
+<li>Lorsque la taille du résultat de la commande <b>query</b> est supérieure à la taille de la mémoire tampon réservée pour l'énumération, un message similaire au suivant s'affiche&nbsp;:
+
+<p><code>Enum: more data, need 1822 bytes start resume at index 79</code></p>
+
+<p>Pour pouvoir afficher le reste des informations résultant de la commande <b>query</b>, relancez cette commande en prenant soin d'indiquer pour le paramètre <b>bufsize=</b> le nombre d'octets requis et pour le paramètre <b>ri=</b> l'index concerné. Pour afficher ces informations, vous pouvez par exemple saisir les données suivantes&nbsp;:</p>
+
+<p><b>sc query bufsize= 1822 ri= 79</b></p></li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc query</b>&nbsp;:</p>
+
+<p><b><nobr>sc query</nobr><br> <nobr>sc query messenger</nobr><br> <nobr>sc query type= driver</nobr><br> <nobr>sc query type= service</nobr><br> <nobr>sc query state= all</nobr><br> <nobr>sc query bufsize= 50</nobr><br> <nobr>sc query ri= 14</nobr><br> <nobr>sc query type= service type= interact</nobr><br> <nobr>sc query type= driver group= ndis</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc queryex</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'obtenir et d'afficher des informations étendues sur un service, un pilote, le type d'un service ou le type d'un pilote.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>queryex</b> <nobr>[<b>type=</b> {<b>driver</b>|<b>service</b>|<b>all</b>}]</nobr> <nobr>[<b>type=</b> {<b>own</b>|<b>share</b>|<b>interact</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>}]</nobr> <nobr>[<b>state=</b> {<b>active</b>|<b>inactive</b>|<b>all</b>}]</nobr> <nobr>[<b>bufsize=</b> <i>TailleTampon</i>]</nobr> <nobr>[<b>ri=</b> <i>ReprendreIndex</i>]</nobr> <nobr>[<b>group=</b> <i>NomGroupe</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>. Le paramètre <b>queryex</b> n'est utilisé avec aucun autre paramètre de la commande <b>queryex</b> à l'exception du paramètre <i>NomServeur</i>.</dd>
+
+
+
+<dt><nobr><b>type=</b> {<b>driver</b>|<b>service</b>|<b>all</b>}</nobr></dt>
+
+<dd>Spécifie les éléments à énumérer. Le type par défaut est <b>service</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr><tr>
+
+<td><b>pilote</b></td>
+
+<td>Spécifie que seuls les pilotes sont énumérés.</td>
+
+</tr>
+
+<tr>
+
+<td><b>service</b></td>
+
+<td>Spécifie que seuls les services sont énumérés.</td>
+
+</tr>
+
+<tr>
+
+<td><b>all</b></td>
+
+<td>Spécifie que les pilotes et les services sont énumérés.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><b>type= </b> {<b>own</b>|<b>share</b>|<b>interact</b>|<b>kernel</b>|<b>filesys</b>|<b>rec</b>|<b>adapt</b>}</dt>
+
+<dd>Spécifie le type de service ou de pilote à énumérer.<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>own</b></td>
+
+<td>Le service s'exécute dans son propre processus. Il ne partage pas de fichier exécutable avec d'autres services. Il s'agit de l'option par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>share</b></td>
+
+<td>Le service s'exécute comme un processus partagé. Il partage un fichier exécutable avec d'autres services.</td>
+
+</tr>
+
+<tr>
+
+<td><b>interact</b></td>
+
+<td>Le service peut interagir avec le bureau recevant des données des utilisateurs. Les services interactifs doivent être exécutés sous le compte LocalSystem.</td>
+
+</tr>
+
+<tr>
+
+<td><b>kernel</b></td>
+
+<td>Pilote.</td>
+
+</tr>
+
+<tr>
+
+<td><b>filesys</b></td>
+
+<td>Pilote de système de fichiers.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><nobr><b>state=</b> {<b>active</b>|<b>inactive</b>|<b>all</b>}</nobr></dt>
+
+<dd>Spécifie l'état de départ du service pour lequel des éléments sont à énumérer. L'état par défaut est <b>active</b>. <table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>active</b></td>
+
+<td>Spécifie l'ensemble des services actifs.</td>
+
+</tr>
+
+<tr>
+
+<td><b>inactive</b></td>
+
+<td>Spécifie l'ensemble des services interrompus ou arrêtés.</td>
+
+</tr><tr>
+
+<td><b>all</b></td>
+
+<td>Spécifie l'ensemble des services.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+<dt><nobr><b>bufsize=</b> <i>TailleTampon</i></nobr></dt>
+
+<dd>Indique la taille en octets de la mémoire tampon d'énumération. La taille par défaut équivaut à 1&nbsp;024&nbsp;octets.</dd>
+
+
+
+<dt><nobr><b>ri=</b> <i>ReprendreIndex</i></nobr></dt>
+
+<dd>Spécifie le numéro d'index auquel il convient de commencer ou de reprendre l'énumération. La valeur par défaut est 0.</dd>
+
+
+
+<dt><nobr><b>group=</b> <i>NomGroupe</i></nobr></dt>
+
+<dd>Spécifie le groupe de services à énumérer. Par défaut, il s'agit de tous les groupes.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Sans espace entre un paramètre et sa valeur (c'est-à-dire, <b>type= own</b> et non <b>type=own</b>), l'opération échoue.</li>
+
+<li>La commande <b>queryex</b> permet d'afficher les informations suivantes sur un service&nbsp;: Le nom du service (nom de la sous-clé de Registre du service), le type, l'état (ainsi que tous les états qui ne sont pas disponibles), WIN32_EXIT_B, SERVICE_EXIT_B, le point de vérification, les indications d'attente, le PID et les indicateurs.</li>
+
+<li>Le paramètre <b>type=</b> peut parfois être utilisé deux fois. La première occurrence du paramètre <b>type=</b> spécifie s'il convient d'interroger des services et/ou des pilotes. La seconde occurrence du paramètre <b>type=</b> spécifie un type d'opération <b>create</b> pour limiter la portée d'une requête.</li>
+
+<li>Lorsque la taille du résultat de la commande <b>queryex</b> est supérieure à la taille de la mémoire tampon réservée pour l'énumération, un message similaire au suivant s'affiche&nbsp;:
+
+<p><code>Enum: more data, need 2130 bytes start resume at index 75</code></p>
+
+<p>Pour pouvoir afficher le reste des informations résultant de la commande <b>queryex</b>, relancez cette commande en prenant soin d'indiquer pour le paramètre <b>bufsize=</b> le nombre d'octets requis et pour le paramètre <b>ri=</b> l'index concerné. Pour afficher ces informations, vous pouvez par exemple saisir les données suivantes&nbsp;:</p>
+
+<p><b>sc queryex bufsize= 2130 ri= 75</b></p></li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>sc queryex</b>&nbsp;:</p>
+
+<p><b><nobr>sc queryex messenger</nobr><br> <nobr>sc queryex group= &quot;&quot;</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc querylock</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet de rechercher et d'afficher le statut du verrouillage de la base de données du Gestionnaire de contrôle de services.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>querylock</b></p>
+
+
+
+<h3>Paramètre</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+</div>
+
+<p><a class="deplier" href="#">sc sdset</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de définir le descripteur de sécurité d'un service en utilisant le langage SDDL (Service Descriptor Definition Language).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>sdset</b> <i>NomService</i> <i>DescripteurSécuritéService</i></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>DescripteurSécuritéService</i></dt>
+
+<dd>Spécifie le descripteur de sécurité du service dans le langage SDDL.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Pour plus d'informations sur le langage SDDL, consultez la rubrique s'y rapportant sur le site <a href="http://go.microsoft.com/fwlink/?LinkId=570" target="_blank" rel="noopener">MSDN Online Library</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">sc sdshow</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'afficher le descripteur de sécurité d'un service en utilisant le langage SDDL.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>sdshow</b> <i>NomService</i></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Pour plus d'informations sur le langage SDDL, consultez la rubrique s'y rapportant sur le site <a href="http://go.microsoft.com/fwlink/?LinkId=570" target="_blank" rel="noopener">MSDN Online Library</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+
+</ul>
+
+
+
+
+
+<h3>Exemples</h3>
+
+<p><b><nobr>sc sdshow rpcss</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc start</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de lancer un service qui est déjà en cours de fonctionnement.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>start</b> <i>NomService</i> <nobr>[<i>ArgumentsService</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><i>ArgumentsService</i></dt>
+
+<dd>Spécifie les arguments du service à transmettre au service qui doit être démarré.</dd>	
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc start</b>&nbsp;:</p>
+
+<p><b><nobr>sc start tapisrv</nobr></b></p>
+
+</div>
+
+<p><a class="deplier" href="#">sc stop</a></p>
+
+
+
+<div class="expand">
+
+<p>Cette commande permet d'envoyer une requête de contrôle STOP à un service.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>sc</b> <nobr>[<i>NomServeur</i>]</nobr> <b>stop</b> <i>NomService</i></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomServeur</i></dt>
+
+<dd>Spécifie le nom du serveur distant sur lequel se trouve le service. Le nom doit utiliser le format UNC (&quot;\\monserveur&quot;). Pour exécuter SC.exe localement, ignorez ce paramètre.</dd>
+
+
+
+<dt><i>NomService</i></dt>
+
+<dd>Spécifie le nom du service renvoyé par l'opération <b>getkeyname</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Certains services ne peuvent pas être arrêtés.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>sc stop</b>&nbsp;:</p>
+
+<p><b><nobr>sc stop tapisrv</nobr></b></p>
+
+</div>
+
+
+
+<h3>Remarques</h3>
+
+<ul></ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

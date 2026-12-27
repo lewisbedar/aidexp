@@ -1,0 +1,215 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_ipv6_opdy">Résolution des problèmes</a></h1>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">IPv6 n'apparaît pas dans la liste des protocoles installés.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;l'installation du protocole IPv6 n'utilise pas la procédure standard d'installation des protocoles dans le dossier <b>Connexions réseau</b>. Par conséquent, il n'apparaît pas en tant que protocole installé.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune. Cela est voulu.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Je ne peux pas savoir si le protocole IPv6 est installé.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;le protocole IPv6 n'apparaît pas dans la liste des protocoles installés dans le dossier <b>Connexions réseau</b>.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;tapez <b>ipv6 if</b> à l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>. Si IPv6 est installé, le système affiche les interfaces IPv6 et leur configuration. Sinon, la commande <b>ipv6</b> indique qu'IPv6 n'est pas installé.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Un routeur ne s'annonce pas en tant que routeur par défaut.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> et utilisé en tant que routeur IPv6 ne s'annonce en tant que routeur par défaut que s'il est configuré avec un itinéraire par défaut (::/0) lui-même configuré pour être publié.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;ajoutez un itinéraire par défaut à l'ordinateur routeur et configurez-le afin qu'il soit publié à l'aide de la commande <b>ipv6 rtu</b>.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Pour ajouter un itinéraire IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Aucun itinéraire par défaut ne figure sur l'hôte.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> et utilisé en tant que routeur IPv6 ne s'annonce en tant que routeur par défaut que s'il est configuré avec un itinéraire par défaut (::/0) lui-même configuré pour être publié.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;ajoutez un itinéraire par défaut à l'ordinateur routeur et configurez-le afin qu'il soit publié à l'aide de la commande <b>ipv6 rtu</b>.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Pour ajouter un itinéraire IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'adresse possède un identificateur d'interface inattendu.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;un routeur local est configuré pour annoncer un préfixe global. Par défaut, une adresse anonyme basée sur le préfixe global est automatiquement configurée.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;utilisez la commande <b>ipv6 gpu UseTemporaryAddresses no</b> pour désactiver les adresses anonymes.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_imp_addr7.htm">Identificateurs d'interface IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Internet Explorer ne se connecte pas lorsque des adresses IPv6 littérales sont utilisées dans l'URL.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;la version d'Internet Explorer fournie avec <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge le format des adresses IPv6 littérales dans les URL décrit dans le document RFC&nbsp;2732, «&nbsp;Format for Literal IPv6 Addresses&nbsp;».</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;créez des enregistrements de ressources AAAA DNS qui résolvent les noms de serveurs Web en adresse IPv6 puis utilisez les noms de serveurs Web dans l'URL.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_und_ie.htm">Applications IPv6</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_und_nr.htm">Résolution de noms</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les itinéraires hors liaison figurent dans la table de routage.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;lorsqu'un routeur exécutant <noloc>Windows&nbsp;XP</noloc> annonce des préfixes hors liaison, il définit un bit réservé dans l'option des informations de préfixe du message d'annonce de routeur. Lorsqu'un ordinateur hôte exécutant <noloc>Windows&nbsp;XP</noloc> reçoit un préfixe hors liaison alors que ce bit est défini, il ajoute un itinéraire à sa table de routage pour le préfixe annoncé à partir de l'adresse de transmission du routeur annonceur.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune. Cela est voulu.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_imp_routing.htm">Routage IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La commande Ping6 ne parvient pas à envoyer de messages de requête d'écho d'après la destination lien-local spécifiée.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;l'ID d'étendue n'est pas spécifiée.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;ce problème est courant lorsqu'une adresse de destination lien-local est utilisée. Les adresses lien-local sont souvent configurées automatiquement pour plusieurs interfaces. Pour spécifier l'interface via laquelle les messages de requête d'écho doivent être effectivement envoyés, utilisez la syntaxe <b>ping6</b> <i>Adresse</i><b>%</b><i>IDÉtendue</i> où <i>IDÉtendue</i> représente l'identificateur de l'interface via laquelle le trafic <b>ping6</b> est envoyé.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a>; <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le trafic IPSec n'est pas crypté.</a></p>
+
+	<div class="expand">
+	<p><b>Cause:</b>&nbsp;&nbsp;le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge l'utilisation du cryptage IPSec ESP (Encapsulating Security Payload). Toutefois, l'utilisation d'ESP avec le cryptage NULL est prise en charge. Bien que le cryptage NULL utilise l'en-tête ESP, seuls sont fournis les services d'authentification et de vérification d'intégrité des données.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune. Ceci est une limite actuelle du protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_ovr_secfeatures.htm">Fonctionnalités liées à la sécurité</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_imp_conf5.htm">Utilisation de IPSec entre deux hôtes locaux de liaison</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La composante IPSec du protocole IPv6 ne fonctionne pas d'après les stratégies IPSec locales ou de domaine.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;IPSec traite séparément le trafic IPv4 et le trafic IPv6. Les stratégies IPSec locales ou de domaine configurées avec les composants logiciels enfichables de stratégies de sécurité IP ou de stratégie de groupe ne s'adressent qu'au trafic IPv4. Ces stratégies sont sans effet sur le trafic IPv6.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune. Ceci est une limite actuelle du protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_ovr_secfeatures.htm">Fonctionnalités liées à la sécurité</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_imp_conf5.htm">Utilisation de IPSec entre deux hôtes locaux de liaison</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le trafic par tunnel n'arrive pas à destination.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;les routeurs ou les pare-feu abandonnent le trafic IPv4 dont le champ Protocole IP a pour valeur 41.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;tout le trafic IPv6 encapsulé (placé en tunnel) dans un en-tête IPv4 possède un champ Protocole IPv4 de valeur 41 dans l'en-tête. Le trafic IPv6 en tunnel comprend le trafic qui utilise des adresses 6over4, 6to4 et compatibles IPv4. Pour permettre la transmission du trafic IPv6 en tunnel, configurez les routeurs ou les pare-feu afin qu'ils transmettent le trafic IPv4 dont le champ Protocole a pour valeur 41.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ip_v6_ovr_secfeatures.htm">Fonctionnalités liées à la sécurité</a>&nbsp;; <a id="specLoc" href="sag_ip_v6_imp_conf5.htm">Utilisation de IPSec entre deux hôtes locaux de liaison</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Netstat n'affiche aucune statistique pour le trafic IPv6.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;la commande <b>netstat</b> ne prend pas en charge le trafic IPv6.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune. Ceci est une limite actuelle de la commande <b>netstat</b>.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Aucune adresse compatible IPv4 n'est automatiquement configurée sur la pseudo-interface de tunneling automatique.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;aucune adresse IPv4 publique n'a été affectée aux interfaces.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;étant donné que les adresses compatibles IPv4 possèdent une étendue globale et sont globalement uniques, celles dérivées d'adresses privées ne sont pas autorisées. Les adresses privées du protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> sont définies par les plages suivantes&nbsp;: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 et 169.254.0.0/16. Configurez une adresse IPv4 publique sur l'une des interfaces.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le routeur 6to4 ne permet pas d'accéder aux autres sites 6to4 ou à 6bone.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;le routeur Internet ou le pare-feu abandonne le trafic IPv4 dont le champ Protocole IP a pour valeur 41.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;tout le trafic IPv6 encapsulé (placé en tunnel) dans un en-tête IPv4 possède un champ Protocole IPv4 de valeur 41 dans l'en-tête. Le trafic IPv6 en tunnel comprend le trafic qui utilise des adresses 6over4, 6to4 et compatibles IPv4. Pour permettre la transmission du trafic IPv6 en tunnel, configurez le routeur Internet ou le pare-feu afin qu'il transmette le trafic IPv4 dont le champ Protocole a pour valeur 41.</p>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;vous n'êtes pas en mesure de résoudre le nom DNS 6to4.ipv6.microsoft.com.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;par défaut, le service 6to4 essaie dans un premier temps de résoudre le nom 6to4.ipv6.microsoft.com en adresses IPv4 correspondantes puis choisit un routeur relais. Si vous ne pouvez pas résoudre le nom 6to4.ipv6.microsoft.com, aucun routeur relais n'est configuré et vous ne pouvez atteindre aucun emplacement sur 6bone. Tapez <b>ping 6to4.ipv6.microsoft.com</b> pour déterminer si vous pouvez résoudre le nom 6to4.ipv6.microsoft.com.</p>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;vous ne possédez pas l'itinéraire adéquat.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;examinez le résultat de la commande <b>ipv6 rt</b>. Un itinéraire <b>2002::/16 -&gt; 3</b> doit être affiché. Cet itinéraire génère l'envoi de tout le trafic 6to4 par le biais de l'interface de tunneling 6to4.</p>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;vous ne possédez pas l'adresse adéquate.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;veillez à ce que vous disposiez d'une adresse 6to4 avant d'essayer d'accéder à une destination. Par exemple, sans adresse 6to4, vous utilisez peut-être une adresse lien-local pour atteindre une adresse globale 6to4. Exécutez la commande <b>ipv6 if</b> pour déterminer la configuration des adresses.</p>
+	</div>
+	</td>
+</tr>
+
+
+</table>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+

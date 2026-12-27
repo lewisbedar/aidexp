@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Replace</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Replace</h1>
+
+
+
+<p>Remplace les fichiers du répertoire de destination par les fichiers du répertoire source qui portent le même nom. Vous pouvez aussi utiliser la commande <b>replace</b> pour ajouter des noms de fichier uniques dans le répertoire de destination.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>replace</b> [<i>lecteur1</i><b>:</b>][<i>chemin1</i>] <i>NomFichier</i> [<i>lecteur2</i><b>:</b>][<i>chemin2</i>] [<b>/a</b>] [<b>/p</b>] [<b>/r</b>] [<b>/w</b>] </nobr></p>
+
+
+
+<p><nobr><b>replace</b> [<i>lecteur1</i><b>:</b>][<i>chemin1</i>] <i>NomFichier</i> [<i>lecteur2</i><b>:</b>][<i>chemin2</i>] [<b>/p</b>] [<b>/r</b>] [<b>/s</b>] [<b>/w</b>] [<b>/u</b>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>lecteur1</i><b>:</b>][<i>chemin1</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier ou groupe de fichiers source.</dd>
+
+
+
+	<dt>[<i>lecteur2</i><b>:</b>][<i>chemin2</i>]</dt>
+
+
+
+	<dd>Indique l'emplacement du fichier de destination. Il n'est pas possible de spécifier un nom pour les fichiers que vous remplacez. Si vous ne désignez ni lecteur ni répertoire, la commande <b>replace</b> utilise le lecteur et le répertoire en cours comme destination.</dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Au lieu de remplacer des fichiers existants, ajoute de nouveaux fichiers au répertoire de destination. Il est impossible d'utiliser cette option de ligne de commandes avec les options <b>/s</b> ou <b>/u</b>.</dd>
+
+
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Affiche une demande de confirmation avant de remplacer un fichier de destination ou d'ajouter un fichier source.</dd>
+
+	
+
+	<dt><b>/r</b></dt>
+
+
+
+	<dd>Remplace aussi bien les fichiers en lecture seule que les fichiers non protégés. Si vous essayez de remplacer un fichier en lecture seule sans utiliser cette option de ligne de commandes, une erreur se produit et arrête l'opération de remplacement.</dd>
+
+
+
+	<dt><b>/w</b></dt>
+
+
+
+	<dd>Force la commande replace à attendre que vous insériez une disquette avant de commencer à chercher les fichiers sources. En l'absence du paramètre <b>/w</b>, la commande replace commence à remplacer ou à ajouter les fichiers immédiatement après que vous avez appuyé sur ENTRÉE.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Lance les recherches dans tous les sous-répertoires du répertoire de destination et remplace tous les fichiers correspondant à la spécification. Il n'est pas possible d'utiliser l'option de ligne de commandes <b>/s</b> avec l'option <b>/a</b>. La commande <b>replace</b> n'effectue pas les recherches dans les sous-répertoires spécifiés par le paramètre <i>chemin1</i>.</dd>
+
+
+
+	<dt><b>/u</b> </dt>
+
+
+
+	<dd>Remplace (met à jour) uniquement les fichiers du répertoire de destination qui sont plus anciens que ceux du répertoire source. Il n'est pas possible d'utiliser l'option de ligne de commandes <b>/u</b> avec l'option <b>/a</b>.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Messages de la commande replace
+
+	<p>
+
+Au fur et à mesure que la commande <b>replace</b> ajoute ou remplace des fichiers, leurs noms s'affichent à l'écran. Une fois l'opération terminée, la commande <b>replace</b> affiche une ligne récapitulative sous l'un des formats suivants&nbsp;:</p>
+
+<p>
+
+<code>nnn fichiers ajoutés <br> nnn fichiers remplacés</code></p>
+
+<p>
+
+<code>aucun fichier ajouté <br> aucun fichier remplacé</code></p>
+
+    </li>
+
+    <li>
+
+    Remplacement des fichiers sur des disquettes
+
+	<p>Si vous utilisez des disquettes et si vous devez changer de disquette pendant l'opération de remplacement, vous pouvez utiliser l'option de ligne de commandes <b>/w</b> afin que la commande <b>replace</b> attende que vous échangiez les disquettes lorsque c'est nécessaire.</p>
+
+    </li>
+
+    <li>
+
+    Limites de la commande replace
+
+	<p>
+
+Il est impossible d'utiliser la commande <b>replace</b> pour mettre à jour des fichiers avec des attributs fichier caché ou fichier système. Pour plus d'informations sur la modification des attributs fichier caché et fichier système, cliquez sur <b>attrib</b> dans la liste Rubriques connexes.</p>
+
+    </li>
+
+	<li>
+
+	Codes de sortie de la commande replace
+
+	<p>
+
+La liste ci-dessous indique chaque code de sortie, accompagné d'une brève description&nbsp;: </p>
+
+<table>
+
+<tr>
+
+<th><nobr>Code de sortie</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0 </td>
+
+<td>La commande <b>replace</b> a remplacé ou ajouté les fichiers avec succès. </td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>La commande <b>replace </b>a rencontré une version non correcte de <nobr>MS-DOS</nobr>.</td>
+
+</tr>
+
+<tr>
+
+<td>2 </td>
+
+<td>La commande <b>replace</b> n'a pas trouvé les fichiers sources. </td>
+
+</tr>
+
+<tr>
+
+<td>3 </td>
+
+<td>La commande <b>replace</b> n'a pas trouvé le chemin source ou de destination. </td>
+
+</tr>
+
+<tr>
+
+<td>5 </td>
+
+<td>L'utilisateur n'a pas accès aux fichiers que vous voulez remplacer. </td>
+
+</tr>
+
+<tr>
+
+<td>8 </td>
+
+<td>La mémoire système est insuffisante pour exécuter la commande. </td>
+
+</tr>
+
+<tr>
+
+<td>11 </td>
+
+<td>L'utilisateur a utilisé une syntaxe incorrecte sur la ligne de commande. </td>
+
+</tr>
+
+</table><br>
+
+<p>
+
+Vous pouvez utiliser le paramètre <i>errorlevel </i>sur la ligne de commandes <b>if</b> dans un programme de commandes de la ligne de commandes pour traiter les codes de sortie renvoyés par <b>replace</b>. Pour obtenir un exemple de programme de commandes qui traite les codes de sortie, cliquez sur <b>if</b> dans la liste Rubriques connexes.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Supposez que plusieurs répertoires du disque&nbsp;C contiennent des versions différentes d'un fichier nommé Tél.cli où sont mémorisés les noms et les numéros de téléphone des clients. Pour remplacer tous ces fichiers par la dernière version du fichier Tél.cli enregistrée sur la disquette qui se trouve dans le lecteur&nbsp;A, tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<code>replace a:\tel.cli c:\ /s </code></p>
+
+<p>
+
+Pour ajouter de nouveaux pilotes d'imprimante dans un répertoire du disque&nbsp;C nommé Outils, qui contient déjà plusieurs fichiers de pilotes d'imprimante pour un programme de traitement de texte, tapez&nbsp;: </p>
+
+<p>
+
+<code>replace a:*.prd c:\outils /a </code></p>
+
+<p>
+
+Cette commande cherche tous les fichiers avec l'extension .prd dans le répertoire en cours du lecteur&nbsp;A, puis ajoute ces fichiers dans le répertoire Outils du disque&nbsp;C. Comme l'option de ligne de commandes <b>/a</b> est incluse, la commande <b>replace</b> n'ajoute que les fichiers du lecteur&nbsp;A qui n'existent pas sur le disque&nbsp;C.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="attrib.htm">Attrib</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

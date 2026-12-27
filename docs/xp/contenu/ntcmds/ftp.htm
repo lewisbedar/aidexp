@@ -1,0 +1,252 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ftp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Ftp</h1>
+
+
+
+<p>Transfère des fichiers vers et depuis un ordinateur exécutant un service de serveur FTP (File Transfer Protocol) comme les Services Internet (IIS, <i>Internet Information Services</i>). La commande <b>Ftp</b> peut être utilisée de façon interactive ou en mode par lot en traitant des fichiers texte ASCII.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>ftp</b> [<b>-v</b>] [<b>-d</b>] [<b>-i</b>] [<b>-n</b>] [<b>-g</b>] [<b>-s:</b><i>NomFichier</i>] [<b>-a</b>] [<b>-w:</b><i>TailleTampon</i>] [<b>-A</b>] [<i>Hôte</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-v</b></dt>
+
+
+
+	<dd>Supprime l'affichage des réponses du serveur FTP.</dd>
+
+
+
+	<dt><b>-d</b></dt>
+
+
+
+	<dd>Active le débogage (affichage de toutes les commandes transmises entre le client FTP et le serveur FTP).</dd>
+
+	
+
+	<dt><b>-i</b></dt>
+
+
+
+	<dd>Désactive les messages interactifs lors des transferts de plusieurs fichiers.</dd>
+
+
+
+	<dt><b>-n</b></dt>
+
+
+
+	<dd>Supprime la possibilité d'ouvrir automatiquement une session quand la connexion initiale est établie.</dd>
+
+	
+
+	<dt><b>-g</b></dt>
+
+
+
+	<dd>Désactive l'utilisation des caractères génériques dans les noms de fichier. La commande <b>Glob</b> permet l'utilisation de l'astérisque (*) et du point d'interrogation (?) comme caractères génériques dans les noms de fichiers et les chemins d'accès locaux. Pour plus d'informations, voir <a id="specLoc" href="ftp__glob.htm">Ftp: Glob</a>.</dd>
+
+
+
+	<dt><b>-s:</b><i>NomFichier</i></dt>
+
+
+
+	<dd>Spécifie un fichier texte qui contient des commandes <b>ftp</b>. Ces commandes s'exécutent automatiquement après le démarrage de <b>ftp</b>. Ce paramètre n'autorise pas l'utilisation des espaces. Utilisez ce paramètre au lieu du signe de redirection (<b>&lt;</b>).</dd>
+
+	
+
+	<dt><b>-a</b></dt>
+
+
+
+	<dd>Spécifie que toutes les interfaces locales peuvent être utilisées à l'établissement de la connexion aux données FTP.</dd>
+
+
+
+	<dt><b>-w:</b><i>TailleTampon</i></dt>
+
+
+
+	<dd>Spécifie la taille du tampon de transfert. La taille par défaut de ce tampon est 4&nbsp;096 octets.</dd>
+
+	
+
+	<dt><b>-A</b></dt>
+
+
+
+	<dd>Ouvre une session sur le serveur FTP comme utilisateur anonyme.</dd>
+
+
+
+	<dt><i>Hôte</i></dt>
+
+
+
+	<dd>Spécifie le nom d'ordinateur, l'adresse IP ou l'adresse IPv6 du serveur FTP auquel il faut se connecter. L'adresse ou le nom de l'hôte, s'ils sont spécifiés, doit figurer comme dernier paramètre de la ligne.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commande.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>Vous devez préfixer les paramètres de <b>ftp</b> avec un trait d'union (<b>-</b>) au lieu d'une barre oblique (<b>/</b>).</li>
+
+	<li>Les paramètres de la commande en ligne <b>Ftp</b> respectent les majuscules et les minuscules.</li>
+
+    <li>
+
+    Cette commande est disponible seulement si le <b>Internet Protocol (TCP/IP)</b> est installé comme composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+    <li>
+
+    La commande <b>Ftp</b> peut être utilisée de manière interactive. Après avoir démarré, <b>ftp</b> crée un sous-environnement où vous pouvez utiliser les commandes <b>ftp</b>. Vous pouvez revenir à l'invite de commande en tapant la commande <b>quit</b>. Le fait que le sous-environnement <b>ftp</b> est en cours d'exécution est indiqué par l'invite de commande <b>ftp &gt;</b>.
+
+    </li>
+
+	<li>
+
+    Pour plus d'informations sur les sous-commandes <b>ftp</b>, voir les Rubriques connexes.
+
+	</li>
+
+	<li>
+
+	Ftp prend en charge l'utilisation de IPv6 quand le protocole IPv6 est installé. Pour plus d'informations, voir <a id="specLoc" href="../ipv6/sag_ip_v6topnode.htm">IP version 6</a> et <a id="specLoc" href="../ipv6/sag_ip_v6_und_ie.htm">Applications IPv6</a>. 
+
+	</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour vous connecter au serveur FTP ftp.exemple.microsoft.com, tapez la commande suivante&nbsp;:</p>
+
+<p><b>ftp ftp.exemple.microsoft.com</b></p>
+
+
+
+<p>Pour vous connecter anonymement au serveur FTP ftp.exemple.microsoft.com, tapez la commande suivante&nbsp;:</p>
+
+<p><b>ftp -A ftp.exemple.microsoft.com</b></p>
+
+
+
+<p>Pour vous connecter au serveur FTP ftp.exemple.microsoft.com et exécuter les commandes <b>ftp</b> contenues dans un fichier appelé Resynch.txt, tapez la commande suivante&nbsp;:</p>
+
+<p><b>ftp -s:resynch.txt ftp.exemple.microsoft.com</b></p>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ftp__subcommands.htm">Sous-commandes Ftp</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 
+

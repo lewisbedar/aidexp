@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Msinfo32</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Msinfo32</h1>
+
+
+
+<p>Affiche une vue détaillée de votre matériel, des composants système et de l'environnement logiciel.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>msinfo32</b> [<b>/?</b>] [<b>/pch</b>] [<b>/nfo</b> <i>NomFichier</i>]  [<b>/report</b> <i>NomFichier</i>] [<b>/computer</b> <i>NomOrdinateur</i>] [<b>/showcategories</b>] [<b>/category</b> <i>IDcatégorie</i>] <wbr>  [<b>/categories</b> <i>IDcatégorie</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>NomFichier</i></dt>
+
+	<dd>Spécifie le fichier à ouvrir. Il peut s'agir d'un fichier .nfo, .xml, .txt ou .cab.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+	<dd>Affiche l'aide relative à la commande msinfo32.</dd>
+
+	
+
+	<dt><b>/pch</b></dt>
+
+	<dd>Affiche la vue Historique.</dd>
+
+	
+
+	<dt><b>/nfo</b> <i>NomFichier</i></dt>
+
+	<dd>Enregistre le fichier exporté en tant que fichier .nfo.</dd>
+
+	
+
+	<dt><b>/report</b> <i>NomFichier</i></dt>
+
+	<dd>Enregistre le fichier exporté en tant que fichier .txt.</dd>
+
+	
+
+	<dt><b>/computer</b> <i>NomOrdinateur</i></dt>
+
+	<dd>Démarre les Informations système pour l'ordinateur distant spécifié.</dd>
+
+	
+
+	<dt><b>/showcategories</b></dt>
+
+	<dd>Démarre les Informations système avec tous les ID de catégorie disponibles affichés.</dd>
+
+
+
+	<dt><b>/category</b> <i>IDcatégorie</i></dt>
+
+	<dd>Démarre les Informations système en sélectionnant la catégorie spécifiée. Utilisez <b>/showcategories</b> pour afficher la liste des ID de catégorie disponibles.</dd>
+
+
+
+	<dt><b>/categories</b> <i>IDcatégorie</i></dt>
+
+	<dd>Démarre les Informations système en affichant uniquement la ou les catégories spécifiées. Ce paramètre limite également les résultats aux catégories spécifiées. Utilisez <b>/showcategories</b> pour afficher la liste des ID de catégorie disponibles.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+	<li>Certaines catégories d'informations système contiennent de grandes quantités de données. Vous pouvez utiliser la commande <b>start /wait</b> pour optimiser les performances de création du rapport pour ces catégories. Pour plus d'informations, consultez les Rubriques connexes.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher la liste des ID de catégorie disponibles, tapez&nbsp;:</p>
+
+<p><b>msinfo32 /showcategories</b></p>
+
+
+
+<p>Pour démarrer les Informations système en affichant toutes les informations disponibles à l'exception des modules chargés, tapez&nbsp;:</p>
+
+<p><b>msinfo32 /categories +all -loadedmodules</b></p>
+
+
+
+<p>Pour afficher uniquement les informations de la catégorie Résumé système et créer un fichier nommé syssum.nfo contenant ces informations, tapez&nbsp;:</p>
+
+<p><b>msinfo32 /nfo syssum.nfo /categories +systemsummary</b></p>
+
+
+
+<p>Pour afficher uniquement les informations relatives aux conflits de ressources et créer un fichier nommé conflicts.nfo contenant ces informations, tapez&nbsp;:</p>
+
+<p><b>msinfo32 /nfo conflicts.nfo /categories +componentsproblemdevices+resourcesconflicts+resourcesforcedhardware</b></p>
+
+  
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../msinfo32/msinfo_overview.htm">Informations système</a></li><li><a href="start.htm">Start</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>
+

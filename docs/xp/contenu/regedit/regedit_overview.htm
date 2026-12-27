@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de l'Éditeur du Registre</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1><a name="regedit_overview">Vue d'ensemble de l'Éditeur du Registre</a></h1>
+
+<p>
+
+L'Éditeur du Registre est un outil avancé qui permet l'affichage et la modification de paramètres dans le <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">Registre</a> de votre système. Il contient des informations sur le fonctionnement de votre ordinateur. <noloc>Windows</noloc> stocke ces informations de configuration dans une base de données (le Registre) organisées dans une arborescence. Même si l'Éditeur du Registre permet de contrôler et de modifier le Registre, vous n'avez normalement pas besoin de procéder à ces opérations. Sachez que des erreurs commises lors des modifications risquent d'entraîner une panne du système. Seul un utilisateur expérimenté, apte à éditer et à restaurer le Registre, peut sans risque, dans l'Éditeur du Registre, éliminer des doublons ou supprimer des entrées relatives à des programmes qui ont été désinstallés ou supprimés.</p>
+
+<p>
+
+Les dossiers représentent des <a class="glossaire" role="button" tabindex="0" title="Dans l&#x27;Éditeur du Registre, dossier qui apparaît dans le panneau gauche de la fenêtre de l&#x27;Éditeur de Registre. Une clé peut contenir des sous-clés ainsi que des rubriques valuées. Environment, par exemple, est une clé de HKEY_CURRENT_USER. &lt;p&gt;Dans IPSec (IP Security), valeur utilisée conjointement avec un algorithme en vue de crypter ou de décrypter des données. Les paramètres de clé de IPSec peuvent être configurés afin d&#x27;offrir davantage de sécurité.&lt;/p&gt;">clés</a> dans le Registre et sont affichés dans la zone de navigation (volet gauche) de l'Éditeur du Registre. Dans le volet droit sont affichées les clés. Lorsque vous double-cliquez sur une entrée, une boîte de dialogue d'édition s'affiche.</p>
+
+<p>
+
+Il est recommandé de ne pas modifier le Registre, excepté si cela s'avère absolument nécessaire. Si votre Registre contient une erreur, votre ordinateur ne fonctionnera pas correctement. Si tel est le cas, vous pouvez rétablir le Registre dans l'état qui était le sien lors du dernier démarrage correct de votre ordinateur. Pour obtenir des instructions, consultez Rubriques connexes.</p>
+
+Clés de l'Éditeur du Registre
+
+<p>
+
+La zone de navigation de l'Éditeur du Registre affiche des dossiers qui représentent tous une <a class="glossaire" role="button" tabindex="0" title="Clé qui représente l&#x27;une des principales divisions du Registre. Chaque clé prédéfinie s&#x27;affiche dans une fenêtre distincte de l&#x27;Éditeur du Registre et son nom apparaît dans la barre de titre de la fenêtre. Par exemple, HKEY_CLASSES_ROOT est une clé prédéfinie.">clé prédéfinie</a> sur l'ordinateur local. Lorsque vous accédez au Registre d'un ordinateur distant, seules deux clés prédéfinies apparaissent, HKEY_USERS et HKEY_LOCAL_MACHINE.</p>
+
+<table>
+
+<tr>
+
+<td><b>Dossier/clé prédéfinie</b></td>
+
+<td><b>Description</b></td>
+
+</tr>
+
+<tr>
+
+<td>HKEY_CURRENT_USER</td>
+
+<td>Correspond à la racine contenant les informations de configuration de l'utilisateur connecté. Les paramètres utilisateur des dossiers, des couleurs d'écran et du Panneau de configuration sont stockés ici. Ces informations constituent un profil utilisateur.</td>
+
+</tr>
+
+<tr>
+
+<td>HKEY_USERS</td>
+
+<td>Correspond à la racine de tous les profils d'utilisateurs de l'ordinateur. HKEY_CURRENT_USER est une sous-clé de HKEY_USERS.</td>
+
+</tr>
+
+<tr>
+
+<td>HKEY_LOCAL_MACHINE</td>
+
+<td>Contient les informations de configuration spécifiques à l'ordinateur (pour tous les utilisateurs).</td>
+
+</tr>
+
+<tr>
+
+<td>HKEY_CLASSES_ROOT</td>
+
+<td>Sous-clé de HKEY_LOCAL_MACHINE<wbr>\Software. Les informations stockées ici garantissent l'ouverture du programme voulu lorsque vous ouvrez un fichier depuis l'Explorateur Windows.</td>
+
+</tr>
+
+<tr>
+
+<td>HKEY_CURRENT_CONFIG</td>
+
+<td>Contient des informations sur le profil matériel utilisé par l'ordinateur local au démarrage.</td>
+
+</tr>
+
+</table>
+
+<p>
+
+Le tableau suivant énumère les types de données actuellement définis et utilisés par le système.</p>
+
+<table>
+
+<tr>
+
+<th>Type de données</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>REG_BINARY</b></td>
+
+<td>Données binaires brutes. La plupart des informations concernant les composants matériels sont stockées sous forme de données binaires et affichées dans l'Éditeur du Registre au format hexadécimal. </td>
+
+</tr>
+
+<tr>
+
+<td><b>REG_DWORD</b></td>
+
+<td>Données représentées par un nombre de 4 octets. Beaucoup de paramètres concernant les pilotes de périphériques et les services sont de ce type et s'affichent dans l'Éditeur du Registre au format binaire, hexadécimal ou décimal.</td>
+
+</tr>
+
+<tr>
+
+<td><b>REG_EXPAND_SZ</b></td>
+
+<td>Chaîne de longueur variable. Ce type de données comprend les variables qui sont résolues lorsqu'un programme ou un service les utilise.</td>
+
+</tr>
+
+<tr>
+
+<td><b>REG_MULTI_SZ</b></td>
+
+<td>Chaîne multiple. Les valeurs qui contiennent des listes ou plusieurs valeurs sous une forme lisible par l'homme sont généralement de ce type. Les différentes valeurs sont séparées par un espace, une virgule ou un autre signe.</td>
+
+</tr>
+
+<tr>
+
+<td><b>REG_SZ</b></td>
+
+<td>Chaîne de texte de longueur fixe.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>REG_FULL<wbr>_RESOURCE<wbr>_DESCRIPTOR</b></nobr></td>
+
+<td>Série de tableaux imbriqués destinés à stocker une liste de ressources pour un composant matériel ou un pilote.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+</tr>
+
+</table>
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>
+
+Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, il est conseillé de sauvegarder les données importantes stockées dans l'ordinateur.
+
+</li>
+
+</ul>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>
+
+<noloc><span class="reuse" id="regedit">XOX</span></noloc>
+
+</li>
+
+<li>Pour utiliser l'Éditeur du Registre sans risque, par exemple lorsque vous devez éliminer des doublons ou supprimer des entrées relatives à des <a class="glossaire" role="button" tabindex="0" title="Jeu d&#x27;instructions complet et autonome qui vous permet d&#x27;exécuter une tâche donnée : traitement de texte, comptabilité ou gestion des données, par exemple. Un programme est également appelé application.">programmes</a> <a class="glossaire" role="button" tabindex="0" title="En matière de logiciel, suppression de votre disque dur des dossiers et des fichiers de programme et suppression des données correspondantes dans le Registre afin que le logiciel ne soit plus disponible. &lt;p&gt;En matière de matériel, suppression de votre disque dur des pilotes de périphérique correspondant et retrait physique du périphérique de l&#x27;ordinateur.&lt;/p&gt;">désinstallés</a> ou supprimés, préparez-vous à éditer et à restaurer le Registre.</li>
+
+</ul>
+
+<p>
+
+<span class="connexes">Rubriques connexes</span><ul><li><a href="regedit_datfiles.htm">Restaurer le Registre</a></li><li><a href="regedit_find.htm">Rechercher une chaîne, une valeur ou une clé</a></li><li><a href="regedit_add_favorite.htm">Ajouter une clé du Registre aux Favoris</a></li><li><a href="regedit_add_key.htm">Ajouter une clé</a></li><li><a href="regedit_copy_key_name.htm">Copier le nom d&#x27;une clé du Registre</a></li><li><a href="regedit_add_value.htm">Ajouter une valeur</a></li><li><a href="regedit_change_value.htm">Modifier une valeur</a></li></ul>
+
+</p>
+
+</body>
+
+</html>
+
+
+
+
+

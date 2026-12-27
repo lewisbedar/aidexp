@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;pannage de l'Identification r&eacute;seau</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="messageE"></a>D&eacute;pannage de l'Identification r&eacute;seau</h1>
+
+
+
+<p><b>Erreur&nbsp;:</b>&nbsp;&nbsp;Cet ordinateur n'est pas parvenu &agrave; localiser un contr&ocirc;leur de domaine pour le domaine <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> affich&eacute; dans le message d'erreur, car les serveurs <a class="glossaire" role="button" tabindex="0" title="Base de données distribuée et hiérarchique contenant des noms de domaines DNS mappés avec différents types de données telles que des adresses IP. Le système DNS permet de localiser des ordinateurs et des services à l&#x27;aide de noms significatifs pour l&#x27;utilisateur, et de découvrir d&#x27;autres informations stockées dans la base de données.">Domain Name System (DNS)</a> utilis&eacute;s par l'ordinateur pour la <a class="glossaire" role="button" tabindex="0" title="Processus de traduction logicielle des noms faciles à utiliser pour les utilisateurs et les adresses IP numériques, qui sont difficiles pour les utilisateurs mais nécessaires pour les communications TCP/IP. La résolution de noms peut être fournie par des composants logiciels tels que DNS ou WINS.">résolution de noms</a> n'ont pas r&eacute;ussi &agrave; retrouver l'<a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé dans une zone pour inscrire et rechercher les services TCP/IP connus. L&#x27;enregistrement de ressource SRV est spécifié dans RFC 2782 et utilisé pour localiser les contrôleurs de domaine pour Active Directory.">service (SRV) resource record</a>.</p>
+
+
+
+<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'enregistrement de ressource de service (SRV) DNS n'est pas enregistr&eacute; dans DNS.</p>
+
+    
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez si l'enregistrement de ressource SRV du domaine et du type de service demand&eacute;s existe dans DNS. Pour cela, ex&eacute;cutez l'utilitaire de ligne de commande Dcdiag sur un contr&ocirc;leur de domaine du domaine Active Directory sp&eacute;cifi&eacute;. Pour t&eacute;l&eacute;charger Dcdiag, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=456" title="Sur http://www.microsoft.com/, recherchez « download center »." target="_blank" rel="noopener">centre de t&eacute;l&eacute;chargement</a> sur le site Web de Microsoft <span class="printOnly">(sur http://www.microsoft.com/, recherchez &laquo;&nbsp;download center&nbsp;&raquo;)</span>.</p>
+
+
+
+<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Une ou plusieurs zones r&eacute;pertori&eacute;es dans le message d'erreur ne comprennent pas de <a class="glossaire" role="button" tabindex="0" title="Possibilité d&#x27;affecter la responsabilité de la gestion et de l&#x27;administration d&#x27;une portion de l&#x27;espace de noms à un autre utilisateur, groupe ou organisation. &lt;p&gt;Pour DNS, enregistrement de service de nom dans la zone parent qui répertorie le serveur de noms qui fait autorité dans la zone déléguée.&lt;/p&gt;">délégation</a> pour sa zone enfant.</p>
+
+    
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez les d&eacute;l&eacute;gations de zone DNS &agrave; l'aide de l'utilitaire de ligne de commande <a class="glossaire" role="button" tabindex="0" title="Outil de ligne de commande utilisé pour établir un diagnostic de l&#x27;infrastructure DNS (Domain Name System).">Nslookup</a>.</p>
+
+
+
+<p><b>Voir aussi&nbsp;:</b> <a id="specLoc" href="sag_dns_und_ad_join_requirements.htm">Configuration DNS requise pour l'adhésion à un domaine Active Directory</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

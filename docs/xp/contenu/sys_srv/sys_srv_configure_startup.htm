@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configurer le démarrage d'un service</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour configurer le démarrage d'un service</p>
+
+<ol>
+	<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Services</a>.</li>
+	<li>Cliquez avec le bouton droit sur le service à configurer, puis cliquez sur <b>Propriétés</b>.</li>
+	<li>Sous l'onglet <b>Général</b>, cliquez sur <b>Automatique</b>, <b>Manuel</b> ou <b>Désactivé</b> dans la zone <b>Type de démarrage</b>. </li>
+	<li>Pour spécifier le compte d'utilisateur que le service peut utiliser pour ouvrir une session, cliquez sur l'onglet <b>Connexion</b>, puis effectuez une des tâches suivantes&nbsp;:</li>
+	<ul>
+		<li>Pour spécifier que le service doit utiliser le compte système local, cliquez sur <b>Compte système local</b>.</li>
+		<li>Pour indiquer que le service doit utiliser le compte service local, cliquez sur <b>Ce compte</b>, puis tapez <b>NT&nbsp;AUTHORITY\LocalService</b>.</li>
+		<li>Pour indiquer que le service doit utiliser le compte service réseau, cliquez sur <b>Ce compte</b>, puis tapez <b>NT&nbsp;AUTHORITY\NetworkService</b>.</li>
+		<li>Pour désigner un autre compte, cliquez sur <b>Ce compte</b> puis sur <b>Parcourir</b>, et indiquez ensuite un compte d'utilisateur dans la boîte de dialogue <b>Sélectionnez Utilisateur</b>. Quand vous avez terminé, cliquez sur <b>OK</b>.</li>
+	</ul>
+	<li>Tapez le mot de passe du compte d'utilisateur dans les zones <b>Mot de passe</b> et <b>Confirmer le mot de passe</b>, puis cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p class="important">Important</p>
+<ul>
+    <li>Une modification des paramètres par défaut d'un service risque d'entraver le bon fonctionnement de services essentiels. Il est très important de faire preuve de prudence lors de la modification des paramètres Type de démarrage et Ouvrir une session en tant que de services configurés pour démarrer automatiquement.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="services">XOX</span></noloc></li>
+	<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+	<li>Si, après avoir activé ou désactivé un service, vous ne parvenez pas à démarrer l'ordinateur, essayez de démarrer ce dernier en <a class="glossaire" role="button" tabindex="0" title="Méthode de démarrage de Windows 2000 uniquement à l&#x27;aide des fichiers et des pilotes de base, sans réseau. Le mode sans échec est disponible en appuyant sur la touche F8 lorsque le système vous le demande au démarrage. Cela vous permet de démarrer votre ordinateur lorsqu&#x27;un problème vous empêche de le démarrer normalement.">mode sans échec</a>. Vous pourrez alors modifier la configuration des services ou rétablir la configuration par défaut. Pour plus d'informations, consultez Rubriques connexes.</li>
+	<li>Si vous activez la case à cocher <b>Autoriser le service à interagir avec le Bureau</b>, le service peut présenter une interface utilisateur sur le Bureau. Cette fonctionnalité est disponible uniquement si vous cliquez sur <b>Compte système local</b> et si le service est configuré pour interagir avec le Bureau.</li>
+	<li>Pour plus d'informations sur les comptes d'utilisateurs qu'un service utilise pour ouvrir une session, consultez Rubriques connexes.</li>
+</ul>
+ 
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sys_srv_start_service.htm">Démarrer, arrêter, suspendre, reprendre ou redémarrer un service</a></li><li><a href="sys_srv_default_settings.htm">Paramètres par défaut des services</a></li><li><a href="sys_srv_permissions.htm">Autorisations des services</a></li><li><a href="../diagboot/boot_overview.htm">Options de démarrage</a></li><li><a href="../ntcmds/sc.htm">SC</a></li></ul></p>
+
+
+</body>
+</html>
+ 

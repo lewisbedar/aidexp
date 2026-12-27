@@ -1,0 +1,476 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de IPSec entre deux hôtes locaux de liaison</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Utilisation de IPSec entre deux hôtes locaux de liaison</h1>
+
+<p>
+Cette configuration crée une association de sécurité IPSec entre deux hôtes d'un même sous-réseau. L'association de sécurité exécute l'authentification à l'aide de l'en-tête d'authentification (AH, <i>Authentication Header</i>) et de l'algorithme de hachage MD5 (Message Digest 5). Dans cet exemple, la configuration sécurise tout le trafic entre deux hôtes voisins. L'hôte&nbsp;1 possède l'adresse lien-local FE80::2AA:FF:FE53:A92C, et l'hôte&nbsp;2 l'adresse lien-local FE80::2AA:FF:FE92:D0F1.
+</p>
+
+<ol>
+<li>
+Sur l'hôte&nbsp;1, créez des fichiers vides d'association de sécurité (.sad) et de stratégie de sécurité (.spd) à l'aide de la commande <b>ipsec6 s</b>. Dans cet exemple, la commande Ipsec6.exe est <b>ipsec6 s test</b>. Elle crée deux fichiers dont les entrées vierges permettent de configurer manuellement les associations de sécurité (Test.sad) et les stratégies de sécurité (Test.spd).
+</li>
+<li>
+Sur l'hôte&nbsp;1, modifiez le fichier .spd, en ajoutant une stratégie de sécurité qui sécurise tout le trafic entre l'hôte&nbsp;1 et l'hôte&nbsp;2.
+</li>
+<p>
+Le tableau suivant illustre l'entrée de stratégie de sécurité ajoutée à Test.spd avant la première entrée (la première entrée de Test.spd n'est pas modifiée)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .spd</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>Policy</td>
+<td>2</td>
+</tr>
+<tr>
+<td>RemoteIPAddr</td>
+<td>- FE80::2AA:FF:FE92:D0F1</td>
+</tr>
+<tr>
+<td>LocalIPAddr</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>RemotePort</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>LocalPort</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>IPSecProtocol</td>
+<td>AH</td>
+</tr>
+<tr>
+<td>IPSecMode</td>
+<td>TRANSPORT</td>
+</tr>
+<tr>
+<td>RemoteGWIPAddr</td>
+<td>*</td>
+</tr>
+<tr>
+<td>SABundleIndex</td>
+<td>NONE</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>BIDIRECT</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>APPLY</td>
+</tr>
+<tr>
+<td>InterfaceIndex</td>
+<td>0</td>
+</tr>
+</table>
+
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette stratégie de sécurité. Les entrées de stratégie doivent être placées en ordre numérique décroissant.</p>
+
+<li>
+Sur l'hôte&nbsp;1, modifiez le fichier .sad, en ajoutant des entrées d'association de sécurité afin de sécuriser tout le trafic entre l'hôte&nbsp;1 et l'hôte&nbsp;2. Deux associations de sécurité doivent être créées, l'une pour le trafic en direction de l'hôte&nbsp;2, l'autre pour le trafic en provenance de l'hôte&nbsp;2.
+</li>
+<p>
+Le tableau suivant illustre la première entrée d'association de sécurité ajoutée à Test.sad (pour le trafic vers l'hôte&nbsp;2)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .sad</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>SAEntry</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>3001</td>
+</tr>
+<tr>
+<td>SADestIPAddr</td>
+<td>FE80::2AA:FF:FE92:D0F1</td>
+</tr>
+<tr>
+<td>DestIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>DestPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>AuthAlg</td>
+<td>HMAC-MD5</td>
+</tr>
+<tr>
+<td>KeyFile</td>
+<td>Test.key</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>OUTBOUND</td>
+</tr>
+<tr>
+<td>SecPolicyIndex</td>
+<td>2</td>
+</tr>
+</table>
+
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette association de sécurité.</p>
+
+
+<p>
+Le tableau suivant illustre la seconde entrée d'association de sécurité ajoutée à Test.sad (pour le trafic en provenance l'hôte&nbsp;2)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .sad</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>SAEntry</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>SADestIPAddr</td>
+<td>FE80::2AA:FF:FE53:A92C</td>
+</tr>
+<tr>
+<td>DestIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>DestPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>AuthAlg</td>
+<td>HMAC-MD5</td>
+</tr>
+<tr>
+<td>KeyFile</td>
+<td>Test.key</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>INBOUND</td>
+</tr>
+<tr>
+<td>SecPolicyIndex</td>
+<td>2</td>
+</tr>
+</table>
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette association de sécurité. Les entrées d'association de sécurité doivent être placées en ordre numérique décroissant.</p>
+
+<li>
+Sur l'hôte&nbsp;1, créez un fichier contenant les données utilisées pour la création et la validation du hachage MD5 (Message Digest 5) appliqué à chaque paquet à protection IPSec échangé avec l'hôte&nbsp;2. Dans cet exemple, un fichier texte est utilisé. Test.key est créé avec le contenu <b>Ceci est un test</b>. Il n'y a aucun caractère, espace ou ligne supplémentaire.
+</li>
+
+<p>
+Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> prend uniquement en charge la configuration manuelle des clés pour les associations de sécurité en mode rapide (également appelées associations de sécurité IPSec ou Phase II), car la négociation du mode principal par le biais d'IKE (Internet Key Exchange) n'est pas effectuée. La configuration des clés manuelles repose sur la création de fichiers contenant leurs données texte ou binaires. Dans cet exemple, la même clé pour les associations de sécurité est utilisée dans les deux directions. Vous pouvez utiliser différentes clés pour les associations de sécurité entrantes et sortantes en créant différents fichiers de clés et en les référençant avec le champ <b>KeyFile</b> du fichier .sad.
+</p>
+
+<li>
+Sur l'hôte&nbsp;2, créez des fichiers vides d'association de sécurité (.sad) et de stratégie de sécurité (.spd) à l'aide de la commande <b>ipsec6 s</b>. Dans cet exemple, la commande Ipsec6.exe est <b>ipsec6 s test</b>. Elle crée deux fichiers dont les entrées vierges permettent de configurer manuellement les associations de sécurité (Test.sad) et les stratégies de sécurité (Test.spd).
+</li>
+<p>
+Dans un souci de simplicité, les mêmes noms pour les fichiers .sad et .spd sont utilisés sur l'hôte&nbsp;2. Vous pouvez utiliser des noms de fichier différents sur chaque hôte.
+</p>
+<li>
+Sur l'hôte&nbsp;2, modifiez le fichier .spd, en ajoutant une stratégie de sécurité qui sécurise tout le trafic entre l'hôte&nbsp;2 et l'hôte&nbsp;1.
+</li>
+<p>
+Le tableau suivant illustre l'entrée de stratégie de sécurité ajoutée à Test.spd avant la première entrée (la première entrée de Test.spd n'est pas modifiée)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .spd</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>Policy</td>
+<td>2</td>
+</tr>
+<tr>
+<td>RemoteIPAddr</td>
+<td>- FE80::2AA:FF:FE53:A92C</td>
+</tr>
+<tr>
+<td>LocalIPAddr</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>RemotePort</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>LocalPort</td>
+<td>- *</td>
+</tr>
+<tr>
+<td>IPSecProtocol</td>
+<td>AH</td>
+</tr>
+<tr>
+<td>IPSecMode</td>
+<td>TRANSPORT</td>
+</tr>
+<tr>
+<td>RemoteGWIPAddr</td>
+<td>*</td>
+</tr>
+<tr>
+<td>SABundleIndex</td>
+<td>NONE</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>BIDIRECT</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>APPLY</td>
+</tr>
+<tr>
+<td>InterfaceIndex</td>
+<td>0</td>
+</tr>
+</table>
+
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette stratégie de sécurité. Les entrées de stratégie doivent être placées en ordre numérique décroissant.</p>
+
+<li>
+Sur l'hôte&nbsp;2, modifiez le fichier .sad, en ajoutant des entrées d'association de sécurité afin de sécuriser tout le trafic entre l'hôte&nbsp;2 et l'hôte&nbsp;1. Deux associations de sécurité doivent être créées&nbsp;: l'une pour le trafic en direction de l'hôte&nbsp;1, l'autre pour le trafic en provenance de l'hôte&nbsp;1.
+</li>
+
+<p>
+Le tableau suivant illustre la première entrée d'association de sécurité ajoutée à Test.sad (pour le trafic vers l'hôte&nbsp;1)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .sad</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>SAEntry</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>3001</td>
+</tr>
+<tr>
+<td>SADestIPAddr</td>
+<td>FE80::2AA:FF:FE53:A92C</td>
+</tr>
+<tr>
+<td>DestIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>DestPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>AuthAlg</td>
+<td>HMAC-MD5</td>
+</tr>
+<tr>
+<td>KeyFile</td>
+<td>Test.key</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>OUTBOUND</td>
+</tr>
+<tr>
+<td>SecPolicyIndex</td>
+<td>2</td>
+</tr>
+</table>
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette association de sécurité.</p>
+
+<p>
+Le tableau suivant illustre la seconde entrée d'association de sécurité ajoutée à Test.sad (pour le trafic en provenance l'hôte&nbsp;1)&nbsp;:
+</p>
+<table>
+<tr>
+<th>Nom de champ du fichier .sad</th>
+<th>Valeur exemple</th>
+</tr>
+<tr>
+<td>SAEntry</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>SADestIPAddr</td>
+<td>FE80::2AA:FF:FE92:D0F1</td>
+</tr>
+<tr>
+<td>DestIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcIPAddr</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>DestPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>SrcPort</td>
+<td>POLICY</td>
+</tr>
+<tr>
+<td>AuthAlg</td>
+<td>HMAC-MD5</td>
+</tr>
+<tr>
+<td>KeyFile</td>
+<td>Test.key</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>INBOUND</td>
+</tr>
+<tr>
+<td>SecPolicyIndex</td>
+<td>2</td>
+</tr>
+</table>
+
+<p>Tapez un point-virgule à la fin de l'entrée configurant cette association de sécurité. Les entrées d'association de sécurité doivent être placées en ordre numérique décroissant.</p>
+
+
+<li>
+Sur l'hôte&nbsp;2, créez un fichier texte contenant une chaîne de caractères utilisée pour authentifier les associations de sécurité créées avec l'hôte&nbsp;1. Dans cet exemple, Test.key est créé et contient la chaîne <b>Ceci est un test</b>. Il n'y a aucun caractère, espace ou ligne supplémentaire.
+</li>
+
+<li>
+Sur l'hôte&nbsp;1, utilisez la commande <b>ipsec6 l</b> pour ajouter, à partir des fichiers .spd et .sad, les stratégies de sécurité et les associations de sécurité configurées. Dans cet exemple, la commande <b>ipsec6 l test</b> est exécutée sur l'hôte&nbsp;1.
+</li>
+
+
+<li>
+Sur l'hôte&nbsp;2, utilisez la commande <b>ipsec6 l</b> pour ajouter, à partir des fichiers .spd et .sad, les stratégies de sécurité et les associations de sécurité configurées. Dans cet exemple, la commande <b>ipsec6 l test</b> est exécutée sur l'hôte&nbsp;2.
+</li>
+
+<li>
+Sur l'hôte&nbsp;2, adressez la commande <b>ping6</b> à l'hôte&nbsp;1.
+</li>
+
+<p>
+Si vous utilisez le Moniteur réseau pour capturer le trafic, vous devez apercevoir l'échange des messages de requête et de réponse d'écho ICMPv6, avec un en-tête d'authentification (AH, <i>Authentication Header</i>) entre l'en-tête IPv6 et l'en-tête ICMPv6.
+</p>
+
+</ol>
+
+<p>Pour plus d'informations sur les configurations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf_node.htm">Configurations IPv6</a>.</p>
+
+<p>Pour plus d'informations sur l'utilisation du protocole IPv6 dans un atelier de test, consultez <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a>.</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+ 
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Délai d'attente des connexions réseau lentes pour les profils utilisateur</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Délai d'attente des connexions réseau lentes pour les profils utilisateur</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Définit une connexion lente pour les profils itinérants.</p><p>Si le serveur sur lequel le profil itinérant de l'utilisateur réside ne répond pas dans les seuils spécifiés dans ce paramètre, le système considère que la connexion au profil est lente.</p><p>Ce paramètre et les paramètres associées de ce dossier décrivent ensemble la réponse du système lorsqu'un profil distant est lent à charger.</p><p>Ce paramètre détermine les seuils pour deux tests. Pour les ordinateurs connectés à des réseaux IP, le système mesure la fréquence à laquelle le serveur distant renvoie les données en réponse à un message IP ping. Pour définir une durée pour ce test, dans la boîte de dialogue Vitesse de la connexion, entrez un nombre décimal compris entre 0 et 4 294 967 200, représentant le taux de transfert acceptable en kilobits par seconde. Par défaut, si le serveur renvoie moins de 500 kilobits de données par seconde, il est considéré comme étant lent.</p><p>Pour les ordinateurs non IP, le système mesure la réponse du système de fichiers du serveur distant. Pour définir un seuil pour ce test, dans la boîte de dialogue Durée, entrez un nombre décimal compris entre 0 et 20 000, représentant le délai maximal acceptable, en millisecondes. Par défaut, si le système de fichiers du serveur ne répond pas en moins de 120 millisecondes, il est considéré comme étant lent.</p><p>Augmentez éventuellement cette valeur pour les clients qui utilisent des adresses attribuées par DHCP ou pour les ordinateurs qui accèdent aux profils au travers de connexions d'accès à distance.</p><p>Important : si le paramètre Ne pas détecter les connexions réseau lentes est activé, ce paramètre est ignoré. Également, si le paramètre Supprimer les copies mises en cache des profils itinérants est activé, aucune copie locale du profil itinérant ne sera chargée lorsque le système détecte une connexion lente.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

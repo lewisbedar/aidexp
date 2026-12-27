@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Création et modification des alias</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="Aliases_CreatingEditing">Création et modification des alias</a></h1>
+
+
+
+<p>Vous pouvez créer les alias de façon interactive à l'aide d'un outil tel que CIM Studio (qui fait partie du Kit de développement de logiciel de l'infrastructure de gestion Windows). Vous pouvez également écrire les alias sous forme de fichiers MOF ou XML. Les fichiers MOF ou XML permettent ensuite de recenser les alias. Les alias sont recensés avec WMI en compilant le fichier MOF de l'alias. Les fichiers d'alias XML peuvent être convertis au format MOF à l'aide d'une feuille de style (fichier WMICliMofFormat.xsl). Les fichiers d'alias XML sont recensés à partir de la ligne de commande. La ligne de commande définit un analyseur XSL pour convertir le fichier d'alias au format WMI et importer les alias dans un schéma WMI.</p>
+
+
+
+<p>Lorsque vous explorez les espaces de nom des rôles à l'aide d'outils de navigation WMI (tels que CIM Studio), seules les classes MSFT_CliAlias et MSFT_CliTranslateTable présentent des instances. Leurs propriétés peuvent comprendre des objets des autres classes, mais celles-ci ne possèdent pas d'instances propres. (CliSeeAlso peut également faire exception à cette règle.) Par conséquent, lorsque vous créez des alias, vous créez essentiellement des instances dans la classe MSFT_CliAlias. Vous créez des instances des autres classes en tant que propriétés de la classe MSFT_CliAlias ou de ses propriétés.</p>
+
+
+
+<p>La localisation est assurée par le biais de tableaux de textes localisés définis dans le schéma. La localisation des descriptions des alias est effectuée par le biais du fichier MFL (la prochaine version de cette aide fournira à ce sujet des informations complémentaires&nbsp;; le Kit de développement de logiciel de l'infrastructure de gestion Windows peut également apporter des informations détaillées).</p>
+
+
+
+<h2>Ajout de rôles</h2>
+
+
+
+Tout espace de nom WMI peut faire office de rôle. Toutefois, sans traitement particulier, le rôle ne bénéficie pas de l'aide interactive de la ligne de commande WMI ou des classes de base requises pour les alias. La façon la plus simple de les rendre disponibles consiste à copier le fichier Cli.mof de la ligne de commande WMI et d'attribuer l'espace de nom à utiliser comme rôle à la référence d'espace de nom. Ensuite, le nouveau fichier peut être compilé avec MOFCOMP.exe tandis que les alias peuvent être ajoutés comme décrit ci-dessus.
+
+
+
+<h2>Sujets supplémentaires</h2>
+
+
+
+Sujets supplémentaires qui seront couverts dans la prochaine version de cette aide&nbsp;:
+
+<ul>
+
+    <li>
+
+	Utilisation de fichiers MOF et XSL (éventuellement d'autres fichiers) pour définir des alias (ainsi que des formats de sortie et des tables de traduction).
+
+    </li>
+
+    <li>
+
+	Incorporation de noms d'ordinateurs distants dans les alias.
+
+    </li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+

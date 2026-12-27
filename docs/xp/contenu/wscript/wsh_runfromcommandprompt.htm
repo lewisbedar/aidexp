@@ -1,0 +1,242 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exécuter des scripts à l'aide de l'environnement d'exécution de scripts par lignes de commandes (cscript.exe)</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+   <p class="proclabel"><a name="wsh_runfromcommandprompt">Pour exécuter des scripts à l'aide de l'environnement d'exécution de scripts par lignes de commandes (cscript.exe)</a></p>
+
+
+
+   <p>Vous pouvez exécuter des scripts avec l'environnement d'exécution de scripts par lignes de commandes en tapant la syntaxe suivante à l'invite de commandes&nbsp;:</p>
+
+
+
+   <p><b>cscript</b> [<i>nom du script</i>] [<i>options de l'environnement d'exécution</i>] [<i>arguments du script</i>]</p>
+
+   <p>où&nbsp;:</p>
+
+
+
+   <ul>
+
+      <li><i>nom du script</i> représente le nom du fichier de script, y compris l'extension du nom de fichier et les informations requises sur le chemin d'accès.</li>
+
+      <li><i>options de l'environnement d'exécution</i> représente les options de ligne de commande qui activent ou désactivent les fonctionnalités de l'environnement d'exécution de scripts Windows. Les options de l'environnement d'exécution sont toujours précédées de deux barres obliques (//).</li>
+
+      <li><i>arguments du script</i> représente les options de ligne de commande transmises au script. Les arguments du script sont toujours précédés d'une barre oblique (/).</li>
+
+   </ul>
+
+
+
+   <p class="note">Remarques</p>
+
+   <ul>
+
+      <li>Chaque paramètre est facultatif&nbsp;; toutefois, vous ne pouvez définir des arguments de script que si vous spécifiez un script. Si vous ne spécifiez pas de script ou d'arguments de script, Cscript.exe affiche la syntaxe Cscript.exe et les options valides de l'environnement d'exécution.</li>
+
+      <li>L'environnement d'exécution de scripts par lignes de commandes prend en charge les options d'exécution suivantes&nbsp;:
+
+
+
+      <table>
+
+         <tr>
+
+            <th>Paramètre</th>
+
+            <th>Action</th>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//B</b></td>
+
+            <td>Spécifie le mode non interactif, qui n'affiche pas les alertes, les erreurs de script ou les invites d'entrée.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//D </b></td>
+
+            <td>Active le débogage.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//E:</b><i>moteur</i></td>
+
+            <td>Spécifie le langage de script utilisé pour exécuter le script.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//H:cscript</b> ou <b>//H:wscript</b></td>
+
+            <td>Recense Cscript.exe ou Wscript.exe comme environnement par défaut de l'exécution des scripts. Si aucun d'eux n'est spécifié, l'environnement par défaut est Wscript.exe.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//I </b></td>
+
+            <td>Spécifie le mode interactif, qui affiche les alertes, les erreurs de script et les invites d'entrée. Il s'agit du paramètre par défaut, opposé au paramètre <b>//B</b>.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//Job:</b><i>xxxx</i></td>
+
+            <td>Exécute le travail identifié par xxxx dans un fichier de script .wsf.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//Logo </b></td>
+
+            <td>Spécifie l'affichage de l'en-tête Environnement d'exécution de scripts Windows dans la fenêtre de la console avant l'exécution du script. Il s'agit du paramètre par défaut, opposé au paramètre <b>//Nologo</b>.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//Nologo </b></td>
+
+            <td>Spécifie le non-affichage de l'en-tête Environnement d'exécution de scripts Windows avant l'exécution du script.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//S </b></td>
+
+            <td>Enregistre les options d'invite de commandes de l'utilisateur en cours.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//T:</b><i>nnnnn</i></td>
+
+            <td>Spécifie la durée maximale de l'exécution du script (en secondes). Vous pouvez indiquer un maximum de 32&nbsp;767 secondes. Par défaut, ce paramètre est illimité.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//X </b></td>
+
+            <td>Démarre le script dans le débogueur.</td>
+
+         </tr>
+
+
+
+         <tr>
+
+            <td><b>//?</b> </td>
+
+            <td>Affiche les paramètres de commande disponibles et fournit de l'aide sur leur utilisation (le même résultat est obtenu en tapant Cscript.exe sans paramètres ni script).</td>
+
+         </tr>
+
+
+
+      </table></li>
+
+      <li>La fixation d'une durée maximale par l'option (<b>//T:</b><i>nnnnn</i>) empêche l'exécution excessive des scripts. Lorsque la durée de l'exécution dépasse la valeur spécifiée, Cscript.exe interrompt le moteur de script et arrêt le processus.</li>
+
+      <li>Vous pouvez également utiliser l'environnement d'exécution de scripts Windows pour créer un fichier de script .wsf afin d'appeler plusieurs moteurs de script et d'exécuter plusieurs travaux.</li>
+
+   </ul>
+
+
+
+   <p>Pour plus d'informations, consultez le site Web Windows Script Technologies sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=298" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly"> (http://www.microsoft.com/)</span>.</p> 
+
+
+
+   <p><span class="connexes">Voir aussi</span><ul><li><a href="wsh_download.htm">Télécharger des exemples d&#x27;environnement d&#x27;exécution de scripts Windows</a></li><li><a href="../ntcmds/cscript_overview.htm">Utilisation de l&#x27;environnement d&#x27;exécution de script par commande (CScript.exe)</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

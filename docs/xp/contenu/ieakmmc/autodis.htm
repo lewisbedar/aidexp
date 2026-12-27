@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Détection automatique des paramètres du navigateur</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+<body>
+
+<h1>Détection automatique des paramètres du navigateur</h1>
+
+<p>Avec la détection automatique, vous pouvez configurer le navigateur lors de son démarrage, même si vous ne l'avez pas personnalisé avant le déploiement. Par exemple, si un utilisateur télécharge un navigateur non personnalisé depuis Internet, au lieu d'installer une version personnalisée obtenue des serveurs de l'entreprise, une détection automatique permet de configurer et de personnaliser ce navigateur au moment de son démarrage.</p>
+
+<p>La détection  automatique des paramètres du navigateur, qui est fondée sur le protocole WPAD (Web Proxy AutoDiscovery) de l&rsquo;IETF (Internet Engineering Task Force), est prise en charge par le DHCP (Dynamic Host Configuration Protocol) et le système DNS (système de nom de domaine). À l'aide des paramètres appropriés, les serveurs DHCP et DNS peuvent détecter automatiquement et configurer les paramètres d'un navigateur.</p>
+
+<p>Cette fonctionnalité, basée sur les techniques de configuration automatique permet de configurer un navigateur à partir d'un emplacement sur le réseau à l'aide d'une URL de configuration automatique (fichier .ins) ou d'un <a href="wiz4_10.htm">fichier de script de configuration automatique (.js, .jvs, or .pac)</a>.</p>
+
+<p class="proclabel"><a class="deplier" href="#">Pour activer la configuration de navigateur automatique</a></p>
+
+<div class="expand">
+<ol>
+	<li><a href="grouppol.htm">Démarrez Stratégie de groupe.</a></li>
+	<li>Double-cliquez sur <b>Connexion</b>.</li>
+	<li>Double-cliquez sur <b>Configuration automatique du navigateur</b>.</li>
+	<li>Fournissez les informations de la manière indiquée ci-dessous, puis cliquez sur OK.</li>
+</ol>
+
+<dl>
+<dt>Détecter automatiquement les paramètres de configuration</dt>
+	<dd>Cochez cette case pour détecter si les paramètres de l'utilisateur sont différents de la confirmation que vous avez définie.</dd>
+<dt>Activer la configuration automatique</dt>
+	<dd>Cochez cette case pour conserver les paramètres du navigateur après le déploiement.</dd>
+<dt>Configuration automatique toutes les xx minutes</dt>
+	<dd>Spécifiez le nombre de minutes entre les mises à jour. Pour effectuer une mise à jour chaque fois que les utilisateurs démarrent Internet Explorer, laissez ce champ vide.</dd>
+<dt>URL de configuration automatique (fichier .INS)</dt>
+	<dd>Tapez le chemin au fichier .Ins qui contient vos paramètres de navigateur. La format correct est http://share/test.ins.</dd>
+<dt>URL de proxy automatique (fichier .JS, .JVS ou .PAC)</dt>
+	<dd>Tapez dans cette zone le chemin au script de proxy automatique. Pour plus d'informations sur les fichiers proxy automatique, consultez <a href="wiz4_10.htm">Fichiers d'exemple de proxy automatique JScript ou JavaScript</a>.</dd>
+</dl>
+</div>
+
+
+<h2>Détection automatique des paramètres du navigateur pour les serveurs DHCP et DNS</h2>
+
+<p>Un serveur DHCP permet à l&rsquo;administrateur de spécifier de façon centrale des paramètres TCP/IP globaux et propres au sous-réseau, et de définir des paramètres pour les clients utilisant des adresses réservées. Quand l'ordinateur d'un client passe d'un sous-réseau à l'autre, il est automatiquement reconfiguré pour TCP/IP quand il démarre.</p>
+
+<p>Le système DNS est un ensemble de protocoles et de services sur un réseau TCP/IP qui permet aux utilisateurs de rechercher d&rsquo;autres ordinateurs employant des noms hiérarchisés faciles à utiliser, souvent connus sous l&rsquo;appellation «&nbsp;hôtes », au lieu d&rsquo;avoir à recourir à des adresses IP numériques.</p>
+
+<p>L'utilisation de DHCP avec la configuration automatique des paramètres du proxy est idéal pour les clients de réseau local (LAN). Quant au système DNS, il permet tant aux utilisateurs LAN qu&rsquo;aux utilisateurs d&rsquo;accès à distance de détecter leurs paramètres. Bien que DNS puisse gérer les utilisateurs de réseau et d&rsquo;accès à distance, DHCP fournit un accès plus rapide aux utilisateurs LAN et permet une meilleure flexibilité dans la spécification des fichiers de configuration.</p>
+
+<p>Pour activer la détection automatique des paramètres de navigateur, vous devez configurer des paramètres spécifiques sur les serveurs DNS, les serveurs DHCP ou sur les deux.</p>
+
+<h3>Activation de la détection des paramètres de navigateur sur DHCP</h3>
+
+<p>Pour mettre en place la détection automatique des paramètres du navigateur sur un serveur DHCP, il faut créer un nouveau type d'option avec un code de 252.</p>
+
+<p>La procédure suivante explique comment utiliser Microsoft DHCP Manager sur Windows&nbsp;NT 4.0 pour créer une nouvelle option DHCP; cette option peut être globale ou spécifique. Si ce Gestionnaire n&rsquo;est pas installé, reportez-vous aux instructions d&rsquo;installation qui figurent dans le manuel accompagnant Microsoft NT 4.0.</p>
+
+<p><a class="deplier" href="#">Ajout d&rsquo;un nouveau type d&rsquo;option DHCP </a></p>
+<div class="expand">	
+  
+<ol>
+	<li>Dans le menu <b>Options DHCP</b>, cliquez sur <b>Par défaut</b>.</li>
+	<li>Dans la liste Classe d&rsquo;options, cliquez sur la classe à laquelle vous souhaitez ajouter un nouveau type d&rsquo;options, puis cliquez sur <b>Nouveau</b>. </li>
+	<li>Dans la case <b>Nom</b>, entrez un nouveau nom d&rsquo;option.</li>
+	<li>Dans la liste <b>Type de données</b>, cliquez sur <b>Chaîne</b>.</li>
+	<li>Pour la valeur par défaut de la chaîne, tapez l&rsquo;URL qui désigne votre fichier de configuration. Ce fichier peut être un fichier de configuration .pac, .jvs, .js, ou .ins.
+
+	<p><b>Exemples&nbsp;:</b></p> 
+	<ul>
+		<li>http://www.microsoft.com/webproxy.pac</li>
+		<li>http://marketing/config.ins</li>
+		<li>http://###.#.###.#/account.pac</li>
+	</ul></li>
+	
+	<li>Dans la zone <b>Identificateur</b>, entrez le numéro de code <b>252</b> à associer à ce type d&rsquo;options.</li>
+		<li>Dans la zone <b>Commentaire</b>, tapez une description.</li>
+</ol>
+</div>
+
+<h3>Activation de la détection automatique sur DNS</h3>
+
+<p>Pour activer la détection automatique des paramètres de navigateur sur un système DNS, vous devez configurer l'enregistrement de l'hôte ou l'enregistrement de «&nbsp;l'alias&nbsp;» CNAME dans le fichier de base de données DNS.</p>
+
+<h4>Enregistrement d&rsquo;hôte</h4>
+
+<p>Un enregistrement hôte est utilisé pour associer, de façon statique, des noms d'hôte (ordinateur) à des adresses IP (Protocole Internet) au sein d'une zone. Il contient des entrées pour tous les hôtes qui nécessitent des mappages statiques, comme des stations de travail, des serveurs de nom et des serveurs de courrier.</p>
+
+<p>La syntaxe est&nbsp;: <i>&lt;nom de l'hôte&gt;</i> IN A <i>&lt;adresse ip de l'hôte&gt;</i></p>
+
+<p>Par exemple&nbsp;:</p>
+<table width="100%">
+<tr>
+<th>Nom de l'hôte</th>
+<th> </th>
+<th> </th>
+<th>Adresse de l'hôte</th>
+</tr>
+<tr>
+<td>corserv</td>
+<td>IN</td>
+<td>A</td>
+<td>192.55.200.143</td>
+</tr>
+
+<tr>
+<td>nameserver2</td>
+<td>IN</td>
+<td>A</td>
+<td>192.55.200.2</td>
+</tr>
+
+<tr>
+<td>mailserver1</td>
+<td>IN</td>
+<td>A</td>
+<td>192.55.200.51</td>
+</tr>
+</table>
+
+<h4>Enregistrement CNAME</h4>
+
+<p>Ces enregistrements sont parfois nommés «&nbsp;alias&nbsp;» mais sont techniquement appelés «&nbsp;Noms canoniques&nbsp;» (CNAME). Ces enregistrements vous permettent d'utiliser plus d'un nom pour indiquer un seul hôte. L'utilisation de noms canoniques facilite certaines opérations telles que l'utilisation d'un même ordinateur comme serveur FTP et serveur Web. </p>
+
+<p class="proclabel"><a class="deplier" href="#">Pour configurer un fichier de base de données DNS pour la détection automatique des paramètres de navigateur</a></p>
+<div class="expand">	
+
+<ul>
+	<li>Dans le fichier de base de données DNS, entrez un enregistrement d&rsquo;hôte nommé <b>wpad</b> qui désigne l&rsquo;adresse IP du serveur Web contenant le fichier de configuration automatique .pac, .jvs, .js ou .ins.
+		<p>Ou, entrez un alias CNAME intitulé <b>wpad</b> qui désigne le nom du serveur (et non son adresse IP) contenant le fichier de configuration automatique .pac, .jvs, .js ou .ins.</p></li>
+</ul>
+
+<p class="note">Remarques</p>
+
+<ul>
+	<li>Une fois l&rsquo;enregistrement inclus et le fichier de bases de données placé dans le serveur, le nom wpad.<i>domaine</i>.com du DNS, doit être remplacé par celui du serveur contenant le fichier de configuration automatique.</li>
+	<li><p>Lorsqu&rsquo;il utilise DNS, Internet Explorer élabore un modèle d&rsquo;URL par défaut basé sur le nom d&rsquo;hôte <b>wpad</b>. Par exemple, http://wpad.domain.com/wpad.dat.</p>
+		<p>Ainsi, sur le serveur Web <b>wpad</b>, vous devez installer un fichier ou un point de redirection nommé wpad.dat qui transfert les contenus de votre fichier de configuration automatique.</p></li>
+</ul>
+</div>
+
+
+</body>
+</html>
+

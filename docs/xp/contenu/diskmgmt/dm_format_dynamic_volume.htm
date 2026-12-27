@@ -1,0 +1,283 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Formater un volume dynamique</title>
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_format_volume">Pour formater un volume dynamique</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur le volume à formater (ou reformater), puis cliquez sur <b>Formater</b>.</li>
+
+<li>Sélectionnez les options de votre choix, puis cliquez sur <b>OK</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous ne pouvez pas formater le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a> ou le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</li>
+
+<li>La compression de fichiers est prise en charge uniquement sur les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> avec des tailles de cluster de 4&nbsp;Ko et moins.</li>
+
+<li>Si vous activez la case à cocher <b>Effectuer un formatage rapide</b>, les fichiers sont supprimés du disque mais le disque n'est pas analysé pour rechercher les secteurs défectueux. N'utilisez cette option que si le disque a été formaté précédemment et si vous êtes sûr qu'il n'est pas endommagé.</li>
+
+<li>Seul le système de fichiers NTFS est disponible pour les volumes dynamiques dans Gestion des disques. Toutefois, vous pouvez formater des volumes dynamiques à l'aide de systèmes de fichiers FAT ou FAT32 à l'aide de la commande <b>format</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><nobr><b>format</b> <i>volume</i> <wbr>[<b>/fs:</b><i>systèmefichiers</i>] <wbr>[<b>/v:</b><i>nom</i>] <wbr>[<b>/q</b>] <wbr>[<b>/a:</b><i>tailleunité</i>] <wbr> <wbr>[<b>/c</b>]</nobr></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><i>volume</i></td>
+
+<td>Spécifie le point de fixation, le nom de volume ou la lettre du lecteur à formater. Si vous n'utilisez aucune des options de ligne de commande suivantes, <b>format</b> détermine le format par défaut du disque d'après le type du volume.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/fs:</b><i>systèmefichiers</i></nobr></td>
+
+<td>Spécifie le système de fichiers à utiliser, à savoir <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>, <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a> ou <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. Les disquettes ne peuvent utiliser que le système FAT.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/v:</b><i>nom</i></nobr></td>
+
+<td>Représente le nom du volume. Si vous omettez l'option de ligne de commande <b>/v</b> ou si vous l'utilisez sans spécifier de nom de volume, <b>format</b> vous demande ce nom une fois le formatage achevé. Utilisez la syntaxe <b>/v:</b> pour éviter de devoir spécifier un nom de volume. Si vous formatez plusieurs disquettes au moyen d'une seule commande <b>format</b>, elles reçoivent toutes le même nom de volume.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/q</b></nobr></td>
+
+<td>Effectue un formatage rapide. Supprime la table de fichiers et le répertoire racine d'un disque précédemment formaté, mais ne cherche pas les zones défectueuses du disque secteur par secteur. N'utilisez l'option de ligne de commande <b>/q</b> que pour formater des volumes déjà formatés auparavant et en bon état.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/a:</b><i>tailleunité</i></nobr></td>
+
+<td>Spécifie la taille de cluster, également appelée taille d'unité d'allocation, à utiliser sur les volumes FAT, FAT32 ou NTFS. Utilisez l'une des valeurs ci-dessous pour <i>taille_unité</i>. Si <i>taille_unité</i> n'est pas spécifié, le choix est déterminé par la taille du volume.
+
+<table>
+
+<tr>
+
+<td><nobr><b>512</b></nobr></td>
+
+<td>Crée 512 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>1024</b></nobr></td>
+
+<td>Crée 1024 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>2048</b></nobr></td>
+
+<td>Crée 2048 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>4096</b></nobr></td>
+
+<td>Crée 4096 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>8192</b></nobr></td>
+
+<td>Crée 8192 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>16K</b></nobr></td>
+
+<td>Crée 16 kilo-octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>32K</b></nobr></td>
+
+<td>Crée 32 kilo-octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>64K</b></nobr></td>
+
+<td>Crée 64 kilo-octets par cluster.</td>
+
+</tr>
+
+</table>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/c</b></nobr></td>
+
+<td>NTFS seulement. Les fichiers créés sur le nouveau volume seront compressés par défaut.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous ne pouvez pas formater le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a> ou le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</li>
+
+<li>Un formatage rapide supprime les fichiers sur le disque, mais ne recherche pas les secteurs défectueux. N'utilisez cette option que si le disque a été formaté précédemment et si vous êtes sûr qu'il n'est pas endommagé.</li>
+
+<li>La compression de fichiers est prise en charge uniquement sur les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> avec des tailles de cluster de 4&nbsp;Ko et moins.</li>
+
+<li>Pour <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, la taille de cluster des volumes FAT16 de 2 Go à 4 Go est de 64 Ko, ce qui peut créer des problèmes de compatibilité avec certaines applications. Par exemple, les programmes d'installation ne calculent pas correctement l'espace disque disponible sur un volume comportant des clusters de 64 Ko et ne peuvent pas s'exécuter car ils perçoivent que l'espace disque est insuffisant. Pour cette raison, FAT32 ou NTFS doit être utilisé sur les volumes supérieurs à 2 Go. <b>Format</b> affiche un message d'avertissement et vous demande de confirmer avant de formater un volume qui possède des clusters de 64 Ko utilisant FAT16.</li>
+
+<li>Pour plus d'informations sur <b>format</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_drive_letter.htm">Affecter, modifier ou supprimer une lettre de lecteur</a></li><li><a href="dm_modify_access_path.htm">Créer un lecteur monté</a></li><li><a href="dm_dynamic_overview.htm">Disques et volumes dynamiques</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/format.htm">Format</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 

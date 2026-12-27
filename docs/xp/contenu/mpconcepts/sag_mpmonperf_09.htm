@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Méthodes conseillées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Méthodes conseillées</h1>
+
+<ul>
+
+<li>
+
+<b>Définissez une configuration d'analyse</b> 
+
+<p>Configurez les Journaux et alertes de l'Analyseur de performance afin qu'ils rapportent les données des compteurs recommandés à intervalles réguliers (par exemple, toutes les 10 ou 15 minutes). Conservez les journaux sur de longues périodes, stockez les données dans une base de données, interrogez les données sur lesquelles porte le rapport et analysez-les comme il convient afin de parvenir à une évaluation globale des performances, d'analyser les tendances et de planifier les capacités.</p>
+
+
+
+<p>Pour obtenir de meilleurs résultats, effectuez les opérations suivantes avant de démarrer les Journaux et alertes de l'Analyseur de performances du Moniteur système sur l'ordinateur à analyser :</p>
+
+<ul>
+
+<li>Arrêtez les programmes économiseurs d'écran&nbsp;;</li>
+
+<li>Désactivez les services qui ne sont pas essentiels ou en rapport avec l'analyse&nbsp;;</li>
+
+<li>Augmentez la taille du fichier d'échange de 1,5 fois celle de la mémoire physique de l'ordinateur.</li>
+
+
+
+<li>À l'aide de l'Éditeur du Registre, affichez les entrées des sous-clés de registre suivantes et notez toutes les valeurs non nulles :</li>
+
+<ul>
+
+<li><b>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Control<wbr>\SessionManager<wbr>\Memory Management</b></li>
+
+
+
+<li><b>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Control<wbr>\SessionManager<wbr>\Memory Management</b></li></ul>
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>
+
+Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, sauvegardez toutes les données importantes de votre ordinateur.
+
+    </li>
+
+</ul>
+
+<p>
+
+Certaines de ces valeurs de Registre peuvent être ajustées afin d'améliorer les performances. Pour plus d'informations sur la modification du Registre, consultez <a id="specLoc" href="../regedit/regedit_overview.htm">Vue d'ensemble de l'Éditeur du Registre</a>.</p>
+
+
+
+<li>Si le serveur en question s'est bloqué ou ne répond plus, exécutez le Moniteur système à partir d'un autre ordinateur.</li>
+
+
+
+</ul>
+
+<li><b>Conservez des délais d'analyse faibles</b> 
+
+<p>Généralement, les outils de performance sont conçus pour un délai minimal. Toutefois, vous pourrez constater que le délai augmente dans chacun des cas de figure suivants :</p></li>
+
+<ul>
+
+<li>Vous exécutez le Moniteur système en affichage de courbe.</li>
+
+<li>Vous avez sélectionné une option autre que la valeur actuelle par défaut pour un affichage de rapport.</li>
+
+
+
+<li>Vous effectuez des échantillonnages à intervalles réguliers (à moins de trois secondes d'intervalle).</li>
+
+<li>
+
+De nombreux objets et compteurs différents sont sélectionnés.</li>
+
+</ul>
+
+<p>
+
+Parmi d'autres aspects du fonctionnement de l'outil de performance qui affectent les performances, citons la taille du fichier et l'espace disque occupés par les fichiers journaux. Pour réduire la taille du fichier et l'utilisation de l'espace disque qui y est associée, étendez l'intervalle de mise à jour. D'autre part, enregistrez les journaux sur un autre disque que celui que vous analysez. Les journalisations fréquentes sollicitent également davantage les entrées et sorties (E/S) du disque.</p>
+
+
+
+<p>
+
+Si le délai d'analyse est un problème, exécutez seulement le service Journaux et alertes de l'Analyseur de performances et n'utilisez pas une courbe du Moniteur système pour effectuer l'analyse.</p>
+
+<p>
+
+Lors d'une journalisation à distance, le fait de procéder à de fréquentes mises à jour peut ralentir les performances en raison du transfert sur le réseau.  Dans ce cas, il est recommandé de journaliser en continu sur des ordinateurs distants et de réduire au minimum le nombre de transferts de journaux, par exemple à un transfert par jour.</p>
+
+</li>
+
+
+
+<li>
+
+<b>Analysez les résultats de performance et établissez une ligne de base des performances</b> 
+
+
+
+<p>Analysez les données enregistrées dans le journal en les représentant sur une courbe à l'aide de l'affichage du Moniteur système ou en les exportant pour les imprimer. Comparez les valeurs à celles des seuils de compteurs affichés dans <a id="specLoc" href="sag_mpmonperf_13.htm">Analyse des données de performance</a> pour vérifier si l'utilisation des ressources ou d'autres activités se situent dans les limites acceptables.  Définissez votre ligne de base en fonction du niveau de performance que vous considérez comme satisfaisant pour votre charge de travail standard.</p></li>
+
+
+
+<li><b>Définissez les alertes</b> 
+
+
+
+<p>Définissez les alertes en fonction des valeurs de compteur que vous considérez inacceptables, telles que vous les avez définies en mettant au point votre ligne de base. </p></li>
+
+<li>
+
+<b>Effectuez des réglages pour améliorer les performances</b> 
+
+<p>Réglez les paramètres et la charge de travail du système pour améliorer les performances et recommencez l'analyse pour vérifier les résultats de vos réglages.</p>
+
+
+
+Pour obtenir des informations sur la modification des configurations et des conseils pour améliorer les performances, consultez <a id="specLoc" href="sag_mpmonperf_28.htm">Résolution des problèmes de performance</a>.</li>
+
+<li>
+
+
+
+<b>Planifiez</b> 
+
+<p>Analysez les tendances pour la planification des capacités et ajoutez les composants ou mettez-les à jour, selon le cas. Conservez dans une base de données les données enregistrées dans le journal et observez les modifications apportées afin d'identifier les modifications survenues en termes de besoins en ressources. Après avoir observé les modification d'activité ou les besoins en ressources, vous pouvez déterminer où vous pourrez éventuellement avoir besoin de ressources supplémentaires.</p></li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

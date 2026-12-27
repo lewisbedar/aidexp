@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>
+Configuration d'une connexion réseau
+</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="using_reconfig">Configuration d'une connexion réseau</a>
+</h1>
+
+<p>
+Pour modifier une connexion réseau ou d'accès à distance, il suffit de changer ses paramètres. Les paramètres d'une connexion d'accès à distance, notamment son numéro de téléphone, le nombre de tentatives de renumérotation, etc., sont définis pour chaque connexion. Ces paramètres de pré et post-connexion n'affectent pas ceux des autres connexions. Par exemple, une connexion d'accès à distance peut tenter à dix reprises de rappeler un serveur très souvent occupé. Une autre connexion à distance peut, quant à elle, tenter de rappeler à trois reprises un autre serveur plus accessible. Le paramètre de renumérotation de la première connexion n'affecte en aucun cas celui de la seconde connexion, qui exécutera trois rappels conformément au paramétrage spécifié. Il est inutile de modifier des paramètres autres que ceux de la connexion d'accès à distance.</p>
+
+<p>Toute modification des paramètres de réseau d'une connexion peut affecter les autres connexions. Par exemple, si vous ajoutez le protocole <a class="glossaire" role="button" tabindex="0" title="Protocoles de transport utilisés sur les réseaux Novell NetWare, qui correspondent globalement à la combinaison des protocoles TCP et IP dans la suite de protocoles TCP/IP. Windows implémente IPX par l&#x27;intermédiaire de NWLink.">IPX/SPX</a> à la liste des composants réseau disponibles pour une connexion, celui-ci n'est pas activé mais il est disponible pour les autres connexions de votre ordinateur.</p>
+
+<p>Vous pouvez modifier les paramètres de connexion dès que vous êtes connecté. Il est également possible de renommer une connexion lorsque celle-ci est établie. Toutefois, la connexion doit être de nouveau établie pour que les modifications soient enregistrées. Dans ce cas, la connexion est interrompue le temps de l'enregistrement des modifications, puis elle est immédiatement rétablie.</p>
+
+<p>Chaque connexion est configurée conformément aux paramètres généraux, à savoir les informations minimales nécessaires à son établissement. Ces options sont accessibles sous l'onglet <b>Général</b>. Par exemple, une connexion au réseau local doit seulement afficher sa <a class="glossaire" role="button" tabindex="0" title="Périphérique qui connecte votre ordinateur à un réseau. Ce périphérique est appelé carte d&#x27;adaptateur ou carte d&#x27;interface réseau.">carte réseau</a>. Dans le cas d'une connexion d'accès à distance, l'onglet <b>Général</b> contient les informations obligatoires telles que le périphérique utilisé pour exécuter l'appel, l'indicatif, le numéro de téléphone ainsi que le code du pays et de la région.</p>
+
+<p>Pour les connexions sortantes, vous pouvez spécifier des options de configuration supplémentaires sous les onglets <b>Options</b>, <b>Sécurité</b>, <b>Réseau</b> et <b>Partage</b>. Les onglets <b>Utilisateurs</b> et <b>Réseau</b> permettent de spécifier des options de configuration supplémentaires pour une connexion entrante.
+</p>
+
+<p>Vous pouvez configurer des paramètres avancés à l'aide de la commande <b>Paramètres avancés</b> du menu <b>Avancé</b> du dossier Connexions réseau. La modification de ces paramètres optimise les performances. Par exemple, le système accède aux protocoles et aux fournisseurs de réseau conformément à l'ordre spécifié dans l'option de menu <b>Paramètres avancés</b>. Si votre connexion au réseau local est configurée de manière à accéder à des réseaux NetWare et Microsoft Windows utilisant les protocoles <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> et <a class="glossaire" role="button" tabindex="0" title="Protocole réseau d&#x27;origine NetWare qui contrôle l&#x27;adressage et le routage des paquets à l&#x27;intérieur des réseaux locaux et entre eux. IPX ne garantit pas qu&#x27;un message sera complet (qu&#x27;aucun paquet ne sera perdu).">IPX</a> alors que votre connexion principale s'établit avec un réseau Microsoft Windows utilisant TCP/IP, vous pouvez placer <b>Réseau Microsoft Windows</b> en haut de la liste <b>Fournisseurs de réseau</b> de l'onglet <b>Ordre des fournisseurs</b> et <b>Internet Protocol (TCP/IP)</b> en haut de la liaison <b>Partage de fichiers et d'imprimantes pour les réseaux Microsoft</b> de l'onglet <b>Cartes et liaisons</b>. Changer l'ordre des fournisseurs et de leurs protocoles peut optimiser les performances. </p>
+
+<p><noloc><span class="reuse" id="IPX32">XOX</span></noloc></p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="howto_mod_bindings_order.htm">Modifier l&#x27;ordre des liens de protocole</a></li><li><a href="howto_mod_prov_order.htm">Modifier l&#x27;ordre des fournisseurs de réseau</a></li><li><a href="conn_reconfig.htm">Changer les paramètres d&#x27;une connexion</a></li></ul></p>
+
+</body>
+</html>

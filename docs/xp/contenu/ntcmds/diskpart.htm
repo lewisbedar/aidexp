@@ -1,0 +1,1376 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>DiskPart</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>DiskPart</h1>
+
+
+
+<p>DiskPart.exe est un interpréteur de commandes en mode texte qui vous permet de gérer les objets (<a class="glossaire" role="button" tabindex="0" title="Périphérique de stockage associé à un ordinateur.">disques</a>, <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un disque physique qui se comporte comme s&#x27;il s&#x27;agissait d&#x27;un disque physiquement distinct. Lorsque vous créez une partition, vous devez la formater et lui assigner une lettre de lecteur avant de pouvoir y stocker des données. &lt;p&gt;Sur les disques de base, les partitions sont appelées des volumes de base, qui peuvent être des partitions principales et des lecteurs logiques. Sur les disques dynamiques, les partitions sont appelées des volumes dynamiques qui peuvent être simples, fractionnés, agrégés par bande, en miroir ou RAID-5. &lt;/p&gt;">partitions</a> ou <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volumes</a>) à l'aide de scripts ou de commandes directes à partir d'une invite de commande. Avant de pouvoir utiliser les commandes DiskPart.exe sur un disque, une partition ou un volume, vous devez d'abord répertorier et sélectionner l'objet voulu pour lui donner le focus. Lorsqu'un objet a le focus, toutes les commandes DiskPart.exe que vous tapez s'appliquent à cet objet.</p>
+
+
+
+<p>Vous pouvez répertorier les objets disponibles et déterminer le numéro ou la lettre de lecteur d'un objet à l'aide des commandes <b>list disk</b>, <b>list volume</b> et <b>list partition</b>. Les commandes <b>list disk</b> et <b>list volume</b> affichent tous les disques et les volumes présents dans l'ordinateur. Toutefois, la commande <b>list partition</b> n'affiche que les partitions du disque qui a le focus. Lorsque vous utilisez les commandes <b>list</b>, un astérisque (*) apparaît près de l'objet qui a le focus. Vous sélectionnez un objet à l'aide de son numéro ou de sa lettre de lecteur, comme disque 0, partition 1, volume 3 ou volume C.</p>
+
+
+
+<p>Lorsque vous sélectionnez un objet, le focus reste sur cet objet jusqu'à ce que vous en sélectionniez un autre. Par exemple, si le disque 0 a le focus et que vous sélectionnez le volume 8 sur le disque 2, le focus passe du disque 0 au volume 8 du disque 2. Certaines commandes changent automatiquement le focus. Par exemple, lorsque vous créez une nouvelle partition, le focus passe automatiquement à la nouvelle partition.</p>
+
+<p>Vous pouvez uniquement donner le focus à une partition du disque sélectionné. Lorsqu'une partition a le focus, le volume associé a également le focus. Lorsqu'un volume a le focus, le disque et la partition associés ont également le focus si le volume mappe vers une partition spécifique unique. Si tel n'est pas le cas, le disque et la partition perdent le focus.</p>
+
+
+
+<h2>Commandes DiskPart</h2>
+
+
+
+<p>Cliquez sur une commande pour en afficher la syntaxe&nbsp;:</p>
+
+<p><a class="deplier" href="#">active</a></p>
+
+<div class="expand">	
+
+<p>Sur les disques de base, marque la partition dotée du focus comme active. Cela informe le <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type x86, ensemble des principales routines logicielles qui testent le matériel au démarrage, démarrent le système d&#x27;exploitation et prennent en charge le transfert des données entre les périphériques. Le BIOS est stocké dans une mémoire morte (MEM) afin de pouvoir être exécuté au moment de la mise sous tension de l&#x27;ordinateur. Bien qu&#x27;il revête une importance critique au niveau des performances, le BIOS est généralement invisible aux yeux des utilisateurs de l&#x27;ordinateur.">système d'entrée/sortie de base (BIOS)</a> ou l'<a class="glossaire" role="button" tabindex="0" title="Dans les ordinateurs à processeur Itanium d&#x27;Intel, interface entre le microprogramme, le matériel et le système d&#x27;exploitation de l&#x27;ordinateur. L&#x27;interface EFI définit un nouveau style de partition appelé GPT (table de partition GUID). L&#x27;interface EFI remplit la même fonction pour les ordinateurs de type Itanium que le BIOS dans les ordinateurs x86. Toutefois, elle possède des capacités étendues offrent un moyen cohérent de démarrer n&#x27;importe quel système d&#x27;exploitation compatible et d&#x27;ajouter facilement des pilotes EFI pour de nouveaux périphériques amorçables sans nécessiter de mettre à jour le microprogramme de l&#x27;ordinateur.">interface EFI (Extensible Firmware Interface)</a> que la <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un disque physique qui se comporte comme s&#x27;il s&#x27;agissait d&#x27;un disque physiquement distinct. Lorsque vous créez une partition, vous devez la formater et lui assigner une lettre de lecteur avant de pouvoir y stocker des données. &lt;p&gt;Sur les disques de base, les partitions sont appelées des volumes de base, qui peuvent être des partitions principales et des lecteurs logiques. Sur les disques dynamiques, les partitions sont appelées des volumes dynamiques qui peuvent être simples, fractionnés, agrégés par bande, en miroir ou RAID-5. &lt;/p&gt;">partition</a> ou le <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volume</a> est une <a class="glossaire" role="button" tabindex="0" title="Partition qui contient des fichiers propres au matériel qui sont indispensables au chargement de Windows (par exemple Ntldr, Osloader, Boot.ini, Ntdetect.com). La partition système peut être la même que la partition d&#x27;amorçage, mais pas nécessairement.">partition système</a> ou un <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a> valide.</p>
+
+
+
+
+
+<p>Seules les partitions peuvent être marquées comme actives.</p>
+
+
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><b>DiskPart</b> vérifie uniquement que la partition est capable de contenir les fichiers de démarrage d'un système d'exploitation. <b>DiskPart</b> ne contrôle pas le contenu de la partition. Si vous marquez une partition comme active par erreur, et qu'elle ne contient pas les fichiers de démarrage du système d'exploitation, votre ordinateur peut ne pas démarrer.</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>active</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add disk</a></p>
+
+<div class="expand">	
+
+<p><a class="glossaire" role="button" tabindex="0" title="L&#x27;un des deux volumes qui composent un volume en miroir. Chaque miroir d&#x27;un volume en miroir réside sur un disque différent. Si un miroir devient indisponible (en raison d&#x27;une défaillance de disque, par exemple), Windows peut utiliser le miroir restant pour accéder aux données du volume.">Met en miroir</a> le <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">volume simple</a> qui a le focus, sur le disque spécifié.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>add disk=</b><i>n</i> [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>n</i></dt>
+
+<dd>Spécifie le disque qui contiendra le <a class="glossaire" role="button" tabindex="0" title="L&#x27;un des deux volumes qui composent un volume en miroir. Chaque miroir d&#x27;un volume en miroir réside sur un disque différent. Si un miroir devient indisponible (en raison d&#x27;une défaillance de disque, par exemple), Windows peut utiliser le miroir restant pour accéder aux données du volume.">miroir</a>. Vous pouvez mettre en miroir des volumes simples uniquement. Le disque spécifié doit disposer d'un espace non alloué au moins égal à la taille du volume simple que vous voulez mettre en miroir.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">assign</a></p>
+
+<div class="expand">	
+
+<p>Affecte une lettre de lecteur ou un point de montage au volume qui a le focus. Si aucune lettre de lecteur ou aucun point de montage n'est spécifié, la première lettre de lecteur disponible est affectée. Si la lettre de lecteur ou le point de montage est déjà utilisé, une erreur est générée.</p>
+
+
+
+<p>À l'aide de la commande <b>assign</b>, vous pouvez changer la lettre de lecteur associée à un lecteur amovible.</p>
+
+
+
+<p>Vous ne pouvez pas affecter de lettres de lecteur aux volumes système, aux volumes d'amorçage ou aux volumes qui contiennent le fichier d'échange. De plus, vous ne pouvez pas affecter de lettre de lecteur à une partition OEM (Original Equipment Manufacturer) ou à une partition <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a> autre qu'une partition MSDATA de base.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>assign</b> [{<b>letter=</b><i>d</i>|<b>mount=</b><i>chemin</i>}] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>letter=</b><i>d</i></dt>
+
+<dd>Lettre de lecteur que vous voulez affecter au volume.</dd>
+
+<dt><b>mount=</b><i>chemin</i></dt>
+
+<dd>Chemin de points de montage que vous voulez affecter au volume.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">break disk</a></p>
+
+<div class="expand">	
+
+<p>S'applique aux disques dynamiques uniquement. Scinde le <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">volume en miroir</a> qui a le focus en deux volumes simples. Un des volumes simples conserve la lettre de lecteur et les points de montage du volume en miroir&nbsp;; l'autre volume simple reçoit le focus pour que vous puissiez lui affecter une lettre de lecteur.</p>
+
+
+
+<p>Le contenu des deux moitiés du miroir sont conservées par défaut. Chaque moitié devient un volume simple. Avec le paramètre <b>nokeep</b>, vous ne conservez qu'une moitié du miroir en tant que volume simple, tandis que l'autre moitié est supprimée et convertie en espace disque disponible. Aucun volume ne reçoit le focus.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>break disk=</b><i>n</i> [<b>nokeep</b>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>n</i></dt>
+
+<dd>Spécifie le disque qui contient le volume en miroir.</dd>
+
+<dt><b>nokeep</b></dt>
+
+<dd>Spécifie qu'un seul des volumes en miroir est conservé tandis que l'autre est supprimé et converti en espace disque disponible. Ni le volume ni l'espace disque ne reçoit le focus.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">clean</a></p>
+
+<div class="expand">	
+
+<p>Supprime tout formatage de partition ou de volume sur le disque qui a le focus. Sur les disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, seules les informations de partitionnement MBR et les informations de secteurs cachés sont effacées. Sur les disques <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a>, les informations de partitionnement GPT, <a class="glossaire" role="button" tabindex="0" title="Premier secteur d&#x27;un disque à table de partition GTP (GUID partition table) qui est structuré comme le premier secteur d&#x27;un disque MBR (Master Boot Record) pour empêcher les utilitaires de disque de type x86 de détruire les partitions GPT. Le MBR Protectif contient une partition qui réserve l&#x27;ensemble de l&#x27;espace utilisé sur le disque par les partitions GPT.">MBR protectif</a> compris, sont effacées. Il n'y a pas d'informations de secteurs cachés.</p> 
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>clean</b> [<b>all</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>all</b></dt>
+
+<dd>Spécifie que chacun des secteurs du disque est effacé, ce qui signifie que toutes les données du disques sont définitivement et entièrement supprimées.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">convert basic</a></p>
+
+<div class="expand">	
+
+<p>Convertit un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a> vide en <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>convert basic</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">convert dynamic</a></p>
+
+<div class="expand">
+
+<p>Convertit un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> en <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a>.</p>
+
+
+
+<h2>Syntaxe</h2>	
+
+<p><b>convert dynamic</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">convert gpt</a></p>
+
+<div class="expand">
+
+<p>Sur les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, convertit un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> vide avec un style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> en disque de base avec le style de partition <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>.</p>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li>Le disque doit être vide pour être converti en disque GPT. Sauvegardez vos données, puis supprimez l'ensemble des partitions ou des volumes avant de convertir le disque.</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>convert gpt</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">convert mbr</a></p>
+
+<div class="expand">
+
+<p>Sur les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, convertit un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> vide avec un style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">GPT (GUID partition table)</a> en disque de base avec le style de partition <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">MBR (Master Boot Record)</a>.</p>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li>Le disque doit être vide pour être converti en disque MBR. Sauvegardez vos données, puis supprimez l'ensemble des partitions ou des volumes avant de convertir le disque.</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>convert mbr</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create partition efi</a></p>
+
+<div class="expand">
+
+<p>Sur les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, crée une <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">partition système EFI (Extensible Firmware Interface)</a> sur un disque <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a>. Après avoir créé la partition, le focus est donné à la nouvelle partition.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create partition efi</b> [<b>size=</b><i>n</i>] [<b>offset</b>=<i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille de la partition en méga-octets (Mo). Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace libre de la région en cours soit épuisé.</dd>
+
+<dt><b>offset</b>=<i>n</i></dt>
+
+<dd>Le décalage d'octet par rapport auquel créer la partition. Si aucun décalage n'est fourni, la partition se situe sur la première extension de disque suffisamment volumineuse pour l'accueillir.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create partition extended</a></p>
+
+<div class="expand">
+
+<p>Crée une <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez uniquement créer sur les disques d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) de base. Utilisez une partition étendue si vous souhaitez disposer de plus de quatre volumes sur votre disque MBR de base. Contrairement aux partitions principales, vous ne formatez pas une partition étendue avec un système de fichiers en lui attribuant ensuite une lettre de lecteur. Il faut à la place créer un ou plusieurs lecteurs logiques au sein de la partition étendue. Après avoir créé un lecteur logique, vous le formatez et lui assignez une lettre de lecteur. Les disques MBR de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques.">partition étendue</a> sur le lecteur actuel. Après avoir créé la partition, le focus se déplace automatiquement sur la nouvelle partition. Une seule partition étendue peut être créée par disque. Cette commande échoue si vous essayez de créer une partition étendue au sein d'une autre partition étendue. Vous devez créer une partition étendue avant de pouvoir créer des lecteurs logiques.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create partition extended</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille de la partition étendue en méga-octets (Mo). Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace libre de la région soit épuisé. La taille est ajustée aux cylindres. La taille est arrondie à la limite de cylindre la plus proche. Si, par exemple, vous spécifiez une taille de 500&nbsp;Mo, la partition est arrondie à 504&nbsp;Mo.</dd>
+
+<dt><b>offset=</b><i>n</i></dt>
+
+<dd>S'applique uniquement aux disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>. Le décalage d'octet par rapport auquel créer la <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez uniquement créer sur les disques d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) de base. Utilisez une partition étendue si vous souhaitez disposer de plus de quatre volumes sur votre disque MBR de base. Contrairement aux partitions principales, vous ne formatez pas une partition étendue avec un système de fichiers en lui attribuant ensuite une lettre de lecteur. Il faut à la place créer un ou plusieurs lecteurs logiques au sein de la partition étendue. Après avoir créé un lecteur logique, vous le formatez et lui assignez une lettre de lecteur. Les disques MBR de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques.">partition étendue</a>. Si aucun décalage n'est fourni, la partition démarre au début du premier espace libre sur le disque. Le décalage est ajusté aux cylindres. Le décalage est arrondi à la limite de cylindre la plus proche. Par exemple, si vous spécifiez un décalage de 27&nbsp;Mo alors que la taille du cylindre équivaut à 8&nbsp;Mo, le décalage est arrondi à la limite de 24&nbsp;Mo.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create partition logical</a></p>
+
+<div class="expand">
+
+<p>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume que vous créez au sein d&#x27;une partition étendue sur un disque MBR (Master Boot Record) de base. Les lecteurs logiques sont identiques aux partitions principales, à ceci près que vous êtes limité à quatre partitions principales par disque, tandis que vous vous créer autant de lecteurs logiques que vous voulez par disque. Un lecteur logique peut être formaté et une lettre de lecteur peut lui être assignée.">lecteur logique</a> dans la partition étendue. Après avoir créé la partition, le focus se déplace automatiquement sur le nouveau lecteur logique.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create partition logical</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille du lecteur logique en méga-octets (Mo). Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace libre de la région en cours soit épuisé.</dd>
+
+<dt><b>offset=</b><i>n</i></dt>
+
+<dd>S'applique uniquement aux disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>. Le décalage d'octet par rapport auquel créer le lecteur logique. Le décalage est ajusté aux cylindres (c'est-à-dire que le décalage est arrondi de manière à remplir entièrement la taille de cylindre utilisée). Si aucun décalage n'est fourni, la partition se situe sur la première extension de disque suffisamment volumineuse pour l'accueillir. La partition est au moins aussi vaste en octets que la valeur spécifiée par <b>size=</b><i>n</i>. Si vous spécifiez une taille pour le lecteur logique, elle doit être plus petite que la partition étendue.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create partition msr</a></p>
+
+<div class="expand">
+
+<p>Sur les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, crée une <a class="glossaire" role="button" tabindex="0" title="Partition requise sur tout disque GPT (GUID partition table). Les composants système peuvent allouer des portions de la partition MSR en de nouvelles partitions réservées à leur usage. Par exemple, lorsque vous convertissez un disque GPT de base en disque dynamique, le système alloue une portion de la partition MSR afin de l&#x27;utiliser comme partition de métadonnées LDM (Logical Disk Manager). La taille de la partition MSR varie en fonction de la taille du disque GPT. Pour les disques de moins de 16 Go, la taille de la partition MSR est de 32 Mo. Pour les disques de plus de 16 Go, la taille de la partition MSR est de 128 Mo. La partition MSR n&#x27;est pas visible dans Gestion des disques, et vous ne pouvez pas stocker les données de la partition MSR ou les supprimer.">partition MSR (Microsoft Reserved)</a> sur un disque <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a>.</p>
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>Utilisez la commande <b>create partition msr</b> avec précaution. Étant donné que les disques GPT nécessitent un format de partition spécifique, la création de partitions MSR (Microsoft Reserved) peut rendre le disque illisible. Sur les disques GPT qui sont utilisés pour démarrer <noloc>Windows&nbsp;XP&nbsp;64-Bit&nbsp;Edition</noloc>, la partition Système EFI est la première partition du disque, suivie de la partition MSR (Microsoft Reserved). Les disques GPT utilisés uniquement à des fins de stockage des données ne possèdent pas de partition Système EFI, et la partition MSR est la première partition.
+
+
+
+<p><noloc>Windows&nbsp;XP&nbsp;64-Bit&nbsp;Edition</noloc> ne monte pas les partitions MSR (Microsoft Reserved). Vous ne pouvez pas stocker de données sur les partitions MSR et vous ne pouvez pas les supprimer.</p></li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create partition msr</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille de la partition en méga-octets (Mo). La partition est au moins aussi vaste en octets que la valeur spécifiée par <b>size=</b><i>n</i>. Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace libre de la région en cours soit épuisé.</dd>
+
+<dt><b>offset=</b><i>n</i></dt>
+
+<dd>Le décalage d'octet par rapport auquel créer la partition. La partition démarre au décalage d'octet spécifié par <b>offset=</b><i>n</i>. Elle est ajustée aux secteurs, c'est-à-dire que le décalage est arrondi de manière à remplir entièrement la taille de secteur utilisée). Si aucun décalage n'est fourni, la partition se situe sur la première extension de disque suffisamment volumineuse pour l'accueillir.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create partition primary</a></p>
+
+<div class="expand">
+
+<p>Crée une <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez créer sur les disques de base. Une partition principale est une partie de l&#x27;espace disque physique qui fonctionne comme un disque physiquement indépendant. Sur les disques MBR (Master Boot Record) de base, vous pouvez créer jusqu&#x27;à quatre partitions principales ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Sur les disques GPT de base, vous pouvez créer jusqu&#x27;à 128 partitions principales. Les partitions principales sont également appelées volumes.">partition principale</a> sur le <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> actuel. Après avoir créé la partition, le focus se déplace automatiquement sur la nouvelle partition. La partition ne reçoit pas de lettre de lecteur. Vous devez utiliser la commande <b>assign</b> pour affecter une lettre de lecteur à la partition.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create partition primary</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>ID=</b>{<i>octet</i>|<i>GUID</i>}] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille de la partition en méga-octets (Mo). Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace non alloué de la région en cours soit épuisé. La taille est ajustée aux cylindres. La taille est arrondie à la limite de cylindre la plus proche. Par exemple, si vous spécifiez une taille de 500&nbsp;Mo, la partition est arrondie à 504&nbsp;Mo.</dd>
+
+<dt><b>offset=</b><i>n</i></dt>
+
+<dd>Le décalage d'octet par rapport auquel créer la partition. Si aucun décalage n'est fourni, la partition démarre au début du premier espace libre sur le disque.  Pour les disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, le décalage est ajusté aux cylindres. Le décalage est arrondi à la limite de cylindre la plus proche. Par exemple, si vous spécifiez un décalage de 27&nbsp;Mo alors que la taille du cylindre équivaut à 8&nbsp;Mo, le décalage est arrondi à la limite de 24&nbsp;Mo.</dd>
+
+<dt><b>ID=</b>{<i>octet</i>|<i>GUID</i>}</dt>
+
+<dd>Réservé aux fabricants OEM (Original Equipment Manufacturer).
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>La création de partitions avec ce paramètre peut entraîner une panne de votre ordinateur ou l'empêcher de démarrer. À moins d'être vous-même un fabricant OEM ou un informaticien professionnel expérimenté en disques GPT, ne créez pas de partitions sur des disques GPT à l'aide du paramètre <b>ID=</b><i>octet | GUID</i>. À la place, utilisez toujours la commande <b>create partition efi</b> pour créer des partitions système EFI, la commande <b>create partition msr</b> pour créer des partitions réservées Microsoft, et la commande <b>create partition primary</b> (sans le paramètre <b>ID=</b><i>octet | GUID</i>) pour créer des partitions principales sur des disques GPT.</li>
+
+</ul>
+
+<p>Pour les disques MBR, vous pouvez spécifier un octet de type de partition, sous forme hexadécimale, pour la partition. Si aucun octet de type de partition n'est spécifié sur un disque MBR, la commande <b>create partition primary</b> crée une partition de type 0x6. N'importe quel octet de type de partition peut être spécifié avec le paramètre <b>ID=</b><i>octet | GUID</i>. <b>DiskPart</b> ne vérifie pas la validité de l'octet de type de partition, pas plus qu'il n'effectue de contrôle du paramètre ID.</p></dd>
+
+
+
+<dd>Pour les disques GPT, vous pouvez spécifier un GUID de type de partition pour la partition que vous voulez créer&nbsp;: 
+
+<ul>
+
+<li><a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">Partition système EFI</a>&nbsp;: c12a7328-f81f-11d2-ba4b-00a0c93ec93b</li>
+
+<li><a class="glossaire" role="button" tabindex="0" title="Partition requise sur tout disque GPT (GUID partition table). Les composants système peuvent allouer des portions de la partition MSR en de nouvelles partitions réservées à leur usage. Par exemple, lorsque vous convertissez un disque GPT de base en disque dynamique, le système alloue une portion de la partition MSR afin de l&#x27;utiliser comme partition de métadonnées LDM (Logical Disk Manager). La taille de la partition MSR varie en fonction de la taille du disque GPT. Pour les disques de moins de 16 Go, la taille de la partition MSR est de 32 Mo. Pour les disques de plus de 16 Go, la taille de la partition MSR est de 128 Mo. La partition MSR n&#x27;est pas visible dans Gestion des disques, et vous ne pouvez pas stocker les données de la partition MSR ou les supprimer.">Partition réservée Microsoft</a>&nbsp;: e3c9e316-0b5c-4db8-817d-f92df00215ae</li>
+
+<li>Partition MSDATA&nbsp;: ebd0a0a2-b9e5-4433-87c0-68b6b72699c7</li>
+
+<li>Partition LDM Metadata sur un disque dynamique&nbsp;: 5808c8aa-7e8f-42e0-85d2-e1e90434cfb3</li>
+
+<li>Partition LDM Data sur un disque dynamique&nbsp;: af9b60a0-1431-4f62-bc68-3311714a69ad</li>
+
+</ul>
+
+<p>Si aucun GUID de type de partition n'est spécifié, la commande <b>create partition primary</b> crée une partition MSDATA. N'importe quel type de partition peut être spécifié avec le paramètre <b>ID=</b>{<i>octet | GUID</i>}. <b>DiskPart</b> ne vérifie pas la validité du GUID de partition, pas plus qu'il n'effectue de contrôle du paramètre ID.</p>
+
+</dd>
+
+
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create volume raid</a></p>
+
+<div class="expand">
+
+<p>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes dont les données et la parité sont agrégées par bande de façon intermittente sur trois disques physiques ou davantage. La parité est une valeur calculée qui permet de reconstituer des données après une défaillance. Si une partie d&#x27;un disque physique présente une défaillance, Windows restaure les données de la partie endommagée grâce aux données restantes et au contrôle de parité. Vous ne pouvez créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; que sur des disques dynamiques et il n&#x27;est pas possible de créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; étendus ou en miroir.">volume RAID-5</a> sur les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a> spécifiés. Après avoir créé le volume, le focus se déplace automatiquement sur le nouveau volume.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create volume raid</b> [<b>size=</b><i>n</i>] [<b>disk=</b><i>n</i>[,[<i>n</i>,…]] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Espace disque, spécifié en méga-octets (Mo), que le volume occupera sur chaque disque. Si vous ne spécifiez aucune taille, la commande crée le volume RAID-5 le plus vaste possible. Le disque contenant la plus petite quantité d'espace disque disponible contigu détermine la taille du volume RAID-5 et la même quantité d'espace disque est allouée à partir de chaque disque. La quantité effective d'espace disque utilisable dans le volume RAID-5 est inférieure à la quantité combinée d'espace disque car une partie de cet espace est utilisée pour la parité.</dd>
+
+
+
+<dt><b>disk=</b><i>n</i></dt>
+
+<dd>Disques dynamiques sur lesquels vous créez le volume. Une quantité d'espace égale à <b>size=</b><i>n</i> est allouée sur chaque disque.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create volume simple</a></p>
+
+<div class="expand">
+
+<p>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">volume simple</a>. Après avoir créé le volume, le focus se déplace automatiquement sur le nouveau volume.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create volume simple</b> [<b>size=</b><i>n</i>] [<b>disk=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Taille du volume en méga-octets (Mo). Si aucune taille n'est spécifiée, le nouveau volume occupe la totalité de l'espace disque disponible sur le disque.</dd>
+
+<dt><b>disk=</b><i>n</i></dt>
+
+<dd>Disque dynamique sur lequel vous créez le volume. Si aucun disque n'est spécifié, le disque courant est utilisé.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">create volume stripe</a></p>
+
+<div class="expand">
+
+<p>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume qui stocke les données sous la forme d&#x27;agrégats par bande sur deux disques physiques ou davantage. Les données d&#x27;un volume agrégé par bande sont allouées de manière alternative et régulière (par bande) à ces disques. Les volumes agrégés par bande possèdent les meilleures performances de tous les volumes disponibles dans Windows 2000, mais n&#x27;offrent pas la tolérance de pannes. Si un disque d&#x27;un volume agrégé par bande connaît une défaillance, les données de la totalité du volume sont perdues. Vous pouvez créer des volumes agrégés par bande uniquement sur des disques dynamiques. Les volumes agrégés par bande ne peuvent pas être étendus ou mis en miroir.">volume agrégé par bande</a> sur les disques spécifiés. Après avoir créé le volume, le focus se déplace automatiquement sur le nouveau volume.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>create volume stripe</b> [<b>size=</b><i>n</i>] [<b>disk=</b><i>n</i>[,[<i>n</i>,…]] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Espace disque, spécifié en méga-octets (Mo), que le volume occupera sur chaque disque. Si aucune taille n'est spécifiée, le nouveau volume occupe le reste de l'espace disque disponible sur le plus petit disque et une quantité d'espace égale sur les disques suivants.</dd>
+
+<dt><b>disk=</b><i>n</i></dt>
+
+<dd>Disques dynamiques sur lesquels vous créez le volume. Une quantité d'espace égale à <b>size=</b><i>n</i> est allouée sur chaque disque.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete disk</a></p>
+
+<div class="expand">
+
+<p>Supprime un disque dynamique manquant dans la liste des disques.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>delete disk</b> [<b>noerr</b>] [<b>override</b>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+<dt><b>override</b></dt>
+
+<dd>Permet à <b>DiskPart</b> de supprimer tous les volumes simples sur le disque. Si le disque contient la moitié d'un volume en miroir, celle-ci est supprimée. La commande <b>delete disk override</b> échoue si le disque appartient à un volume RAID-5.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete partition</a></p>
+
+<div class="expand">
+
+<p>Sur un disque de base, supprime la <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un disque physique qui se comporte comme s&#x27;il s&#x27;agissait d&#x27;un disque physiquement distinct. Lorsque vous créez une partition, vous devez la formater et lui assigner une lettre de lecteur avant de pouvoir y stocker des données. &lt;p&gt;Sur les disques de base, les partitions sont appelées des volumes de base, qui peuvent être des partitions principales et des lecteurs logiques. Sur les disques dynamiques, les partitions sont appelées des volumes dynamiques qui peuvent être simples, fractionnés, agrégés par bande, en miroir ou RAID-5. &lt;/p&gt;">partition</a> qui a le focus. Vous ne pouvez pas supprimer la <a class="glossaire" role="button" tabindex="0" title="Partition qui contient des fichiers propres au matériel qui sont indispensables au chargement de Windows (par exemple Ntldr, Osloader, Boot.ini, Ntdetect.com). La partition système peut être la même que la partition d&#x27;amorçage, mais pas nécessairement.">partition système</a>, la <a class="glossaire" role="button" tabindex="0" title="Partition qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. La partition d&#x27;amorçage peut être la même que la partition système, mais pas nécessairement.">partition d'amorçage</a> ou n'importe quelle partition qui contient le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> ou fichier de vidage sur incident (vidage de la mémoire) actif.</p>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>Supprimer une partition sur un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a> peut entraîner la suppression de tous les <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">volumes dynamiques</a> hors connexion du disque, supprimant ainsi toutes les données et convertissant le disque en disque de base. Pour supprimer un volume dynamique, utilisez toujours la commande <b>delete volume</b> à la place.</li>
+
+</ul>
+
+
+
+<p>Les partitions peuvent être supprimées sur les disques dynamiques, mais elles ne doivent pas être créées. Par exemple, il est possible de supprimer une partition <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a> non reconnue sur un disque GPT dynamique. La suppression d'une partition de ce type ne transforme pas l'espace disque libre qui en résulte en espace disponible. Cette commande vise notamment à permettre de récupérer l'espace occupé par un disque dynamique hors connexion et corrompu dans une situation d'urgence où la commande <b>clean</b> ne peut pas être utilisée.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>delete partition</b> [<b>noerr</b>] [<b>override</b>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+<dt><b>override</b></dt>
+
+<dd>Permet à <b>DiskPart</b> de supprimer n'importe quelle partition, quel qu'en soit le type. En règle générale, <b>DiskPart</b> vous permet uniquement de supprimer des partitions de données connues.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete volume</a></p>
+
+<div class="expand">
+
+<p>Supprime le volume sélectionné. Vous ne pouvez pas supprimer le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a>, le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a> ou n'importe quel volume contenant le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> actif ou fichier de vidage sur incident (vidage de la mémoire).</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>delete volume</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">detail disk</a></p>
+
+<div class="expand">
+
+<p>Affiche les propriétés du disque sélectionné et les volumes présents sur ce disque.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>detail disk</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">detail volume</a></p>
+
+<div class="expand">
+
+<p>	Affiche les disques sur lesquels le volume courant réside.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>detail volume</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">exit</a></p>
+
+<div class="expand">
+
+<p>Permet de quitter l'interpréteur de commande <b>DiskPart</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>exit</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">extend</a></p>
+
+<div class="expand">
+
+<p>Étend le volume qui a le focus à l'espace non alloué et contigu du même disque. Pour les <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">volumes de base</a>, l'espace non alloué doit se trouver sur le même disque, et doit suivre la partition qui a le focus (être d'un décalage de secteur supérieur). Un volume dynamique simple ou fractionné peut être étendu à n'importe quel espace vide sur n'importe quel <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a>. Cette commande vous permet d'étendre un volume existant à un espace nouvellement créé.</p>
+
+
+
+<p>Si la partition était précédemment formatée à l'aide du <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">système de fichiers NTFS</a>, le système de fichier est automatiquement étendu à la totalité de la nouvelle partition, plus vaste. Il ne se produit aucune perte de données. Si la partition était précédemment formatée avec un système de fichiers différent de NTFS, la commande échoue et aucune modification n'est apportée à la partition.</p>
+
+
+
+<p>Vous ne pouvez pas étendre les partitions système ou d'amorçage actuelles.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>extend</b> [<b>size=</b><i>n</i>] [<b>disk=</b><i>n</i>] [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>size=</b><i>n</i></dt>
+
+<dd>Quantité d'espace, en méga-octets (Mo), à ajouter à la partition actuelle. Si vous ne spécifiez pas de taille, le disque est étendu à l'ensemble de l'espace non alloué contigu.</dd>
+
+<dt><b>disk=</b><i>n</i></dt>
+
+<dd>Disque dynamique sur lequel vous étendez le volume. Une quantité d'espace égale à <b>size=</b><i>n</i> est allouée sur le disque. Si vous ne spécifiez aucun disque, le volume est étendu sur le disque courant.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">help</a></p>
+
+<div class="expand">
+
+<p>Affiche la liste des commandes disponibles.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>help</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">import</a></p>
+
+<div class="expand">
+
+<p>Importe un groupe de disques étrangers dans le groupe de disques de l'ordinateur local. La commande <b>import</b> importe chaque disque qui est dans le même groupe que le disque qui a le focus.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>import</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">list disk</a></p>
+
+<div class="expand">
+
+<p>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur type (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>list disk</b></nobr></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">list partition</a></p>
+
+<div class="expand">
+
+<p>Affiche les <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un disque physique qui se comporte comme s&#x27;il s&#x27;agissait d&#x27;un disque physiquement distinct. Lorsque vous créez une partition, vous devez la formater et lui assigner une lettre de lecteur avant de pouvoir y stocker des données. &lt;p&gt;Sur les disques de base, les partitions sont appelées des volumes de base, qui peuvent être des partitions principales et des lecteurs logiques. Sur les disques dynamiques, les partitions sont appelées des volumes dynamiques qui peuvent être simples, fractionnés, agrégés par bande, en miroir ou RAID-5. &lt;/p&gt;">partitions</a> répertoriées dans la table de partition du disque courant. Sur les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a>, ces partitions peuvent ne pas correspondre aux <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">volumes dynamiques</a> du disque. Cette incohérence s'explique par le fait que les disques dynamiques contiennent des entrées dans la table de partition pour le <a class="glossaire" role="button" tabindex="0" title="Volume contenant les fichiers spécifiques à la plate-forme matérielle qui sont requis pour charger Windows sur des ordinateurs de type x86 dotés d&#x27;un BIOS. Le volume système peut être le même que le volume d&#x27;amorçage (mais pas nécessairement).">volume système</a> ou le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a> (le cas échéant) ainsi qu'une partition qui occupe le reste du disque pour réserver l'espace à l'usage des volumes dynamiques.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>list partition</b></nobr></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">list volume</a></p>
+
+<div class="expand">
+
+<p>Affiche la liste des volumes <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">de base</a> et <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">dynamiques</a> de tous les disques.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>list volume</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">online</a></p>
+
+<div class="expand">
+
+<p>Met en ligne un disque ou un volume hors connexion qui a le focus.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>online</b> [<b>noerr</b>]</p>
+
+
+
+<h2>Paramètre</h2>
+
+<dl>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">rem</a></p>
+
+<div class="expand">
+
+<p>Permet à l'utilisateur d'insérer un commentaire dans un script.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>rem</b></p>
+
+
+
+<h2>Exemples</h2>
+
+<p><code>rem Ces commandes configurent 3 lecteurs.</code></p>
+
+<p><code>create partition primary size=2048</code></p>
+
+<p><code>assign d:</code></p>
+
+<p><code>create partition extended</code></p>
+
+<p><code>create partition primary size=2048</code></p>
+
+<p><code>assign e:</code></p>
+
+<p><code>create partition logical</code></p>
+
+<p><code>assign f:</code></p>
+
+</div>
+
+ 
+
+<p><a class="deplier" href="#">remove</a></p>
+
+<div class="expand">
+
+<p>Supprime une lettre de lecteur ou un point de montage dans le volume qui a le focus. Si le paramètre <b>all</b> est utilisé, toutes les lettres de lecteur et tous les points de montage courants sont supprimés. Si aucune lettre de lecteur ou point de montage n'est spécifié, <b>DiskPart</b> supprime la première lettre de lecteur ou le premier point de montage qu'il rencontre.</p>
+
+
+
+<p>La commande <b>remove</b> peut être utilisée pour changer la lettre de lecteur associée à un lecteur amovible. Vous ne pouvez pas supprimer les lettres de lecteur sur les volumes système, d'amorçage ou d'échange. De plus, vous ne pouvez pas supprimer la lettre de lecteur d'une partition OEM, d'une partition GPT dont le GUID n'est pas reconnu, de toute partition GPT non données spéciale telle que la partition système EFI.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>remove</b> [{<b>letter=</b><i>d</i>|<b>mount=</b><i>chemin</i> [<b>all</b>]}] [<b>noerr</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>letter=</b><i>d</i></dt>
+
+<dd>La lettre de lecteur à supprimer.</dd>
+
+<dt><b>mount=</b><i>chemin</i></dt>
+
+<dd>Le point de montage à supprimer.</dd>
+
+<dt><b>all</b></dt>
+
+<dd>Supprime toutes les lettres de lecteur et tous les points de montage courants.</dd>
+
+<dt><b>noerr</b></dt>
+
+<dd>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">rescan</a></p>
+
+<div class="expand">
+
+<p>Repère les nouveaux disques qui peuvent avoir été ajoutés dans l'ordinateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>rescan</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">retain</a></p>
+
+<div class="expand">
+
+<p>Prépare un volume simple dynamique existant à être utilisé en tant que volume système ou d'amorçage.</p>
+
+<p>Sur un ordinateur <a class="glossaire" role="button" tabindex="0" title="Fait référence aux microprocesseurs qui possèdent ou émulent l&#x27;architecture 32 bits d&#x27;Intel.">x86</a>, crée une entrée de partition dans le <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> du volume simple dynamique qui a le focus. Pour créer une partition MBR, le volume simple dynamique doit démarrer à un décalage ajusté aux cylindres et avoir une taille égale à un nombre entier de cylindres.</p>
+
+
+
+<p>Sur un ordinateur <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, crée une entrée de partition dans le <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID Partition Table)</a> du volume simple dynamique qui a le focus.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>La commande <b>retain</b> est destinée à être utilisée uniquement au cours d'installations sans assistance ou par les OEM (Original Equipment Manufacturers).</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>retain</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">select disk</a></p>
+
+<div class="expand">
+
+<p>Sélectionne le disque spécifié en lui donnant le focus.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>select disk=</b>[<i>n</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>n</i></dt>
+
+<dd>Numéro du disque qui recevra le focus. Si aucun numéro de disque n'est spécifié, la commande <b>select</b> répertorie le disque qui possède actuellement le focus. Vous pouvez afficher les numéros de tous les disques de l'ordinateur à l'aide de la commande <b>list disk</b>.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">select partition</a></p>
+
+<div class="expand">
+
+<p>Sélectionne la partition spécifiée et lui donne le focus. Si aucune partition n'est spécifiée, la commande <b>select</b> répertorie la partition qui possède actuellement le focus. Vous pouvez afficher les numéros de toutes les partitions du disque courant à l'aide de la commande <b>list partition</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>select partition=</b>[{<i>n</i>|<i>d</i>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>n</i></dt>
+
+<dd>Numéro de la partition qui recevra le focus.</dd>
+
+<dt><i>d</i></dt>
+
+<dd>La lettre de lecteur ou le chemin de points de montage de la partition qui recevra le focus.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">select volume</a></p>
+
+<div class="expand">
+
+<p>Sélectionne le volume spécifié en lui donnant le focus. Si aucun volume n'est spécifié, la commande <b>select</b> répertorie le volume qui possède actuellement le focus. Vous pouvez spécifier le volume par numéro, par lettre de lecteur ou par chemin de points de montage. Sur un disque de base, sélectionner un volume donne également le focus à la partition correspondante.  Vous pouvez afficher les numéros de tous les volumes de l'ordinateur à l'aide de la commande <b>list volume</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>select volume=</b>[{<i>n</i>|<i>d</i>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>n</i></dt>
+
+<dd>Numéro du volume qui recevra le focus.</dd>
+
+<dt><i>d</i></dt>
+
+<dd>La lettre de lecteur ou le chemin de points de montage du volume qui recevra le focus.</dd>
+
+</dl>
+
+</div>
+
+
+
+<h2>Scripts DiskPart</h2>
+
+<p><b>DiskPart</b> vous permet de créer des scripts pour automatiser les tâches, comme créer des volumes ou convertir les disques en disques dynamiques. La mise en script de ces tâches est utile si vous déployez <noloc>Windows</noloc> à l'aide du programme d'installation sans assistance ou de Sysprep, qui ne prennent pas en charge la création de volumes autres que le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a>.</p>
+
+
+
+<p>Pour démarrer un script <b>DiskPart</b>, dans l'invite de commande, tapez&nbsp;:</p>
+
+
+
+<p><b>DiskPart /S</b> <i>nomscript.txt</i></p>
+
+
+
+<p>Où <i>nomscript.txt</i> est le nom du fichier de texte qui contient votre script.</p>
+
+
+
+<p>Pour rediriger la sortie du script de <b>DiskPart</b> dans un fichier, tapez&nbsp;:</p>
+
+
+
+<p><b>DiskPart /S</b> <i>nomscript.txt</i> &gt; <i>fichierjournal.txt</i></p>
+
+
+
+<p>Où <i>nomjournal.txt</i> est le nom du fichier de texte de destination de la sortie du script de <b>DiskPart</b>.</p>
+
+
+
+<p>Lorsque <b>DiskPart</b> démarre, la version de <b>DiskPart</b> et le nom de l'ordinateur figurent dans l'invite de commande. Par défaut, si <b>DiskPart</b> rencontre une erreur en essayant d'effectuer une tâche du script, <b>DiskPart</b> arrête le traitement du script et affiche un code d'erreur (sauf si vous spécifiez le paramètre <b>noerr</b>). Sachez toutefois que <b>DiskPart</b> renvoie toujours les erreurs de syntaxe qu'il rencontre, que vous spécifiiez le paramètre <b>noerr</b> ou non. Le paramètre <b>noerr</b> vous permet d'effectuer des tâches utiles comme utiliser un seul script pour supprimer toutes les partitions de tous les disques, quel qu'en soit le nombre.</p>
+
+
+
+<p>Le tableau suivant répertorie les codes d'erreur de <b>DiskPart</b>&nbsp;:</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Erreur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>Aucune erreur ne s'est produite. La totalité du script s'est exécutée sans erreur.</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Une exception fatale s'est produite. Il peut y avoir un problème sérieux.</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>Les paramètres spécifiés pour une commande <b>DiskPart</b> étaient incorrects.</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td><b>DiskPart</b> n'a pas réussi à ouvrir le script ou le fichier de sortie spécifié.</td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>Un des services utilisés par <b>DiskPart</b> a renvoyé une erreur.</td>
+
+</tr>
+
+<tr>
+
+<td>5</td>
+
+<td>Une erreur de syntaxe de commande s'est produite. Le script a échoué car un objet a été sélectionné par erreur ou ne pouvait pas être utilisé avec cette commande.</td>
+
+</tr>
+
+</table>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../diskmgmt/sag_diskconcepts_02a.htm">Vue d&#x27;ensemble de la Gestion des disques</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

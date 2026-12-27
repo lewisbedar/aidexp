@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>System Configuration Concepts</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_system_configuration_concepts"></a>Concepts de configuration du système</h1>
+
+<p>Cette section fournit une vue d'ensemble des tâches initiales de configuration du système que vous devez effectuer pour l'outil d'administration Services de composants une fois que vous avez installé Windows. Pour obtenir des informations détaillées sur la réalisation de chaque tâche, consultez <a href="adconfiguring_9vhv.htm">Tâches de configuration du système</a>.</p>
+
+<p class="indent"><b>Remarque&nbsp;&nbsp;&nbsp;</b>L'outil d'administration Services de composants nécessite l'exécution du service MS DTC (Microsoft Distributed Transaction Coordinator). Si vous tentez de modifier des paramètres à l'aide de l'outil d'administration Services de composants alors que le service DTC est arrêté, ce dernier est redémarré. Si vous obtenez des erreurs lorsque vous tentez d'utiliser l'outil d'administration Services de composants, vérifiez que le service DTC est démarré&nbsp;; si tel n'est pas le cas, redémarrez-le. Pour plus d'informations sur le démarrage et l'arrêt de DTC, consultez <a href="addtctsk_6dib.htm">Démarrage et arrêt de DTC</a>. </p>
+
+<p><b>Paramétrage du contrôle sur l'application système</b></p>
+
+<p>L'application système, située dans le dossier Applications COM+ de l'outil d'administration Services de composants, gère la configuration et le déploiement au sein des Services de composants. Pour protéger l'accès à cette application importante, vous devez définir les personnes autorisées à administrer l'environnement. Cette étape est nécessaire pour apporter toute modification à la configuration des Services de composants, notamment l'installation d'une application ou l'ajout d'un ordinateur.</p>
+
+<p>L'application système utilise la <a href="adsecureconcepts_9j3t.htm">sécurité basée sur les rôles</a> avec des rôles comme Administrateur, Lecteur, Application serveur, N'importe quelle application et Utilisateur approuvé QC. Les membres du rôle Administrateur disposent d'un accès en lecture et en écriture à l'application système. Ils peuvent ajouter, modifier ou supprimer n'importe quel paramètre dans l'outil d'administration Services de composants. Seuls les membres du rôle Administrateur peuvent installer des applications COM+ sur le système. Par défaut, le groupe local Administrateurs constitue le seul membre de ce rôle. Seuls les utilisateurs appartenant à ce groupe peuvent être ajoutés au rôle Administrateur.</p>
+
+<p class="indent"><b><b>Avertissement&nbsp;&nbsp;&nbsp;</b>Vous devez attribuer</b> au moins un utilisateur ou un groupe au rôle Administrateur, sans quoi personne ne pourra administrer les Services de composants. </p>
+
+<p>Les membres du rôle Lecteur disposent d'un accès en lecture seule à l'application système. Ils peuvent afficher les paramètres dans l'outil d'administration Services de composants, mais ils ne peuvent rien modifier, ajouter ou supprimer. Par défaut, Tout le monde appartient à ce rôle, ce qui signifie que n'importe quelle personne ayant accès à l'ordinateur peut afficher les paramètres des Services de composants. </p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Pour des raisons de sécurité, il se peut que vous ne vouliez pas autoriser Tout le monde à afficher les paramètres des Services de composants. Dans ce cas, vous devez supprimer Tout le monde du rôle Lecteur et ajouter uniquement les utilisateurs autorisés à avoir un accès en lecture aux paramètres des Services de composants. Vous devez redémarrer l'ordinateur pour que les modifications soient prises en compte.</p>
+
+<p>Les membres du rôle Application serveur sont autorisés à exécuter des applications serveur COM+, tandis que les membres du rôle N'importe quelle application sont autorisés à exécuter des applications serveur COM+ comme des applications bibliothèque COM+. Par défaut, Tout le monde appartient à chacun des rôles.</p>
+
+<p>Les membres du rôle Utilisateur approuvé QC sont approuvés pour transmettre de la part d'autres utilisateurs des messages pour les composants en file d'attente. Par défaut, aucun membre n'appartient à ce rôle.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Les membres du rôle Utilisateur approuvé QC sont autorisés à spécifier une identité arbitraire, ce qui signifie qu'un membre malveillant a la possibilité d'exécuter un appel aux composants en file d'attente en utilisant des privilèges élevés. Il est par conséquent recommandé de limiter au strict minimum le nombre de ces utilisateurs. Pour plus d'informations sur les questions de sécurité lors de l'utilisation de COM+ Queued Components, consultez <a href="adqc_035f.htm">Administration de Queued Components</a>.</p>
+
+<p>Pour obtenir des instructions sur la configuration de la sécurité d'administration sur l'application système, consultez <a href="adconfiguring_5zsp.htm">Paramétrage de la sécurité d'administration</a>. Pour plus d'informations sur la sécurité, consultez <a href="adsecureconcepts_27eh.htm">Administration de la sécurité de l'application</a> et <a href="adsecuritybestpractices_0spz.htm">Administration de l'informatique de confiance (Trustworthy Computing)</a>.</p>
+
+<p><b>Ordinateurs rendus visibles aux Services de composants</b></p>
+
+<p>Tout ordinateur que vous souhaitez administrer pour les Services de composants doit être ajouté à l'arborescence de la console de l'outil d'administration Services de composants. Vous ne pouvez pas définir la sécurité de votre ordinateur ou y installer des applications, sauf si celui-ci est visible à l'outil d'administration Services de composants. Pour obtenir des instructions sur l'ajout d'ordinateurs aux Services de composants, consultez <a href="adconfiguring_9dbn.htm">Opération pour rendre les ordinateurs visibles aux Services de composants</a>.</p>
+
+<p><b>Configuration de Distributed COM</b></p>
+
+<p>Le protocole réseau DCOM (Distributed COM) traite toutes les communications réseau entre les composants COM qui s'exécutent sur des ordinateurs distincts. Vous devez activer DCOM pour chaque ordinateur comportant des composants COM qui communiquent avec d'autres sur le réseau. Si la désactivation de DCOM n'a aucun effet sur les communications entre les composants d'un même ordinateur, toutes les communications sont en revanche désactivées entre les composants d'ordinateurs distincts. Pour obtenir des instructions sur l'activation des communications entre composants au-delà des limites de l'ordinateur, consultez <a href="adconfiguring_23l9.htm">Activation ou désactivation de Distributed COM</a>. </p>
+<br>
+</body>
+</html>

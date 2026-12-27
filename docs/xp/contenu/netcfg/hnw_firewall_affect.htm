@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Quelles sont les incidences du pare-feu Windows sur l'impression et l'analyse&nbsp;?</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Quelles sont les incidences du pare-feu Windows sur l'impression et l'analyse&nbsp;?</h1>
+
+<p>La plupart des imprimantes continueront de fonctionner de la même façon qu'avant l'installation de <noloc><span class="reuse" id="sp2full">XOX</span></noloc>. Vous pouvez toutefois constater les différences suivantes&nbsp;:</p>
+<ul>
+<li>Votre ordinateur ne recevra pas de notifications de votre imprimante &mdash; par exemple, «&nbsp;impression terminée&nbsp;» ou «&nbsp;l'imprimante n'a plus de papier&nbsp;».</li> 
+<li>Si, sur votre serveur d'impression (l'ordinateur auquel votre imprimante est connectée), le pare-feu Windows est activé et les ports de partage de fichiers et d'imprimantes ne sont pas ouverts, les autres ordinateurs de votre réseau ne peuvent pas utiliser l'imprimante.</li>
+<li>Normalement, les informations d'état concernant une imprimante &mdash; par exemple, «&nbsp;Prêt&nbsp;» ou «&nbsp;Pause&nbsp;» &mdash; apparaissent en regard de chaque icône d'imprimante dans Imprimantes et télécopieurs dans le Panneau de configuration. Si le pare-feu Windows est activé, ces informations s'afficheront après quelques instants.</li>
+</ul>
+<p>Si vous venez d'installer <noloc><span class="reuse" id="sp2full">XOX</span></noloc> et que votre imprimante partagée ne fonctionne plus, ou qu'un ordinateur de votre réseau autre que votre serveur d'impression ne peut pas utiliser l'imprimante, ouvrez le pare-feu Windows dans le Panneau de configuration, puis activez la case à cocher <b>Partage de fichiers et d'imprimantes</b> sous l'onglet <b>Exceptions</b>. Cette étape éliminera la plupart des problèmes de partage d'imprimantes. </p>
+
+<h2>Imprimantes et scanneurs du réseau</h2>
+
+<p>Si, sur votre serveur d'impression, le pare-feu Windows activé et vos ordinateurs utilisent le protocole IPP (Internet printing protocol) pour imprimer, vous devez ouvrir un port spécifique sur votre serveur d'impression pour partager les imprimantes correctement. En règle générale, le port utilisé pour les serveurs d'impression IPP est le port 80.</p>
+
+<p>La recherche d'un scanneur réseau peut échouer si le pare-feu Windows est activé. Demandez des instructions au constructeur du scanneur si celui-ci ne fonctionne pas correctement avec le pare-feu Windows.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+      <noloc><span class="smart" id="winfw">XOX</span></noloc>
+	</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hnw_enable_firewall.htm">Activer ou désactiver le pare-feu Windows</a></li><li><a href="hnw_allow_exceptions.htm">Autorisation d&#x27;un programme à communiquer à travers le pare-feu Windows</a></li><li><a href="hnw_total_lockout_enable.htm">Activer le pare-feu Windows sans exception</a></li><li><a href="hnw_enable_disable_upnp.htm">Activation ou désactivation de l&#x27;infrastructure réseau UPnP</a></li></ul></p>
+
+</body>
+</html>

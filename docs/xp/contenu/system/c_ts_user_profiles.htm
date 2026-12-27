@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Définir le chemin d'accès des profils itinérants Terminal Server</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Définir le chemin d'accès des profils itinérants Terminal Server</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Services Terminal Server\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique si les services Terminal Server utilisent le chemin d'accès au réseau spécifié pour les profils itinérants. </p><p>Vous pouvez utiliser ce paramètre pour indiquer un partage réseau où les profils sont stockés, ce qui permet aux utilisateurs d'accéder au même profil pour les sessions sur tous les serveurs Terminal Server de la même unité d'organisation. Par défaut, les services Terminal Server stockent tous les profils des utilisateurs en local sur le serveur Terminal Server. </p><p>Pour utiliser ce paramètre, entrez le chemin d'accès au partage réseau sous la forme \\Nom_ordinateur\Nom_partage. Ne spécifiez pas un espace réservé pour l'alias de l'utilisateur, car les services Terminal Server l'ajoutent automatiquement lors de l'ouverture de session. Si le partage réseau spécifié n'existe pas, les services Terminal Server affichent un message d'erreur au niveau du serveur et stockent les profils des utilisateurs localement. </p><p>Si vous activez ce paramètre, les services Terminal Server utilisent le chemin d'accès spécifié comme répertoire racine pour tous les profils des utilisateurs. Les profils eux-mêmes sont stockés dans des sous-répertoires nommés pour l'alias de chaque utilisateur. </p><p>Si vous désactivez ce paramètre ou ne le configurez pas, les profils des utilisateurs sont stockés localement sur le serveur, à moins que l'administrateur du serveur ne l'ait autrement spécifié. </p><p>Remarque : les profils itinérants spécifiés avec ce paramètre s'appliquent uniquement aux connexions des services Terminal Server ; un utilisateur peut également avoir un profil itinérant Windows, auquel cas le profil itinérant des services Terminal Server est toujours prioritaire dans une session des services Terminal Server.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

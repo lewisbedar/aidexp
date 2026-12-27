@@ -1,0 +1,280 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Nslookup</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"> </head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<a name="nslookup"></a>
+
+<h1>Nslookup</h1>
+
+<p>
+
+Affiche des informations que vous pouvez utiliser pour diagnostiquer l'infrastructure DNS (Domain Name System). Avant d'utiliser cet outil, vous devez vous familiariser avec le fonctionnement du DNS. L'outil de la ligne de commande Nslookup est disponible uniquement si vous avez installé le protocole&nbsp;TCP/IP.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p>
+
+<nobr><b>nslookup</b> [<b>-</b><i>SousCommande ...</i>] <wbr>[{<i>Ordinateur</i>|<b></b> <wbr>[<b>-</b><i>Serveur</i>]}]</nobr></p>
+
+
+
+
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-</b><i>SousCommande ...</i></dt>
+
+<dd>Spécifie une ou plusieurs sous-commandes <b>nslookup</b> comme options de la ligne de commande. Pour connaître la liste des sous-commandes, consultez la section Rubriques connexes.</dd>
+
+
+
+<dt><i>Ordinateur</i></dt>
+
+<dd>Recherche des informations pour <i>Ordinateur</i> en utilisant le serveur de noms&nbsp;DNS actuel par défaut, si aucun autre serveur n'est spécifié. Pour effectuer une recherche sur un ordinateur qui n'appartient pas au domaine DNS en cours, ajoutez un point au nom.</dd>
+
+
+
+<dt><b>-</b><i>Serveur</i></dt>
+
+<dd>
+
+Spécifie le serveur à utiliser comme serveur de noms DNS. Si vous omettez le paramètre <i>_Serveur</i>, le serveur de noms DNS par défaut est utilisé.</dd>
+
+
+
+<dt>{<b>Aide</b>|<b>?</b>}</dt>
+
+<dd>
+
+Affiche un résumé succinct des sous-commandes <b>nslookup</b>.
+
+</dd>
+
+
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+
+
+<ul>
+
+<li>Si le paramètre <i>Ordinateur</i> est une adresse IP et l'interrogation est pour un type d'enregistrement de ressources&nbsp;A ou&nbsp;PTR, le nom de l'ordinateur est renvoyé. Si le paramètre <i>Ordinateur</i> est un nom et ne comporte pas de point à la fin, le nom de domaine&nbsp;DNS par défaut est ajouté au nom. Ce comportement dépend de l'état des sous-commandes <b>set</b> suivantes&nbsp;: <b>domain</b>, <b>srchlist</b>, <b>defname</b> et <b>search</b>.</li>
+
+<li>Si vous tapez un tiret&nbsp;(-) à la place du paramètre <i>Ordinateur</i>, l'invite de commande passe au mode interactif de <b>nslookup</b>.</li>
+
+<li>La longueur de la ligne de commande doit être inférieure à 256&nbsp;caractères.</li>
+
+<li><b>Nslookup</b> propose deux modes&nbsp;: interactif et non interactif.
+
+<p>Pour rechercher une seule donnée, choisissez le mode non interactif. Comme premier paramètre, tapez le nom ou l'adresse&nbsp;IP de l'ordinateur sur lequel la recherche est effectuée. Comme deuxième paramètre, tapez le nom ou l'adresse&nbsp;IP d'un serveur de noms&nbsp;DNS. Si vous omettez le deuxième paramètre, <b>nslookup</b> utilise le serveur de noms&nbsp;DNS par défaut.</p>
+
+<p>Pour rechercher plusieurs données, choisissez le mode interactif. Tapez un tiret&nbsp;(-) pour le premier paramètre et le nom ou l'adresse&nbsp;IP d'un serveur de noms DNS comme deuxième paramètre. Si vous omettez les deux paramètres, <b>nslookup</b> utilise le serveur de noms&nbsp;DNS par défaut. Vous trouverez ci-dessous des conseils pour travailler en mode interactif.</p>
+
+<ul>
+
+<li> Pour interrompre à tout moment une commande interactive, appuyez sur CTRL+B.</li>
+
+<li> Pour quitter, tapez <b>exit</b>.</li>
+
+<li> Pour traiter une commande intégrée comme un nom d'ordinateur, faites-la précéder d'un caractère d'échappement&nbsp;(\).</li>
+
+<li> Une commande non identifiée est interprétée comme un nom d'ordinateur.</li>
+
+</ul>
+
+
+
+</li>
+
+
+
+<li>En cas d'échec de la demande de recherche, <b>nslookup</b> imprime un message d'erreur. Les messages d'erreur susceptibles d'apparaître sont répertoriés dans le tableau suivant.
+
+<table width="100%">
+
+<tr>
+
+<th>Message d'erreur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Délai dépassé</nobr></code></td>
+
+<td>Le serveur n'a pas répondu à une interrogation après un certain délai et plusieurs essais infructueux. Vous pouvez définir le délai d'expiration avec la sous-commande <b>set timeout</b>. Vous pouvez définir le nombre de nouvelles tentatives après le premier échec avec la sous-commande <b>set retry</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Aucune réponse du serveur</nobr></code></td>
+
+<td>Aucun serveur de noms DNS ne fonctionne sur l'ordinateur serveur.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Pas d'enregistrements</nobr></code></td>
+
+<td>Le serveur de noms DNS ne dispose pas des enregistrements ressources correspondant au mode d'interrogation actuel de l'ordinateur, bien que le nom de l'ordinateur soit valide. Le mode d'interrogation est spécifié par la commande <b>set querytype</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Domaine inexistant</nobr></code></td>
+
+<td>L'ordinateur ou le nom de domaine DNS n'existe pas.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Connexion refusée</nobr></code><p>
+
+- ou -</p>
+
+<p>
+
+<code><nobr>Réseau inaccessible</nobr></code></p></td>
+
+<td>La connexion au serveur de noms DNS ou au serveur finger n'a pas pu être établie. Cette erreur se produit fréquemment avec des demandes <b>ls</b> et <b>finger</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Échec serveur</nobr></code></td>
+
+<td>Le serveur de noms DNS a trouvé une incohérence interne dans sa base de données et n'a pas pu renvoyer une réponse valide.</td>
+
+</tr>
+
+<tr>
+
+<td><code>Refusé</code></td>
+
+<td>Le serveur de noms DNS refuse de répondre à la demande.</td>
+
+</tr>
+
+<tr>
+
+<td><code><nobr>Erreur de format</nobr></code></td>
+
+<td>Le serveur de noms DNS a spécifié que le format du paquet de demandes n'était pas approprié. Cela peut indiquer la présence d'une erreur dans <b>nslookup</b>.</td>
+
+</tr>
+
+</table>
+
+
+
+</li>
+
+
+
+<li>Pour plus d'informations sur la commande <b>nslookup</b> et DNS, <nobr>reportez-vous</nobr> aux ressources suivantes&nbsp;:
+
+
+
+<ul>
+
+    <li><p><a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=363" title="http://www.microsoft.com/" target="_blank" rel="noopener">Site Web des kits de ressources Microsoft Windows</a><span class="printOnly"> (http://www.microsoft.com/)</span></p></li>
+
+    <li>Lee, T., Davies, J. 2000. <i>Microsoft Windows&nbsp;2000 TCP/IP Protocols and Services Technical Reference.</i> Redmond, Washington&nbsp;: Microsoft&nbsp;Press.</li>
+
+    <li>Albitz, P., Loukides, M. et C. Liu. 1998. <i>DNS and BIND. Troisième édition</i>. Sebastopol, Californie&nbsp;: O'Reilly and Associates, Inc.</li>
+
+</ul>
+
+
+
+</li>
+
+
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Chaque option de la ligne de commande se compose d'un tiret&nbsp;(-) suivi du nom de la commande et, dans certains cas, d'un signe égal&nbsp;(=) et d'une valeur. Par&nbsp;exemple, pour sélectionner le mode d'interrogation par défaut du serveur hôte et un délai d'expiration initial de 10&nbsp;secondes, tapez&nbsp;:</p>
+
+<p><b> nslookup -querytype=hinfo -timeout=10</b></p>
+
+
+
+
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p>
+
+<span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="nslookup__subcommands.htm">Sous-commandes nslookup</a></li></ul>
+
+</p>
+
+</body>
+
+</html>
+
+
+
+
+

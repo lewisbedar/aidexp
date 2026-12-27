@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Vue d'ensemble du pont réseau</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Vue d'ensemble du pont réseau</h1>
+
+<p>Le pont réseau permet de connecter des segments de réseau local facilement et pour un coût modique. Un segment de réseau local est une section unique d'un <a class="glossaire" role="button" tabindex="0" title="Type de câblage physique et de protocoles de bas niveau OSI utilisés pour l&#x27;envoi et la réception de paquets ; par exemple, Ethernet, FDDI et Token Ring.">support réseau</a> qui connecte des ordinateurs. Supposons, par exemple, que vous disposiez de trois ordinateurs&nbsp;: l'ordinateur&nbsp;A, l'ordinateur&nbsp;B et l'ordinateur&nbsp;C. L'ordinateur&nbsp;A possède deux cartes réseau Ethernet, tandis que les ordinateurs&nbsp;B et C possèdent chacun une carte réseau Ethernet. Si vous installez un câble Ethernet connectant A à B, vous créez un segment de réseau local. Si vous installez un autre câble Ethernet connectant A à C, vous créez un autre segment de réseau local.
+</p>
+
+<p>Traditionnellement, si vous souhaitez que votre réseau possède plusieurs segments, vous disposez de deux options&nbsp;: le routage ou le pontage. Le routage IP est une solution courante pour la connexion de segments de réseau. Toutefois, pour élaborer un routage IP, vous devez investir dans des <a class="glossaire" role="button" tabindex="0" title="Dans un environnement Windows, matériel qui participe à l&#x27;interopérabilité et à la connectivité des réseaux locaux et des réseaux étendus. Permet aussi de lier des réseaux locaux régis par différentes topologies réseau (telles que Ethernet et Token Ring). Les routeurs font correspondre les en-têtes de paquets à un segment du réseau local et choisissent le meilleur chemin pour le paquet, ce qui optimise les performances du réseau. &lt;p&gt;Dans l&#x27;environnement Macintosh, les routeurs sont indispensables aux communications entre des ordinateurs appartenant à des réseaux physiques distincts. Ils conservent une copie de la configuration des réseaux physiques sur un interréseau Macintosh (réseau) et transfèrent les données reçues d&#x27;un réseau physique vers les autres. Les ordinateurs exécutant la version Serveur de Windows avec l&#x27;intégration réseau AppleTalk peuvent servir de routeurs, et vous pouvez également utiliser d&#x27;autres matériels de routage sur les réseaux avec intégration réseau AppleTalk.&lt;/p&gt;">routeurs</a> matériels ou configurer les ordinateurs situés à la jonction des segments en tant que routeurs. Le routage IP impose des configurations complexes pour l'<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adressage IP</a> de chaque ordinateur de chaque segment de réseau. En outre, chaque segment de réseau doit être configuré en tant que <a class="glossaire" role="button" tabindex="0" title="Subdivision d&#x27;un réseau IP. Chaque sous-réseau possède son propre identificateur de sous-réseau.">sous-réseau</a> distinct. Le routage IP s'adresse aux réseaux étendus susceptibles d'évoluer et placés sous la responsabilité d'une équipe compétente en matière de configuration et de maintenance. Un pont ne nécessite pas de configuration complexe, mais vous devez vous procurer des ponts matériel supplémentaires. Aucune de ces options ne s'adresse à vous si vous possédez un réseau domestique ou de petite entreprise, ne souhaitez pas investir dans du matériel de pontage coûteux et ne disposez pas d'une équipe à même de gérer un réseau à base de routage IP.
+</p>
+
+<p>Avec le pont réseau, vous pouvez connecter des segments de réseau local en sélectionnant les icônes de connexion réseau appropriées et en cliquant sur <b>Connexions de pont</b>. Vous pouvez très facilement activer le pont et lui ajouter des connexions. Le pont réseau gère vos segments de réseau et crée un sous-réseau IP unique pour l'ensemble du réseau. Aucune configuration n'est requise, ni aucune acquisition de matériel supplémentaire, tel que des routeurs ou des ponts. L'adressage IP, l'allocation des adresses et la résolution des noms sont sensiblement simplifiés dans un réseau IP comprenant un sous-réseau unique.
+</p>
+
+<p>Le pont réseau peut créer des connexions entre différents types de supports réseau. Dans un réseau traditionnel, l'utilisation de différents types de supports impose la présence d'un sous-réseau distinct pour chaque type de support et le recours à la transmission des <a class="glossaire" role="button" tabindex="0" title="Unité de transmission de la couche réseau du modèle OSI (Open Systems Interconnection) qui est constituée d&#x27;informations binaires représentant des données et d&#x27;un en-tête contenant un numéro d&#x27;identification, les adresses source et destination, ainsi que des données de contrôle d&#x27;erreur.">paquets</a> pour assurer la communication entre deux sous-réseaux. La transmission des paquets est nécessaire car les différents types de supports utilisent différents <a class="glossaire" role="button" tabindex="0" title="Ensemble de règles et de conventions relatives à l&#x27;envoi d&#x27;informations sur un réseau. Ces règles régissent le contenu, le format, la synchronisation, la mise en séquence et le contrôle des erreurs des messages échangés entre les périphériques du réseau.">protocoles</a>. Le pont réseau automatise la configuration requise pour le transfert des informations d'un type de support à un autre.
+</p>
+
+<p>Un unique pont peut exister sur un ordinateur <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc>, mais vous pouvez l'utiliser pour relier autant de connexions réseau que l'ordinateur est en mesure de gérer physiquement. Pour plus d'informations sur la création d'un pont réseau, consultez <a id="specLoc" href="hnw_bridge_install.htm">Relier les connexions</a>.
+</p>
+
+<h3>Algorithme de l'arbre maximal (STA)</h3>
+
+<p>Le pont réseau utilise l'algorithme de l'arbre maximal (STA) de l'IEEE pour établir une topologie de transmission exempte de boucle. En cas de chemins multiples dans un réseau comportant des ponts, des boucles peuvent se former et les règles de transmission élémentaires d'un pont peuvent créer une saturation de transmissions, en ce sens que la même trame est relayée indéfiniment entre un pont et un autre. L'algorithme de l'arbre maximal (STA) fournit un mécanisme automatisé qui, si les conditions l'imposent, désactive la transmission par pont sur tel ou tel port afin que la topologie de transmission soit exempte de boucle. Vous n'avez pas besoin de configurer le pont réseau pour l'algorithme de l'arbre maximal.
+</p>
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hnw_bridge_install.htm">Relier les connexions</a></li><li><a href="hnw_bridge_add.htm">Ajouter une connexion au pont réseau</a></li><li><a href="hnw_bridge_enable.htm">Activer ou désactiver le pont réseau</a></li><li><a href="hnw_bridge_delete.htm">Supprimer le pont réseau</a></li><li><a href="../network/hnw_mixed_network_environ.htm">Utilisation d&#x27;un environnement réseau mixte</a></li><li><a href="../network/hnw_private_public_interface.htm">Connexions réseau publiques et privées</a></li></ul></p>
+
+</body>
+</html>

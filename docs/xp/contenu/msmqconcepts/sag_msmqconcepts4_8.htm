@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Administration des messages pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H2_758337050"></a>Administration des messages pour Message Queuing</h1>
+
+<p>Cette section montre comment administrer les messages pour Message Queuing, y compris comment afficher et purger les messages, définir la durée de vie par défaut et afficher ou définir les propriétés d'un message.</p>
+
+<p>Vous pouvez utiliser le <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composant logiciel enfichable</a> Gestion de l'ordinateur ou le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory pour administrer les messages. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_1.htm">Vue d'ensemble de l'administration pour Message Queuing</a>.</p>
+
+<p>Pour plus d'informations sur la surveillance des messages transactionnels, consultez <a id="specLoc" href="sag_msmqconcepts4_4.htm#wr_monitoringmsmqtransactions">Analyse des messages transactionnels</a>.</p>
+
+<h2><a name="wr_viewingmessage">Lecture des messages</a></h2>
+
+<p>Un corps de message peut contenir des informations sous forme de texte ou sous forme binaire. Si le corps du message contient des informations textuelles, ces informations s'affichent. Si le corps du message contient des informations binaires, les données hexadécimales s'affichent avec la traduction sous forme de texte. Vous pouvez afficher les corps de message dans la boîte de dialogue <b>Corps</b> qui s'applique au message. </p>
+
+<p>Pour récupérer les messages d'une file d'attente, vous devez disposer de l'<a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisation</a> Réception de Messages pour la file d'attente. Il n'est pas suffisant de disposer de l'autorisation de lecture sur la file d'attente. Pour plus d'informations sur la définition d'autorisations pour les files d'attente, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_settingpermissionsforaqueue">Définition d'autorisations pour les objets File d'attente</a>.</p>
+
+<h2><a name="wr_messagelookup"></a>Consultation des messages</h2>
+
+<p>Vous pouvez écrire des applications pour lire ou récupérer des messages spécifiques sans avoir à naviguer dans la file d'attente pour trouver le message voulu. Cette fonctionnalité repose sur un identificateur de consultation 64 bits qui est assigné à chaque message lors de son placement dans la file d'attente de destination. L'identificateur de consultation d'un message est unique dans la file d'attente, toujours supérieur à l'identificateur de consultation du message précédent et inférieur à l'identificateur de consultation du message suivant.</p>
+
+<p>Les messages envoyés par les applications et les messages envoyés par Message Queuing possèdent un identificateur de consultation. Le gestionnaire de la file d'attente locale génère l'identificateur de consultation et définit les propriétés de l'identificateur de consultation du message (<b>PROPID_M_LOOKUPID</b> et <b>MSMQMessage.LookupId</b>) dès qu'il place un message dans une file d'attente. Message Queuing génère un identificateur de consultation pour les messages placés dans des files d'attente générées par un utilisateur ou une application, comme les files d'attente de destination, d'administration, de réponse, de rapport ainsi que pour les copies des messages placées dans les journaux générés par le système, les files d'attente de lettres mortes et les files d'attente de connexion. Si un message est envoyé vers plusieurs files d'attente de destination, ou si une copie d'un message est stockée dans un journal d'ordinateur ou de file d'attente, chaque copie du message recevra son propre identificateur de consultation au moment d'être placée dans sa file d'attente.</p>
+
+<p>Message Queuing possède une fonction API et les méthodes de l'objet <b>MSMQQueue</b> qui permettent aux applications d'effectuer les tâches suivantes par programmation, sans recourir aux curseurs&nbsp;: <ul> 
+<li>Lire le premier message de la file d'attente.</li>
+<li>Lire le message précédent le message spécifié par l'identificateur de consultation fourni.</li>
+<li>Lire le message spécifié par l'identificateur de consultation fourni.</li>
+<li>Lire le message immédiatement après le message spécifié par l'identificateur de consultation fourni.</li>
+<li>Lire le dernier message de la file d'attente.</li>
+<li>Récupérer le premier message de la file d'attente.</li>
+<li>Récupérer le message précédent le message spécifié par l'identificateur de consultation fourni.</li>
+<li>Récupérer le message spécifié par l'identificateur de consultation fourni.</li>
+<li>Récupérer le message immédiatement après le message spécifié par l'identificateur de consultation fourni. 
+<li>Récupérer le dernier message de la file d'attente.</li>
+</ul>
+
+<p>Lorsque des appels de la fonction API sont faits pour lire ou récupérer des messages, les messages peuvent être traités de manière asynchrone, synchrone ou au sein d'une transaction. Toutefois, les appels de la méthode traitent les messages de manière synchrone.</p>
+
+<p>Une application réceptrice peut utiliser l'identificateur de consultation d'un message pour aller directement à ce message, puis continuer à naviguer dans la file d'attente à partir du message vers le début ou la fin de la file d'attente. Les identificateurs de consultation sont différents des curseurs à cet égard. Avec les curseurs, l'application doit commencer au début de la file d'attente et naviguer vers la fin de la file.</p>
+
+<h2><a name="H2_52615240"></a>Purge des messages</h2>
+<p>Vous pouvez purger tous les messages d'une file d'attente, à l'exception des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui n&#x27;est pas publiée dans Active Directory et qui n&#x27;est accessible qu&#x27;aux applications qui peuvent accéder au nom de format complet du nom de la file d&#x27;attente.">files d'attente privées</a> et système. Vous ne pouvez pas purger les messages individuels dans une file d'attente.</p>
+
+<p>Pour plus d'informations sur la purge de tous les messages d'une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_mes_delete_queue_message.htm">Purger tous les messages d'une file d'attente</a>.</p>
+
+<h2><a name="wr_messageproperties">Modification des propriétés du message</a></h2>
+
+<p>Vous pouvez définir la durée de vie par défaut des messages sur le réseau, appelée également délai pour atteindre la file d'attente (TTRQ). Les messages expirent lorsque la valeur TTRQ est atteinte. Pour plus d'informations sur la définition de la durée de vie des messages sur votre réseau, consultez&nbsp;<a id="specLoc" href="msmq_mes_set_message_timeout.htm">Définir la durée de vie par défaut des messages</a>.</p>
+
+<p>Vous pouvez afficher différentes propriétés pour les messages. Pour plus d'informations sur l'affichage des propriétés d'un message, consultez&nbsp;<a id="specLoc" href="msmq_mes_view_props.htm">Afficher les propriétés du message</a>.</p>
+
+<p>Vous pouvez également sélectionner les colonnes de propriétés pour un message qui s'affichent par défaut dans le <a class="glossaire" role="button" tabindex="0" title="Volet de la console MMC (Microsoft Management Console) qui affiche les détails relatifs à l&#x27;élément sélectionné dans l&#x27;arborescence de la console. Les détails peuvent être constitués d&#x27;une liste d&#x27;éléments ou il peut s&#x27;agir d&#x27;événements, de services ou de propriétés d&#x27;administration sur lesquels agit un composant logiciel enfichable.">volet Détails</a> (en règle générale le volet droit) du composant logiciel enfichable et leur ordre. Pour plus d'informations sur la modification des propriétés du message qui s'affichent, consultez&nbsp;<a id="specLoc" href="msmq_mes_change_columns.htm">Modifier les colonnes de propriétés du message affichées</a>.</p>
+
+<h2><a name="wr_Trackingmessages">Suivi des messages</a></h2>
+
+<p>Vous pouvez suivre le passage des messages entre un ordinateur source et une file d'attente cible en envoyant des messages de test, et vous pouvez suivre la route prise au sein du réseau par les messages de test ou par tous les messages envoyés à partir de l'ordinateur source vers les files d'attente de test d'ordinateurs distants en activant la fonctionnalité de suivi du routage.</p>
+
+<h3><a name="wr_sendingatestmessage">Envoi d'un message de test</a></h3>
+
+<p>Vous pouvez envoyer un message de test à partir d'un client indépendant ou d'un serveur Message Queuing à une file d'attente de test sur n'importe quel autre client indépendant ou serveur Message Queuing situé dans la même forêt <noloc>Windows</noloc>. Pour ce faire, vous devez créer une file d'attente de test ou changer l'ID de type d'une file d'attente existante, afin de pouvoir envoyer des messages de test à la file d'attente de test sur l'ordinateur de destination. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_7.htm#wr_sendingatestmessageq">Envoi d'un message de test à une file d'attente</a>.</p>
+
+<p>Les messages de rapport, qui suivent les routes des messages au sein de votre réseau, sont toujours envoyés à la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente contenant les messages des rapports sur l&#x27;ordinateur source. Les files d&#x27;attente de rapports peuvent être utilisés lors de l&#x27;envoi de messages tests et de recherche de routes de messages.">file d'attente de rapports</a> spécifiée par l'ordinateur source des messages de test, si le suivi des messages est activé sur l'ordinateur source.</p>
+<p>Pour plus d'informations sur l'envoi d'un message de test, consultez <a id="specLoc" href="msmq_mes_send_test_message.htm">Envoyer des messages de test</a>.</p>
+
+<h3><a name="wr_messageroutetracking">Suivi du routage de messages</a></h3>
+
+<p>Vous pouvez utiliser la fonctionnalité de suivi du routage de messages pour suivre la route que prennent les messages sur votre réseau. Lorsque toutes les conditions du suivi du routage sont remplies, un message de rapport est envoyé à la file d'attente de rapports pour l'ordinateur source lorsque le message quitte l'ordinateur source, lorsqu'il arrive à l'ordinateur de destination, et dès que le message arrive ou quitte un serveur Message Queuing avec routage activé en cours de route.</p>
+
+<p>L'utilisation du suivi du routage des messages suppose deux pré-requis. Vous devez tout d'abord activer le suivi de routage des messages et créer ou spécifier une file d'attente de rapports pour l'ordinateur source. Deuxièmement, l'indicateur de suivi de routage (propriété) dans le message doit être défini par programmation par l'application émettrice. En outre, seuls les messages envoyés à un ordinateur distant sont suivis. Les messages envoyés par transport HTTP/HTTPS et les messages envoyés vers plusieurs destinations par multidiffusion IP, listes de distribution ou noms de formats multi-éléments ne peuvent être suivis dans la version actuelle de Message Queuing.</p>
+
+<p>Pour plus d'informations sur l'activation du suivi du routage de messages, consultez&nbsp;<a id="specLoc" href="msmq_mes_enable_message_tracking.htm">Activer le suivi du routage de messages</a>. Pour plus d'informations sur le kit de développement de logiciel Message Queuing (pour définir des propriétés à l'aide d'un programme), consultez le&nbsp;<a id="specLoc" href="sag_msmqconcepts_other_info.htm#wr_msmqsdk"><noloc>Kit de développement de plate-forme <noloc>Microsoft</noloc></a>.</p>
+
+<p>Seule une file d'attente peut être spécifiée dans l'en-tête d'un message en tant que file d'attente de rapports de ce message. Si un message dont le routage fait l'objet d'un suivi et qui possède une file d'attente de rapports spécifiée dans son en-tête transite par un serveur Message Queuing avec routage activé et suivi de routage des messages activé, Message Queuing envoie un message de rapport de conflit à la file d'attente de rapports pour ce serveur lorsque le message le quitte.</p>
+
+<p>Par exemple, prenons trois ordinateurs appelés A, B et C, le suivi du routage des messages étant activé sur l'ordinateur A. Dans cet exemple, l'application Message Queuing sur l'ordinateur A envoie un message à l'ordinateur C via le serveur de routage de sortie B. Si la file d'attente de rapports de l'ordinateur A est appelée FA, un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, message qui contient des informations d&#x27;état et qui est envoyé à des files d&#x27;attente de rapports sur l&#x27;ordinateur source. Il s&#x27;agit, par exemple, de messages d&#x27;essai et de messages de suivi de route.">message de rapport</a> est envoyé à FA lorsque&nbsp;les événements suivants se produisent&nbsp;:</p>
+<ul><a name="UL_758347911"></a>
+<li>Le message quitte l'ordinateur A.</li>
+<li>Le message arrive au serveur de routage de sortie B.</li>
+<li>Le message quitte le serveur de routage de sortie B.</li>
+<li>Le message arrive sur l'ordinateur C.</li>
+</ul>
+<p>Si le serveur de routage de sortie B est également configuré avec le suivi du routage des messages activé, les messages de rapport étant envoyés à la file d'attente FB, cette file d'attente reçoit un message de conflit lorsque le message quitte le serveur de routage de sortie B. Cependant, la file d'attente source d'origine FA continue à recevoir les messages de suivi normaux.</p>
+
+<p>Prenons un deuxième exemple où l'ordinateur A n'a pas le suivi de routage des messages activé, mais où le suivi du routage est activé sur les ordinateurs B et C. Dans ce cas, le message commence à rapporter ses déplacements lorsqu'il quitte le serveur de routage de sortie B. Un total de deux messages de rapport sont envoyés à la file d'attente FB (lorsqu'il quitte l'ordinateur B et lorsqu'il arrive à l'ordinateur C), mais aucun message de rapport de conflit n'est envoyé.</p>
+
+<p>Dans un troisième exemple, ni l'ordinateur A ni l'ordinateur B n'a le suivi du routage des messages activé, mais le suivi du routage est activé sur l'ordinateur C. Dans ce cas, aucun message de rapport n'est envoyé avant que le message n'atteigne l'ordinateur de destination, mais un message de rapport est envoyé à la file d'attente FC lorsque le message arrive à sa destination. Aucun message de rapport de conflit n'est envoyé.</p>
+
+<p>Les messages de rapport sont composés d'une étiquette et d'un corps. L'étiquette a le format suivant&nbsp;:</p>
+
+<p class="indent"><code><i>gggg:dddd:hh</i> envoyé de &lt;<i>ordinateur</i>&gt; vers &lt;<i>adresse</i>&gt; à &lt;<i>heure</i>&gt;<br> <i>gggg:dddd:hh</i> reçu par &lt;<i>ordinateur</i>&gt; vers &lt;<i>adresse</i>&gt; à &lt;<i>heure</i>&gt;</code></p>
+
+<p>où <i>gggg</i> sont les quatre premiers chiffres hexadécimaux de l'identificateur global unique (GUID) de la file d'attente source, <i>dddd</i> est l'identificateur du message interne et <i>hh</i> est le nombre de tronçons.</p>
+
+<p>L'identificateur du message interne est le numéro de séquence du message, qui fait partie de l'identificateur du message. L'identificateur de message n'est pas utilisé dans son intégralité car il est trop volumineux pour être facilement lisible. (Il s'agit d'un GUID source de 16 octets et d'un numéro de séquence de 4 octets.)</p>
+
+<p>Lorsque des messages de rapport de conflit sont envoyés, les étiquettes contiennent la chaîne «&nbsp;Conflit de message de rapport&nbsp;».</p>
+
+<p>Le corps d'un message de rapport standard contient l'identificateur du message, la file d'attente cible, la destination du saut suivant (le cas échéant) et le nombre de sauts au format XML. Par exemple, le corps du message de rapport envoyé à la file FA lorsque le message quitte le serveur de routage de sortie dans le premier exemple aura la forme suivante&nbsp;:<p>
+
+<p class="indent"><code>&lt;MESSAGE ID&gt;<i>ID_message</i>&lt;/MESSAGE ID&gt;<br> &lt;TARGET QUEUE&gt;<i>nom_de_format_de_la_file_d'attente_cible_sur_l'ordinateur_C</i>&lt;/TARGET QUEUE&gt;<br> &lt;NEXT HOP&gt;<i>adresse_IP_de_l'ordinateur_C</i>&lt;/NEXT HOP&gt;<br> &lt;HOP COUNT&gt;1&lt;/HOP COUNT&gt;</code></p>
+
+<p>Le corps d'un message de rapport de conflit possède une ligne supplémentaire indiquant la file d'attente source d'origine. Par exemple, le corps du message «&nbsp;Conflit de message de rapport&nbsp;» envoyé à la file FB lorsque le message de rapport précédemment décrit est envoyé à la file FA dans le premier exemple, a la forme suivante&nbsp;:</p>
+
+<p class="indent"><code>&lt;ORIGINAL QUEUE&gt;<i>nom_de_format_de_FA</i>&lt;/ORIGINAL QUEUE&gt;<br> &lt;MESSAGE ID&gt;<i>ID_message</i>&lt;/MESSAGE ID&gt;<br> &lt;TARGET QUEUE&gt;<i>nom_de_format_de_la_file_d'attente_cible_sur_l'ordinateur_C</i>&lt;/TARGET QUEUE&gt;<br> &lt;NEXT HOP&gt;<i>adresse_IP_de_l'ordinateur_C</i>&lt;/NEXT HOP&gt;</code></p>
+
+<h2><a name="wr_messagebackupandrestoreutility">Sauvegarde et restauration de messages</a></h2>
+
+<p>Vous pouvez utiliser l'utilitaire de ligne de commande de sauvegarde et de restauration, Mqbkup, fourni avec Message Queuing pour protéger les fichiers de stockage, les fichiers journaux, les fichiers journaux des transactions et les paramètres du Registre contre une panne de l'ordinateur. Vous devez créer un dossier à utiliser pour la sauvegarde avec d'utiliser cet utilitaire. Vous exécutez l'utilitaire à partir d'une ligne de commande en tapant <b>mqbkup</b>.</p>
+
+<p>La syntaxe de l'utilitaire est&nbsp;:</p>
+
+<p><b>mqbkup {-b</b><i>chemindudossier</i><b> | -r</b><i>chemindudossier</i><b> | -?}</b></p>
+
+<p>où&nbsp;:</p>
+
+<p><b>-b</b><i>chemindudossier</i> sauvegarde les fichiers dans le dossier spécifié,</p>
+<p><b>-r</b><i>chemindudossier</i> restaure les fichiers à partir du dossier spécifié,</p>
+<p><b>-?</b> affiche l'aide pour l'utilitaire.</p>
+
+<p>Avant de restaurer les messages, vous devez fermer le Panneau de configuration et toutes les applications Message Queuing.</p>
+
+<p>Les informations de certificat et de clé de cryptage ne sont pas sauvegardées à l'aide de cet utilitaire.</p>
+
+<p>Après une opération de restauration, vous devez enregistrer un nouveau certificat d'utilisateur. Pour plus d'informations sur l'enregistrement d'un certificat, consultez&nbsp;<a id="specLoc" href="msmq_sec_register_certificate.htm">Enregistrer des certificats pour Message Queuing</a>.</p>
+
+<p>Cet utilitaire arrête et redémarre le service Message Queuing.</p>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Cryptage et décryptage des données</title>
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="H1_30806250"></a>Cryptage et décryptage des données</h1>
+
+<p>
+
+Le système de fichiers de cryptage (EFS, Encrypting File System) vous permet de stocker les données en sécurité. L&rsquo;EFS se charge de crypter les données des fichiers et dossiers NTFS sélectionnés.
+
+</p> 
+
+<p>
+
+Comme l&rsquo;EFS est intégré au système de fichiers, il est facile à gérer, difficile à attaquer et transparent à l&rsquo;utilisateur. Ceci s&rsquo;avère particulièrement utile pour mettre des données en sécurité lorsqu&rsquo;elles se trouvent sur des ordinateurs susceptibles d&rsquo;être volés, comme des ordinateurs mobiles.
+
+</p>
+
+<p>
+
+Les fichiers et les dossiers des volumes FAT ne peuvent pas être cryptés ou décryptés. L'EFS permet également d&rsquo;assurer la sécurité des données sur des ordinateurs locaux. Dans ce cas, il ne prend pas en charge la transmission sécurisée des fichiers sur un réseau. D'autres technologies, telles que IPSec (Internet Protocol security), peuvent être utilisées en association avec l'EFS pour fournir une solution. Pour plus d'informations, consultez <a id="specLoc" href="../ipsecconcepts/sag_ipsectopnode.htm">Internet Protocol Security (IPSec)</a>.
+
+</p>
+
+
+
+<h2><a name="H2_30806933"></a>Utilisation des clés de cryptage</h2>
+
+<p>
+
+Une fois qu&rsquo;un utilisateur a demandé le cryptage d'un fichier, le cryptage et le décryptage sont complètement transparents pour lui. Il n&rsquo;a pas besoin de comprendre ce processus. Cependant, les administrateurs trouveront ci-dessous une explication utile sur la façon dont fonctionnent le cryptage et le décryptage.
+
+</p>
+
+<p>
+
+Le <i>cryptage</i> de fichiers fonctionne de la manière suivante&nbsp;:
+
+<ul>
+
+<li>Chaque fichier a une <i>clé de cryptage de fichier</i> unique, qui sera utilisée pour décrypter les données qu&rsquo;il contient.</li>
+
+<li>Cette clé est elle-même cryptée, c&rsquo;est-à-dire protégée par la <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> de l&rsquo;utilisateur correspondant au certificat EFS de l&rsquo;utilisateur.</li>
+
+<li>Elle est également protégée par la clé publique de chaque utilisateur EFS supplémentaire autorisé à décrypter le fichier et chaque <a class="glossaire" role="button" tabindex="0" title="Personne qui reçoit un certificat de clé publique en vue de récupérer des données utilisateur cryptées avec EPS (Encrypting File System).">agent de récupération</a>. </li>
+
+</ul>
+
+</p>
+
+
+
+<p>Pour savoir comment crypter un fichier ou dossier, consultez <a id="specLoc" href="encrypt_to_encrypt_file.htm">Pour crypter un fichier ou un dossier</a>.</p>
+
+
+
+<p>La clé privée et le certificat EFS utilisés peuvent être émis par différentes sources, notamment par des certificats générés automatiquement, des certificats créés par des Autorités de certification Microsoft ou d'autres Autorités de certification. Pour plus d'informations sur les certificats de sociétés tierces et sur l'EFS, consultez l'article Q273856, «&nbsp;Third-Party Certificate Authority Support for Encrypting File System&nbsp;» (Prise en charge d'une Autorité de certification de tierce partie dans le système de fichiers de cryptage), dans la <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=300" title="http://www.microsoft.com/" target="_blank" rel="noopener">Base de connaissances Microsoft</a><span class="printOnly">(http://www.microsoft.com/)</span> (en anglais).</p>
+
+
+
+<p>
+
+Le <i>décryptage</i> de fichiers fonctionne de la manière suivante&nbsp;:
+
+<ul>
+
+<li>Pour qu&rsquo;un fichier puisse être décrypté, il faut commencer par décrypter sa clé de cryptage. Elle est décryptée lorsque l&rsquo;utilisateur a une <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> correspondant à la clé publique.</li>
+
+<li>L&rsquo;utilisateur initial n&rsquo;est pas nécessairement la seule personne pouvant décrypter la clé de cryptage du fichier. D'autres utilisateurs ou agents de récupération désignés peuvent également le faire, avec leur propre clé privée.</li>
+
+</ul>
+
+</p>
+
+<p>Pour savoir comment décrypter un fichier ou dossier, consultez <a id="specLoc" href="encrypt_to_decrypt_file.htm">Pour décrypter un fichier ou un dossier</a>.</p>
+
+
+
+<p>
+
+Les clés privées sont stockées de façon sécurisée dans un magasin spécial protégé et non dans le Gestionnaire de comptes de sécurité (SAM, Security Accounts Manager) ni dans un répertoire séparé.
+
+</p>
+
+
+
+<h2><a name="H2_30808802"></a>Stockage de fichiers cryptés sur des serveurs distants</h2>
+
+
+
+<p>
+
+Si des utilisateurs de votre environnement <noloc>Windows&nbsp;XP</noloc> souhaitent stocker des fichiers cryptés sur des serveurs distants, il est utile de connaître les éléments suivants&nbsp;:
+
+
+
+<ul>
+
+<li><noloc>Windows&nbsp;XP</noloc> prend en charge le stockage de fichiers cryptés sur des serveurs distants. </li>
+
+
+
+<li>Les utilisateurs ne peuvent utiliser l'EFS à distance que si les deux ordinateurs sont membres de la même forêt <noloc>Windows&nbsp;XP</noloc>.</li>
+
+
+
+<li>Les données ne sont pas cryptées lorsqu&rsquo;elles sont en transit sur le réseau&nbsp;; elles ne le sont que lorsqu&rsquo;elles sont stockées sur disque. Cela n'est pas le cas si la configuration de votre système comprend IPSec (Internet Protocol security) ou <a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;application associé à HTTP 1.1 qui pemet aux clients de publier et de gérer des ressources de manière transparente sur le World Wide Web.">Web Distributed Authoring and Versioning (WebDAV)</a>. IPSec crypte les données lors de leur transport sur un réseau TCP/IP. Si le fichier est crypté avant d'être copié ou déplacé vers un dossier WebDAV sur un serveur, il demeure crypté pendant la transmission et la durée de son stockage sur le serveur.</li> 
+
+
+
+<li>Les fichiers cryptés ne sont pas accessibles à partir de clients Macintosh.</li>
+
+
+
+<li>Le stockage de clés privées et de certificats EFS sur des cartes à mémoire n'est actuellement pas pris en charge.</li>
+
+
+
+<li>La protection renforcée des clés privées EFS n'est actuellement pas prise en charge.</li>
+
+
+
+</ul>
+
+
+
+</p>
+
+
+
+<p>
+
+Avant que des utilisateurs puissent crypter des fichiers résidant sur un serveur distant, un administrateur doit désigner ce serveur comme étant <i>approuvé pour la délégation</i>. Ainsi, tous les utilisateurs ayant des fichiers sur ce serveur pourront les crypter. Pour plus d'informations, consultez <a id="specLoc" href="sag_seprocsefsremote.htm">Activer un serveur distant pour le cryptage de fichiers</a> et <a id="specLoc" href="encrypt_to_encrypt_remotefile.htm">Pour crypter un fichier ou un dossier sur un ordinateur distant</a>.
+
+</p>
+
+</body>
+
+</html>
+

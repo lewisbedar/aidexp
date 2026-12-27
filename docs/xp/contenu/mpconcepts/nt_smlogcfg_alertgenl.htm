@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+					  
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir les compteurs et les seuils d'une alerte</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="procLabel">Pour définir les compteurs et les seuils d'une alerte</p>
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>, puis cliquez sur <b>Alertes</b>.</li>
+
+<li>Dans le volet d'informations, double-cliquez sur l'alerte.</li>
+
+<li>Dans la zone <b>Commentaire</b>, tapez un commentaire pour décrire l'alerte de manière appropriée.</li>
+
+<li>Cliquez sur <b>Ajouter</b>.</li>
+
+<li>Pour chaque compteur ou groupe de compteurs à ajouter au journal, exécutez la procédure ci-dessous&nbsp;:
+
+
+
+<ol><li>Pour analyser les compteurs à partir de l'ordinateur sur lequel sera exécuté le service Journaux et alertes de l'Analyseur de performances, cliquez sur <b>Utiliser les compteurs locaux de l'ordinateur</b>.
+
+<p>Ou, pour analyser les compteurs à partir d'un ordinateur spécifique, quel que soit celui sur lequel sera exécuté le service, cliquez sur <b>Choisir les compteurs sur</b> et tapez dans la zone de texte le <a class="glossaire" role="button" tabindex="0" title="Nom complet d&#x27;une ressource sur un réseau. Ce nom est conforme à la syntaxe &lt;i&gt;\\nomserveur\nompartage&lt;/i&gt;, où &lt;i&gt;nomserveur&lt;/i&gt; est le nom du serveur et &lt;i&gt;nompartage&lt;/i&gt; est le nom de la ressource partagée. Les noms UNC des répertoires ou des fichiers peuvent également inclure le chemin du répertoire sous le nom de partage, avec la syntaxe suivante : &lt;br&gt;&lt;/br&gt;\\servername\sharename\répertoire\nomfichier">Universal Naming Convention (UNC) name</a> (par exemple,  \\<i>MonServeurConnexion</i>) de l'ordinateur à analyser.</p></li>
+
+<li>Ou, pour analyser les compteurs à partir d'un ordinateur spécifique, quel que soit celui sur lequel sera exécuté le service, cliquez sur <b>Choisir les compteurs sur</b> et tapez dans la zone de texte le <a class="glossaire" role="button" tabindex="0" title="Nom complet d&#x27;une ressource sur un réseau. Ce nom est conforme à la syntaxe &lt;i&gt;\\nomserveur\nompartage&lt;/i&gt;, où &lt;i&gt;nomserveur&lt;/i&gt; est le nom du serveur et &lt;i&gt;nompartage&lt;/i&gt; est le nom de la ressource partagée. Les noms UNC des répertoires ou des fichiers peuvent également inclure le chemin du répertoire sous le nom de partage, avec la syntaxe suivante : &lt;br&gt;&lt;/br&gt;\\servername\sharename\répertoire\nomfichier">Universal Naming Convention (UNC) name</a> (par exemple,  \\<i>MonServeurConnexion</i>) de l'ordinateur à analyser.</li>
+
+<li>Dans <b>Sélectionner les compteurs dans la liste</b>, cliquez sur un ou plusieurs compteurs à analyser.
+
+</li>
+
+<li>Pour analyser toutes les occurrences des compteurs sélectionnés, cliquez sur <b>Toutes les instances</b>. (Les journaux binaires peuvent inclure des instances qui ne sont pas disponibles lors du démarrage du journal, mais qui le deviennent par la suite.)
+
+<p>Ou, pour analyser des instances particulières des compteurs sélectionnés, cliquez sur <b>Choisir les instances</b>, puis cliquez sur une ou plusieurs instances à analyser.</p></li>
+
+<li>Cliquez sur <b>Ajouter</b>.</li></ol></li>
+
+<li>Sous <b>Alerte lorsque la valeur est</b>, spécifiez <b>En dessous de</b> ou <b>Au-dessus de</b> et dans <b>Limite</b>, indiquez la valeur qui déclenche l'alerte.</li>
+
+<li>Dans la zone <b>Période d'échantillonnage des données</b>, spécifiez la longueur et l'unité de mesure de l'intervalle de mise à jour.</li>
+
+<li>Terminez la configuration de l'alerte à l'aide des onglets <b>Action</b> et <b>Planification</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Lors de la création d'une console d'analyse pour l'exportation, veillez à sélectionner <b>Utiliser les compteurs locaux de l'ordinateur</b>. Sinon, les journaux de compteur obtiendront les données de l'ordinateur nommé dans la zone de texte, quel que soit l'endroit où est installé le fichier de la console.</li>
+
+<li>Certains types d'objets possèdent plusieurs instances. Par exemple, si un système dispose de plusieurs processeurs, le type d'objet Processeur aura plusieurs instances. Le type d'objet Disque physique possède deux instances si un système possède deux disques. Certains types d'objets, tels que Mémoire et Serveur, ne possèdent qu'une seule instance. Si un type d'objet possède plusieurs instances, vous pouvez ajouter des compteurs en vue d'effectuer le suivi des statistiques pour chacune des instances, ou dans la plupart des cas, pour toutes les instances à la fois.</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

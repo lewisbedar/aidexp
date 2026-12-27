@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Utilisation des schémas WMI</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="UsingWMISchema">Utilisation des schémas WMI</a></h1>
+
+
+
+<p>Utilisez la commande <b>CLASS</b> pour quitter le mode d'alias par défaut de la ligne de commande WMI afin d'accéder directement aux classes du schéma WMI. Utilisez la commande <b>PATH</b> pour quitter le mode d'alias par défaut de la ligne de commande WMI afin d'accéder directement aux instances ou classes du schéma WMI.</p>
+
+
+
+<p>Les commandes <b>CLASS</b> et <b>PATH</b> doivent être suivies d'un chemin valide menant respectivement à une classe ou à une instance WMI. Les commandes <b>CLASS</b> et <b>PATH</b> peuvent ensuite être utilisées avec les <a id="specLoc" href="wmic_commands.htm">verbes et leurs options</a> standard.</p>
+
+
+
+<p>Les chemins de la ligne de commande WMI sont toujours exprimés par rapport à la variable globale <b>Namespace</b>. Utilisez la syntaxe <b>\\root</b> pour indiquer l'espace de nom racine.</p>
+
+
+
+<p>La commande <b>PATH</b> permet de renvoyer des instances spécifiques au moyen de la syntaxe <code>.&lt;nompropriété&gt; = &lt;valeur&gt;</code>.</p>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<pre><code>CLASS Win32_Environment</code></pre>
+
+<p>Dresse la liste de toutes les variables d'environnement.</p>
+
+
+
+<pre><code>CLASS Win32_Environment CREATE Name=&quot;TEST&quot;,Username=&quot;DOMAIN\Username&quot;,VariableName=&quot;testvalue&quot;</code></pre>
+
+<p>Crée une nouvelle variable d'environnement.</p>
+
+
+
+<pre><code>PATH  &quot;Win32_Environment.Name='PROCESSOR_IDENTIFIER',Username='&lt;SYSTEM&gt;'&quot;</code></pre>
+
+<p>Obtient toutes les propriétés d'une variable d'environnement particulière.</p>
+
+
+
+<pre><code>PATH  &quot;Win32_Environment.Name='PROCESSOR_IDENTIFIER',Username='&lt;SYSTEM&gt;'&quot; GET VariableValue</code></pre>
+
+<p>Obtient une propriété particulière d'une variable d'environnement particulière.</p>
+
+
+
+
+
+</body>
+
+</html>
+
+
+

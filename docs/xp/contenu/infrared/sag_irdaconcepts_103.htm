@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Liaisons entre des périphériques infrarouges</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"> 
+
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="wr_sag_IrDAconcepts_103">Liaisons entre des périphériques infrarouges</a></h1>
+
+<p>Une transmission de liaison de données infrarouge se produit entre deux périphériques infrarouges. Toutes les transmissions qui utilisent la liaison infrarouge vont du périphérique principal (émetteur) vers le périphérique secondaire (récepteur). Le rôle de périphérique principal est déterminé de façon dynamique lors de l'établissement de la liaison et ne change pas jusqu'à la fermeture de la connexion. N'importe quelle station peut assumer le rôle de périphérique principal. Lorsque deux ordinateurs sont dans le même champ, ils peuvent tous les deux assurer le rôle principal, de sorte qu'il est possible de lancer un transfert de données à partir de l'un comme de l'autre. Certains périphériques ne peuvent jouer que le rôle secondaire.</p>
+
+<h2><a name="H2_123575252"></a>Mode d'établissement d'une connexion infrarouge</h2>
+
+<p>Un périphérique crée une liaison en détectant automatiquement l'autre périphérique ou en répondant à la demande d'un utilisateur. La station principale envoie une demande de connexion à 9&nbsp;600&nbsp;bits/s à l'autre périphérique (y compris des informations telles qu'une adresse, la vitesse de transfert des données et d'autres fonctionnalités). Le périphérique destinataire assume le rôle secondaire et renvoie des informations qui contiennent son adresse et ses aptitudes. Les stations principale et secondaire adoptent ensuite le débit de données et les paramètres de liaison de l'ensemble de paramètres commun défini par le transfert d'informations initial. Enfin, la station principale envoie des données à la station secondaire qui confirme la connexion. Les deux périphériques sont alors connectés et le transfert de données commence sous le contrôle de la station principale.</p>
+
+<h2><a name="H2_123576006"></a>Connexions infrarouges multiples</h2>
+
+<p>L'API Winsock prend en charge plusieurs connexions simultanées sur une liaison IrDA unique. Cette fonctionnalité permet à plusieurs programmes différents d'utiliser un seul périphérique infrarouge simultanément. Par exemple, vous pouvez placer un ordinateur portable dans le champ d'un ordinateur de bureau pour simultanément envoyer et recevoir votre courrier électronique, mettre à jour votre calendrier et vos contacts, et imprimer des documents différés. Chaque activité peut être contrôlée par un programme distinct de l'ordinateur portable qui trouve le programme correspondant sur l'ordinateur de bureau et s'y connecte.
+</p>
+
+<h2><a name="H2_123576598"></a>Périphériques infrarouges multiples</h2>
+
+<p>Un périphérique infrarouge ne peut pas établir de liaison simultanée avec plusieurs autres périphériques infrarouges. Toutefois, vous pouvez installer plusieurs périphériques infrarouges sur un ordinateur pour fournir des liaisons simultanées avec plusieurs périphériques infrarouges. Par exemple, en utilisant des périphériques infrarouges différents, un ordinateur de bureau peut simultanément imprimer sur un port infrarouge, communiquer avec un ordinateur portable et établir une connexion réseau.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_irdaconcepts_201.htm">Installation de périphériques infrarouges</a>.</p>
+
+</body>
+</html>
+

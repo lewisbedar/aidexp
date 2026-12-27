@@ -1,0 +1,31 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Affectation d'une limite au nombre de destinataires</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_settingrecipientlimits"></a>Affectation d'une limite au nombre de destinataires</h3>
+<p>
+Vous pouvez d&eacute;terminer le nombre maximal de destinataires autoris&eacute; pour un message envoy&eacute; lors d'une connexion unique. Le nombre par d&eacute;faut est de 100&nbsp;destinataires, qui est la valeur minimale indiqu&eacute;e dans la RFC&nbsp;821. Lorsqu'ils re&ccedil;oivent un message d'erreur indiquant que le nombre maximal de destinataires autoris&eacute; est d&eacute;pass&eacute;, nombreux sont les clients qui renvoient un rapport de non-remise (NDR). Dans ce cas, le service SMTP Microsoft ne renvoie pas les messages. Il &eacute;tablit imm&eacute;diatement une nouvelle connexion et envoie les messages aux destinataires restants. Par exemple, si le nombre maximal de destinataires d&eacute;fini est de 100, un message adress&eacute; &agrave; 105&nbsp;destinataires est remis, sauf probl&egrave;me, aux 100&nbsp;premiers destinataires lors d'une connexion. Ensuite, une nouvelle connexion est &eacute;tablie, et le message est envoy&eacute; aux cinq destinataires restants. </p>
+
+<h3>Pour d&eacute;finir le nombre maximal de destinataires</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP (Simple Mail Transfer Protocol), puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Messages</b>, tapez un nombre repr&eacute;sentant le nombre maximal de destinataires dans la zone <b>Limiter le nombre de destinataires par message &agrave;</b>. Si vous ne souhaitez pas d&eacute;finir de limite, d&eacute;sactivez la case &agrave; cocher.</li>
+</ol>
+</body>
+</html>
+ 

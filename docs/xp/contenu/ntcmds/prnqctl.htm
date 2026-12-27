@@ -1,0 +1,292 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prnqctl.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prnqctl.vbs</h1>
+
+
+
+<p>Permet d'imprimer une page de test, d'interrompre ou de reprendre une impression et de supprimer une impression d'une file d'attente. Utilisée sans paramètres, la commande <b>prnqctl.vbs</b> permet d'afficher l'aide relative à l'utilisation de la commande <b>prnqctl.vbs</b>. </p>
+
+
+
+<p><a class="deplier" href="#">Pour interrompre une impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnqctl.vbs</b> <b>-z</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-z</b></dt>
+
+<dd>Obligatoire. Demande la pause de l'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd> Indique le nom de l'ordinateur distant auquel est reliée l'imprimante sur laquelle vous souhaitez interrompre une impression. Si vous n'indiquez pas de nom d'ordinateur, ce sont les impressions lancées sur l'imprimante reliée à l'ordinateur local qui sont interrompues.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Obligatoire. Spécifie le nom de l'imprimante sur laquelle vous voulez interrompre les impressions.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un compte avec les autorisations qui lui permettent, au moyen des services WMI (Windows Management Instrumentation), de se connecter à l'ordinateur auquel l'imprimante est reliée et sur laquelle vous voulez interrompre les impressions. Tous les membres du groupe Administrateurs pour cet ordinateur disposent de ces autorisations, mais celles-ci peuvent aussi être accordées à d'autres utilisateurs. Si vous n'indiquez pas de compte, vous devez vous connecter sous un compte autorisé à lancer cette commande. Pour plus d'informations sur WMI, consultez Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui se trouve dans le répertoire <i>RacineSystème</i>\system32. Lorsque vous tapez cette commande à l'invite de commandes, ce répertoire doit être le répertoire courant. Dans le cas contraire, vous devez taper le chemin d'accès complet à ce répertoire avant la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous devez saisir contiennent des espaces, encadrez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour interrompre les impressions sur toutes les imprimantes appelées ImprimantesCouleur_2 reliées à l'ordinateur distant HRServeur, tapez&nbsp;:</p>
+
+<p><b>cscript prnqctl.vbs -z -s HRServeur -p ImprimanteCouleur_2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour reprendre une impression</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnqctl.vbs</b> <b>-m</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-m</b></dt>
+
+<dd>Obligatoire. Demande la reprise de l'impression.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Indique le nom de l'ordinateur distant auquel est reliée l'imprimante sur laquelle vous souhaitez reprendre les impressions. Si vous n'indiquez pas de nom d'ordinateur, ce sont les impressions lancées sur l'imprimante reliée à l'ordinateur local qui sont reprises.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Obligatoire. Spécifie le nom de l'imprimante sur laquelle vous voulez reprendre les impressions.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un compte et les autorisations qui lui permettent, au moyen des services WMI (Windows Management Instrumentation), de se connecter à l'ordinateur qui gère l'imprimante sur laquelle vous voulez reprendre les impressions. Tous les membres du groupe Administrateurs pour cet ordinateur disposent de ces autorisations, mais celles-ci peuvent aussi être accordées à d'autres utilisateurs. Si vous n'indiquez pas de compte, vous devez vous connecter sous un compte autorisé à lancer cette commande. Pour plus d'informations sur WMI, consultez Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui se trouve dans le répertoire <i>RacineSystème</i>\system32. Lorsque vous tapez cette commande à l'invite de commandes, ce répertoire doit être le répertoire courant. Dans le cas contraire, vous devez taper le chemin d'accès complet à ce répertoire avant la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous devez saisir contiennent des espaces, encadrez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour reprendre les impressions sur toutes les imprimantes appelées ImprimantesCouleur_2 reliées à l'ordinateur distant HRServeur, tapez&nbsp;:</p>
+
+<p><b>cscript prnqctl.vbs -m -s HRServeur -p ImprimanteCouleur_2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour imprimer une page de test</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnqctl.vbs</b> <b>-e</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-e</b></dt>
+
+<dd>Obligatoire. Indique que vous voulez imprimer une page de test.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Indique le nom de l'ordinateur distant auquel est reliée l'imprimante sur laquelle vous souhaitez imprimer une page de test. Si vous n'indiquez pas de nom d'ordinateur, l'opération est effectuée sur l'ordinateur local.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Obligatoire. Spécifie le nom de l'imprimante sur laquelle vous voulez imprimer une page de test.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un compte et les autorisations qui lui permettent, au moyen des services WMI (Windows Management Instrumentation), de se connecter à l'ordinateur qui gère l'imprimante sur laquelle vous voulez imprimer une page de test. Tous les membres du groupe Administrateurs pour cet ordinateur disposent de ces autorisations, mais celles-ci peuvent aussi être accordées à d'autres utilisateurs. Si vous n'indiquez pas de compte, vous devez vous connecter sous un compte autorisé à lancer cette commande. Pour plus d'informations sur WMI, consultez Rubriques connexes.</dd> 
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui se trouve dans le répertoire <i>RacineSystème</i>\system32. Lorsque vous tapez cette commande à l'invite de commandes, ce répertoire doit être le répertoire courant. Dans le cas contraire, vous devez taper le chemin d'accès complet à ce répertoire avant la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous devez saisir contiennent des espaces, encadrez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour annuler tous les travaux d'impression mis en attente sur une imprimante</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnqctl.vbs</b> <b>-x</b> [<b>-s</b> <i>OrdinateurDistant</i>]<b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-x</b></dt>
+
+<dd>Obligatoire. Spécifie que vous voulez annuler tous les travaux d'impression mis en attente sur une imprimante.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd> Indique le nom de l'ordinateur distant auquel est reliée l'imprimante sur laquelle vous souhaitez annuler tous les travaux d'impression. Si vous n'indiquez pas de nom d'ordinateur, l'opération est effectuée sur l'ordinateur local.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Obligatoire. Spécifie le nom de l'imprimante sur laquelle vous voulez annuler tous les travaux d'impression.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie un compte et les autorisations qui lui permettent, au moyen des services WMI (Windows Management Instrumentation), de se connecter à l'ordinateur auquel est reliée l'imprimante sur laquelle vous voulez annuler tous les travaux d'impression. Tous les membres du groupe Administrateurs pour cet ordinateur disposent de ces autorisations, mais celles-ci peuvent aussi être accordées à d'autres utilisateurs. Si vous n'indiquez pas de compte, vous devez vous connecter sous un compte autorisé à lancer cette commande. Pour plus d'informations sur WMI, consultez Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui se trouve dans le répertoire <i>RacineSystème</i>\system32. Lorsque vous tapez cette commande à l'invite de commandes, ce répertoire doit être le répertoire courant. Dans le cas contraire, vous devez taper le chemin d'accès complet à ce répertoire avant la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous devez saisir contiennent des espaces, encadrez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prncnfg.htm">Prncnfg.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prnmngr.htm">Prnmngr.vbs</a></li><li><a href="prnport.htm">Prnport.vbs</a></li><li><a href="prndrvr.htm">Prndrvr.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="cscript_overview.htm">Utilisation de l&#x27;environnement d&#x27;exécution de script par commande (CScript.exe)</a></li><li><a href="../newfeat1/windows_wmi_overview.htm">Vue d&#x27;ensemble de l&#x27;infrastructure WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

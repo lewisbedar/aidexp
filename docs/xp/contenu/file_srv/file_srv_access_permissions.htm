@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Autorisations sur les ressources partagées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Autorisations sur les ressources partagées</h1>
+
+<p>Une ressource partagée permet d'accéder à des applications, à des données ou aux données personnelles d'un utilisateur. Vous pouvez accorder ou refuser des <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> pour chaque ressource partagée.</p> 
+
+<p>En général, il est préférable de définir les autorisations à l'aide du système de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> ou du <a class="glossaire" role="button" tabindex="0" title="Mécanisme de sécurité qui permet de déterminer quelles opérations un utilisateur, groupe, service ou ordinateur est autorisé à effectuer sur un objet particulier comme un fichier, une imprimante, une clé de registre ou un objet de service d&#x27;annuaire.">contrôle d'accès</a>. Les autorisations les plus restrictives s'appliquent toujours. Pour plus d'informations sur les méthodes conseillées en matière d'utilisation de Dossiers partagés, consultez <a id="specLoc" href="file_srv_bestpractice.htm">Méthodes conseillées</a>.</p>
+
+<p>Les autorisations sur les ressources partagées&nbsp;:</p>
+
+<ul>
+    <li>S'appliquent uniquement aux utilisateurs qui ont accès à la ressource via le réseau. Elles ne s'appliquent pas aux utilisateurs qui accèdent à la ressource sur l'ordinateur sur lequel la ressource est stockée.</li>
+	<li>S'appliquent à tous les fichiers et dossiers de la ressource partagée. Pour cette raison, les autorisations sur les ressources partagées sont moins sécurisées que les autorisations NTFS.</li>
+    <li>Constituent la seule manière de sécuriser des ressources réseau sur des <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volumes</a> <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a> et <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a>, car les autorisations NTFS ne sont pas disponibles sur les volumes au format FAT ou FAT32.</li>
+	<li>Spécifient le nombre maximal d'utilisateurs pouvant accéder au réseau, pour les utilisateurs qui accèdent à la ressource via le partage. Cela en plus de la sécurité fournie par le système de fichiers NTFS.</li>
+</ul>
+
+<p>Vous pouvez appliquer les types d'autorisations d'accès suivants aux dossiers ou lecteurs partagés.</p>
+
+<ul>
+<p><a class="deplier" href="#">Lecture</a></p>
+	<div class="expand">	
+	<p>L'autorisation Lecture permet&nbsp;:
+		<ul>
+			<li>affichage des noms des fichiers et des sous-dossiers&nbsp;;</li> 
+			<li>accès aux sous-dossiers&nbsp;;</li>
+			<li>affichage des données des fichiers&nbsp;;</li>
+			<li>exécution des fichiers programmes.</li>
+		</ul>
+	</p>
+	</div>
+
+<p><a class="deplier" href="#">Modification</a></p>
+<div class="expand">	
+	<p>L'autorisation Modification ajoute à l'autorisation Lecture les prérogatives suivantes&nbsp;:
+	<ul>
+		<li>ajout de fichiers et de sous-dossiers&nbsp;;</li>
+		<li>modification des données dans les fichiers&nbsp;;</li>
+		<li>suppression de sous-dossiers et de fichiers.</li>
+	</ul>
+	</p>
+</div>
+
+<p><a class="deplier" href="#">Contrôle total</a></p>
+<div class="expand">	
+	<p>Le Contrôle total est l'autorisation par défaut appliquée à tous les partages que vous créez. Cette autorisation est affectée au groupe Tout le monde lorsque vous partagez une ressource. Outre les autorisations Lecture et Modification, elle permet les opérations suivantes :
+	<ul>
+		<li>modification des autorisations (uniquement pour les fichiers et dossiers NTFS).</li>
+		<li>appropriation (fichiers et dossiers NTFS uniquement).</li>
+	</ul>
+	</p>
+</div>
+</ul>
+
+</body>
+</html>
+
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Connecter le répertoire de base à la racine du partage</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Connecter le répertoire de base à la racine du partage</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration utilisateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Restaure les définitions des variables d'environnement %HOMESHARE% et %HOMEPATH% à celles utilisées dans Windows NT 4.0 et versions antérieures.</p><p>Si vous activez ce paramètre, le système utilise les définitions Windows NT 4.0. Si vous désactivez ce paramètre ou si vous ne le configurez pas, le système utilise les nouvelles définitions conçues pour le système d'exploitation Windows 2000.</p><p>Avec %HOMEDRIVE%, ces variables définissent le répertoire de base d'un profil utilisateur. Le répertoire de base est un mappage permanent d'une lettre de lecteur sur l'ordinateur local vers un répertoire local ou distant.</p><p>Par défaut, dans la famille Windows 2000 Server, %HOMESHARE% stocke le chemin qualifié vers le répertoire de base (par exemple \\serveur\partage\rép1\rép2\RépAccueil). Les utilisateurs peuvent accéder au répertoire de base et chacun de ses sous-répertoires à partir de la lettre du lecteur de base, mais ils ne peuvent pas voir ou accéder à ses répertoires parent. %HOMEPATH% stocke une barre oblique inversée finale et est inclus pour une compatibilité avec des anciens systèmes.</p><p>Sur Windows NT 4.0 et versions antérieures, %HOMESHARE% ne stocke que le partage réseau (par exemple \\serveur\partage). %HOMEPATH% stocke le reste du chemin d'accès qualifié dans le répertoire de base (par exemple \dir1\dir2\RépAccueil). Par conséquent, les utilisateurs peuvent accéder à tout répertoire sur le partage de base en utilisant la lettre de lecteur du répertoire de base.</p><p>Astuce : pour spécifier un répertoire de base dans la famille Windows 2000 Server, dans Utilisateurs et ordinateurs Active Directory ou Utilisateurs et groupes locaux, cliquez à l'aide du bouton droit de la souris sur le nom d'un compte d'utilisateur avec le bouton droit de la souris, cliquez sur Propriétés, cliquez sur l'onglet Propriétés, et dans la section dossier de base, sélectionnez l'option Se connecter et sélectionnez une lettre de lecteur et le répertoire de base.</p><p>Exemple : le lecteur Z est mappé vers \\serveur\partage\rép1\rép2\RépAccueil.</p><p>Si ce paramètre est désactivé ou non configuré (comportement de la famille Windows 2000 Server) :</p><p>-- %HOMEDRIVE%=Z: (mappé vers \\serveur\partage\rép1\rép2\RépAccueil)</p><p>-- %HOMESHARE%=\\serveur\partage\rép1\rép2\RépAccueil</p><p>-- %HOMEPATH%=\</p><p>Si le paramètre est activé (comportement Windows NT 4.0) :</p><p>-- %HOMEDRIVE%=Z: (mappé vers \\serveur\partage)</p><p>-- %HOMESHARE%=\\serveur\partage</p><p>-- %HOMEPATH%=\rép1\rép2\RépAccueil
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

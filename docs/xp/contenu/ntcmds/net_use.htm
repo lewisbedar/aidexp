@@ -1,0 +1,317 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net use</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Net use</h1>
+
+
+
+<p>Connecte ou d&eacute;connecte un ordinateur d'une ressource partag&eacute;e, ou affiche des informations relatives aux connexions de l'ordinateur. Cette commande contr&ocirc;le aussi les connexions r&eacute;seau persistantes.  Utilis&eacute;e sans param&egrave;tre, la commande <b>net use</b> extrait une liste des connexions r&eacute;seau.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net use</b>  <wbr>[{<i>nom_p&eacute;riph&eacute;rique</i> | <b>*</b>}] <wbr>[<b>\\</b><i>nom_ordinateur</i><b>\</b><i>nom_partage</i>[<b>\</b><i>volume</i>]] [{<i>mot_de_passe</i> | <b>*</b>}]] <wbr>[<b>/user:</b>[<i>nom_domaine</i><b>\</b>]<i>nom_utilisateur</i>] <wbr>[<b>/user:</b>[<i>nom_domaine_point&eacute;</i><b>\</b>]<i>nom_utilisateur</i>] <wbr>[<b>/user:</b> [<i>nom_utilisateur</i><b>@</b><i>nom_domaine_point&eacute;</i>] <wbr>[<b>/savecred</b>] <wbr>[<b>/smartcard</b>] <wbr>[{<b>/delete</b> | <b>/persistent:</b>{<b>yes</b> | <b>no</b>}}]</nobr></p>
+
+
+
+<p><nobr><b>net use </b>[<i>nom_p&eacute;riph&eacute;rique</i> <wbr>[<b>/home</b>[{<i>mot_de_passe</i> | <b>*</b>}] <wbr>[<b>/delete:</b>{<b>yes</b> | <b>no</b>}]]</nobr></p>
+
+
+
+<p><nobr><b>net use</b> <wbr>[<b>/persistent:</b>{<b>yes</b> | <b>no</b>}]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>nom_p&eacute;riph&eacute;rique</i></dt>
+
+
+
+	<dd>Assigne un nom pour &eacute;tablir la connexion &agrave; la ressource ou d&eacute;signe le p&eacute;riph&eacute;rique &agrave; d&eacute;connecter. Il existe deux types de noms de p&eacute;riph&eacute;rique&nbsp;: lecteurs de disque (soit de D: &agrave; Z:) et imprimantes (soit de LPT1: &agrave; LPT3:). Tapez un ast&eacute;risque (*) en lieu et place d'un nom de p&eacute;riph&eacute;rique d&eacute;termin&eacute; pour attribuer le nom de p&eacute;riph&eacute;rique disponible suivant.</dd>
+
+
+
+	<dt><b>\\</b><i>nom_ordinateur</i><b>\</b><i>nom_partage</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le nom du serveur et de la ressource partag&eacute;e. Si <i>nom_ordinateur</i> contient des espaces, placez entre guillemets (&quot;&nbsp;&quot;) la totalit&eacute; du nom d'ordinateur, c'est-&agrave;-dire de la double barre oblique inverse (\\) jusqu'&agrave; la fin du nom (par exemple, <b>&quot;\\</b><i>nom_ordinateur</i><b>\</b><i>nom_partage</i><b>&quot;</b>). Le nom d'ordinateur peut contenir entre 1 et 15&nbsp;caract&egrave;res.</dd>
+
+	
+
+	<dt><b>\</b><i>volume</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie un volume NetWare sur le serveur. Le Service client pour NetWare doit &ecirc;tre install&eacute; et en cours d'ex&eacute;cution pour pouvoir &eacute;tablir une connexion aux serveurs NetWare.</dd>
+
+
+
+	<dt><i>mot_de_passe</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le mot de passe requis pour acc&eacute;der &agrave; la ressource partag&eacute;e. Tapez un ast&eacute;risque (*) de mani&egrave;re &agrave; produire une invite pour le mot de passe. Le mot de passe ne s'affiche pas quand vous le tapez &agrave; l'invite du mot de passe.</dd>
+
+
+
+	<dt><b>/user</b></dt>
+
+
+
+	<dd>Sp&eacute;cifie un autre nom d'utilisateur avec lequel la connexion est &eacute;tablie. </dd>
+
+
+
+	<dt><i>nom_domaine</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie un autre domaine. Si vous omettez le <i>nom_domaine</i>, <b>net use</b> utilise le domaine actuellement connect&eacute;.</dd>
+
+
+
+	<dt><i>UserName</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le nom d'utilisateur avec lequel vous vous connectez.</dd>
+
+	
+
+	<dt><i>nom_domaine_point&eacute;</i></dt>
+
+
+
+	<dd>Indique le nom de domaine complet du domaine qui contient le compte d'utilisateur.</dd>
+
+
+
+	<dt><b>/savecred</b> </dt>
+
+	
+
+	<dd>Stocke les informations d'identification fournies en vue de leur r&eacute;utilisation. </dd>
+
+
+
+	<dt><b>/smartcard</b> </dt>
+
+	
+
+	<dd>Indique que la connexion r&eacute;seau doit utiliser les informations d'identification d'une carte &agrave; puce. Si plusieurs cartes &agrave; puce sont disponibles, vous devez indiquez l'information d'identification requise.</dd>
+
+	
+
+	<dt><b>/delete</b></dt>
+
+
+
+	<dd>Annule la connexion r&eacute;seau sp&eacute;cifi&eacute;e. Si vous sp&eacute;cifiez la connexion &agrave; l'aide d'un ast&eacute;risque (*), toutes les connexions r&eacute;seau sont annul&eacute;es.</dd>
+
+
+
+	<dt><b>/persistent:</b>{<b>yes</b> | <b>no</b>}</dt>
+
+
+
+	<dd>G&egrave;re l'emploi des connexions r&eacute;seau persistantes. Le param&egrave;tre par d&eacute;faut correspond au dernier param&egrave;tre utilis&eacute;. Les connexions sans p&eacute;riph&eacute;rique ne sont pas permanentes. <b>Yes</b> enregistre toutes les connexions au fur et &agrave; mesure qu'elles sont &eacute;tablies et les restaure lors de l'ouverture de session suivante. <b>No</b> n'enregistre pas la connexion qui est &eacute;tablie ou celles qui suivent. Les connexions existantes sont restaur&eacute;es lors de la prochaine connexion. Utilisez le param&egrave;tre <b>/delete</b> pour supprimer les connexions permanentes.</dd>
+
+
+
+	<dt><b>/home</b></dt>
+
+
+
+	<dd>Connecte un utilisateur au r&eacute;pertoire d'origine.</dd>
+
+
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+ 
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+
+
+<li>Connexion &agrave; une ressource r&eacute;seau et d&eacute;connexion
+
+<p>Utilisez la commande <b>net use</b> pour vous connecter &agrave; une ressource r&eacute;seau et vous en d&eacute;connecter, ainsi que pour afficher les connexions actuellement &eacute;tablies avec des ressources r&eacute;seau. Vous ne pouvez pas vous d&eacute;connecter d'un r&eacute;pertoire partag&eacute; si celui-ci vous sert de lecteur en cours ou si un processus l'utilise.</p></li>
+
+
+
+<li>Affichage des informations sur la connexion
+
+<p>Pour obtenir des informations relatives &agrave; une connexion, proc&eacute;dez de l'une ou l'autre des fa&ccedil;ons suivantes&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Tapez <b>net use</b> <i>nom_p&eacute;riph&eacute;rique</i> pour obtenir des informations sur une connexion sp&eacute;cifique.</li>
+
+<li>Tapez <b>net use</b> pour obtenir la liste de toutes les connexions de l'ordinateur.</li>
+
+</ul>
+
+    </li>
+
+
+
+    <li>
+
+    Utilisation de connexions sans p&eacute;riph&eacute;rique
+
+	<p>Les connexions sans p&eacute;riph&eacute;rique ne sont pas permanentes.</p>
+
+    </li>
+
+	<li>
+
+	Connexion &agrave; des serveurs NetWare
+
+	<p>Apr&egrave;s avoir install&eacute; et d&eacute;marr&eacute; le Service client pour NetWare, vous pouvez vous connecter &agrave; un serveur NetWare d'un r&eacute;seau Novell. Utilisez la m&ecirc;me syntaxe que celle employ&eacute;e pour vous connecter &agrave; un serveur de r&eacute;seau Windows, &agrave; l'exception du fait que vous devez inclure le volume auquel vous souhaitez vous connecter.</p></li>
+
+<li>Utilisation de guillemets<p>
+
+Si le<i>nom_serveur</i> que vous fournissez contient des espaces, entourez le texte de guillemets (comme dans <b>&quot;</b><i>nom&nbsp;serveur</i><b>&quot;</b>). Si vous omettez les guillemets, un message d'erreur s'affiche. </p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour assigner le nom de p&eacute;riph&eacute;rique de lecteur de disque E: au r&eacute;pertoire partag&eacute; Lettres sur le serveur \\Finances, tapez&nbsp;: </p>
+
+<p><b> net use e: \\finances\lettres</b> </p>
+
+
+
+<p>Pour assigner (mapper) le nom de p&eacute;riph&eacute;rique de lecteur de disque M: au r&eacute;pertoire Michel dans le volume Lettres sur le serveur \\Finances NetWare, tapez&nbsp;:</p>
+
+<p><b> net use m: \\finances\lettres\michel</b> </p>
+
+
+
+<p>Pour connecter l'utilisateur identifi&eacute; par Daniel comme si la connexion &eacute;tait &eacute;tablie &agrave; partir du domaine Comptabilit&eacute;, tapez&nbsp;:</p>
+
+<p><b>net use d:\\serveur\partage /user:Comptabilit&eacute;\Daniel</b> </p>
+
+
+
+<p>Pour vous d&eacute;connecter du r&eacute;pertoire \\Finances\Public, tapez&nbsp;: </p>
+
+<p><b> net use f: \\finances\public /delete</b> </p>
+
+
+
+<p>Pour vous connecter &agrave; la ressource partag&eacute;e m&eacute;mos du serveur \\Finances&nbsp;2, tapez&nbsp;: </p>
+
+<p><b> net use k: &quot;\\finances&nbsp;2&quot; \m&eacute;mos</b> </p>
+
+
+
+<p>Pour que les connexions en cours soient r&eacute;tablies &agrave; l'ouverture de chaque session, ind&eacute;pendamment de toutes modifications ult&eacute;rieures, tapez&nbsp;: </p>
+
+<p><b> net use /persistent:yes</b> </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

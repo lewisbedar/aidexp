@@ -1,0 +1,253 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: n (name)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Debug&nbsp;: n (name)</h1>
+
+
+
+<p>Indique le nom d'un fichier exécutable pour une sous-commande <b>debug</b> <b>l</b> (load) ou <b>w</b> (write) ou spécifie les paramètres du fichier exécutable en cours de débogage. Utilisée sans paramètres, <b>n</b> supprime les spécifications courantes.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>n </b>[<i>Chemin</i>][<i>Exécutable</i>] </nobr></p>
+
+
+
+<p><nobr><b>n</b> [<i>ParamètresFichier</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Chemin</i>][<i>Exécutable</i>] </dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier exécutable à tester.</dd>
+
+
+
+	<dt>[<i>ParamètresFichier</i>]</dt>
+
+
+
+	<dd>Spécifie les paramètres et les options de ligne de commande à utiliser pour le fichier exécutable en cours de test.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Utilisation de la sous-commande <b>n</b>
+
+	<p>
+
+Il est possible d'utiliser la sous-commande <b>n</b> de deux manières différentes. Vous pouvez d'abord vous en servir pour désigner un fichier devant être utilisé par une sous-commande <b>l</b> (load) ou <b>w</b> (write) subséquente. Si vous démarrez Debug.exe sans désigner le fichier à déboguer, vous devez utiliser la commande <b>n</b> <i>NomFichier</i> avant de pouvoir faire appel à <b>l</b> pour charger le fichier. Le nom de fichier est correctement formaté pour un bloc de gestion de fichier (FCB) à l'adresse CS:5C. Vous pouvez aussi employer <b>n</b> pour spécifier des paramètres de ligne de commande et des options de ligne de commande pour le fichier en cours de débogage. </p>
+
+	</li>
+
+	<li>
+
+	Zones de mémoire
+
+	<p>
+
+Le tableau ci-dessous présente les quatre zones de mémoire que la commande <b>n</b> peut affecter&nbsp;:</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Adresse mémoire</th>
+
+<th>Sommaire</th>
+
+</tr>
+
+<tr>
+
+<td>CS:5C</td>
+
+<td>Bloc de gestion (FCB) du fichier 1</td>
+
+</tr>
+
+<tr>
+
+<td>CS:6C</td>
+
+<td>Bloc de gestion (FCB) du fichier 2</td>
+
+</tr>
+
+<tr>
+
+<td>CS:80</td>
+
+<td>Longueur de la ligne de commande <b>n</b> (en caractères)</td>
+
+</tr>
+
+<tr>
+
+<td>CS:81</td>
+
+<td>Début des caractères de la ligne de commande <b>n</b></td>
+
+</tr>
+
+</table>
+
+	<p>
+
+Le premier nom de fichier spécifié pour la commande <b>n</b> est placé dans un bloc de gestion de fichier (FCB) à l'adresse CS:5C. Si vous spécifiez un second nom de fichier, ce nom est placé dans un FCB à l'adresse CS:6C. Le nombre de caractères tapé sur la ligne de commande <b>n</b> (à l'exclusion du premier caractère, c'est-à-dire <b>n</b>) est stocké à l'adresse CS:80. Les caractères de la ligne de commande <b>n</b> eux-mêmes (à l'exclusion, ici encore, de la lettre <b>n</b>) sont stockés à partir de CS:81. Remarquez que ces caractères peuvent être n'importe quelles options de ligne de commande et délimiteurs qui seraient valides dans une commande tapée à l'invite de commandes.</p>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur le chargement en mémoire du contenu d'un fichier ou de secteurs spécifiques du disque à l'aide de la sous-commande <b>l</b> (load), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'écriture du fichier à déboguer sur un disque à l'aide de la sous-commande <b>w</b> (write), consultez Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Cet exemple vous permet d'exécuter <b>debug</b> et de charger le programme Prog.com en vue de le déboguer. Afin de spécifier deux paramètres pour Prog.com et d'exécuter le programme, tapez&nbsp;: </p>
+
+<p>
+
+<b>debug prog.com <br> nparam1 param2 <br> g </b></p>
+
+<p>
+
+Dans ce cas, la sous-commande <b>g</b> (go) exécute le programme comme si vous tapiez la commande suivante à l'invite de commandes&nbsp;: </p>
+
+<p>
+
+<b>prog param1 param2 </b></p>
+
+<p>
+
+Le test et le débogage reflètent pour Prog.com un environnement d'exécution caractéristique.</p>
+
+<p>
+
+Dans la séquence de commandes ci-dessous, la première sous-commande <b>n</b> désigne Fichier1.exe comme fichier soumis à la sous-commande <b>l</b> (load) suivante, laquelle charge Fichier1.exe en mémoire. La seconde sous-commande <b>n</b> indique les paramètres devant être utilisés par Fichier1.exe. Enfin, la sous-commande <b>g</b> (go) exécute Fichier1.exe comme si vous  tapiez <b>Fichier1 Fichier2.dat Fichier2.dat</b> à l'invite de commandes. </p>
+
+<p>
+
+<b>nfichier1.exe <br> l <br> nfichier2.dat fichier3.dat <br> g </b></p>
+
+<p>N'utilisez pas la sous-commande <b>l</b> après la deuxième instance de la sous-commande <b>n</b>. Si vous utilisez la sous-commande <b>w</b> (write) après la deuxième instance de la sous-commande <b>n</b>, Fichier1.exe (le fichier en cours de débogage) est enregistré sous le nom Fichier2.dat. Pour éviter ce résultat, utilisez toujours la première forme de la sous-commande <b>n</b> immédiatement avant une sous-commande <b>l</b> ou <b>w</b>.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_l.htm">Debug : l (load)</a></li><li><a href="debug_w.htm">Debug : w (write)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

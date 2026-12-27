@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Indexation</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_6">Indexation</a></h1>
+<p> Pour chaque <a class="glossaire" role="button" tabindex="0" title="Travail autonome créé au moyen d&#x27;une application auquel vous affectez un nom de fichier unique lors de son enregistrement sur le disque en vue de pouvoir le récupérer.">document</a> &agrave; indexer, le service d'indexation effectue les op&eacute;rations suivantes&nbsp;:
+</p>
+<ol>
+<li> &Agrave; l'aide du <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, logiciel qui extrait le contenu et les valeurs des propriétés d&#x27;un document en vue de les indexer. &lt;p&gt;Pour IPSec, spécification de trafic IP qui offre la possibilité de déclencher des négociations de sécurité dans le cadre d&#x27;une communication basée sur la source, la destination et le type de trafic IP.&lt;/p&gt;">filtre</a> de document appropri&eacute;, le service d'indexation lit le document et en extrait le contenu et les valeurs de propri&eacute;t&eacute;. Les valeurs de propri&eacute;t&eacute; et le chemin d'acc&egrave;s au document sont enregistr&eacute;s dans l'index.</li>
+<li> Le service d'indexation d&eacute;termine la langue dans laquelle est &eacute;crit le document et fragmente le flux du contenu en mots distincts.</li>
+<li> Le service d'indexation supprime les mots figurant dans la liste des exceptions (articles, pr&eacute;positions, pronoms et autres). Chaque langue poss&egrave;de une liste des exceptions particuli&egrave;re. Pour afficher la liste des exceptions correspondant &agrave; la langue fran&ccedil;aise, consultez <a id="specLoc" href="ismain-concepts_82.htm">Liste des mots exclus</a>.</li>
+<li> Le service d'indexation enregistre les mots restants dans l'index.</li>
+<li> Le service d'indexation enregistre les valeurs de certaines propri&eacute;t&eacute;s s&eacute;lectionn&eacute;es dans le <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, fichier qui stocke les valeurs des propriétés de document.">cache de propri&eacute;t&eacute;</a>.</li></ol>
+<h2><a name="H2_126334721"></a>Filtres de document</h2>
+<p> Les filtres de document sont des composants logiciels qui permettent d'interpr&eacute;ter la structure d'un type particulier de document, par exemple, Microsoft Word ou HTML. Le service d'indexation a recours &agrave; un filtre pour extraire le contenu textuel et les valeurs de propri&eacute;t&eacute; de tous les documents catalogu&eacute;s et les envoyer au moteur d'indexation.
+</p>
+Le service d'indexation est pourvu de filtres destin&eacute;s aux&nbsp;:
+<ul>
+<li>documents cr&eacute;&eacute;s &agrave; l'aide des applications Microsoft Office,</li>
+<li>documents HTML,</li>
+<li>documents texte,</li>
+<li>documents Internet Mail and News.</li>
+</ul>
+<p>Des filtres destin&eacute;s aux documents g&eacute;n&eacute;r&eacute;s par d'autres applications peuvent &ecirc;tre propos&eacute;s par les fabricants de logiciels. Pour obtenir des informations sur ces filtres, contactez le fabricant du logiciel. Pour installer un filtre de document, suivez les indications fournies par le fabricant.
+</p>
+<h2><a name="H2_126335539"></a>Cache de propri&eacute;t&eacute;s</h2>
+<p> Le cache de propri&eacute;t&eacute; est un emplacement r&eacute;serv&eacute; au stockage des valeurs des propri&eacute;t&eacute;s, diff&eacute;rentes des propri&eacute;t&eacute;s de syst&egrave;me de fichiers et ActiveX, que vous souhaitez afficher dans la liste des r&eacute;sultats des recherches. Le cache comporte deux niveaux de stockage&nbsp;: le principal et le secondaire. Le niveau de stockage principal est r&eacute;serv&eacute; &agrave; un petit nombre de valeurs fr&eacute;quemment utilis&eacute;es. Sa taille, intentionnellement r&eacute;duite, garantit la rapidit&eacute; d'acc&egrave;s aux valeurs qui y sont enregistr&eacute;es. Les valeurs faisant l'objet de recherches moins fr&eacute;quentes doivent &ecirc;tre stock&eacute;es dans le niveau secondaire. Pour obtenir une liste des valeurs de propri&eacute;t&eacute; enregistr&eacute;es par d&eacute;faut, consultez <a id="specLoc" href="ismain-concepts_20.htm#specifying properties">Cr&eacute;ation de catalogues</a>.
+</p>
+<h2><a name="H2_126336249"></a>Listes de mots</h2>
+<p> Lorsqu'un document est index&eacute;, les informations d'indexation sont tout d'abord envoy&eacute;es &agrave; une liste de mots. Il s'agit d'un index provisoire de petite taille contenant les informations d'indexation d'un petit nombre de documents seulement. La cr&eacute;ation d'une liste de mots est extr&ecirc;mement rapide et ne demande aucune mise &agrave; jour de donn&eacute;es enregistr&eacute;es.
+</p>
+<p> Dans la mesure o&ugrave; les listes de mots sont conserv&eacute;es en m&eacute;moire, le service d'indexation r&eacute;indexe automatiquement les documents dans la liste &agrave; chaque arr&ecirc;t suivi de red&eacute;marrage.
+</p>
+<h2><a name="H2_126336703"></a>Index enregistr&eacute;s</h2>
+<p> On appelle index enregistr&eacute; un index stock&eacute; sur le disque. Les informations contenues dans ces index sont enregistr&eacute;es sous un format fortement compress&eacute;, permettant de minimiser les temps de recherche et le taux d'utilisation des ressources.
+</p>
+<h2><a name="H2_126336938"></a>Fusion d'index</h2>
+<p> La fusion consiste &agrave; r&eacute;unir au sein d'un index ma&icirc;tre permanent les donn&eacute;es de plusieurs listes de mots et d'index enregistr&eacute;s afin de r&eacute;soudre les requ&ecirc;tes de fa&ccedil;on efficace. La fusion permet de supprimer les donn&eacute;es redondantes, de lib&eacute;rer des ressources et, par cons&eacute;quent, d'acc&eacute;l&eacute;rer le traitement des requ&ecirc;tes. Au cours de ce processus, vous avez &agrave; tout moment la possibilit&eacute; d'interroger des documents index&eacute;s.</p>
+<p>D&egrave;s qu'un certain nombre de listes de mots se sont accumul&eacute;es, et au minimum une fois par jour, le service d'indexation combine automatiquement les listes de mots dans des index enregistr&eacute;s temporaires. Les index temporaires sont post&eacute;rieurement combin&eacute;s pour former un seul index ma&icirc;tre.</p>
+<p>Si vous effectuez une modification importante aux documents inclus dans un catalogue, il peut &ecirc;tre judicieux de r&eacute;aliser une fusion manuelle. Pour plus d'informations concernant la marche &agrave; suivre pour d&eacute;marrer une fusion, consultez <a id="specLoc" href="ismain-procedures_9.htm">Pour fusionner des index temporaires dans un catalogue</a>.</p>
+<p>La fusion est un processus gourmand en ressources processeur et qui peut prendre un temps consid&eacute;rable. L'ex&eacute;cution des requ&ecirc;tes peut s'en trouver momentan&eacute;ment ralentie. Toutefois, d&egrave;s la fin de la fusion, les requ&ecirc;tes seront trait&eacute;es beaucoup plus rapidement.
+</p>
+<ul><li><a id="specLoc" href="ismain-concepts_82.htm">Liste des mots exclus</a></li>
+<li><a id="specLoc" href="ismain-concepts_5b.htm">Indexation des messages d'&eacute;tat</a></li></ul>
+</body>
+</html>

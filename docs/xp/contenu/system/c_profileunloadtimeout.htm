@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Nombre maximal de tentatives de déchargement et de mise à jour du profil utilisateur</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Nombre maximal de tentatives de déchargement et de mise à jour du profil utilisateur</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine combien de fois le système essaie de décharger et de mettre à jour la partie Registre d'un profil utilisateur. Quand le nombre de tentatives spécifié par ce paramètre est atteint, le système cesse d'essayer. En conséquence, le profil utilisateur peut ne pas être à jour, et les profils utilisateur local et itinérant peuvent ne pas coïncider.</p><p>Quand un utilisateur ferme une session sur l'ordinateur, le système décharge la partie du Registre relative à l'utilisateur (HKEY_CURRENT_USER) vers un fichier (NTUSER.DAT) et le met à jour. Cependant, si un autre programme ou service effectue une lecture ou une modification sur le Registre, le système ne peut pas le décharger. Le système essaie plusieurs fois (avec une fréquence d'une fois par seconde) de décharger et de mettre à jour les paramètres du Registre. Par défaut, le système répète ces tentatives périodiques 60 fois (donc pendant une minute).</p><p>Si vous activez ce paramètre, vous pouvez régler le nombre de fois que le système essaie de décharger et de mettre à jour les paramètres du Registre pour l'utilisateur. Vous ne pouvez pas modifier la fréquence des tentatives.</p><p>Si vous désactivez ce paramètre ou que vous ne le configurez pas, le système répète sa tentative 60 fois.</p><p>Si vous fixez le nombre de tentatives à 0, le système n'effectue la tentative qu'une seule fois et ne réessaie pas.</p><p>Remarque : ce paramètre est particulièrement importante pour les serveurs sur lesquels fonctionnent les services Terminal Server. Comme les services Terminal Server modifient les paramètres du Registre pour les utilisateurs quand ils ferment leur session, les premières tentatives de déchargement des paramètres utilisateur sont les plus susceptibles d'échouer.</p><p>Ce paramètre est sans conséquence sur les tentatives du système de mettre à jour les fichiers dans les profils utilisateur.</p><p>Astuce : envisagez d'augmenter le nombre de tentatives spécifié dans ce paramètre si de nombreux profils utilisateur sont stockés dans la mémoire de cet ordinateur. Ceci indique que le système n'a pas pu décharger les profils.</p><p>En outre, vérifiez le journal des applications dans l'Observateur d'événements et recherchez des événements générés par Userenv. Le système garde la trace d'un événement à chaque fois qu'il essaie de décharger la partie du Registre d'un profil utilisateur. Le système enregistre également un événement lorsqu'il lui est impossible de mettre à jour les fichiers qui composent le profil utilisateur.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Redémarrer les services IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_sag_ipsecparestart">Pour redémarrer les services IPSec</a></p>
+<ol>
+<li>
+Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Services</a>.
+</li>
+<li>Cliquez avec le bouton droit sur <b>Services IPSEC</b>. </li>
+<li>Cliquez sur <b>Redémarrer</b>. </li></ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+<noloc><span class="smart" id="services">XOX</span></noloc>
+</li>
+<li>Ceci peut s'avérer nécessaire pour effacer les anciennes associations de sécurité et les associations de sécurité logicielles ou pour forcer le téléchargement d'une stratégie d'Active Directory vers des clients du domaine. </li>
+<li>Vous pouvez également redémarrer les services IPSec à partir de l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a> en tapant ce qui suit&nbsp;:</li>
+<p><b>net stop policyagent</b></p>
+<p><b>net start policyagent</b></p>
+<p>Sur les ordinateurs Windows&nbsp;2000 Server exécutant le service Routage et accès distant, vous devez respecter l'ordre suivant pour redémarrer les services IPSec&nbsp;:</p>
+<ol>
+<li>
+Arrêtez le service Routage et accès distant à l'aide de la commande <b>net stop remoteaccess</b>.
+</li>
+<li>
+Arrêtez les services IPSec à l'aide de la commande <b>net stop policyagent</b>.
+</li>
+<li>
+Démarrez les services IPSec à l'aide de la commande <b>net start policyagent</b>.
+</li>
+<li>
+Démarrez le service Routage et accès distant à l'aide de la commande <b>net start remoteaccess</b>.
+</li>
+</ol>
+<li>Si le service IPSec ne démarre pas, utilisez l'Observateur d'événements pour déterminer les causes éventuelles de cet échec.</li>
+
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_ipsec_und13.htm">Service Agent de stratégie IPSec</a></li><li><a href="../howto/snap_syssrv_mgmt.htm">Utilisation des Services</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 

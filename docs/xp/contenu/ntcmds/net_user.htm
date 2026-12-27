@@ -1,0 +1,335 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net user</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net user</h1>
+
+
+
+<p>Ajoute ou modifie des comptes d'utilisateurs ou affiche des informations relatives aux comptes d'utilisateurs.  </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net user</b> [<i>nom_utilisateur</i> [<i>mot_de_passe</i> | <b>*</b>] [<i>options</i>]] [<b>/domain</b>]</nobr></p>
+
+
+
+<p><nobr><b>net user</b> [<i>nom_utilisateur</i> {<i>mot_de_passe</i> | <b>*</b>} <b>/add</b> [<i>options</i>] [<b>/domain</b>]]</nobr></p>
+
+
+
+<p><nobr><b>net user</b> [<i>nom_utilisateur</i> [<b>/delete</b>] [<b>/domain</b>]]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>UserName</i></dt>
+
+
+
+	<dd>Indique le nom du compte d'utilisateur &agrave; ajouter, supprimer, modifier ou afficher. Ce nom peut comporter jusqu'&agrave; 20 caract&egrave;res.</dd>
+
+
+
+	<dt><i>Password</i></dt>
+
+
+
+	<dd>Assigne ou modifie le mot de passe du compte d'utilisateur. Tapez un ast&eacute;risque (*) de mani&egrave;re &agrave; produire une invite pour le mot de passe. Le mot de passe ne s'affiche pas quand vous le tapez &agrave; l'invite du mot de passe.</dd>
+
+	
+
+	<dt><b>/domain</b></dt>
+
+
+
+	<dd>Ex&eacute;cute l'op&eacute;ration sur le contr&ocirc;leur de domaine du domaine principal de l'ordinateur.</dd>
+
+
+
+	<dt><i>options</i></dt>
+
+
+
+	<dd>Indique une option de ligne de commande. Le tableau suivant r&eacute;pertorie les options de ligne de commande valides.</dd>
+
+	<table width="100%">
+
+<tr>
+
+<th>Syntaxe des options de ligne de commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/active:</b>{<b>no</b> | <b>yes</b>}</nobr></td>
+
+<td>D&eacute;sactive ou active le compte d'utilisateur. Si le compte d'utilisateur n'est pas actif, l'utilisateur ne peut pas acc&eacute;der aux ressources sur l'ordinateur. La valeur par d&eacute;faut est <b>yes</b> (active).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/comment:&quot;</b><i>texte</i><b>&quot;</b></nobr></td>
+
+<td>Fournit un commentaire descriptif du compte d'utilisateur. Ce commentaire peut comporter jusqu'&agrave; 48 caract&egrave;res. Placez le texte entre guillemets.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/countrycode:</b><i>nnn</i></nobr></td>
+
+<td>Utilise les codes pays/r&eacute;gion du syst&egrave;me d'exploitation afin de mettre en &oelig;uvre les fichiers de langue sp&eacute;cifi&eacute;s pour l'aide et les messages d'erreur d'un utilisateur. La valeur 0 d&eacute;signe le code pays/r&eacute;gion par d&eacute;faut.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/expires:</b>{{<i>mm</i><b>/</b><i>jj</i><b>/</b><i>aaaa</i> | <i>jj</i><b>/</b><i>mm</i><b>/</b><i>aaaa</i> | <i>mmm</i><b>,</b>jj <b>,</b><i>aaaa</i>} | <b>never</b>}</nobr></td>
+
+<td>Provoque l'expiration du compte d'utilisateur si vous indiquez une <i>date</i>. En fonction du code pays/r&eacute;gion, les dates d'expiration peuvent &ecirc;tre aux formats suivants&nbsp;: [<i>mm</i><b>/</b><i>jj</i><b>/</b><i>aaaa</i>], [<i>jj</i><b>/</b><i>mm</i><b>/</b><i>aaaa</i>] ou [<i>mmm</i><b>,</b>jj <b>,</b><i>aaaa</i>]. Notez que le compte expire au d&eacute;but de la date sp&eacute;cifi&eacute;e. Pour la valeur correspondant au mois, vous pouvez utiliser des chiffres, &eacute;crire le mois en toutes lettres ou employer l'abr&eacute;viation &agrave; trois lettres (par exemple, jan f&eacute;v mar avr mai jun jul ao&ucirc; sep oct nov d&eacute;c). Quant &agrave; la valeur de l'ann&eacute;e, elle peut &ecirc;tre repr&eacute;sent&eacute;e par deux ou quatre chiffres. Utilisez des virgules ou des barres obliques pour s&eacute;parer les &eacute;l&eacute;ments de la date. Les espaces sont interdits. Si vous omettez <i>aaaa</i>, c'est l'occurrence suivante de la date (en fonction de la date et l'heure de votre ordinateur) qui est prise en compte. Par exemple, les entr&eacute;es suivantes sont &eacute;quivalentes si elles sont entr&eacute;es entre le 10 janvier&nbsp;1994 et le 8 janvier&nbsp;1995&nbsp;: <p>
+
+<b> jan,9 <br> 1/9/95 <br> janvier,9,1995 <br> 1/9 </b></p></td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/fullname:&quot;</b><i>nom</i><b>&quot;</b></nobr></td>
+
+<td>Sp&eacute;cifie le nom complet de l'utilisateur plut&ocirc;t qu'un nom d'utilisateur. Placez le nom entre guillemets.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/homedir:</b><i>chemin</i></nobr></td>
+
+<td>Indique le chemin du r&eacute;pertoire d'origine de l'utilisateur. Ce chemin doit exister.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/passwordchg:</b>{<b>yes</b> | <b>no</b>}</nobr></td>
+
+<td>Indique si les utilisateurs peuvent modifier leur propre mot de passe. La valeur par d&eacute;faut est <b>yes</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/passwordreq:</b>{<b>yes </b>| <b>no</b>}</nobr></td>
+
+<td>Indique si un compte d'utilisateur doit poss&eacute;der un mot de passe. La valeur par d&eacute;faut est <b>yes</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/profilepath:</b>[<i>chemin</i>]</nobr></td>
+
+<td>D&eacute;finit le chemin du profil de connexion de l'utilisateur. Ce chemin pointe vers un profil du registre.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/scriptpath:</b><i>chemin</i></nobr></td>
+
+<td>D&eacute;finit le chemin du script d'ouverture de session de l'utilisateur. Le <i>chemin</i> ne peut pas &ecirc;tre un chemin d'acc&egrave;s absolu. Il est relatif &agrave; %<i>systemroot</i>%\System32\Repl\Import\Scripts. </td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/times:</b>{<i>jour</i>[<b>-</b><i>jour</i>][<b>,</b><i>jour</i>[<b>-</b><i>jour</i>]] <b>,</b><i>heure</i>[<b>-</b><i>heure</i>][<b>,</b><i>heure</i>[<b>-</b><i>heure</i>]] [<b>;</b>…] | <b>all</b>}</nobr></td>
+
+<td>Pr&eacute;cise quand l'utilisateur est autoris&eacute; &agrave; employer l'ordinateur. L'<i>heure</i> est limit&eacute;e &agrave; des incr&eacute;ments d'une heure. Quant aux valeurs de <i>jour</i>, elles peuvent &ecirc;tre &eacute;crites en toutes lettres ou repr&eacute;sent&eacute;es par les abr&eacute;viations (L, Ma, Me, J, V, S, D). Les heures peuvent suivre le format de notation en 12 ou 24 heures. Si vous optez pour le format 12&nbsp;heures, utilisez AM/PM ou A.M./P.M. La valeur <b>all</b> signifie qu'un utilisateur peut ouvrir une session en permanence. La valeur nulle (blanc) signifie qu'un utilisateur ne peut jamais se connecter. S&eacute;parez le jour et l'heure par des virgules et les unit&eacute;s du jour et de l'heure par des points-virgules (par exemple, <b>L,16:00-17:00;Ma,13:00-15:00</b>). N'utilisez pas d'espaces pour d&eacute;signer les heures.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/usercomment:&quot;</b><i>texte</i><b>&quot;</b></nobr></td>
+
+<td>Indique qu'un administrateur peut ajouter ou modifier le &laquo;&nbsp;Commentaire de l'utilisateur&nbsp;&raquo; pour le compte. Placez le texte entre guillemets.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>/workstations:</b>{<i>nom_ordinateur</i>[,...] | <b>*</b>}</nobr></td>
+
+<td>R&eacute;pertorie jusqu'&agrave; huit stations de travail &agrave; partir desquelles un utilisateur peut se connecter au r&eacute;seau. S&eacute;parez les entr&eacute;es multiples de la liste par des virgules. Si <b>/workstations</b> ne poss&egrave;de pas de liste ou si celle-ci correspond &agrave; l'ast&eacute;risque (*), cela signifie que l'utilisateur peut ouvrir une session &agrave; partir de n'importe quel ordinateur.</td>
+
+</tr>
+
+</table>
+
+	
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+ 
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilis&eacute;e sans param&egrave;tre, la commande <b>net user</b> affiche la liste des comptes d'utilisateurs sur l'ordinateur. Vous pouvez &eacute;galement taper <b>net users</b>.</li>
+
+<li>Un mot de passe doit respecter la longueur minimale d&eacute;finie &agrave; l'aide de la commande <b>net accounts /minpwlen</b>. Il peut comporter jusqu'&agrave; 127 caract&egrave;res. Cependant, si vous utilisez Windows&nbsp;2000 ou Windows&nbsp;XP sur un r&eacute;seau qui comprend &eacute;galement des ordinateurs Windows&nbsp;95 ou Windows&nbsp;98, utilisez de pr&eacute;f&eacute;rence des mots de passe d'une longueur inf&eacute;rieure &agrave; 14&nbsp;caract&egrave;res. Windows&nbsp;95 et Windows&nbsp;98 prennent en charge les mots de passe allant jusqu'&agrave; 14&nbsp;caract&egrave;res. Si votre mot de passe est plus long, vous ne pourrez peut-&ecirc;tre pas ouvrir de session sur le r&eacute;seau &agrave; partir de ces ordinateurs.</li>
+
+   </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Afin d'afficher la liste de tous les comptes d'utilisateurs pour l'ordinateur local, tapez&nbsp;:</p>
+
+<p>
+
+<b> net user</b> </p>
+
+<p>
+
+Pour affichez des informations sur le compte d'utilisateur robertf, tapez&nbsp;:</p>
+
+<p>
+
+<b> net user robertf</b> </p>
+
+<p>
+
+Pour ajouter un compte d'utilisateur pour Suzanne Duprez et l'autoriser &agrave; ouvrir une session entre 08:00 et 17:00, du lundi au vendredi (pas d'espace dans la d&eacute;signation des heures) avec le mot de passe obligatoire (suzanned) et le nom complet de l'utilisateur, tapez&nbsp;: </p>
+
+<p>
+
+<b> net user suzanned /add /passwordreq:yes /times:lundi-vendredi,8:00-17:00 /fullname:&quot;Suzanne Duprez&quot; </b> </p>
+
+<p>
+
+Pour d&eacute;finir l'heure de connexion de johnsw (08:00 &agrave; 17:00) dans la plage 24 heures, tapez&nbsp;: </p>
+
+<p>
+
+<b> net user johnsw /time:M-F,08:00-17:00</b> </p>
+
+<p>
+
+Pour d&eacute;finir l'heure de connexion de johnsw (08:00 &agrave; 17:00) dans la plage 12 heures, tapez&nbsp;: </p>
+
+<p>
+
+<b> net user johnsw /time:M-F,8am-5pm</b> </p>
+
+<p>
+
+Pour autoriser marysl &agrave; se connecter entre 04:00 et 17:00 le lundi, entre 13:00 et 15:00 le mardi et entre 08:00 et 17:00 du mercredi au vendredi, tapez&nbsp;: </p>
+
+<p>
+
+<b> net user marysl /time:L,4:00-17:00;Ma,13:00-15:00;Me-V,8:00-17:00</b> </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="net_accounts.htm">Net accounts</a></li><li><a href="net_localgroup.htm">Net localgroup</a></li><li><a href="net_group.htm">Net group</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

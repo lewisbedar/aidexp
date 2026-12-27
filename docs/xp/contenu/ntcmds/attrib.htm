@@ -1,0 +1,277 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Attrib</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Attrib</h1>
+
+
+
+<p>Affiche, définit ou supprime les attributs lecture seule, archive, système et masqué assignés aux fichiers ou aux répertoires. Utilisée sans paramètre, la commande <b>attrib</b> affiche les attributs de tous les fichiers du répertoire en cours. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>attrib</b> [{<b>+r</b>|<b>-r</b>}] <wbr>[{<b>+a</b>|<b>-a</b>}] <wbr>[{<b>+s</b>|<b>-s</b>}] <wbr>[{<b>+h</b>|<b>-h</b>}] <wbr>[[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i>] [<b>/s</b>[<b>/d</b>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>+r</b></dt>
+
+
+
+	<dd>Définit l'attribut de fichier Lecture seule.</dd>
+
+
+
+	<dt><b>-r </b></dt>
+
+
+
+	<dd>Supprime l'attribut de fichier Lecture seule.</dd>
+
+	
+
+	<dt><b>+a </b></dt>
+
+
+
+	<dd>Définit l'attribut de fichier archive.</dd>
+
+	
+
+	<dt><b>-a </b></dt>
+
+
+
+	<dd>Supprime l'attribut de fichier archive.</dd>
+
+	
+
+	<dt><b>+s </b></dt>
+
+
+
+	<dd>Définit l'attribut Fichier système.</dd>
+
+	
+
+	<dt><b>-s </b></dt>
+
+
+
+	<dd>Supprime l'attribut Fichier système.</dd>
+
+	
+
+	<dt><b>+h </b></dt>
+
+
+
+	<dd>Définit l'attribut Fichier caché.</dd>
+
+	
+
+	<dt><b>-h </b></dt>
+
+
+
+	<dd>Supprime l'attribut Fichier caché.</dd>
+
+	
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du répertoire, du fichier ou du groupe de fichiers dont vous souhaitez afficher ou modifier les attributs. Pour afficher ou changer les attributs d'un groupe de fichiers, vous pouvez utiliser les caractères génériques (? et *) avec le paramètre <i>NomFichier</i>.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Applique <b>attrib</b> et toutes les options de ligne de commande aux fichiers correspondants du répertoire en cours et des sous-répertoires.</dd>
+
+	
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Applique <b>attrib</b> et toutes les options de ligne de commande aux répertoires.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Manipulation de groupes de fichiers
+
+	<p>
+
+Pour afficher ou changer les attributs d'un groupe de fichiers, vous pouvez utiliser les caractères génériques (? et *) avec le paramètre <i>NomFichier</i>. Pour pouvoir changer tout autre attribut d'un fichier doté de l'attribut système ou caché, vous devez d'abord supprimer ce dernier.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de l'attribut archive
+
+	<p>L'attribut archive (<b>+a</b>) marque les fichiers modifiés depuis leur dernière sauvegarde. La commande <b>xcopy</b> utilise les attributs archive. Pour plus d'informations sur les attributs archive et sur <b>xcopy</b>, consultez Rubriques connexes.</p>
+
+    </li>
+
+    <li>La commande <b>attrib</b> est disponible dans la console de récupération avec d'autres paramètres.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour afficher les attributs d'un fichier nommé Nouv86 situé sur le lecteur en cours, tapez&nbsp;: </p>
+
+<p>
+
+<b>attrib nouv86 </b></p>
+
+<p>
+
+Pour assigner l'attribut lecture seule au fichier Rapport.txt, tapez&nbsp;: </p>
+
+<p>
+
+<b>attrib +r rapport.txt </b></p>
+
+<p>
+
+Pour supprimer l'attribut lecture seule des fichiers du répertoire \Public\Jeanson d'une disquette placée dans le lecteur&nbsp;B et de tous ses sous-répertoires, tapez&nbsp;: </p>
+
+<p>
+
+<b>attrib -r b:\public\jeanson\*.* /s </b></p>
+
+<p>
+
+Supposez que vous vouliez remettre à l'un de vos collaborateurs une disquette contenant tous les fichiers du répertoire par défaut d'une disquette placée dans le lecteur&nbsp;A, sauf ceux dotés de l'extension .bak. Comme vous pouvez utiliser xcopy pour copier les fichiers marqués de l'attribut archives uniquement, il vous faut donc affecter cet attribut aux fichiers concernés. Tout d'abord, vous devez affecter l'attribut archives à tous les fichiers du lecteur&nbsp;A. Ensuite, vous devez supprimer l'attribut archives des fichiers portant l'extension .bak. Par exemple, tapez&nbsp;: </p>
+
+<p>
+
+<b>attrib +a a:*.* attrib -a a:*.bak </b></p>
+
+<p>
+
+Utilisez ensuite la commande <b>xcopy</b> pour copier les fichiers de la disquette du lecteur&nbsp;A sur celle du lecteur&nbsp;B. L'option de ligne de commande <b>/a</b> de la commande suivante force <b>xcopy</b> à ne copier que les fichiers marqués de l'attribut archive&nbsp;: Par exemple, tapez&nbsp;: </p>
+
+<p>
+
+<b>xcopy a: b: /a </b></p>
+
+<p>
+
+Pour que <b>xcopy</b> supprime l'attribut <b>archive</b> de chaque fichier après l'avoir copié, utilisez l'option de ligne de commande <b>/m</b> à la place de <b>/a</b>. Par exemple, tapez&nbsp;: </p>
+
+<p>
+
+<b>xcopy a: b: /m </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="dir.htm">Dir</a></li><li><a href="copy.htm">Copy</a></li><li><a href="xcopy.htm">Xcopy</a></li><li><a href="../find/find_c_search_wildcard.htm">Utilisation de caractères génériques</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

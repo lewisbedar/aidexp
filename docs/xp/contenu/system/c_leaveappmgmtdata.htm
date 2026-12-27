@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Conserver les données d'installation des logiciels Windows Installer et de la stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Conserver les données d'installation des logiciels Windows Installer et de la stratégie de groupe</h1>
+<h2>Configuration requise : Microsoft Windows XP Professionnel avec SP2 ou une version postérieure</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine si le système conserve les données d'installation des logiciels Windows Installer et de la stratégie de groupe d'un utilisateur itinérant lors de la suppression de leur profil.</p><p>Par défaut, le profil utilisateur supprime toutes les informations relatives à un utilisateur itinérant (y compris les paramètres, les données utilisateur, les données liées à Windows Installer, etc., de l'utilisateur) lorsque leur profil est supprimé. En conséquence, lors de la prochaine ouverture de session d'un utilisateur itinérant dont le profil a été précédemment supprimé sur ce client, l'utilisateur devra réinstaller toutes les applications publiées via la stratégie lors de l'ouverture de session, ce qui augmente le temps d'ouverture de session. Vous pouvez utiliser cette stratégie pour modifier ce comportement.</p><p>Si vous activez ce paramètre, Windows ne supprimera pas les données d'installation des logiciels Windows Installer ou de la stratégie de groupe pour les utilisateurs itinérants lorsque leur profil est supprimé de l'ordinateur. Cela améliore les performances des installations de logiciels basées sur la stratégie de groupe lors de l'ouverture de session d'un utilisateur lorsqu'un profil utilisateur est supprimé et que cet utilisateur ouvre ensuite une session sur l'ordinateur.</p><p>Si vous désactivez ou si vous ne configurez pas cette stratégie, Windows supprimera tout le profil des utilisateurs itinérants, y compris les données d'installation de logiciels Windows Installer et de la stratégie de groupe lorsque ces profils sont supprimés.</p><p>Remarque : si cette stratégie est activée pour un ordinateur, une action de l'administrateur local est nécessaire pour supprimer les données d'installation de logiciels Windows Installer ou de la stratégie de groupe stockées dans le Registre et le système de fichiers des profils des utilisateurs itinérants de l'ordinateur.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

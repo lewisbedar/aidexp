@@ -1,0 +1,213 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Considérations relatives à la sécurité IPSec</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Considérations relatives à la sécurité IPSec</h1>
+
+<p>Avant de déployer la sécurité du protocole Internet (IPSec) dans votre organisation, tenez compte des points suivants concernant la sécurité&nbsp;:</p>
+
+<ul>
+<li>
+3DES et les ordinateurs Windows&nbsp;2000
+</li>
+<li>
+Méthode d'authentification
+</li>
+<li>
+Filtrage des paquets par pare-feu
+</li>
+<li>
+Trafic protégé (comparaison entre AH et ESP)
+</li>
+<li>
+Trafic non protégé (utilisation de la règle de réponse par défaut)
+</li>
+</ul>
+
+
+<h2><a name="H2_358266195">3DES et les ordinateurs Windows&nbsp;2000</a></h2>
+
+<p>Les stratégies IPSec vous offrent la possibilité de choisir un algorithme de cryptage puissant, appelé 3DES, qui permet un cryptage nettement plus fort que l'algorithme DES, pour une sécurité accrue. Tous les ordinateurs auxquels une stratégie est attribuée reçoivent celle-ci. Sur les ordinateurs Windows&nbsp;2000, le Service Pack&nbsp;2 (ou ultérieur) ou High Encryption Pack doivent être installés pour pouvoir utiliser l'algorithme 3DES. Si le paramètre d'algorithme 3DES est affecté à un ordinateur Windows&nbsp;2000 alors que High Encryption Pack ou le Service Pack&nbsp;2 (ou ultérieur) n'est pas installé, ce paramètre est converti en paramètre d'algorithme DES, qui correspond à un cryptage plus faible.</p>
+
+<h2><a name="H2_358266682">Méthode d'authentification</a></h2>
+
+<p>Si les ordinateurs de votre entreprise font partie d'un domaine Active Directory, l'authentification IPSec de mode principal peut s'effectuer à l'aide du protocole d'authentification par défaut, à savoir Kerberos&nbsp;V5. Vous n'avez pas besoin de déployer des certificats de clé publique pour les communications intranet. Toutefois, les ordinateurs Windows&nbsp;XP Édition familiale ne prennent pas en charge la méthode d'authentification Kerberos&nbsp;V5.</p>
+
+<h2><a name="H2_358270951">Filtrage des paquets par pare-feu</a></h2>
+
+<p>Si un pare-feu, une passerelle de sécurité, un routeur ou tout autre serveur ou dispositif connecté à Internet assurent des fonctions de filtrage des paquets pour des ordinateurs situés sur un réseau de périmètre, un filtrage spécial doit être activé sur cet ordinateur de façon à autoriser la transmission des paquets sécurisés au moyen d'IPSec vers les ordinateurs du réseau de périmètre. Le pare-feu (ou l'autre dispositif) doit, en principe, permettre le passage des types de trafic suivants&nbsp;:</p>
+
+<ul>
+<li>ID de protocole IP de 50 (0x32) pour le trafic IPSec ESP (Encapsulating Security Protocol)</li>
+<li>ID de protocole IP de 51 (0x33) pour le trafic IPSec AH (Authentication Header)</li>
+<li>Port UDP 500 (0x1F4) pour le trafic de négociation IKE (Internet Key Exchange)</li>
+</ul>
+
+<p>La plupart des logiciels de filtrage de paquets permettent une configuration plus spécifique. Vous pouvez par exemple définir des filtres de paquets distincts pour le trafic entrant (filtres d'entrée), pour le trafic sortant (filtres de sortie) et pour chaque interface. De plus, vous pouvez spécifier les adresses IP des ordinateurs IPSec du réseau de périmètre. Les filtres de paquets les plus restrictifs pour le trafic IPSec échangé avec un ordinateur IPSec spécifique du réseau de périmètre sont décrits dans les sections ci-dessous.</p>
+
+<h3>Filtres sur l'interface Internet</h3>
+
+<p>Configurez les filtres de paquets d'entrée suivants sur l'interface Internet du pare-feu pour autoriser des types de trafic spécifiques&nbsp;:</p>
+
+<ul>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et port de destination UDP 500&nbsp;(0x1F4)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IKE vers l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 50&nbsp;(0x32)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec ESP vers l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 51&nbsp;(0x33)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec AH vers l'ordinateur IPSec du réseau de périmètre.</p>
+</ul>
+
+<p>Configurez les filtres de paquets de sortie suivants sur l'interface Internet du pare-feu pour autoriser des types de trafic spécifiques&nbsp;:</p>
+
+<ul>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et port source UDP 500&nbsp;(0x1F4)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IKE à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 50&nbsp;(0x32)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec ESP à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 51&nbsp;(0x33)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec AH à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+</ul>
+
+<h3>Filtres sur l'interface du réseau de périmètre</h3>
+
+<p>Configurez les filtres de paquets d'entrée suivants sur l'interface du réseau de périmètre du pare-feu pour autoriser des types de trafic spécifiques&nbsp;:</p>
+
+<ul>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et port source UDP 500&nbsp;(0x1F4)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IKE à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 50&nbsp;(0x32)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec ESP à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP source de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 51&nbsp;(0x33)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec AH à partir de l'ordinateur IPSec du réseau de périmètre.</p>
+</ul>
+
+<p>Configurez les filtres de paquets de sortie suivants sur l'interface du réseau de périmètre du pare-feu pour autoriser des types de trafic spécifiques&nbsp;:</p>
+<ul>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et port de destination UDP 500&nbsp;(0x1F4)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IKE vers l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 50&nbsp;(0x32)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec ESP vers l'ordinateur IPSec du réseau de périmètre.</p>
+<li>
+Adresse IP de destination de l'interface du réseau de périmètre de l'ordinateur IPSec et ID de protocole IP 51&nbsp;(0x33)
+</li>
+<p>Ce filtre autorise l'envoi de trafic IPSec AH vers l'ordinateur IPSec du réseau de périmètre.</p>
+</ul>
+
+
+<h2> Trafic protégé (comparaison entre AH et ESP)
+</h2>
+
+<p>Tenez compte des points suivants afin de déterminer si vous allez utiliser AH ou ESP pour protéger le trafic IP&nbsp;:</p>
+
+<ul>
+<li>
+AH comprend à la fois des services d'authentification et d'intégrité des données par le calcul et l'inclusion d'un hachage par clé pour chaque paquet. Avec AH, le calcul du hachage comprend le paquet IP tout entier et son en-tête. Certains champs qui sont autorisés à changer en cours de transit sont exclus. Des services de relecture de paquet sont prévus, par l'insertion d'un numéro de séquence pour chaque paquet.
+</li>
+<li>
+ESP offre des services d'authentification et d'intégrité des données par le calcul et l'inclusion d'un hachage par clé pour chaque paquet. Avec ESP, le calcul du hachage ne comprend que l'en-tête ESP, le code de fin et la charge utile. L'en-tête IP n'est pas protégé par le hachage. ESP assure des services de confidentialité des données par le cryptage de la charge utile ESP à l'aide des algorithmes DES (Data Encryption Standard) ou 3DES (Triple DES). Des services de relecture de paquet sont prévus, par l'insertion d'un numéro de séquence pour chaque paquet.
+</li>
+</ul>
+
+<p>Il est plus facile de calculer et de vérifier le hachage de chacun des paquets que de les crypter et les décrypter. Si les performances constituent un souci majeur, vous pouvez protéger la majeure partie du trafic à l'aide d'AH. Lorsque la confidentialité est requise, choisissez plutôt ESP. Ainsi, vous pouvez recourir à AH pour protéger le trafic de votre intranet et ESP pour protéger le trafic envoyé sur Internet.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+L'observation relative aux performances suppose que vous n'utilisiez pas de cartes réseau de déchargement IPSec au sein de l'organisation. Les cartes réseau de ce type effectuent des calculs cryptographiques, comme le calcul et la vérification du hachage, et assurent des services de cryptage et de décryptage (propres à la carte elle-même), ce qui améliore les performances du trafic protégé par IPSec.
+</li>
+</ul>
+
+<h2> Trafic non protégé (utilisation de la règle de réponse par défaut)
+</h2>
+
+<p>Vous pouvez mettre très facilement en œuvre un déploiement de la sécurité du protocole Internet (IPSec) qui sécurise le trafic à destination d'un ensemble spécifique de serveurs, en procédant comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Placez les serveurs dans une unité d'organisation et attribuez une stratégie IPSec à un objet Stratégie de groupe de cette unité d'organisation, en incluant dans cette stratégie une règle qui exige le trafic sécurisé entre ces serveurs et tout autre ordinateur. Configurez l'action de filtrage de la règle de façon à autoriser les serveurs sécurisés à accepter des communications non sécurisées, mais en répondant toujours au moyen d'IPSec.
+</li>
+<li>
+Placez les ordinateurs clients dans une unité d'organisation et attribuez une stratégie IPSec à un objet Stratégie de groupe de cette unité d'organisation, stratégie qui utilise uniquement la règle de réponse par défaut. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecrule.htm">Règles</a>.
+</li>
+</ol>
+
+<p>Dans une telle configuration, le trafic suivant entre les ordinateurs clients et les serveurs sécurisés n'est pas sécurisé&nbsp;:</p>
+
+<ul>
+<li>
+La demande initiale envoyée par l'ordinateur client afin d'établir la communication n'est pas sécurisée car, dans la stratégie du client, aucune règle ne prescrit l'établissement d'une communication sécurisée avec le serveur sécurisé.
+</li>
+
+<li>
+Bien que des communications en continu soient sécurisées après la négociation de la sécurité entre le client et les serveurs sécurisés, l'association de sécurité (SA, <i>security association</i>) de mode rapide qui fournit les paramètres de sécurité du trafic risque d'expirer et d'être supprimée à la fois du serveur sécurisé et du client. Cette situation se produit lorsqu'il existe une connexion TCP et qu'aucun trafic n'est envoyé entre le client et le serveur sécurisé pendant une longue période. Le filtre dynamique créé sur le client par la règle de réponse par défaut est également supprimé une fois écoulé le délai qui lui est imparti.
+</li>
+
+<p>Si le serveur sécurisé envoie de nouvelles données sur la connexion existante, il renégocie l'association de sécurité de mode rapide avant d'envoyer ces données au client, car sa stratégie comporte une règle qui sécurise le trafic entre lui et tous les autres ordinateurs. Si toutefois le client envoie de nouvelles données alors que les associations de sécurité de mode rapide et le filtre dynamique ont expiré, ces données sont envoyées sans être sécurisées, car il n'existe sur le client aucune règle qui prescrit l'établissement de communications sécurisées avec le serveur sécurisé. Dans le cas de connexions TCP, un ou plusieurs segments TCP peuvent être envoyés sans être sécurisés par le client.</p>
+
+</ul>
+
+<p>L'une des conséquences de l'emploi de la règle de réponse par défaut est que le client peut envoyer des données non sécurisées à un serveur sécurisé au terme des délais impartis à l'association de sécurité de mode rapide et au filtre dynamique. Les clients s'en remettent à l'ordinateur avec lequel ils communiquent pour l'établissement de la connexion sécurisée, et cela aussi bien au moment où la communication débute que lorsqu'elle reprend après un délai suffisant pour entraîner l'expiration d'un filtre dynamique ou d'une association de sécurité de mode rapide précédemment établie. Pour empêcher les clients d'envoyer des données non sécurisées aux serveurs sécurisés, vous devez configurer la stratégie IPSec des clients en y ajoutant des règles qui provoquent l'établissement de communications sécurisées avec les serveurs sécurisés.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Les stratégies IPSec par défaut autorisent tout le trafic ICMP (Internet Control Message Protocol). Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecdfltpols.htm">Stratégies IPSec par défaut</a>.
+</li>
+</ul>
+
+
+</body>
+</html>
+
+ 

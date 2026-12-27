@@ -1,0 +1,88 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Créer une demande automatique de certificat pour des ordinateurs dans un objet Stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<p class="proclabel"><a name="a_sag_PKPprocsAutoCertReq">Pour créer une demande automatique de certificat pour des ordinateurs dans un objet Stratégie de groupe</a></p>
+
+<ol>
+<li>
+Ouvrez une session sur un domaine pour lequel vous disposez de privilèges d'administration, pour pouvoir intervenir sur l'objet de stratégie de groupe que vous voulez modifier.</li>
+<li>
+Ouvrez l'objet Stratégie de groupe que vous souhaitez modifier.</li>
+<li>Dans l'arborescence de la console, cliquez sur <b>Paramètres des demandes automatiques de certificat</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet de stratégie</i></li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Paramètres de sécurité</li>
+
+			<li class="branch">Stratégies de clé publique</li> 
+
+			<li class="branch">Paramètres des demandes automatiques de certificat</li>
+		</ul>
+	</div>
+	</li>
+<li>
+Dans le menu <b>Action</b>, pointez sur <b>Nouveau</b> puis cliquez sur <b>Demande automatique de certificat</b>. L'Assistant Création de demandes automatiques de certificats démarre. Suivez les étapes de l'Assistant pour créer une demande automatique de certificat pour les ordinateurs sur lesquels cet objet de stratégie de groupe est appliqué.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour ouvrir un objet Stratégie de groupe, consultez Rubriques connexes.
+</li>
+<li>
+Pour utiliser cette procédure, vous devez disposer de privilèges d'administration pour l'objet Stratégie de groupe.
+    </li>
+<li>
+   Cette procédure ne s'applique pas aux objets de stratégie locale.
+    </li>
+<li>
+Pour utiliser l'Assistant Création de demandes automatiques de certificats, vous avez besoin des informations suivantes&nbsp;:
+<ul>
+<li>
+Le <a class="glossaire" role="button" tabindex="0" title="Construction Windows qui profile les certificats (c&#x27;est-à-dire, qu&#x27;il préspécifie le format et le contenu) en fonction de leur utilisation prévue. Lors d&#x27;une demande de certificat à une Autorité de certification d&#x27;entreprise Windows, les demandeurs de certificat peuvent, en fonction de leurs droits d&#x27;accès, faire un choix parmi plusieurs types de certificats basés sur des modèles de certificat, tels qu&#x27;&lt;i&gt;Utilisateur&lt;/i&gt; et &lt;i&gt;Signature du code&lt;/i&gt;.">modèle de certificat</a> que vous voulez utiliser. Un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> basé sur le modèle sélectionné va être demandé automatiquement à la première occurrence de l'un des événements suivants&nbsp;: un utilisateur ouvre une session, la stratégie de groupe est modifiée ou un ordinateur est lié au domaine et est concerné par un paramètre de stratégie de groupe.</li>
+<li>
+Le nom dans votre domaine de l'<a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">Autorité de certification (CA)</a> qui va fournir le certificat demandé. La CA doit être une CA d'entreprise qui est configurée par son administrateur pour fournir le type de certificat qui est demandé.</li>
+</ul>
+</li>
+<li>Il peut y avoir seulement une demande de certificat pour chaque type de certificat par objet de stratégie de groupe.
+</li>
+</ul>
+	<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_pkpuncerten.htm">Paramètres des demandes automatiques de certificat</a></li><li><a href="sag_pkpuseautocerts.htm">Stratégie de demande automatique de certificat</a></li><li><a href="../spconcepts/gpedit_start.htm">Méthodes disponibles pour ouvrir le composant logiciel enfichable Stratégie de groupe.</a></li><li><a href="../spconcepts/gpedit_startfromds.htm">Ouvrir une stratégie de groupe à partir de Utilisateurs et ordinateurs Active Directory</a></li><li><a href="../spconcepts/gpedit_startfromadsitemgr.htm">Ouvrir une stratégie de groupe à partir de Sites et services Active Directory</a></li><li><a href="../spconcepts/gpedit_startstandalone.htm">Ouvrir une stratégie de groupe en tant que composant logiciel enfichable MMC autonome</a></li><li><a href="../mmc/mmc_author_tree_add_extension.htm">Ajouter un composant logiciel enfichable d&#x27;extension à une console MMC</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 

@@ -1,0 +1,323 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Del (erase)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Del (erase)</h1>
+
+
+
+<p>Supprime les fichiers spécifiés.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>del</b> [<i>Lecteur</i><b>:</b>]<wbr>[<i>Chemin</i>] <wbr><i>NomFichier</i> [ ...] <wbr>[<b>/p</b>] <wbr>[<b>/f</b>] <wbr>[<b>/s</b>] <wbr>[<b>/q</b>] <wbr>[<b>/a</b>[<b>:</b><i>attributs</i>]]</nobr></p>
+
+
+
+<p><nobr><b>erase</b> [<i>Lecteur</i><b>:</b>]<wbr>[<i>Chemin</i>] <wbr><i>NomFichier</i> [ ...] <wbr>[<b>/p</b>] <wbr>[<b>/f</b>] <wbr>[<b>/s</b>] <wbr>[<b>/q</b>] <wbr>[<b>/a</b>[<b>:</b><i>attributs</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier ou du jeu de fichiers à supprimer. <i>NomFichier</i> est obligatoire. Vous pouvez utiliser plusieurs noms de fichier. Séparez les noms de fichier par des espaces, des virgules ou des points-virgules.</dd>
+
+
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Vous invite à confirmer que vous voulez supprimer le fichier spécifié.</dd>
+
+	
+
+	<dt><b>/f</b></dt>
+
+
+
+	<dd>Force la suppression des fichiers dotés de l'attribut lecture seule.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Supprime les fichiers spécifiés du répertoire en cours et de tous ses sous-répertoires. Affiche le nom des fichiers au fur et à mesure qu'ils sont supprimés.</dd>
+
+	
+
+	<dt><b>/q</b></dt>
+
+
+
+	<dd>Spécifie le mode silencieux. Vous n'êtes pas invité à confirmer l'ordre de suppression. </dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Supprime les fichiers dotés des attributs spécifiés.</dd>
+
+	
+
+	<dt><i>attributs</i></dt>
+
+
+
+	<dd>Spécifie n'importe quel attribut de fichier suivant&nbsp;:</dd>
+
+	<table width="100%">
+
+<tr>
+
+<th>Attribut</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>r</b></td>
+
+<td>Lecture seule</td>
+
+</tr>
+
+<tr>
+
+<td><b>a</b></td>
+
+<td>Archive</td>
+
+</tr>
+
+<tr>
+
+<td><b>s</b></td>
+
+<td>Système</td>
+
+</tr>
+
+<tr>
+
+<td><b>h</b></td>
+
+<td>Caché</td>
+
+</tr>
+
+<tr>
+
+<td><b>-</b></td>
+
+<td>Préfixe de négation</td>
+
+</tr>
+
+</table>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation de <b>/p</b> 
+
+	<p>Si vous utilisez <b>/p</b>, <b>del</b> affiche le nom d'un fichier et le message suivant&nbsp;: </p>
+
+<p>
+
+<code>nom_de_fichier, Supprimer (O/N) ? </code></p>
+
+<p>
+
+Appuyez sur O pour confirmer la suppression, sur N pour l'annuler et afficher le nom du fichier suivant (si vous avez désigné un groupe de fichiers), ou sur CRTL+C pour mettre fin à la commande <b>del</b>.</p>
+
+    </li>
+
+    <li>
+
+    Désactivation des extensions de commandes
+
+	<p>Si vous désactivez les extensions de commande, l'option de ligne de commande <b>/s</b> affiche le nom de tous les fichiers qui n'ont pas été trouvés au lieu de ceux qui sont supprimés (le comportement est inversé). Pour plus d'informations sur la désactivation des extensions de commandes, consultez <b>cmd</b> dans Rubriques connexes.</p>
+
+    </li>
+
+    <li>
+
+    Suppression de plusieurs fichiers à la fois
+
+	<p>
+
+Vous pouvez supprimer tous les fichiers d'un dossier en tapant <b>del</b> suivi de [<i>Lecteur</i><b>:</b>]<i>Chemin</i>. Par exemple, la commande suivante supprime tous les fichiers du dossier \travail&nbsp;:</p>
+
+<p>
+
+<b>del \travail</b></p>
+
+<p>
+
+Vous pouvez aussi utiliser les caractères génériques (* et ?) pour supprimer plusieurs fichiers à la fois. Soyez cependant prudent lors de l'emploi de ces caractères avec la commande <b>del</b>, car vous risquez de supprimer des fichiers sans le vouloir. Par exemple, si vous tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<b>del *.* </b></p>
+
+<p>
+
+La commande <b>del</b> affiche l'invite suivante&nbsp;: </p>
+
+<p>
+
+<code>Tous les fichiers du répertoire seront supprimés ! Êtes-vous sûr (O/N) ? </code></p>
+
+<p>
+
+Appuyez sur O, puis sur ENTRÉE pour supprimer tous les fichiers du dossier en cours ou sur N, puis sur ENTRÉE pour annuler la suppression. </p>
+
+<p>
+
+Avant d'utiliser les caractères génériques avec la commande <b>del</b> en vue de supprimer un groupe de fichiers, vous pouvez employer ces mêmes caractères avec la commande <b>dir</b> pour afficher la liste des noms des fichiers inclus dans le groupe. </p>
+
+<p class="warning">Avertissement</p> 
+
+<ul>
+
+<li>
+
+Une fois que vous avez supprimé un fichier du disque à l'aide de la commande <b>del</b>, vous ne pouvez plus le récupérer. </li></ul>
+
+	</li>
+
+    <li>
+
+La commande <b>del</b> est disponible dans la console de récupération avec d'autres paramètres.
+
+    </li></ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour supprimer tous les fichiers d'un dossier nommé Test sur le lecteur&nbsp;C, tapez l'une des syntaxes suivantes&nbsp;: </p>
+
+<p>
+
+<b>del c:\test</b></p>
+
+<p>
+
+<b>del c:\test\*.* </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="rmdir.htm">Rmdir (rd)</a></li><li><a href="dir.htm">Dir</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

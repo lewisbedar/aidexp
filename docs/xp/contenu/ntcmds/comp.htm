@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Comp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Comp</h1>
+
+
+
+<p>Compare octet par octet le contenu de deux fichiers ou de groupes de fichiers.  <b>Comp</b> peut comparer des fichiers situés sur le même lecteur ou sur des lecteurs différents, ainsi que dans le même répertoire ou dans des répertoires différents. Pendant la comparaison, <b>comp</b> affiche les emplacements et les noms des fichiers.  Utilisée sans paramètre, la commande <b>comp</b> invite l'utilisateur à entrer les fichiers à comparer.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>comp</b> [<i>données1</i>] <wbr>[<i>données2</i>] <wbr>[<b>/d</b>] <wbr>[<b>/a</b>] <wbr>[<b>/l</b>] <wbr>[<b>/n=</b><i>nombre</i>] <wbr>[<b>/c</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>données1 </i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du premier fichier ou groupe de fichiers à comparer. Pour désigner plusieurs fichiers, vous pouvez utiliser des caractères génériques (* et ?).</dd>
+
+
+
+	<dt><i>données2 </i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du second fichier ou groupe de fichiers à comparer. Pour désigner plusieurs fichiers, vous pouvez utiliser des caractères génériques (* et ?).</dd>
+
+	
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Affiche les différences au format décimal. (Le format par défaut est le format hexadécimal.)</dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Affiche les différences sous forme de caractères.</dd>
+
+	
+
+	<dt><b>/l</b></dt>
+
+
+
+	<dd>Affiche le numéro de la ligne où se présente une différence au lieu d'afficher le décalage en octets.</dd>
+
+	
+
+	<dt><b>/n=</b><i>nombre </i></dt>
+
+
+
+	<dd>Compare les premières lignes des deux fichiers jusqu'à concurrence du <i>nombre</i>, même si les fichiers sont de tailles différentes.</dd>
+
+	
+
+	<dt><b>/c</b></dt>
+
+
+
+	<dd>Ne distingue pas les majuscules des minuscules lors de la comparaison.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Comparaison de fichiers de même nom
+
+	<p>
+
+	Les fichiers comparés peuvent porter le même nom, à condition qu'ils se trouvent dans des répertoires ou sur des lecteurs différents. Si vous ne spécifiez aucun nom de fichier pour le paramètre <i>données2</i>, le nom de fichier par défaut de <i>données2</i> est identique à celui de <i>données1</i>. Pour désigner des noms de fichiers, vous pouvez utiliser des caractères génériques (? et*). </p>
+
+    </li>
+
+    <li>
+
+    Cas particuliers pour <i>données1</i> et <i>données2</i>
+
+	<p>
+
+Si vous omettez les composants requis de <i>données1</i> ou <i>données2</i> ou si vous omettez <i>données2</i>, <b>comp</b> vous invite à spécifier les informations manquantes. Si <i>données1</i> ne contient qu'une lettre de lecteur ou un nom de répertoire sans nom de fichier, <b>comp</b> compare tous les fichiers du répertoire spécifié au fichier désigné dans <i>données2</i>. Si <i>données2</i> ne contient qu'une lettre de lecteur ou un nom de répertoire, <i>données2</i> a pour nom par défaut le même nom de fichier que <i>données1</i>. </p>
+
+    </li>
+
+    <li>
+
+    Identification des différences d'information par la commande comp
+
+	<p>
+
+Au cours du processus de comparaison, <b>comp</b> affiche des messages indiquant les emplacements des informations qui diffèrent dans les deux fichiers. Chaque message indique l'adresse mémoire du décalage des octets différents ainsi que le contenu des octets proprement dits (en notation hexadécimale si l'option de ligne de commande <b>/a</b> ou <b>/d</b> n'est pas utilisée). Le message se présente sous la forme suivante&nbsp;: </p>
+
+<p><code>Erreur de comparaison à OFFSET xxxxxxxx</code></p> 
+
+<p><code>fichier1 = xx</code></p>
+
+<p><code>fichier2 = xx </code></p>
+
+<p>
+
+Après 10 différences trouvées, <b>comp</b> arrête la comparaison des fichiers et affiche le message suivant&nbsp;: </p>
+
+<p><code>10 différences - comparaison arrêtée</code></p>
+
+	</li>
+
+	<li>Comparaison de fichiers de tailles différentes
+
+	<p>
+
+Il n'est possible de comparer des fichiers de tailles différentes que si l'option de ligne de commande <b>/n</b> est utilisée. Si les tailles des fichiers sont différentes, <b>comp</b> affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Les fichiers sont de taille différente.</code></p>
+
+<p>
+
+<code>Voulez-vous comparer d'autres fichiers (O/N) ?</code> </p>
+
+<p>
+
+Appuyez sur <b>O</b> pour comparer une autre paire de fichiers. Appuyez sur <b>N</b> pour arrêter la commande <b>comp</b>. </p>
+
+<p>
+
+Si vous appuyez sur <b>O</b> en réponse à l'invite, <b>comp</b> inclut toutes les options de ligne de commande éventuellement spécifiées sur la ligne de commande dans toutes les comparaisons suivantes jusqu'à ce que vous appuyiez sur <b>N</b> ou retapiez la commande. </p>
+
+<p>
+
+Lors d'une comparaison de fichiers de tailles différentes, utilisez l'option de ligne de commande <b>/n</b> pour ne comparer que le début de ces fichiers.</p>
+
+	</li>
+
+	<li>Comparaisons successives de fichiers
+
+	<p>
+
+Si vous utilisez des caractères génériques (* et ?) pour désigner plusieurs fichiers, <b>comp</b> trouve le premier fichier qui correspond à <i>données1</i> et le compare au fichier correspondant spécifié dans <i>données2</i>, s'il existe. La commande <b>comp</b> signale ensuite les résultats de la comparaison, puis procède de la même manière pour chaque fichier correspondant à <i>données1</i>. Une fois le processus achevé, <b>comp</b> affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Voulez-vous comparer d'autres fichiers (O/N) ? </code></p>
+
+<p>
+
+Pour comparer d'autres fichiers, appuyez sur <b>O</b>. La commande <b>comp</b> vous réclame alors l'emplacement et le nom des nouveaux fichiers. Pour arrêter les comparaisons, appuyez sur <b>N</b>. Quand vous appuyez sur <b>O</b>, <b>comp</b> vous invite à spécifier les options de ligne de commande. Si vous n'en spécifiez aucune, <b>comp</b> utilise ceux du cycle précédent. </p>
+
+	</li>
+
+	<li>Si comp ne trouve pas les fichiers
+
+	<p>
+
+Si <b>comp</b> ne trouve pas le ou les fichiers spécifiés, un message vous demande si vous voulez en comparer d'autres. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour comparer le contenu du répertoire C:\Rapports à celui du répertoire de sauvegarde \\Ventes\Sauv\Avril, tapez&nbsp;:</p>
+
+<p>
+
+<b>comp c:\rapports \\ventes\sauv\avril </b></p>
+
+<p>
+
+Pour comparer les dix premières lignes des fichiers texte du répertoire \Facture et afficher le résultat en notation décimale, tapez&nbsp;:</p>
+
+<p>
+
+<b>comp \facture\*.txt \facture\sauv\*.txt /n=10 /d</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="diskcomp.htm">Diskcomp</a></li><li><a href="fc.htm">Fc</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

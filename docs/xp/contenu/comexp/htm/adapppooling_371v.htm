@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Application Pooling Administration Concepts</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_application_pooling_administration_concepts"></a>Concepts d'administration du pool d'application</h1>
+
+<p>Le service Pool d'application COM+ améliore la fiabilité du système en permettant la mise à l'échelle des processus à thread unique, de même que le pool de thread permet la mise à l'échelle des objets à thread unique. Cette capacité est particulièrement utile dans des cas où le code hérité (dans lequel aucun modèle de thread n'est défini) doit s'exécuter dans le cloisonnement à thread unique principal.</p>
+
+<p>Le pool d'application peut également permettre une récupération en cas de défaillance dans des processus uniques en fournissant d'autres processus en cours d'exécution capables de traiter les activations. Par exemple, si trois processus sont en cours d'exécution pour une seule application et qu'un processus échoue, les autres processus ne sont pas affectés et le risque de perte du travail est moindre. Si le service <a href="adprocessrecycling_8spz.htm">Recyclage d'application COM+</a> est également activé, le pool d'application garantit davantage de fiabilité et de stabilité, car un seul processus en cours d'exécution parmi le nombre spécifié est recyclé à un moment donné.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Les applications bibliothèque possèdent les propriétés de recyclage et de pool de leur processus hôte.</p>
+
+<p>Grâce au service Pool d'application COM+, vous pouvez utiliser l'outil d'administration Services de composants pour spécifier plusieurs processus serveur, qui agissent ensuite en pratique comme une seule application. Lorsque l'application démarre, COM+ crée un nombre spécifié de processus Dllhost, qui traitent simultanément les activations de l'application. N'importe quelle instance de processus Dllhost peut traiter n'importe quel appel à l'application serveur.</p>
+
+<p>Pour configurer le pool d'application à l'aide de l'outil d'administration Services de composants, il suffit d'entrer une valeur entière dans le champ <b>Taille du pool</b> de la page de propriétés <b>Mise en pool et recyclage</b>. Cette valeur spécifie le nombre maximal de processus Dllhost simultanés qui doivent être démarrés pour traiter les activations d'une application. Si la valeur&nbsp;1, qui est la valeur par défaut, est définie pour le champ <b>Taille du pool</b>, le service Pool d'application COM+ est désactivé.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la configuration du pool d'application à l'aide de l'outil d'administration Services de composants, consultez <a href="adapppooling_7unb.htm">Configuration du pool d'application</a>. Vous avez aussi la possibilité de configurer par programme le pool d'application à l'aide du Kit de développement d'administration COM+.</p>
+<br>
+</body>
+</html>

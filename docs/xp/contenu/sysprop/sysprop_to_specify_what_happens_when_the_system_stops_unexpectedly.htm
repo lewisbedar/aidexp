@@ -1,0 +1,190 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">					  
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Spécifier le comportement du système lorsqu'il s'arrête de façon inattendue</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="procLabel"><a name="sysprop_to_specify_what_happens_when_the_system_stops_unexpectedly">Pour spécifier le comportement du système lorsqu'il s'arrête de façon inattendue</a></p>
+
+
+
+<ol>
+
+<li>Dans le Panneau de configuration, ouvrez le composant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Système</a>.</li>
+
+<li>Sous l'onglet <b>Avancé</b>, cliquez sur <b>Paramètres</b> sous <b>Démarrage et récupération</b>, puis sous <b>Défaillance du système</b>, sélectionnez les actions que devra effectuer Windows en cas d'<a class="glossaire" role="button" tabindex="0" title="Erreur grave qui affecte le système d&#x27;exploitation et qui risque de mettre vos données en péril. Le système d&#x27;exploitation génère un message clair, un écran signalant une erreur d&#x27;arrêt, plutôt que de poursuivre et d&#x27;altérer éventuellement vos données. L&#x27;erreur d&#x27;arrêt est aussi appelée erreur irrécupérable ou fatale.">Erreur d'arrêt</a>.</li>
+
+<ul>
+
+<li><b>Envoyer une alerte administrative</b> indique que votre administrateur système sera informé.</li>
+
+
+
+<li><b>Redémarrer automatiquement</b> indique que Windows redémarrera automatiquement votre ordinateur.</li>
+
+</ul>
+
+<li>Sous <b>Écriture des informations de débogage</b>, choisissez le type d'informations que Windows doit enregistrer lorsque le système s'arrête de façon inattendue.</li>
+
+<ul>
+
+<li><b>Image mémoire partielle&nbsp;:</b> Enregistre le plus petit ensemble d'informations utiles qui permettront d'identifier le problème. Si vous choisissez cette option, Windows crée un nouveau fichier (d'une taille égale à 64&nbsp;Ko) chaque fois que le système s'arrête de façon inattendue. Un historique de ces fichiers est stocké dans le répertoire listé sous <b>Répertoire de l'image mémoire partielle</b>.</li>
+
+
+
+<li><b>Image mémoire du noyau&nbsp;:</b> N'enregistre que la mémoire du noyau, ce qui (en comparaison à une image mémoire complète) accélère l'enregistrement d'informations dans un fichier journal si le système s'arrête de façon inattendue. Pour une image mémoire du noyau, l'espace disque qui doit être disponible pour le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> dépend de la quantité de mémoire vive (RAM) de l'ordinateur (même si l'espace maximal qui doit être disponible pour une image mémoire du noyau est de 2&nbsp;060&nbsp;Mo). Le tableau suivant fournit des instructions&nbsp;:
+
+<table>
+
+<tr>
+
+<th>Taille de la mémoire vive (RAM)&nbsp;&nbsp;</th>
+
+<th>Le fichier d'échange ne doit pas être inférieur à</th>
+
+</tr>
+
+<tr>
+
+<td>256 Mo&ndash;1&nbsp;373&nbsp;Mo</td>
+
+<td>Une fois et demie la taille de la mémoire vive (RAM)</td>
+
+</tr>
+
+<tr>
+
+<td>Au moins 1&nbsp;374&nbsp;Mo</td>
+
+<td>2&nbsp;060&nbsp;Mo (quantité de données maximale dans une image mémoire du noyau)</td>
+
+</tr>
+
+</table>
+
+
+
+
+
+</li>
+
+<li><b>Image mémoire complète</b> Indisponible sur des systèmes avec 4&nbsp;Go de mémoire vive et sur des systèmes qui utilisent l'extension d'adresse physique (PAE). Enregistre la totalité de la mémoire système lorsque le système s'arrête de façon inattendue. Si vous choisissez cette option, vérifiez que vous disposez sur le volume d'amorçage d'un fichier d'échange d'une taille suffisante pour contenir la totalité de la mémoire vive (RAM) physique, plus 1&nbsp;Mo.</li>
+
+</ul>
+
+ 
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="para1">XOX</span></noloc>
+
+</li>
+
+<li>Vous devez ouvrir une session sur l'ordinateur local en tant qu'<a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateur</a> pour modifier les options de défaillance du système.</li>
+
+
+
+<li>En configurant les options de vidage de la mémoire, vérifiez également les paramètres de la taille du fichier d'échange sur le volume d'amorçage. Définissez la taille du fichier en fonction des instructions précédentes. Pour plus d&rsquo;informations sur la façon de définir la taille du fichier d'échange, consultez Rubriques connexes.
+
+
+
+<p>Il est conseillé d'utiliser la même valeur pour la taille minimale et la taille maximale du fichier d'échange. Cela empêche le fichier d'augmenter ou de diminuer constamment, ce qui à son tour empêche la fragmentation inutile du disque.</p></li>
+
+
+
+<li>Si vous choisissez <b>Image mémoire du noyau</b>, veillez à ne pas définir une taille de fichier d'échange plus petite que celles répertoriées dans la procédure, car les informations dont vous avez besoin risquent de ne pas être capturées.</li>
+
+
+
+<li>Si vous choisissez <b>Image mémoire du noyau</b> ou <b>Image mémoire complète</b> en activant la case à cocher <b>Remplacer tous les fichiers existants</b>, Windows écrit toujours dans le fichier de même nom. Pour enregistrer les fichiers de vidage particuliers, désactivez la case à cocher <b>Remplacer tous les fichiers existants</b> et changez le nom du fichier après chaque erreur d'arrêt.</li>
+
+
+
+<li> Vous pouvez économiser de la mémoire en désactivant les options <b>Écrire une information de débogage vers</b>, <b>Écrire un événement dans le journal système</b> ou <b>Envoyer une alerte administrative</b>. La quantité de mémoire économisée varie selon l'ordinateur, mais elle est habituellement de l'ordre de 60 à 70&nbsp;Ko, ce qui correspond à la mémoire requise par les pilotes pour activer ces fonctionnalités. </li>
+
+
+
+<li>Si vous contactez les Services de Support Technique des produits Microsoft à propos d'une erreur d'arrêt, il est probable que le fichier de vidage de la mémoire créé lorsque l'erreur d'arrêt s'est produite vous sera demandé.</li>
+
+</ul>
+
+
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sysprop_overview_01.htm">Vue d&#x27;ensemble des Propriétés système</a></li><li><a href="sysprop_to_view_system_properties.htm">Afficher les propriétés du système</a></li><li><a href="sysprop_to_perform_a_remote_reboot.htm">Exécuter un arrêt à distance</a></li><li><a href="../newfeat1/windows_wmi_overview.htm">Vue d&#x27;ensemble de l&#x27;infrastructure WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+

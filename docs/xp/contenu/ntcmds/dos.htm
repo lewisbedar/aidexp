@@ -1,0 +1,189 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Dos</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Dos</h1>
+
+
+
+<p>Demande au sous-système <nobr>MS-DOS</nobr> de maintenir une liaison avec la zone de mémoire haute (HMA) ou de se charger partiellement dans cette zone.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>dos=</b>{<b>high</b>|<b>low</b>}[{<b>,umb</b>|<b>,noumb</b>}]</nobr></p>
+
+
+
+<p><nobr><b>dos=</b>{[<b>high,</b>|<b>low,</b>}]{<b>umb</b>|<b>noumb</b>}</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>{<b>high</b>|<b>low </b></dt>
+
+
+
+	<dd>Détermine si le sous-système <nobr>MS-DOS</nobr> doit essayer de se charger partiellement dans la zone de mémoire haute ou non. Utilisez <b>high</b> pour autoriser le sous-système <nobr>MS-DOS</nobr> à se charger lui-même dans la zone de mémoire haute. Utilisez <b>low</b> pour conserver la totalité du sous-système <nobr>MS-DOS</nobr> dans la mémoire conventionnelle. Le paramètre par défaut est <b>low</b>.</dd>
+
+
+
+	<dt>{<b>umb</b>|<b>noumb</b>}</dt>
+
+
+
+	<dd>Détermine si le sous-système <nobr>MS-DOS</nobr> doit maintenir une liaison entre la mémoire conventionnelle et la zone de mémoire haute. <b>Umb</b> fournit cette liaison. <b>Noumb</b> déconnecte cette liaison. Le paramètre par défaut est <b>noumb</b>.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Installation de Himem.sys pour <b>dos=umb</b> ou <b>dos=high</b>
+
+	<p>
+
+Pour pouvoir spécifier <b>dos=umb </b>ou <b>dos=high</b>, vous devez obligatoirement installer le pilote de périphérique HiMem.sys. </p>
+
+    </li>
+
+    <li>
+
+    Utilisation de <b>umb</b> 
+
+	<p>Pour pouvoir charger des programmes et des pilotes de périphérique dans la zone de mémoire haute, vous devez spécifier <b>dos=umb</b>. L'emploi de cette zone libère davantage de mémoire conventionnelle pour les programmes. Il est également nécessaire d'installer un fournisseur de blocs de mémoire haute (UMB).</p>
+
+    </li>
+
+	<li>
+
+	Emploi du paramètre <b>high</b>
+
+	<p>Si vous spécifiez le paramètre <b>high</b>, le sous-système <nobr>MS-DOS</nobr> tente de charger une partie de lui-même dans la zone de mémoire haute. Le chargement d'une partie de <nobr>MS-DOS</nobr> dans la zone de mémoire haute libère de la mémoire conventionnelle pour les programmes.</p>
+
+	</li>
+
+	<li>
+
+	Combinaison de paramètres
+
+	<p>
+
+Si vous spécifiez le paramètre <b>high</b>, le sous-système <nobr>MS-DOS</nobr> tente de charger une partie de lui-même dans la zone de mémoire haute. Le chargement d'une partie de <nobr>MS-DOS</nobr> dans la zone de mémoire haute libère de la mémoire conventionnelle pour les programmes. </p>
+
+<p>
+
+À condition de les séparer par des virgules, il est possible d'inclure plusieurs paramètres sur une même ligne de commande <b>dos</b>. Par exemple, la syntaxe suivante est valide&nbsp;: </p>
+
+<p>
+
+<b>dos=umb,low<br> dos=high,umb</b></p>
+
+<p>
+
+La commande <b>dos</b> peut être placée n'importe où dans le fichier Config.nt ou dans le fichier de démarrage équivalent. </p>
+
+	</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="devicehigh.htm">Devicehigh</a></li><li><a href="loadhigh.htm">Loadhigh</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

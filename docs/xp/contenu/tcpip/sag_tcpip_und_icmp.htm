@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Protocole ICMP (Internet Control Message Protocol)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="sag_tcpip_und_icmp">Protocole ICMP (Internet Control Message Protocol)</a></h1>
+
+
+
+<p>Le protocole ICMP (Internet Control Message Protocol) est une norme TCP/IP obligatoire d&eacute;finie dans la RFC&nbsp;792, &quot;&nbsp;Internet Control Message Protocol (ICMP)&nbsp;&quot;. Avec ICMP, les h&ocirc;tes et les routeurs qui utilisent la communication IP peuvent faire &eacute;tat des erreurs et &eacute;changer des informations sur le contr&ocirc;le limit&eacute; et sur l'&eacute;tat.</p>
+
+
+
+<p>Les messages ICMP sont g&eacute;n&eacute;ralement envoy&eacute;s automatiquement dans l'un des cas suivants&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Un datagramme IP ne peut pas atteindre sa destination.</li>
+
+<li>Un routeur IP (passerelle) ne peut pas transmettre les datagrammes sur l'&eacute;tat de la transmission.</li>
+
+<li>Un routeur IP redirige l'h&ocirc;te d'envoi pour utiliser un meilleur itin&eacute;raire vers la destination.</li>
+
+</ul>
+
+
+
+<p>Les messages ICMP sont encapsul&eacute;s et envoy&eacute;s dans les datagrammes IP, comme le montre l'illustration suivante.</p>
+
+
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows"> Encapsulation ICMP dans un datagramme IP</a></span> <span class="printonly"><img src="../ntart/s07ag_tcp.gif"></span>
+
+
+
+<p>Diff&eacute;rents types de messages ICMP sont identifi&eacute;s dans l'en-t&ecirc;te ICMP. Les messages ICMP &eacute;tant trait&eacute;s dans des datagrammes IP, ils ne sont pas fiables.</p>
+
+
+
+<p>Les messages ICMP les plus courants sont list&eacute;s et d&eacute;crits dans le tableau suivant.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Message ICMP</th>
+
+<th>Description&nbsp;:</th>
+
+</tr>
+
+<tr>
+
+<td>Echo request (requ&ecirc;te d'&eacute;cho)</td>
+
+<td>D&eacute;termine si un n&oelig;ud IP (un h&ocirc;te ou un routeur) est disponible sur le r&eacute;seau.</td>
+
+</tr>
+
+<tr>
+
+<td>Echo reply (r&eacute;ponse d'&eacute;cho)</td>
+
+<td>R&eacute;pond &agrave; une requ&ecirc;te d'&eacute;cho ICMP.</td>
+
+</tr>
+
+<tr>
+
+<td>Destination unreachable (destination inaccessible)</td>
+
+<td>Informe l'h&ocirc;te qu'un datagramme ne peut pas &ecirc;tre livr&eacute;.</td>
+
+</tr>
+
+<tr>
+
+<td>Source quench (extension de source)</td>
+
+<td>Informe l'h&ocirc;te pour r&eacute;duire la vitesse &agrave; laquelle il envoie les datagrammes &agrave; cause de la congestion.</td>
+
+</tr>
+
+<tr>
+
+<td>Redirect (redirection)</td>
+
+<td>Informe l'h&ocirc;te d'un itin&eacute;raire pr&eacute;f&eacute;r&eacute;.</td>
+
+</tr>
+
+<tr>
+
+<td>Time exceeded (d&eacute;passement de la temporisation)</td>
+
+<td>Indique que la dur&eacute;e de vie TTL (Time-to-Live) d'un datagramme IP a &eacute;t&eacute; d&eacute;pass&eacute;e.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Vous pouvez utiliser la commande <b>ping</b> pour envoyer des messages de requ&ecirc;te d'&eacute;cho ICMP et enregistrer la r&eacute;ception des messages des r&eacute;ponses d'&eacute;cho ICMP. Avec ces messages, vous pouvez d&eacute;tecter les probl&egrave;mes de communication de r&eacute;seau ou d'h&ocirc;te et r&eacute;soudre les probl&egrave;mes courants de connectivit&eacute; TCP/IP.</p>
+
+
+
+<p>Pour plus d'informations sur ICMP, consultez la RFC&nbsp;792, &quot;&nbsp;Internet Control Message Protocol (ICMP)&nbsp;&quot;. Pour plus d'informations sur la mani&egrave;re d'obtenir les RFC, consultez <a id="specLoc" href="sag_tcpip_add_standards.htm#sag_tcpip_obtainingrfcs">Obtention des RFC</a>.</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_pingconnect.htm">Tester les connexions TCP/IP à l&#x27;aide des commandes ping et net view</a></li><li><a href="sag_tcpip_pro_ping.htm">Tester une configuration TCP/IP à l&#x27;aide de la commande ping</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

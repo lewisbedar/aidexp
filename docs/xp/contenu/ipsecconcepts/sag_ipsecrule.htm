@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Règles</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecrule">Règles</a></h1>
+
+<p>Chaque stratégie IPSec se compose d'une ou de plusieurs règles qui déterminent le comportement de la sécurité IP (IPSec). La configuration des règles IPSec s'effectue au moyen de l'onglet <b>Règles</b> de la boîte de dialogue des propriétés d'une stratégie IPSec. Chaque règle IPSec contient les éléments de configuration suivants&nbsp;:</p>
+
+<ul>
+<li>
+<a id="specLoc" href="sag_ipsecfilter-fspec.htm">Liste de filtres</a>
+</li>
+<p>
+Vous sélectionnez une seule liste de filtres composée d'un ou de plusieurs filtres de paquets prédéfinis décrivant les types de trafic auxquels s'applique l'action de filtrage associée à cette règle. La configuration des listes de filtres s'effectue au moyen de l'onglet <b>Liste de filtres IP</b> de la boîte de dialogue des propriétés d'une règle IPSec au sein d'une stratégie IPSec.
+</p>
+<li>
+<a id="specLoc" href="sag_ipsecnegpol-sm.htm">Action de filtrage</a>
+</li>
+<p>
+Vous sélectionnez une seule action de filtrage constituée du type d'action (autorisation, blocage ou sécurisation) à appliquer aux paquets correspondant à la liste de filtres. Dans le cas de l'action de filtrage de sécurisation, les données de négociation contiennent une ou plusieurs méthodes de sécurité employées (par ordre de préférence) durant les négociations IKE et d'autres paramètres IPSec. Chacune de ces méthodes détermine le protocole de sécurité (comme AH ou ESP), les algorithmes cryptographiques spécifiques et les paramètres de régénération des clés de session à utiliser. La configuration des données de négociation s'effectue au moyen de l'onglet <b>Action de filtrage</b> de la boîte de dialogue des propriétés d'une règle IPSec au sein d'une stratégie IPSec.
+</p>
+<li>
+<a id="specLoc" href="sag_ipsecauthenticte.htm">Méthodes d'authentification</a>
+</li>
+<p>
+Vous pouvez configurer une ou plusieurs méthodes d'authentification (par ordre de préférence), qui seront utilisées pour l'authentification des homologues IPSec durant les négociations de mode principal. Les méthodes d'authentification disponibles sont le protocole Kerberos&nbsp;V5, l'utilisation d'un certificat émis par une Autorité de certification donnée ou une clé pré-partagée. La configuration des données de négociation s'effectue au moyen de l'onglet <b>Méthodes d'authentification</b> de la boîte de dialogue des propriétés d'une règle IPSec au sein d'une stratégie IPSec.
+</p>
+<li>
+<a id="specLoc" href="sag_ipsectunnelui.htm">Point de terminaison du tunnel</a>
+</li>
+<p>
+Indique si le trafic utilise le mode de tunnel et, si c'est le cas, l'adresse IP du point de terminaison du tunnel. Dans le cas du trafic sortant, ce point de terminaison est l'adresse IP de l'homologue du tunnel IPSec. Pour le trafic entrant, il s'agit d'une adresse IP locale. La configuration du point de terminaison du tunnel s'effectue au moyen de l'onglet <b>Paramètres du tunnel</b> de la boîte de dialogue des propriétés d'une règle IPSec au sein d'une stratégie IPSec. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsec_und11.htm">Mode de tunnel</a>.
+</p>
+<li>
+<a id="specLoc" href="sag_ipsecadapter.htm">Type de connexion</a>
+</li>
+<p>
+Indique si la règle s'applique à des connexions de réseau local (LAN, <i>Local Area Network</i>), d'accès à distance ou les deux. La configuration du type de connexion s'effectue au moyen de l'onglet <b>Type de connexion</b> de la boîte de dialogue des propriétés d'une règle IPSec au sein d'une stratégie IPSec.
+</p>
+</ul>
+
+<p>Les règles d'une stratégie sont affichées dans Stratégies de sécurité IP par ordre alphabétique inverse, d'après le nom de la liste de filtres sélectionnée pour chaque règle. Il n'existe aucune méthode qui permette de spécifier l'ordre d'application des règles dans une stratégie. Le pilote IPSec organise automatiquement les règles de la liste de filtres de la plus spécifique à la moins spécifique. Ainsi, il applique une règle contenant une liste de filtres définissant des ports TCP et des adresses IP individuelles avant d'appliquer une règle comportant une liste de filtres qui définit toutes les adresses d'un sous-réseau.</p>
+
+<h2><a name="default_response">Règle de réponse par défaut</a></h2>
+
+<p>
+La règle de réponse par défaut, qui peut être utilisée dans toutes les stratégies, présente comme paramètre de liste de filtres <b>&lt;Dynamique&gt;</b> et comme action de filtrage <b>Réponse par défaut</b> lorsque vous affichez la liste des règles à l'aide du composant logiciel enfichable Stratégies de sécurité IP. Elle peut être désactivée, mais pas supprimée. Elle est activée pour toutes les stratégies IPSec par défaut et vous pouvez l'activer si vous créez de nouvelles stratégies à l'aide de l'Assistant Stratégie de sécurité IP.
+</p>
+<p>
+La règle de réponse par défaut sert à garantir que l'ordinateur répond aux demandes de communication sécurisée. Si aucune règle n'est définie dans la stratégie active d'un ordinateur qui demande une communication sécurisée, c'est la règle de réponse par défaut qui est appliquée et la sécurité est négociée. Par exemple, si l'ordinateur&nbsp;A communique de façon sécurisée avec l'ordinateur&nbsp;B et que, sur ce dernier, aucun filtre entrant n'est défini pour l'ordinateur&nbsp;A, c'est la règle de réponse par défaut qui est appliquée.
+</p>
+<p>
+Vous pouvez configurer les méthodes d'authentification et le type de connexion de la règle de réponse par défaut. Le paramètre de liste de filtres <b>&lt;Dynamique&gt;</b> indique que la liste de filtres n'est pas configurée, mais que les filtres sont créés automatiquement suite à la réception des paquets de négociation IKE. L'action de filtrage <b>Réponse par défaut</b> indique que l'action du filtre (autorisation, blocage ou négociation de la sécurité) ne peut pas être configurée. Vous pouvez toutefois configurer les éléments suivants&nbsp;:
+</p>
+
+<ul>
+<li>
+les méthodes de sécurité et leur ordre de préférence sous l'onglet <b>Méthodes de sécurité</b> de la boîte de dialogue des propriétés de la règle de réponse par défaut du composant logiciel enfichable Stratégies de sécurité IP&nbsp;;
+</li>
+<li>
+les méthodes d'authentification et leur ordre de préférence sous l'onglet <b>Méthodes d'authentification</b> de la boîte de dialogue des propriétés de la règle de réponse par défaut du composant logiciel enfichable Stratégies de sécurité IP (la méthode d'authentification par défaut de la règle de réponse par défaut des nouvelles stratégies IPSec étant configurée au moyen de l'Assistant Stratégie de sécurité IP).
+</li>
+</ul>
+
+</body>
+</html>
+ 

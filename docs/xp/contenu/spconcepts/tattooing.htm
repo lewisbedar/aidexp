@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Stratégies système de Windows&nbsp;NT&nbsp;4.0</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Stratégies système de Windows&nbsp;NT&nbsp;4.0</h1>
+
+<p>Si vous mettez à niveau un ordinateur Windows&nbsp;NT&nbsp;4.0 vers Windows&nbsp;XP, l'ordinateur reçoit uniquement la stratégie de groupe Configuration ordinateur, pas la stratégie système de Windows&nbsp;NT&nbsp;4.0. La <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégie</a> reçue par l'utilisateur ayant ouvert une session sera la stratégie de groupe Configuration utilisateur, à condition que le compte d'utilisateur figure dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Si le compte d'utilisateur est géré par un contrôleur de domaine Windows&nbsp;NT&nbsp;4.0, l'utilisateur reçoit une stratégie système utilisateur de Windows&nbsp;NT&nbsp;4.0.</p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="machine.htm">Configuration ordinateur</a> et <a id="specLoc" href="user.htm">Configuration utilisateur</a>.
+
+<h2>Zones du Registre réservées à la stratégie de groupe</h2>
+
+<p>Les stratégies fournies avec Windows&nbsp;XP ou Windows&nbsp;2000 ne définissent les clés et les valeurs du Registre que sur l'une des quatre arborescences réservées suivantes&nbsp;:</p>
+
+<ul>
+<li><b>HKEY_LOCAL_MACHINE<wbr>\Software\Policies</b></li>
+<li><b>HKEY_CURRENT_USER<wbr>\Software\Policies</b></li>
+<li><b>HKEY_LOCAL_MACHINE<wbr>\Software\Microsoft\<br>Windows\CurrentVersion\Policies</b></li>
+<li><b>HKEY_CURRENT_USER<wbr>\Software\Microsoft\<br>Windows\CurrentVersion\Policies</b></li>
+</ul>
+
+<p>Les deux premières sont à utiliser de préférence. Les quatre arborescences sont protégées et ne peuvent être modifiées que par un administrateur.</p>
+
+<p>Lorsqu'une Stratégie de groupe change pour une raison quelconque, ces arborescences sont nettoyées et les nouvelles stratégies sont ré-écrites.</p>
+
+<p>Les stratégies Windows&nbsp;NT&nbsp;4.0 ne respectent pas ces arborescences spéciales et elles peuvent écrire dans n'importe quelle partie du <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">Registre</a>. Lorsqu'une telle stratégie a été appliquée, elle persiste tant que la valeur n'est pas volontairement inversée, soit par une stratégie de style Windows&nbsp;NT&nbsp;4.0 qui en annule l'effet, soit par modification du Registre.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+    À l'aide de la procédure permettant d'ajouter ou de supprimer un modèle d'administration (fichier .adm), il est possible d'ajouter des modèles d'administration dans une stratégie de groupe définissant les valeurs du Registre hors du cadre des arborescences Stratégie de groupe Windows&nbsp;XP approuvées, bien que Windows&nbsp;XP n'inclut pas de fichier .adm. L'installation de fichiers .adm de style Windows&nbsp;NT&nbsp;4.0 peut provoquer l'utilisation permanente et indésirable de paramètres du Registre.
+<p>Pour plus d'informations, consultez <a id="specLoc" href="adm.htm">Modèles d'administration</a> et <a id="specloc" href="gptext_addtemplate.htm">	Pour ajouter ou supprimer un modèle d'administration (fichier .adm)</a>.</p>
+</li>
+
+<p>Si vous devez utiliser cette procédure ainsi, consultez les informations sur l'utilisation de la case à cocher <b>Affiche uniquement les paramètres de stratégie qui peuvent être gérés complètement</b> dans <a id="specloc" href="gpe_filterui.htm">	Pour filtrer l'affichage proposé par les modèles d'administration</a> ainsi que les informations sur le paramètre Stratégie de groupe <b>Appliquer Afficher uniquement les stratégies</b> dans <a id="specloc" href="gptext_addtemplate.htm">	Pour ajouter ou supprimer un modèle d'administration (fichier .adm)</a>.</p>
+	
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;: </p>
+<ul><li><a id="specLoc" href="sag_spconcepts_27.htm">Systèmes d'exploitation clients</a></li>
+<li><a id="specLoc" href="adminad.htm">Rôle des modèles d'administration</a></li>
+<li><a id="specLoc" href="poleditad.htm">Rôle de l'Éditeur de stratégie système</a></li>
+<li><a id="specLoc" href="gpe_shippedadms.htm">Fichiers .adm fournis avec Windows</a></li>
+<li><a id="specloc" href="sag_sp_bestprac.htm">Méthodes conseillées</a></li>
+<li><a id="specloc" href="gpe_resources.htm">Ressources</a></li></ul>
+
+
+
+</body>
+</html>
+
+

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Autoriser la redirection du fuseau horaire</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Autoriser la redirection du fuseau horaire</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Services Terminal Server\Redirection de données client/server\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie si l'ordinateur client doit être autorisé à rediriger ses paramètres de fuseau horaire vers la session des services Terminal Server.</p><p>Par défaut, le fuseau horaire de la session est le même que celui du serveur et l'ordinateur client ne peut pas rediriger les informations relatives à son fuseau horaire.</p><p>Si vous activez ce paramètre, les clients en mesure de rediriger le fuseau horaire envoient les informations relatives à celui-ci au serveur. L'heure de base du serveur est ensuite utilisée pour calculer l'heure de la session en cours (heure de la session en cours=heure de base du serveur + fuseau horaire du client). Actuellement, Connexion Bureau à distance et Windows CE 5.1 sont les seuls clients capables de rediriger le fuseau horaire.</p><p>La session 0 (la session de la console) possède toujours les paramètres et le fuseau horaire du serveur. Pour modifier l'heure système et le fuseau horaire, connectez-vous à la session 0.</p><p>Si vous désactivez ce paramètre, la redirection du fuseau horaire est impossible.</p><p>Si vous ne configurez pas ce paramètre, la redirection du fuseau horaire n'est pas spécifiée au niveau de la stratégie de groupe et le comportement par défaut consiste à désactiver la redirection du fuseau horaire.</p><p>Lorsqu'un administrateur modifie ce paramètre, seules les nouvelles connexions affichent le comportement indiqué par le nouveau paramètre. Les sessions initiées avant la modification doivent être fermées, puis rouvertes pour que le nouveau paramètre entre en vigueur. Microsoft recommande à tous les utilisateurs de fermer la session sur le serveur après la modification de ce paramètre.</p><p>Remarque : la redirection du fuseau horaire n'est possible que lors de la connexion à un serveur Terminal Server de la famille Windows Server 2003.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

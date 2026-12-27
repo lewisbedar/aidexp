@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir les tampons du journal de suivi</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="ProcLabel">Pour définir les tampons du journal de suivi</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b> et cliquez sur <b>Journaux de traçage</b>.</li>
+
+<li>Dans le volet d'informations, double-cliquez sur le journal.</li>
+
+<li>Cliquez sur l'onglet <b>Options avancées</b>.</li>
+
+<li>Dans <b>Taille de la mémoire tampon</b>, spécifiez la taille du tampon en kilo-octets (Ko) à utiliser pour la collection de données de suivi.</li>
+
+<li>Dans <b>Minimum</b>, spécifiez le plus petit nombre de mémoires tampons à utiliser pour les données de suivi.</li>
+
+<li>Dans <b>Maximum</b>, spécifiez le plus grand nombre de mémoires tampons à utiliser pour les données de suivi.</li>
+
+<li>Pour que le fournisseur de suivi vide périodiquement les tampons, activez la case à cocher <b>Transférer les données du tampon au journal au moins toutes les</b> et spécifiez l'intervalle de transfert en secondes.</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+	<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+</ul>
+
+</div>
+
+
+
+
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+	<li>Tapez&nbsp;:
+
+	<p><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;bs</b>&nbsp;{<i>valeur</i>} <b>&ndash;nb</b>&nbsp;{<i>mini</i>&nbsp;<i>maxi</i>} <b>&ndash;ft</b>&nbsp;<i>[[hh:]mm:]ss</i></p>
+
+	 </li>
+
+</ol>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>update</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Met à jour la requête de collection nommée <i>nom_collection</i>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;bs</b> {<i>valeur</i>}</td>
+
+<td>Spécifie la taille du tampon du journal de suivi en <i>n</i> kilo-octets (Ko).</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;nb</b> {<i>mini</i> <i>maxi</i>}</td>
+
+<td>Spécifie le nombre minimal et maximal de tampons du journal de suivi.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;ft</b> <i>[[hh:]mm:]ss</i></td>
+
+<td>Spécifie si le tampon doit être vidé et la fréquence des vidages.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Par exemple, pour spécifier une taille de mémoire tampon de 128 kilo-octets (Ko), un minimum de 10 tampons et un maximum de 25 tampons pour le journal de suivi nommé journal_perf, tapez :</p>
+
+<p class="indent"><b>logman update journal_perf &ndash;bs 128 &ndash;nb 10 25</b></p>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_smlogcfg_createtracelog.htm">Créer un journal de suivi</a></li><li><a href="nt_smlogcfg_tracegenl.htm">Définir les fournisseurs et les événements du journal de suivi</a></li><li><a href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d&#x27;un journal</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>

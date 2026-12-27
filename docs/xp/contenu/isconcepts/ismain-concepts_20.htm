@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Cr&eacute;ation de catalogues</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_20">Cr&eacute;ation de catalogues</a></h1>
+<p> Pendant l'installation, le service d'indexation cr&eacute;e un catalogue par d&eacute;faut d&eacute;nomm&eacute; System. Vous avez la possibilit&eacute; d'ajouter et de supprimer des catalogues &agrave; tout moment. Vous pouvez &eacute;galement configurer les catalogues existants.</p>
+<p>Si la pr&eacute;sence de Services Internet (IIS) est d&eacute;tect&eacute;e, le service d'indexation cr&eacute;e &eacute;galement un catalogue d&eacute;nomm&eacute; Web. Pour plus d'informations sur les catalogues, consultez <a id="specLoc" href="ismain-concepts_4.htm">Catalogues</a>.</p>
+<h2><a name="H2_126332765"></a>Ajout de catalogues</h2>
+<p> Pour ajouter des catalogues, utilisez le composant logiciel enfichable du service d'indexation. Pour plus d'informations sur la proc&eacute;dure d'ajout de catalogues, consultez <a id="specLoc" href="ismain-procedures_1.htm#ismain-procedures_1">Pour cr&eacute;er un catalogue</a></p>
+<h2><a name="H2_126333053"></a>Ajout et exclusion de r&eacute;pertoires du catalogue</h2>
+<p> Apr&egrave;s avoir ajout&eacute; un catalogue, vous devez ajouter les r&eacute;pertoires qui doivent &ecirc;tre compris dans l'&eacute;tendue de celui-ci. L'&eacute;tendue est l'ensemble des r&eacute;pertoires que le catalogue prend en consid&eacute;ration, qu'ils soient index&eacute;s ou sp&eacute;cifiquement exclus de l'indexation. Le catalogue System inclut par d&eacute;faut les r&eacute;pertoires de l'ensemble du stockage local &agrave; l'exception des fichiers Internet temporaires et des fichiers d'historique. Vous pouvez ajouter des r&eacute;pertoires &agrave; l'&eacute;tendue d'un catalogue, et pr&eacute;ciser sp&eacute;cifiquement que certains d'entre eux ne doivent pas &ecirc;tre index&eacute;s. On peut imaginer, par exemple, que le disque local D comprenne les r&eacute;pertoires suivants&nbsp;:</p>
+<p> D:\Marketing</p>
+<p> D:\Marketing\Personnel</p>
+<p> D:\Marketing\Divers</p>
+<p> Si vous placez D:\Marketing dans l'&eacute;tendue d'un catalogue, <nobr>D:\Marketing\Personnel</nobr> et D:\Marketing\Divers seront aussi index&eacute;s. Pour que les documents du r&eacute;pertoire <nobr>D:\Marketing\Personnel</nobr> ne soient pas index&eacute;s, ajoutez ce dernier &agrave; la liste <b>R&eacute;pertoires</b> et, sous <b>Inclure dans l'index</b>, cliquez sur <b>Non</b>.</p>
+<p>Si un r&eacute;pertoire fait partie d'un autre r&eacute;pertoire, lui-m&ecirc;me exclu de l'indexation, le premier, c'est-&agrave;-dire le r&eacute;pertoire contenu, est &eacute;galement exclu, m&ecirc;me si vous l'ajoutez au catalogue &agrave; l'aide d'une entr&eacute;e sp&eacute;ciale et que vous s&eacute;lectionnez, sous <b>Inclure dans l'index</b>, l'option <b>Oui</b>.</p>
+<p> Vous pouvez utiliser des caract&egrave;res g&eacute;n&eacute;riques pour restreindre l'&eacute;tendue d'un catalogue. Par exemple, vous pouvez ajouter les indications suivantes &agrave; la liste des r&eacute;pertoires&nbsp;:</p>
+<table>
+<tr>
+<th><b>R&eacute;pertoire</b></th>
+<th><b>Inclure dans le catalogue</b></th>
+<th>Explication</th>
+</tr>
+<tr>
+<td>C:\</td>
+<td>Oui</td>
+<td>Inclut tout ce qui se trouve sur le disque C.</td>
+</tr>
+<tr>
+<td>C:\Winnt\Profiles\*\<br>Temporary Internet Files\*</td>
+<td>Non</td>
+<td>Exclut tous les documents appartenant &agrave; un dossier d&eacute;nomm&eacute; Temporary Internet Files dans le r&eacute;pertoire <nobr>C:\WINNT\Profiles</nobr>.</td>
+</tr>
+</table>
+<p> Pour plus d'informations sur la marche &agrave; suivre pour ajouter ou exclure des r&eacute;pertoires d'un catalogue, consultez <a id="specLoc" href="ismain-procedures_6a.htm#ismain-procedures_6a">Pour inclure un r&eacute;pertoire dans un catalogue ou l'exclure</a>.</p>
+<h2><a name="H2_126335109"></a>Configuration du catalogue</h2>
+<p>Pour configurer un catalogue, indiquez&nbsp;:</p>
+<ul>
+<li>si les alias de partage r&eacute;seau sont ajout&eacute;s automatiquement,</li>
+<li>quel serveur Web doit &ecirc;tre index&eacute;, s'il y a lieu,</li>
+<li>si vous souhaitez indexer des documents dont l'extension est inconnue,</li>
+<li>si vous souhaitez que le service d'indexation g&eacute;n&egrave;re des r&eacute;sum&eacute;s des documents index&eacute;s, et, dans ce cas, sp&eacute;cifiez la taille maximale du r&eacute;sum&eacute;.</li>
+</ul>
+<p>Pour plus d'informations sur la configuration des catalogues, consultez <a id="specLoc" href="ismain-procedures_3.htm">Configurer un catalogue</a>.</p>
+<h2><a name="specifying properties">D&eacute;finition des propri&eacute;t&eacute;s &agrave; enregistrer</a></h2>
+<p> Les valeurs de propri&eacute;t&eacute; suivantes sont stock&eacute;es par d&eacute;faut dans le cache de propri&eacute;t&eacute;s du catalogue System.</p>
+<table>
+<tr>
+<th>Propri&eacute;t&eacute;</th>
+<th>Nom complet</th>
+<th>Niveau de stockage du cache </th>
+<th>Description</th>
+</tr>
+<tr>
+<td>0x8</td>
+<td>FileIndex</td>
+<td>Principal</td>
+<td>Identificateur unique d'un document dans une partition NTFS. Permet de suivre les modifications apport&eacute;es aux documents.</td>
+</tr>
+<tr>
+<td>0xd</td>
+<td>Attrib</td>
+<td>Principal</td>
+<td>Attributs du document (Archive, Lecture seule, R&eacute;pertoire). Ces derniers sont plac&eacute;s dans le cache afin d'optimiser les requ&ecirc;tes qui excluent les r&eacute;pertoires (par opposition aux documents).</td>
+</tr>
+<tr>
+<td>0x5</td>
+<td>-----</td>
+<td>Principal</td>
+<td>ID de volume. Il s'agit de l'identificateur de volume unique des volumes NTFS. Il est utilis&eacute; conjointement &agrave; la propri&eacute;t&eacute; FileIndex pour identifier de mani&egrave;re unique un fichier NTFS.</td>
+</tr>
+<tr>
+<td>0x6</td>
+<td>-----</td>
+<td>Principal</td>
+<td>Work ID parent. Le Work ID est l'identificateur syst&egrave;me interne multifichier. On appelle Work ID parent le Work ID du r&eacute;pertoire parent (par exemple, le Work ID parent du r&eacute;pertoire <nobr>C:\Allwork\Reports</nobr> est celui du r&eacute;pertoire <nobr>C:\Allwork).</nobr>). Cette propri&eacute;t&eacute; est mise en cache afin d'optimiser la v&eacute;rification de l'&eacute;tendue des requ&ecirc;tes.</td>
+</tr>
+<tr>
+<td>0x7</td>
+<td>-----</td>
+<td>Principal</td>
+<td>ID de stockage secondaire. ID de l'enregistrement au niveau secondaire du cache de propri&eacute;t&eacute;s correspondant &agrave; cet enregistrement principal. Cette propri&eacute;t&eacute; est r&eacute;serv&eacute;e &agrave; l'usage interne.</td>
+</tr>
+<tr>
+<td>0xe</td>
+<td>&Eacute;criture</td>
+<td>Secondaire</td>
+<td>Heure du dernier acc&egrave;s en &eacute;criture au document.</td>
+</tr>
+<tr>
+<td>0xc</td>
+<td>Size</td>
+<td>Secondaire</td>
+<td>Taille du document.</td>
+</tr>
+<tr>
+<td>0xb</td>
+<td>Path</td>
+<td>Secondaire</td>
+<td>Nom du chemin d'acc&egrave;s du document.</td>
+</tr>
+<tr>
+<td>0x2</td>
+<td>DocTitle</td>
+<td>Secondaire</td>
+<td>Titre du document (balise HTML &lt;TITLE&gt; ou titre des informations r&eacute;sum&eacute;es ActiveX).</td>
+</tr>
+</table>
+<p> Vous pouvez ajouter d'autres valeurs de propri&eacute;t&eacute; pour les stocker dans l'un ou l'autre niveau du cache.</p>
+<p class="important">Important</p>
+<ul>
+<li>La suppression d'une valeur de propri&eacute;t&eacute; signifie qu'elle risque de ne pas &ecirc;tre affich&eacute;e dans les listes de r&eacute;sultats. L'ajout de valeurs de propri&eacute;t&eacute; &agrave; l'un des niveaux, particuli&egrave;rement au niveau principal, peut diminuer les performances et demander une quantit&eacute; importante d'espace disque.
+<p> Pour plus d'informations sur l'enregistrement de valeurs de propri&eacute;t&eacute;, consultez <a id="specLoc" href="ismain-procedures_10.htm#ismain-procedures_10">Pour ajouter une propri&eacute;t&eacute; au cache de propri&eacute;t&eacute;s</a>.</p>
+</li>
+</ul>
+</body>
+</html>

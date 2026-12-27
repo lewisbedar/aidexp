@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Architecture de la ligne de commande WMI</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="WMIC_Architecture">Architecture de la ligne de commande WMI</a></h1>
+
+
+
+<p>
+
+Cette rubrique présente la relation entre la ligne de commande WMI et l'infrastructure de gestion Windows (WMI, Windows Management Instrumentation), les autres ordinateurs et les langages de script. Elle présente également la relation entre les alias, les formats, les tables de traduction et les autres éléments de la ligne de commande WMI.
+
+</p>
+
+<p>
+
+Un moteur associé à la ligne de commande WMI permet d'analyser, d'interpréter et d'exécuter les opérations sur les alias instruites à partir de celle-ci.  Ce moteur est un fichier .exe, WMICli.exe, exécuté sur l'ordinateur auquel l'utilisateur est connecté.  Toute extension de l'interpréteur de la ligne de commande WMI, ou autre modification, doit résulter de l'ajout de définitions ou de recensements de fichiers d'alias.
+
+</p><p>
+
+Les alias sont extraits du schéma WMI en tant que fichiers d'alias XML.  Ces fichiers sont définis avec un contexte (fichier XML avec un fichier DTD, et transformation avec un fichier XSL) qui permet aux utilisateurs de déterminer facilement les informations devant être mises à disposition et la façon dont ils peuvent procéder. La forme XML de l'alias peut être utilisée à des fins de documentation ou de réplication.
+
+</p>
+
+<p>Le fichier WmiCli.exe reçoit une commande par le biais d son interface stdin. La commande est analysée par l'utilitaire puis, si elle implique un alias, la définition de celui-ci est extraite de l'espace de nom opérationnel en cours de l'infrastructure WMI (root\ops par défaut). L'utilitaire interprète la commande initiale à partir de la commande de l'alias et des paramètres d'environnement en cours (par exemple, l'espace de nom cible en cours). La commande est exécutée comme une série d'appels d'API WMI en direction de l'espace de nom cible. Tout espace de nom peut être utilisé comme cible à partir du moment où il est cohérent avec l'alias en cours de traitement.</p>
+
+
+
+<p>Les informations renvoyées pour les appels API sont extraites dans un format XML. La feuille de style XSL (associée à l'alias) est appliquée aux données extraites pour une mise en forme de leur présentation et le texte obtenu est présenté à l'utilisateur par le biais de l'interface stdout. Le système cible et le système de gestion doivent être le même ordinateur, mais l'appelant initial doit disposer de suffisamment d'informations d'identification pour accéder à l'ordinateur cible.</p>
+
+
+
+<p>La feuille de style appliquée au résultat correspond à la feuille de style FULL standard si aucune n'est spécifiée.</p>
+
+
+
+</body>
+
+</html>
+
+
+

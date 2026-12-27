@@ -1,0 +1,954 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Telnet</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Commandes Telnet</h1>
+
+
+
+<p>Les commandes <b>telnet</b> permettent de communiquer avec un ordinateur distant qui utilise le protocole Telnet. Exécutées sans paramètres, les commandes <b>telnet</b> permettent d'entrer dans le contexte telnet, indiqué par l'invite Telnet (<b>telnet&gt;</b>). À partir de l'invite Telnet, utilisez les commandes suivantes pour gérer un ordinateur qui exécute le client Telnet.</p>
+
+<p>Les commandes <b>tlntadmn</b> permettent de gérer à distance un ordinateur qui exécute Telnet Server. Ces commandes doivent être exécutées à partir d'une invite de commandes. Utilisée sans paramètres, la commande <b>tlntadmn</b> permet d'afficher les paramètres du serveur local.</p>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour utiliser les commandes <b>telnet</b> à partir de l'invite Telnet</a></p>
+
+<div class="expand">
+
+
+
+<p><a class="deplier" href="#">Pour lancer un client Telnet et accéder à une invite Telnet</a></p>
+
+<div class="expand">
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>telnet</b> [<b>\\</b><i>ServeurDistant</i>]</p>
+
+
+
+<h3>Paramètres</h3>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Spécifie le nom du serveur auquel vous souhaitez vous connecter.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Utilisée sans paramètres, la commande <b>telnet</b> permet de lancer le client Telnet.</li>
+
+<li>Une fois l'invite Telnet activée, vous devez utiliser des commandes Telnet.</li>
+
+</ul>
+
+</div><p><a class="deplier" href="#">Pour arrêter le client Telnet</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>quit</b></p>
+
+
+
+<h2>Paramètres</h2>
+
+<p>Aucun</p>
+
+	
+
+<h2>Remarques</h2>
+
+<ul>
+
+
+
+<li>Cette commande peut être abrégée par <b>q</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour connecter le client Telnet à un ordinateur distant</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><b>open</b> [<b>\\</b><i>ServeurDistant</i>] [<i>Port</i>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><i>Port</i></dt>
+
+<dd>Spécifie le port que vous souhaitez utiliser. Si vous n'indiquez pas de port, l'opération est effectuée sur le port par défaut.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+
+
+<li>Cette commande peut être abrégée par <b>o</b>.</li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>Pour vous connecter au serveur distant Redmond via le port numéro&nbsp;44, tapez&nbsp;:<br> <b>o redmond 44</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour déconnecter le client Telnet d'un ordinateur distant</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><b>close</b> [<b>\\</b><i>ServeurDistant</i>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+
+
+<li>Cette commande peut être abrégée par <b>c</b>.</li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>Pour vous déconnecter du serveur distant Redmond, tapez&nbsp;:<br> <b>c redmond 44</b></p>
+
+</div>
+
+<p><a class="deplier" href="#">Pour définir les options du client Telnet
+
+
+
+</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>set</b> [<b>\\</b><i>ServeurDistant</i>] <wbr>[<b>ntlm</b>] <wbr>[<b>localecho</b>] <wbr>[<b>term</b> {<b>ansi</b> | <b>vt100</b> | <b>vt52</b> | <b>vtnt</b>}] <wbr>[<b>escape</b> <i>Caractère</i>] <wbr>[<b>logfile</b> <i>NomFichier</i>] <wbr>[<b>logging</b>] <wbr>[<b>bsasdel</b>] <wbr>[<b>crlf</b>] <wbr>[<b>delasbs</b>] <wbr>[<b>mode</b> {<b>console</b> | <b>stream</b>}] <wbr>[<b>?</b>]</nobr>
+
+
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>ntlm</b></dt>
+
+<dd>Permet d'activer l'authentification NTLM si elle est disponible sur le serveur distant.</dd>
+
+<dt><b>localecho</b></dt>
+
+<dd>Permet d'activer l'écho local.</dd>
+
+<dt><b>term</b> {<b>ansi</b> | <b>vt100</b> | <b>vt52</b> | <b>vtnt</b>}</dt>
+
+<dd>Attribue le type spécifié au terminal.</dd>
+
+<dt><b>escape</b> <i>Caractère</i></dt>
+
+<dd>Définit le caractère d'échappement. Il peut s'agir d'un caractère unique ou d'une combinaison formée de la touche CTRL et d'un caractère. Pour définir une combinaison de touches, maintenez la touche CTRL enfoncée et tapez le caractère que vous voulez affecter.</dd>
+
+<dt><b>logfile </b><i>NomFichier</i></dt>
+
+<dd>Définit le fichier à utiliser pour la journalisation des activités liées à Telnet. Le fichier journal doit être situé sur l'ordinateur local. La journalisation commence automatiquement à l'activation de cette option.</dd>
+
+<dt><b>logging</b></dt>
+
+<dd>Active la fonction de consignation dans un journal. Si aucun fichier journal n'est défini, un message d'erreur apparaît.</dd>
+
+<dt><b>bsasdel</b></dt>
+
+<dd>Affecte à la touche de retour arrière la fonction de suppression.</dd>
+
+<dt><b>crlf</b></dt>
+
+<dd>Définit le nouveau mode de ligne pour que la frappe de la touche ENTRÉE envoie les valeurs 0x0D, 0x0A.</dd>
+
+<dt><b>delasbs</b></dt>
+
+<dd>Affecte à la touche SUPPR. la fonction de retour arrière.</dd>
+
+<dt><b>mode</b> {<b>console</b> | <b>stream</b>}</dt>
+
+<dd>Spécifie le mode d'opération.</dd>
+
+<dt><b><b>?</b></b></dt>
+
+<dd>Permet d'afficher la syntaxe complète de cette commande.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Pour désactiver une option précédemment définie, à l'invite Telnet, tapez&nbsp;: 
+
+<p><b>unset</b> [<i>Option</i>] </p>
+
+</li>
+
+<li>Pour définir le caractère d'échappement, tapez&nbsp;:
+
+<p><b>&ndash;e</b> <i>Caractère</i></p> 
+
+</li>
+
+<li>Dans les versions non anglaises de Telnet, le paramètre <i>Option</i> de la commande <b>codeset</b> est disponible. Ce paramètre permet d'affecter un jeu de codes courants à une option. Il peut s'agir des jeux de codes suivants&nbsp;: <b>Shift JIS</b>, <b>Japanese EUC</b>, <b>JIS Kanji,</b> <b>JIS Kanji (78)</b>, <b>DEC Kanji</b>, <b>NEC Kanji</b>. Vous devez définir le même jeu de codes sur l'ordinateur distant.</li>
+
+
+
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">Pour envoyer des commandes du client Telnet</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>send</b> [<b>\\</b><i>ServeurDistant</i>] <wbr>[<b>ao</b>] <wbr>[<b>ayt</b>] <wbr>[<b>esc</b>] <wbr>[<b>ip</b>] <wbr>[<b>synch</b>] <wbr>[<b>?</b>]</nobr></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>ao</b></dt>
+
+<dd>Abandonne la commande en sortie.</dd>
+
+<dt><b>ayt</b></dt>
+
+<dd>Envoie une commande d'identification.</dd>
+
+<dt><b>esc</b></dt>
+
+<dd>Envoie le caractère d'échappement courant.</dd>
+
+<dt><b>ip</b></dt>
+
+<dd>Interrompt la commande de traitement.</dd>
+
+<dt><b>synch</b></dt>
+
+<dd>Lance l'opération de synchronisation Telnet.</dd>
+
+<dt><b>?</b></dt>
+
+<dd>Permet d'afficher la syntaxe complète de cette commande.</dd>
+
+</dl>
+
+</div> 
+
+<p><a class="deplier" href="#">Pour visualiser les paramètres courants du client Telnet</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<dl>
+
+<dt><b>display</b></dt>
+
+</dl>
+
+<h2>Paramètres</h2> 
+
+ <p>Aucun</p>
+
+ <h3>Remarques</h3>
+
+<ul>
+
+<li>La commande display permet de répertorier les paramètres actuellement définis pour le client Telnet. Si vous avez ouvert une session Telnet (en d'autres termes, si vous êtes connecté à un serveur Telnet), vous pouvez quitter cette session pour modifier les paramètres en appuyant sur CTRL+]. Pour retourner dans la session Telnet, appuyez sur ENTRÉE.
+
+</li>
+
+</ul>
+
+ </div>
+
+</div>
+
+<p><a class="deplier" href="#">Pour utiliser les commandes <b>tlntadmn</b> à partir de l'invite de commandes</a></p>
+
+<div class="expand">
+
+
+
+<p><a class="deplier" href="#">Pour administrer un ordinateur qui exécute Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] [<b>start</b>] [<b>stop</b>] [<b>pause</b>] [<b>continue</b>] </p>
+
+
+
+<h3>Paramètres</h3>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>start</b></dt>
+
+<dd>Démarre Telnet Server.</dd>
+
+<dt><b>stop</b></dt>
+
+<dd>Arrête Telnet Server.</dd>
+
+<dt><b>pause</b></dt>
+
+<dd>Interrompt Telnet Server.</dd>
+
+<dt><b>continue</b></dt>
+
+<dd>Reprend l'exécution de Telnet Server.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour administrer des sessions Telnet</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] [<b>-s</b>] [<b>-k</b>{<i>IDSession</i> | <b>all</b>}]<wbr> [<b>-m</b> {<i>IDSession</i> |  <b>all</b>} <b>&quot;</b><i>Message</i><b>&quot;</b>]</nobr> 
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>-s</b></dt>
+
+<dd>Affiche les sessions Telnet actives.</dd>
+
+<dt><b>-k</b>{<i>IDSession</i> | <b>all</b>}</dt>
+
+<dd>Met fin aux sessions. Tapez l'ID de la session à laquelle mettre fin ou tapez <b>all</b> pour mettre fin à toutes les sessions.</dd>
+
+<dt><b>-m</b> {<i>IDSession</i> | <b>all</b>} <b>&quot;</b><i>Message</i><b>&quot;</b></dt>
+
+<dd>Envoie un message à une ou plusieurs sessions. Tapez l'ID de la session à laquelle envoyer un message ou tapez <b>all</b> pour envoyer un message à toutes les sessions. Tapez le message à envoyer et encadrez-le de guillemets (exemple&nbsp;: <b>&quot;</b><i>Message</i><b>&quot;</b>).</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir les options d'ouverture de session sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>auditlocation=</b>{<b>eventlog</b> | <b>file</b> | <b>both</b>}]<wbr>[<b>audit=</b>[{<b>+</b> | <b>-</b>}<b>admin</b>][{<b>+</b> | <b>-</b>}<b>user</b>][{<b>+</b> | <b>-</b>}<b>fail</b>]] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>auditlocation=</b>{<b>eventlog</b> | <b>file</b> | <b>both</b>}</dt>
+
+<dd>Spécifie si les informations relatives aux événements doivent être transmises à l'Observateur d'événements, à un fichier ou aux deux.</dd>
+
+<dt><b>audit=</b>[{<b>+</b> | <b>-</b>}<b>admin</b>][{<b>+</b> | <b>-</b>}<b>user</b>][{<b>+</b> | <b>-</b>}<b>fail</b>]</dt>
+
+<dd>Spécifie les événements à auditer (les événements liés à la connexion des administrateurs, des utilisateurs ou liés aux échecs de connexion). Pour auditer un événement d'un type particulier, tapez un signe plus <nobr>(+)</nobr> avant le type d'événement. Pour arrêter l'audit d'un événement d'un type particulier, tapez un signe moins <nobr>(-)</nobr> avant le type d'événement.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+<li>Si vous indiquez où transmettre les informations liées aux événements sans spécifier le ou les types d'informations à auditer, seules les informations relatives aux événements de connexion des administrateurs sont auditées et transmises à l'emplacement spécifié.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour transmettre des informations sur les événements à l'Observateur d'événements, tapez&nbsp;:</p>
+
+<p><b>tlntadmn config auditlocation=eventlog</b></p>
+
+<p>Pour auditer les événements liés aux connexions des administrateurs et aux échecs de connexion, tapez&nbsp;:</p>
+
+<p><b>tlntadmn config audit=+admin +fail</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le domaine par défaut sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>dom=</b><i>DomainName</i>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>dom=</b><i>NomDomaine</i></dt>
+
+<dd>Spécifie le domaine à utiliser comme domaine par défaut.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour que Redmond soit le domaine par défaut sur votre serveur local, tapez&nbsp;:</p>
+
+<p><b>tlntadmn config dom=Redmond</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour mapper la touche ALT sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>ctrlakeymap=</b>{<b>yes</b> | <b> no</b>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>ctrlakeymap=</b>{<b>yes</b> | <b>no</b>}</dt>
+
+<dd>Spécifie si le serveur Telnet doit interpréter la combinaison de touches CTRL+A comme étant la touche ALT. Tapez <b>oui</b> pour mapper la touche de raccourci ou <b>non</b> pour qu'elle ne soit pas mappée.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+<li>Si vous ne mappez pas la touche ALT, le serveur Telnet ne l'envoie pas aux applications qui pourraient l'utiliser.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le nombre maximal de connexions sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>maxconn=</b><i>EntierPositif</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>maxconn=</b><i>EntierPositif</i></dt>
+
+<dd>Définit le nombre maximal de connexions. Vous devez spécifier ce nombre en utilisant un entier positif inférieur à 10&nbsp;millions.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le nombre maximal de tentatives de connexions échouées sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>maxfail=</b><i>EntierPositif</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>maxfail=</b><i>EntierPositif</i></dt>
+
+<dd>Définit le nombre maximal d'échecs de connexion autorisé pour un utilisateur. Vous devez spécifier ce nombre en utilisant un entier positif inférieur à&nbsp;100.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le mode d'opération sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>mode=</b>{<b>console</b> | <b>stream</b>}]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>mode=</b>{<b>console</b> | <b>stream</b>}</dt>
+
+<dd>Spécifie le mode d'opération.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le port Telnet sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>port=</b><i>ValeurEntier</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>port=</b><i>ValeurEntier</i></dt>
+
+<dd>Définit le port Telnet. Vous devez spécifier le port au moyen d'un nombre entier inférieur à&nbsp;1024.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir les méthodes d'authentification sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>sec=</b>[{<b>+</b> | <b>-</b>}<b>ntlm</b>][{<b>+</b> | <b>-</b>}<b>passwd</b>]] </p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>sec=</b>[{<b>+</b> | <b>-</b>}<b>ntlm</b>][{<b>+</b> | <b>-</b>}<b>passwd</b>]</dt>
+
+<dd>Spécifie si vous voulez utiliser NTLM, un mot de passe ou les deux pour authentifier les tentatives de connexion. Pour utiliser un type particulier d'authentification, tapez un signe plus (+) devant le type d'authentification. Pour empêcher l'utilisation d'un type particulier d'authentification, tapez un signe moins (-) devant le type d'authentification.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+<li>NTLM est le protocole d'authentification utilisé pour les transactions entre deux ordinateurs lorsque l'un des ordinateurs ou les deux exécutent la version&nbsp;4.0 de Windows&nbsp;NT ou une version antérieure. Par ailleurs, NTLM est le protocole d'authentification utilisé par les ordinateurs qui ne font pas partie d'un domaine, tels que les serveurs autonomes et les groupes de travail.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir le délai de dépassement de la durée d'inactivité des sessions sur un ordinateur exécutant Telnet Server</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>tlntadmn</b> [<b>\\</b><i>ServeurDistant</i>] <b>config</b> [<b>timeout=</b><i>hh</i><b>:</b><i>mm</i><b>:</b><i>ss</i>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>\\</b><i>ServeurDistant</i></dt>
+
+<dd>Indique le nom du serveur que vous voulez gérer. Si vous n'indiquez pas de serveur, l'opération est effectuée sur le serveur local.</dd>
+
+<dt><b>timeout=</b><i>hh</i><b>:</b><i>mm</i><b>:</b><i>ss</i></dt>
+
+<dd>Définit le délai de dépassement en heures, minutes et secondes.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous pouvez administrer à distance un ordinateur sur lequel fonctionne Telnet Server à l'aide des commandes <b>tlntadmn</b> si les deux ordinateurs exécutent <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas utiliser les commandes <b>tlntadmn</b> pour administrer à distance un ordinateur sur lequel fonctionne Windows&nbsp;2000 et Telnet Server à partir d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>.</li> 
+
+
+
+</ul>
+
+</div>
+
+</div>
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Pour passer du client Telnet au mode de commande, à l'invite Telnet, tapez <nobr>CTRL+ ]</nobr>. Pour repasser au client Telnet, appuyez sur <nobr>ENTRÉE.</nobr></li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../telnet/telnet_client_change_settings.htm">Commandes Telnet</a></li><li><a href="../telnet/telnetclient_proc_cmdlinetogglebetweentelnetsessiontelnetcommandmode.htm">Mode session et mode commande</a></li><li><a href="../telnet/logging_into_telnet.htm">Authentification</a></li><li><a href="../telnet/introduction_to_telnet.htm">Vue d&#x27;ensemble du client Telnet</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

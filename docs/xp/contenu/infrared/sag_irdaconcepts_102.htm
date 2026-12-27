@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Implémentation infrarouge</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"> 
+
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="wr_sag_irdaconcepts_102">Implémentation infrarouge</a></h1>
+
+<p>Le transfert de données infrarouge est implémenté en fonction des normes et des protocoles <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">IrDA (Infrared Data Association)</a>. Ces normes sont conçues pour utiliser des composants peu coûteux et de faible consommation et permettre d'activer les connexions en dirigeant simplement les périphériques infrarouges l'un vers l'autre. Des transmetteurs infrarouges sont désormais installés dans presque tous les nouveaux ordinateurs portables. Dans le cas d'un ordinateur qui ne possède pas de transmetteur infrarouge intégré, vous pouvez installer un transmetteur infrarouge externe.</p>
+
+<p>IrDA est une technologie de transfert de données à courte distance et de type <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">semi-duplex</a>. Les protocoles IrDA spécifient les procédures qui prennent en charge l'initialisation de la liaison, la découverte de l'adresse des périphériques, le démarrage de la connexion et la négociation du débit des données, l'échange des informations, la déconnexion, la fermeture de la liaison et la résolution des adresses de périphériques en conflit.</p>
+
+<h2><a name="wr_device_support">Prise en charge des périphériques infrarouges</a></h2>
+
+<p>La fonctionnalité infrarouge est fournie par le transfert de fichiers Liaison sans fil, l'impression infrarouge (IrLPT), le transfert infrarouge d'images (IrTran-P) et les possibilités de mise en réseau par infrarouge (IrNET et IrComm). De plus, l'API <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Winsock</a> IrDA prend en charge des programmes créés par d'autres fabricants de logiciels et d'équipements. Ces fabricants vendent des programmes utilisant l'API Winsock (ou des interfaces propriétaires) pour assurer la connexion infrarouge à des imprimantes, des modems, des récepteurs de radiomessagerie numériques, des assistants numériques personnels, des appareils photo électroniques, des organiseurs, des téléphones cellulaires et des ordinateurs portables.</p>
+
+<h2><a name="wr_IrDA_speeds">Vitesses de transmission infrarouge</a></h2>
+
+<p>De nombreux ordinateurs et périphériques portables comportent désormais des ports de transmission infrarouges permettant une transmission série infrarouge asynchrone avec des vitesses maximales de transfert de données de 115,2&nbsp;Kbits/s ou de 4&nbsp;Mbits/s, et parfois même 16&nbsp;Mbits/s.</p>
+
+<h3><a name="wr_IrDASIR">Prise en charge du protocole IrDA série 115,2&nbsp;Kbits/s (SIR)</a></h3>
+
+<p>L'implémentation IrDA série (SIR) du protocole IrDA permet une vitesse maximale de transfert de données de 115,2&nbsp;Kbits/s. Le principal avantage de cette implémentation est de permettre l'utilisation des matériels série existants sans coût supplémentaire. </p>
+
+<h3><a name="wr_IrDAFIR">Prise en charge des protocoles Fast IrDA 4,0&nbsp;Mbits/s (FIR) et Very Fast IrDA 16,0&nbsp;Mbits/s (VFIR)</a></h3>
+
+<p>L'implémentation Fast IrDA (FIR) du protocole IrDA permet une vitesse maximale de transfert de données de 4&nbsp;Mbits/s et s'adaptant aisément aux périphériques plus lents. Le protocole Very Fast IrDA (VFIR), qui permet une transmission de données en semi-duplex à 16&nbsp;Mbits/s, est également pris en charge. Les périphériques FIR et VFIR peuvent communiquer avec des périphériques SIR.</p>
+
+
+<h2>Prise en charge de <a name="wr_IrLPT">IrComm</a> et IrNET</h2>
+
+<p>Avec IrComm, vous pouvez utiliser votre ordinateur et votre téléphone cellulaire compatible infrarouge pour vous connecter à votre fournisseur de services Internet ou envoyer des télécopies sans équipement supplémentaire. Avec IrNET, vous pouvez établir une connexion point-à-point entre votre ordinateur et un autre ordinateur ou un autre périphérique infrarouge. Vous pouvez également établir une connexion entre votre ordinateur et un point d'accès au réseau.</p>
+
+<h2><a name="wr_IrLPT">Prise en charge des imprimantes IrLPT</a></h2> 
+
+<p>
+Si votre ordinateur est équipé d'un périphérique infrarouge interne ou si vous installez un transmetteur infrarouge, un port infrarouge s'affiche en tant que port local dans la boîte de dialogue <b>Ajout d'imprimante</b>. Lorsque vous associez ce port à une imprimante et lancez une impression sur l'imprimante en question, le protocole IrLPT est utilisé pour transmettre les données.</p>
+
+
+<h2><a name="wr_IrTRANP">Prise en charge du protocole de transfert d'images IrTran-P</a></h2>
+
+<p>
+Le protocole de transfert d'images IrTran-P est utilisé dans les appareils photo numériques et autres périphériques numériques de capture d'images. Vous pouvez utiliser cette fonctionnalité pour recevoir des images numériques à partir d'un appareil photo ou de tout autre périphérique prenant en charge le protocole IrTran-P vers votre ordinateur via une connexion IrDA. Le service IrTran-P est un service en écoute uniquement et ne démarre jamais la connexion IrTran-P.</p>
+
+<p class="note">Remarque</p>
+<ul>
+   <li>Si vous utilisez un logiciel de synchronisation, notez que certains de ceux-ci désactivent automatiquement le transfert infrarouge des images (Ir-TranP). Par conséquent, vous ne pouvez pas utiliser Liaison sans fil pour transférer des images de votre appareil photo numérique vers votre ordinateur. Dans ce cas, vous devez supprimer le logiciel de synchronisation avant de pouvoir utiliser Liaison sans fil pour transférer des images de votre appareil photo numérique. Pour déterminer si votre logiciel de synchronisation désactive le transfert infrarouge des images, consultez la documentation fournie par l'éditeur du logiciel.</li>
+   
+</ul>
+
+</body>
+</html>
+

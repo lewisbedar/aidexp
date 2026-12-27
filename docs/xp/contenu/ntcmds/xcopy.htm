@@ -1,0 +1,582 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Xcopy</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Xcopy</h1>
+
+
+
+<p>Copie des fichiers et des répertoires, sous-répertoires compris.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>xcopy</b> <i>Source</i> [<i>Destination</i>] <wbr>[<b>/w</b>] <wbr>[<b>/p</b>] <wbr>[<b>/c</b>] <wbr>[<b>/v</b>] <wbr>[<b>/q</b>] <wbr>[<b>/f</b>] <wbr>[<b>/l</b>] <wbr>[<b>/g</b>] <wbr>[<b>/d</b>[<b>:</b><i>mm-jj-aaaa</i>]] <wbr>[<b>/u</b>] <wbr>[<b>/i</b>] <wbr>[<b>/s</b> [<b>/e</b>]] <wbr>[<b>/t</b>] <wbr>[<b>/k</b>] <wbr>[<b>/r</b>] <wbr>[<b>/h</b>] <wbr>[{<b>/a</b>|<b>/m</b>}] <wbr>[<b>/n</b>] <wbr>[<b>/o</b>] <wbr>[<b>/x</b>] <wbr>[<b>/exclude:</b><i>Fichier1</i>[<b>+</b>[<i>Fichier2</i>]][<b>+</b>[<i>Fichier3</i>]] <wbr>[{<b>/y</b>|<b>/-y</b>}] <wbr>[<b>/z</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>Source</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'emplacement et le nom des fichiers à copier. Ce paramètre doit obligatoirement inclure un lecteur ou un chemin d'accès.</dd>
+
+
+
+	<dt><i>Destination</i></dt>
+
+
+
+	<dd>Spécifie la destination des fichiers à copier. Ce paramètre peut inclure une lettre de lecteur et le signe deux-points (:), un nom de répertoire, un nom de fichier ou toute combinaison de ces éléments.</dd>
+
+	
+
+	<dt><b>/w</b></dt>
+
+
+
+	<dd>Affiche le message suivant et attend une réponse avant de commencer à copier les fichiers&nbsp;:
+
+<p>
+
+<code>Appuyez sur une touche pour lancer la copie des fichiers. </code></p></dd>
+
+	
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Demande à l'utilisateur de confirmer la création de chaque fichier de destination.</dd>
+
+	
+
+	<dt><b>/c</b></dt>
+
+
+
+	<dd>Ne tient pas compte des erreurs.</dd>
+
+	
+
+	<dt><b>/v </b></dt>
+
+
+
+	<dd>Vérifie chaque fichier au fur et à mesure de son écriture dans le fichier de destination afin de garantir que les fichiers de destination sont identiques aux fichiers sources.</dd>
+
+	
+
+	<dt><b>/q</b></dt>
+
+
+
+	<dd>Supprime l'affichage des messages de la commande <b>xcopy </b>.</dd>
+
+	
+
+	<dt><b>/f</b></dt>
+
+
+
+	<dd>Affiche les noms des fichiers sources et de destination pendant la copie.</dd>
+
+	
+
+	<dt><b>/l</b></dt>
+
+
+
+	<dd>Affiche la liste des fichiers à copier.</dd>
+
+	
+
+	<dt><b>/g</b></dt>
+
+	
+
+	<dd>Crée des fichiers de destination décryptés.</dd>
+
+	
+
+	<dt><b>/d</b>[<b>:</b><i>mm-jj-aaaa</i>]</dt>
+
+
+
+	<dd>Copie uniquement les fichiers sources qui ont été modifiés à la date précisée ou après cette date. Si vous n'utilisez pas le paramètre <i>mm-jj-aaaa</i>, la commande <b>xcopy</b> copie tous les fichiers <i>Source</i> qui sont plus récents que les fichiers de <i>Destination</i> existants. Cette option de ligne de commandes permet de ne mettre à jour que les fichiers qui ont été modifiés.</dd>
+
+	
+
+	<dt><b>/u</b></dt>
+
+
+
+	<dd>Copie uniquement les fichiers sources qui existent dans la destination.</dd>
+
+	
+
+	<dt><b>/i</b></dt>
+
+
+
+	<dd>Si le paramètre <i>Source</i> correspond à un répertoire ou qu'il contient des caractères génériques et que le paramètre <i>Destination</i> n'est pas spécifié, la commande <b>xcopy</b> suppose que le nom du répertoire de destination est <i>destination</i> et un nouveau répertoire est donc créé. Tous les fichiers sont ensuite copiés dans ce nouveau répertoire. Par défaut, la commande <b>xcopy</b> demande à l'utilisateur si la <b>destination</b> est un fichier ou un répertoire.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>À moins qu'ils ne soient vides, copie les répertoires et les sous-répertoires. En l'absence de cette option de ligne de commandes, <b>xcopy</b> travaille dans un seul répertoire.</dd>
+
+	
+
+	<dt><b>/e</b></dt>
+
+
+
+	<dd>Copie tous les sous-répertoires, même s'ils sont vides. Utilisez <b>/e</b> en combinaison avec les options de ligne de commandes <b>/s</b> et <b>/t</b>.</dd>
+
+	
+
+	<dt><b>/t</b></dt>
+
+
+
+	<dd>Copie uniquement la structure (l'arborescence) du sous-répertoire et non les fichiers. Pour copier des répertoires vides, vous devez inclure l'option de ligne de commandes <b>/e</b>.</dd>
+
+	
+
+	<dt><b>/k</b></dt>
+
+
+
+	<dd>Copie les fichiers et conserve l'attribut de lecture seule pour les fichiers de destination si les fichiers sources possèdent cet attribut. Par défaut, <b>xcopy</b> supprime l'attribut de lecture seule.</dd>
+
+	
+
+	<dt><b>/r</b></dt>
+
+
+
+	<dd>Copie les fichiers avec un attribut de lecture seule.</dd>
+
+	
+
+	<dt><b>/h</b></dt>
+
+
+
+	<dd>Copie les fichiers dotés des attributs fichier caché et fichier système. Par défaut, la commande <b>xcopy</b> ne copie pas les fichiers cachés ou les fichiers système.</dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Copie uniquement les fichiers sources dotés de l'attribut archive. Cette option de ligne de commandes ne permet pas de modifier l'attribut archive du fichier source. Pour plus d'informations sur l'activation de cet attribut à l'aide de la commande <b>attrib</b>, consultez Rubriques connexes.</dd>
+
+
+
+	<dt><b>/m</b></dt>
+
+
+
+	<dd>Copie les fichiers sources dotés de l'attribut archive. Contrairement à l'option de ligne de commandes <b>/a</b>, l'option <b>/m</b> permet de désactiver l'attribut archive des fichiers spécifiés dans la source. Pour plus d'informations sur l'activation de cet attribut à l'aide de la commande <b>attrib</b>, consultez Rubriques connexes.</dd>
+
+	
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Crée des copies en utilisant les noms de fichier ou de répertoire abrégés NTFS. Cette option de ligne de commandes est requise lors de la copie de fichiers ou de répertoires d'un volume&nbsp;NTFS vers un volume&nbsp;FAT ou lorsque que les conventions de noms de fichier du système de fichiers&nbsp;FAT (8.3) sont exigées sur le système de fichiers de destination. Le système de fichiers de destination peut être le système FAT ou NTFS.</dd>
+
+	
+
+	<dt><b>/o</b></dt>
+
+
+
+	<dd>Copie les informations relatives à l'appartenance des fichiers et à la liste de contrôle d'accès discrétionnaire (DACL, Discretionary access control list)</dd>
+
+	
+
+	<dt><b>/x</b></dt>
+
+
+
+	<dd>Copie les paramètres d'audit des fichiers et les informations relatives à la liste de contrôle d'accès du système (SACL, System access control list) (implique l'utilisation de l'option <b>/o</b>).</dd>
+
+	
+
+	<dt><nobr><b>/exclude:</b><i>NomFichier1</i>[<b>+</b>[<i>NomFichier2</i>]][<b>+</b>[<i>NomFichier3</i>]]</nobr></dt>
+
+
+
+	<dd>Spécifie la liste des fichiers contenant des chaînes.</dd>
+
+
+
+	<dt><b>/y</b></dt>
+
+
+
+	<dd>Supprime la demande de confirmation de remplacement d'un fichier de destination existant.</dd>
+
+	
+
+	<dt><b>/-y</b></dt>
+
+
+
+	<dd>Affiche la demande de confirmation de remplacement d'un fichier de destination existant.</dd>
+
+	
+
+	<dt><b>/z</b></dt>
+
+
+
+	<dd>Permet la copie sur un réseau en mode redémarrage.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+	
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>Utilisation de l'option <b>/v</b>
+
+	<p><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></p>
+
+	</li>
+
+	<li>Utilisation de <b>/exclude</b>
+
+	<p>Présente chaque chaîne sur une ligne distincte dans chaque fichier.  Si l'une quelconque des chaînes présentées correspond à une partie du chemin d'accès absolu du fichier à copier, ce fichier est alors exclus du processus de copie.  Par exemple, si vous spécifiez la chaîne &quot;\Obj\&quot;, vous excluez tous les fichiers qui figurent sous le répertoire Obj. Si vous spécifiez la chaîne &quot;.obj&quot;, vous excluez tous les fichiers avec l'extension .obj.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>/z</b> 
+
+	<p>Si la connexion est perdue pendant la phase de copie (notamment si le serveur qui est mis hors connexion entrave la connexion), l'exécution de la commande reprend dès que la connexion est rétablie. L'utilisation de cette option permet également d'afficher le pourcentage de copie réalisée pour chaque fichier.</p></li>
+
+    <li> Utilisation de l'option <b>/y</b> dans la variable d'environnement COPYCMD 
+
+	<p>Vous pouvez utiliser l'option <b>/y</b> dans la variable d'environnement COPYCMD. Cette option peut être remplacée par <b>/-y</b> sur la ligne de commandes. Par défaut, l'utilisateur est invité à la remplacer, excepté s'il exécute la commande <b>copy</b> à partir d'un script de commandes.</p>
+
+    </li>
+
+	<li>Copie de fichiers cryptés
+
+	<p>La copie de fichiers cryptés sur un volume qui ne prend pas en charge les résultats au format EFS génère une erreur. Commencez par décrypter les fichiers ou par les copier sur un volume qui prend en charge le système EFS de fichiers cryptés.</p>
+
+	</li>
+
+    <li>
+
+	Ajout de fichiers
+
+    <p>Pour ajouter des fichiers, spécifiez un fichier de destination unique et plusieurs fichiers sources (en utilisant des caractères génériques ou le format fichier1+fichier2+fichier3).</p>
+
+	</li>
+
+    <li>
+
+    Valeur par défaut du paramètre <i>Destination</i>
+
+	<p>Si vous omettez le paramètre <i>Destination</i>, la commande <b>xcopy </b> copie les fichiers dans le répertoire en cours. </p>
+
+	</li>
+
+	<li>
+
+	Comment indiquer si la destination est un fichier ou un répertoire
+
+	<p>Si le paramètre <i>Destination</i> ne fait référence à aucun répertoire existant et qu'il ne se termine pas par une barre oblique inverse (\), le message suivant s'affiche&nbsp;: </p>
+
+<p>
+
+<code>Est-ce que [répertoire de destination] spécifie un nom de fichier <br> ou un nom de répertoire de la destination <br> (F = fichier, R = répertoire)&nbsp;? </code></p>
+
+<p>
+
+Appuyez sur F si vous souhaitez que les fichiers soient copiés dans un fichier. Appuyez sur R si vous souhaitez que les fichiers soient copiés dans un répertoire. </p>
+
+<p>
+
+Vous pouvez supprimer l'affichage de ce message en utilisant l'option de ligne de commandes <b>/i</b>. La commande <b>xcopy</b> suppose alors que la destination est un répertoire si la source correspond à plusieurs fichiers ou à un répertoire.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de la commande <b>xcopy</b> pour affecter l'attribut archive aux fichiers de destination
+
+	<p>
+
+La commande <b>xcopy</b> crée des fichiers avec l'attribut archive même si le fichier source ne possède pas cet attribut. Pour plus d'informations sur les attributs de fichier et sur <b>attrib</b>, consultez Rubriques connexes.</p>
+
+	</li>
+
+	<li>
+
+	Comparaison des commandes <b>xcopy</b> et <b>diskcopy</b>
+
+	<p>Si un disque contient des fichiers stockés dans des sous-répertoires et que vous voulez copier le contenu de ce disque sur un disque de format différent, utilisez la commande <b>xcopy </b> au lieu de la commande <b>diskcopy</b>. Comme la commande <b>diskcopy</b> copie les disques piste par piste, les disques sources et de destination doivent être au même format. Cette obligation n'existe pas pour la commande <b>xcopy</b>. Utilisez plutôt <b>xcopy </b> à moins que vous ne souhaitiez avoir une copie complète de l'image d'un disque.</p>
+
+	</li>
+
+	<li>
+
+	Codes de sortie pour la commande <b>xcopy</b>
+
+	<p> Pour traiter les codes de sortie renvoyés par la commande <b>xcopy</b>, utilisez le paramètre <i>NiveauErreur</i> dans la commande <b>if</b> dans un programme de commandes. Pour obtenir un exemple d'un programme de commandes qui traite les codes de sortie en utilisant la commande <b>if</b>, consultez Rubriques connexes. Le tableau suivant énumère chaque code de sortie accompagné d'une description.</p>
+
+	<table width="100%">
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>Les fichiers ont été copiés sans erreur.</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Il n'existe pas de fichiers à copier.</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>L'utilisateur a appuyé sur CTRL+C pour arrêter l'exécution de la commande <b>xcopy</b>.</td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>Une erreur d'initialisation s'est produite. La mémoire ou l'espace disque est insuffisant, ou vous avez entré un nom de lecteur ou une syntaxe non valide sur la ligne de commandes.</td>
+
+</tr>
+
+<tr>
+
+<td>5</td>
+
+<td>Une erreur d'écriture s'est produite sur le disque.</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour copier tous les fichiers et sous-répertoires (y compris tout sous-répertoire vide) du lecteur&nbsp;A vers le lecteur&nbsp;B, tapez&nbsp;: </p>
+
+<p>
+
+<b>xcopy a: b: /s /e </b></p>
+
+<p>
+
+Dans l'exemple précédent, pour inclure tout fichier système ou tout fichier caché, ajoutez l'option de ligne de commandes <b>/h</b>&nbsp;:</p>
+
+<p>
+
+<b>xcopy a: b: /s /e /h</b></p>
+
+<p>
+
+Pour mettre à jour les fichiers du répertoire \Rapports à partir des fichiers du répertoire \Données qui ont été modifiés depuis le 29&nbsp;décembre&nbsp;1993, tapez&nbsp;: </p>
+
+<p>
+
+<b>xcopy \données \rapports /d:29-12-1993</b> </p>
+
+<p>
+
+Dans l'exemple précédent, pour mettre à jour tous les fichiers du répertoire \Rapports quelle qu'en soit la date, tapez&nbsp;:</p>
+
+<p>
+
+<b>xcopy \données \rapports /u</b></p>
+
+<p>
+
+Pour obtenir la liste des fichiers qui doivent être copiés par la commande ci-dessus, sans toutefois copier les fichiers, tapez&nbsp;:</p>
+
+<p>
+
+<b>xcopy \données \rapports /d:29-12-1993 /l &gt; xcopy.out</b></p>
+
+<p>
+
+Le fichier Xcopy.out contient la liste de tous les fichiers devant être copiés.</p>
+
+<p>
+
+Pour copier le répertoire \Clients et tous ses sous-répertoires dans le répertoire \\Public\Adresses sur le lecteur&nbsp;H du réseau, conserver l'attribut de lecture seule et demander l'affichage d'une invite lorsqu'un nouveau fichier est créé sur le lecteur&nbsp;H:, tapez&nbsp;:</p>
+
+<p>
+
+<b>xcopy \client h:\public\adresse /s /e /k /p</b></p>
+
+<p>
+
+Pour exécuter la commande précédente, assurez-vous que la commande <b>xcopy</b> crée le répertoire \Adresse s'il n'existe pas, supprimez l'affichage du message qui apparaît lors de la création d'un nouveau répertoire et ajoutez l'option de ligne de commandes <b>\i</b> de la façon suivante&nbsp;:</p>
+
+<p>
+
+<b>xcopy \client h:\public\adresse /s /e /k /p /i</b></p>
+
+<p>
+
+Vous pouvez créer un programme de commandes assurant les opérations <b>xcopy</b> et utiliser la commande <b>if</b> dans ce programme afin de traiter le code de sortie en cas d'erreur. Le programme de commandes ci-dessous, par exemple, utilise des paramètres remplaçables pour la source et la destination de <b>xcopy</b>&nbsp;: </p>
+
+
+
+<code><p>@echo off <br> rem COPYIT.BAT transfère tous les fichiers de tous les sous-répertoires <br>rem du lecteur ou du répertoire source (%1) au lecteur ou répertoire de destination </p>
+
+<p>
+
+(%2) <br> <br> xcopy %1 %2 /s /e <br> <br> if errorlevel 4 goto lowmemory <br> if errorlevel 2 goto abort <br> if errorlevel 0 goto exit <br> <br> :lowmemory <br> echo Mémoire insuffisante pour copier les fichiers ou <br> echo lecteur ou syntaxe de ligne de commandes non valide. <br> goto exit <br> <br> :abort <br> echo Vous avez appuyé sur CTRL+C pour mettre fin à la copie. <br> goto exit <br> <br> :exit</p></code>
+
+<p>
+
+Pour utiliser ce programme de commandes afin de copier dans le lecteur&nbsp;B tous les fichiers du répertoire C:\PrgmCode et de ses sous-répertoires, tapez&nbsp;: </p>
+
+<p>
+
+<b>copyit c:\prgmcode b:</b> </p>
+
+<p>
+
+L'interpréteur de commandes substitue C:\Prgmcode à <b>%1</b> et B: à <b>%2</b>, puis utilise <b>xcopy</b> avec les options de ligne de commandes <b>/e</b> et <b>/s</b>. Si <b>xcopy </b> rencontre une erreur, le programme de commandes lit le code de sortie et passe à l'étiquette indiquée dans l'instruction correspondante <b>IF ERRORLEVEL</b>, puis affiche le message approprié et le programme de commandes se ferme.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="copy.htm">Copy</a></li><li><a href="move.htm">Move</a></li><li><a href="dir.htm">Dir</a></li><li><a href="attrib.htm">Attrib</a></li><li><a href="diskcopy.htm">Diskcopy</a></li><li><a href="if.htm">If</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+

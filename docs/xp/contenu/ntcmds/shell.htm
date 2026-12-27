@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Shell</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Shell</h1>
+
+
+
+<p>Indique le nom et l'emplacement d'un autre interpréteur de commandes que <noloc>Windows&nbsp;XP</noloc> doit utiliser pour le sous-système <nobr>MS-DOS</nobr>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>shell=</b><wbr>[[<i>Lecteur</i><b>:</b>]<i>Chemin</i>] <wbr><i>NomFichier</i> <wbr>[<i>Paramètres</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[[<i>Lecteur</i><b>:</b>]<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom de l'interpréteur de commandes.</dd>
+
+
+
+	<dt><i>Paramètres</i></dt>
+
+
+
+	<dd>Spécifie tout paramètre ou option de ligne de commandes pouvant être utilisée avec l'interpréteur de commandes spécifié.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Paramétrage par défaut
+
+	<p>Par défaut, le sous-système <nobr>MS-DOS</nobr> utilise une version spéciale de Command.com qui fonctionne de façon transparente pour les autres sous-systèmes de <noloc>Windows&nbsp;XP</noloc> (y compris la canalisation et la redirection entre sous-systèmes). La commande <b>shell</b> n'est donc pas nécessaire.</p>
+
+    </li>
+
+    <li>
+
+    Indication d'un interpréteur de commandes 16&nbsp;bits
+
+	<p>
+
+Bien que cela ne soit pas recommandé, vous pouvez utiliser la commande <b>shell</b> pour spécifier votre propre interpréteur de commandes 16&nbsp;bits.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation d'options de ligne de commandes avec un interpréteur de commandes
+
+	<p>
+
+Bien que la commande <b>shell</b> elle-même ne les accepte pas, si votre interpréteur de commandes utilise des options de ligne de commandes, vous pouvez les inclure dans la ligne de commande <b>shell</b>. </p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Supposez que vous souhaitiez utiliser comme interpréteur de commandes le fichier NouvInt.com figurant dans le répertoire /Bin du lecteur de démarrage. Il vous suffit pour cela d'ajouter la commande ci-dessous au fichier Config.nt&nbsp;: </p>
+
+<p>
+
+<code>shell=\bin\nouvint.com </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;finir les autorisations pour les objets Ordinateur et File d'attente</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour d&eacute;finir les autorisations pour les objets Ordinateur et File d'attente</p>
+
+<ol><a name="OL_759466285"></a>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+ 
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+
+<li>Pour attribuer des autorisations sp&eacute;cifiques &agrave; Message Queuing pour un ordinateur (un objet msmq), cliquez avec le bouton droit sur <b>msmq</b> dans l'arborescence de la console.</li>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>  
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>  
+			<li class="branch"><i>VotreOrdinateur</i></li>
+			<li class="branch">msmq</li> 
+		</ul>
+	</div></ol>
+
+<p>Ou, pour attribuer des autorisations sp&eacute;cifiques &agrave; Message Queuing pour une file d'attente, cliquez avec le bouton droit sur la file d'attente en question.</p>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>  
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>  
+			<li class="branch"><i>VotreOrdinateur</i></li>
+			<li class="branch">msmq</li> 
+			<li class="branch"><i>VotreDossierDeFileD'attente</i> (Files d'attente priv&eacute;es pour une file d'attente priv&eacute;e)</li>
+			<li class="branch"><i>VotreFileD'attente</i></li>
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sur la page <b>S&eacute;curit&eacute;</b>, d&eacute;finissez des autorisations pour l'objet sp&eacute;cifi&eacute; lors de l'&eacute;tape&nbsp;3, comme requis&nbsp;:</li>
+<ul><a name="UL_759466313"></a>
+<li>Pour accorder des autorisations d'objet pour un utilisateur ou un groupe apparaissant sous <b>Noms d'utilisateur ou de groupe</b>, s&eacute;lectionnez l'utilisateur ou le groupe appropri&eacute;, puis dans <b>Autorisations pour <i>GroupeOuUtilisateur</i></b>, activez les cases &agrave; cocher dans la colonne <b>Autoriser</b> situ&eacute;e &agrave; c&ocirc;t&eacute; du nom des autorisations correspondantes.</li>
+
+<li>Pour refuser des autorisations d'objet pour un utilisateur ou un groupe, s&eacute;lectionnez l'utilisateur ou le groupe appropri&eacute; dans <b>Noms d'utilisateur ou de groupe</b>, puis activez les cases &agrave; cocher dans la colonne <b>Refuser</b> situ&eacute;e &agrave; c&ocirc;t&eacute; du nom des autorisations correspondantes dans <b>Autorisations pour <i>GroupeOuUtilisateur</i></b>.</li>
+
+<li>Pour ajouter un nouvel utilisateur ou un nouveau groupe auquel acc&eacute;der, cliquez sur <b>Ajouter</b>. Dans <b>Nom</b>, s&eacute;lectionnez l'utilisateur ou le groupe applicable, cliquez sur <b>Ajouter</b>, puis sur <b>OK</b>. S&eacute;lectionnez ensuite l'utilisateur ou le groupe que vous venez d'ajouter, puis activez la case &agrave; cocher appropri&eacute;e selon vos besoins.</li>
+</ul>
+</ol>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_759466510"></a>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP Professional</noloc> pour acc&eacute;der aux services Terminal server sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> ou un serveur membre disposant du composant logiciel enfichable. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory n'est pas fourni avec <noloc>Windows&nbsp;XP Professional</noloc> et ne peut &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP Professional</noloc> en installant les Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques&nbsp;connexes.</li>
+<li>Les objets file d'attente correspondant aux files d'attente qui r&eacute;sident sur un ordinateur donn&eacute; sont les objets enfants de l'objet msmq de l'ordinateur concern&eacute;. Pour cr&eacute;er une file d'attente, par exemple, un utilisateur doit disposer de l'autorisation Cr&eacute;er tous les objets enfants pour l'objet msmq sous lequel sera cr&eacute;&eacute;e la file d'attente.</li>
+<li>Vous pouvez accorder ou refuser des autorisations pour un objet, m&ecirc;me pour le groupe Administrateurs.</li>
+<li>Cette proc&eacute;dure ne peut &ecirc;tre utilis&eacute;e pour d&eacute;finir des autorisations pour une file d'attente priv&eacute;e sur un ordinateur distant.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts5_2.htm">Contrôle d&#x27;accès pour Message Queuing</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul>
+</p>
+
+</body>
+</html>
+

@@ -1,0 +1,107 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>ICMPv6 (Internet Control Message Protocol pour IPv6)</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_IP_v6_und_icmp">ICMPv6 (Internet Control Message Protocol pour IPv6)</a></h1>
+
+<p>ICMPv6 (Internet Control Message Protocol for IPv6) est un standard IPv6 requis défini dans le document RFC&nbsp;2463, «&nbsp;Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification&nbsp;». ICMPv6 permet aux hôtes et routeurs utilisant la communication IPv6 de signaler les erreurs et d'envoyer des messages d'écho simples.</p>
+
+<p>Le protocole ICMPv6 fournit également un cadre pour les protocoles suivants&nbsp;:</p>
+<ul>
+<li>
+MLD (Multicast Listener Discovery)
+</li>
+<p>MLD est une série de trois messages ICMPv6 qui remplacent la version&nbsp;2 de IGMP (Internet Group Management Protocol) pour IPv4 afin de gérer l'appartenance aux groupes multidiffusion dans les sous-réseaux. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_mld.htm">MLD (Multicast Listener Discovery)</a>.</p>
+<li>
+ND (Neighbor Discovery)
+</li>
+<p>Neighbor Discovery est une série de cinq messages ICMPv6 qui gèrent la communication nœud-à-nœud sur une liaison. Ce protocole remplace ARP (Address Resolution Protocol), ICMPv4 Router Discovery et le message ICMPv4 Redirect, et apporte des fonctions supplémentaires. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nd.htm">ND (Neighbor Discovery)</a>.</p>
+</ul>
+
+<p>En règle générale, les messages ICMPv6 sont automatiquement envoyés lorsqu'un paquet IPv6 n'atteint pas sa destination.</p>
+
+<p>Les messages ICMPv6 sont encapsulés et envoyés en tant que charge utile des paquets IPv6, comme l'illustre la figure ci-dessous.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Encapsulation ICMPv6 dans un paquet IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s02ag_ip6.gif"></span>
+
+<p>Différents types de messages ICMPv6 sont identifiés dans l'en-tête ICMPv6. Les messages ICMPv6 étant véhiculés dans des paquets IPv6, ils sont instables.</p>
+
+<p>Les messages ICMPv6 qui ne concernent pas MLD ou ND sont répertoriés et décrits dans le tableau ci-dessous.</p>
+
+<table>
+<tr>
+<th>Message ICMPv6</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Destination inaccessible</td>
+<td>Message d'erreur informant l'hôte émetteur qu'un paquet ne peut pas être livré.</td>
+</tr>
+<tr>
+<td>Paquet trop important</td>
+<td>Message d'erreur informant l'hôte émetteur que le paquet est trop volumineux pour être transmis.</td>
+</tr>
+<tr>
+<td>Temps dépassé</td>
+<td>Message d'erreur informant l'hôte émetteur que la valeur Hop Limit d'un paquet IPv6 a expiré.</td>
+</tr>
+<tr>
+<td>Problème de paramètre</td>
+<td>Message d'erreur informant l'hôte émetteur qu'une erreur s'est produite au cours du traitement de l'en-tête IPv6 ou d'un en-tête d'extension IPv6.</td>
+</tr>
+<tr>
+<td>Requête d'écho</td>
+<td>Message d'information utilisé pour déterminer si un nœud IPv6 est disponible sur le réseau.</td>
+</tr>
+<tr>
+<td>Réponse d'écho</td>
+<td>Message d'information utilisé pour répondre au message ICMPv6 de requête d'écho.</td>
+</tr>
+</table>
+
+<p>Vous pouvez utiliser la commande <b>ping6</b> pour envoyer des messages ICMPv6 de requête d'écho et enregistrer la réception des messages ICMPv6 de réponse d'écho. La commande ping6 vous permet de détecter les défaillances de communication touchant le réseau ou les hôtes et de résoudre les problèmes courants de connectivité IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_diag_ping6_conn.htm">Pour tester la connectivité IPv6 à l'aide d'une commande ping6</a>.</p>
+
+<p>Vous pouvez utiliser la commande <b>tracert6</b> pour envoyer des messages ICMPv6 de requête d'écho avec des valeurs incrémentielles croissantes dans le champ Hop Limit. La commande tracert6 détermine et affiche le chemin emprunté par les paquets IPv6 entre une source et une destination, vous permettant de résoudre les problèmes courants de routage IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_diag_tracert.htm">Suivre un chemin à l'aide de la commande tracert6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+    </li>
+</ul>
+
+</body>
+</html>
+
+
+ 
+ 

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Concept et protocoles PPP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="i_ppp_protocols">Concept et protocoles PPP</a></h1>
+
+<p>
+Les connexions PPP (Point-to-Point Protocol) doivent respecter les normes définies dans les <a id="specLoc" href="i_ppp_rfc.htm#i_ppp_rfc">RFC PPP</a>.  Cette section fournit une vue d'ensemble des concepts et des protocoles utilisés dans une connexion PPP.</p>
+
+<h2>Établissement d'une connexion PPP</h2>
+
+<p>
+Après la connexion initiale à un serveur PPP distant, les négociations suivantes établissent une connexion PPP.</p>
+
+<ul>
+<li>Protocoles LCP (Link Control Protocol)</li> <p>LCP sert à établir et à configurer les paramètres de liaison et de trame, notamment la taille maximale d'une trame.</p>  
+<li>Protocoles d'authentification</li> <p>Les protocoles d'authentification permettent de déterminer le niveau de validation de la sécurité qui peut être exécuté par le serveur distant, ainsi que les paramètres requis par celui-ci. Le niveau de sécurité qui peut être négocié va de l'authentification par mot de passe non crypté (texte brut) à l'authentification cryptée et hautement sécurisée par carte à puce.</p> 
+<li>Protocoles NCP (Network Control Protocol)</li> <p>Les protocoles NCP établissent et configurent différents paramètres de protocole réseau pour les protocoles IP et IPX. Cette négociation inclut la négociation de la compression d'en-tête du protocole et du <a class="glossaire" role="button" tabindex="0" title="Protocole utilisé au cours du processus de négociation d&#x27;une connexion PPP. Le protocole CCP (Compression Control Protocol) est un type de protocole NCP (Network Control Protocol). Les NCP établissent et configurent les paramètres réseau des protocoles IP, IPX et NetBEUI.">protocole de contrôle de compression</a>.</p>
+
+</ul>
+
+<p>
+La connexion résultante reste active jusqu'à ce que la ligne soit déconnectée pour l'une des raisons suivantes&nbsp;:</p>
+
+<ul>
+<li>
+L'utilisateur s'est explicitement déconnecté.</li>
+<li>
+La ligne est abandonnée, car le délai d'inactivité est expiré.</li>
+<li>
+L'administrateur termine la connexion en cours.
+</li>
+<li>
+Une erreur de liaison irrécupérable est survenue.
+</li>
+</ul>
+<h2>Protocoles LCP (Link Control Protocol)</h2>
+
+<p>
+Les protocoles LCP (Link Control Protocol) définissent et configurent les trames PPP. Les trames PPP définissent la manière dont les données sont encapsulées avant d'être transmises sur un grand réseau. Le format de trame PPP standard garantit que les logiciels d'accès distant de tout éditeur peuvent communiquer et identifier les paquets de données provenant de n'importe quel logiciel d'accès distant conforme aux normes PPP.</p>
+
+<p>
+Le protocole PPP et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> utilisent des variantes de trame HDLC (High-level Data Link Control) pour les connexions série et RNIS.</p>
+
+<h2>Protocoles d'authentification</h2>
+
+<p>
+La négociation des protocoles d'authentification s'effectue immédiatement après détermination de la qualité de la liaison et avant négociation de la couche réseau.</p>
+
+<h2>Protocoles NCP (Network Control Protocol)</h2>
+
+<p>
+Les protocoles NCP établissent et configurent différents paramètres de protocoles réseau pour <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> et <a class="glossaire" role="button" tabindex="0" title="Protocole réseau d&#x27;origine NetWare qui contrôle l&#x27;adressage et le routage des paquets à l&#x27;intérieur des réseaux locaux et entre eux. IPX ne garantit pas qu&#x27;un message sera complet (qu&#x27;aucun paquet ne sera perdu).">IPX</a>. Le tableau suivant décrit les protocoles NCP utilisés avec une connexion PPP.</p>
+
+<p><noloc><span class="reuse" id="IPX32">XOX</span></noloc></p>
+
+<table>
+<tr>
+<th>Protocole NCP</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>IPCP (Internet Protocol Control Protocol)</td>
+<td>IPC configure, active et désactive les modules de protocole IP aux deux extrémités de la connexion. </td>
+</tr>
+<tr>
+<td>IPXCP (Internetwork Packet Exchange Control Protocol)</td>
+<td>Le protocole IPXCP configure, active et désactive les modules de protocole IPX aux deux extrémités de la connexion. Le protocole IPXCP est largement utilisé par les fournisseurs PPP.<p>
+Le protocole IPX WAN est la version Novell du protocole IPXCP. IPX WAN n'est pas compatible avec IPXCP. </p>
+
+<p>
+<noloc><span class="reuse" id="windowsxp">XOX</span></noloc> prend en charge le protocole IPXCP, mis en œuvre par la grande majorité des logiciels d'accès distant.  </p>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

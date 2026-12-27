@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Configuration des mises à jour automatiques</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Configuration des mises à jour automatiques</h1>
+<h2>Configuration requise : Windows Server 2003, XP SP1, 2000 SP3</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Windows Update\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie si l'ordinateur doit recevoir les mises à jour de sécurité et autres téléchargements importants via le service Mises à jour automatiques de Windows.</p><p>Ce paramètre permet d'indiquer si le service Mises à jour automatiques est activé sur l'ordinateur. Dans l'affirmative, vous devez sélectionner une des quatre options du paramètre de stratégie de groupe :</p><p>2=Avertir avant de télécharger des mises à jour et de nouveau avant de les installer.</p><p>Lorsque Windows trouve des mises à jour qui s'appliquent à l'ordinateur, une icône apparaît dans la zone d'état et affiche un message indiquant que les mises à jour sont prêtes pour le téléchargement. Lorsque vous cliquez sur l'icône ou le message, l'option permettant de sélectionner les mises à jour spécifiques à télécharger s'affiche. Ensuite, Windows télécharge les mises à jour sélectionnées en tâche de fond. Une fois le téléchargement terminé, l'icône réapparaît dans la zone d'état et indique que les mises à jour sont prêtes pour l'installation. Lorsque vous cliquez sur l'icône ou le message, l'option permettant de sélectionner les mises à jour à installer s'affiche.</p><p>3=(valeur par défaut) Télécharger automatiquement les mises à jour et avertir lorsqu'elles sont prêtes pour l'installation.</p><p>Windows trouve des mises à jour qui s'appliquent à l'ordinateur et les télécharge en tâche de fond (l'utilisateur n'est ni averti, ni interrompu au cours du processus). Une fois le téléchargement terminé, l'icône apparaît dans la zone d'état et indique que les mises à jour sont prêtes pour l'installation. Lorsque vous cliquez sur l'icône ou le message, l'option permettant de sélectionner les mises à jour à installer s'affiche.</p><p>4=Télécharger automatiquement les mises à jour et les installer en fonction de la planification spécifiée ci-dessous</p><p>Spécifiez la planification à l'aide des options du paramètre de stratégie de groupe. Si aucune planification n'est spécifiée, toutes les installations seront planifiées chaque jour à 3:00 h. Si une mise à jour exige le redémarrage de l'ordinateur à la fin de l'installation, Windows le redémarre automatiquement. (Si un utilisateur est connecté à l'ordinateur lorsque Windows est prêt à redémarrer, il en est informé par un message qui lui donne la possibilité de retarder le redémarrage).</p><p>5=Autoriser les administrateurs locaux à sélectionner le mode de configuration pour lequel les mises à jour automatiques doivent avertir et installer les mises à jour.</p><p>Avec cette option, les administrateurs locaux seront autorisés à utiliser le Panneau de configuration Mises à jour automatiques pour sélectionner l'option de configuration de leur choix. Par exemple, ils peuvent choisir leur propre heure d'installation planifiée. Les administrateurs locaux ne seront pas autorisés à désactiver la configuration des mises à jour automatiques.</p><p>Pour utiliser ce paramètre, cliquez sur Activé, puis sélectionnez les options (2, 3, 4 ou 5). Si vous choisissez l'option 4, vous pouvez définir une planification récurrente (si aucune planification n'est spécifiée, toutes les installations s'effectueront tous les jours à 3:00 h). </p><p>Si l'option Activé est sélectionnée, Windows reconnaît lorsque l'ordinateur est en ligne et utilise sa connexion Internet pour rechercher dans le site Web Windows Update les mises à jour correspondantes.</p><p>Si l'option Désactivé est sélectionnée, toutes les mises à jour disponibles sur le site Web Windows Update doivent être téléchargées et installées manuellement à l'adresse http://windowsupdate.microsoft.com.</p><p>Si l'option Non configuré est sélectionnée, l'utilisation du service Mises à jour automatiques n'est pas spécifiée au niveau de la stratégie de groupe. Un administrateur peut néanmoins la configurer dans le Panneau de Configuration.
+</p>
+
+<h2>Fichier ADM&nbsp;: wuau.adm</h2>
+</body>
+</html>

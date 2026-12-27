@@ -1,0 +1,168 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Identificateurs d'interface IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Identificateurs d'interface IPv6</h1>
+
+
+<p>Les 64&nbsp;derniers bits d'une adresse IPv6 définissent l'identificateur d'interface propre au préfixe 64&nbsp;bits de l'adresse. La détermination d'un identificateur d'interface s'appuie sur les points suivants&nbsp;:</p>
+
+<ul>
+<li>
+Le document RFC&nbsp;2373 stipule que toutes les adresses monodiffusion qui utilisent les préfixes 001 à 111 doivent également utiliser un identificateur d'interface 64&nbsp;bits dérivé de l'adresse EUI-64 (Extended Unique Identifier).
+</li>
+<li>
+Le document RFC&nbsp;3041 décrit un identificateur d'interface généré aléatoirement qui évolue afin de fournir un certain niveau d'anonymat.
+</li>
+<li>
+Un identificateur d'interface affecté au cours d'une configuration automatique d'adresse à mémoire d'état (par exemple, par le biais de DHCPv6). Les standards DHCPv6 sont en cours de définition. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge la configuration d'adresse avec état ou le protocole DHCPv6.
+</li>
+</ul>
+
+<h2>Identificateurs d'interface basés sur des adresses EUI-64</h2>
+
+<p>L'adresse EUI-64 64&nbsp;bits est définie par l'IEEE (Institute of Electrical and Electronic Engineers). Les adresses EUI-64 sont affectées à une carte réseau ou dérivées d'adresses IEEE 802.</p>
+
+<h3>Adresses IEEE 802</h3>
+
+<p>Les identificateurs d'interface classiques des cartes réseau utilisent une adresse 48&nbsp;bits appelée adresse IEEE 802. Cette adresse comprend un ID d'entreprise 24&nbsp;bits (également appelé ID de constructeur) et un ID d'extension 24&nbsp;bits (également appelé ID de carte). La combinaison de l'ID d'entreprise, affecté de façon unique à chaque constructeur de cartes réseau, et de l'ID de carte, affecté de façon unique à chaque carte réseau lors de l'assemblage, aboutit à une adresse 48&nbsp;bits globale unique. Cette adresse 48&nbsp;bits est également appelée adresse physique, matérielle ou MAC (Media Access Control, contrôle d'accès au support).</p>
+
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Structure de l'adresse IEEE 802 48&nbsp;bits</a></span>
+
+<span class="printonly"><img src="../ntart/s07ag_ip6.gif"></span>
+
+<p>Les bits définis au sein de l'adresse IEEE 802 sont les suivants&nbsp;:</p>
+
+<ul>
+<li>
+Universelle/Locale (U/L)
+</li>
+<p>Le bit U/L est le septième bit du premier octet et permet de déterminer si l'adresse est gérée universellement ou localement. Si le bit U/L a pour valeur 0, l'IEEE, par le biais de la désignation d'un ID d'entreprise unique, gère l'adresse. Si le bit U/L a pour valeur 1, l'adresse est gérée localement. L'administrateur réseau a remplacé l'adresse définie en usine.</p>
+<li>
+Individuelle/Groupe (I/G)
+</li>
+<p>Le bit I/G correspond au bit de poids faible du premier octet et permet de déterminer si l'adresse est une adresse individuelle (monodiffusion) ou de groupe (multidiffusion). Lorsqu'il a pour valeur 0, l'adresse est une adresse monodiffusion. Lorsqu'il a pour valeur 1, l'adresse est une adresse multidiffusion.</p>
+</ul>
+
+<p>Dans le cas d'une adresse ordinaire de carte réseau 802.x, les bits U/L et I/G ont pour valeur 0, indiquant une adresse MAC monodiffusion gérée universellement.</p>
+
+<h3>Adresses IEEE EUI-64</h3>
+
+<p>L'adresse IEEE EUI-64 représente un nouveau standard d'adressage des interfaces réseau. La longueur de l'ID d'entreprise est toujours de 24&nbsp;bits mais celle de l'ID d'extension est de 40&nbsp;bits, offrant un espace d'adressage beaucoup plus large aux constructeurs de cartes réseau. L'adresse EUI-64 utilise les bits U/L et I/G de la même façon que l'adresse IEEE 802.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Structure de l'adresse EUI-64</a></span>
+
+<span class="printonly"><img src="../ntart/s08ag_ip6.gif"></span>
+
+<h3>Conversion d'adresses IEEE 802 en adresses EUI-64</h3>
+
+<p>Pour créer une adresse EUI-64 à partir d'une adresse IEEE 802, vous devez insérer les 16&nbsp;bits de 11111111 11111110 (0xFFFE) dans l'adresse IEEE 802 entre l'ID d'entreprise et l'ID d'extension. L'illustration suivante montre la conversion d'une adresse IEEE 802 en adresse EUI-64.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Conversion d'une adresse IEEE 802 en adresse EUI-64</a></span>
+
+<span class="printonly"><img src="../ntart/s09ag_ip6.gif"></span>
+
+<h3>Conversion d'adresses EUI-64 en identificateurs d'interface IPv6</h3>
+
+<p>Pour obtenir un identificateur d'interface 64&nbsp;bits pour les adresses IPv6 monodiffusion, vous devez appliquer une complémentation au bit U/L figurant dans l'adresse EUI-64, afin qu'il prenne la valeur 0 (ou 1) s'il a pour valeur 1 (ou 0). L'illustration suivante montre la conversion d'une adresse EUI-64 monodiffusion universellement gérée.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Conversion d'une adresse EUI-64 de monodiffusion universellement gérée en un identificateur d'interface IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s10ag_ip6.gif"></span>
+
+<p>Pour obtenir un identificateur d'interface IPv6 à partir d'une adresse IEEE 802, vous devez convertir l'adresse IEEE&nbsp;802 en une adresse EUI-64 puis appliquer une complémentation au bit&nbsp;U/L. L'illustration suivante montre la conversion d'une adresse IEEE 802 monodiffusion universellement gérée.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Conversion d'une adresse IEEE 802 de monodiffusion universellement gérée en un identificateur d'interface IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s11ag_ip6.gif"></span>
+
+<h3>Exemple de conversion d'adresse IEEE 802</h3>
+
+<p>L'hôte A possède l'adresse MAC Ethernet 00-AA-00-3F-2A-1C. Dans un premier temps, il est converti au format EUI-64 par insertion de FF-FE entre les troisième et quatrième octets, ce qui génère l'adresse 00-AA-00-FF-FE-3F-2A-1C. Ensuite, le bit U/L, qui est le septième bit du premier octet, subit une complémentation. Le premier octet au format binaire est 00000000. Après complémentation du septième bit, il devient 00000010 (0x02). Le résultat final est 02-AA-00-FF-FE-3F-2A-1C qui, une fois converti en notation hexadécimale à deux-points, devient l'identificateur d'interface 2AA:FF:FE3F:2A1C. Par conséquent, l'adresse lien-local qui correspond à la carte réseau portant l'adresse MAC 00-AA-00-3F-2A-1C est FE80::2AA:FF:FE3F:2A1C.</p>
+
+
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Lorsque vous appliquez une complémentation au bit U/L, ajoutez 0x2 au premier octet si l'adresse EUI-64 est gérée universellement ou retirez 0x2 si elle est gérée localement.
+</li>
+</ul>
+
+<h2><a name="anon">Identificateurs d'interface d'adresse anonyme</a></h2>
+
+<p>Dans l'infrastructure Internet IPv4 actuelle, lorsqu'un utilisateur Internet se connecte à un fournisseur de services Internet, il obtient une adresse IPv4 au moyen des protocoles PPP (Point-to-Point Protocol) et IPCP (Internet Protocol Control Protocol). D'une connexion à l'autre, il peut obtenir une adresse IPv4 différente. Par conséquent, il est difficile de suivre le trafic Internet de l'utilisateur à partir de l'adresse IP.</p>
+
+<p>Dans le cas des connexions distantes IPv6, un préfixe 64&nbsp;bits est affecté à l'utilisateur une fois qu'il s'est connecté par le biais d'une découverte de routeurs et d'une configuration automatique sans état. Si l'identificateur d'interface est toujours basé sur l'adresse EUI-64 (telle que dérivée de l'adresse statique IEEE 802), il est possible d'identifier le trafic d'un nœud spécifique indépendamment du préfixe, ce qui facilite le suivi d'un utilisateur donné et de son utilisation d'Internet. Dans le double soucis de traiter ce point et d'apporter un certain niveau d'anonymat, le document RFC&nbsp;3041 décrit un identificateur d'interface IPv6 généré aléatoirement et à caractère évolutif.</p>
+
+<p>L'identificateur d'interface initial est généré à l'aide de nombres aléatoires. Dans le cas des systèmes IPv6 ne pouvant pas stocker d'informations d'historique en vue de générer des valeurs d'identificateurs d'interface, un nouvel identificateur d'interface aléatoire est généré à chaque initialisation du protocole IPv6. Dans le cas des systèmes IPv6 dotés de capacités de stockage, une valeur d'historique est stockée et, lorsque le protocole IPv6 est initialisé, un nouvel identificateur d'interface est créé selon le processus suivant&nbsp;:</p>
+
+<ol>
+<li>
+Extraction de la valeur d'historique stockée et ajout de l'identificateur d'interface en fonction de l'adresse EUI-64 de la carte.
+</li>
+<li>
+Calcul du hachage unidirectionnel MD5 (Message Digest-5) à partir du résultat obtenu à l'étape&nbsp;1.
+</li>
+<li>
+Enregistrement des 64&nbsp;derniers bits du hachage MD5 issu de l'étape&nbsp;2 en tant que valeur d'historique qui servira de base au calcul du prochain identificateur d'interface.
+</li>
+<li>
+Extraction des 64&nbsp;premiers bits du hachage MD5 issu de l'étape&nbsp;2 et attribution de la valeur zéro au septième bit. Le septième bit correspond au bit U/L qui, lorsqu'il a pour valeur 0, indique un identificateur d'interface géré localement. Le résultat est l'identificateur d'interface.
+</li>
+</ol>
+
+<p>L'adresse IPv6 obtenue à partir de cet identificateur d'interface aléatoire est appelée adresse anonyme. Les adresses anonymes sont générées pour les préfixes d'adresse publique qui utilisent une configuration automatique d'adresse sans état. Elles sont utilisées pour la plus petite des valeurs suivantes des durées de vie valide et préférée&nbsp;:</p>
+
+<ul>
+<li>
+Les durées de vie figurant dans l'option Prefix Information du message d'annonce de routeur reçu.
+</li>
+<li>
+Les valeurs par défaut locales de 1 semaine pour la durée de vie valide et de 1 jour pour la durée de vie préférée.
+</li>
+</ul>
+
+<p>Lorsque la durée de vie valide d'une adresse anonyme arrive à expiration, un nouvel identificateur d'interface et une nouvelle adresse anonyme sont générés.</p>
+
+<p>Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> crée par défaut des adresses anonymes pour les préfixes d'adresse globaux. Vous pouvez modifier ce paramètre par défaut à l'aide de la commande <b>ipv6 gpu UseAnonymousAddresses</b>. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+

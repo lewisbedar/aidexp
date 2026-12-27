@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+<title>Processus d'authentification d'accès à distance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Processus d'authentification d'accès à distance</h1>
+
+<p>
+Lorsque vous vous connectez à Internet, le processus d'authentification d'accès à distance comprend une seule étape.  Votre ordinateur présente des informations d'identification, généralement un nom d'utilisateur et un mot de passe, à un serveur d'accès à distance du <a class="glossaire" role="button" tabindex="0" title="Société qui permet à des personnes ou des entreprises d&#x27;accéder à Internet et au World Wide Web. Un fournisseur de services Internet fournit un numéro de téléphone, un nom d&#x27;utilisateur, un mot de passe et d&#x27;autres informations de connexion permettant aux utilisateurs de connecter leur ordinateur aux ordinateurs du fournisseur de services. En règle générale, un fournisseur de services Internet applique un tarif de connexion mensuel ou horaire.">fournisseur de services Internet</a> (ISP) puis, une fois ces données validées, vous obtenez une connexion à Internet.
+</p>
+
+<p>
+Lorsque vous vous connectez à un réseau d'entreprise qui utilise un domaine Windows, une authentification d'accès à distance similaire a lieu. Cependant, dans ce cas, une seconde étape d'authentification est requise.  Une fois que vous vous êtes connecté au réseau, les ressources auxquelles vous accédez, telles que les serveurs de fichiers et d'imprimantes, demandent à votre ordinateur ses informations d'identification de domaine à chaque tentative d'accès.  Les informations d'identification de domaine requises au sein du réseau peuvent différer de celles exigées par le serveur d'accès à distance.</p>
+
+<p>En outre, un utilisateur ne peut accéder à un ordinateur exécutant un système d'exploitation sécurisé tel que <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc> que s'il lui communique les informations d'identification d'ouverture de session.</p>
+
+<p>Cela signifie que, dans l'absolu, l'ordinateur peut exiger trois jeux d'informations d'identification pour l'accès à distance&nbsp;: le premier pour l'ouverture de session sur l'ordinateur, le deuxième pour valider la connexion au serveur d'accès à distance et le troisième pour négocier l'accès aux ressources du réseau.  Ces informations d'identification peuvent être identiques, comme le montre la suite du document, ou différer.</p>
+
+<p>Les ordinateurs d'entreprise reliés aux réseaux sécurisés sont généralement membres du domaine.  Dans <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc>, cela signifie que les informations d'identification présentées par l'utilisateur pour ouvrir une session sur l'ordinateur sont vérifiées au niveau du contrôleur de domaine.  Par conséquent, ces informations d'identification sont identiques à celles requises pour accéder aux ressources du réseau.  Pour simplifier l'accès à distance, de nombreux réseaux d'entreprise sont organisés de telle sorte que le serveur d'accès à distance accepte également les mêmes informations d'identification de domaine.  Cela permet une ouverture de session unique sur les ordinateurs membres d'un domaine. Un seul jeu d'informations d'identification déverrouille votre ordinateur, procure un accès à distance au réseau d'entreprise et donne accès aux ressources du réseau une fois la connexion établie.</p>
+
+<p>Pour faciliter l'utilisation d'un seul jeu d'informations d'identification dans le cas où les ordinateurs sont membres d'un domaine, les connexions réseau effectuées sous <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc> peuvent être configurées de telle sorte que les informations d'identification d'ouverture de session de l'utilisateur soient présentées au serveur d'accès à distance. Cela évite de fournir des informations d'identification explicites au serveur d'accès à distance.  Dans la mesure où les informations d'identification d'ouverture de session sont identiques aux informations d'identification de domaine de l'utilisateur, les mêmes informations d'identification permettent d'accéder aux ressources du réseau.</p>
+
+<p>Toutefois, les ordinateurs situés hors site (notamment les ordinateurs domestiques) ne sont généralement pas membres d'un domaine. Par conséquent, les informations d'identification d'ouverture de session de l'utilisateur qui déverrouillent l'ordinateur ne permettent pas d'accéder au domaine. En outre, dans certaines situations, un serveur d'accès à distance requiert des informations d'identification indépendantes de celles du domaine du réseau.  Dans ce scénario, vous devez fournir trois jeux d'informations d'identification différents pour successivement ouvrir une session sur l'ordinateur, vous connecter au réseau distant et accéder aux ressources de ce réseau.</p>
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="auth_pap.htm">Protocole PAP (Password Authentication Protocol)</a></li><li><a href="auth_chap.htm">Protocole CHAP (Challenge Handshake Authentication Protocol)</a></li><li><a href="auth_spap.htm">Protocole SPAP (Shiva Password Authentication Protocol)</a></li><li><a href="auth_mschap.htm">Protocole MS-CHAP (Microsoft Challenge Handshake Authentication Protocol)</a></li><li><a href="auth_mschapv2.htm">Protocole MS-CHAP v2 (Microsoft Challenge Handshake Authentication Protocol version 2)</a></li><li><a href="auth_eap.htm">Protocole EAP (Extensible Authentication Protocol)</a></li><li><a href="smartcard.htm">Carte à puce et autre authentification de certificats</a></li><li><a href="howto_sec_vpn.htm">Configurer les paramètres de cryptage des données et d&#x27;authentification de l&#x27;identité pour une connexion VPN</a></li><li><a href="howto_sec_dialup.htm">Configurer les paramètres de cryptage des données et d&#x27;authentification de l&#x27;identité pour une connexion d&#x27;accès à distance</a></li><li><a href="hnw_dialcredents_understanding.htm">Informations d&#x27;identification pour l&#x27;accès à distance</a></li></ul></p>
+
+</body>
+</html>

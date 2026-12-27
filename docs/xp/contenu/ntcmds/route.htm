@@ -1,0 +1,324 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Route</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Route</h1>
+
+
+
+<p>Affiche et modifie les entrées dans la table de routage IP locale. Utilisée sans paramètres, la commande <b>route</b> permet d'afficher l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>route</b> <wbr>[<b>-f</b>] <wbr>[<b>-p</b>] <wbr>[<i>Commande</i> <wbr>[<i>Destination</i>] <wbr>[<b>mask</b> <i>MasqueSousRéseau</i>] <wbr>[<i>Passerelle</i>] <wbr>[<b>metric</b> <i>Métrique</i>]] <wbr>[<b>if</b> <i>Interface</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-f</b></dt>
+
+
+
+	<dd>Supprime, dans la table de routage, toutes les entrées qui ne correspondent pas à des itinéraires hôtes (itinéraires avec le masque de sous-réseau 255.255.255.255), à l'itinéraire réseau de bouclage (itinéraire avec la destination 127.0.0.0 et le masque de sous-réseau 255.0.0.0) ou un itinéraire multidiffusion (itinéraires avec la destination 224.0.0.0 et le masque de sous-réseau 240.0.0.0). Lorsque cette commande est utilisée avec d'autres commandes (telles que <b>add</b>, <b>change</b> ou <b>delete</b>), le contenu de la table est supprimé avant l'exécution de la commande.</dd>
+
+
+
+	<dt><b>-p</b></dt>
+
+
+
+	<dd>Lorsque ce paramètre est utilisé avec la commande <b>add</b>, l'itinéraire spécifié est ajouté au Registre et permet d'initialiser la table de routage&nbsp;IP à chaque fois que le protocole TCP/IP est utilisé. Par défaut, les itinéraires ajoutés ne sont pas conservés lorsque le protocole TCP/IP est lancé. Associé à la commande <b>print</b>, ce paramètre affiche la liste des itinéraires persistants. Ce paramètre est ignoré pour toutes les autres commandes. Les itinéraires persistants sont stockés dans le Registre dans&nbsp;: <b><nobr>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services<wbr>\Tcpip\Parameters\PersistentRoutes</nobr></b>.</dd>
+
+	
+
+	<dt><i>Commande</i></dt>
+
+
+
+	<dd>Spécifie la commande à exécuter. Le tableau suivant présente la liste des commandes autorisées.
+
+<table>
+
+<tr>
+
+<th>Commande</th>
+
+<th>Action</th>
+
+</tr>
+
+<tr>
+
+<td><b>add</b></td>
+
+<td>Ajoute un itinéraire.</td>
+
+</tr>
+
+<tr>
+
+<td><b>change</b></td>
+
+<td>Modifie un itinéraire existant.</td>
+
+</tr>
+
+<tr>
+
+<td><b>delete</b></td>
+
+<td>Supprime un ou plusieurs itinéraires.</td>
+
+</tr>
+
+<tr>
+
+<td><b>print</b></td>
+
+<td>Imprime un ou plusieurs itinéraires.</td>
+
+</tr>
+
+</table></dd>
+
+
+
+	<dt><i>Destination</i></dt>
+
+
+
+	<dd>Spécifie la destination réseau de l'itinéraire. La destination peut être une adresse réseau&nbsp;IP (dans laquelle les bits hôtes de l'adresse réseau sont définis à&nbsp;0), une adresse&nbsp;IP pour un itinéraire hôte ou 0.0.0.0. pour l'itinéraire par défaut.</dd>
+
+	
+
+	<dt><b>mask</b> <i>MasqueSousRéseau</i></dt>
+
+
+
+	<dd>Spécifie le masque de sous-réseau associé à la destination réseau. Le masque de sous-réseau peut être le masque de sous-réseau approprié d'une adresse réseau&nbsp;IP, 255.255.255.255 pour un itinéraire hôte ou 0.0.0.0. pour l'itinéraire par défaut. Si ce paramètre est omis, le masque de sous-réseau est 255.255.255.255. Étant donné la relation existant entre la destination et le masque de sous-réseau dans la définition des itinéraires, la destination ne peut pas être plus spécifique que son masque de sous-réseau correspondant. En d'autres termes, il est impossible de trouver un bit défini à&nbsp;1 dans la destination si le bit correspondant dans le masque de sous-réseau est défini à&nbsp;0.</dd>
+
+
+
+	<dt><i>Passerelle</i></dt>
+
+
+
+	<dd>Spécifie l'adresse de transmission ou le tronçon suivant de l'adresse IP par lequel il est possible d'atteindre les adresses définies par la destination réseau et le masque de sous-réseau. Pour les itinéraires de sous-réseaux liés localement, l'adresse de la passerelle correspond à l'adresse&nbsp;IP attribuée à l'interface liée au sous-réseau. Pour les itinéraires distants, accessibles via un ou plusieurs routeurs, l'adresse de la passerelle est une adresse&nbsp;IP qu'il est possible d'atteindre directement et qui est attribuée à un routeur voisin.</dd>
+
+	
+
+	<dt><b>metric</b> <i>Métrique</i></dt>
+
+
+
+	<dd>Spécifie une métrique de coût exprimée par un nombre entier (compris entre&nbsp;1 et 9999) pour l'itinéraire. Cette valeur est utilisée lorsqu'il est nécessaire de choisir parmi plusieurs itinéraires dans la table de routage qui correspondent le plus à l'adresse de destination d'un paquet en cours de transmission. C'est l'itinéraire dont la métrique est la plus faible qui est choisi. La métrique peut refléter le nombre de tronçons, la vitesse permise par le chemin d'accès, la fiabilité et le débit du chemin d'accès ou les propriétés administratives.</dd>
+
+	
+
+	<dt><b>if</b> <i>Interface</i></dt>
+
+	
+
+<dd>Spécifie l'index d'interface permettant d'atteindre la destination. Pour obtenir la liste des interfaces et des index correspondants, utilisez la commande <b>route print</b>. Vous pouvez utiliser des valeurs décimales ou hexadécimales pour l'index d'interface. Si vous utilisez des valeurs hexadécimales, faites précéder la valeur de <b>0x</b>. Si le paramètre <b>if</b> est omis, l'interface est déterminée à partir de l'adresse de la passerelle.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+Les valeurs élevées figurant dans la colonne <b>metric</b> de la table de routage autorisent le protocole TCP/IP à déterminer automatiquement la métrique des itinéraires dans la table de routage en fonction de la configuration de l'adresses&nbsp;IP, du masque de sous-réseau et de la passerelle par défaut pour chaque interface de réseau local. Le calcul automatique de la métrique de l'interface, activé par défaut, permet de déterminer la vitesse de chaque interface et d'ajuster les métriques des itinéraires pour chaque interface de façon à ce que l'interface la plus rapide crée l'itinéraire avec la métrique la plus faible. Pour supprimer les valeurs de métriques élevées, désactivez le calcul automatique de la métrique de l'interface à partir des propriétés avancées du protocole TCP/IP pour chaque connexion au réseau local.
+
+    </li>
+
+    <li>
+
+    Il est possible d'utiliser des noms pour le paramètre <i>Destination</i> si les entrées adéquates existent dans le fichier local Réseaux stocké dans le dossier <i>RacineSystème</i>\System32\Drivers\Etc. Il est également possible d'indiquer des noms pour le paramètre <i>Passerelle</i> à condition qu'ils puissent être convertis en adresse&nbsp;IP au moyen des techniques de résolution de nom hôte standard comme les demandes DNS (Domain Name System) ou bien, grâce au fichier local Hosts stocké dans le dossier <i>RacineSystème</i>\system32\drivers\etc et grâce à la résolution de nom NetBIOS. 
+
+    </li>
+
+<li>
+
+Avec la commande <b>print</b> ou <b>delete</b>, le paramètre <i>Passerelle</i> peut être omis et des caractères génériques peuvent être utilisés pour la destination et la passerelle. La valeur représentant la <i>Destination</i> peut être une valeur générique spécifiée par un astérisque (*). Si la destination spécifiée contient un astérisque (*) ou un point d'interrogation (?), elle est traitée comme un caractère générique et seuls les itinéraires de destination correspondants sont imprimés ou supprimés. L'astérisque remplace n'importe quelle chaîne et le point d'interrogation tout caractère simple. Dans les exemples suivants&nbsp;: 10.*.1, 192.168.*, 127.* et *224*, l'utilisation de l'astérisque est toujours valide.
+
+</li>
+
+<li>
+
+L'utilisation d'une combinaison incorrecte d'une destination et d'une valeur de masque de sous-réseau affiche le message d'erreur suivant&nbsp;: «&nbsp;Route: mauvais masque de réseau d'adresse de passerelle&nbsp;». Ce message d'erreur apparaît lorsque la destination contient un ou plusieurs bits définis à&nbsp;1 dans les emplacements de bits où le bit du masque de sous-réseau correspondant est défini à&nbsp;0. Pour tester cette condition, exprimez la destination et le masque de sous-réseau en utilisant une notation binaire. Dans la notation binaire, le masque de sous-réseau correspond à une série de bits&nbsp;1, pour la partie adresse réseau de la destination et à une série de bits&nbsp;0 pour la partie adresse hôte de la destination. Contrôlez la destination pour savoir si elle contient des bits définis à&nbsp;1 dans la partie correspondant à l'adresse hôte (telle que définie par le masque de sous-réseau).
+
+</li>
+
+<li>
+
+Le paramètre <b>-p</b> est accepté dans la commande route uniquement pour Windows&nbsp;NT&nbsp;4.0, Windows&nbsp;2000, Windows&nbsp;Millennium&nbsp;Edition et <noloc>Windows&nbsp;XP</noloc>. Ce paramètre n'est pas accepté dans la commande <b>route</b> pour Windows&nbsp;95 ou Windows&nbsp;98.
+
+</li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans les<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+    </ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher tout le contenu de la table de routage IP, tapez&nbsp;:</p>
+
+<p><b>route print</b></p>
+
+
+
+<p>Pour afficher les itinéraires qui commencent par <i>10.</i> dans la table de routage tapez&nbsp;:</p>
+
+<p><b>route print 10.*</b></p>
+
+
+
+<p>Pour ajouter un itinéraire par défaut avec l'adresse de la passerelle par défaut 192.168.12.1, tapez&nbsp;:</p>
+
+<p><b>route add 0.0.0.0 mask 0.0.0.0 192.168.12.1</b></p>
+
+
+
+<p>Pour ajouter un itinéraire à la destination 10.41.0.0 avec le masque de sous-réseau 255.255.0.0 et l'adresse de tronçon suivant 10.27.0.1, tapez&nbsp;:</p>
+
+<p><b>route add 10.41.0.0 mask 255.255.0.0 10.27.0.1</b></p>
+
+
+
+<p>Pour ajouter un itinéraire persistant à la destination 10.41.0.0. avec le masque de sous-réseau 255.255.0.0 et l'adresse de tronçon suivant 10.27.0.1, tapez&nbsp;:</p>
+
+<p><b>route -p add 10.41.0.0 mask 255.255.0.0 10.27.0.1</b></p>
+
+
+
+<p>Pour ajouter un itinéraire à la destination 10.41.0.0 avec le masque de sous-réseau 255.255.0.0, l'adresse de tronçon suivant 10.27.0.1 et la métrique de coût&nbsp;7, tapez&nbsp;:</p>
+
+<p><b>route add 10.41.0.0 mask 255.255.0.0 10.27.0.1 metric 7</b></p>
+
+
+
+<p>Pour ajouter un itinéraire à la destination 10.41.0.0 avec le masque de sous-réseau 255.255.0.0, l'adresse de tronçon suivant 10.27.0.1 et pour utiliser l'index d'interface 0x3, tapez&nbsp;:</p>
+
+<p><b>route add 10.41.0.0 mask 255.255.0.0 10.27.0.1 if 0x3</b></p>
+
+
+
+<p>Pour supprimer l'itinéraire vers la destination 10.41.0.0 avec le masque de sous-réseau 255.255.0.0 tapez&nbsp;:</p>
+
+<p><b>route delete 10.41.0.0 mask 255.255.0.0</b></p>
+
+
+
+<p>Pour supprimer de la table de routage tous les itinéraires qui commencent par <i>10.</i> tapez&nbsp;:</p>
+
+<p><b>route delete 10.*</b></p>
+
+
+
+<p>Pour remplacer l'adresse du tronçon suivant 10.27.0.1 par 10.27.0.25 de l'itinéraire avec la destination 10.41.0.0. et le masque de sous-réseau 255.255.0.0, tapez&nbsp;:</p>
+
+<p><b>route change 10.41.0.0 mask 255.255.0.0 10.27.0.25</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="tcpip_utils.htm">Utilitaires et services TCP/IP</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 
+

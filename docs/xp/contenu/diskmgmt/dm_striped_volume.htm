@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer un volume agrégé par bande</title>
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_striped_volume">Pour créer un volume agrégé par bande</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur l'espace non alloué de l'un des <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a> sur lequel vous souhaitez créer le volume agrégé par bande, puis cliquez sur <b>Nouveau nom</b>.</li>
+
+<li>Dans l'Assistant Nouveau volume, cliquez sur <b>Suivant</b>, puis sur <b>Agrégé par bandes</b>, puis suivez les instructions à l'écran.</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous devez disposer au minimum de deux disques dynamiques pour créer un volume agrégé par bande. Vous pouvez créer un volume agrégé par bande sur 32 disques au maximum.</li>
+
+<li>Les volumes agrégés par bande ne bénéficient pas de la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a> et ne peuvent être ni étendus, ni mis en miroir.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque sur lequel vous voulez créer un volume agrégé par bande.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><nobr><b>create volume stripe</b> [<b>size=</b><i>n</i>] [<b>disk=</b><i>n</i>[,[<i>n</i>,…]] </nobr></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>create volume stripe</b></nobr></td>
+
+<td>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume qui stocke les données sous la forme d&#x27;agrégats par bande sur deux disques physiques ou davantage. Les données d&#x27;un volume agrégé par bande sont allouées de manière alternative et régulière (par bande) à ces disques. Les volumes agrégés par bande possèdent les meilleures performances de tous les volumes disponibles dans Windows 2000, mais n&#x27;offrent pas la tolérance de pannes. Si un disque d&#x27;un volume agrégé par bande connaît une défaillance, les données de la totalité du volume sont perdues. Vous pouvez créer des volumes agrégés par bande uniquement sur des disques dynamiques. Les volumes agrégés par bande ne peuvent pas être étendus ou mis en miroir.">volume agrégé par bande</a> sur les disques spécifiés. Après avoir créé le volume, le focus se déplace automatiquement sur le nouveau volume.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>size=</b><i>n</i></nobr></td>
+
+<td>Espace disque, spécifié en méga-octets (Mo), que le volume occupera sur chaque disque. Si aucune taille n'est spécifiée, le nouveau volume occupe le reste de l'espace disque disponible sur le plus petit disque et une quantité d'espace égale sur les disques suivants.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>disk=</b><i>n</i></nobr></td>
+
+<td>Disques dynamiques sur lesquels vous créez le volume. Une quantité d'espace égale à <b>size=</b><i>n</i> est allouée sur chaque disque.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous devez disposer au minimum de deux disques dynamiques pour créer un volume agrégé par bande. Vous pouvez créer un volume agrégé par bande sur 32 disques au maximum.</li>
+
+<li>Les volumes agrégés par bande ne bénéficient pas de la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a> et ne peuvent être ni étendus, ni mis en miroir.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_delete_volume.htm">Supprimer un volume dynamique</a></li><li><a href="sag_diskconcepts_16.htm">Utilisation de volumes agrégés par bande</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+

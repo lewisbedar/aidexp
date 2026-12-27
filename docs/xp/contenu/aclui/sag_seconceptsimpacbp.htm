@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_SEconceptsImpACBP.htm">Méthodes conseillées</a></h1>
+
+
+
+
+
+<h2>Autorisations</h2>
+
+<ul>
+
+<li>Affectez des autorisations à des groupes plutôt qu'à des utilisateurs.</li>
+
+<p>Étant donné qu'il n'est pas efficace de gérer des comptes d'utilisateurs directement, l'affectation d'autorisations sur une base d'utilisateur devrait être l'exception.</p>
+
+<li>Définissez l'autorisation que les objets enfants peuvent hériter.</li>  
+
+<li>Affectez l'autorisation <b>Contrôle total</b>, si cela est approprié, plutôt que des autorisations individuelles.</li>
+
+<li>Utilisez l'autorisation Refuser pour ces cas spéciaux.</li> <ul>
+
+<li>Utilisez les autorisations Refuser pour exclure un sous-ensemble d'un groupe qui possède des autorisations Autoriser.</li>
+
+<li>Utilisez Refuser pour exclure une autorisation spéciale lorsque vous avez déjà accordé un contrôle total à un utilisateur ou à un groupe.
+
+</li></ul>
+
+
+
+
+
+</ul>
+
+<h2>Droits de l'utilisateur</h2>
+
+<ul>
+
+<li>
+
+Affectez des droits aussi hauts que possible dans l'arborescence du conteneur. En procédant ainsi, vous obtenez l'effet le plus large avec un effort minimal. Les droits que vous établissez doivent respecter la majorité des principes de sécurité.</li>
+
+<li>
+
+Appliquez l'héritage pour propager les droits dans l'arborescence. Vous pouvez rapidement et de manière efficace appliquer des paramètres de contrôle d'accès à tous les enfants ou à un sous-arbre d'un objet parent.</li>
+
+<li>
+
+Les administrateurs doivent utiliser un compte avec des autorisations limitées pour exécuter des tâches courantes, non administratives et utiliser un compte avec des autorisations plus étendues uniquement lors de l'exécution de tâches d'administration spécifiques. Pour effectuer cette action sans fermer la session et en rouvrir une autre, ouvrez une session avec un compte d'utilisateur normal et utilisez la commande <b>Runas</b> pour exécuter les outils qui nécessitent des autorisations plus étendues.</li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../sceconcepts/sag_seconceptsunrightsintro.htm">Introduction aux droits de l&#x27;utilisateur</a></li><li><a href="../sceconcepts/sag_seconceptsunlogrights.htm">Droits d&#x27;ouverture de session</a></li><li><a href="../sceconcepts/sag_seconceptsunrights.htm">Droits de l&#x27;utilisateur</a></li><li><a href="../lpeconcepts/lpe_assign_user_right.htm">Attribuer les droits utilisateur pour votre ordinateur local</a></li><li><a href="acl_set_permissions.htm">Définir, afficher, modifier ou supprimer des autorisations de fichier et de dossier</a></li><li><a href="acl_applyonto_permissions.htm">Sélection de l&#x27;emplacement où doivent être appliquées les autorisations</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

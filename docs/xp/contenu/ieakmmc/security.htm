@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Sécurité de Internet Explorer 6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+<body>
+
+<h1>Sécurité de Internet Explorer 6</h1>
+
+<p>Vous pouvez utiliser les éditeurs Authenticode et les zones de sécurité de Internet Explorer 6 pour contrôler la sécurité. Vous pouvez aussi établir des contrôles d'accès pour le contenu consulté par vos utilisateurs.</p>
+
+<h2>À propos des zones de sécurité</h2>
+
+<p>Les options de sécurité de Internet Explorer&nbsp;6 vous permettent d'affecter des sites Web spécifiques à différentes zones, selon le degré de confiance que vous accordez au contenu du site Web.</p>
+
+<p>Lorsque vous installez Internet Explorer 6, les zones de sécurité suivantes sont configurées&nbsp;:</p>
+
+<ul>
+	<li>Une zone Internet qui par défaut contient tous les sites Internet</li>
+	<li>Une zone d'intranet local pour les ordinateurs connectés à un réseau local</li>
+	<li>Une zone Sites de confiance, dans laquelle vous pouvez affecter les sites que vous approuvez</li>
+	<li>Une zone Sites sensibles, dans laquelle vous pouvez affecter les sites que vous n'approuvez pas</li>
+	<li>Une zone Poste de travail, qui contient les fichiers d'un ordinateur local</li>
+</ul>
+
+<p class="note">Remarque</p>
+
+<ul>
+	<li>Vous pouvez configurer la zone Poste de travail uniquement à partir de Stratégie de groupe ou IEAK. Ces paramètres ne sont pas disponibles dans l&rsquo;interface du navigateur. Il est généralement conseillé d&rsquo;utiliser les paramètres par défaut à moins que votre entreprise n&rsquo;ait des exigences particulières. L&rsquo;emploi de paramètres de sécurité de niveau inférieur peut vous faire courir des risques, alors que des paramètres de sécurité de niveau élevé peuvent réduire les performances.</li>
+</ul>
+
+<h2>Paramètres par défaut</h2>
+
+<p>Les quatre paramètres par défaut suivants peuvent être appliqués à ces zones&nbsp;: Haute, Moyenne, Moyenne-basse et Basse. En outre, vous pouvez établir des niveaux de sécurité personnalisés pour chaque zone.</p>
+
+<p>Vous pouvez afficher tous les paramètres de sécurité en cliquant sur l'icône <b>Options Internet</b> dans le Panneau de configuration puis en cliquant sur l'onglet <b>Sécurité</b>.</p>
+
+<p>Gardez à l'esprit que la sécurité sur Internet est fonction de la qualité de vos paramètres. Internet Explorer&nbsp;6 vous donne les informations dont vous avez besoin pour prendre les bonnes décisions en matière de sécurité ainsi que des outils simples pour les mettre en application.</p>
+
+<p>Vous pouvez définir des options de sécurité et déterminer si vos utilisateurs peuvent modifier ces paramètres. Si vous ne le faites pas, vous pouvez recommander à vos utilisateurs le niveau de sécurité optimal en tenant compte des besoins de votre entreprise et des compétences de vos utilisateurs.</p>
+
+<h2>Configuration de la zone Internet</h2>
+
+<p>La zone Internet englobe tous les sites non inclus dans toutes les autres zones. Par défaut, la zone Internet reçoit le niveau de sécurité Moyenne. Si vous craignez que la navigation Internet crée des problèmes de sécurité, vous pouvez choisir la valeur Haute. Si vous élevez le niveau du paramètre de sécurité, les pages Web ne pourront pas effectuer certaines opérations potentiellement dangereuses, mais cette intervention peut entraver certaines fonctionnalités utiles et compromettre le bon fonctionnement de certaines pages.</p>
+
+<p>Vous pouvez choisir des paramètres personnalisés afin de contrôler chaque décision de sécurité concernant la zone. Pour ce faire, cliquez sur l'icône <b>Internet</b> dans le Panneau de configuration, puis cliquez sur l'onglet <b>Sécurité</b>, cliquez enfin sur le bouton <b>Personnaliser le niveau</b>.</p>
+
+<h2>Ajout de sites aux zones Sites de confiance et zones Sites sensibles</h2>
+
+<p>Vous disposez de deux zones auxquelles vous pouvez affecter des sites Web spécifiques pour lesquels votre degré de confiance est plus ou moins important que celui que vous accordez aux sites qui se trouvent dans la zone Internet ou la zone intranet local. Pour ajouter des sites à ces zones, choisissez d'abord la zone puis cliquez sur <b>Sites</b>.</p>
+
+<p>La zone Sites de confiance est affectée d'un paramètre de sécurité Basse, par défaut. Ce paramètre s'adresse à des sites de haute confiance, tels que les sociétés avec lesquelles vous travaillez souvent, formant ce qui est convenu de qualifié «&nbsp;d'extranet&nbsp;». Si vous affectez un site à la zone Sites de confiance, ce site sera autorisé à effectuer des opérations plus importantes. Internet Explorer vous demande également de prendre moins de décisions de sécurité. Ajoutez un site à cette zone seulement si vous êtes sûr que son contenu ne représente aucun risque pour votre ordinateur. Pour la zone Sites de confiance, nous vous recommandons fermement d'utiliser le protocole HTTPS:, ou sinon de garantir que les connexions à ce site sont sûres.</p>
+
+<p>La zone Sites sensibles est affectée d'un paramètre de sécurité Haute, par défaut. Si vous affectez un site à la zone Sites sensibles, ce site ne sera autorisé à effectuer que des opérations minimales, très sûres. Cette zone sert pour les rares cas où vous n'avez aucune confiance en un site. Afin d'assurer un haut niveau de sécurité à un contenu dans lequel vous n'avez pas confiance, de nombreuses pages dans cette zone ne fonctionneront pas correctement.</p>
+
+<h2>Configuration d'une zone Intranet local (pour les administrateurs de réseau)</h2>
+
+<p>Pour être sécurisée, la zone intranet local doit être configurée avec le serveur proxy et le pare-feu. Tous les sites de la zone doivent se trouver «&nbsp;à l'intérieur du pare-feu&nbsp;» et les serveurs proxy doivent être configurés de façon à empêcher un nom DNS externe d'être résolu dans cette zone. La configuration de la sécurité de la zone client exige une connaissance détaillée de la configuration de réseau, des serveurs proxy et des pare-feu sécurisés existants. Si vous ne possédez pas ces informations, contactez votre administrateur de réseau.</p>
+
+<p>Par défaut, la zone intranet local est composée des noms de domaines locaux et de ceux définis pour le remplacement de proxy dans l'onglet <b>Connexions</b>. Vous pouvez configurer ces paramètres dans l&rsquo;écran Paramètres de connexion. Plusieurs paramètres de connexion peuvent désormais être configurés pour chaque utilisateur. L'administrateur de réseau devrait confirmer que ces paramètres sont vraiment sûrs pour l'installation ou les régler de façon à ce qu'ils soient sûrs.</p>
+
+<p>Quand vous configurez cette zone, vous pouvez indiquer quelles catégories d'URL devraient être prises en considération. Vous pouvez également ajouter des sites particuliers à cette zone.</p> 
+
+<p class="proclabel">Pour indiquer des catégories d'URL à inclure dans la zone à partir du navigateur</p>
+
+<ol>
+	<li>Dans le menu <b>Outils</b> de Internet Explorer, cliquez sur <b>Options Internet</b>, puis sur l'onglet <b>Sécurité</b>.</li>
+	<li>Cliquez sur la zone <b>Intranet local</b>, puis cliquez sur <b>Sites</b>.</li> 
+	<li>Activez les cases à cocher concernées&nbsp;:
+		<p><b>Inclure tous les sites locaux (intranet) non mentionnés dans d'autres zones </b><br> <b>Inclure tous les sites qui n'utilisent pas de serveur proxy</b><br> <b>Inclure tous les chemins d'accès au réseau (UNC)</b></p></li>
+</ol>
+
+<p class="note">Remarque</p>
+<ul>
+	<li>Pour ajouter un site spécifique à cette zone, cliquez sur <b>Avancées</b>, tapez l'URL et cliquez sur <b>Ajouter</b>. Pour demander l'utilisation de la vérification de ce serveur, activez la case à cocher <b>Vérifier le serveur (https:) pour tous les sites dans cette zone</b>.</li>
+</ul>
+
+<h2>Options de la zone Intranet local</h2>
+
+<p>Les règles suivantes s'appliquent aux options de la zone Intranet local. Notez que l'action d'ajouter un site à une zone a préséance sur les règles suivantes&nbsp;:</p>
+
+<ul>
+	<li><b>Inclure tous les sites locaux (intranet) non mentionnés dans d'autres zones</b>&nbsp;: Les sites intranet ont des noms sans point (par exemple, <b>http://local</b>). Un nom de site tel que <b>http://www.microsoft.com</b> n'est pas local, car il contient des points. Ce site fait partie de la zone Internet. La règle sur les noms de sites Intranet s'applique aux URL file: aussi bien qu'aux URL http: .</li>
+	<li><b>Inclure tous les sites qui n'utilisent pas de serveur proxy</b>&nbsp;: La configuration intranet habituelle utilise un serveur proxy pour accéder à Internet avec une connexion directe aux serveurs intranet. Ce paramètre utilise ce type d'information de configuration afin de faire la distinction entre le contenu intranet et Internet et d'ainsi définir les zones. Si le serveur proxy est configuré autrement, vous pouvez désactiver cette option et en utiliser d&rsquo;autres afin de désigner les fichiers qui sont affectés à la zone intranet local. Dans les systèmes qui ne disposent pas d&rsquo;un serveur proxy, ce paramètre n&rsquo;a aucun effet.</li>
+	<li><b>Inclure tous les chemins d'accès au réseau (UNC)</b>&nbsp;: Les chemins d'accès au réseau (par exemple, \\local\fichier.txt) sont généralement utilisés pour le contenu du réseau local qui doit être inclus dans la zone intranet local. Si des chemins d'accès au réseau ne doivent pas se trouver dans cette zone, vous devez désactiver cette option et en utiliser d&rsquo;autres afin de désigner les fichiers qui sont affectés à la zone intranet local. Par exemple, dans certaines configurations CIFS (<i>Common Internet File System</i>), il est possible qu'un chemin d'accès au réseau fasse référence à un contenu Internet.</li>
+</ul>
+
+<p>Une fois la sécurité d'une zone Intranet local confirmée, pensez à faire passer le niveau de sécurité de la zone à Moyenne-basse ou Basse pour permettre l'exécution d'une plus large variété d'opérations majeures. Il est également possible de régler des paramètres de sécurité particuliers dans la boîte de dialogue Paramètres personnalisés.</p>
+
+<p>Si certaines parties de votre intranet sont moins sûres ou ne vous inspirent pas confiance, vous pouvez les exclure de cette zone en les affectant à la zone Sites sensibles.</p>
+
+<p>La zone intranet local est normalement configurée par l'intermédiaire de Stratégie de groupe ou du kit IEAK, bien que vous puissiez aussi employer les options de l'onglet <b>Sécurité</b> de la boîte de dialogue <b>Options Internet</b>.</p>
+
+<h2>Utilisation des suffixes de nom de domaine</h2>
+
+<p>Pour faire référence à un serveur Web en utilisant la version courte de son adresse qui n'inclut pas le domaine, vous pouvez utiliser un suffixe de nom de domaine. Par exemple, un serveur Web dont le nom est <b>exemple.microsoft.com</b> peut être référencé comme <b>exemple</b>&nbsp;; on peut accéder au même contenu en entrant <b>http://exemple.microsoft.com</b> ou <b>http://exemple</b>.</p>
+
+<p>Pour définir cette configuration, vous devez ajouter le suffixe du domaine à l'ordre de recherche de suffixe de domaine des propriétés TCP/IP en suivant la procédure ci-dessous&nbsp;:</p>
+
+<ol>
+	<li>Cliquez avec le bouton droit de la souris sur l'icône <b>Favoris réseau</b> puis cliquez sur <b>Propriétés</b>.</li>
+	<li>Cliquez sur <b>TCP/IP</b>, puis cliquez sur <b>Propriétés</b>.</li>
+	<li>Cliquez sur l'onglet <b>Configuration DNS</b>, puis dans la zone <b>Ordre de recherche du suffixe de domaine</b>, ajoutez les informations désirées.</li>
+</ol>
+
+<p>Il est important de définir correctement les zones de sécurité pour cette configuration. Par défaut, l'URL sans points (http://exemple) est considérée comme se trouvant dans la zone Intranet local tandis que l'URL avec des points (http://exemple.microsoft.com) est considérée comme se trouvant dans la zone Internet. En conséquence, quand vous utilisez ce type de configuration et qu'il n'y a pas de serveur proxy pour clairement affecter le contenu à la zone appropriée, vous devez changer les paramètres de la zone.</p>
+
+<p>Selon que le contenu auquel le suffixe de domaine accède soit du contenu intranet ou Internet, vous devez affecter les URL de site ambiguës aux zones appropriées. Pour affecter des URL telles que <b>http://exemple</b> à la zone Internet, désactivez la case à cocher <b>Inclure tous les sites locaux (intranet) non mentionnés dans d'autres zones</b> pour la zone Intranet local et incluez le site dans la liste de sites de la zone.</p>
+
+<h2>Autres remarques sur la sécurité qui s'appliquent à toutes les zones</h2>
+
+<p>L'adresse du contenu Web peut être définie avec le nom DNS (Domain Name System) ou avec une adresse IP (Internet Protocol). Pour les sites qui utilisent les deux modes d'adressage, il est important de configurer les deux références pour la même zone. Souvent, les sites intranet locaux sont identifiables par leur nom local ou leur adresse IP dans la liste de contournement du proxy. Tous les autres noms et adresses IP sont mappés vers la zone Internet. Cependant, si un nom de site est entré dans la liste de zones des Sites de confiance ou des Sites sensibles mais pas sa plage d'adresses IP, le site peut être traité comme faisant partie de la zone Internet si on y accède par l'adresse IP.</p>
+
+<p>Il est important de comprendre qu'un utilisateur pourrait copier le contenu d'une zone dans une autre, augmentant ou diminuant potentiellement le niveau de sécurité prévu pour le contenu.</p>
+
+<p>Si vous utilisez la configuration automatique, avec un fichier de configuration unique pour Internet Explorer 6 et Internet Explorer 4, les paramètres qui diffèrent d'une version à l'autre ne seront pas configurés pour Internet Explorer&nbsp;4.</p>
+
+
+</body>
+</html>

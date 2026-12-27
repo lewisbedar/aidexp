@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>M&eacute;thodes conseill&eacute;es</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_72">M&eacute;thodes conseill&eacute;es</a></h1>
+<h2><a name="H2_126334214"></a>Configuration recommand&eacute;e de l'ordinateur</h2><p> La configuration mat&eacute;rielle minimale n&eacute;cessaire au service d'indexation est la m&ecirc;me que celle que demande Microsoft Windows&nbsp;XP Server. Cependant, l'efficacit&eacute; de l'indexation et des moteurs de recherche d&eacute;pend du nombre et de la taille des documents &agrave; indexer, de la fr&eacute;quence avec laquelle les requ&ecirc;tes sont soumises et de la complexit&eacute; de ces derni&egrave;res. Elle varie &eacute;galement selon la quantit&eacute; de ressources syst&egrave;me dont dispose le service d'indexation. Un ordinateur dont la configuration mat&eacute;rielle correspond au minimum requis pour Windows&nbsp;XP Server traitera les requ&ecirc;tes de fa&ccedil;on satisfaisante si le nombre de demandes simultan&eacute;es n'est pas trop &eacute;lev&eacute;. Ceci peut &ecirc;tre suffisant pour une petite entreprise, mais dans le cas d'une grande entreprise proposant des services &agrave; de nombreux utilisateurs, il est recommand&eacute; d'adopter une configuration plus puissante.</p>
+<p> Le tableau suivant montre la configuration de m&eacute;moire recommand&eacute;e en fonction du nombre de documents &agrave; indexer.</p>
+<table>
+<tr>
+<td><b>Nombre de documents &agrave; indexer</b></td>
+<td><b>M&eacute;moire minimale (en m&eacute;gaoctets)</b></td>
+<td><b>M&eacute;moire recommand&eacute;e (en m&eacute;gaoctets)</b></td>
+</tr>
+<tr>
+<td>Moins de 100&nbsp;000</td>
+<td>64</td>
+<td>64</td>
+</tr>
+<tr>
+<td>De 100.000 &agrave; 250,00</td>
+<td>64</td>
+<td>De 128 &agrave; 256</td>
+</tr>
+<tr>
+<td>De 250.000 &agrave; 500.000</td>
+<td>64</td>
+<td>De 128 &agrave; 256</td>
+</tr>
+<tr>
+<td>500.000 ou plus</td>
+<td>128</td>
+<td>256 ou plus</td>
+</tr>
+</table>
+<p> Si le nombre de documents est tr&egrave;s &eacute;lev&eacute;, une insuffisance de m&eacute;moire ralentira tr&egrave;s fortement l'ex&eacute;cution. En cas de baisse du rendement du service d'indexation, vous pouvez essayer d'am&eacute;liorer les r&eacute;sultats &agrave; l'aide de la proc&eacute;dure <a id="specLoc" href="ismain-procedures_28.htm">Pour modifier les performances du service d'indexation</a>. Vous pouvez &eacute;galement ajouter de la m&eacute;moire et augmenter la quantit&eacute; de m&eacute;moire d&eacute;di&eacute;e au mappage du cache de propri&eacute;t&eacute;s. Une UC plus rapide permet enfin d'am&eacute;liorer le rendement de l'indexation et la vitesse de traitement des requ&ecirc;tes.</p>
+<p> La taille totale des documents &agrave; indexer et le type de syst&egrave;me de fichiers que vous utilisez influent sur l'espace disque n&eacute;cessaire &agrave; l'enregistrement des donn&eacute;es du service d'indexation. Sur un syst&egrave;me FAT, l'espace requis pour le catalogue et l'espace de travail temporaire repr&eacute;sentent environ 30 pour cent de la quantit&eacute; de texte &agrave; indexer. Sur un syst&egrave;me de fichiers NTFS, l'espace demand&eacute; est d'environ 15 pour cent de la quantit&eacute; de texte index&eacute;.</p>
+<h2><a name="H2_126336540"></a>Conseils concernant la s&eacute;curit&eacute;</h2>
+<ul>
+<li>Le service d'indexation respecte totalement la s&eacute;curit&eacute; NTFS. Dans la mesure o&ugrave; le catalogue est situ&eacute; sur un lecteur NTFS, les utilisateurs ne pourront pas visualiser les documents figurant dans la liste des r&eacute;sultats s'ils n'en ont pas l'autorisation.</li>
+<li>Si vous indexez un partage UNC (<i>Universal Naming Convention</i>, convention d'affectation des noms), les utilisateurs seront &agrave; m&ecirc;me de visualiser les documents de ce partage dans la liste des r&eacute;sultats, qu'ils disposent ou non d'autorisation. Leur possibilit&eacute; d'ouvrir les documents d&eacute;pendra alors des autorisations dont ils disposent.</li>
+<li>Si vous placez un catalogue sur un lecteur FAT, les utilisateurs pourront visualiser le catalogue, ind&eacute;pendamment du fait qu'ils poss&egrave;dent ou non l'autorisation de voir les documents qui y figurent.</li>
+<li>Pour acc&eacute;der aux documents que vous souhaitez indexer, le service d'indexation n&eacute;cessite l'autorisation correspondante. Sur l'ordinateur local, le service d'indexation utilise le compte syst&egrave;me. Si vous refusez &agrave; ce compte l'acc&egrave;s aux documents ou aux r&eacute;pertoires, le service d'indexation ne sera pas en mesure de les indexer.</li>
+<li>Le service d'indexation n'indexe jamais les documents crypt&eacute;s. Si un document fait l'objet d'un cryptage apr&egrave;s avoir &eacute;t&eacute; index&eacute;, il est supprim&eacute; du catalogue.</li>
+</ul>
+<h2><a name="H2_126337611"></a>Conseils g&eacute;n&eacute;raux d'utilisation</h2>
+<ul>
+<li>N'enregistrez pas les catalogues dans des sites Web. Si les fichiers de catalogue se trouvent sous un r&eacute;pertoire racine de site Web ou un r&eacute;pertoire virtuel, il est possible que Internet Information Service les verrouille et en bloque ainsi la mise &agrave; jour.  Il peut &eacute;galement se produire une boucle sans fin utilisant toute la capacit&eacute; du processeur.</li>
+<li>Si vous utilisez plusieurs catalogues, cr&eacute;ez un dossier de catalogues sur un de vos lecteurs et enregistrez chaque catalogue dans un sous-dossier de ce dossier.</li>
+<li>N'activez aucun logiciel antivirus ou de sauvegarde pendant l'ex&eacute;cution du service d'indexation. Certains de ces programmes verrouillent les fichiers et il peut se produire un d&eacute;passement de d&eacute;lai pendant que le service d'indexation tente de les indexer.</li>
+</ul>
+</body>
+</html>

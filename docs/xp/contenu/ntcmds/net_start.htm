@@ -1,0 +1,682 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net start</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Net start</h1>
+
+
+
+<p>D&eacute;marre un service.  Utilis&eacute;e sans param&egrave;tre, la commande <b>net start</b> affiche la liste des services en cours d'ex&eacute;cution. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net start</b> [<i>service</i>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>service</i></dt>
+
+
+
+	<dd>D&eacute;marre le service sp&eacute;cifi&eacute;. Le tableau suivant r&eacute;pertorie les valeurs de <i>service</i>.
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+<th>Remarques</th>
+
+</tr>
+
+<tr>
+
+<td><b>alerter</b></td>
+
+<td>D&eacute;marre le service Avertissements.</td>
+
+<td><ul>
+
+    <li>
+
+    D&eacute;marre le service Avertissements pour envoyer des messages d'alerte &agrave; des utilisateurs d&eacute;sign&eacute;s qui sont connect&eacute;s au serveur. Les messages d'alerte avertissent les utilisateurs en cas de probl&egrave;me de s&eacute;curit&eacute;, d'acc&egrave;s et de session utilisateur.
+
+    </li>
+
+    <li>
+
+    Utilisez le Gestionnaire de serveur (autrement dit <i>systemroot</i>\System32\Srvmgr.exe) pour sp&eacute;cifier les administrateurs qui doivent recevoir des alertes administratives. Le Gestionnaire de serveur est disponible uniquement sur les ordinateurs <noloc>Windows&nbsp;Server&nbsp;2000</noloc>.
+
+    </li>
+
+    <li>
+
+    Les messages d'alerte sont envoy&eacute;s sous forme de messages du serveur vers l'ordinateur d'un utilisateur. Le service Affichage des messages doit &ecirc;tre en cours d'ex&eacute;cution sur l'ordinateur de l'utilisateur pour que ce dernier puisse recevoir des messages d'alerte.
+
+    </li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>browser</b></td>
+
+<td>D&eacute;marre le service Explorateur d'ordinateur.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Le service Explorateur d'ordinateur conserve une liste mise &agrave; jour des ordinateurs du r&eacute;seau et la fournit aux programmes qui la demandent.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;client service for netware&quot;</b></td>
+
+<td>D&eacute;marre le Service client pour NetWare.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Cette commande est disponible uniquement si vous avez install&eacute; le Service client pour NetWare.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>clipbook</b></td>
+
+<td>D&eacute;marre le service Album.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Le service Album permet de couper et de coller du texte et des images sur le r&eacute;seau.
+
+	</li>
+
+	<li>
+
+	Le service Album prend en charge le Gestionnaire de l'Album, qui permet l'affichage de pages par des albums distants.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>dhcp client</b></td>
+
+<td>D&eacute;marre le service Client DHCP.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Cette commande est disponible uniquement si vous avez install&eacute; le protocole TCP/IP.
+
+	</li>
+
+	<li>
+
+	Le service Client DHCP g&egrave;re la configuration r&eacute;seau en enregistrant et en mettant &agrave; jour des adresses IP et des noms DNS. Le service Client DHCP prend en charge l'obtention d'une adresse IP &agrave; partir du service DHCP.
+
+	</li>
+
+	<li>
+
+	Vous ne pouvez pas arr&ecirc;ter ou interrompre le service Client DHCP.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>eventlog</b></td>
+
+<td>D&eacute;marre le service Journal d'&eacute;v&eacute;nements.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Ce service consigne les messages d'&eacute;v&eacute;nements &eacute;mis par les programmes et par <noloc>Windows&nbsp;XP</noloc>.  Ses rapports contiennent des informations qui peuvent &ecirc;tre utiles en vue de diagnostiquer des probl&egrave;mes.  Les rapports peuvent peuvent &ecirc;tre visualis&eacute;s dans l'Observateur d'&eacute;v&eacute;nements. Le service Journal d'&eacute;v&eacute;nements doit &ecirc;tre d&eacute;marr&eacute; avant d'utiliser l'Observateur d'&eacute;v&eacute;nements pour afficher les &eacute;v&eacute;nements consign&eacute;s.
+
+	</li>
+
+	<li>
+
+	Vous ne pouvez pas arr&ecirc;ter ou suspendre le service Journal d'&eacute;v&eacute;nements.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>file replication</b></td>
+
+<td>D&eacute;marre le service de r&eacute;plication de fichiers.</td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><b>messenger</b></td>
+
+<td>D&eacute;marre le service Affichage des messages.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+Le service Affichage des messages permet &agrave; un ordinateur de recevoir des messages.
+
+	</li>
+
+	<li>
+
+	Un message est envoy&eacute; &agrave; un ordinateur &agrave; l'aide des noms qui lui sont assign&eacute;s comme identification.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>netlogon</b></td>
+
+<td>D&eacute;marre le service Connexion r&eacute;seau.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Le service Ouverture de session r&eacute;seau v&eacute;rifie les demandes d'ouverture de session et contr&ocirc;le la r&eacute;plication de la base de donn&eacute;es des comptes d'utilisateurs au niveau du domaine.
+
+	</li>
+
+	<li>
+
+	D&eacute;marre le service Connexion r&eacute;seau sur tous les serveurs d'un domaine qui utilisent une copie de la base de donn&eacute;es des comptes d'utilisateurs du domaine.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;nt lm security support provider&quot;</b></td>
+
+<td>D&eacute;marre le Service de s&eacute;curit&eacute; NT LM.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Cette commande est disponible uniquement si vous avez install&eacute; le Fournisseur de la prise en charge de s&eacute;curit&eacute; LM NT.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;plug and play&quot;</b></td>
+
+<td>D&eacute;marre le service Plug-and-Play.</td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;remote access connection manager&quot;</b></td>
+
+<td>D&eacute;marre le service Gestionnaire de connexions d'acc&egrave;s distant.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Cette commande est disponible uniquement si vous avez install&eacute; le service d'acc&egrave;s distant.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;routing and remote access&quot;</b></td>
+
+<td>D&eacute;marre le service Routage et acc&egrave;s distant.</td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><b>rpclocator</b></td>
+
+<td>D&eacute;marre le service Localisateur d'appels de proc&eacute;dure distante (RPC).</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+Permet aux applications distribu&eacute;es d'utiliser le service de noms Microsoft RPC.
+
+	</li>
+
+	<li>
+
+	Le service Localisateur d'appels de proc&eacute;dure distante (RPC) est le service de noms RPC de Microsoft <noloc>Windows&nbsp;XP</noloc>. Le d&eacute;tecteur d'appel RPC g&egrave;re la base de donn&eacute;es du service de noms RPC.
+
+	</li>
+
+	<li>
+
+	Le c&ocirc;t&eacute; serveur de l'application distribu&eacute;e enregistre sa disponibilit&eacute; au moyen du service D&eacute;tecteur d'appel RPC. Le c&ocirc;t&eacute; client de l'application distribu&eacute;e interroge ce service pour trouver des applications serveur compatibles qui soient disponibles.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>rpcss</b></td>
+
+<td>D&eacute;marre le service Appel de proc&eacute;dure distante (RPC).</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	    Le service Appel de proc&eacute;dure distante (RPC) est le sous-syst&egrave;me RPC de Microsoft <noloc>Windows&nbsp;XP</noloc>.  Le sous-syst&egrave;me RPC comprend le mappeur de point final et d'autres services RPC divers. La commande <b>net start rpcss</b> d&eacute;marre le service Appel de proc&eacute;dure distante (RPC), qui permet aux applications distribu&eacute;es d'utiliser des points finals dynamiques. Ce service g&egrave;re la base de donn&eacute;es du mappeur de point final.
+
+<p>Le c&ocirc;t&eacute; serveur de l'application distribu&eacute;e enregistre ses points finals aupr&egrave;s du service Appel de proc&eacute;dure distante (RPC). La biblioth&egrave;que d'ex&eacute;cution du client interroge, pour le compte du c&ocirc;t&eacute; client de l'application distribu&eacute;e, le service Appel de proc&eacute;dure distante (RPC) pour obtenir les informations relatives aux points finals. Pour d&eacute;terminer si une application distribu&eacute;e utilise le serveur de mappeur de point final, consultez la documentation qui l'accompagne. </p>
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>schedule</b></td>
+
+<td>D&eacute;marre le service Planificateur de t&acirc;ches.</td>
+
+<td>
+
+<ul>
+
+    <li>
+
+    Le Planificateur de t&acirc;ches permet de d&eacute;marrer des programmes &agrave; un moment d&eacute;termin&eacute; &agrave; l'aide de la commande <b>at</b>.  Il se peut que vous deviez ex&eacute;cuter d'autres services pour pouvoir ex&eacute;cuter des commandes planifi&eacute;es.
+
+    </li>
+
+    <li>
+
+    Le service Planificateur de t&acirc;ches est initialement configur&eacute; pour &ecirc;tre ex&eacute;cut&eacute; sur le compte syst&egrave;me de l'ordinateur local. Si le Planificateur de t&acirc;ches est ex&eacute;cut&eacute; &agrave; l'aide de ce compte, vous pouvez ex&eacute;cuter tous les types de travaux avec le Planificateur de t&acirc;ches. Ces travaux poss&egrave;dent toutefois un acc&egrave;s r&eacute;seau limit&eacute;, car le compte syst&egrave;me d'un ordinateur local n'est pas reconnu par d'autres ordinateurs.
+
+    </li>
+
+    <li>
+
+    Pour contourner les limites d'acc&egrave;s r&eacute;seau, vous pouvez configurer le Planificateur de t&acirc;ches de fa&ccedil;on &agrave; ce qu'il s'ex&eacute;cute sur un compte d'utilisateur. Dans ce cas, les travaux ex&eacute;cut&eacute;s par le Planificateur de t&acirc;ches sont r&eacute;gis par l'acc&egrave;s r&eacute;seau du compte d'utilisateur. N&eacute;anmoins, comme le Planificateur de t&acirc;ches n'utilise pas le compte syst&egrave;me local dans ce cas-ci, seuls les travaux qui ne n&eacute;cessitent pas la pr&eacute;sence d'une fen&ecirc;tre peuvent &ecirc;tre ex&eacute;cut&eacute;s.
+
+    </li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>server</b></td>
+
+<td>D&eacute;marre le service Serveur.</td>
+
+<td>
+
+<ul>
+
+<li>Vous pouvez utiliser le service Serveur pour partager des ressources du serveur avec les utilisateurs du r&eacute;seau.</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>spooler</b></td>
+
+<td>D&eacute;marre le service Spouleur d'impression.</td>
+
+<td>
+
+<ul>
+
+<li>Le service Spouleur d'impression charge les fichiers en m&eacute;moire en vue de l'impression.</li>
+
+</ul></td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;tcp/ip netbios helper&quot;</b></td>
+
+<td>D&eacute;marre le service NetBIOS Helper sur TCP, qui active les services NetBIOS sur TCP/IP (NetBT).</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Les services NetBT fournissent des datagrammes NetBIOS, des sessions NetBIOS et la gestion de noms NetBIOS (comme l'enregistrement et la r&eacute;solution de noms) aux applications NetBIOS qui utilisent le protocole TCP/IP.
+
+	</li>
+
+	<li>
+
+	Cette commande est disponible uniquement si le protocole <b>Internet Protocol (TCP/IP)</b> est install&eacute; comme composant dans les propri&eacute;t&eacute;s d'une carte r&eacute;seau dans les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>ups</b></td>
+
+<td>D&eacute;marre le service Onduleur.</td>
+
+<td>
+
+<ul>
+
+<li>Le service Onduleur g&egrave;re un onduleur (UPS) connect&eacute; &agrave; l'ordinateur.</li>
+
+	<li>
+
+	Vous pouvez configurer le service Onduleur &agrave; l'aide de l'application Options d'alimentation du Panneau de configuration. Si vous configurez le service Onduleur de mani&egrave;re &agrave; ce qu'il ex&eacute;cute un fichier de commande &agrave; la fermeture, l'ex&eacute;cution du fichier de commande doit s'interrompre dans un d&eacute;lai de 30&nbsp;secondes.  Une dur&eacute;e d'ex&eacute;cution sup&eacute;rieure &agrave; 30&nbsp;secondes peut affecter la capacit&eacute; de <noloc>Windows&nbsp;XP</noloc> &agrave; r&eacute;aliser un arr&ecirc;t ordonn&eacute; du syst&egrave;me.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>workstation</b></td>
+
+<td>D&eacute;marre le service Station de travail.</td>
+
+<td>
+
+<ul>
+
+	<li>
+
+	Ce service permet &agrave; un ordinateur de se connecter et d'utiliser des ressources r&eacute;seau.
+
+	</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+</dl>
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+      L'ensemble des services et applications affich&eacute;s peuvent varier en fonction des options que vous avez s&eacute;lectionn&eacute;es au moment de l'installation ou de la configuration.
+
+    </li>
+
+	<li>
+
+	<p>Pour plus d'informations sur les services, consultez le guide &laquo;&nbsp;System Essentials Guide&nbsp;&raquo; accessible sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=258" title="http://www.microsoft.com/" target="_blank" rel="noopener">Site Web de Microsoft</a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+	</li>
+
+    <li>Certains services d&eacute;pendent d'autres services.</li>
+
+    <li>
+
+    Vous pouvez utiliser le composant logiciel enfichable Services pour configurer l'arr&ecirc;t et le d&eacute;marrage automatiques de certains services. Ce composant logiciel enfichable permet aussi d'arr&ecirc;ter, de d&eacute;marrer, de suspendre et de reprendre manuellement des services r&eacute;seau.
+
+	</li>
+
+   	<li>Vous pouvez recourir &agrave; la commande <b>net start</b> pour d&eacute;marrer des services non compris dans <noloc>Windows&nbsp;XP</noloc>.
+
+	</li>
+
+<li>Si le nom d'un service contient des espaces, entourez le texte de guillemets (comme dans <b>&quot;</b><i>Nom Service</i><b>&quot;</b>).</li></ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher la liste des services actuellement en cours d'ex&eacute;cution, tapez&nbsp;:</p>
+
+<p>
+
+<b>net start</b>
+
+</p>
+
+<p>
+
+Pour d&eacute;marrer le Service client pour NetWare, tapez&nbsp;:</p>
+
+<p>
+
+<b>net start &quot;client service for netware&quot;</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="net_pause.htm">Net pause</a></li><li><a href="net_stop.htm">Net stop</a></li><li><a href="net_continue.htm">Net continue</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 
+

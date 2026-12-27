@@ -1,0 +1,46 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Configuration d'un h&ocirc;te actif</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_smarthost"></a>Configuration d'un h&ocirc;te actif</h3>
+<p>
+Au lieu d'envoyer directement les messages aux domaines distants de destination, vous pouvez les faire transiter par un h&ocirc;te actif. Vous pouvez ainsi router les messages au travers d'une connexion plus directe ou moins on&eacute;reuse que les autres itin&eacute;raires. L'h&ocirc;te actif assure une fonction semblable &agrave; celle de l'option de domaine de routage pour les domaines distants. La diff&eacute;rence r&eacute;side dans le fait qu'une fois l'h&ocirc;te actif d&eacute;sign&eacute;, tous les messages sortants sont rout&eacute;s vers ce serveur. Le domaine de routage permet de router uniquement les messages destin&eacute;s au domaine distant vers un serveur sp&eacute;cifique. </p>
+<p>
+Lorsque vous configurez un h&ocirc;te actif, vous pouvez &eacute;galement indiquer un routage diff&eacute;rent pour le domaine distant. Le param&egrave;tre du domaine de routage a la priorit&eacute; sur celui de l'h&ocirc;te actif.</p>
+<p>
+<b>Remarque</b>&nbsp;&nbsp;&nbsp;Vous pouvez d&eacute;signer l'h&ocirc;te actif par un nom de domaine complet ou par une adresse IP&nbsp;; cependant, si vous changez l'adresse IP, vous devez &eacute;galement la changer dans tous les serveurs virtuels. Si vous utilisez une adresse IP, encadrez-la de crochets <b>[ ]</b> afin d'optimiser les performances du syst&egrave;me. Le service SMTP Microsoft v&eacute;rifie d'abord le nom du serveur, puis l'adresse IP. Les crochets identifient la valeur en tant qu'adresse IP&nbsp;; la recherche DNS est par cons&eacute;quent ignor&eacute;e. </p>
+<h3>Pour configurer un h&ocirc;te actif</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP (Simple Mail Transfer Protocol), puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Remise</b>, cliquez sur <b>Options avanc&eacute;es</b> pour afficher la bo&icirc;te de dialogue <b>Options de remise avanc&eacute;es</b>.</li>
+<li>
+Dans <b>H&ocirc;te actif</b>, tapez le nom du serveur h&ocirc;te actif. Vous pouvez taper une cha&icirc;ne repr&eacute;sentant un nom ou entrer une adresse IP. </li>
+<li>
+Si vous souhaitez que le service SMTP Microsoft tente de remettre directement les messages distants avant de les transmettre &agrave; l'h&ocirc;te actif, activez la case &agrave; cocher <b>Essayer la remise directe avant de l'envoyer &agrave; l'h&ocirc;te actif</b>. Par d&eacute;faut, les messages ne sont pas remis directement, mais plut&ocirc;t transf&eacute;r&eacute;s vers l'h&ocirc;te actif.</li>
+</ol>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

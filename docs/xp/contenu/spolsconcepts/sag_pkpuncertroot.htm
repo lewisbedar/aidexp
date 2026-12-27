@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Stratégies pour établir l'approbation d'Autorités de certification racines</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="wr_SCERootCA">Stratégies pour établir l'approbation d'Autorités de certification racines</a></h1>
+<p>
+Quand un client présente un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> à un hôte, cet hôte doit approuver le certificat de l'<a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">Autorité de certification (CA)</a> racine dans le <a class="glossaire" role="button" tabindex="0" title="Chaîne d&#x27;approbation ininterrompue, composée de certificats émis par des autorités de certification fiables, entre un certificat particulier et l&#x27;autorité de certification source dans une hiérarchie de certification.">chemin d'accès de la certification</a> pour accepter le certificat comme information d'identification valide. Vous pouvez établir des approbations automatiques pour des Autorités de certification racines spécifiques pour des groupes d'utilisateurs ou d'ordinateurs.</p>
+<p>
+Vous pouvez utiliser des stratégies de clé publique dans une <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> pour établir des Autorités de certification racines de confiance communes aux utilisateurs et aux ordinateurs qui sont associés à un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a>. Quand vous appliquez l'objet Stratégie de groupe à un site, à un domaine ou à une unité d'organisation, les ordinateurs correspondants héritent de la stratégie. Ces ordinateurs approuvent ensuite les Autorités de certification racines dont vous avez importé les certificats dans la stratégie d'Autorité de certification racine de confiance.</p>
+<p>
+Il vous est possible de désigner des Autorités de certification de confiance à l'aide de la Stratégie de l'Autorité de certification racine de confiance ou de la stratégie d'approbation d'entreprise. Appliquez les règles suivantes pour déterminer quelle stratégie utiliser&nbsp;:</p>
+<ul>
+<li>
+Si votre organisation a ses propres Autorités de certification racines Windows&nbsp;2000 et utilise <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>, vous n'avez pas besoin d'utiliser le mécanisme de stratégie de groupe pour distribuer des certificats racines.</li>
+<li>
+Si votre organisation a ses propres Autorités de certification racines installées sur des serveurs qui ne fonctionnent pas avec Windows&nbsp;2000, utilisez la stratégie d'Autorité de certification racine de confiance pour distribuer les certificats racines de votre organisation. Pour plus d'informations, consultez <a id="specLoc" href="sag_pkpusecertroot.htm">Stratégie de l'Autorité de certification racine de confiance</a>.</li>
+<li>
+Si votre organisation ne dispose pas de ses propres Autorités de certification racines, utilisez la stratégie d'approbation d'entreprise pour créer des <a class="glossaire" role="button" tabindex="0" title="Liste signée de certificats émis par des Autorités de certification racine qu&#x27;un administrateur estime dignes de confiance pour des rôles désignés, tels que l&#x27;authentification du client ou la messagerie électronique sécurisée.">listes de certificats de confiance (CTL)</a> pour établir dans votre organisation l'approbation d'Autorités de certification racines externes. </li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p> 
+
+<ul>
+<li><a id="specLoc" href="sag_pkpunctl.htm">Stratégie d'approbation d'entreprise</a></li>
+
+<li><a id="specLoc" href="sag_pkpintro.htm">Vue d'ensemble des stratégies de clé publique</a></li>
+</ul>
+
+</body>
+</html>
+
+
+
+ 

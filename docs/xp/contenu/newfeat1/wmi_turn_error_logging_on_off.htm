@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Activer ou désactiver l'enregistrement des erreurs WMI</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<p class="procLabel"><a name="wmi_turn_error_logging_on_off">Pour activer ou désactiver l'enregistrement des erreurs WMI</a></p>
+
+
+
+<ol>
+
+	<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Contrôle WMI</a>.</li>
+
+	
+
+	<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Contrôle WMI</b>, puis cliquez sur <b>Propriétés</b>.</li>
+
+
+
+	<li> Cliquez sur l'onglet <b>Enregistrement</b>.</li>
+
+
+
+	<li>Sous <b>Niveau d'enregistrement</b>, cliquez sur <b>Désactivé</b> pour désactiver l'enregistrement. Cliquez sur <b>Seulement les erreurs</b> ou <b>Commentaires</b> pour activer l'enregistrement.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+	<li>Pour exécuter cette tâche, vous devez être <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateur</a> ou membre du groupe Administrateurs de l'ordinateur dont vous assurez actuellement la gestion, ou bien vous devez avoir reçu les autorisations correspondantes.</li>
+
+
+
+<li>Pour ouvrir la console Contrôle WMI, cliquez sur <b>Démarrer</b>, sur <b>Exécuter</b>, tapez la commande <b>wmimgmt.msc</b>, puis cliquez sur <b>OK</b>.</li> 
+
+
+
+<li>L'option <b>Seulement les erreurs</b> entraîne l'enregistrement des erreurs qui surviennent au sein du service WMI. L'option <b>Commentaires</b> permet de rendre compte de toutes les actions et erreurs.</li>
+
+
+
+<li>L'enregistrement des commentaires peut ralentir les performances du système&nbsp;; l'option <b>Commentaires</b> ne doit donc être sélectionnée que si vous avez besoin d'informations plus étendues sur les événements qui provoquent des erreurs.</li>
+
+
+
+<li>Des fichiers journaux sont établis pour les événements concernant le coeur et le cadre du composant WMI, ainsi que pour chaque fournisseur exploitant les services WMI.</li>
+
+
+
+<li>L'option <b>Taille maximale</b> permet de définir la taille maximale des fichiers journaux. Lorsqu'un fichier journal atteint la taille maximale, il est renommé, recevant l'extension&nbsp;.lo_, et un nouveau fichier journal est créé avec l'extension&nbsp;.log.  Lorsque le deuxième fichier atteint la taille maximale, le premier est supprimé et le processus recommence.</li>
+
+
+
+<li>Vous pouvez définir des niveaux d'enregistrement sur un <a class="glossaire" role="button" tabindex="0" title="L&#x27;ordinateur auquel vous ne pouvez accéder qu&#x27;au moyen d&#x27;une ligne ou d&#x27;un périphérique de communication, par exemple une carte réseau ou un modem.">ordinateur distant</a> ou sur un <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateur local</a>. Pour accéder à un ordinateur distant, cliquez avec le bouton droit sur <b>Contrôle WMI</b>, cliquez sur <b>Se connecter à un autre ordinateur</b>, puis sur <b>Un autre ordinateur</b> et, enfin, tapez le nom de l'ordinateur auquel vous souhaitez vous connecter.  Si vous utilisez Contrôle WMI à partir de la console Gestion de l'ordinateur, cliquez avec le bouton droit sur le noeud <b>Gestion de l'ordinateur</b> pour vous connecter à l'autre ordinateur.</li>
+
+
+
+<li>Vous pouvez utiliser un autre nom d'utilisateur pour vous connecter à l'ordinateur, si vous en possédez plusieurs. Pour vous connecter sous un nom différent, cliquez sur l'onglet <b>Général</b>, puis sur <b>Modifier</b>, désactivez la case à cocher <b>Ouvrir une session en tant qu'utilisateur actuel</b> et tapez un nom d'utilisateur et un mot de passe.</li>
+
+
+
+<li>Lorsque vous signalez des problèmes associés aux services WMI, il est recommandé de joindre les fichiers journaux.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wmi_control_overview.htm">Vue d&#x27;ensemble du contrôle WMI</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

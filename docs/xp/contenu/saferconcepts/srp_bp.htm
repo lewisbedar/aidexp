@@ -1,0 +1,142 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Méthodes conseillées</h1>
+
+
+
+<h2>Tester systématiquement la stratégie sur un ordinateur ad-hoc avant de l'appliquer à d'autres ordinateurs.</h2>
+
+<ul>
+
+<li>
+
+N'appliquez pas de règles de niveau Interdire sans procéder aux tests adéquats. Les restrictions imposées sur certains fichiers peuvent sensiblement perturber le fonctionnement de votre ordinateur ou réseau.
+
+</li>
+
+</ul>
+
+
+
+<h2>Les stratégies de restriction logicielle ne doivent pas être utilisées à la place des logiciels anti-virus.</h2>
+
+
+
+<h2>
+
+Utiliser les stratégies de restriction logicielle conjointement avec les paramètres de <a class="glossaire" role="button" tabindex="0" title="Mécanisme de sécurité qui permet de déterminer quelles opérations un utilisateur, groupe, service ou ordinateur est autorisé à effectuer sur un objet particulier comme un fichier, une imprimante, une clé de registre ou un objet de service d&#x27;annuaire.">contrôle d'accès</a>.</h2>
+
+<ul>
+
+<li>
+
+Pour plus d'informations, consultez <a id="specLoc" href="../aclui/acl_topnode.htm">Contrôle d'accès</a>.
+
+</li>
+
+</ul>
+
+
+
+<h2>Préparer minutieusement la configuration si le paramètre utilisé par défaut est Rejeté</h2>
+
+   <ul>
+
+   <li>
+
+   De nombreuses applications démarrent d'autres applications pour exécuter certaines tâches.  Vous devez veiller à ce que vos règles couvrent toutes les tâches essentielles de vos applications.
+
+</li>
+
+  <li>Si votre ordinateur doit exécuter des scripts d'ouverture de session, vérifiez que vous avez créé une règle de chemin d'accès permettant leur exécution.
+
+<p>
+
+Pour plus d'informations sur les priorités régissant les règles de chemin d'accès, consultez <a id="specLoc" href="srp_precedence.htm">Priorité des stratégies de restriction logicielle</a>.
+
+</p>
+
+  </li>
+
+  <li>
+
+  Vérifiez le dossier Démarrage de votre ordinateur et assurez-vous que ces programmes peuvent être exécutés.
+
+  </li>
+
+  <li>
+
+  Vous pouvez également rechercher les éléments de démarrage dans le Registre&nbsp;: <p><b><nobr>HKEY_CURRENT_USER<wbr>\Software<wbr>\Microsoft<wbr>\Windows<wbr>\CurrentVersion<wbr>\Run</nobr></b></p>
+
+</li>
+
+<li>
+
+Vous pouvez créer une règle Rejeté pour le chemin&nbsp;: <p><nobr>%windir%</nobr><nobr>\system32\dllcache</nobr></p>
+
+En effet, si ce chemin contient une copie d'un programme rejeté, celui-ci peut être exécuté.
+
+</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+ 
+

@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+ 
+
+
+ 
+
+ 
+
+
+ 
+<title>Détermination des cas où il faut bloquer un programme</title>
+ 
+
+ 
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+ 
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+ 
+<h1>Détermination des cas où il faut bloquer un programme</h1>
+ 
+<p>Lorsque le pare-feu Windows est activé et qu'un programme de votre ordinateur tente d'accepter des connexions à partir d'Internet ou d'un réseau, le pare-feu l'en empêche et affiche un message qui vous donne la possibilité de débloquer le programme.</p>
+
+<p>Par exemple, supposez que vous avez configuré votre ordinateur afin de jouer avec d'autres joueurs sur Internet. Le pare-feu empêchant le jeu d'accepter les connexions à partir d'Internet, le jeu ne sera pas en mesure de recevoir les informations des autres joueurs qui lui sont nécessaires pour fonctionner correctement. Un message s'affichera pour vous inviter à décider de la marche à suivre.</p> 
+
+<p>Les options suivantes seront disponibles&nbsp;:</p>
+<ul>
+<li><b>Continuer le blocage</b> pour continuer à empêcher le programme d'accepter des connexions sans votre autorisation.</li>
+<li><b>Débloquer</b> uniquement si vous savez pourquoi le programme vous demande d'accepter les connexions avec votre ordinateur ou si vous êtes certain de la fiabilité du programme. (Dans l'exemple du jeu ci-dessus, il s'agit de l'option à sélectionner.)</li>
+<li><b>Me demander ultérieurement</b> si vous avez des doutes concernant le blocage ou le déblocage permanent du programme. Cette option maintient le blocage du programme (pour une sécurité accrue) et ce message s'affichera de nouveau au prochain démarrage du programme.</li>
+</ul>
+  
+<p>Si vous choisissez de débloquer le programme, le pare-feu Windows crée une exception pour ce programme afin de l'autoriser à communiquer à travers le pare-feu. Dans l'avenir, le pare-feu n'affichera aucun message lorsque ce programme souhaitera recevoir des connexions. Lorsque vous fermerez le programme, l'ouverture temporaire dans le pare-feu sera également fermée.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Ces choix s'appliquent à tous les utilisateurs qui ouvrent une session sur l'ordinateur.</li>
+<li>Pour certains jeux (les jeux DirectX), le message peut être caché derrière le programme. Pour afficher le message, réduisez la fenêtre du programme ou fermez-le.</li>
+<li>Ces messages peuvent être désactivés à l'aide du pare-feu Windows, de l'utilitaire netsh.exe ou de la Stratégie de groupe. Pour désactiver ces messages dans le pare-feu Windows, sous l'onglet <b>Exceptions</b>, désactivez la case à cocher <b>Afficher une notification lorsque le pare-feu Windows bloque un programme</b>. Toutefois, nous recommandons d'activer l'affichage de ces messages afin de renforcer le contrôle de la sécurité de votre ordinateur.</li>
+<li>Si la case à cocher <b>Ne pas autoriser d'exception</b> est activée sous l'onglet <b>Général</b>, ce message ne s'affichera pas car le pare-feu n'autorisera aucune communication, quels que soient les autres paramètres définis.</li>
+</ul>
+ 
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hnw_firewall_settings.htm">À quoi servent les paramètres du pare-feu Windows ?</a></li><li><a href="hnw_allow_exceptions.htm">Autorisation d&#x27;un programme à communiquer à travers le pare-feu Windows</a></li><li><a href="hnw_firewall_advanced.htm">Options avancées du pare-feu Windows</a></li></ul></p>
+ 
+</body>
+</html>

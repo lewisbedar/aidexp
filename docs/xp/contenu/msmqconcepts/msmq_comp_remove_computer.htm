@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Supprimer des objets Message Queuing de Active Directory</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour supprimer des objets Message Queuing de Active Directory</p>
+
+<ol><a name="OL_759459741"></a>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+ 
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>msmq</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave; ?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li> 
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li> 
+			<li class="branch"><i>VotreOrdinateur</i></li> 
+			<li class="branch">msmq</li> 
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Supprimer</b>. Lorsque le syst&egrave;me vous le demande, cliquez sur <b>Oui</b>.</li>
+
+<li>Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sites et services Active Directory</a>.</li>
+<li>Dans le volet D&eacute;tails, cliquez avec le bouton droit sur <b>Msmq</b> pour acc&eacute;der aux param&egrave;tres et options. </li></li>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave; ?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Sites et services Active Directory</li>
+			<li class="branch">Sites</li>
+			<li class="branch"><i>VotreSite</i></li>
+			<li class="branch">Serveurs</li> 
+			<li class="branch"><i>VotreServeur</i></li> 
+			<li class="branch">Param&egrave;tres MSMQ</li>
+
+			</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Supprimer</b>. Lorsque le syst&egrave;me vous le demande, cliquez sur <b>Oui</b>.</li>
+
+</ol>
+<p class="note">Remarque</p>
+<ul><a name="UL_759460592"></a>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal server sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> ou un serveur membre disposant du composant logiciel enfichable. Les composants logiciels enfichables Utilisateurs et ordinateurs Active Directory et Sites et services Active Directory ne sont pas fournis avec <noloc>Windows&nbsp;XP</noloc>Professionnel et ne peuvent pas &ecirc;tre install&eacute;s sur un ordinateur <noloc>Windows&nbsp;XP</noloc>Professionnel en installant les Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Outils d'administration</a>.</li>
+
+<li>Il est pr&eacute;f&eacute;rable de supprimer les objets Message Queuing de Active Directory en d&eacute;sinstallant le logiciel Message Queuing sur l'ordinateur actuel. Vous devez effectuer la proc&eacute;dure ci-dessus uniquement si vous ne pouvez pas d&eacute;sinstaller le logiciel Message Queuing sur votre ordinateur, par exemple lors d'un mauvais fonctionnement du mat&eacute;riel ou si vous n'avez plus acc&egrave;s &agrave; l'ordinateur ou si l'installation de Message Queuing a &eacute;chou&eacute;. Pour plus d'informations sur la d&eacute;sinstallation de Message Queuing sur votre ordinateur, consultez Voir aussi.</li>
+
+<li>Lorsque vous supprimez des objets Message Queuing de Active Directory, toutes les files d'attente et les messages sont &eacute;galement supprim&eacute;s. Cependant, le logiciel Message Queuing actuel, y compris les valeurs du Registre et les fichiers de stockage, sont conserv&eacute;s sur l'ordinateur.</li>
+
+<li>Si vous supprimez des objets pour un serveur de routage d'entr&eacute;e ou de sortie, ce serveur est &eacute;galement supprim&eacute; des listes de routage de tous les clients qui l'utilisent.</li>
+
+<li>Si vous supprimez des objets d'un portail de site, le serveur est &eacute;galement supprim&eacute; du lien de routage associ&eacute;.</li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts3_12.htm">Désinstallation de Message Queuing</a></li><li><a href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+</html>
+

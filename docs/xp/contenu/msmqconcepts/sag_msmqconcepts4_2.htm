@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758332422">Méthodes conseillées</a></h1>
+
+<p>La liste suivante présente quelques méthodes conseillées pour Message Queuing. Suivez ces instructions à chaque fois que vous en avez la possibilité.</p>
+<ul>
+
+<li><b>Répondez aux exigences de configuration avant d'installer ou de mettre à niveau Message Queuing.</b>
+
+<p>Certaines exigences de configuration doivent être satisfaites et certaines <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> doivent être accordées avant de pouvoir installer Message Queuing dans votre société. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm">Vue d'ensemble de l'installation pour Message Queuing</a>.</p> 
+
+<p>Si vous effectuez une mise à niveau à partir de MSMQ&nbsp;1.0, vous devez remplir plusieurs conditions supplémentaires et tenir compte d'autres éléments avant de réussir à mettre à niveau Message Queuing dans votre organisation. Par exemple, vous devez mettre à niveau vos serveurs de contrôleurs MSMQ&nbsp;1.0 dans un ordre spécifique. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts3_9.htm">Configuration requise et considérations concernant la mise à niveau de Message Queuing</a>.</p></li>
+
+<li><b>Installez des serveurs Message Queuing sur chaque site <noloc>Windows&nbsp;2000</noloc>.</b>
+
+<p>Il est conseillé d'installer au moins un serveur Message Queuing avec le routage activé sur chaque site <noloc>Windows&nbsp;2000</noloc> de votre forêt. Ceci, afin de vous assurer que&nbsp;:</p>
+<ul>
+<li>les messages atteindront leur destination entre les sites&nbsp;;</li>
+<li>une réponse soit faite à la demande de diffusion générée par les clients indépendants au cours de la reconnaissance de site automatique.</li>
+</ul>
+
+<p>De plus, pour permettre aux clients MSMQ&nbsp;1.0 exécutés sur des ordinateurs <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc> de communiquer avec des serveurs Message Queuing, vous devez disposer d'au moins un contrôleur de domaine exécutant Message Queuing&nbsp;2.0 et configuré en tant que serveur de catalogue global dans le domaine de chacun de ces clients dans un site <noloc>Windows&nbsp;2000</noloc> contenant des clients de ce type.</p>
+
+<p>Le premier contrôleur de domaine d'une forêt <noloc>Windows&nbsp;2000</noloc> est automatiquement configuré comme serveur de catalogue global.</p>
+</li>
+
+<li><b>N'installez pas un serveur Message Queuing avec le routage sur un contrôleur de domaine.</b>
+
+<p>Si vous avez besoin de serveurs Message Queuing qui fournissent des services de routage de messages et l'accès à <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> (par exemple, dans un environnement en mode mixte), installez ces serveurs sur des ordinateurs différents. Par exemple, installez un serveur Message Queuing avec routage activé sur un ordinateur qui n'est pas un contrôleur de domaine et installez un serveur Message Queuing sur un autre contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> pour fournir l'accès aux objets Message Queuing dans Active Directory.</p>
+</li>
+
+<li><b>Installez des serveurs Message Queuing sur plusieurs contrôleurs de domaine.</b>
+
+<p>Pour la tolérance de pannes, des performances et une adaptabilité accrues, il est conseillé d'installer les serveurs Message Queuing sur plusieurs contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc> dans chaque domaine <noloc>Windows&nbsp;2000</noloc>.</p></li>
+
+<li><b>Utilisez des liens de routage pour connecter tous les sites.</b>
+
+<p>Tous les sites doivent être connectés par des liens de routage aux autres sites. Les liens de routage peuvent posséder n'importe quel nombre de portails de site, qui sont des serveurs Message Queuing configurés de manière à router les messages entre les sites, ou aucun portail de site.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts1_2.htm#wr_Messageroutingbetweensites">Routage intersite</a>.</p>
+
+<p>Un lien de routage doit être créé sur chaque nouveau site <noloc>Windows&nbsp;2000</noloc> qui est créé.</p></li>
+    
+<li><b>Utilisez les serveurs de routage en entrée et en sortie sur un site.</b>
+
+<p>Configurez les clients Message Queuing pour utiliser les serveurs de routage en entrée et en sortie pour le routage des messages. Les serveurs de routage en entrée et en sortie sont des serveurs Message Queuing qui doivent router les messages sur le même site.</p> 
+
+<p>Dans la mesure où les clients Message Queuing comptent sur les serveurs de routage en entrée et en sortie pour l'envoi et la réception des messages, vous devez configurer chaque client pour qu'il utilise plusieurs serveurs. Jusqu'à trois serveurs Message Queuing peuvent être affectés par client pour être utilisés comme serveurs de routage en entrée ou en sortie. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts1_2.htm#wr_Messageroutingwithinasite">Routage intrasite</a>.</p></li>
+
+<p>Dans ce contexte, un client Message Queuing fait référence aux clients indépendants et aux serveurs Message Queuing pour lesquels le routage n'est pas activé. Les clients dépendants ne peuvent pas utiliser les serveurs de routage en entrée ou en sortie.</p>
+
+<li><b>Utilisez un serveur d'accès distant pour les clients distants.</b>
+
+<p>Pour réduire les coûts de fonctionnement et améliorer les performances, vous devez installer un serveur d'accès distant sur au moins un serveur Message Queuing sur chaque site. Bien qu'il soit possible de configurer les clients Message Queuing pour qu'ils se connectent à votre réseau par l'intermédiaire d'un serveur d'accès distant sur un site, cette configuration ne fournit pas les mêmes avantages. De plus, des clients de ce type ne doivent pas être configurés pour utiliser le protocole NetBEUI lors de l'utilisation de l'accès distant. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_6.htm#wr_msmqrasconnectivityservice">Utilisation de l'accès distant avec les clients</a>.</p></li>
+
+<li><b>Évitez de déployer des clients dépendants.</b>
+
+<p>En raison de plusieurs limitations liées à l'utilisation de clients dépendants, il est recommandé de déployer des clients indépendants plutôt que des clients dépendants lorsque cela est faisable. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_1.htm#wr_dependentclientconsiderations">Considérations relatives au client indépendant</a>.</p>
+
+<p>Si vous utilisez des clients dépendants, le serveur Message Queuing de prise en charge doit être situé sur le même site que le client dépendant. Cela améliorera les performances de messagerie du client dépendant.</p></li>
+
+<li><b>Sauvegardez régulièrement vos fichiers journaux et de messages.</b>
+
+<p>Pour une fiabilité accrue, utilisez l'utilitaire de sauvegarde et restauration qui est fourni avec Message Queuing pour sauvegarder les dossiers dans lesquels les fichiers programme de messagerie et d'autres fichiers programme sont stockés. Cela vous permettra de restaurer les fichiers de messages en cas de panne d'un disque dur. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_messagebackupandrestoreutility">Sauvegarde et restauration de messages</a>.</p></li>
+
+<li><b>N'arrêtez pas le service Message Queuing.</b>
+
+<p>N'arrêtez pas le service Message Queuing sur un ordinateur sauf si cela est absolument nécessaire. Sinon, tous les messages rapides seront perdus. De plus, dans un environnement de domaine en mode mixte, où le contrôleur principal d'entreprise (PEC) <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> a été mis à niveau en contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> configuré en serveur de catalogue global exécutant Message Queuing, mais où il reste au moins un serveur de contrôleurs MSMQ&nbsp;1.0, l'ordinateur PEC mis à niveau nécessite que ce service, ainsi que le service de réplication Message Queuing, soit exécuté en permanence pour répliquer les informations pour les serveurs de contrôleurs MSMQ&nbsp;1.0.</p>
+
+<li><b>Stockez les fichiers de messages sur plusieurs disques très performants.</b>
+
+<p>Pour des performances de messagerie accrues, il est conseillé de stocker les différents fichiers utilisés pour implémenter la messagerie sur plusieurs disques physiques. Pour des performances de messagerie accrues sur les serveurs Message Queuing, placez les fichiers de messagerie (*.mq), les fichiers journaux de messages et les fichiers journaux des transactions sur des disques physiques séparés dédiés à Message Queuing. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_numberofdisks">Nombre de disques</a>.</p>
+
+<p>Pour des performances de messagerie accrues, utilisez des disques performants qui se servent de l'agrégation de matériel et des contrôleurs de disque d'écriture en continu. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_disktype">Type de disque</a>.</p></li>
+
+<p>Dans la mesure où le système de fichiers NTFS pour <noloc>Windows&nbsp;2000</noloc> fournit une récupération de fichier plus fiable après une panne de courant ou une défaillance du système, il est recommandé de l'utiliser pour les serveurs Message Queuing.</p></li>
+
+<li><b>N'utilisez pas la journalisation sauf si elle est nécessaire.</b>
+
+<p>La journalisation peut épuiser rapidement l'espace disque. Si vous devez utiliser la journalisation, pour améliorer les performances de messagerie, il est conseillé de purger souvent les messages situés dans tous les journaux et dans toutes les files d'attente de lettres mortes. Pour plus d'informations sur la réalisation de cette tâche, consultez&nbsp;<a id="specLoc" href="msmq_mes_delete_queue_message.htm">Purger tous les messages d'une file d'attente</a>.</p></li>
+
+<li><b>N'allez pas au-delà de 80 à 90% de la capacité de stockage théorique maximum par ordinateur.</b>
+
+<p>La capacité de stockage de messages théorique d'un ordinateur est limitée par la quantité de mémoire vive (RAM), la capacité de stockage globale du disque, le nombre de messages déjà stockés dans l'ordinateur et la version de Message Queuing exécutée sur l'ordinateur. En termes de nombre de messages stockés, la limite d'un ordinateur exécutant la version actuelle de Message Queuing et disposant de plus de 512&nbsp;Mo de RAM est d'environ 5&nbsp;millions. Par ailleurs, la quantité d'espace disque maximum allouée à un seul message est de 4&nbsp;Mo. Multiplier le nombre maximum de messages stockés par la taille de stockage maximale d'un message prouve que le nombre d'octets théorique maximum pouvant être stocké sur un seul ordinateur peut dépasser 1&nbsp;téra-octets. Toutefois, il y a un surcroît d'utilisation de la capacité de stockage de disque lié à Message Queuing dont il faut tenir compte. Par conséquent, il est recommandé que vous n'utilisiez pas plus de 80 à 90% de la capacité de stockage théorique maximum de chaque ordinateur.</p>
+</li>
+
+<li><b>Ne stockez pas plus de messages rapides que le volume pouvant être contenu dans la RAM physique.</b>
+
+<p>Pour réduire l'utilisation du <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> de <noloc>Windows&nbsp;XP</noloc> et augmenter les performances de messagerie, ne stockez pas un volume de messages rapides supérieur à celui pouvant être contenu dans la RAM physique.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_memoryrequirements">Considérations relatives à la mémoire</a>.</p></li>
+
+<li><b>Évitez de modifier le compte du service Message Queuing</b>
+
+<p>Par défaut, le service Message Queuing s'exécute sous le compte LocalSystem. Il est conseillé de ne pas changer le compte sur lequel s'exécute le service Message Queuing sauf si cela s'avère absolument nécessaire. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts5_1.htm#wr_themsmqserviceaccount">Considérations relatives au compte du service Message Queuing</a>.</p></li>
+
+<li><b>Renouvelez les clés de cryptage régulièrement.</b>
+
+<p>Pour accroître la sécurité, il est conseillé de renouveler périodiquement les clés de cryptage situées sur les ordinateurs, par exemple une fois par an. Vous devez également renouveler vos clés de cryptage chaque fois que vous pensez qu'elles ont été compromises. Pour plus d'informations sur la réalisation de cette tâche, consultez&nbsp;<a id="specLoc" href="msmq_sec_renew_encryption_key.htm">Renouveler les clés de cryptage pour Message Queuing</a>.</p></li>
+
+</ul>
+
+</body>
+</html>

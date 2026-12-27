@@ -1,0 +1,164 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Pushd</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Pushd</h1>
+
+
+
+<p>Mémorise le nom du répertoire en cours qui doit être utilisé par la commande <b>popd</b> avant de remplacer le répertoire courant par celui spécifié.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>pushd</b> [<i>Chemin</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>Chemin</i></dt>
+
+
+
+	<dd>Spécifie le répertoire qui doit remplacer le répertoire en cours. Cette commande accepte des chemins relatifs. </dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>À chaque fois que vous utilisez la commande <b>pushd</b>, un seul répertoire est stocké pour votre utilisation. Toutefois, vous pouvez stocker plusieurs répertoires en utilisant la commande <b>pushd</b> plusieurs fois.<br> <br>Les répertoires sont stockés séquentiellement dans une pile virtuelle. Si vous utilisez une seule fois la commande <b>pushd</b>, le répertoire dans lequel vous utilisez la commande est placé en bas de la pile. Si vous utilisez de nouveau la commande, le deuxième répertoire est placé en haut du premier répertoire. Le processus se répète chaque fois que vous utilisez la commande <b>pushd </b>.<br> <br>Vous pouvez utiliser la commande <b>popd</b> pour remplacer le répertoire actuel par le répertoire le plus récent stocké à l'aide de la commande <b>pushd</b>. Si vous utilisez la commande <b>popd</b>, le répertoire situé en haut de la pile est supprimé de la pile au moment où le répertoire actuel est remplacé par ce répertoire. Si vous utilisez de nouveau la commande <b>popd</b>, le répertoire suivant de la pile est supprimé.</li>
+
+<li>
+
+ Si les extensions de commande sont activées, la commande <b>pushd</b> accepte un chemin de réseau ou une lettre de lecteur local et un chemin.</li>
+
+    <li>
+
+    Si vous indiquez un chemin de réseau, la commande <b>pushd</b> attribue temporairement la première lettre de lecteur non utilisée, en commençant par la lettre&nbsp;Z: à la ressource réseau spécifiée. La commande permet ensuite de remplacer le lecteur en cours et le répertoire par le répertoire spécifié par la lettre de lecteur nouvellement attribuée. Si vous utilisez la commande <b>popd</b> avec les extensions de commande activées, elle supprime l'attribution de la lettre de lecteur créée par la commande <b>pushd</b>.
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Vous pouvez utiliser la commande <b>pushd</b> et la commande <b>popd</b> dans un programme de commandes pour remplacer le répertoire courant par celui dans lequel le programme de commandes a été lancé, puis effectuer l'opération inverse. Le programme de commandes suivant fourni en exemple montre comment procéder&nbsp;:</p>
+
+<pre><code>@echo off
+
+rem Ce fichier de commandes supprime tous les fichiers .txt du répertoire spécifié.
+
+pushd %1
+
+del *.txt
+
+popd
+
+cls
+
+echo Tous les fichiers texte sont supprimés du répertoire %1</code></pre>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="popd.htm">Popd</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

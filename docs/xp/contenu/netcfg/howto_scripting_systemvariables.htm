@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Variables système</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="howto_scripting"></a>Variables système</h1>
+
+<p>Les variables système sont définies à l'aide de commandes de script ou sont déterminées d'après les informations que vous entrez lorsque vous établissez une connexion. Les variables système sont en lecture seule. Autrement dit, elles ne peuvent pas être modifiées au sein du script. Les variables système sont décrites dans le tableau suivant.</p>
+
+<table>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>$USERID</td>
+<td>Chaîne</td>
+<td>Identification de l'utilisateur de la connexion en cours. Cette variable est la valeur du nom de l'utilisateur spécifié dans la boîte de dialogue <b>Se connecter à</b>.</td>
+</tr>
+<tr>
+<td>$PASSWORD</td>
+<td>Chaîne</td>
+<td>Mot de passe de la connexion en cours. Cette variable est la valeur du mot de passe spécifié dans la boîte de dialogue <b>Se connecter à</b>.</td>
+</tr>
+<tr>
+<td>$SUCCESS</td>
+<td>Booléen</td>
+<td>Variable définie par certaines commandes pour indiquer la réussite éventuelle de l'exécution de la commande. Un script peut prendre des décisions fondées sur la valeur de cette variable.
+</td>
+</tr>
+<tr>
+<td>$FAILURE</td>
+<td>Booléen</td>
+<td>Variable définie par certaines commandes pour indiquer	l'échec éventuel de certaines commandes. Un script peut prendre des décisions fondées sur la valeur de cette variable.</td>
+</tr>
+</table>
+
+<p>Ces variables peuvent être employées chaque fois qu'une expression d'un même type est utilisée. Exemple&nbsp;: </p>
+
+<p class="indent">
+    <code>transmit $USERID</code>
+</p>
+
+<p>Cette commande est valide, car $USERID est une variable de type chaîne.</p>
+
+<p>Pour plus d'informations sur l'automatisation du processus d'ouverture de session d'accès à distance à l'aide du langage de script Windows&nbsp;95, consultez <a id="specLoc" href="howto_scripting.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Windows</a>. Pour plus d'informations sur l'activation d'un script d'ouverture de session, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>.</p> 
+
+</body>
+</html>

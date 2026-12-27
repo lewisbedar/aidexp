@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+<title>Indexation des messages d'&eacute;tat</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_5b">Indexation des messages d'&eacute;tat</a></h1>
+<p>Les colonnes du volet des d&eacute;tails (volet droit) de la console de gestion Microsoft (MMC, <i>Microsoft Management Console</i>) pr&eacute;sentent l'&eacute;tat des divers &eacute;l&eacute;ments du service d'indexation. La signification de ces colonnes est expliqu&eacute;e dans le tableau suivant.</p>
+<table>
+<tr>
+<td><b>Colonne</b></td>
+<td><b>Signification</b></td>
+</tr>
+<tr>
+<td>Catalogue</td>
+<td>Nom du catalogue.</td>
+</tr>
+<tr>
+<td>Emplacement</td>
+<td>Chemin d'acc&egrave;s et nom du dossier du catalogue.</td>
+</tr>
+<tr>
+<td>Taille (Mo)</td>
+<td>Taille du catalogue en m&eacute;gaoctets.</td>
+</tr>
+<tr>
+<td>Nombre total des documents</td>
+<td>Nombre total de documents index&eacute;s.</td>
+</tr>
+<tr>
+<td>Documents &agrave; indexer</td>
+<td>Nombre de documents en attente d'indexation.</td>
+</tr>
+<tr>
+<td>Indexation diff&eacute;r&eacute;e</td>
+<td>Nombre de documents qui demandent &agrave; &ecirc;tre index&eacute;s, mais ne le peuvent pas car ils sont en cours d'utilisation.</td>
+</tr>
+<tr>
+<td>Listes de mots</td>
+<td>Nombre de listes de mots en m&eacute;moire.</td>
+</tr>
+<tr>
+<td>Index enregistr&eacute;s</td>
+<td>Nombre d'index (principaux et secondaires) enregistr&eacute;s dans le catalogue.</td>
+</tr>
+<tr>
+<td>&Eacute;tat</td>
+<td>&Eacute;tat du catalogue.</td>
+</tr>
+</table>
+<p>Le tableau ci-apr&egrave;s explique la signification des divers types de messages d'&eacute;tat que peut pr&eacute;senter un catalogue et, le cas &eacute;ch&eacute;ant, l'intervention recommand&eacute;e.</p>
+<table>
+<tr>
+<th>Message</th>
+<th>Explication/solution</th>
+</tr>
+<tr>
+<td>Indexation suspendue (E/S &eacute;lev&eacute;es)</td>
+<td>L'indexation a &eacute;t&eacute; interrompue en raison d'un niveau &eacute;lev&eacute; de l'activit&eacute; d'entr&eacute;es/sorties (E/S). Fermez certaines applications pour diminuer l'activit&eacute; des E/S.</td>
+</tr>
+<tr>
+<td>Indexation suspendue (m&eacute;moire insuffisante)</td>
+<td>L'indexation a &eacute;t&eacute; interrompue en raison d'une saturation de la m&eacute;moire. Fermez quelques applications pour lib&eacute;rer de la m&eacute;moire.</td>
+</tr>
+<tr>
+<td>Indexation suspendue (gestion de l'&eacute;nergie)</td>
+<td>L'indexation a &eacute;t&eacute; suspendue afin d'&eacute;conomiser la charge de la batterie.</td>
+</tr>
+<tr>
+<td>Indexation suspendue (utilisateur actif)</td>
+<td>L'indexation a &eacute;t&eacute; interrompue afin de minimiser les interf&eacute;rences avec l'activit&eacute; de l'utilisateur.</td>
+</tr>
+<tr>
+<td>Fusion </td>
+<td>Une fusion est en cours.</td>
+</tr>
+<tr>
+<td>Fusion principale (en pause)</td>
+<td>La fusion a &eacute;t&eacute; interrompue en raison d'une insuffisance des ressources disponibles.</td>
+</tr>
+<tr>
+<td>Arr&ecirc;t&eacute;</td>
+<td>L'indexation du catalogue a &eacute;t&eacute; suspendue.</td>
+</tr>
+<tr>
+<td>Requ&ecirc;te seule</td>
+<td>L'index ne peut &ecirc;tre utilis&eacute; que pour formuler des requ&ecirc;tes.</td>
+</tr>
+<tr>
+<td>R&eacute;cup&eacute;ration en cours de</td>
+<td>Le service d'indexation se trouve en cours de r&eacute;cup&eacute;ration apr&egrave;s un arr&ecirc;t brutal.</td>
+</tr>
+<tr>
+<td>Analyse requise</td>
+<td>Un ou plusieurs documents demandent &agrave; &ecirc;tre analys&eacute;s. Si la dur&eacute;e d'affichage de ce message d&eacute;passe quelques secondes, examinez le journal des &eacute;v&eacute;nements.</td>
+</tr>
+<tr>
+<td>Analyse</td>
+<td>Un ou plusieurs r&eacute;pertoires sont en cours d'analyse en vue de la d&eacute;tection de documents nouveaux ou modifi&eacute;s.</td>
+</tr>
+<tr>
+<td>Analyse en cours (NTFS)</td>
+<td>Un ou plusieurs volumes NTFS sont en cours d'analyse en vue de la d&eacute;tection de documents nouveaux ou modifi&eacute;s.</td>
+</tr><tr>
+<td>D&eacute;marrage</td>
+<td>Le service d'indexation est en cours de d&eacute;marrage.</td>
+</tr>
+<tr>
+<td>D&eacute;marr&eacute;</td>
+<td>Le service d'indexation a d&eacute;marr&eacute;.</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,229 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: m (move)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: m (move)</h1>
+
+
+
+<p>Déplace le bloc de lignes successives spécifié à un autre endroit du fichier qui est en mémoire.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>ligne1</i>]<b>,</b>[<i>ligne2</i>]<b>,</b><i>ligne3</i><b>m</b></nobr></p>
+
+
+
+<p><nobr>[<i>ligne1</i>]<b>,</b>[<b>+</b><i>n</i>]<b>,</b><i>ligne3</i><b>m</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne1</i></dt>
+
+
+
+	<dd>Indique la première ligne à déplacer.</dd>
+
+
+
+	<dt><i>ligne2</i></dt>
+
+
+
+	<dd>Spécifie la dernière ligne à déplacer.</dd>
+
+	
+
+	<dt><i>ligne3</i></dt>
+
+
+
+	<dd>Important. Spécifie la ligne devant laquelle vous voulez déplacer le bloc de lignes.</dd>
+
+	
+
+	<dt><b>+</b><i>n</i></dt>
+
+
+
+	<dd>Spécifie le nombre de lignes que Edlin.exe doit déplacer, à partir de la ligne spécifiée dans <i>ligne1</i> et en incluant les <i>n</i> prochaines lignes. Si vous omettez <i>ligne1</i>, le ligne courante est le point de démarrage du bloc de ligne déplacé par Edlin.exe.</dd>
+
+	
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    Renumérotation des lignes
+
+	<p>
+
+Lorsque vous avez déplacé les lignes, utilisez la sous-commande <b>l</b> (list) pour afficher les lignes correctement renumérotées. </p>
+
+    </li>
+
+    <li>
+
+    Chevauchement de numéros de lignes
+
+	<p>
+
+La ligne que vous spécifiez pour <i>ligne3</i> ne peut pas faire partie du bloc de lignes que vous voulez déplacer. Ainsi, la commande suivante génère un message d'erreur&nbsp;:</p>
+
+<p>
+
+<b>5,10 0,8m </b></p>
+
+<p>Si vous chevauchez ainsi les numéros de ligne, Edlin.exe ne pourra pas terminer l'opération de déplacement et affichera le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Erreur d'entrée </code></p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans cet exemple, le fichier ci-après est en mémoire et prêt à être édité. Lorsque vous utilisez la sous-commande <b>l </b> (liste) à l'invite *, Edlin.exe affiche le contenu du fichier. </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre remarquable potentiel. <br> 7: <br> 8: Je pense que vous collaborerez avec plaisir avec <br> 9: Mme Lang au nouveau projet. N'hésitez <br> 10: pas à me contacter<br> 11: si je peux vous aider. <br> 12: <br> 13: Bien à vous, <br> 14: <br> 15: S.L. Martin, président <br> 16: Contoso, Ltd<br> 17: «&nbsp;Le leader mondial de la technologie&nbsp;» </code></p>
+
+<p>
+
+Pour déplacer le slogan au début du mémo (c'est-à-dire, déplacer les lignes 16 et 17 avant la ligne 1), tapez&nbsp;: </p>
+
+<p>
+
+<b>16,17 0,1m </b></p>
+
+<p>
+
+À l'invite *, tapez la sous-commande <b>l</b> (list) pour afficher le fichier modifié. Edlin.exe affiche le résultat suivant&nbsp;: </p>
+
+<p>
+
+<code>1: Contoso, Ltd<br> 2: «&nbsp;Le leader mondial de la technologie&nbsp;» <br> 3: Cher M. Muth, <br> 4: <br> 5: Félicitations pour votre promotion <br> 6: au poste d'ingénieur <br> 7: chimique. Je suis tout à fait <br> 8: convaincu par votre remarquable potentiel. <br> 9: <br> 10: Je pense que vous collaborerez avec plaisir avec <br> 11: Mme Lang au nouveau projet. N'hésitez <br> 12: pas à me contacter<br> 13: si je peux vous aider. <br> 14: <br> 15: Bien à vous, <br> 16: <br> 17: S.L. Martin, président </code></p>
+
+<p>
+
+Pour déplacer le bloc de lignes, de la ligne courante aux 25 lignes suivantes incluses, immédiatement avant la ligne 100, tapez&nbsp;: </p>
+
+<p>
+
+<b>,+25,100m</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

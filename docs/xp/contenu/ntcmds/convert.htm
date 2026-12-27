@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Convert</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Convert</h1>
+
+
+
+<p>Convertit les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a> et <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a> au format <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>convert</b> [<i>volume</i>] <b>/fs:ntfs</b> [<b>/v</b>] [<b>/cvtarea:</b><i>NomFichier</i>]  [<b>/nosecurity</b>] [<b>/x</b>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>volume</i></dt>
+
+
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume à convertir au format NTFS.</dd>
+
+
+
+<dt><b>/fs:ntfs</b></dt>
+
+
+
+<dd>Requis. Convertit le volume au format NTFS.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+
+
+<dd>Spécifie le mode documenté, dans lequel tous les messages sont affichés au cours de la conversion.</dd>
+
+
+
+<dt><b>/cvtarea:</b><i>NomFichier</i></dt>
+
+
+
+<dd>Pour les utilisateurs avancés uniquement. Spécifie que la <a class="glossaire" role="button" tabindex="0" title="Fichier système NTFS de volumes formatés pour NTFS, qui contient des informations relatives à chaque fichier et dossier du volume. La table de fichiers principale (MFT) est le premier fichier d&#x27;un volume NTFS.">Master File Table (MFT)</a> et les autres fichiers de métadonnées NTFS sont écrits dans un fichier d'espaces réservés contigu existant. Ce fichier doit se trouver dans le répertoire racine du système de fichiers pour pouvoir être converti. L'utilisation du paramètre <b>/CVTAREA</b> peut aboutir à un système de fichiers moins fragmenté au terme de la conversion. Pour que celle-ci donne les meilleurs résultats, la taille du fichier doit être de 1&nbsp;Ko multiplié par le nombre de fichiers et de répertoires contenus dans le système de fichiers. Toutefois, l'utilitaire de conversion accepte toute taille de fichier.
+
+<p>Pour plus d'informations sur l'utilisation du paramètre <b>/cvtarea</b>, consultez «&nbsp;Systèmes de fichiers&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=259" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web des Kits de ressources Microsoft <noloc><noloc>Windows&nbsp;XP</noloc></noloc></a>.<span class="printOnly">(http://www.microsoft.com/)</span></p></dd>
+
+
+
+<dd><p class="important">Important</p>
+
+<ul>
+
+<li>Vous devez créer le fichier d'espaces réservés à l'aide de la commande <b>fsutil file createnew</b> avant d'exécuter <b>convert</b>. La commande <b>convert</b> ne crée pas ce fichier automatiquement. Elle lui substitue les métadonnées NTFS. Après la conversion, tout espace inutilisé dans ce fichier est libéré. Pour plus d'informations sur la commande <b>fsutil file</b>, consultez Rubriques connexes.</li></ul>
+
+</dd>
+
+
+
+<dt><b>/nosecurity</b></dt>
+
+<dd>Spécifie que toute personne peut accéder aux fichiers convertis et aux paramètres de sécurité des répertoires.</dd>
+
+
+
+<dt><b>/x</b></dt>
+
+<dd>Le cas échéant, démonte le volume avant sa conversion. Tous les descripteurs ouverts du volume ne seront plus valides.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Vous devez spécifier que le lecteur doit être converti au redémarrage de l'ordinateur. Sinon, il n'est pas possible de convertir le lecteur en cours.</li>
+
+<li>Si la commande <b>convert</b> ne peut pas verrouiller le lecteur (par exemple, le volume système ou le lecteur en cours), le système propose de convertir le lecteur au prochain démarrage de l'ordinateur.</li>
+
+<li>L'emplacement de la table MFT est différent sur les volumes convertis à partir d'une version antérieure de NTFS, si bien que la performance des volumes peut être inférieure à celle des volumes convertis à partir de Windows&nbsp;NT.</li>
+
+<li>Les volumes FAT convertis au format NTFS sont moins performants que les volumes auxquels le format NTFS est appliqué dès l'origine. Sur les volumes convertis, la table MFT peut devenir fragmentée. En outre, les autorisations NTFS ne s'appliquent plus sur un volume d'amorçage converti.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour convertir le volume du lecteur&nbsp;E au format NTFS et afficher tous les messages, tapez&nbsp;:</p>
+
+
+
+<p><b>convert e: /fs:ntfs /v</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

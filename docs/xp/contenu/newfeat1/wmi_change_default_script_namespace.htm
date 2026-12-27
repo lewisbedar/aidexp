@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Modifier les paramètres de script WMI</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="wmi_change_default_script_namespace">Pour modifier les paramètres de script WMI</a></p>
+
+
+
+<ol>
+
+	<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Contrôle WMI</a>.</li>
+
+	
+
+	<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Contrôle WMI</b>, puis cliquez sur <b>Propriétés</b>.</li>
+
+
+
+	<li>Cliquez sur l'onglet <b>Options avancées</b>.</li>
+
+
+
+	<li>Sous <b>Espace de noms par défaut pour les scripts</b>, cliquez sur <b>Modifier</b>.</li>
+
+
+
+	<li>Dans la boîte de dialogue <b>Explorateur pour l'espace de noms</b>, sélectionnez un <a class="glossaire" role="button" tabindex="0" title="Ensemble de noms uniques de ressources ou d&#x27;éléments utilisés dans un environnement informatique partagé. &lt;p&gt;Dans le cas de la console MMC (Microsoft Management Console), l&#x27;espace de noms est représenté par l&#x27;arborescence de la console qui affiche l&#x27;ensemble des composants logiciels enfichables et des ressources accessibles à une console.&lt;/p&gt; &lt;p&gt;Dans le cas de DNS (Domain Name System), l&#x27;espace de noms est constitué par la structure verticale ou hiérarchique de l&#x27;arborescence des noms de domaine. Par exemple, chaque étiquette de domaine, notamment &lt;i&gt;host1&lt;/i&gt; ou &lt;i&gt;exemple&lt;/i&gt;, utilisée dans un nom de domaine complet, par exemple &lt;i&gt;host1.exemple.microsoft.com&lt;/i&gt;, indique une branche de l&#x27;arborescence de l&#x27;espace de noms de domaine.&lt;/p&gt;">espace de noms</a> par défaut différent, comme cible de vos scripts.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+	<li>Pour exécuter cette tâche, vous devez être <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateur</a> ou membre du groupe Administrateurs de l'ordinateur dont vous assurez actuellement la gestion, ou bien vous devez avoir reçu les autorisations correspondantes.</li>
+
+
+
+	<li>Pour ouvrir la console Contrôle WMI, cliquez sur <b>Démarrer</b>, sur <b>Exécuter</b>, tapez la commande <b>wmimgmt.msc</b>, puis cliquez sur <b>OK</b>.</li> 
+
+
+
+<li>Comme espace de noms ciblé par défaut, choisissez celui que vous utilisez le plus fréquemment dans vos scripts WMI. Si aucun espace de noms n'est spécifié au sein d'un script, l'espace par défaut sera utilisé.</li>
+
+
+
+	<li>Si l'ordinateur que vous gérez exécute Windows&nbsp;NT 4.0, vous avez la possibilité de choisir que les scripts WMI soient exécutés à partir de pages ASP. Si vous activez cette option, vos pages ASP utiliseront systématiquement l'identité au niveau du processus des services Internet (IIS) pour se connecter aux services de gestion Windows, ce qui peut compromettre la sécurité.</li>
+
+
+
+	<li>Vous pouvez modifier l'espace de noms de script sur un <a class="glossaire" role="button" tabindex="0" title="L&#x27;ordinateur auquel vous ne pouvez accéder qu&#x27;au moyen d&#x27;une ligne ou d&#x27;un périphérique de communication, par exemple une carte réseau ou un modem.">ordinateur distant</a> ou sur un <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateur local</a>. Pour accéder à un ordinateur distant, cliquez avec le bouton droit sur <b>Contrôle WMI</b>, cliquez sur <b>Se connecter à un autre ordinateur</b>, puis sur <b>Un autre ordinateur</b> et, enfin, tapez le nom de l'ordinateur auquel vous souhaitez vous connecter. Si vous utilisez Contrôle WMI à partir de la console Gestion de l'ordinateur, cliquez avec le bouton droit sur le noeud <b>Gestion de l'ordinateur</b> pour vous connecter à l'autre ordinateur.</li>
+
+
+
+<li>Vous pouvez utiliser un autre nom d'utilisateur pour vous connecter à l'ordinateur, si vous en possédez plusieurs. Pour vous connecter sous un nom différent, cliquez sur l'onglet <b>Général</b>, puis sur <b>Modifier</b>, désactivez la case à cocher <b>Ouvrir une session en tant qu'utilisateur actuel</b> et tapez un nom d'utilisateur et un mot de passe.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wmi_control_overview.htm">Vue d&#x27;ensemble du contrôle WMI</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

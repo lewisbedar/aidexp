@@ -1,0 +1,266 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+<title>Détermination de valeurs acceptables pour les compteurs</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="determiningacceptablevalues">Détermination de valeurs acceptables pour les compteurs</a></h1>
+
+<p>
+
+En général, le fait de décider si une valeur de performance est acceptable ou pas est un jugement qui diffère considérablement en fonction des variations des environnements de l'utilisateur. Les valeurs que vous établissez comme lignes de base pour votre organisation constituent la meilleure base de comparaison. Le tableau suivant, contenant les valeurs seuil pour des compteurs spécifiques, peut vous aider à déterminer si les valeurs transmises par votre ordinateur indiquent un problème. Si le Moniteur système rapporte ces valeurs de manière régulière, il est probable qu'il existe des obstacles dans votre système et vous devez par conséquent effectuer des réglages ou mettre à niveau les ressources concernées. 
+
+</p>
+
+<p>Pour toute suggestion de réglage ou de mise à niveau, consultez <a id="specLoc" href="sag_mpmonperf_28.htm#sag_mpmonperf_yjkj">Résolution des problèmes de performance</a>.</p>
+
+<table>
+
+<tr>
+
+<th>Ressource</th>
+
+<th>Objet\Compteur</th>
+
+<th>Seuil suggéré</th>
+
+<th>Commentaires</th>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Disque physique\% Espace libre <br>Disque logique\% Espace libre</td>
+
+<td>15%</td>
+
+<td></td>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Disque physique \\% Temps du disque <br>Disque logique\% Temps du disque</td>
+
+<td>90%</td>
+
+<td></td>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Disque physique\Lectures disque/s, Disque physique\Écritures disque/s</td>
+
+<td>Dépend des spécifications du fabricant</td>
+
+<td>Vérifiez la vitesse de transfert spécifiée de vos disques pour vous assurer que cette vitesse n'excède pas les spécifications. En règle générale, les disque SCSI Ultra Wide peuvent gérer entre 50 et 170 opérations d'E/S par seconde.</td>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Disque physique\Longueur de file d'attente du disque actuel</td>
+
+<td>Nombre de piles plus&nbsp;2</td>
+
+<td>Ce compteur est un compteur instantané&nbsp;; observez sa valeur sur plusieurs intervalles. Pour obtenir une valeur moyenne dans le temps, utilisez le compteur Disque physique\Long. moy. de file d'attente du disque.</td>
+
+</tr>
+
+<tr>
+
+<td>Mémoire</td>
+
+<td>Mémoire\Octets disponibles</td>
+
+<td>Moins de&nbsp;4&nbsp;Mo</td>
+
+<td>Recherchez la quantité de mémoire utilisée et ajoutez de la mémoire si nécessaire.</td>
+
+</tr>
+
+<tr>
+
+<td>Mémoire</td>
+
+<td>Mémoire\Pages/s</td>
+
+<td>20</td>
+
+<td>Recherchez l'activité de pagination.</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier d'échange</td>
+
+<td>Fichier d'échange\Pourcentage d'utilisation</td>
+
+<td>Supérieure à 70 %</td>
+
+<td>Analysez cette valeur en conjonction avec le compteur Octets disponibles et Pages/s pour comprendre l'activité de pagination sur votre ordinateur.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Processeur</td>
+
+<td>Processeur\% Temps processeur&quot;</td>
+
+<td>85%</td>
+
+<td>Recherchez le processus qui utilise un fort pourcentage de temps processeur. Effectuez une mise à niveau vers un processeur plus rapide ou installez-en un supplémentaire.</td>
+
+</tr>
+
+<tr>
+
+<td>Processeur</td>
+
+<td>Processeur\Interruptions/s</td>
+
+<td>Dépend du processeur ; 1 000 interruptions par seconde est un bon point de départ</td>
+
+<td>Une augmentation considérable de cette valeur du compteur, sans augmentation équivalente de l'activité système traduit la présence d'un problème matériel. Identifiez la carte réseau à l'origine de ces interruptions. Il peut être nécessaire d'installer une carte réseau ou un contrôleur supplémentaire.</td>
+
+</tr>
+
+<tr>
+
+<td>Serveur</td>
+
+<td>Serveur\Total des octets/s</td>
+
+<td></td>
+
+<td>Si la somme du Total des octets/s de tous les serveurs équivaut approximativement aux vitesses de transfert maximales de votre réseau, il peut être nécessaire de segmenter ce dernier.</td>
+
+</tr>
+
+<tr>
+
+<td>Serveur</td>
+
+<td>Serveur\Pénuries d'éléments de travail</td>
+
+<td>3</td>
+
+<td>Si la valeur atteint ce seuil, vous devez ajouter les entrées DWORD <b>InitWorkItems</b> (le nombre d'éléments de travail alloués à un processeur au démarrage) ou <b>MaxWorkItems</b> (le nombre maximal de tampons de réception qu'un serveur peut allouer) au Registre (sous <nobr>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\LanmanServer<wbr>\Parameters</nobr>). La plage de valeurs de l'entrée <b>InitWorkItems</b> peut s'étendre de 1 à 512, tandis que celle de <b>MaxWorkItems</b> peut s'étendre de 1 à 65535. Commencez par n'importe quelle valeur pour <b>InitWorkItems</b> et par la valeur 4096 pour <b>MaxWorkItems</b> et doublez ces valeurs jusqu'à ce que le seuil du compteur Serveur\Pénuries d'éléments de travail ne dépasse pas 3. Pour obtenir des informations sur la modification du Registre, consultez <a id="specLoc" href="../regedit/regedit_overview.htm">Aide de l'Éditeur du Registre</a>.<br><p class="caution">Attention</p>
+
+<ul>
+
+<li>Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, sauvegardez toutes les données importantes de votre ordinateur.
+
+</li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Serveur</td>
+
+<td>Serveur\Réserve maxi. paginée</td>
+
+<td>Quantité de mémoire vive (RAM) physique</td>
+
+<td>Cette valeur est un indicateur de la taille maximale du fichier d'échange et de la quantité de mémoire physique.</td>
+
+</tr>
+
+<tr>
+
+<td>Serveur</td>
+
+<td>Files de travail du serveur\Longueur de la file</td>
+
+<td>4</td>
+
+<td>Si la valeur atteint ce seuil, ceci peut signifier un problème de processeur. Ce compteur est un compteur instantané&nbsp;; observez sa valeur sur plusieurs intervalles. </td>
+
+</tr>
+
+<tr>
+
+<td>Processeurs multiples</td>
+
+<td>Système\Longueur de file du processeur</td>
+
+<td>2</td>
+
+<td>Ce compteur est un compteur instantané&nbsp;; observez sa valeur sur plusieurs intervalles.</td>
+
+</tr>
+
+</table>
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+

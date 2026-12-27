@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Stratégies IPSec par défaut</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_ipsecdfltpols">Stratégies IPSec par défaut</a></h1>
+
+<p><noloc>Windows&nbsp;XP</noloc> fournit un ensemble de listes de filtres et d'actions de filtrage IPsec prédéfinies ainsi que des stratégies par défaut. Ceux-ci sont proposés à titre d'exemple uniquement. Ils ne sont pas conçus pour être exploités sans avoir été modifiés au préalable. Un administrateur réseau spécialisé dans IPSec ou un utilisateur expérimenté doit concevoir de nouvelles stratégies personnalisées qui seront mises en œuvre dans l'environnement de production.</p>
+
+<p>Les ordinateurs qui sont connectés à Internet doivent être protégés judicieusement contre les attaques réseau au moyen de stratégies personnalisées. Les stratégies par défaut sont définies comme des exemples destinés aux intranets car elles permettent à un ordinateur de recevoir du trafic non sécurisé. Elles sont conçues pour les ordinateurs membres d'un domaine Active Directory.</p>
+
+
+<h2>Listes de filtres prédéfinies</h2>
+
+<p>Les listes de filtres prédéfinies suivantes sont proposées à titre d'exemple pour être intégrées dans les stratégies par défaut&nbsp;:</p>
+
+
+<ul>
+<li><b>Tout le trafic ICMP</b></li>
+
+<p>Liste de filtres destinée à l'ensemble du trafic ICMP (protocole IP&nbsp;1) échangé entre cet ordinateur et tous les autres.</p>
+
+<li><b>Tout le trafic IP</b></li>
+
+<p>Liste de filtres destinée à l'ensemble du trafic IP échangé entre cet ordinateur et tous les autres. Tout le trafic de diffusion, de multidiffusion et propre à IKE (Internet Key Exchange) est exclus. Par défaut, tout le trafic Kerberos et RSVP (Resource Reservation Protocol) est également exclus. Vous pouvez néanmoins inclure ces deux types de trafic en modifiant la clé de Registre suivante&nbsp;: <b>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\IPSEC<wbr></b>. Ajoutez une nouvelle valeur appelée <b>NoDefaultExempt</b> et affectez-lui la valeur&nbsp;1. Pour plus d'informations sur l'ajout de valeurs aux clés de Registre, consultez <a id="specLoc" href="../regedit/regedit_add_value.htm">Pour ajouter une valeur</a>.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, sauvegardez toutes les données importantes de votre ordinateur.</li>
+</ul>
+
+</ul>
+
+<h2><a name="H2_358268449">Actions de filtrage prédéfinies</a></h2>
+<p>Les actions de filtrage prédéfinies suivantes sont proposées à titre d'exemple pour être intégrées dans les stratégies par défaut&nbsp;:</p>
+
+<ul>
+
+<li><b>Autoriser</b></li>
+<p>Le trafic est autorisé (la méthode de sécurité est paramétrée sur <b>Autoriser</b>).</p>
+
+<li><b>Demandez la sécurité (optionnel)</b></li>
+
+<p>Le trafic est sécurisé (la méthode de sécurité est définie sur <b>Négocier la sécurité</b>), sous réserve toutefois des exceptions suivantes&nbsp;:</p>
+
+<ul>
+<li>
+Une communication entrante initiale non sécurisée est autorisée. Ce comportement est appelé «&nbsp;relais entrant&nbsp;».
+</li>
+<li>
+Si la négociation de sécurité échoue après trois secondes, la communication non sécurisée avec un ordinateur qui n'utilise pas IPSec est autorisée. Cette action de filtrage sécurise le trafic vers des ordinateurs utilisant IPSec, tout en autorisant la communication non sécurisée lorsqu'elle est requise. Ce comportement porte le nom de «&nbsp;retour à la communication en texte clair&nbsp;».
+</li>
+</ul>
+
+<p>Afin d'éviter les attaques potentielles de refus de service, cette action de filtrage ne doit pas être utilisée sur Internet.</p>
+
+<p>Le tableau ci-dessous répertorie les méthodes de sécurité (par ordre de préférence) de l'action de filtrage prédéfinie <b>Demandez la sécurité (optionnel)</b>.</p>
+
+<table width="100%">
+<tr>
+<th>Type</th>
+<th>Intégrité AH</th>
+<th>Confidentialité ESP</th>
+<th>Intégrité ESP</th>
+<th>Durée de vie des clés (Ko/s)</th>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>3DES</td>
+<td>SHA1</td>
+<td>100000/900</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>DES</td>
+<td>SHA1</td>
+<td>100000/900</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>SHA1</td>
+<td>Aucune</td>
+<td>Aucune</td>
+<td>100000/300</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>MD5</td>
+<td>Aucune</td>
+<td>Aucune</td>
+<td>100000/300</td>
+</tr>
+</table>
+
+<p>La négociation de sécurité pour le trafic au moyen de cette action de filtrage tente d'utiliser le cryptage ESP (d'abord 3DES, puis DES) avec l'intégrité SHA1 et ensuite l'intégrité AH (d'abord SHA1, puis MD5).</p>
+
+<li><b>Sécurité requise</b></li>
+
+<p>Le trafic est sécurisé (la méthode de sécurité est paramétrée sur <b>Négocier la sécurité</b>), mais une communication entrante initiale non sécurisée est autorisée (le relais entrant est activé). La communication non sécurisée avec des ordinateurs n'utilisant pas IPSec n'est pas autorisée (le retour à la communication en texte clair est désactivé). Par exemple, un paquet de demande de connexion entrante est accepté. La réponse de l'ordinateur à la demande de connexion correspond au filtre sortant, ce qui entraîne l'envoi d'une demande de sécurité à l'expéditeur qui est à l'origine de ce trafic non sécurisé. Si la négociation de sécurité réussit, la sécurisation du trafic est exigée dans les deux directions. Si elle échoue, le trafic n'est pas autorisé. Il se peut que l'ordinateur continue de recevoir du trafic entrant non sécurisé et d'effectuer des tentatives de négociation de la sécurité.</p>
+
+<p> Afin d'éviter les attaques potentielles de refus de service, cette action de filtrage ne doit pas être utilisée sur Internet.</p>
+
+<p>Le tableau ci-dessous répertorie les méthodes de sécurité (par ordre de préférence) de l'action de filtrage prédéfinie <b>Sécurité requise</b>.</p>
+
+<table width="100%">
+<tr>
+<th>Type</th>
+<th>Intégrité AH</th>
+<th>Confidentialité ESP</th>
+<th>Intégrité ESP</th>
+<th>Durée de vie des clés (Ko/s)</th>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>3DES</td>
+<td>SHA1</td>
+<td>100000/900</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>3DES</td>
+<td>MD5</td>
+<td>100000/900</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>DES</td>
+<td>SHA1</td>
+<td>100000/900</td>
+</tr>
+<tr>
+<td>Personnalisée</td>
+<td>Aucune</td>
+<td>DES</td>
+<td>MD5</td>
+<td>100000/900</td>
+</tr>
+</table>
+
+<p>La négociation de sécurité pour le trafic au moyen de cette action de filtrage tente uniquement de négocier le cryptage ESP (d'abord 3DES, puis DES) avec différentes méthodes d'authentification ESP (d'abord SHA1, puis MD5).</p>
+
+</ul>
+
+<p>L'action de filtrage la plus sûre est celle qui négocie la sécurité et qui n'autorise ni la réception du trafic non sécurisé (relais entrant désactivé), ni la communication avec des ordinateurs n'utilisant pas IPSec (retour à la communication en texte clair désactivé). Elle est connue sous le nom d'action de filtrage de verrouillage. Lorsqu'un serveur l'utilise, les clients doivent établir une communication sécurisée avant d'envoyer du trafic IP. Des règles doivent être ajoutées à la stratégie IPSec des ordinateurs clients de façon à forcer ces derniers à négocier la sécurité avec le serveur. Un client dont la stratégie se compose uniquement de la règle de réponse par défaut ne sera pas en mesure de communiquer avec un serveur de verrouillage.</p>
+
+
+<h2>Règles prédéfinies</h2>
+
+<p>La seule règle prédéfinie disponible dans toutes les stratégies est la règle de réponse par défaut. Cette dernière est créée automatiquement dans les nouvelles stratégies et ne peut pas être créée manuellement. Elle est employée pour répondre aux demandes de sécurité lorsque aucune autre règle n'est applicable. Par exemple, dans une stratégie de client qui permet à ce client de répondre aux demandes de sécurité sans sécuriser le trafic par défaut, seule la règle de réponse par défaut est active. Dans certains cas, elle est activée par défaut. Vous pouvez la désactiver au moyen de l'onglet <b>Règles</b> de la boîte de dialogue des propriétés de la stratégie. Il est par ailleurs possible de modifier ses méthodes d'authentification et de sécurité en fonction de vos besoins spécifiques. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecrule.htm#default_response">Règle de réponse par défaut</a>.</p>
+
+
+<h2><a name="H2_358266578">Stratégies par défaut</a></h2>
+
+<p>Vous trouverez ci-dessous des exemples de stratégies par défaut&nbsp;:</p>
+
+<ul>
+<li>
+<b>Client (en réponse seule)</b>
+</li>
+
+<p>Cet exemple de stratégie est destiné aux ordinateurs qui sécurisent la communication à la demande. Par exemple, certains clients intranet ne nécessitent peut-être pas IPSec, sauf lorsqu'un autre ordinateur le leur demande. Cette stratégie permet à l'ordinateur sur lequel elle est active de répondre aux demandes de communications sécurisées. Elle contient la règle de réponse par défaut, qui crée des filtres IPSec dynamiques pour le trafic entrant et sortant d'après le trafic de protocole et de port demandé pour la communication à sécuriser.</p>
+
+<p>Cette stratégie présente les paramètres suivants&nbsp;:</p>
+
+<ul>
+
+<li>
+Première règle (règle de réponse par défaut)
+</li>
+<ul>
+<li>
+Liste de filtres IP&nbsp;: &lt;Dynamique&gt;
+</li>
+<li>
+Action de filtrage&nbsp;: Réponse par défaut
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+</ul>
+
+<li>
+<b>Serveur (demandez la sécurité)</b>
+</li>
+
+<p>Cet exemple de stratégie est destiné aux ordinateurs qui doivent sécuriser les communications la plupart du temps, tout en autorisant la communication non sécurisée avec des ordinateurs n'utilisant pas IPSec. Il stipule que l'ordinateur accepte le trafic non sécurisé, mais essaie toujours de sécuriser les autres communications en exigeant la sécurité auprès de l'expéditeur d'origine. Cette stratégie permet à l'ensemble de la communication de ne pas être sécurisée si l'homologue n'utilise pas IPSec. Par exemple, le serveur peut établir avec des serveurs spécifiques une communication qui va être sécurisée, tout en autorisant les communications non sécurisées avec un ensemble hétérogène de clients (dont certains prennent en charge IPSec et d'autres pas).</p>
+
+<p>Pour tester cette stratégie, attribuez-la à un serveur et attribuez la stratégie <b>Client (en réponse seule)</b> à un client. Lorsque le client tente de communiquer avec le serveur, ce dernier demande la sécurisation de la communication. Essayez ensuite d'établir une communication avec le serveur à partir d'un ordinateur qui soit ne prend pas en charge IPSec, soit n'est doté d'aucune stratégie IPSec. Lorsque le client ne prenant pas en charge IPSec tente de communiquer avec le serveur, ce dernier demande la sécurisation de la communication. Toutefois, la négociation échoue et ce client se connecte au serveur en mode non sécurisé.</p>
+
+<p>Cette stratégie comprend une règle qui demande la sécurité pour tout le trafic IP, une autre qui autorise le trafic ICMP et la règle de réponse par défaut, qui répond aux demandes de sécurité émanant d'autres ordinateurs.</p>
+
+<p>Cette stratégie présente les paramètres suivants&nbsp;:</p>
+
+<ul>
+<li>
+Première règle
+</li>
+<ul>
+<li>
+Liste de filtres IP&nbsp;: Tout le trafic IP
+</li>
+<li>
+Action de filtrage&nbsp;: Demandez la sécurité (optionnel)
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+<li>
+Deuxième règle
+</li>
+
+<ul>
+<li>
+Liste de filtres IP&nbsp;: Tout le trafic ICMP
+</li>
+<li>
+Action de filtrage&nbsp;: Autoriser
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+<li>
+Troisième règle (règle de réponse par défaut)
+</li>
+<ul>
+<li>
+Liste de filtres IP&nbsp;: &lt;Dynamique&gt;
+</li>
+<li>
+Action de filtrage&nbsp;: Réponse par défaut
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+</ul>
+
+<li>
+<b>Sécuriser le serveur (nécessite la sécurité)</b>
+</li>
+
+<p>Cet exemple de stratégie est utilisé pour les ordinateurs d'un intranet qui nécessitent des communications sécurisées, comme c'est le cas des serveurs qui transmettent des données extrêmement sensibles. Les administrateurs peuvent s'en inspirer pour créer leur propre stratégie IPSec personnalisée, qui sera utilisée dans l'environnement de production. Les filtres de cette stratégie exigent que toutes les communications sortantes soient sécurisées, en permettant uniquement à la demande de communication entrante initiale de ne pas l'être. </p>
+
+<p>Pour tester cette stratégie, attribuez-la à un serveur et attribuez la stratégie <b>Client (en réponse seule)</b> à un client. Lorsque le client tente de communiquer avec le serveur, ce dernier demande la sécurisation de la communication. Essayez ensuite d'établir une communication avec le serveur à partir d'un ordinateur qui soit ne prend pas en charge IPSec, soit n'est doté d'aucune stratégie IPSec. Lorsque le client ne prenant pas en charge IPSec tente de communiquer avec le serveur, ce dernier demande la sécurisation de la communication. Toutefois, la négociation échoue et ce client ne se connecte pas au serveur.</p>
+
+<p>Cette stratégie comprend une règle qui exige la sécurité pour tout le trafic IP, une autre qui autorise le trafic ICMP et la règle de réponse par défaut, qui répond aux demandes de sécurité émanant d'autres ordinateurs.</p>
+
+<ul>
+<li>
+Première règle
+</li>
+<ul>
+<li>
+Liste de filtres IP&nbsp;: Tout le trafic IP
+</li>
+<li>
+Action de filtrage&nbsp;: Sécurité requise
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+<li>
+Deuxième règle
+</li>
+
+<ul>
+<li>
+Liste de filtres IP&nbsp;: Tout le trafic ICMP
+</li>
+<li>
+Action de filtrage&nbsp;: Autoriser
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+<li>
+Troisième règle (règle de réponse par défaut)
+</li>
+<ul>
+<li>
+Liste de filtres IP&nbsp;: &lt;Dynamique&gt;
+</li>
+<li>
+Action de filtrage&nbsp;: Réponse par défaut
+</li>
+<li>
+Authentification&nbsp;: Kerberos
+</li>
+<li>
+Paramètres du tunnel&nbsp;: Aucun
+</li>
+<li>
+Type de connexion&nbsp;: Tout
+</li>
+</ul>
+
+</ul>
+
+</ul>
+
+</body>
+</html>
+
+ 

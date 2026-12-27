@@ -1,0 +1,262 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Winnt32</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Winnt32</h1>
+
+
+
+<p>Effectue une installation ou une mise à niveau vers Windows&nbsp;XP. Vous pouvez exécuter la commande <b>winnt32</b> à partir de l'invite de commandes sur un ordinateur qui exécute Windows&nbsp;95, Windows&nbsp;98, Windows&nbsp;Millennium&nbsp;Edition, Windows&nbsp;NT, Windows&nbsp;2000 ou Windows&nbsp;XP.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>Si vous exécutez <b>winnt32</b> sur un ordinateur équipé d'un processeur Itanium, la commande peut être exécutée à partir d'une <a class="glossaire" role="button" tabindex="0" title="Dans les ordinateurs à processeur Itanium d&#x27;Intel, interface entre le microprogramme, le matériel et le système d&#x27;exploitation de l&#x27;ordinateur. L&#x27;interface EFI définit un nouveau style de partition appelé GPT (table de partition GUID). L&#x27;interface EFI remplit la même fonction pour les ordinateurs de type Itanium que le BIOS dans les ordinateurs x86. Toutefois, elle possède des capacités étendues offrent un moyen cohérent de démarrer n&#x27;importe quel système d&#x27;exploitation compatible et d&#x27;ajouter facilement des pilotes EFI pour de nouveaux périphériques amorçables sans nécessiter de mettre à jour le microprogramme de l&#x27;ordinateur.">Extensible Firmware Interface (EFI)</a> ou de Windows&nbsp;XP (mais non à partir d'un système d'exploitation antérieur). Par ailleurs, sur un ordinateur équipé d'un processeur Itanium, les commandes <b>/cmdcons</b> et <b>/syspart</b> et les options relatives aux mises à niveau ne sont pas disponibles.</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>winnt32</b> <wbr>[<b>/checkupgradeonly</b>] <wbr>[<b>/cmd:</b><i>LigneCommandes</i>] <wbr>[<b>/cmdcons</b>] <wbr>[<b>/copydir:</b>{<b>i386</b>|<b>ia64</b>}<b>\</b><i>NomDossier</i>] <wbr>[<b>/copysource:</b><i>NomDossier</i>] <wbr>[<b>/debug</b>[<i>Niveau</i>]<b>:</b>[<i>NomFichier</i>]] <wbr>[<b>/disabledynamicupdates</b>] <wbr>[<b>/dynamicupdatesshare:</b><i>NomChemin</i>] <wbr>[<b>/prepareinstallshare</b>] <wbr>[<b>/m:</b><i>NomDossier</i>] <wbr>[<b>/makelocalsource</b>] <wbr>[<b>/noreboot</b>] <wbr>[<b>/s:</b><i>CheminSource</i>] <wbr>[<b>/syspart:</b><i>LettreLecteur</i>] <wbr>[<b>/tempdrive:</b><i>LettreLecteur</i>] <wbr>[<b>/udf:</b><i>id</i> <wbr>[<b>,</b><i>FichierUDB</i>]] <wbr>[<b>/unattend</b>[<i>Nombre</i>]<b>:</b>[<i>FichierRéponse</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>/checkupgradeonly</b></dt>
+
+
+
+<dd>Contrôle votre ordinateur pour vérifier la compatibilité avec Windows&nbsp;XP en vue de sa mise à niveau.
+
+
+
+<p>Si vous utilisez cette option avec le paramètre <b>/unattend</b>, aucune entrée utilisateur n'est requise. Dans le cas contraire, les résultats sont affichés à l'écran et vous pouvez les enregistrer sous le nom de fichier que vous spécifiez. Le nom de fichier par défaut est Upgrade.txt dans le dossier <i>systemroot</i>.</p></dd>
+
+
+
+<dt><b>/cmd:</b><i>LigneCommandes</i></dt>
+
+
+
+<dd>Demande au programme d'installation d'exécuter une commande spécifique avant la phase finale de l'installation. Cette exécution doit avoir lieu après le redémarrage de l'ordinateur et une fois que le programme d'installation a collecté les informations de configuration nécessaires, mais avant la fin de l'installation.</dd>
+
+
+
+<dt><b>/cmdcons</b></dt>
+
+
+
+<dd>Installe la console de récupération comme option de démarrage sur un ordinateur équipé d'un processeur x86. La console de récupération est une interface de ligne de commandes à partir de laquelle vous pouvez effectuer des tâches telles que le démarrage et l'arrêt des services ou l'accès au disque local (y compris les disques formatés avec NTFS). Vous pouvez utiliser l'option <b>/cmdcons</b> uniquement une fois que l'installation normale est terminée.</dd>
+
+
+
+<dt><b>/copydir:</b>{<b>i386</b>|<b>ia64</b>}<b>\</b><i>NomDossier</i></dt>
+
+
+
+<dd>Crée un dossier supplémentaire à l'intérieur du dossier où les fichiers Windows&nbsp;XP sont installés. <i>NomDossier</i> désigne un dossier que vous avez créé en vue d'y placer les modifications relatives à votre site uniquement. Par exemple, pour les ordinateurs équipés d'un processeur x86, vous pouvez créer un dossier appelé Pilotes_privés dans le dossier source i386 de votre installation et y placer les fichiers des pilotes. Ensuite, vous pouvez taper <b>/copydir:i386\Pilotes_privés</b> pour que le programme d'installation copie ce dossier sur votre nouvel ordinateur et crée le chemin <i>RacineSystème</i>\Pilotes_privés. L'option <b>/copydir</b> permet de créer autant de dossiers supplémentaires que nécessaire.</dd>
+
+
+
+<dt><b>/copysource:</b><i>NomDossier</i></dt>
+
+
+
+<dd>Crée un dossier supplémentaire temporaire à l'intérieur du dossier où les fichiers Windows&nbsp;XP sont installés. <i>NomDossier</i> désigne un dossier que vous avez créé en vue d'y placer les modifications relatives à votre site uniquement. Par exemple, vous pouvez créer un dossier appelé Pilotes_privés dans le dossier source de votre installation et y placer les fichiers des pilotes. Ensuite, vous pouvez taper <b>/copydir:Pilotes_privés</b> pour que le programme d'installation copie ce dossier sur votre nouvel ordinateur, qu'il utilise les fichiers que ce dossier contient pendant l'installation, et crée le dossier Pilotes_privés dans le dossier <i>RacineSystème</i>\. L'option <b>/copysource</b> permet de créer autant de dossiers supplémentaires que nécessaire. Contrairement aux dossiers créés par la commande <b>/copydir</b>, les dossiers créés au moyen de la commande <b>/copysource</b> sont supprimés une fois l'installation terminée.</dd>
+
+
+
+<dt><b>/debug</b>[<i>Niveau</i>]<b>:</b>[<i>NomFichier</i>]</dt>
+
+
+
+<dd>Crée un journal de débogage au niveau spécifié, par exemple, <b>/debug4:Debug.log</b>. Le fichier du journal de débogage par défaut est C:\<i>RacineSystème</i>\Winnt32.log, et le niveau de débogage par défaut est fixé à&nbsp;2. Les niveaux de débogage sont les suivants&nbsp;: Le niveau&nbsp;0 est utilisé pour les erreurs graves, le niveau&nbsp;1 pour les erreurs, le niveau&nbsp;2 pour les avertissements, le niveau&nbsp;3 pour les informations et enfin, le niveau&nbsp;4 pour les informations détaillées relatives au débogage. Chaque niveau englobe les niveaux qui lui sont inférieurs.</dd>
+
+
+
+<dt><b>/dudisable</b></dt>
+
+
+
+<dd>Empêche l'exécution de la mise à jour dynamique. Sans la mise à jour dynamique, le programme d'installation n'est exécuté qu'à partir des fichiers d'installation d'origine. Cette option désactive la mise à jour dynamique même si vous utilisez un fichier de réponse et y spécifiez des options de mise à jour dynamique.</dd>
+
+
+
+<dt><b>/duprepare:</b><i>NomChemin</i></dt>
+
+
+
+<dd>Prépare un partage d'installation afin qu'il puisse être utilisé avec les fichiers de mise à jour dynamique téléchargés à partir du site Web Windows Update. Ce partage peut ensuite être utilisé pour installer Windows&nbsp;XP sur plusieurs clients.</dd>
+
+
+
+<dt><b>/dushare:</b><i>NomChemin</i></dt>
+
+
+
+<dd>Spécifie un partage sur lequel vous avez précédemment téléchargé des fichiers de mise à jour dynamique (fichiers mis à jour à utiliser avec le programme d'installation) à partir du site Web Windows Update, et sur lequel vous avez lancé <b>/duprepare:</b><i>nomchemin</i>. Lorsqu'elle est exécutée sur un client, spécifie que l'installation cliente utilisera les fichiers mis à jour sur le partage spécifié dans <i>NomChemin</i>.</dd>
+
+
+
+<dt><b>/m:</b><i>NomDossier</i></dt>
+
+
+
+<dd>Spécifie que le programme d'installation copie les fichiers de remplacement à partir d'un autre emplacement. Demande au programme d'installation de rechercher d'abord les fichiers dans l'autre emplacement et, si les fichiers s'y trouvent, de les utiliser à la place des fichiers de l'emplacement par défaut.</dd>
+
+
+
+<dt><b>/makelocalsource</b></dt>
+
+
+
+<dd>Demande au programme d'installation de copier tous les fichiers sources d'installation vers le disque dur local. Utilisez le paramètre <b>/makelocalsource</b> lors de l'installation à partir d'un CD-ROM pour que les fichiers d'installation soient accessibles si le CD-ROM n'est plus disponible à une phase ultérieure de l'installation.</dd>
+
+
+
+<dt><b>/noreboot</b></dt>
+
+
+
+<dd>Demande au programme d'installation de ne pas redémarrer l'ordinateur une fois les fichiers d'installation copiés afin de vous permettre d'exécuter une autre commande.</dd>
+
+
+
+<dt><b>/s:</b><i>CheminSource</i></dt>
+
+
+
+<dd>Spécifie l'emplacement source des fichiers Windows&nbsp;XP. Pour copier simultanément des fichiers provenant de plusieurs serveurs, tapez l'option <b>/s:</b><i>CheminSource</i> plusieurs fois (huit fois au maximum). Si vous tapez cette option plusieurs fois, le premier serveur spécifié doit être disponible car, si cela n'est pas le cas, l'installation échoue.</dd>
+
+
+
+<dt><b>/syspart:</b><i>LettreLecteur</i></dt>
+
+
+
+<dd>Sur un ordinateur équipé d'un processeur x86, spécifie que vous pouvez copier les fichiers de démarrage du programme d'installation sur un disque dur, marquer ce disque comme étant actif, puis installer ce disque sur un autre ordinateur. Lorsque vous démarrez cet ordinateur, il démarre automatiquement par la phase suivante de l'installation. Veillez à toujours associer le paramètre <b>/tempdrive</b> au paramètre <b>/syspart</b>. Vous pouvez exécuter la commande <b>Winnt32</b> avec l'option <b>/syspart</b> sur un ordinateur équipé d'un processeur&nbsp;x86 qui exécute Windows&nbsp;NT 4.0, Windows&nbsp;2000 ou Windows&nbsp;XP. L'ordinateur sur lequel vous exécutez cette commande ne doit pas fonctionner sous Windows&nbsp;95, Windows&nbsp;98 ou Windows&nbsp;Millennium&nbsp;Edition.</dd>
+
+
+
+<dt><b>/tempdrive:</b><i>LettreLecteur</i></dt>
+
+
+
+<dd>Indique au programme d'installation de placer les fichiers temporaires dans la partition spécifiée. S'il s'agit d'une nouvelle installation, Windows&nbsp;XP est également installé dans cette partition. S'il s'agit d'une mise à niveau, l'option <b>/tempdrive</b> affecte l'emplacement des fichiers temporaires uniquement&nbsp;; le système d'exploitation est lui mis à niveau dans la partition à partir de laquelle vous avez exécuté la commande <b>winnt32</b>.</dd>
+
+
+
+<dt><b>/udf:</b><i>id</i> [<b>,</b><i>FichierUDB</i>]</dt>
+
+
+
+<dd>Indique un identificateur (<i>id</i>) que le programme d'installation utilise pour spécifier la façon dont un fichier de base de données d'unicité (UDB, <i>Uniqueness Database</i>) modifie un fichier de réponse (consultez l'entrée <b>/unattend</b>). Le fichier UDB remplace les valeurs du fichier de réponse, et l'identificateur détermine quelles valeurs du fichier UDB sont utilisées. Par exemple, <b>/udf:RAS_user,Notre_société.udb</b> remplace des paramètres spécifiés pour l'identificateur RAS_user dans le fichier Notre_société.udb. Si aucun <i>FichierUDB</i> n'est spécifié, le programme d'installation invite l'utilisateur à insérer une disquette contenant le fichier $Unique$.udb.</dd>
+
+
+
+<dt><b>/unattend</b></dt>
+
+
+
+<dd>Met à niveau l'ancienne version de Windows&nbsp;98, Windows&nbsp;Millennium&nbsp;Edition, Windows&nbsp;NT 4.0 ou Windows&nbsp;2000 en mode sans assistance. Tous&nbsp;les paramètres utilisateur sont récupérés à partir de l'installation précédente et aucune intervention de l'utilisateur n'est donc requise pendant l'installation.</dd>
+
+
+
+<dt><b>/unattend</b>[<i>Nombre</i>]<b>:</b>[<i>FichierRéponse</i>]</dt>
+
+
+
+<dd>Exécute une nouvelle installation en mode sans assistance. Le fichier réponse spécifié fournit au programme d'installation les spécifications personnalisées. Le paramètre <i>Nombre</i> correspond au nombre de secondes qui s'écoulent entre le moment où le programme d'installation finit de copier les fichiers et le moment où il redémarre votre ordinateur. Vous pouvez utiliser le paramètre <i>Nombre</i> sur n'importe quel ordinateur fonctionnant sous Windows&nbsp;98, Windows&nbsp;Millennium&nbsp;Edition, Windows&nbsp;NT, Windows&nbsp;2000 ou Windows&nbsp;XP.
+
+
+
+<p>Si vous utilisez l'option de ligne de commandes <b>/unattend</b> pour automatiser l'installation, vous serez amené à confirmer que vous avez lu et accepté les termes du contrat de licence Microsoft de Windows&nbsp;XP. Avant d'utiliser cette option de ligne de commandes pour installer Windows&nbsp;XP pour une société autre que la vôtre, vous devez confirmer que l'utilisateur final (particulier ou entité unique) a reçu, lu et accepté les termes du contrat de licence Microsoft de Windows&nbsp;XP. Les OEM ne sont pas autorisés à spécifier cette clé sur les ordinateurs vendus aux utilisateurs finals.</p>
+
+</dd>
+
+</dl>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ntcmds_shelloverview.htm">Vue d&#x27;ensemble de l&#x27;interpréteur de commandes</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer un profil itinérant ou obligatoire</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="lsm_profile_roaming">Pour créer un profil itinérant ou obligatoire</a></p>
+
+
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion de l'ordinateur</a>.</li>
+
+<li>Dans l'arborescence de la console, cliquez sur <b>Utilisateurs</b>.
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch">Gestion de l'ordinateur</li>
+
+			<li class="branch">Outils système</li> 
+
+			<li class="branch">Utilisateurs et groupes locaux</li> 
+
+			<li class="branch">Utilisateurs</li> 
+
+		</ul>
+
+	</div>
+
+	</li>
+
+	
+
+<li>Cliquez avec le bouton droit sur le <a class="glossaire" role="button" tabindex="0" title="Enregistrement de toutes les informations définissant un utilisateur pour Windows. Parmi ces informations, citons le nom d&#x27;utilisateur et le mot de passe fourni par l&#x27;utilisateur pour se connecter au réseau, les groupes auxquels appartient l&#x27;utilisateur, et les droits et autorisations dont jouit l&#x27;utilisateur pour utiliser l&#x27;ordinateur et le réseau ou accéder à leurs ressources. Pour Windows XP Professionnel et les serveurs membres, les comptes d&#x27;utilisateurs sont gérés avec Utilisateurs et groupes locaux. Dans le cas des contrôleurs de domaine Windows Server, les comptes d&#x27;utilisateurs sont gérés par le composant Utilisateurs et ordinateurs Active Directory de Microsoft.">compte d'utilisateur</a> de votre choix, puis cliquez sur <b>Propriétés</b>.</li>
+
+
+
+<li>Sous l'onglet <b>Profil</b>, dans <b>Chemin du profil</b>, tapez le chemin du partage où le profil sera enregistré.</li>
+
+<p>Pour un chemin réseau, utilisez le format suivant&nbsp;:</p> <p>\\<i>NomServeur</i>\<i>NomDossierProfils</i>\<i>NomProfilUtilisateur</i></p>
+
+
+
+<p>Exemple&nbsp;:</p>
+
+<p>\\Puma\Profils\Employés</p>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+
+
+<li>Pour créer un <a class="glossaire" role="button" tabindex="0" title="Fichier qui contient des informations de configuration (comme les paramètres du Bureau, les connexions réseau permanentes et les paramètres des applications) pour un utilisateur spécifique. Les préférences de chaque utilisateur sont enregistrées dans un profil d&#x27;utilisateur que Windows utilise pour configurer le Bureau chaque fois qu&#x27;un utilisateur ouvre une session.">profil d'utilisateur</a> <a class="glossaire" role="button" tabindex="0" title="Profil d&#x27;utilisateur basé sur un serveur, qui est téléchargé sur l&#x27;ordinateur local lors d&#x27;une ouverture de session par un utilisateur et qui est mis à jour sur l&#x27;ordinateur local et sur le serveur lorsque l&#x27;utilisateur ferme la session. Les profils d&#x27;utilisateurs itinérants sont disponibles à partir du serveur lorsque vous ouvrez une session sur une station de travail ou un ordinateur serveur. À chaque ouverture de session, l&#x27;utilisateur a la possibilité d&#x27;utiliser le profil d&#x27;utilisateur local s&#x27;il est plus récent que la copie sur le serveur.">itinérant</a> ou <a class="glossaire" role="button" tabindex="0" title="Profil d&#x27;utilisateur qui n&#x27;est pas mis à jour au moment où l&#x27;utilisateur ferme une session. Il est téléchargé vers le Bureau de l&#x27;utilisateur chaque fois que celui-ci ouvre une session et est créé par un administrateur et assigné à un ou plusieurs utilisateurs en vue de créer des profils d&#x27;utilisateurs cohérents ou propres à une tâche déterminée. Seuls les membres du groupe Administrateurs peuvent modifier les profils.">obligatoire</a>, créez un partage sur le serveur approprié à l'aide des Dossiers partagés de la Gestion de l'ordinateur. Accordez ensuite le Contrôle total au groupe Tout le monde et tapez le chemin complet dans <b>Chemin du profil</b>, comme suit&nbsp;:</li>
+
+<p>\\Airedale\Profiles\Amyand</p>
+
+
+
+<li>Si les utilisateurs n'ouvrent pas de session sur des ordinateurs exécutant Windows&nbsp;NT 3.<i>x</i>, le chemin du profil d'utilisateur ne doit pas nécessairement contenir un nom de fichier. Si les utilisateurs sont susceptibles d'ouvrir des sessions à la fois sur des ordinateurs exécutant Windows&nbsp;NT&nbsp;3.<i>x</i> et sur des ordinateurs exécutant Windows&nbsp;NT&nbsp;4.0, Windows&nbsp;2000 ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, le chemin du profil d'utilisateur doit contenir un nom de fichier. Celui-ci peut correspondre à celui d'un profil d'utilisateur itinérant (extension&nbsp;.usr) ou d'un profil d'utilisateur obligatoire (extension&nbsp;.man). Par exemple,</li>
+
+<p>\\Airedale\Profils\Employés.man</p>
+
+
+
+<li>Si les utilisateurs se connectent uniquement à des ordinateurs exécutant Windows&nbsp;2000 ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, le chemin d'accès du profil d'utilisateur doit être un nom de dossier et ne doit pas inclure d'extension&nbsp;.usr ou&nbsp;.man. Si le dossier spécifié dans le chemin de profil d'utilisateur n'existe pas, il est créé automatiquement lors de la première ouverture de session de l'utilisateur.</li>
+
+
+
+<li>Pour assigner le même profil d'utilisateur itinérant préconfiguré à plusieurs comptes d'utilisateur, vous devez tout d'abord entrer le chemin du profil séparément pour chaque compte d'utilisateur spécifié à l'étape&nbsp;4. Ensuite, copiez un profil d'utilisateur préconfiguré à l'emplacement spécifié à l'étape&nbsp;4. <noloc><span class="smart" id="localsec_system1">XOX</span></noloc> Cliquez sur le profil à copier, puis cliquez sur <b>Copier vers</b>.</li>
+
+
+
+<li>Si vous gérez plusieurs comptes d'utilisateur, n'affectez pas un profil d'utilisateur itinérant préconfiguré à plusieurs comptes, sauf s'il s'agit d'un profil d'utilisateur obligatoire.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="lsm_profile_homedirectory.htm">Spécifier un répertoire de base pour un profil</a></li><li><a href="lsm_overview_01.htm">Vue d&#x27;ensemble des utilisateurs et groupes locaux</a></li><li><a href="lsm_create_new_user.htm">Créer un nouveau compte d&#x27;utilisateur</a></li><li><a href="../file_srv/file_srv_overview.htm">Vue d&#x27;ensemble de Dossiers partagés</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

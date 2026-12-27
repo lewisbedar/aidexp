@@ -1,0 +1,398 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Format</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Format</h1>
+
+
+
+<p>Formate le disque du volume spécifié afin qu'il puisse recevoir des fichiers <noloc>Windows</noloc>. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>format</b> <i>Volume</i> <wbr>[<b>/fs:</b><i>SystèmeFichiers</i>] <wbr>[<b>/v:</b><i>Étiquette</i>] <wbr>[<b>/q</b>] <wbr>[<b>/a:</b><i>TailleUnité</i>] <wbr>[<b>/c</b>] <wbr>[<b>/x</b>]</nobr></p>
+
+<p><nobr><b>format</b> <i>Volume</i> <wbr>[<b>/v:</b><i>Étiquette</i>] <wbr>[<b>/q</b>] <wbr>[<b>/f:</b><i>Taille</i>]</nobr></p>
+
+<p><nobr><b>format</b> <i>Volume</i> <wbr>[<b>/v:</b><i>Étiquette</i>] <wbr>[<b>/q</b>] <wbr>[<b>/t:</b><i>Pistes</i> <b>/n:</b><i>Secteurs</i>]</nobr></p>
+
+<p><nobr><b>format</b> <i>Volume</i> <wbr>[<b>/v:</b><i>Étiquette</i>] <wbr>[<b>/q</b>]</nobr></p>
+
+<p><nobr><b>format</b> <i>Volume</i> <wbr>[<b>/q</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>volume</i></dt>
+
+
+
+<dd>Spécifie le point de fixation, le nom de volume ou la lettre du lecteur à formater. Si vous n'utilisez aucune des options de ligne de commande suivantes, <b>format</b> détermine le format par défaut du disque d'après le type du volume. </dd>
+
+
+
+<dt><b>/fs:</b><i>système-fichier</i></dt>
+
+
+
+<dd>Spécifie le système de fichier à utiliser, à savoir <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>, <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a> ou <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. Les disquettes ne peuvent utiliser que le système FAT.</dd>
+
+	
+
+<dt><b>/v:</b><i>nom</i></dt>
+
+
+
+<dd>Représente le nom du volume. Si vous omettez l'option de ligne de commande <b>/v</b> ou si vous l'utilisez sans spécifier de nom de volume, <b>format</b> vous demande ce nom une fois le formatage achevé. Utilisez la syntaxe <b>/v:</b> pour éviter de devoir spécifier un nom de volume. Si vous formatez plusieurs disquettes au moyen d'une seule commande <b>format</b>, elles reçoivent toutes le même nom de volume. Pour plus d'informations sur les noms de volume de disque, cliquez sur <b>Dir</b>, <b>Label</b> et <b>Vol</b> dans la liste Voir aussi.</dd>
+
+
+
+<dt><b>/a:</b><i>TailleUnité</i></dt>
+
+
+
+<dd>Spécifie la taille de l'unité d'allocation à utiliser sur les volumes FAT, FAT32 ou NTFS. Si vous ne spécifiez pas <i>TailleUnité</i>, le choix est déterminé par la taille du volume. Le tableau suivant répertorie les valeurs valides de <i>TailleUnité</i>. 
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>512</b></td>
+
+<td>Crée 512 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>1024</b></td>
+
+<td>Crée 1024 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>2048</b></td>
+
+<td>Crée 2048 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>4096</b></td>
+
+<td>Crée 4096 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>8192</b></td>
+
+<td>Crée 8192 octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>16K</b></td>
+
+<td>Crée 16 kilo-octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>32K</b></td>
+
+<td>Crée 32 kilo-octets par cluster.</td>
+
+</tr>
+
+<tr>
+
+<td><b>64K</b></td>
+
+<td>Crée 64 kilo-octets par cluster.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	
+
+<dt><b>/q</b></dt>
+
+
+
+<dd>Effectue un formatage rapide. Supprime la table de fichiers et le répertoire racine d'un disque précédemment formaté, mais n'effectue pas de recherche secteur par secteur des zones défectueuses. N'utilisez l'option de ligne de commande <b>/q</b> que pour formater des volumes déjà formatés auparavant et en bon état.</dd>
+
+
+
+<dt><b>/f:</b><i>taille</i></dt>
+
+
+
+<dd>Indique la taille de la disquette à formater. Utilisez aussi souvent que possible cette option de ligne de commande à la place des options de ligne de commande <b>/t</b> et <b>/n</b>. <noloc>Windows</noloc> accepte les valeurs suivantes pour spécifier la taille&nbsp;:
+
+<p><b>1440 </b>ou<b> 1440k </b>ou<b> 1440kb </b>ou<b> 1.44 </b>ou<b> 1.44m </b>ou<b> 1.44mb </b><br> Disquette 3 pouces et demi, quadruple densité, double face de 1,44&nbsp;Mo</p></dd>
+
+
+
+<dt><b>/t:</b><i>pistes</i></dt>
+
+
+
+<dd>Spécifie le nombre de pistes du disque. Utilisez aussi souvent que possible l'option de ligne de commande <b>/f</b> en lieu et place de celle-ci. Si vous utilisez l'option de ligne de commande <b>/t</b>, vous devez également utiliser l'option de ligne de commande <b>/n</b>. L'emploi de ces deux options de ligne de commande constitue une autre méthode de spécification de la taille du disque à formater. Vous ne pouvez pas utiliser l'option de ligne de commande <b>/f</b> avec l'option de ligne de commande <b>/t</b>.</dd>
+
+
+
+<dt><b>/n:</b><i>secteurs</i></dt>
+
+
+
+<dd>Spécifie le nombre de secteurs par piste. Utilisez aussi souvent que possible l'option de ligne de commande <b>/f</b> en lieu et place de celle-ci. Si vous utilisez l'option de ligne de commande <b>/n</b>, vous devez également utiliser l'option de ligne de commande <b>/t</b>. L'emploi de ces deux options de ligne de commande constitue une autre méthode de spécification de la taille du disque à formater. Vous ne pouvez pas utiliser l'option de ligne de commande <b>/f</b> avec l'option de ligne de commande <b>/n</b>.</dd>
+
+	
+
+<dt><b>/c</b></dt>
+
+
+
+<dd>NTFS seulement. Les fichiers créés sur le nouveau volume seront compressés par défaut.</dd>
+
+
+
+<dt><b>/x</b></dt>
+
+
+
+<dd>Commande la décompression éventuelle du volume avant son formatage. Tous les descripteurs ouverts du volume ne seront plus valides.</dd>
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation de <b>format</b> à l'aide de la console de récupération
+
+<p>La commande <b>format</b>, ainsi que différents paramètres, sont accessibles via la console de récupération.</p></li>
+
+<li>Privilèges d'administration
+
+<p>Pour formater un disque dur, vous devez être membre du groupe Administrateurs.</p></li>
+
+<li>Utilisation de <b>format</b>
+
+<p>La commande <b>format</b> crée un répertoire racine et un système de fichiers pour le disque. Elle peut aussi vérifier si le disque comporte des zones défectueuses et supprimer toutes les données du disque. Pour pouvoir utiliser un nouveau disque, vous devez d'abord formater celui-ci au moyen de cette commande.</p></li>
+
+<li>Frappe d'un nom de volume
+
+<p>Après avoir formaté une disquette, la commande <b>format</b> affiche le message suivant&nbsp;: </p>
+
+<p><code>Nom de volume (11 caractères, ENTRÉE pour ne rien mettre) ? </code></p>
+
+<p>Le nom du volume peut avoir un maximum de 11 caractères (espaces compris). Si vous ne souhaitez pas assigner de nom de volume à votre disquette, appuyez simplement sur ENTRÉE. Pour plus d'informations sur les noms de volume, cliquez sur <b>label</b> dans la liste Voir aussi.</p></li>
+
+<li>Formatage d'un disque dur
+
+<p>Lorsque vous utilisez la commande <b>format</b> pour un disque dur, celle-ci affiche un message sous la forme suivante avant de tenter l'opération&nbsp;:</p>
+
+<p><code>AVERTISSEMENT, TOUTES LES DONNEES SUR LE DISQUE DUR <br> x: SERONT PERDUES! <br> Lancer le formatage (O/N)&nbsp;?_ </code></p>
+
+<p>Pour formater le disque dur, appuyez sur O&nbsp;; si vous ne voulez pas formater ce disque, appuyez sur N. Pour formater un disque dur, vous devez disposer de droits d'administrateur.</p></li>
+
+<li>Taille unitaire
+
+<p>Les systèmes de fichiers FAT limitent le nombre de clusters à 65&nbsp;526 maximum tandis que les systèmes de fichiers FAT32 autorisent entre 65&nbsp;527 et 4177917 clusters.</p>
+
+<p>La compression NTFS n'est pas prise en charge pour l'assignation de tailles unitaires supérieures à 4&nbsp;096.</p></li>
+
+<li>Messages de la commande <b>Format</b>
+
+<p>Une fois le formatage achevé, <b>format</b> affiche des messages indiquant l'espace disque total, les espaces signalés comme étant défectueux et l'espace disponible pour les fichiers.</p></li>
+
+<li>Formatage rapide
+
+<p>Pour accélérer le formatage, vous pouvez vous servir de l'option de ligne de commande <b>/q</b>. Cependant, n'utilisez cette option de ligne de commande que s'il n'y a pas de secteurs défectueux sur le disque dur.</p></li>
+
+<li>Emploi de format avec un lecteur réassigné ou un lecteur réseau
+
+<p>N'utilisez pas la commande <b>format</b> sur un lecteur préparé au moyen de la commande <b>subst</b>. Il est en outre impossible de formater des disques sur un réseau.</p></li>
+
+<li>Codes de sortie de la commande <b>Format</b>
+
+<p>Le tableau suivant affiche la liste de chacun des codes de sortie, accompagné d'une description sommaire. </p>
+
+<table>
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0 </td>
+
+<td>Le formatage a réussi. </td>
+
+</tr>
+
+<tr>
+
+<td>1 </td>
+
+<td>Des paramètres incorrects ont été fournis. </td>
+
+</tr>
+
+<tr>
+
+<td>4 </td>
+
+<td>Une erreur irrécupérable (toute erreur autre que 0, 1 ou 5) s'est produite. </td>
+
+</tr>
+
+<tr>
+
+<td>5 </td>
+
+<td>En réponse à l'invite &ldquo;&nbsp;Lancer le formatage (O/N)&nbsp;?&nbsp;&rdquo;, l'utilisateur a appuyé sur N pour arrêter le processus. </td>
+
+</tr>
+
+</table>
+
+<p>Pour vérifier ces codes de sortie, vous pouvez utiliser la condition <b>errorlevel</b> avec la commande batch <b>if</b>.</p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour formater une nouvelle disquette placée dans le lecteur&nbsp;A selon la taille par défaut, tapez&nbsp;:</p>
+
+<p><b>format a:</b></p>
+
+<p>Pour procéder au formatage rapide d'une disquette précédemment formatée placée dans le lecteur&nbsp;A, tapez&nbsp;:</p>
+
+<p><b>format a: /q </b></p>
+
+<p>Pour formater une disquette placée dans le lecteur&nbsp;A et lui donner le nom de volume &ldquo;Données&rdquo;, tapez&nbsp;:</p>
+
+<p><b>format a: /v:DONNEES </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds_shelloverview.htm">Vue d&#x27;ensemble de l&#x27;interpréteur de commandes</a></li><li><a href="dir.htm">Dir</a></li><li><a href="if.htm">If</a></li><li><a href="label.htm">Étiquetez-les</a></li><li><a href="vol.htm">Vol</a></li><li><a href="subst.htm">Subst</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

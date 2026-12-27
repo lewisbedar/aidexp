@@ -1,0 +1,297 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Redirection de dossiers</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_52297697"></a>Redirection de dossiers</h1>
+
+<p>
+Vous pouvez utiliser l'extension Redirection de dossiers vers la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> pour rediriger certains dossiers spéciaux vers des emplacements réseau. Les dossiers spéciaux, tels que Mes documents et Mes images, se trouvent sous Documents and Settings.
+</p>
+
+<p>Redirection de dossiers se trouve sous Configuration utilisateur dans l'arborescence de la console Stratégie de groupe.</p>
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Stratégie <i>nom de la stratégie</i>&nbsp;:</li>
+
+			<li class="branch">Configuration utilisateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Redirection de dossiers</li>
+	
+		</ul>
+	</div>
+
+<h2>	Options de Redirection de dossiers</h2>
+	
+<p>Il existe plusieurs options élémentaires pour Redirection de dossiers, comme décrit dans les paragraphes suivants. À chaque option élémentaire correspond une version avancée de cette option. Cette version garantit un contrôle plus strict puisqu'il permet de rediriger des éléments selon l'appartenance au groupe de sécurité.</p>
+
+<h3>Créer un dossier pour chaque utilisateur dans le chemin d'accès racine</h3>
+<p>Plutôt que de taper un chemin d'accès UNC, tel que \\serveur\partage\<nobr>%nom_utilisateur%</nobr>\MyDocuments, un administrateur peut taper uniquement le chemin d'accès au partage, par exemple \\serveur\partage, et Redirection de dossiers ajoute automatiquement le <a class="glossaire" role="button" tabindex="0" title="Nom unique identifiant un compte d&#x27;utilisateur pour Windows. Le nom d&#x27;utilisateur d&#x27;un compte doit être unique parmi les autres noms de groupe et noms d&#x27;utilisateur au sein de son propre domaine ou groupe de travail.">nom d'utilisateur</a> et le nom de dossier lorsque la stratégie est appliquée. Avec Redirection de dossiers, les administrateurs n'ont pas besoin d'être familiers avec les variables d'environnement et les erreurs et les fautes d'orthographe sont limitées.</p> 
+<p>Pour plus d'informations, consultez <a id="specloc" href="gpx_redirectroot.htm">Pour rediriger des dossiers spéciaux vers le répertoire racine</a> et <a id="specloc" href="gpx_redirectrootadv.htm">Pour rediriger des dossiers spéciaux vers le répertoire racine selon l'appartenance au groupe de sécurité</a>.</p>
+
+<h3>Rediriger vers le répertoire de base (Mes documents uniquement)</h3>
+<p>Avec cette option les administrateurs peuvent rediriger le dossier Mes documents d'un utilisateur vers le répertoire de base de l'utilisateur. Cette option s'adresse uniquement aux organisations qui ont déjà déployé des répertoires de base et souhaitent conserver la compatibilité avec l'environnement de répertoire de base existant. Utilisez cette option uniquement si vous avez déjà déployé des répertoires de base dans votre organisation. </p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="gpx_redirecthome.htm">Pour rediriger Mes documents vers le répertoire de base</a> et <a id="specloc" href="gpx_redirecthomeadv.htm">Pour rediriger Mes documents vers le répertoire de base selon l'appartenance au groupe de sécurité</a>.</p>
+
+<h3>Rediriger vers un chemin spécifique</h3>
+<p>Avec cette option, les administrateurs peuvent rediriger les dossiers des utilisateurs vers un autre lecteur local ou une autre partition ou bien ils peuvent entrer des configurations inhabituelles qui ne sont pas prévues par la nouvelle interface utilisateur de Redirection de dossiers. Cela fonctionne exactement de la même manière que l'interface utilisateur de la Redirection de dossiers Windows&nbsp;2000. </p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="gpx_redirectspecific.htm">Pour rediriger des dossiers spéciaux vers un chemin d'accès spécifique</a> et <a id="specloc" href="gpx_redirectspecificadv.htm">Pour rediriger des dossiers spéciaux vers un chemin d'accès spécifique selon l'appartenance au groupe de sécurité</a>.</p>
+
+<h3>Rediriger vers le profil utilisateur local</h3>
+<p>Avec cette option les administrateurs peuvent rediriger de nouveau le dossier vers l'emplacement par défaut dans le profil utilisateur local, par exemple&nbsp;: <nobr>%profilutilisateur%</nobr>\&lt;Nom dossier&gt;. </p>
+<p>Pour plus d'informations, consultez <a id="specloc" href="gpx_redirectlocalprofile.htm">Pour rediriger des dossiers spéciaux vers l'emplacement du profil local</a> et <a id="specloc" href="gpx_redirectlocalprofileadv.htm">Pour rediriger des dossiers spéciaux vers l'emplacement du profil local selon l'appartenance au groupe de sécurité</a>.</p>
+
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+      Dans la boîte de dialogue de propriétés pour un dossier spécial, la modification du paramètre <b>Non configuré</b> n'entraîne pas la redirection du dossier spécial vers son emplacement par défaut. <b>Non configuré</b> conserve le dossier redirigé à son emplacement. Si vous souhaitez rediriger le dossier spécial vers son emplacement d'origine, l'emplacement du profil utilisateur par défaut, utilisez l'une des procédures ci-dessous.
+	</li>
+</ul>
+
+<p>Pour plus d'informations sur l'utilisation de Redirection de dossiers, consultez la section Redirection de dossiers dans les <a id="specloc" href="sag_sp_bestprac.htm">Méthodes conseillées</a>.</p>
+
+<p>Windows autorise la redirection des dossiers comme indiqué dans le tableau suivant.</p>
+
+<table>
+<tr>
+<th>Dossier spécial</th>
+
+<th>Remarques</th>
+</tr>
+<tr>
+<td>Données d'application</td>
+
+<td>Un paramètre Stratégie de groupe permet de contrôler le comportement des données d'application lorsque la mise en cache est activée côté client. Dans l'arborescence de la console Stratégie de groupe, regardez sous Configuration\Modèles d'administration\Réseau\Fichiers hors connexion.</td>
+</tr>
+<tr>
+<td>Bureau</td>
+
+<td>Vous pouvez rediriger le Bureau séparément de tous les autres dossiers spéciaux. </td>
+</tr>
+<tr>
+<td>Mes documents</td>
+
+<td> Consultez <a id="specLoc" href="#adv_redir_my_doc">Avantages à rediriger Mes documents</a> pour plus d'informations.</td>
+</tr>
+<tr>
+<td>Mes&nbsp;documents\<br>Mes&nbsp;images</td>
+
+<td>Le dossier Mes images peut être redirigé séparément du dossier Mes documents ou demeurer un sous-dossier du dossier Mes documents lorsque ce dernier est redirigé, comme c'est le cas par défaut. Le comportement par défaut est recommandé, à moins que vous ayez une raison particulière de séparer Mes images de Mes documents (l'évolutivité du partage de fichier, par exemple). Si vous séparez ces deux dossiers, un raccourci remplace le dossier Mes images dans Mes documents.</td>
+</tr>
+<tr>
+<td>Menu Démarrer</td>
+<td>Lorsque le menu Démarrer est redirigé, ses sous-dossiers le suivent toujours.</td>
+</tr>
+
+</table>
+
+<h2><a name="adv_redir_my_doc">Avantages à rediriger Mes documents</a></h2>
+<p>Certains des avantages suivants sont valables quel que soit le dossier redirigé, mais le sont particulièrement dans le cas du dossier Mes documents, qui tend à prendre beaucoup de volume avec le temps.</p>
+<ul>
+<li>Dans le cas où un <a class="glossaire" role="button" tabindex="0" title="Profil d&#x27;utilisateur basé sur un serveur, qui est téléchargé sur l&#x27;ordinateur local lors d&#x27;une ouverture de session par un utilisateur et qui est mis à jour sur l&#x27;ordinateur local et sur le serveur lorsque l&#x27;utilisateur ferme la session. Les profils d&#x27;utilisateurs itinérants sont disponibles à partir du serveur lorsque vous ouvrez une session sur une station de travail ou un ordinateur serveur. À chaque ouverture de session, l&#x27;utilisateur a la possibilité d&#x27;utiliser le profil d&#x27;utilisateur local s&#x27;il est plus récent que la copie sur le serveur.">profil utilisateur itinérant</a> est utilisé, seul le chemin réseau vers le dossier Mes documents fait partie de ce profil (le dossier Mes documents n'en fait pas partie). Par conséquent, il devient inutile de faire des copies entre l'ordinateur client et le serveur chaque fois que l'utilisateur ouvre ou ferme une session&nbsp;; les ouvertures et fermetures de session peuvent s'avérer bien plus rapides qu'elles ne l'étaient sous Windows&nbsp;NT&nbsp;4.0.</li>
+
+<li>Quel que soit le ou les ordinateurs du réseau sur lesquels il ouvre une session, l'utilisateur a toujours accès à ses documents.</li>
+
+<li>La technologie Fichiers hors connexion permet à un utilisateur d'accéder au dossier Mes documents même s'il n'est pas connecté au réseau. Ceci s'avère particulièrement utile pour les utilisateurs d'ordinateurs portables. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour rendre un fichier ou un dossier disponible hors connexion</a>.</li>
+
+<li>Les données stockées sur un serveur réseau partagé peuvent être sauvegardées comme tâche de routine d'administration du système. Ceci est plus sûr puisqu'aucune intervention de l'utilisateur n'est requise.</li>
+<li>L'administrateur système peut utiliser Stratégie de groupe pour définir des quotas de disque et limiter ainsi l'espace occupé par les dossiers spéciaux des utilisateurs.</li>
+<li>Les données spécifiques à un utilisateur peuvent être redirigées à partir du disque dur contenant les fichiers du système d'exploitation vers un autre disque dur de l'ordinateur local de l'utilisateur. Les données de l'utilisateur sont ainsi plus en sécurité s'il faut réinstaller le système d'exploitation.</li>
+</ul>
+<p>Pour plus d'informations, consultez la section Redirection de dossiers dans <a id="specLoc" href="sag_sp_bestprac.htm#folder_bestprac">Méthodes conseillées</a>.</p>
+
+
+<h2>Accorder des droits exclusifs à des dossiers spéciaux</h2>
+<p>Dans la boîte de dialogue Propriétés de chaque dossier, l'onglet <b>Paramètres</b> présente une case à cocher intitulée <b>Accorder à l'utilisateur les droits exclusifs sur Mes documents</b>. Lorsque vous activez cette case à cocher, l'utilisateur et le système local ont un contrôle total sur le dossier&nbsp;; aucune autre personne, pas même l'administrateur, ne dispose de droits sur ce dossier. Lorsque vous la désactivez, aucune modification n'est apportée aux autorisations du dossier. Toute autorisation en vigueur, quelle qu'elle soit, demeure en application.</p>
+
+
+<h2><a name="remove_policy">Critères de suppression de stratégie à considérer dans le cadre de la redirection de dossiers</a></h2>
+
+<p>Le tableau suivant récapitule les incidences sur des dossiers redirigés et leur contenu lorsque l'<a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> ne s'applique plus.</p>
+
+<table>
+<tr>
+<th>Paramètre <b>Déplacer le contenu du dossier spécial vers le nouvel emplacement</b></th>
+<th>Option <b>Suppression de stratégie</b></th>
+<th>Résultats lorsque la stratégie est supprimée</th>
+</tr>
+
+<tr>
+<td><b>Activé</b></td>
+<td><b>Rediriger le dossier vers l'emplacement initial du profil utilisateur lorsque la stratégie est supprimée</b></td>
+<td><ul><li>Le dossier spécial revient à l'emplacement du profil utilisateur.</li><li>Le contenu est copié et non déplacé vers cet emplacement.</li><li>Il n'est pas supprimé de l'emplacement redirigé.</li><li>L'utilisateur a toujours accès au contenu, mais uniquement sur l'ordinateur local.</li></ul></td>
+</tr>
+
+<tr>
+<td><b>Désactivé</b></td>
+<td><b>Rediriger le dossier vers l'emplacement initial du profil utilisateur lorsque la stratégie est supprimée</b></td>
+<td><ul><li>Le dossier spécial revient à l'emplacement du profil utilisateur.</li><li>Le contenu n'est ni copié ni déplacé vers cet emplacement.</li>
+
+<p class="caution">Attention</p>
+<li>L'utilisateur ne peut plus voir le contenu d'un dossier qui n'a pas été copié à l'emplacement du profil utilisateur.</li></ul></td>
+</tr>
+
+<tr>
+<td><b>Activé</b> ou <b>Désactivé</b></td>
+<td><b>Conserver le dossier dans le nouvel emplacement lorsque la stratégie est supprimée</b></td>
+<td><ul><li>Le dossier spécial reste à son emplacement redirigé.</li><li>Le contenu reste à l'emplacement redirigé.</li><li>L'utilisateur continue à avoir accès au contenu du dossier redirigé.</li></ul></td>
+</tr>
+</table>
+
+
+<h2>Redirection de dossiers et fichiers hors connexion</h2>
+
+<p>La technologie des fichiers hors connexion s'applique à tout lecteur monté ou mappé contenant des documents ou des données qu'un utilisateur peut utiliser hors connexion s'il le souhaite. Les fichiers hors connexion ne dépendent pas de la Redirection de dossiers.  Ils sont définis et configurés séparément sur des partages réseau à partir du composant logiciel enfichable Redirection de dossiers et permettent à un utilisateur de réaliser des tâches utiles même s'il n'est pas connecté au réseau (par exemple, sur un ordinateur portable ou en cas de panne de routeur).</p>
+
+<p>Si vous utilisez des dossiers redirigés, quels qu'ils soient, il est recommandé de créer des fichiers hors connexion selon les procédures décrites dans le tableau ci-dessous.</p>
+
+<table>
+<tr>
+	<th>Dossier spécial</th>
+	<th>Configuration de fichiers hors connexion</th>
+</tr>
+<tr>
+	<td>Mes documents</td>
+	<td>Mise en cache automatique des documents (ou manuelle si vous souhaitez que les utilisateurs mettent manuellement à disposition les fichiers et les dossiers pour une utilisation hors connexion)
+</td>
+</tr>
+
+<tr>
+	<td>Mes images</td>
+	<td>Mise en cache automatique des documents (ou manuelle si vous souhaitez que les utilisateurs mettent manuellement à disposition les fichiers et les dossiers pour une utilisation hors connexion)
+</td>
+</tr>
+
+
+
+<tr>
+	<td>Données d'application</td>
+	<td>Mise en cache automatique des programmes
+</td>
+</tr>
+<tr>
+	<td>Bureau</td>
+	<td>Mise en cache automatique des programmes si le Bureau est en mode Lecture seule
+</td>
+</tr>
+<tr>
+	<td>Menu Démarrer</td>
+	<td>Mise en cache automatique des programmes
+</td>
+</tr>
+</table>
+
+<h2>Autorisations Redirection de dossiers</h2>
+
+<p>Option avancée. Si vous laissez la Redirection de dossiers créer des dossiers à votre place (procédure recommandée), les autorisations appropriées sont définies automatiquement. En règle générale, aucune connaissance préalable de ces autorisations n'est nécessaire mais elle peut s'avérer utile et présenter un intérêt certain dans les deux cas suivants :
+
+<ul>
+<li>Même si cela n'est pas recommandé, les administrateurs créent parfois les dossiers redirigés avant qu'ils ne soient créés par la Redirection de dossiers. Le tableau ci-dessous présente les autorisations à définir pour la Redirection de dossiers.</li>
+<li>La redirection du dossier Mes documents vers le répertoire de base garantit une sécurité plus souple que la procédure standard de redirection de dossiers. Le tableau ci-après montre également quelle sécurité s'applique dans le cadre standard.</li>
+</ul>
+</p>
+<h3></h3>
+<table>
+<tr>
+    <th colspan="3">Autorisations NTFS requises pour le dossier racine</th>
+</tr>
+<tr>
+<th>Compte d'utilisateur</th>
+<th>Valeurs par défaut de Redirection de dossiers</th>
+<th>Autorisations minimales requises</th>
+</tr>
+
+
+<tr>
+<td>Propriétaire créateur</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers </td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+</tr>
+<tr>
+<td>Administrateur local</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+</tr>
+<tr>
+<td>Tout le monde</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+<td>Liste du dossier/lecture de données, Création de dossier/écriture de données, Création de dossier/ajout de données&nbsp;: Ce dossier seulement</td>
+</tr>
+<tr>
+<td>Système local</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+<td>Contrôle total, ce dossier, sous-dossiers et fichiers</td>
+</tr>
+<tr>
+    <th colspan="3">Autorisations de partage (SMB) requises pour le dossier racine</th>
+</tr>
+<tr>
+<th>Compte d'utilisateur</th>
+<th>Valeurs par défaut Redirection de dossiers</th>
+<th>Autorisations minimales requises</th>
+</tr>
+
+<tr>
+<td>Tout le monde</td>
+<td>Contrôle total </td>
+<td>Tout le monde&nbsp;: Aucune autorisation. Utilisez un groupe de sécurité qui correspond aux utilisateurs qui ont besoin de placer des données sur le partage.</td>
+</tr>
+<tr>
+    <th colspan="3">Autorisations NTFS requises pour le dossier redirigé de chaque utilisateur</th>
+</tr>
+
+<tr>
+<th>Compte d'utilisateur</th>
+<th>Valeurs par défaut de Redirection de dossiers</th>
+<th>Autorisations minimales requises</th>
+</tr>
+
+<tr>
+<td>%username%</td>
+<td>Contrôle total, propriétaire du dossier</td>
+<td>Contrôle total, propriétaire du dossier</td>
+</tr>
+<tr>
+<td>Système local</td>
+<td>Contrôle total</td>
+<td>Contrôle total</td>
+</tr>
+<tr>
+<td>Tout le monde</td>
+<td>Parcours du dossier, Attributs de lecture, Lire les attributs étendus et Autorisations de lecture</td>
+<td>Tout le monde&nbsp;: Aucune autorisation</td>
+</tr>
+
+</table>
+
+<p>Pour plus d'informations, consultez <a id="specloc" href="gpe_resources.htm">Ressources</a>.</p> 
+
+</body>
+
+</html>
+
+
+

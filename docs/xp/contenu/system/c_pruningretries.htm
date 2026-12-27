@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Tentative de nettoyage d'Active Directory</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Tentative de nettoyage d'Active Directory</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Imprimantes\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie combien de fois le service de nettoyage sur un contrôleur de domaine répète sa tentative d'entrée en contact avec un ordinateur avant de nettoyer ses imprimantes.</p><p>Le service de nettoyage contacte périodiquement les ordinateurs qui ont publié des imprimantes pour vérifier que ces imprimantes sont toujours disponibles pour l'utilisation. Si un ordinateur ne répond pas au message de contact, le message est répété le nombre de fois spécifié. Si l'ordinateur persiste à ne pas répondre, le service de nettoyage nettoie (supprime d'Active Directory) les objets Imprimantes que l'ordinateur a publiés.</p><p>Par défaut, le service de nettoyage contacte les ordinateurs toutes les huit heures et permet deux tentatives de contact répétées avant de supprimer les imprimantes d'Active Directory. Vous pouvez utiliser ce paramètre pour modifier le nombre de tentatives.</p><p>Si vous activez ce paramètre, vous pouvez modifier l'intervalle entre les tentatives.</p><p>Si vous ne configurez pas ou si vous désactivez ce paramètre, les valeurs par défaut sont utilisées.</p><p>Remarque : ce paramètre n'est utilisé que sur les contrôleurs de domaine.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

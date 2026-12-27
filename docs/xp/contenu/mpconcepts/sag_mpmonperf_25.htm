@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Analyse des programmes hérités</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_kgyg"></a>Analyse des programmes hérités</h1>
+
+<p>
+
+Cette rubrique décrit comment analyser un programme&nbsp;16 bits basé sous Windows ou sous <nobr>MS-DOS</nobr>.</p>
+
+
+
+<p>Dans <noloc>Windows&nbsp;XP</noloc>, les programmes Windows 16 bits s'exécutent en tant que threads séparées dans un processus multithread appelé NTVDM (Windows Virtual DOS Machine). Le processus NTVDM simule un environnement Windows&nbsp;16 bits. Un programme basé sous <nobr>MS-DOS</nobr> s'exécute selon son propre processus  NTVDM.</p>
+
+
+
+<p>Vous pouvez analyser un programme&nbsp;16 bits ou un programme basé sous <nobr>MS-DOS</nobr> s'exécutant sur votre ordinateur à l'aide du Moniteur système, en analysant l'instance <b>ntvdm</b> de l'objet de performance Processus. Notez que les programmes&nbsp;16 bits s'exécutant dans un processus NTVDM ne s'affichent que s'ils sont démarrés dans un espace de mémoire séparé.</p>
+
+<p>
+
+Si vos programmes 16 bits ne fonctionnent pas correctement sous <noloc>Windows&nbsp;XP</noloc>, vous pouvez accéder  à certaines de leurs propriétés en cliquant avec le bouton droit sur le nom du programme dans l'Explorateur Windows, puis en configurant les propriétés de la façon suivante :</p>
+
+<ul>
+
+<li>Si le programme se trouve dans une fenêtre et que les performances d'affichage sont faibles, sous l'onglet <b>Écran</b>, cliquez sur <b>Plein écran</b>.</li>
+
+
+
+<li>Si le programme se trouve dans une fenêtre et qu'il semble s'arrêter régulièrement, cliquez sur l'onglet <b>Divers</b> et placez le curseur <b>Sensibilité à l'inactivité</b> sur <b>Bas</b>.</li></ul>
+
+
+
+<p>
+
+Vous avez la possibilité de désactiver l'émulation matérielle d'une horloge compatible pour le programme si les performances ne sont pas améliorées par la modification des paramètres décrits précédemment. Pour ce faire, cliquez avec le bouton droit sur <b>_Default.pif</b> ou sur le nom du programme, pointez sur <b>Programme</b> et cliquez sur <b>Windows&nbsp;NT</b>. Dans la boîte de dialogue qui s'affiche, désactivez la case à cocher <b>Émulation matérielle d'une horloge compatible</b>. Cette modification entraîne généralement une baisse des performances et ne doit être apportée que si les autres actions ont échouées.</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

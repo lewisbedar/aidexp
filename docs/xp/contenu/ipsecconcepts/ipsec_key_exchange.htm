@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Configurer l'échange de clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_key_exchange">Pour configurer l'échange de clés</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier.</li>
+<li>Cliquez sur l'onglet <b>Général</b>, puis sur <b>Avancé</b>.</li>
+
+<li>Pour forcer une nouvelle authentification et la négociation d'un nouveau support de gestion des clés principales chaque fois qu'une nouvelle session est requise, cliquez sur <b>Clé principale PFS (Perfect Forward Secrecy)</b>.</li>
+
+<li>Si vous avez besoin d'un paramètre différent, entrez une valeur dans la zone <b>Authentifier et générer une nouvelle clé tous les (minutes)</b>, ce qui déclenchera une nouvelle authentification et la génération d'une nouvelle clé principale selon cet intervalle.</li>
+
+<li>Si vous avez besoin d'un paramètre différent, entrez une valeur dans la zone <b>Authentifier et générer une nouvelle clé tous les (sessions)</b> afin de définir le nombre maximal de réutilisations d'une clé principale ou de son support de gestion de clés de base pour générer la clé de session. Une fois cette limite atteinte, une nouvelle authentification et la génération d'une nouvelle clé principale seront forcées. Si vous avez activé la case à cocher <b>Clé principale PFS (Perfect Forward Secrecy)</b>, le nombre de sessions est paramétré sur&nbsp;1 et ne peut pas être configuré.</li>
+
+<li>Si vous avez des exigences particulières en matière de méthodes de sécurité de l'échange de clés principales, cliquez sur <b>Méthodes</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+<li>Certaines parties de services associés à IPSec sont le fruit d'une collaboration entre Microsoft et Cisco Systems, Inc.</li>
+<li>Utilisez <b>Clé principale PFS (Perfect Forward Secrecy)</b> lorsque l'interopérabilité le requiert. Cette case à cocher est désactivée par défaut, ce qui devrait convenir à la plupart des environnements et assurer l'interopérabilité avec la plupart des autres produits.</li>
+<li>Si la durée maximale de session est égale à zéro&nbsp;(0), les changements de clé seront déterminés uniquement par le paramètre de l'heure.</li>
+<li>L'activation de la clé principale PFS (Perfect Forward Secrecy) peut nuire aux performances, dans la mesure où chaque mode rapide nécessite une nouvelle négociation de mode principal.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_key_exchange_sm.htm">Créer des méthodes de sécurité pour l&#x27;échange de clés</a></li><li><a href="sag_ipseckeyexchg.htm">Paramètres d&#x27;échange de clés</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>
+
+ 

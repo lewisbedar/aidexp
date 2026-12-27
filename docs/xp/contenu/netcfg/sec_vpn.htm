@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+<title>Authentification de la connexion VPN et cryptage des données</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="sec_vpn">Authentification de la connexion VPN et cryptage des données</a>
+</h1>
+
+<p>Les options de sécurité <b>Standard (paramètres recommandés)</b> que vous sélectionnez sur l'onglet <b>Sécurité</b> engendrent un ensemble prédéfini de méthodes d'authentification et de paramètres de cryptage négociés avec le serveur lors d'un échange <a class="glossaire" role="button" tabindex="0" title="Suite de protocoles standard de l&#x27;industrie régissant l&#x27;utilisation de liaisons point-par-point pour le transport de datagrammes multi-protocoles. PPP est documenté dans le RFC 1661.">PPP</a>.</p>
+
+<p>Les tableaux suivants illustrent les méthodes d'authentification et de cryptage des données disponibles avec chacune des combinaisons de sélections opérées dans les options <b>Valider mon identité comme suit</b> et <b>Requiert le cryptage des données (déconnecter si aucun)</b>. Vous pouvez aussi afficher ces paramètres en opérant les sélections de validation d'identité et de cryptage des données dans <b>Standard (paramètres recommandés)</b>, puis en cliquant sur <b>Paramètres</b> dans <b>Avancés (paramètres personnalisés)</b>.</p>
+
+<p>L'option <b>Avancé (détails de tous les paramètres possibles)</b> permet d'activer, de configurer et de désactiver séparément ces combinaisons de paramètres de sécurité, mais vous devez pour cela connaître les protocoles de sécurité.</p>
+
+<p>Pour plus d'informations sur une méthode d'authentification ou de cryptage des données déterminée, cliquez sur la méthode de votre choix à partir du tableau. Pour plus d'informations sur la configuration d'une connexion, consultez <a id="specLoc" href="conn_reconfig.htm">Pour configurer une connexion</a>.</p>
+
+<h3>Protocole PPTP (Point-to-Point Tunneling Protocol) ou serveur d'accès à distance automatique</h3>
+<table>
+<tr>
+<th>Valider mon identité à l'aide de</th>
+<th>Requiert le cryptage des données</th>
+<th>Méthodes d'authentification négociées</th>
+<th>Mise en oeuvre du cryptage</th>
+</tr>
+<tr>
+<td>Exiger un mot de passe sécurisé</td>
+<td>Non</td>
+<td><a id="specLoc" href="auth_chap.htm#auth_chap">Protocole CHAP</a>, <a id="specLoc" href="auth_mschap.htm#auth_mschap">Protocole MS-CHAP</a>, <a id="specLoc" href="auth_mschapv2.htm#auth_mschapv2">Protocole MS-CHAP&nbsp;v2</a>
+</td>
+<td>Cryptage optionnel (connexion même s'il n'y a pas de cryptage)</td>
+</tr>
+<tr>
+<td>Exiger un mot de passe sécurisé</td>
+<td>Oui</td>
+<td>
+<a id="specLoc" href="auth_mschap.htm#auth_mschap">Protocole MS-CHAP</a>, <a id="specLoc" href="auth_mschapv2.htm#auth_mschapv2">Protocole MS-CHAP&nbsp;v2</a>
+</td>
+<td>Exiger le cryptage (déconnexion si le serveur refuse)</td>
+</tr>
+<tr>
+<td>Carte à puce</td>
+<td>Non</td>
+<td>
+<a id="specLoc" href="auth_eap.htm#auth_eap">Protocole EAP/TLS</a>
+</td>
+<td>Cryptage optionnel (connexion même s'il n'y a pas de cryptage)</td>
+</tr>
+<tr>
+<td>Carte à puce</td>
+<td>Oui</td>
+<td>
+<a id="specLoc" href="auth_eap.htm#auth_eap">Protocole EAP/TLS</a>
+</td>
+<td>Exiger le cryptage (déconnexion si le serveur refuse)</td>
+</tr>
+</table>
+<h3>Serveur d'accès à distance L2TP (Layer Two Tunneling Protocol)</h3>
+<table>
+<tr>
+<th>Valider mon identité à l'aide de</th>
+<th>Requiert le cryptage des données</th>
+<th>Méthodes d'authentification négociées</th>
+<th>Mise en oeuvre du cryptage</th>
+</tr>
+<tr>
+<td>Exiger un mot de passe sécurisé</td>
+<td>Non</td>
+<td><a id="specLoc" href="auth_chap.htm#auth_chap">Protocole CHAP</a>, <a id="specLoc" href="auth_mschap.htm#auth_mschap">Protocole MS-CHAP</a>, <a id="specLoc" href="auth_mschapv2.htm#auth_mschapv2">Protocole MS-CHAP&nbsp;v2</a></td>
+<td>Cryptage optionnel (connexion même s'il n'y a pas de cryptage)</td>
+</tr>
+<tr>
+<td>Exiger un mot de passe sécurisé</td>
+<td>Oui</td>
+<td><a id="specLoc" href="auth_chap.htm#auth_chap">Protocole CHAP</a>, <a id="specLoc" href="auth_mschap.htm#auth_mschap">Protocole MS-CHAP</a>, <a id="specLoc" href="auth_mschapv2.htm#auth_mschapv2">Protocole MS-CHAP&nbsp;v2</a>
+</td>
+<td>Exiger le cryptage (déconnexion si le serveur refuse)</td>
+</tr>
+<tr>
+<td>Carte à puce</td>
+<td>Non</td>
+<td><a id="specLoc" href="auth_eap.htm#auth_eap">Protocole EAP/TLS</a></td>
+<td>Cryptage optionnel (connexion même s'il n'y a pas de cryptage)</td>
+</tr>
+<tr>
+<td>Carte à puce</td>
+<td>Oui</td>
+<td><a id="specLoc" href="auth_eap.htm#auth_eap">Protocole EAP/TLS</a></td>
+<td>Exiger le cryptage (déconnexion si le serveur refuse)</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+    <li>
+    Dans les connexions VPN L2TP, les données sont cryptées à l'aide de <a id="specLoc" href="ipsec.htm#ipsec">IPSec (Internet Protocol security)</a>.
+    </li>
+	<li>
+<a id="specLoc" href="mppe.htm#mppe">MPPE (Microsoft Point-to-Point Encryption)</a> crypte les données des connexions VPN PPTP. Les méthodes de cryptage MPPE standard (clé à 40 bits) et maximal (clé à 128 bits) sont prises en charge. </li>
+<li>
+Les données sont cryptées uniquement si l'authentification <nobr>MS-CHAP</nobr>, <nobr>MS-CHAP&nbsp;v2</nobr> ou <nobr>EAP/TLS</nobr> est négociée. Ce sont les seuls protocoles d'authentification qui génèrent leurs propres clés de cryptage d'origine. MPPE exige les clés de serveur et de client habituelles telles qu'elles sont générées par ces types d'authentification. 
+    </li>
+    <li>
+MS-CHAP v2 et EAP/TLS sont des protocoles d'authentification mutuelle, ce qui signifie que le client et le serveur prouvent leur identité. Si votre connexion est configurée pour utiliser MS-CHAP&nbsp;v2 ou EAP/TLS comme unique méthode d'authentification et que le serveur auquel vous vous connectez ne fournit pas de preuve de son identité, vous êtes déconnecté. Auparavant, les serveurs pouvaient ignorer leur authentification auprès de clients et simplement accepter l'appel. Cette modification permet de configurer la connexion au serveur approprié. 
+    </li>
+</ul>
+
+</body>
+</html>

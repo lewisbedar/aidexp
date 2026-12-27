@@ -1,0 +1,157 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fcbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fcbs</h1>
+
+
+
+<p>Indique le nombre de blocs de gestion de fichier (FCB) qu'il est possible d'ouvrir en même temps dans le sous-système <nobr>MS-DOS</nobr>. Utilisez le fichier <i>racine_système</i>\System32\Config.nt ou le fichier de démarrage équivalent spécifié dans le fichier PIF d'un programme pour définir le nombre de FCB.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fcbs=</b><i>x </i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>x</i></dt>
+
+
+
+	<dd>Important. Indique le nombre de blocs de gestion de fichier (FCB) qu'il est possible d'ouvrir en même temps dans le sous-système <nobr>MS-DOS</nobr>. Les valeurs valides de <i>x</i> sont comprises entre 1 et 255. La valeur par défaut est 4.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    On appelle bloc de gestion de fichier une structure de données où sont enregistrées des informations concernant un fichier.
+
+    </li>
+
+    <li>
+
+Si un programme tente d'ouvrir plus de <i>x</i> fichiers au moyen de blocs de gestion de fichier, il se peut que le sous-système <nobr>MS-DOS</nobr> ferme les fichiers ouverts plus tôt.    </li>
+
+    <li>
+
+N'utilisez la commande <b>fcbs</b> que si un programme vous le demande. La plupart des programmes plus récents ne nécessitent pas de bloc de gestion de fichier. Certains programmes plus anciens, toutefois, peuvent nécessiter l'emploi de la commande <b>fcbs </b>dans votre fichier Config.nt. 
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour préciser que le sous-système <nobr>MS-DOS</nobr> peut avoir jusqu'à huit blocs de gestion de fichier ouverts en même temps, tapez la ligne suivante dans votre fichier Config.nt&nbsp;: </p>
+
+<p>
+
+<b>fcbs=8 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

@@ -1,0 +1,141 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Dosonly</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Dosonly</h1>
+
+
+
+<p>Empêche le démarrage d'applications ne fonctionnant pas sous <nobr>MS-DOS</nobr> à partir de l'invite de Command.com.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>dosonly</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Lorsque vous quittez une application <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;XP</noloc> revient à l'interpréteur de commande Cmd.exe. Lorsque vous exécutez un programme TSR (Terminate-and-stay-resident) ou que vous interrompez momentanément une application <nobr>MS-DOS</nobr> pour revenir à l'invite de commandes, <noloc>Windows&nbsp;XP</noloc> exécute Command.com, l'interpréteur de commande de l'environnement <nobr>MS-DOS</nobr>. Cela préserve l'environnement <nobr>MS-DOS</nobr> tout en vous permettant d'utiliser immédiatement le programme TSR.
+
+<p>
+
+Étant donné que le démarrage et l'exécution d'autres types d'applications à partir de l'invite Command.com peuvent interrompre un programme TSR ou suspendre une application <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;XP</noloc> fournit la commande <b>dosonly</b>. Avec <b>dosonly</b>, vous pouvez uniquement démarrer des applications <nobr>MS-DOS</nobr> à partir de l'invite Command.com. Vous pouvez inclure <b>dosonly</b> dans votre fichier Config.nt ou dans le fichier de démarrage personnalisé équivalent qui se trouve dans le fichier PIF d'une application.</p>
+
+    </li>
+
+    <li>
+
+    Config.nt initialise l'environnement <nobr>MS-DOS</nobr>, sauf si vous spécifiez un autre fichier de démarrage dans le fichier PIF d'une application.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Incluez <b>dosonly</b> dans votre fichier Config.nt ou dans le fichier de démarrage Config spécifié dans le fichier PIF.  L'exemple suivant présente l'apparence d'un fichier Config.nt. </p>
+
+<p>
+
+<code>dos=high,umb<br> device=<nobr>%systemroot%</nobr>\system32\himem.sys<br> files=40<br> @echo off<br> dosonly</code></p>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

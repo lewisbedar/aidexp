@@ -1,0 +1,182 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Résolution des problèmes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">La base de données de sécurité est endommagée</a>.</p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b> Un problème matériel si l'ordinateur ne s'est pas correctement arrêté ou une erreur logicielle.</p> 
+
+<p>Exécutez <b>esentutl /g</b> pour vérifier l'intégrité de la base de données de sécurité dans <nobr>%windir%</nobr><nobr>\Security<wbr>\Database<wbr>\Secedit.sdb</nobr>.</p>
+
+
+
+<p>Si la base de données est endommagée :
+
+<ol><li>Essayez de la récupérer en exécutant <b>esentutl /r </b> dans le dossier <nobr>%windir%</nobr><nobr>Security</nobr>. En cas d'échec, essayez de la réparer en exécutant <b>esentutl /p</b> dans <nobr>%windir%</nobr><nobr>\Security<wbr>\Database<wbr>\Secedit.sdb</nobr>.</li>
+
+<li>Ensuite, supprimez les fichiers journaux dans <nobr>%windir%</nobr><nobr>\Security</nobr>.</li></ol></p>
+
+
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">La stratégie de sécurité ne se propage pas correctement</a>.</p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Quelconque</p>
+
+	
+
+<p><b>Solution :</b>&nbsp;&nbsp;Utilisez <a id="specLoc" href="../rsop/rspintro.htm">Jeu de stratégie résultant (RSoP)</a> pour vérifier quel est l'objet Stratégie de groupe qui affecte votre ordinateur.</p> 
+
+<p>Vérifiez le fichier journal. Le fichier journal se trouve dans <nobr><i>RacineSystème</i></nobr><nobr><wbr>\Security\<wbr>Logs\<wbr>Winlogon.log</nobr>. Vous pouvez l'examiner pour identifier les erreurs spécifiques qui se produisent au cours de la propagation des stratégies sur l'ordinateur.</p>
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Lors de la propagation des stratégies de sécurité, le message d'avertissement suivant s'affiche : <b>0x534 : Le mappage entre les noms de compte et les ID de sécurité n'a pas été effectué.</b></a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Ce message apparaît généralement lorsque la stratégie de sécurité accorde des droits d'accès à des comptes d'utilisateur ou de groupe qui n'existent plus. </p>
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Recherchez les comptes qui ne sont plus valides.</p>
+
+	<ol><li>Dans le Bloc-notes, ouvrez le fichier <nobr>%systemroot%</nobr><nobr>\security<wbr>\logs<wbr>\winlogon.log</nobr>. Windows XP crée ce fichier par défaut au cours de la propagation des stratégies.
+
+</li>
+
+<li>Recherchez l'erreur 1332. Elle indique les noms de compte qui n'ont pas pu être résolus.</li>
+
+<li>Supprimez les noms de compte non résolus des stratégies de votre domaine.</li>
+
+	</ol>
+
+	<p>
+
+Si les comptes sont dans les objets Stratégie de groupe du domaine par défaut ou Stratégie de groupe du contrôleur de domaine, vous pouvez modifier les stratégies dans le nœud Paramètres de sécurité de la Stratégie de groupe pour supprimer ces noms de compte.   Si les comptes existent ailleurs, il peut être nécessaire de parcourir tous les objets Stratégie de groupe définis dans le domaine pour les supprimer individuellement.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</table>
+
+
+
+</body>
+
+</html>
+
+
+
+ 
+

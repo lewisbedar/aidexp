@@ -1,0 +1,253 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: g (go)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: g (go)</h1>
+
+
+
+<p>Exécute le programme qui se trouve en mémoire. Utilisée sans paramètre, la sous-commande <b>g</b> s'exécute à partir de l'adresse courante dans les registres CS:IP.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>g</b> [<b>=</b><i>adresse</i>] [<i>points_arrêt</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse </i></dt>
+
+
+
+	<dd>Spécifie l'adresse du programme actuellement en mémoire à partir de laquelle vous souhaitez exécuter celui-ci. </dd>
+
+
+
+	<dt><i>points_arrêt</i></dt>
+
+
+
+	<dd>Spécifie 1 à 10 points d'arrêt temporaires que vous pouvez définir comme faisant partie de la sous-commande <b>g</b>.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un signe deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+    <li>
+
+	Utilisation du paramètre <i>adresse</i>
+
+	<p>Faites précéder le paramètre <i>adresse</i> par un signe égal (=) afin de distinguer <i>adresse</i> des adresses des points d'arrêt (<i>points_d'arrêt</i>). </p></li>
+
+	<li>
+
+	Spécification des points d'arrêt
+
+	<p>
+
+Le programme s'arrête au premier point d'arrêt rencontré, quelle que soit la position de ce dernier dans la liste <i>points_arrêt</i>. À chacun de ces points, Debug.exe remplace l'instruction d'origine par un code d'interruption. </p>
+
+<p>
+
+Lorsque le programme atteint un point d'arrêt, Debug.exe rétablit les instructions d'origine aux adresses de tous les points d'arrêt et affiche le contenu de tous les registres, l'état de tous les indicateurs et la forme décodée de la dernière instruction exécutée. Debug.exe affiche les mêmes informations que lorsque vous utilisez la sous-commande <b>r</b> (register) et spécifiez l'adresse des points d'arrêt. </p>
+
+<p>
+
+Si vous n'arrêtez pas le programme à l'un des points d'arrêt, Debug.exe ne remplace pas les codes d'interruption par les instructions d'origine. </p>
+
+	<p>
+
+Vous ne pouvez définir des points d'arrêt qu'aux adresses contenant le premier octet d'un code opération 8086. Au-delà de 10 points d'arrêt, Debug.exe affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>bp erreur </code></p>
+
+	</li>
+
+	<li>
+
+	Utilisation du pointeur de pile de l'utilisateur
+
+	<p>
+
+Le pointeur de pile de l'utilisateur doit être valide et doit posséder 6&nbsp;octets disponibles pour la sous-commande <b>g</b>. La sous-commande <b>g</b> utilise une instruction <b>iret</b> pour passer au programme à tester. Debug.exe définit le pointeur de pile de l'utilisateur et place les indicateurs, le registre des segments de code ainsi que le pointeur d'instruction dans la pile de l'utilisateur. (Si la pile de l'utilisateur n'est pas valide ou est trop petite, le système d'exploitation peut échouer.) Debug.exe place en outre un code d'interruption (0CCh) à l'adresse ou aux adresses du point d'arrêt spécifié. </p>
+
+	</li>
+
+	<li>
+
+	Redémarrage d'un programme
+
+	<p>
+
+N'essayez pas de redémarrer un programme après que le système affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Fin normale du programme. </code></p>
+
+<p>
+
+Pour exécuter correctement le programme, rechargez-le au moyen des sous-commandes <b>n</b> (Name) et <b>l</b> (Load). </p>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution d'une boucle, d'une instruction de chaîne répétée, d'une interruption au niveau du logiciel ou d'un sous-programme à l'aide de la sous-commande <b>p</b> (proceed), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution d'une instruction à l'aide de la sous-commande <b>t</b> (trace), consultez Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour exécuter le programme qui se trouve en mémoire jusqu'à l'adresse 7550 du point d'arrêt dans le segment CS, tapez&nbsp;: </p>
+
+<p>
+
+<b>gcs:7550 </b></p>
+
+<p>
+
+Debug.exe affiche le contenu des registres et l'état des indicateurs, puis met fin à la sous-commande <b>g</b>. </p>
+
+<p>
+
+Pour définir deux points d'arrêt, tapez&nbsp;: </p>
+
+<p>
+
+<b>gcs:7550, cs:8000 </b></p>
+
+<p>
+
+Si vous retapez la sous-commande <b>g</b> après que Debug.exe a rencontré un point d'arrêt, l'exécution commence au niveau de l'instruction qui suit ce point, et non pas à l'adresse de début. </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug_p.htm">Debug : p (proceed)</a></li><li><a href="debug_t.htm">Debug : t (trace)</a></li><li><a href="debug_n.htm">Debug : n (name)</a></li><li><a href="debug_r.htm">Debug : r (register)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

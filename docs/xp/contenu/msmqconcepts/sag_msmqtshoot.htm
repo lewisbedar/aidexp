@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes d'installation pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758326163">Résolution des problèmes d'installation pour Message Queuing</a></h1>
+
+<p>Cette rubrique fournit des instructions pour résoudre les problèmes liés à l'installation d'un nouveau logiciel Message Queuing ou à l'exécution du programme d'installation de Message Queuing.</p>
+
+<p>Si vous rencontrez des problèmes d'installation, consultez tout d'abord les fichiers journaux d'installation. Cela est particulièrement important lorsque vous effectuez une installation sans assistance, car vous n'avez pas d'autre moyen de savoir si quelque chose ne s'est pas bien déroulé. Le fichier journal d'installation de Message Queuing, Msmqinst.log, est situé dans le dossier <noloc>Windows</noloc> (en règle générale, C:\<noloc>Windows</noloc>). Si ce fichier n'indique pas de manière précise le problème, il est conseillé de consulter le fichier journal d'installation de <noloc>Windows&nbsp;XP</noloc>, Setuperr.log, qui est situé dans le dossier système (en règle générale, C:\Windows\System32).</p>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous avez terminé l'installation de <noloc>Windows&nbsp;XP</noloc>, mais ne trouvez pas Message Queuing</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Message Queuing n'est pas installé par défaut lors de l'installation de <noloc>Windows&nbsp;XP</noloc>.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Installez Message Queuing après avoir installé <noloc>Windows&nbsp;XP</noloc> à l'aide de l'option <b>Ajouter ou supprimer des programmes</b> du Panneau de configuration.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts3_1.htm">Vue d'ensemble de l'installation de Message Queuing</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas installer Message Queuing ou vous recevez un message d'erreur «&nbsp;Accès refusé&nbsp;»</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Pour installer des clients Message Queuing, vous devez avoir ouvert une session avec les autorisations d'administration locales appropriées pour l'ordinateur sur lequel vous souhaitez installer le logiciel.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que vous avez ouvert une session avec les autorisations appropriées pour l'ordinateur sur lequel vous souhaitez installer Message Queuing.</p>
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Attendez la fin de la réplication Active Directory et réessayez.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_Installationpermissions">Autorisations d'installation</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le système vous a demandé le nom d'un serveur lors de l'installation de Message Queuing dans une entreprise <noloc>Windows&nbsp;2000</noloc></a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Pour un ordinateur <noloc>Windows&nbsp;XP</noloc>, le programme d'installation n'a pas réussi à localiser automatiquement un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> dans le site local ou dans un site à proximité. Pour un ordinateur pré-<noloc>Windows&nbsp;XP</noloc>, le programme d'installation n'a pas réussi à localiser automatiquement un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> approprié exécutant Message Queuing dans le site local. Un contrôleur de domaine de ce type doit être présent dans un site avant que Message Queuing puisse être installé sur d'autres ordinateurs pré-<noloc>Windows&nbsp;XP</noloc> dans ce site.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Effectuez les actions suivantes&nbsp;:</p>
+	<ol>
+	<li>Vérifiez que l'ordinateur sur lequel vous exécutez le programme d'installation de Message Queuing et le contrôleur de domaine disposent de la connectivité réseau.</li>
+<li>Pour un ordinateur pré-<noloc>Windows&nbsp;XP</noloc>, vérifiez que le service Message Queuing s'exécute sur le contrôleur de domaine.</li>
+<li>Pour un ordinateur pré-<noloc>Windows&nbsp;XP</noloc>, spécifiez le nom DNS ou NetBIOS d'un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> hébergeant un serveur Message Queuing dans le site local. Si un contrôleur de domaine de ce type n'existe pas, vous pouvez entrer le nom d'un serveur de contrôleurs MSMQ&nbsp;1.0 à la place.</li>
+</ol>
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts3_1.htm">Vue d'ensemble de l'installation de Message Queuing</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous recevez une erreur «&nbsp;L'application Message Queuing est en cours d'exécution » alors que vous désinstallez Message Queuing</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Une application Message Queuing est en cours d'exécution.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Fermez toutes les applications Message Queuing.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="msmq_inst_start_service.htm">Démarrer ou arrêter des services pour Message Queuing</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+</table>
+
+
+</body>
+</html>
+
+

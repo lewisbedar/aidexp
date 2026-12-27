@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Objets Message Queuing dans Active Directory</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758326287"></a>Objets Message Queuing dans Active Directory</h1>
+
+<p>Dans un environnement de domaine, un ou plusieurs <a class="glossaire" role="button" tabindex="0" title="Entité, par exemple un fichier, un dossier, un dossier partagé, une imprimante ou un objet Active Directory, identifiée par un jeu nommé et distinct d&#x27;attributs. Les attributs d&#x27;un objet Fichier, par exemple, couvrent son nom, son emplacement et sa taille tandis que les attributs d&#x27;un objet Utilisateur Active Directory peuvent comporter le prénom, le nom et l&#x27;adresse de &lt;nobr&gt;messagerie&lt;/nobr&gt; de l&#x27;utilisateur. &lt;p&gt;Pour OLE et ActiveX, un objet peut aussi être n&#x27;importe quel élément d&#x27;information qui peut être lié (incorporé) à un autre objet.&lt;/p&gt;">objets</a> Message Queuing sont créés dans Active Directory lors de l'installation pour tous les types d'ordinateurs Message Queuing, à l'exception des clients dépendants. Ces objets stockent différentes informations associées à Message Queuing. L'accès des utilisateurs aux objets Message Queuing est contrôlé par l'affectation de <a class="glossaire" role="button" tabindex="0" title="Structure de données qui contient des informations de sécurité associées à un objet protégé. Les descripteurs de sécurité comprennent des informations sur le propriétaire de l&#x27;objet, les utilisateurs qui peuvent y accéder et de quelle manière ainsi que sur les types d&#x27;accès qui feront l&#x27;objet d&#x27;audits.">descripteurs de sécurité</a> aux objets. Un descripteur de sécurité répertorie les utilisateurs et les groupes auxquels l'accès à un objet est accordé ou refusé et les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> spécifiques affectées à ces utilisateurs et groupes. Pour plus d'informations sur le contrôle de l'accès aux objets Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm">Contrôle d'accès à Message Queuing</a>.</p>
+
+<p>Dans certaines conditions, le nom d'un objet peut être changé par le service d'annuaire. Ce phénomène peut se produire lorsque plusieurs objets portant le même nom sont créés simultanément sur différents contrôleurs de domaine. Pour plus d'informations sur la façon dont Active Directory traite le nom des objets et les conflits de nom, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Noms d'objets</a>.</p>
+
+<p>Les tableaux suivants répertorient les objets créés par Message Queuing par défaut pour chaque type d'ordinateur Message Queuing et affichés dans les <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">composants logiciels enfichables</a> <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">MMC</a>. Pour plus d'informations sur MMC et les composants logiciels enfichables, consultez <a id="specLoc" href="../mmc/mmc_topnode.htm"><noloc>Microsoft</noloc> Management Console</a>.</p>
+
+<table>
+<tr>
+<th>Ordinateur Message Queuing</th>
+<th>Nom de l'objet</th>
+<th>Classe de l'objet</th>
+</tr>
+<tr>
+<td>Serveur Message Queuing sans fonctionnalité de service d'annuaire ou services de routage sur un contrôleur de domaine</td>
+<td>msmq</td>
+<td>MSMQ-Configuration</td>
+</tr>
+<tr>
+<td>Serveur Message Queuing avec fonctionnalité de service d'annuaire sur un contrôleur de domaine</td>
+<td>msmq&nbsp;; paramètres MSMQ</td>
+<td>MSMQ-Configuration; MSMQ-Settings</td>
+</tr>
+<tr>
+<td>Serveur Message Queuing avec les services de routage</td>
+<td>msmq&nbsp;; paramètres MSMQ</td>
+<td>MSMQ-Configuration; MSMQ-Settings</td>
+</tr>
+
+<tr>
+<td>Serveur Message Queuing sur un contrôleur autre que contrôleur de domaine</td>
+<td>msmq</td>
+<td>MSMQ-Configuration</td>
+</tr>
+<tr>
+<td>Client indépendant</td>
+<td>msmq</td>
+<td>MSMQ-Configuration</td>
+</tr>
+<tr>
+<td>Client dépendant</td>
+<td>aucun</td>
+<td>non applicable</td>
+</tr>
+</table>
+
+<p>Lorsque vous créez manuellement un objet dans Active Directory, vous êtes invité à spécifier les informations minimales permettant d'établir l'objet dans Active Directory. Chaque objet possède beaucoup d'autres propriétés (attributs) pouvant être définies. Lorsqu'un objet est créé, les valeurs de ces attributs supplémentaires peuvent être affichées et modifiées dans la boîte de dialogue <b>Propriétés</b>.</p>
+
+<p>De plus, certaines informations pour Message Queuing sont également stockées dans Active Directory dans des objets non-Message Queuing. Concrètement, l'objet Utilisateur contient des informations sur les certificats utilisateur, l'objet d'ordinateur approprié (au-dessus de l'objet msmq) contient des informations sur les certificats, les informations relatives aux sites étrangers sont contenues dans l'objet Sites, et les listes de distribution sont définies en tant qu'objets de groupes de distribution.</p>
+
+<p>Pour des informations détaillées sur les attributs des objets, consultez la rubrique Active Directory dans le Kit de développement logiciel de plate-forme <noloc>Microsoft</noloc> . Pour ouvrir la page de démarrage Active Directory dans la section Kit de développement logiciel de plate-forme de la bibliothèque MSDN, dans <b>Sommaire</b>, cliquez sur <b>Active Directory</b>.</p>
+
+
+<ol><p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Bibliothèque MSDN</li>
+
+			<li class="branch">Kit de développement de plate-forme</li> 
+
+			<li class="branch">Services de mise en réseau et d'annuaire</li> 
+	
+			<li class="branch">Services d'annuaire</li>
+
+			<li class="branch">Active Directory</li> 
+
+		</ul>
+	</div>
+</ol>	
+
+<h2><a name="wr_msmqservicesobject">Objet MsmqServices</a></h2>
+
+<p>Un objet MsmqServices est créé par <noloc>Windows&nbsp;2000</noloc> lorsque le premier contrôleur de domaine de votre forêt est configuré. Il ne peut exister qu'un objet MsmqServices dans une forêt. L'objet MsmqServices appartient au type de classe MSMQ-Enterprise. L'objet MsmqServices contient des informations relatives à la configuration de la société pour Message Queuing.</p>
+
+<p>L'objet MsmqServices est affiché dans l'<a class="glossaire" role="button" tabindex="0" title="Volet gauche d&#x27;une console MMC (Microsoft Management Console) qui affiche les éléments contenus dans la console. Par défaut, il s&#x27;agit du volet gauche d&#x27;une fenêtre de la console, mais il peut être masqué. Les éléments de l&#x27;arborescence de la console ainsi que leur organisation hiérarchique déterminent les possibilités d&#x27;une console.">arborescence de la console</a> (en règle générale, le volet gauche) du composant logiciel enfichable Sites et services Active Directory à l'emplacement suivant&nbsp;:</p>
+<br>
+<ul class="navTree">
+<li class="branch">Sites et services Active Directory</li>
+<li class="branch">Services</li>
+<li class="branch">MsmqServices</li></ul>
+
+<h2><a name="wr_linkobject">Objet Lien de routage</a></h2>
+
+<p>Un objet de lien de routage portant un nom défini par l'utilisateur et contenant des informations de connectivité est créé pour chaque lien de routage que vous créez entre deux sites Message Queuing ou entre un site Message Queuing et un site étranger. Les objets Lien de routage appartiennent au type de classe MSMQ-Routing-Link.</p>
+
+<p>Les objets Lien de routage sont situés sous l'objet MsmqServices dans le volet Détails du composant logiciel enfichable Sites et services Active Directory.</p>
+
+<h2><a name="wr_msmqsettingssobject">Objets Paramètres MSMQ</a></h2>
+
+<p>Un objet Paramètres MSMQ est créé pour chaque serveur Message Queuing installé sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> et pour chaque serveur Message Queuing avec les services de routage. L'objet Paramètres MSMQ contient les informations de configuration, telles que les services Message Queuing spécifiques fournis par le serveur. L'objet Paramètres MSMQ appartient au type de classe MSMQ-Settings.</p>
+
+<p>L'objet Paramètres MSMQ est affiché dans le <a class="glossaire" role="button" tabindex="0" title="Volet de la console MMC (Microsoft Management Console) qui affiche les détails relatifs à l&#x27;élément sélectionné dans l&#x27;arborescence de la console. Les détails peuvent être constitués d&#x27;une liste d&#x27;éléments ou il peut s&#x27;agir d&#x27;événements, de services ou de propriétés d&#x27;administration sur lesquels agit un composant logiciel enfichable.">volet Détails</a> (en règle générale, le volet droit) du composant logiciel enfichable Sites et services Active Directory lorsque l'objet serveur approprié est sélectionné&nbsp;: Les objets serveur se trouvent à l'emplacement suivant&nbsp;:</p>
+<br>
+<ul class="navTree">
+<li class="branch">Sites et services Active Directory</li>
+<li class="branch">Sites</li>
+<li class="branch"><i>VotreObjetSite</i></li>
+<li class="branch">Servers</li>
+<li class="branch"><i>VotreObjetServeur</i></li></ul>
+
+<h2><a name="wr_msmqobject">objet msmq</a></h2>
+
+<p>Un objet msmq est créé pour chaque client indépendant et pour chaque serveur Message Queuing et contient les informations de configuration pour l'ordinateur local. L'objet msmq appartient au type de classe MSMQ-Configuration. L'objet msmq est l'objet parent des objets file d'attente qui se trouvent sous lui. L'objet msmq est également appelé objet MSMQ Configuration, par exemple dans les noms d'autorisations spécifiques de cet objet et dans l'Assistant Délégation de contrôle.</p>
+
+<p>L'objet msmq (et les objets enfants Conteneur) est affiché dans l'arborescence de la console du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory à l'emplacement suivant&nbsp;:</p>
+<br>
+<ul class="navTree">
+<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+<li class="branch"><i>VotreObjetDomaine</i></li>
+<li class="branch"><i>VotreObjetUnitéOrganisation</i> (tel que Ordinateurs ou Contrôleurs de domaine)</li>
+<li class="branch"><i>VotreObjetOrdinateur</i></li>
+<li class="branch"><b>msmq</b></li>
+<li class="branch"><i>VotreDosserFile</i> (tel que Files d'attente privées et Files d'attente système)</li>
+<li class="branch"><i>VotreObjetFile</i></li>
+<li class="branch">Messages de file d'attente<br> Messages de journal</li>
+</ul>
+
+<h2><a name="wr_queueobject">Objet File d'attente</a></h2>
+
+<p>Un objet file d'attente portant un nom défini par l'utilisateur est créé pour chaque file d'attente et possède des informations associées à la file d'attente en question. Les objets Files d'attente appartiennent au type de classe MSMQ-Queue. Chaque objet file d'attente contient un dossier Messages de file d'attente et un dossier Messages de journal.</p>
+
+<p>Les objets File d'attente sont situés sous l'objet msmq de l'ordinateur sur lequel ils résident (sauf pour les clients dépendants, où les objets File d'attente sont situées sous l'objet msmq du serveur de prise en charge).</p>
+
+
+<h2><a name="wr_distgroupobject">Objet Groupe de distribution</a></h2>
+
+<p>Un objet Groupe de distribution portant un nom défini par l'utilisateur et contenant des informations associées à la liste de distribution en question, telles que les éléments composant la liste de distribution, ceux-ci pouvant être des files d'attente publiques, des alias de file d'attente ou d'autres listes de distribution, est créé pour chaque liste de distribution publiée dans Active Directory. Les objets Groupe de distribution appartiennent au type de classe Groupe.</p>
+
+<p>Les objets Groupe de distribution sont affichés dans l'arborescence de la console du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory à l'emplacement suivant&nbsp;:</p>
+
+
+<ul class="navTree">
+	<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+	<li class="branch"><i>VotreObjetDomaine</i></li> 
+	<li class="branch">Utilisateurs</li> 
+	<li class="branch"><i>VotreObjetGroupeDeDistribution</i></li>
+</ul>
+
+<p>Pour plus d'informations sur les listes de distribution, consultez <a id="specLoc" href="sag_msmqconcepts_multiple_dest.htm#wr_distlists">Listes de distribution</a>.</p>
+
+<h2><a name="wr_msmqcomputersouobject">Objet Unité d'organisation des ordinateurs MSMQ</a></h2>
+
+<p>L'objet Unité d'organisation est créé uniquement par l'Assistant Mise à niveau Message Queuing dans un environnement de domaine en mode mixte (où l'on trouve au moins un serveur de contrôleurs MSMQ&nbsp;1.0 exécuté sur un ordinateur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et un serveur Message Queuing exécuté sur un ordinateur <noloc>Windows&nbsp;2000</noloc> ) et est utilisé comme un conteneur d'objets Ordinateur pour les ordinateurs MSMQ&nbsp;1.0 appartenant aux domaines <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> .</p>
+
+<p>L'objet Unité d'organisation des ordinateurs MSMQ est affiché dans l'arborescence de la console du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory à l'emplacement suivant&nbsp;:</p>
+<br>
+<ul class="navTree">
+<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+<li class="branch"><i>VotreObjetDomaine</i></li>
+<li class="branch">Ordinateurs MSMQ</li>
+</ul>
+
+<h2><a name="wr_msmqusersouobject">Objet Unité d'organisation des utilisateurs MSMQ</a></h2>
+
+<p>L'objet Unité d'organisation est créé uniquement par l'Assistant Mise à niveau Message Queuing dans un environnement de domaine en mode mixte (où l'on trouve au moins un serveur de contrôleurs MSMQ&nbsp;1.0 exécuté sur un ordinateur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et un serveur Message Queuing exécuté sur un ordinateur <noloc>Windows&nbsp;2000</noloc> ) et est utilisé comme un conteneur pour les objets Utilisateur ayant une mise à niveau MSMQ.</p>
+
+<p>L'objet Unité d'organisation des utilisateurs MSMQ est affiché dans l'arborescence de la console du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory à l'emplacement suivant&nbsp;:</p>
+<br>
+<ul class="navTree">
+<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+<li class="branch"><i>VotreObjetDomaine</i></li>
+<li class="branch">Utilisateurs MSMQ</li>
+</ul>
+
+<h2><a name="wr_msmqupgradeduserobject">Objet Utilisateur ayant une mise à niveau MSMQ</a></h2>
+
+<p>L'objet Utilisateur ayant une mise à niveau MSMQ est créé uniquement par l'Assistant Mise à niveau de Message Queuing dans un environnement de domaine en mode mixte et contient les certificats enregistrés pour les anciens utilisateurs MSMQ 1.0 qui appartenaient aux domaines <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> . Un objet Utilisateur ayant une mise à niveau MSMQ appartient au type de classe MSMQ-Upgraded-User.</p>
+
+<p>Les objets Utilisateur ayant une mise à niveau MSMQ sont répertoriés dans le volet de détails du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory lorsque l'objet Utilisateurs MSMQ est sélectionné dans l'arborescence de la console.</p>
+
+<ol><p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+<div class="expand"><ul class="navTree">
+<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+<li class="branch"><i>VotreObjetDomaine</i></li>
+<li class="branch">Utilisateurs MSMQ</li>
+</ul></div></ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+Lorsqu'un utilisateur d'un domaine <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> approuvé se connecte à un ordinateur exécutant une version quelconque du service Message Queuing et appartenant à un domaine <noloc>Windows&nbsp;2000</noloc> , même en mode non mixte, le service Message Queuing crée aussi un objet Utilisateur ayant une mise à niveau MSMQ pour un utilisateur de ce type.
+</li>
+</ul>
+
+</body>
+</html>
+
+

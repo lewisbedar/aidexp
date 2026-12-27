@@ -1,0 +1,607 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>For</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>For</h1>
+
+
+
+<p>Exécute une commande déterminée pour chaque fichier appartenant à un jeu particulier.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>for</b> {<b>%</b><i>variable</i>|<b>%%</b><i>variable</i>} <b>in (</b><i>jeu</i><b>)</b> <b>do </b><i>commande</i> [<i>  OptionsLigneCommande</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>{<b>%</b><i>variable</i>|<b>%%</b><i>variable</i>}</dt>
+
+
+
+	<dd>Important. Représente un paramètre remplaçable. Utilisez <b>%</b><i>variable</i> pour exécuter <b>for</b> à l'invite de commandes. Utilisez <b>%%</b><i>variable</i> pour exécuter la commande <b>for</b> dans un fichier de commandes.  Les variables respectent la casse et doivent être représentées à l'aide d'une valeur alpha, telle que %A, %B ou %C.</dd>
+
+
+
+	<dt><b>(</b><i>jeu</i><b>)</b></dt>
+
+
+
+	<dd>Important. Spécifie un ou plusieurs fichiers, répertoires, plages de valeurs ou chaînes de texte que vous voulez traiter à l'aide de la commande spécifiée. Les parenthèses sont obligatoires.</dd>
+
+
+
+	<dt><i>commande</i></dt>
+
+
+
+	<dd>Important. Spécifie la commande que vous voulez exécuter sur chaque fichier, répertoire, plage de valeurs ou chaîne de texte comprise dans le <b>(</b><i>jeu</i><b>)</b> spécifié.</dd>
+
+	
+
+	<dt><i>OptionsLigneCommande</i></dt>
+
+
+
+	<dd>Spécifie les options de ligne de commande que vous souhaitez utiliser avec la commande spécifiée.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide dans l'invite de commandes.</dd>	
+
+</dl>
+
+	
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Utilisation de <b>for</b>
+
+    <p>La commande <b>for</b> peut être utilisée dans un fichier de commandes ou directement à l'invite de commandes.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation des paramètres de commande
+
+	<p>Les attributs suivants s'appliquent à la commande <b>for</b>&nbsp;:</p>
+
+	<ul>
+
+		<li>
+
+		La commande <b>for</b> remplace <b>%</b><i>variable</i> (ou <b>%%</b><i>variable</i>) par chaque chaîne de texte du <i>jeu</i> spécifié jusqu'à ce que la <i>commande</i> ait traité tous les fichiers.
+
+		</li>
+
+		<li>
+
+		Les noms des <i>variables</i> <b>for</b> respectent la casse, sont des variables globales et vous ne pouvez pas en activer plus de 52 au total.
+
+		</li>
+
+		<li>
+
+		Pour éviter toute confusion avec les paramètres de commande <i>%0</i> à <i>%9</i>, vous pouvez utiliser pour la <i>variable</i> n'importe quel caractère, à l'exception des chiffres 0 à 9. Pour les fichiers de commandes simples, un seul caractère tel que <b>%%f </b> suffit.
+
+		</li>
+
+		<li>
+
+		Dans les fichiers de commandes complexes, vous pouvez utiliser plusieurs valeurs pour la <i>variable</i> afin de distinguer les diverses variables remplaçables.
+
+		</li>
+
+	</ul>
+
+	</li>
+
+	<li>Spécification d'un groupe de fichiers
+
+<p>Le paramètre <i>jeu</i> peut représenter un seul ou plusieurs groupes de fichiers. Pour spécifier un jeu de fichiers, vous pouvez utiliser des caractères génériques (* et ?). Les jeux suivants sont tous valides&nbsp;: </p>
+
+<p><b>(*.doc)</b></p>
+
+<p><b>(*.doc *.txt *.me)</b></p>
+
+<p><b>(jan*.doc jan*.rpt fév*.doc fév*.rpt)</b></p>
+
+<p><b>(ar??1991.* ap??1991.*)</b></p>
+
+
+
+<p>Quand vous utilisez la commande <b>for</b>, la première valeur du <i>jeu</i> remplace <b>%</b><i>variable</i> ou <b>%%</b><i>variable</i>, puis la commande spécifiée traite cette valeur. Ce processus continue jusqu'à ce tous les fichiers (ou groupes de fichiers) correspondant à la ou aux valeurs du <i>jeu</i> aient été traités.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation des mots clés <b>in</b> et <b>do</b>
+
+	<p><b>In</b> et <b>do</b> ne sont pas des paramètres, mais ils sont requis dans la commande <b>for</b>. Si vous omettez l'un ou l'autre de ces mots clés, un message d'erreur apparaît.</p>
+
+	</li>
+
+	<li>
+
+    Utilisation de formes supplémentaires de <b>for</b>
+
+	<p>
+
+Si les extensions de commande sont activées (ce qui est le cas par défaut), les formes supplémentaires suivantes de la commande <b>for</b> sont prises en charge.</p>
+
+
+
+<ul>
+
+<li>Répertoires seulement
+
+<p>
+
+Si le <i>jeu</i> contient des caractères génériques (* et ?), la <i>commande</i> spécifiée s'exécute pour chaque répertoire (au lieu d'un jeu de fichiers dans un répertoire spécifié) qui correspond au <i>jeu</i>. La syntaxe de cette commande est la suivante&nbsp;: </p>
+
+<p>
+
+<b>for</b> <b>/D</b> [<b>%%</b> | <b>%</b>]<i>variable</i> <b>in (</b><i>jeu</i><b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+</li>
+
+<li>Récursive
+
+<p>
+
+Parcourt l'arborescence des répertoires à partir de la racine de [<i>Lecteur</i><b>:</b>]<i>Chemin</i>, en exécutant l'instruction <b>for</b> dans chaque répertoire de l'arborescence. Si aucun répertoire n'est spécifié après <b>/R</b>, le répertoire en cours est utilisé. Si <i>jeu</i> ne contient qu'un seul caractère . (point), seule l'arborescence des répertoires est énumérée. La syntaxe de cette commande est la suivante&nbsp;: </p>
+
+<p>
+
+<b>for</b> <b>/R</b> [[<i>Lecteur</i> <b>:</b>]<i>Chemin</i>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (</b><i>jeu</i><b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+</li>
+
+<li>Itération d'une page de valeurs
+
+<p>Utilisez une variable itérative pour définir la valeur de début (<i>début#</i>) puis avancez dans une plage définie de valeurs jusqu'à ce que la valeur dépasse la valeur de fin définie (<i>fin#</i>).   <b>/L</b> exécute l'itération en comparant <i>début#</i> et <i>fin#</i>.  Si <i>début#</i> est inférieur à <i>fin#</i>, la commande s'exécute.  Lorsque la variable itérative dépasse <i>fin#</i>, la commande quitte la boucle. Vous pouvez également utiliser une valeur <i>incrément#</i> négative pour faire défiler une plage de valeurs décroissantes.    Par exemple, (1,1,5) génère la séquence 1 2 3 4 5 et (5,-1,1) génère la séquence (5 4 3 2 1). La syntaxe de cette commande est la suivante&nbsp;: </p>
+
+<p>
+
+<b>for</b> <b>/L</b> {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (</b><i>débutt#,incrément#,fin#</i><b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+</li>
+
+<li>Itération et analyse de fichier
+
+<p>
+
+Utilisez l'analyse de fichiers pour traiter la sortie de la commande, les chaînes et le contenu des fichiers.  Utilisez des variables itératives pour définir le contenu ou les chaînes que vous voulez examiner et utilisez les différentes options <i>MotsClésAnalyse</i> pour continuer à modifier l'analyse.  Utilisez l'option <a class="glossaire" role="button" tabindex="0" title="Élément textuel non réductible dans les données en cours d&#x27;analyse. Par exemple, l&#x27;utilisation dans un programme d&#x27;un nom variable, d&#x27;un mot réservé ou d&#x27;un opérateur. Le stockage des jetons en tant que codes courts réduit la taille et accélère l&#x27;exécution des fichiers programmes. &lt;p&gt; En matière de gestion de réseau, objet de donnée structuré unique ou message qui circule continuellement entre les nœuds d&#x27;un anneau à jetons (token ring) et décrit l&#x27;état actuel du réseau. Avant qu&#x27;un nœud puisse envoyer un message sur le réseau, il doit attendre de contrôler le jeton. Voir aussi token ring. &lt;/p&gt;">jeton</a> <i>MotsClésAnalyse</i> pour spécifier quels jetons doivent être passés en tant que variables d'itération.  Notez que sans l'option de jeton, <b>/F</b> n'examine que le premier jeton.</p>
+
+
+
+<p>L'analyse des fichiers consiste à lire la sortie, la chaîne ou le contenu du fichier, à le diviser en lignes de texte séparées, puis à analyser chaque ligne dans zéro jeton ou davantage. La boucle <b>for</b> est ensuite appelée avec la valeur de variable d'itération définie sur le jeton. Par défaut, <b>/F</b> passe le premier jeton séparé par un blanc à partir de chaque ligne de chaque fichier. Les lignes blanches sont sautées. Les autres syntaxes sont les suivantes&nbsp;:</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (</b><i>jeunomfichier</i><b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (&quot;</b><i>ChaîneLittérale</i><b>&quot;)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in ('</b><i>commande</i><b>')</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+
+
+<p>
+
+L'argument <i>jeunomfichier</i> spécifie un ou plusieurs noms de fichier. Chaque fichier est ouvert, lu et traité avant de passer au fichier suivant du <i>jeunomfichier</i>. Pour passer outre le comportement d'analyse par défaut, spécifiez <b>&quot;</b><i>MotsClésAnalyse</i><b>&quot;</b>. Il s'agit d'une chaîne placée entre guillemets qui contient un ou plusieurs mots clés pour spécifier différentes options d'analyse.
+
+</p>
+
+
+
+<p>Si vous utilisez l'option usebackq, utilisez l'une des syntaxes suivantes&nbsp;:</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><b>usebackq</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (</b>&quot;<i>jeunomfichier</i>&quot;<b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><b>usebackq</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in ('</b><i>ChaîneLittérale</i><b>')</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>
+
+<b>for</b> <b>/F</b> [<b>&quot;</b><b>usebackq</b><i>MotsClésAnalyse</i><b>&quot;</b>] {<b>%%</b> | <b>%</b>}<i>variable</i> <b>in (`</b><i>commande</i><b>`)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>Le tableau suivant répertorie les mots clés d'analyse que vous pouvez utiliser dans <i>MotsClésAnalyse</i>.</p>
+
+<table>
+
+<tr>
+
+<th>
+
+Mot clé</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>eol=c</td>
+
+<td>Spécifie un caractère de fin de ligne (juste un caractère).</td>
+
+</tr>
+
+<tr>
+
+<td>skip=n</td>
+
+<td>Spécifie le nombre de lignes à sauter au début du fichier.</td>
+
+</tr>
+
+<tr>
+
+<td>delims=xxx</td>
+
+<td>Spécifie un jeu de séparateur. Celui-ci remplace le jeu de délimiteur par défaut constitué de l'espace et de la tabulation.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>tokens=x,y,m-n</nobr></td>
+
+<td>Spécifie les jetons de chaque ligne qui doivent être passés au corps de la commande <b>for</b> pour chaque occurrence. Par conséquent, les noms de variables supplémentaires sont alloués.  La forme <i>m-n</i> est une plage qui spécifie le <i>m</i>ième au <i>n</i>ième jetons. Si le dernier caractère de la chaîne <b>tokens=</b> est un astérisque (*), une variable supplémentaire est allouée pour recevoir le texte restant de la ligne après le dernier jeton analysé.</td>
+
+</tr>
+
+<tr>
+
+<td>usebackq</td>
+
+<td>Spécifie que vous pouvez utiliser des guillemets pour les noms de fichier de <i>jeunomfichier</i>, une chaîne à guillemet inversé est exécutée comme une commande et un chaîne à guillemet simple est une commande de chaîne littérale.</td>
+
+</tr>
+
+</table>
+
+</li>
+
+<li>Substitution de variable
+
+<p>
+
+Les modificateurs de substitution pour les références de variable <b>for</b> ont été améliorés. Le tableau suivant répertorie les syntaxes facultatives (pour toute variable <b>I</b>).</p>
+
+<table>
+
+<tr>
+
+<th><nobr>Variable avec modificateur</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>%~I</td>
+
+<td>Développe %I qui supprime les guillemets (&quot;&quot;).</td>
+
+</tr>
+
+<tr>
+
+<td>%~fI</td>
+
+<td>Développe %I en nom de chemin complet.</td>
+
+</tr>
+
+<tr>
+
+<td>%~dI</td>
+
+<td>Développe %I en une lettre de lecteur seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~pI</td>
+
+<td>Développe %I en chemin seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~nI</td>
+
+<td>Développe %I en nom de fichier seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~xI</td>
+
+<td>Développe %I en extension de fichier seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~sI</td>
+
+<td>Développe le chemin pour qu'il contienne seulement des noms courts.</td>
+
+</tr>
+
+<tr>
+
+<td>%~aI</td>
+
+<td>Développe %I jusqu'aux attributs du fichier.</td>
+
+</tr>
+
+<tr>
+
+<td>%~tI</td>
+
+<td>Développe %I jusqu'à la date et l'heure du fichier.</td>
+
+</tr>
+
+<tr>
+
+<td>%~zI</td>
+
+<td>Développe %I jusqu'à la taille du fichier.</td>
+
+</tr>
+
+<tr>
+
+<td>%~$PATH:I</td>
+
+<td>Recherche les répertoires énumérés dans la variable d'environnement et développe %I jusqu'au nom complet du premier répertoire trouvé. Si le nom de la variable d'environnement n'est pas défini ou si la recherche ne trouve pas de fichier, ce modificateur se développe en une chaîne vide.</td>
+
+</tr>
+
+</table>
+
+<p>
+
+Le tableau suivant répertorie les combinaisons de modificateurs que vous pouvez utiliser pour obtenir des résultats composés.</p>
+
+<table>
+
+<tr>
+
+<th><nobr>Variable avec modificateurs combinés</nobr></th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>%~dpI</td>
+
+<td>Développe %I en une lettre de lecteur et un chemin seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~nxI</td>
+
+<td>Développe %I en nom de fichier et une extension seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~fsI</td>
+
+<td>Développe %I en un nom de chemin complet avec des noms courts seulement.</td>
+
+</tr>
+
+<tr>
+
+<td>%~dp$PATH:I</td>
+
+<td>Recherche les répertoires énumérés dans la variable d'environnement pour %I et développe jusqu'à la lettre du lecteur et au chemin du premier répertoire trouvé.</td>
+
+</tr>
+
+<tr>
+
+<td>%~ftzaI</td>
+
+<td>Développe %I en une ligne de sortie semblable à <b>dir</b>.</td>
+
+</tr>
+
+</table>
+
+<p>Dans les exemples ci-dessus, vous pouvez remplacer <i>%I</i> et le chemin par d'autres valeurs valides. Une variable <b>for</b> valide termine la <nobr>syntaxe %~</nobr>.</p>
+
+<p>L'utilisation de noms de variable en majuscules tels que <i>%I</i> facilite la lecture de votre code et évite toute confusion avec les modificateurs, qui ne différencient pas la casse.</p>
+
+</li>
+
+</ul>
+
+    </li>
+
+	<li>
+
+	Analyse d'une chaîne
+
+	<p>
+
+Vous pouvez aussi utiliser la logique d'analyse <b>for /F</b> sur une chaîne immédiate, en mettant entre guillemets simples le <i>jeunomfichier</i> entre parenthèses (c'est-à-dire, <b>'</b><i>jeunomfichier</i><b>'</b>).  <i>jeunomfichier</i> est traité comme une simple ligne d'entrée d'un fichier, puis est analysé.</p>
+
+	</li>
+
+	<li>
+
+	Analyse de la sortie
+
+	<p>
+
+Vous pouvez utiliser la commande <b>for /F</b> pour analyser la sortie d'une commande en convertissant le <i>jeunomfichier</i> entre parenthèses en une chaîne à guillemet inversé.  Celle-ci sera alors traitée comme une ligne de commande, qui est passée à un fichier Cmd.exe enfant tandis que la sortie est capturée en mémoire et analysée comme s'il s'agissait d'un fichier.
+
+</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Pour utiliser <b>for</b> dans un fichier de commandes, employez la syntaxe suivante&nbsp;: </p>
+
+<p>
+
+<b>for %%</b><i>variable</i> <b>in (</b><i>jeu</i><b>)</b> <b>do </b><i>commande</i> [<i>OptionsLigneCommande</i>]</p>
+
+<p>
+
+Pour afficher le contenu de tous les fichiers .doc ou .txt du répertoire courant à l'aide de la variable remplaçable <i>%f</i>, tapez&nbsp;: </p>
+
+<p>
+
+<b>for %f in (*.doc *.txt) do type %f </b></p>
+
+<p>
+
+Dans cet exemple, chacun des fichiers du répertoire en cours pourvu de l'extension .doc ou .txt est substitué à la variable <i>%f </i> jusqu'à ce que le contenu de tous les fichiers ait été affiché. Pour utiliser cette commande dans un fichier de commandes, remplacez toutes les occurrences de <i>%f </i> par <i>%%f</i>. Sans cela, la variable est ignorée et un message d'erreur est affiché. </p>
+
+
+
+<p>Pour analyser un fichier en ignorant les lignes de commentaires, tapez&nbsp;:</p>
+
+
+
+<p><b>for /F &quot;eol=; tokens=2,3* delims=,&quot; %i in (monfichier.txt) do @echo %i %j %k</b></p>
+
+
+
+<p>
+
+Cette commande analyse chaque ligne du fichier monfichier.txt en ignorant les lignes qui commencent par un point-virgule et en passant le deuxième et le troisième jeton de chaque ligne au corps de la commande <b>FOR</b> (les jetons sont délimités par des virgules ou des espaces). Le corps de l'instruction <b>FOR</b> fait référence à <i>%i</i> pour obtenir le deuxième jeton, à <i>%j</i> pour obtenir le troisième jeton et à <i>%k</i> pour obtenir tous les autres jetons. Si les noms de fichier que vous indiquez contiennent des espaces, mettez le texte entre guillemets (par exemple,  <b>&quot;</b><i>NomFichier</i><b>&quot;</b>). Pour utiliser des guillemets, utilisez <b>usebackq</b>. Sans cela, les guillemets sont interprétés comme s'ils définissent une chaîne littérale à analyser.</p>
+
+<p>
+
+<i>%i</i> est déclaré de manière explicite dans l'instruction <b>FOR</b> tandis que <i>%j</i> et <i>%k</i> sont déclarés de manière implicite à l'aide de l'option <b>tokens=</b>. Vous pouvez spécifier jusqu'à 26 jetons à l'aide de <b>tokens=</b>, à condition que cela n'entraîne pas une tentative de déclaration d'une variable supérieure à «&nbsp;z&nbsp;» ou «&nbsp;Z&nbsp;».</p>
+
+<p>
+
+Par analyser la sortie d'une commande en plaçant <i>jeunomfichier</i> entre les parenthèses, tapez&nbsp;:</p>
+
+<b>for /F &quot;usebackq delims==&quot; %i IN (`set`) DO @echo %i</b>
+
+<p>
+
+Cet exemple énumère les noms de variable d'environnement dans l'environnement en cours.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="type.htm">Type</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

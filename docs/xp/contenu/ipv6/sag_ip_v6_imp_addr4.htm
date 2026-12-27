@@ -1,0 +1,137 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Adresses IPv6 multidiffusion</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Adresses IPv6 multidiffusion</h1>
+
+<p>Une adresse multidiffusion identifie plusieurs interfaces. Associés à la topologie de routage multidiffusion appropriée, les paquets destinés à une adresse multidiffusion sont livrés à toutes les interfaces identifiées par celle-ci.</p>
+
+<p>Les adresses multidiffusion IPv6 présentent le préfixe de format 1111 1111. Une adresse IPv6 multidiffusion commence toujours par «&nbsp;FF&nbsp;». Les adresses multidiffusion ne peuvent pas être utilisées comme adresses source.</p>
+
+<p>Au-delà du préfixe de format, la structure des adresses multidiffusion identifie leurs indicateurs, étendue et groupe multidiffusion, comme l'illustre la figure suivante.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Structure d'une adresse multidiffusion IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s06ag_ip6.gif"></span>
+
+<p>Les champs de l'adresse multidiffusion sont les suivants&nbsp;:</p>
+
+<ul>
+<li>
+Indicateurs
+</li>
+<p>Le champ Indicateurs indique les indicateurs définis sur l'adresse multidiffusion. La taille de ce champ est de 4&nbsp;bits. D'après le document RFC&nbsp;2373, le seul indicateur défini est l'indicateur Transient (T). L'indicateur T utilise le bit de poids faible du champ Indicateurs. Lorsqu'il a pour valeur 0, l'indicateur T indique que l'adresse multidiffusion est une adresse multidiffusion définitivement affectée (connue) par l'IANA (Internet Assigned Numbers Authority). Lorsqu'il a pour valeur 1, l'indicateur T indique que l'adresse multidiffusion est une adresse multidiffusion provisoire (non définitivement affectée).</p>
+<li>
+Étendue
+</li>
+<p>Le champ Étendue indique l'étendue du réseau d'interconnexion IPv6 auquel est destiné le trafic multidiffusion. La taille de ce champ est de 4&nbsp;bits. Outre les informations fournies par les protocoles de routage multidiffusion, les routeurs utilisent l'étendue multidiffusion pour déterminer si le trafic multidiffusion peut être transmis.</p>
+
+<p>Les étendues suivantes sont définies dans le document RFC&nbsp;2373&nbsp;:</p>
+<table width="100%">
+<tr>
+<th>Valeur du champ Étendue</th>
+<th>Étendue</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Nœud-local</td>
+</tr>
+<tr>
+<td>2</td>
+<td>lien-local</td>
+</tr>
+<tr>
+<td>5</td>
+<td>site-local</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Organisation-local</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Globale</td>
+</tr>
+</table>
+
+<p>Par exemple, l'étendue lien-local pour un trafic dont l'adresse multidiffusion est FF02::2. Un routeur IPv6 ne transmet jamais ce trafic au-delà de la liaison locale.</p>
+<li>
+ID de groupe
+</li>
+<p>Le champ ID de groupe identifie le groupe multidiffusion et est unique au sein de l'étendue. La taille de ce champ est de 112&nbsp;bits. Les ID de groupe définitivement affectés sont indépendants de l'étendue. Les ID de groupe provisoires ne relèvent que d'une étendue spécifique. Les adresses multidiffusion comprises entre FF01:: et FF0F:: sont des adresses connues réservées.</p>
+</ul>
+
+<p>Pour identifier tous les nœuds pour les étendues nœud-local et lien-local, les adresses suivantes sont définies&nbsp;:</p>
+
+<ul>
+<li>
+FF01::1 (adresse «&nbsp;tous les nœuds&nbsp;» à étendue nœud-local)
+</li>
+<li>
+FF02::1 (adresse «&nbsp;tous les nœuds&nbsp;» à étendue lien-local)
+</li>
+</ul>
+
+<p>Pour identifier tous les routeurs pour les étendues nœud-local, lien-local et site-local, les adresses suivantes sont définies&nbsp;:</p>
+
+<ul>
+<li>
+FF01::2 (adresse tous les routeurs à étendue nœud-local)
+</li>
+<li>
+FF02::2 (adresse tous les routeurs à étendue lien-local)
+</li>
+<li>
+FF05::2 (adresse tous les routeurs à étendue site-local)
+</li>
+</ul>
+
+<p>Les 112&nbsp;bits du champ ID de groupe permettent de définir 2<sup>112</sup> ID de groupe. Toutefois, en raison du mode de mappage des adresses multidiffusion IPv6 en adresses MAC multidiffusion Ethernet, le document RFC&nbsp;2373 recommande d'affecter l'ID de groupe à partir des 32&nbsp;bits de poids faible de l'adresse IPv6 multidiffusion et d'attribuer la valeur 0 aux autres bits de l'ID de groupe d'origine. En utilisant uniquement les 32&nbsp;bits de poids faible d'un ID de groupe, celui-ci est mappé sur une adresse MAC multidiffusion Ethernet unique.</p>
+
+<h2>Adresse nœud sollicité</h2>
+
+<p>L'adresse nœud sollicité permet d'interroger efficacement les nœuds réseau pour la résolution des adresses. Dans IPv4, la trame «&nbsp;ARP request&nbsp;» fait l'objet d'une diffusion générale de niveau MAC, sollicitant tous les nœuds du segment réseau, y compris ceux n'exécutant pas IPv4. IPv6 utilise le message de sollicitation des voisins pour résoudre les adresses. Toutefois, l'adresse multidiffusion nœud sollicité est utilisée à la place de l'adresse «&nbsp;tous les nœuds&nbsp;» de l'étendue lien-local comme destination du message de sollicitation des voisins afin que tous les nœuds IPv6 de la liaison locale ne soient pas sollicités. L'adresse multidiffusion nœud sollicité comprend le préfixe FF02::1:FF00:0/104 et les 24 derniers bits de l'adresse IPv6 en cours de résolution.</p>
+
+<p>Par exemple, pour le nœud dont l'adresse IPv6 lien-local est FE80::2AA:FF:FE28:9C5A, l'adresse nœud sollicité correspondante est FF02::1:FF28:9C5A. Pour résoudre l'adresse FE80::2AA:FF:FE28:9C5A en l'adresse correspondante de la couche liaison, un nœud envoie un message de sollicitation des voisins à l'adresse nœud sollicité FF02::1:FF28:9C5A. Le nœud qui utilise l'adresse FE80::2AA:FF:FE28:9C5A est à l'écoute du trafic multidiffusion au niveau de l'adresse nœud sollicité et recense l'adresse multidiffusion correspondante à partir de la carte réseau physique en cas de correspondance entre celle-ci et les interfaces.</p>
+
+<p>Lorsque l'adresse multidiffusion nœud sollicité est utilisée, la résolution des adresses, courante sur une liaison, s'affranchit de l'utilisation d'un mécanisme sollicitant tous les nœuds réseau. De fait, très peu de nœuds sont sollicités au cours de la résolution des adresses. Concrètement, en raison de la relation entre l'adresse MAC Ethernet, l'ID d'interface IPv6 et l'adresse nœud sollicité, cette dernière joue le rôle d'une adresse pseudo-monodiffusion, permettant ainsi une résolution très efficace des adresses.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+ 
+ 

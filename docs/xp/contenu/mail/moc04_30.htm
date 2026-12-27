@@ -1,0 +1,36 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Stockage des rapports de non-remise</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_storingndrsandundeliverablemessages"></a>Stockage des rapports de non-remise</h3>
+<p>
+Lorsqu'un message n'a pu &ecirc;tre remis, le service SMTP Microsoft le renvoie &agrave; l'exp&eacute;diteur avec un rapport de non-remise. Vous pouvez sp&eacute;cifier l'emplacement o&ugrave; seront stock&eacute;s des copies des rapports de non-remise. S'il est impossible de remettre le rapport de non-remise &agrave; l'exp&eacute;diteur, une copie du message est plac&eacute;e dans le r&eacute;pertoire du courrier incorrect. </p>
+<p>
+Tous les rapports de non-remise suivent le m&ecirc;me processus de remise que les autres messages et sont donc notamment soumis &agrave; de nouvelles tentatives d'envoi. Lorsque la limite de nouvelles tentatives d'envoi est atteinte et que le rapport de non-remise n'a pu &ecirc;tre remis &agrave; l'exp&eacute;diteur, une copie du message est plac&eacute;e dans le r&eacute;pertoire du courrier incorrect. Une fois dans ce r&eacute;pertoire, les messages ne peuvent ni &ecirc;tre remis, ni renvoy&eacute;s &agrave; l'exp&eacute;diteur.</p>
+<p>
+ </p>
+<h3>Pour d&eacute;finir l'emplacement de stockage des rapports de non-remise</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP (Simple Mail Transfer Protocol), puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Messages</b>, tapez, dans <b>Envoyer une copie du rapport de non-remise &agrave;</b>, l'adresse de messagerie de la bo&icirc;te aux lettres dans laquelle vous voulez stocker les copies des rapports de non-remise. Cette adresse est facultative et peut &ecirc;tre n'importe quelle adresse de messagerie SMTP valide. Pour d&eacute;sactiver cette fonctionnalit&eacute;, cliquez dans la zone de texte pour effacer son contenu. </li>
+<li>
+Dans <b>R&eacute;pertoire du courrier incorrect</b>, tapez le r&eacute;pertoire dans lequel doivent &ecirc;tre stock&eacute;s les messages non remis. L'emplacement par d&eacute;faut est <i>racine</i>:\Inetpub\Mailroot\Badmail. Cliquez sur <b>Parcourir</b> pour s&eacute;lectionner un autre dossier. Vous pouvez indiquer un autre r&eacute;pertoire, &agrave; condition qu'il se trouve sur le m&ecirc;me serveur que le service SMTP Microsoft. </li>
+</ol>
+</body>
+</html>
+ 

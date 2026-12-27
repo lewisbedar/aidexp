@@ -1,0 +1,189 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: t (trace)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: t (trace)</h1>
+
+
+
+<p>Exécute une seule instruction et affiche le contenu de tous les registres, l'état de tous les indicateurs et la forme décodée de l'instruction exécutée. Utilisée sans paramètre, la sous-commande <b>t</b> commence l'exécution pas à pas à l'adresse spécifiée par les registres CS:IP de votre programme.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>t</b> [<b>=</b><i>adresse</i>] [<i>nombre</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse</i></dt>
+
+
+
+	<dd>Indique l'adresse à partir de laquelle Debug.exe doit commencer à exécuter les instructions pas à pas. </dd>
+
+
+
+	<dt><i>nombre</i></dt>
+
+
+
+	<dd>Indique le nombre d'instructions à exécuter pas à pas. Cette valeur doit être un nombre hexadécimal. La valeur par défaut est&nbsp;1.</dd>
+
+
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+	<li>
+
+	Exécution pas à pas d'instructions stockées dans la mémoire morte
+
+	<p>
+
+La sous-commande <b>t</b> utilise le mode d'exécution pas à pas du matériel du microprocesseur 8086 ou 8088. Vous pouvez donc aussi exécuter pas à pas des instructions stockées dans la mémoire morte (ROM). </p>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution d'une boucle, d'une instruction de chaîne répétée, d'une interruption au niveau du logiciel ou d'un sous-programme à l'aide de la sous-commande <b>p</b> (proceed), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution du programme actuellement en mémoire à l'aide de la sous-commande <b>g</b> (go), consultez Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Si l'adresse de l'instruction dans le programme est 04BA:011A, Debug.exe affiche les informations suivantes&nbsp;: </p>
+
+<p>
+
+<code>AX=0E00 BX=00FF CX=0007 DX=01FF SP=039D BP=0000 SI=005C DI=0000 <br> DS=04BA ES=04BA SS=04BA CS=O4BA IP=011A  NV UP DI NG NZ AC PE NC <br> 04BA:011A  CD21          INT     21 </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_p.htm">Debug : p (proceed)</a></li><li><a href="debug_d.htm">Debug : d (dump)</a></li><li><a href="debug_g.htm">Debug : g (go)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

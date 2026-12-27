@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Ouverture de session interactive&nbsp;: Nombre d'ouvertures de session précédentes dans le cache (au cas où le contrôleur de domaine ne serait pas disponible)</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Ouverture de session interactive&nbsp;: Nombre d'ouvertures de session précédentes dans le cache (au cas où le contrôleur de domaine ne serait pas disponible)</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+<p>Détermine le nombre de fois qu'un utilisateur peut ouvrir des sessions sur un domaine Windows en utilisant des informations de compte mises en cache.</p>
+
+<p>Les informations d'ouverture de session pour les comptes de domaine peuvent être mises en cache localement pour que, dans le cas où le contrôleur de domaine ne pourrait pas être contacté lors des ouvertures de session suivantes, un utilisateur puisse toujours ouvrir une session. Ce paramètre détermine le nombre d'utilisateurs distincts pour lesquels les informations d'ouverture de session peuvent être mises en cache localement.</p>
+<p>Si un contrôleur de domaine est indisponible et que les informations d'ouverture de session d'un utilisateur se trouvent dans le cache, l'utilisateur reçoit une invite avec le message suivant&nbsp;:</p>
+<p><i>Le contrôleur de domaine pour votre domaine n'a pu être contacté. La session a été ouverte en utilisant les informations cachées de votre compte. Les changements effectués sur votre profil depuis votre dernière session ne sont peut-être pas disponibles.</i></p>
+<p>Si un contrôleur de domaine est indisponible et que les informations d'ouverture de session d'un utilisateur ne se trouvent pas dans le cache, l'utilisateur reçoit une invite avec le message suivant&nbsp;:</p>
+
+<p><i>Le système n'a pas pu ouvrir de session car le domaine &lt;NOM_DOMAINE&gt; n'est pas disponible.</i></p>
+
+<p><b>Valeur par défaut&nbsp;:</b> 10.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>La définition de ce paramètre à 0 désactive la mise en cache locale des informations d'ouverture de session.</li>
+    <li>La valeur maximale de ce paramètre est 50.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

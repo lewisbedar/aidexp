@@ -1,0 +1,136 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Perfmon</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Perfmon</h1>
+
+
+
+<p>Vous permet d'ouvrir une console de performances <noloc>Windows&nbsp;XP</noloc> configurée avec des fichiers de paramètres de la version Windows&nbsp;NT&nbsp;4.0 de l'analyseur de performances.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>perfmon.exe</b> [<i>nom_fichier</i>] [<b>/HTMLFILE:</b><i>fichier_converti fichier_paramètres</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>.exe</b></dt> 
+
+  <dd>Spécifie le nom de l'extension de fichier.</dd>
+
+  <dt><i>nom_fichier</i></dt> 
+
+  <dd>Spécifie le nom du fichier de paramètres.</dd>
+
+  <dt><b>/HTMLFILE:</b><i>fichier_converti fichier_paramètres</i></dt> 
+
+  <dd>Spécifie le nom des fichiers convertis et le nom du fichier de paramètres Windows&nbsp;NT&nbsp;4.0 d'origine.</dd> 
+
+</dl>
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette procédure fonctionne pour les types suivants de fichiers de paramètres de l'Analyseur de performances Windows&nbsp;NT&nbsp;4.0&nbsp;: courbe (.pmc), rapport (.pmr), alerte (.pma) et journal (.pml).</li>
+
+<li>Pour afficher le fichier de configuration de Windows&nbsp;NT&nbsp;4.0 dans le Moniteur système, le système le convertit temporairement afin qu'il soit utilisé par le Moniteur système <noloc>Windows&nbsp;XP</noloc>, puis il annule la version convertie une fois que la console a démarré. Si vous souhaitez enregistrer le fichier de configuration pour l'utiliser en permanence avec le Moniteur système, tapez&nbsp;:
+
+<p><nobr><b>Perfmon</b> [nom_fichier] [/HTMLFILE:fichier_converti fichier_paramètres]</nobr></p>
+
+<p>où <b>/HTMLFILE:fichier_converti</b> représente le nom donné au fichier converti et <b>fichier_paramètres</b> le nom du fichier de paramètres d'origine de Windows&nbsp;NT&nbsp;4.0.</p></li>
+
+
+
+<li>
+
+<p>Pour plus d'informations sur l'incorporation de <b>Perfmon</b> dans vos scripts <a class="glossaire" role="button" tabindex="0" title="Infrastructure de gestion qui, dans Windows, prend en charge la surveillance et le contrôle des ressources du système par l&#x27;intermédiaire d&#x27;un jeu commun d&#x27;interfaces, et qui fournit un modèle de fonctionnement, de configuration et d&#x27;état de Windows qui se caractérise par sa cohérence et son organisation logique.">Windows Management Instrumentation (WMI)</a>, reportez-vous à l'analyse et aux journaux de scripts à l'adresse <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=257" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web des kits de ressources Microsoft <noloc>Windows</noloc></a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+</li>
+
+</ul> 
+
+<h2>Exemples</h2>
+
+<p>Pour répertorier votre fichier de paramètres, tapez&nbsp;:</p>
+
+
+
+<p><b>Perfmon myfile_overview</b></p>
+
+
+
+<p>Pour répertorier les noms de fichiers d'origine et convertis, tapez&nbsp;:</p>
+
+
+
+<p><b>Perfmon myfile_overview /Commands:newfile_review oldfile_sample.pml</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../mpconcepts/nt_sysmon_usent4.htm">Utiliser les fichiers de paramètres de la version Windows NT 4.0 de l&#x27;Analyseur de performances .</a></li><li><a href="../mpconcepts/sag_mpupgradepath.htm">Nouvelles façons d&#x27;effectuer des tâches courantes</a></li><li><a href="../mpconcepts/sag_mpmonperf_04.htm">Analyse des performances dans Windows NT 4.0</a></li><li><a href="../mpconcepts/sag_mpmonperf_05.htm">Présentation de la console Performance</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p></body></html>
+

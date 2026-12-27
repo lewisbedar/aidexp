@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configurer TCP/IP pour une configuration alternative</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour configurer TCP/IP pour une configuration alternative</p>
+
+
+
+<ol>
+
+<li>
+
+Ouvrez les<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions r&eacute;seau</a>.</li>
+
+<li>Cliquez avec le bouton droit sur la connexion r&eacute;seau &agrave; configurer, puis cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b> (pour une connexion au r&eacute;seau local) ou <b>Gestion de r&eacute;seau</b> (pour toutes les autres connexions), cliquez sur <b>Protocole Internet (TCP/IP)</b>, puis sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>Obtenir une adresse IP automatiquement</b>.</li>
+
+<li>Sous l'onglet <b>Configuration alternative</b>, cliquez sur <b>Utilisateur configur&eacute;</b>, puis indiquez les valeurs appropri&eacute;es pour les &eacute;l&eacute;ments suivants&nbsp;:</li>
+
+<ul>
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">Adresse IP</a>
+
+</li>
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Valeur à 32 bits permettant au destinataire d&#x27;un paquet IP de distinguer les parties ID réseau et ID d&#x27;hôte dans l&#x27;adresse IP. En règle générale, les masques de sous-réseau utilisent le format 255.x.x.x.">Masque de sous-r&eacute;seau</a>
+
+</li>
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Élément de configuration du protocole TCP/IP qui identifie l&#x27;adresse IP d&#x27;un router IP qu&#x27;il est possible d&#x27;atteindre directement. Configurer une passerelle par défaut crée une route par défaut dans la table de routage IP.">Passerelle par d&eacute;faut</a>
+
+</li>
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Service qui maintient les informations à propos d&#x27;une partie de la base de données DNS (Domain Name System) et répond aux requêtes DNS pour les résoudre. Un ordinateur exécutant ce service est également appelé serveur DNS.">Serveur DNS</a> principal et secondaire
+
+</li>
+
+<li>
+
+Serveur <a class="glossaire" role="button" tabindex="0" title="Service logiciel qui mappe dynamiquement les adresses IP aux noms d&#x27;ordinateur (noms NetBIOS). Cela permet aux utilisateurs d&#x27;accéder aux ressources à l&#x27;aide d&#x27;un nom plutôt que d&#x27;utiliser des adresses IP qui sont difficiles à reconnaître et à mémoriser. WINS servers support clients running Windows NT 4.0 and earlier versions of Microsoft operating systems.">WINS</a> principal et secondaire
+
+</li>
+
+</ul>
+
+<li>Cliquez sur <b>OK</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="netcfg1">XOX</span></noloc>
+
+</li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="windowsxp">XOX</span></noloc> utilise l'adressage IP priv&eacute; automatique (APIPA, <i>Automatic Private IP Addressing</i>) ou la configuration alternative pour automatiser la configuration IP (Internet Protocol) des connexions r&eacute;seau.</li>
+
+
+
+<p>Par d&eacute;faut, l'ordinateur tente en premier lieu de contacter un serveur DHCP sur le r&eacute;seau et d'obtenir de fa&ccedil;on dynamique la configuration de chaque connexion r&eacute;seau install&eacute;e, comme suit&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Si le contact avec le serveur DHCP s'&eacute;tablit et la configuration lou&eacute;e est r&eacute;ussie, la configuration <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> s'effectue.</li>
+
+<li>S'il n'est pas possible d'&eacute;tablir le contact avec un serveur DHCP dans les 60&nbsp;secondes environ ou que la configuration lou&eacute;e &eacute;choue, l'ordinateur utilise les param&egrave;tres d&eacute;finis sous l'onglet <b>Configuration alternative</b> pour d&eacute;terminer s'il doit utiliser APIPA pour la configuration <nobr>TCP/IP</nobr> automatique ou configurer <nobr>TCP/IP</nobr> &agrave; l'aide de la configuration alternative. APIPA permet &agrave; <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> <nobr>TCP/IP</nobr> de d&eacute;terminer une adresse dans la plage d'adresses IP APIPA (entre 169.254.0.1 et 169.254.255.254), le masque de sous-r&eacute;seau &eacute;tant d&eacute;fini sur 255.255.0.0.</li>
+
+</ul>
+
+<li>La plage d'adresses IP (de 169.254.0.1 &agrave; 169.254.255.254) est r&eacute;serv&eacute;e &agrave; l'usage de APIPA par l'IANA (Internet Assigned Numbers Authority). Les adresses IP appartenant &agrave; cette plage ne sont pas utilis&eacute;es sur Internet.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_disableautoconfiguration.htm">Désactiver la configuration d&#x27;adresse automatique</a></li><li><a href="sag_tcpip_pro_dynamicconfig.htm">Configurer TCP/IP pour l&#x27;adressage dynamique</a></li><li><a href="sag_tcpip_pro_manualconfig.htm">Configurer TCP/IP pour l&#x27;adressage statique</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,445 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Afficher ou modifier les propriétés d'un journal ou d'une alerte</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="ProcLabel">Pour afficher ou modifier les propriétés d'un journal ou d'une alerte</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>.</li>
+
+<li>Cliquez sur <b>Journaux de compteur</b>, <b>Journaux de suivi</b> ou sur <b>Alertes</b>.</li>
+
+<li>Dans le volet d'informations, double-cliquez sur le nom du journal ou de l'alerte.</li>
+
+<li>Affichez ou modifiez les propriétés du journal, selon le cas.</li>
+
+</ol>
+
+
+
+<table>
+
+<tr>
+
+<th>Outil à modifier</th>
+
+<th>Propriétés à définir</th>
+
+<th>Onglet à utiliser</th>
+
+</tr>
+
+<tr>
+
+
+
+<td>Alertes</td>
+
+<td>Commentaires, compteurs, seuils d'alerte et intervalle de mise à jour</td>
+
+<td><b>Général</b></td>
+
+</tr>
+
+<tr>
+
+<td>Alertes</td>
+
+<td>Actions à prendre lorsque se produit un événement&nbsp;: exécuter un programme, envoyer un message, démarrer un journal de compteur, mettre à jour le journal des événements</td>
+
+<td><b>Action</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de compteur</td>
+
+<td>Compteurs du journal de compteur et intervalle de mise à jour</td>
+
+<td><b>Général</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de compteur</td>
+
+<td>Commentaire du fichier journal du compteur, type de fichier, limites de taille, chemin d'accès et nom du fichier, paramètres de nommage automatique</td>
+
+<td><b>Fichiers journaux</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de compteur</td>
+
+<td>Méthodes et planification manuelles ou automatisées d'arrêt et de démarrage</td>
+
+<td><b>Planification</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de suivi</td>
+
+<td>Fournisseurs et événements du journal de suivi à inscrire dans le journal</td>
+
+<td><b>Général</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de suivi</td>
+
+<td>Commentaire du journal de suivi, limites de taille du fichier, chemin d'accès et nom du fichier, paramètres de nommage automatique</td>
+
+<td><b>Fichiers journaux</b></td>
+
+</tr>
+
+<tr>
+
+<td>Journaux de suivi</td>
+
+<td>Taille du tampon, limites et intervalle de transfert du journal de suivi</td>
+
+<td><b>Avancé</b></td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Pour démarrer ou arrêter un journal ou une alerte, cliquez avec le bouton droit sur son nom dans le volet d'informations et cliquez sur <b>Démarrer</b> ou sur <b>Arrêter</b>, selon le cas. Cette opération permet d'ignorer tous les paramètres planifiés de démarrage et d'arrêt et de rétablir le mode manuel de démarrage et d'arrêt. </li>
+
+</ul>
+
+</div>
+
+
+
+
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez la commande appropriée, indiquée ci-dessous :</li>
+
+</ol>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Action</th>
+
+<th>Commande</th>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour les compteurs et l'intervalle de mise à jour des journaux de compteur.</td>
+
+<td><b>logman</b> <b>update</b> <i>nom_collection</i> <b>&ndash;c</b>&nbsp;{<i>chemin</i>&nbsp;[<i>chemin...</i>]}&nbsp;|&nbsp;<b>&ndash;cf</b>&nbsp;{<i>NomFichier</i>} <b>&ndash;si</b> <i>[[hh:]mm:]ss</i></td>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour une collection de journaux de compteur, le type de fichier, les limites de taille, le chemin d'accès et le nom de fichier, ainsi que les paramètres de nommage automatique.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;f</b>&nbsp;{<i>bin</i>&nbsp;|&nbsp;<i>bincirc</i>&nbsp;|&nbsp;<i>csv</i>&nbsp;|&nbsp;<i>tsv</i>&nbsp;|&nbsp;<i>SQL</i>} <b>&ndash;max</b> <i>valeur</i> <b>&ndash;o</b> <i>chemin</i> <b>&ndash;v</b> {<i>nnnnn</i> | <i>mmjjhhmm</i>}</td>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour les méthodes et la planification d'arrêt et de démarrage manuelles en automatisées.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;b</b>&nbsp;<i>M/j/aaaa</i>&nbsp;<i>h:mm:ss</i> [<b>AM</b>&nbsp;|&nbsp;<b>PM</b>] <b>&ndash;e</b>&nbsp;<i>M/j/aaaa</i>&nbsp;<i>h:mm:ss</i> [<b>AM</b>&nbsp;|&nbsp;<b>PM</b>] <b>&ndash;r</b></td>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour les fournisseurs et événements du journal de suivi à inscrire dans le journal.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;p</b>&nbsp;<i>fournisseur</i></td>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour une collection de journaux de suivi, le type de fichier, les limites de taille de fichier, le nom de chemin et les paramètres de nommage automatique.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;f</b>&nbsp;{<i>bin</i>&nbsp;|&nbsp;<i>bincirc</i>} <b>&ndash;max</b> <i>valeur</i> <b>&ndash;o</b> <i>chemin</i> <b>&ndash;v</b> {<i>nnnnn</i> | <i>mmjjhhmm</i>}</td>
+
+</tr>
+
+<tr>
+
+<td>Pour mettre à jour la taille du tampon, les limites et l'intervalle de transfert d'un journal de suivi.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;bs</b>&nbsp;{<i>valeur</i>} <b>&ndash;nb</b>&nbsp;{<i>mini</i>&nbsp;<i>maxi</i>} <b>&ndash;ft</b>&nbsp;<i>[[hh:]mm:]ss</i></td>
+
+</tr>
+
+</table>
+
+
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>update</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Met à jour la requête de collection nommée <i>nom_collection</i>. Pour les collections de compteurs, les modifications de la requête génèrent l'arrêt, puis le redémarrage des collections.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;c</b>&nbsp;{<i>chemin</i>&nbsp;[<i>chemin...</i>]}&nbsp;|&nbsp;<b>&ndash;cf</b>&nbsp;{<i>NomFichier</i>}</td>
+
+<td>Spécifie le chemin d'accès des compteurs de performance à enregistrer dans le journal (<i>chemin</i>) ou le nom du chemin d'accès du fichier journal qui répertorie ces compteurs (<b>&ndash;cf</b> <i>NomFichier</i>). Pour afficher la liste de plusieurs chemins de compteur, séparez chaque ligne de commande par un espace ou utilisez l'option <b>-cf</b>pour afficher la liste des chemins de compteur dans un fichier d'entrée, ligne par ligne. Pour chaque chemin de compteur, utilisez le format [\\<i>ordinateur</i>]\<i>objet</i>[<i>instance</i>]\<i>compteur</i>] où :
+
+<p><i>Ordinateur</i> est le nom d'ordinateur facultatif ou l'adresse IP (Internet protocol) d'un ordinateur distant. Lorsque le nom d'ordinateur n'est pas indiqué, l'ordinateur local est utilisé par défaut. </p>
+
+<p><i>Objet</i> est l'objet compteur de performance (processus ou mémoire).</p>
+
+<p><i>Instance</i> (le cas échéant) est l'objet de performance (processus).</p>
+
+<p><i>Compteur</i> est le compteur de performance de l'objet (temps processeur).</p></td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;si</b> <i>[[hh:]mm:]ss</i></td>
+
+<td>Spécifie l'intervalle de mise à jour de la collection de compteurs en heures, minutes et secondes.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-f</b>&nbsp;<i>bin</i>&nbsp;|&nbsp;<i>bincirc</i>&nbsp;|&nbsp;<i>csv</i>&nbsp;|&nbsp;<i>tsv</i>&nbsp;|&nbsp;<i>SQL</i></td>
+
+<td>Spécifie le format de fichier utilisé pour collecter les compteurs de performance et les données d'analyse. Pour la collection des compteurs de performance, vous pouvez utiliser les formats de fichier suivants : binaire (bin), binaire circulaire (circbin), séparé par une virgule (csv) ou par une tabulation (tsv) ou de base de données SQL (SQL). Lorsqu'un format de fichier n'est pas spécifié, celui-ci prend par défaut le format binaire. Les formats binaire (bin) et binaire circulaire (circbin) sont les seuls types de fichier pris en charge pour les collections de journaux de suivi.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;max</b> {<i>valeur</i>}</td>
+
+<td>Spécifie la taille maximale en mégao-octets (Mo) du fichier de journal collecté.  Si le fichier journal dépasse la taille maximale, la collection s'arrête. Pour une base de données SQL, la taille maximale est le nombre d'enregistrements à écrire.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;o</b> <i>chemin</i></td>
+
+<td>Spécifie le nom de chemin du fichier de sortie qui collecte les compteurs de performance ou les données d'analyse. Par défaut, le nom du fichier journal de collection est celui de la requête de collection suivi de l'extension .blg pour les compteurs de performances ou de .etl pour les données d'analyse.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;v</b> {<i>nnnnn</i> | <i>mmjjhhmm</i>}</td>
+
+<td>Ces informations de contrôle de version sont annexées à la fin du fichier de sortie et du nom de chemin. Pour le contrôle de la version, utilisez un format numérique <i>nnnnn</i> ou un format de date <i>mmjjhhmm</i> (mois, jour, 24 heure, minutes).</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;b</b>&nbsp;<i>M/j/aaaa</i>&nbsp;<i>h:mm:ss</i>[<b>AM</b>&nbsp;|&nbsp;<b>PM</b>]</td>
+
+<td>Spécifie l'heure de début des collections en format sur 24 heures. Vous pouvez également spécifier l'heure de début des collections dans un format sur 12 heures en ajoutant AM ou PM dans la ligne de commande. Sauf indications contraires, la date et l'heure actuelles sont utilisées par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;e</b>&nbsp;<i>M/j/aaaa</i>&nbsp;<i>h:mm:ss</i>[<b>AM</b>&nbsp;|&nbsp;<b>PM</b>]</td>
+
+<td>Spécifie l'heure de début des collections en format sur 24 heures. Vous pouvez également spécifier l'heure de début des collections dans un format sur 12 heures en ajoutant AM ou PM dans la ligne de commande. Sauf indications contraires, la date et l'heure actuelles sont utilisées par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;r</b> <b>&ndash;[&ndash;]r</b></td>
+
+<td>Réitère la collection tous les jours aux heures spécifiées dans les options <b>&ndash;b</b> et <b>&ndash;e</b>. Ceci est valable uniquement pour les heures de début et de fin spécifiées le même jour, du même mois, de la même année.
+
+<p><b>&ndash;[&ndash;]r</b> désactive l'option de répétition.</p></td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;p</b>&nbsp;{<i>niveau</i> [<i>indicateurs</i> [<i>fournisseur</i>]]}</td>
+
+<td>Spécifie le nom du fournisseur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;bs</b> {<i>valeur</i>}</td>
+
+<td>Spécifie la taille du tampon du journal de suivi en <i>n</i> kilo-octets (Ko).</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;nb</b> {<i>mini</i> <i>maxi</i>}</td>
+
+<td>Spécifie le nombre minimal et maximal de tampons du journal de suivi.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;ft</b> <i>[[hh:]mm:]ss</i></td>
+
+<td>Spécifie si le tampon doit être vidé et la fréquence des vidages.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_smlogcfg_removecounters.htm">Supprimer des compteurs d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_addcounter.htm">Ajouter des compteurs à un journal</a></li><li><a href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d&#x27;un journal</a></li><li><a href="nt_smlogcfg_schedule.htm">Définir les paramètres de démarrage ou d&#x27;arrêt d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_tracegenl.htm">Définir les fournisseurs et les événements du journal de suivi</a></li><li><a href="nt_smlogcfg_tracebuffer.htm">Définir les tampons du journal de suivi</a></li><li><a href="nt_smlogcfg_alertaction.htm">Définir les actions d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_alertgenl.htm">Définir les compteurs et les seuils d&#x27;une alerte</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>

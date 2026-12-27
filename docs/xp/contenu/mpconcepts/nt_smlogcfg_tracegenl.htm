@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir les fournisseurs et les événements du journal de suivi</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="ProcLabel">Pour définir les fournisseurs et les événements du journal de suivi</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>, puis cliquez sur <b>Journaux de suivi</b>.</li>
+
+<li>Dans le volet d'informations, double-cliquez sur le journal.</li>
+
+<li>Pour obtenir la liste des fournisseurs installés et leur état (activé ou pas), cliquez sur <b>État du fournisseur</b>.
+
+<p>L'option <b>Fournisseurs étrangers au système</b> est sélectionnée par défaut, afin de réduire au maximum le délai d'enregistrement dans le journal de suivi.</p></li>
+
+<li>Si vous cliquez sur <b>Événements enregistrés par un fournisseur système</b>, un fournisseur par défaut (le fournisseur de suivi de noyau Windows) est utilisé pour analyser les processus, les threads et autres activités. Pour définir les événements à enregistrer dans le journal, activez les cases à cocher appropriées.</li>
+
+<li>Si vous cliquez sur <b>Fournisseurs étrangers au système</b>, vous pouvez sélectionner les fournisseurs de données souhaités (si par exemple vous avez écrit vos propres fournisseurs). Utilisez les boutons <b>Ajouter</b> ou <b>Supprimer</b>, selon le cas.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>L'enregistrement dans le journal de suivi des détails de fichier et des défauts de page peut générer un volume considérable de données. Nous vous conseillons de limiter l'enregistrement dans le journal de suivi en utilisant les options de détails du fichier et de défauts de page, à un maximum de deux heures.</li>
+
+<li>Pour enregistrer dans le journal les données provenant du noyau ou de certains fournisseurs, vous devez bénéficier de privilèges spéciaux. Utilisez la zone de texte <b>Exécuter en tant que</b> pour spécifier un compte d'administrateur afin d'effectuer cette tâche. </li>
+
+
+
+<li>Seule une instance de chaque fournisseur de suivi peut être activée à un moment donné.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+	<li>Tapez la commande appropriée parmi celles qui figurent dans les tables suivantes :</li>
+
+</ol>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Action</th>
+
+<th>Commande</th>
+
+</tr>
+
+<tr>
+
+<td>Pour afficher chaque fournisseur installé ainsi que son état.</td>
+
+<td><b>logman</b> <b>query</b> <b>providers</b></td>
+
+</tr>
+
+<tr>
+
+<td>Pour spécifier que les données collectées par le fournisseur de suivi du système sont enregistrées dans le journal. </td>
+
+<td><b>logman</b> <b>update</b> <i>nom_collection</i> <b>-P</b> <b>&quot;Windows kernel trace&quot;</b> (<i>processus</i>, <i>thread</i>, <i>disque</i>, <i>net</i>, <i>page</i>, <i>fichier</i>)</td>
+
+</tr>
+
+<tr>
+
+<td>Pour spécifier que les données collectées par le fournisseur de suivi du système sont enregistrées dans le journal.</td>
+
+<td><b>logman</b>&nbsp;<b>update</b>&nbsp;<i>nom_collection</i> <b>&ndash;p</b>&nbsp;<i>fournisseur</i></td>
+
+</tr>
+
+</table>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>query</b> <b>providers</b></td>
+
+<td>Recherche les fournisseurs installés sur le système local.</td>
+
+</tr>
+
+<tr>
+
+<td><b>update</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Met à jour la requête de collection nommée <i>nom_collection</i>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-P</b> <b>&quot;Windows kernel trace&quot;</b> (<i>processus</i>, <i>thread</i>, <i>disque</i>, <i>réseau</i>, <i>page</i>, <i>fichier</i>)</td>
+
+<td>Spécifie <b>&quot;Windows kernel trace&quot;</b> comme étant le fournisseur qui collecte les données pour le journal de suivi. <i>Processus</i>, <i>thread</i>, <i>disque</i>, <i>réseau</i>, <i>pf</i>, <i>hf</i>, <i>registre</i>, <i>image</i> et <i>fichier</i> sont des événements facultatifs à inclure dans le journal de suivi.
+
+<p>Utilisez <i>processus</i> pour inclure les données aux processus de création et de fin.</p>
+
+<p>Utilisez <i>thread</i> pour inclure les données aux threads de création et de fin.</p>
+
+<p>Utilisez <i>disque</i> pour inclure les données aux opérations d'entrée/sortie de disque.</p>
+
+<p>Utilisez <i>réseau</i> pour inclure les données aux demandes d'envoi ou de réception TCP/IP.</p>
+
+<p>Utilisez <i>pf</i> pour activer le suivi des défauts de page logiciels.</p>
+
+<p>Utilisez <i>hf</i> pour activer le suivi des défauts de page matériels.</p>
+
+<p>Utilisez <i>registre</i> pour inclure les données aux opérations du Registre.</p>
+
+<p>Utilisez <i>image</i> pour inclure les données au nom de programme du processus chargé.</p>
+
+<p>Utilisez <i>fichier</i> pour inclure les données d'entrée/sortie (E/S) de fichier.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>-P</b> <i>fournisseur</i></td>
+
+<td>Spécifie le fournisseur étranger au système qui collecte les données pour le journal de suivi</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Par exemple, pour spécifier qu'un fournisseur nommé Etranger01 est utilisé pour collecter les données pour le journal de suivi nommé journal_perf, tapez :</p>
+
+<p class="indent"><b>logman update journal_perf -P Etranger01</b></p>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_sysmon_savehtml.htm">Enregistrer les données de courbe en tant que page HTML</a></li><li><a href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d&#x27;un journal</a></li><li><a href="nt_smlogcfg_createtracelog.htm">Créer un journal de suivi</a></li><li><a href="nt_smlogcfg_changelogs.htm">Afficher ou modifier les propriétés d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_tracebuffer.htm">Définir les tampons du journal de suivi</a></li><li><a href="nt_smlogcfg_window.htm">Interface des Journaux et alertes de l&#x27;Analyseur de performances</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>

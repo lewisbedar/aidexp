@@ -1,0 +1,2806 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Netsh pour WINS</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Commandes Netsh pour WINS</h1>
+
+
+
+<p>Les commandes Netsh pour WINS offrent un outil de ligne de commande pour l'administration des serveurs WINS, qui constitue une alternative &agrave; la gestion sur console. Elles sont utiles dans les cas suivants&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Lorsque vous g&eacute;rez des serveurs WINS sur des r&eacute;seaux &eacute;tendus (WAN), vous pouvez utiliser ces commandes en mode interactif &agrave; l'invite de commandes Netsh pour une meilleure gestion des liaisons r&eacute;seau &agrave; faible d&eacute;bit.</li>
+
+<li>Lorsque vous g&eacute;rez un grand nombre de serveurs WINS, vous pouvez utiliser ces commandes en mode batch pour cr&eacute;er des scripts et automatiser les t&acirc;ches d'administration r&eacute;currentes qui doivent &ecirc;tre effectu&eacute;es sur tous les serveurs WINS.</li>
+
+</ul>
+
+
+
+<p>Les commandes suivantes sont disponibles &agrave; l'invite de commandes Netsh (distinct de l'invite de commandes Windows&nbsp;XP). Pour plus d'informations sur l'utilisation des commandes Netsh pour WINS, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utiliser les outils de ligne de commande WINS</a>.</p>
+
+
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+	 <li>Sauf sp&eacute;cification contraire, les balises de champs (tels que <b>Name=</b> et <b>EndChar=</b>) sont en option. Si vous utilisez des balises, celles-ci doivent &ecirc;tre appliqu&eacute;es &agrave; tous les param&egrave;tres de la commande. Si vous n'utilisez pas de balises, vous devez fournir une valeur pour chaque enregistrement pris en charge dans cette commande.</li>
+
+<li>Le terme &laquo;&nbsp;Persona Non Grata&nbsp;&raquo; se r&eacute;f&egrave;re aux fonctionnalit&eacute;s de serveur WINS Windows&nbsp;2000 <b>Bloquer les enregistrements pour ces propri&eacute;taires</b>.</li>
+
+     <li>Pour plus d'informations sur <b>netsh</b>, consultez <a id="specLoc" href="netsh.htm">Utilisation de Netsh</a>.</li>
+
+	<li>Pour un exemple d'utilisation de commandes Netsh pour WINS dans des fichiers batch et des scripts, consultez <a id="specLoc" href="netsh_wins_example.htm">Exemple Netsh WINS</a>.</li>
+
+<li>Vous ne pouvez pas ex&eacute;cuter ces commandes Netsh en local sur <noloc>Windows&nbsp;XP Professionnel</noloc> ou <noloc>Windows&nbsp;XP &Eacute;dition Familiale</noloc>. Pour ex&eacute;cuter ces commandes Netsh sur un ordinateur distant fonctionnant sous Windows&nbsp;2000&nbsp;Server, vous devez tout d'abord utiliser Connexion au Bureau &agrave; distance pour vous connecter &agrave; un ordinateur fonctionnant sous Windows&nbsp;2000&nbsp;Server qui ex&eacute;cute Terminal Server. Vous pouvez ex&eacute;cuter ces commandes &agrave; partir de l'invite de commandes de Windows&nbsp;2000 ou &agrave; partir de l'invite de commandes du contexte Netsh WINS. Pour que ces commandes fonctionnent &agrave; l'invite de commandes de Windows&nbsp;2000, vous devez taper <b>netsh dhcp</b> avant de taper les commandes et param&egrave;tres tels qu'ils apparaissent dans la syntaxe ci-dessous. Des diff&eacute;rences fonctionnelles peuvent appara&icirc;tre entre les commandes du contexte Netsh sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>.</li>
+
+</ul>
+
+
+
+
+
+
+
+<h2>Netsh WINS</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles &agrave; l'invite de commandes <b>wins&gt;</b>, dont la racine se trouve dans l'environnement netsh.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">server</a></p> <div class="expand">
+
+	  <p>Bascule vers le contexte du serveur sp&eacute;cifi&eacute;.  Utilis&eacute;e sans param&egrave;tres, cette commande d&eacute;signe le serveur WINS local par d&eacute;faut.</p>
+
+
+
+     <h3>Syntaxe</h3>
+
+
+
+             <p><nobr><b>server</b> [{<b>\\</b><i>NomServeur</i> | <i>AdresseIP</i>}]</nobr></p>
+
+
+
+     <h3>Param&egrave;tres</h3>
+
+		<dl>
+
+		<dt>{<b>\\</b><i>NomServeur</i> | <i>AdresseIP</i>}</dt>
+
+		<dd>Sp&eacute;cifie le serveur WINS distant (non local) vers lequel basculer le contexte de ligne de commande Netsh WINS. Identifie le serveur par son nom de serveur ou son adresse IP.</dd>  </dl>
+
+
+
+
+
+
+
+
+
+     <h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande bascule le contexte Netsh vers le serveur WINS local.</p>
+
+<p>Dans le deuxi&egrave;me exemple, la commande bascule le contexte Netsh vers un serveur distant nomm&eacute; \\WINS-SRV1.</p>
+
+<p>Dans le troisi&egrave;me exemple, la commande bascule le contexte Netsh vers un serveur distant dont l'adresse IP est 10.0.0.1.</p>
+
+	<p><b>server</b></p>
+
+ 	<p><b>server \\WINS-SRV1</b></p>
+
+	<p><b>server 10.0.0.1</b></p>
+
+
+
+</div>
+
+
+
+<h2>Serveur Netsh WINS</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles &agrave; l'invite de commandes <b>wins server&gt;</b>, dont la racine se trouve dans l'environnement netsh.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">add</a></p> <div class="expand">
+
+
+
+
+
+		<p><a class="deplier" href="#">add filter</a></p> <div class="expand">
+
+			  <p>Ajoute un filtre d&eacute;fini par l'utilisateur au serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		<h3>Syntaxe</h3>
+
+		     <p><nobr><b>add filter</b> [<b>ID=</b>]<i>ID</i> [<b>Desc=</b>]<i>DescriptionFiltre</i></nobr></p>
+
+		<h3>Param&egrave;tres</h3>
+
+		              <dl> <dt>[<b>ID=</b>]<i>ID</i></dt>
+
+					   <dd>Requis. Sp&eacute;cifie l'ID du filtre que vous voulez ajouter, en notation hexad&eacute;cimale.</dd>
+
+		               <dt>[<b>Desc=</b>]<i>DescriptionFiltre</i></dt>
+
+					   <dd>Requis. Sp&eacute;cifie une description du filtre que vous voulez ajouter.</dd></dl> </div>
+
+
+
+		<p><a class="deplier" href="#">add name</a></p> <div class="expand">
+
+			  <p>Ajoute un enregistrement de nom &agrave; la base de donn&eacute;es sur le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+			   <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>add name</b> [<b>Name=</b>]<b></b><i>NomOrdinateur</i> [[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i>] <wbr> [[<b>Scope=</b>]<i>Nom&Eacute;tendue</i>] [[<b>RecType=</b>]{<b>0</b> | <b>1</b>}] <wbr>[[<b>Group=</b>]{<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b> | <b>4</b>}] [[<b>Node=</b>]{<b>0</b> | <b>1</b> | <b>3</b>}] <wbr> [<b>IP=</b>]<b>{</b><i>AdresseIP1</i>[,<i>AdresseIP2</i>,<i>AdresseIP3</i>… ]<b>}</b></nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Name=</b>]<i>NomOrdinateur</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le nom &agrave; ajouter et inscrire dans la base de donn&eacute;es du serveur WINS.</dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i>
+
+</dt>
+
+					 <dd>Indique le 16&egrave;me caract&egrave;re du nom en notation hexad&eacute;cimale. Si ce param&egrave;tre est omis, les types d'enregistrement sont ajout&eacute;s sur base de la valeur de <b>Group=</b>. Pour plus d'informations, consultez Remarques.</dd>
+
+
+
+		             <dt> [<b>Scope=</b>]<i>Nom&Eacute;tendue</i> </dt>
+
+					 <dd>Sp&eacute;cifie le nom de l'&eacute;tendue NetBIOS.</dd>
+
+
+
+		             <dt>[<b>RecType=</b>]{<b>0</b> | <b>1</b>} </dt>
+
+					 <dd>Indique le type d'enregistrement&nbsp;: <b>0</b>-Statique (par d&eacute;faut), <b>1</b>-Dynamique. </dd>
+
+
+
+		             <dt>[<b>Group=</b>]{<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b> | <b>4</b>}</dt>
+
+					 <dd>Indique le type de groupe&nbsp;: <b>0</b>-Unique (par d&eacute;faut), <b>1</b>-Groupe, <b>2</b>-Internet <b>3</b>-Multi-h&eacute;bergement, <b>4</b>-Nom de domaine.</dd>
+
+
+
+		             <dt>[<b>Node=</b>]{<b>0</b> | <b>1</b> | <b>3</b>}
+
+</dt>
+
+					 <dd>Indique le type de n&oelig;ud NetBIOS&nbsp;: <b>0</b>-N&oelig;ud B, <b>1</b>-N&oelig;ud P (par d&eacute;faut), <b>3</b>-N&oelig;ud H. </dd>
+
+
+
+		             <dt>[<b>IP=</b>]<b>{</b><i>AdresseIP1</i>[,<i>AdresseIP2</i>,<i>AdresseIP3</i>…]<b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie l'adresse IP de l'enregistrement de nom &agrave; ajouter. Si l'ordinateur est de type multi-h&eacute;bergement, il est possible de sp&eacute;cifier plusieurs adresses IP. Utilisez des accolades ({}) pour entourer une ou plusieurs adresses IP, et s&eacute;parez les adresses par des virgules.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+			 <ul>
+
+<li>Si les param&egrave;tres <b>EndChar=</b> et <b>Group=</b> sont tous les deux utilis&eacute;s, <b>EndChar=</b> remplace <b>Group=</b>.</li>
+
+<li>Si <b>EndChar=</b> n'est pas sp&eacute;cifi&eacute;, les types d'enregistrement suivants sont ajout&eacute;s &agrave; la base de donn&eacute;es WINS sur base de la valeur de <b>Group=</b>&nbsp;:
+
+<table>
+
+	<tr>
+
+		<th>Valeur du param&egrave;tre de groupe</th>
+
+		<th>Type d'enregistrement ajout&eacute;</th>
+
+</tr>
+
+<tr>
+
+	<td>Groupe unique (0)</td>
+
+	<td>03h, 20h, 00h</td>
+
+</tr>
+
+<tr>
+
+	<td>Groupe normal (1)</td>
+
+	<td>1eh</td>
+
+</tr>
+
+<tr>
+
+	<td>Groupe sp&eacute;cial / Internet (2)</td>
+
+	<td>20h</td>
+
+</tr>
+
+<tr>
+
+	<td>Groupe multi-h&eacute;bergement (3)</td>
+
+	<td>03h, 20h, 00h</td>
+
+</tr>
+
+<tr>
+
+	<td>Groupe sp&eacute;cial / domaine (4)</td>
+
+	<td>1ch</td>
+
+</tr>
+
+</table>
+
+
+
+</li>
+
+
+
+</ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+
+
+			 <p>Dans le premier exemple, la commande ajoute un jeu d'enregistrements NetBIOS par d&eacute;faut de type 00h, 03h et 20h pour un ordinateur nomm&eacute; H&Ocirc;TEA avec une adresse IP mapp&eacute;e &eacute;gale &agrave; 10.0.0.1.</p>
+
+<p> Dans le second exemple, la commande ajoute un enregistrement 20h pour H&Ocirc;TEB, qui est un ordinateur multi-h&eacute;bergement d'adresses IP 10.0.0.2 et 10.0.0.3, sur SOUSR&Eacute;SEAUA, avec un type d'enregistrement statique et une configuration de n&oelig;ud P.</p>
+
+
+
+			<p><b>add name Name=H&Ocirc;TEA IP={10.0.0.1}</b></p>
+
+		    <p><b>add name H&Ocirc;TEB 20 SOUSR&Eacute;SEAUA 0 3 1{10.0.0.2,10.0.0.3}</b></p> </div>
+
+
+
+		   <p><a class="deplier" href="#">add partner</a></p> <div class="expand">
+
+			  <p>Ajoute un partenaire de r&eacute;plication &agrave; la liste des partenaires de r&eacute;plication sur le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>add partner</b> [<b>Server=</b>]<i>AdresseIP</i> [[<b>NetBIOS=</b>]<i>NomServeurNetBIOS</i>] [[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b>}]</p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]<i>AdresseIP</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le partenaire de r&eacute;plication &agrave; ajouter au serveur WINS. Identifie le serveur partenaire par son adresse IP.</dd>
+
+
+
+		             <dt>[<b>NetBIOS=</b>]<i>NomServeurNetBIOS</i></dt>
+
+					 <dd>Sp&eacute;cifie le partenaire de r&eacute;plication &agrave; ajouter au serveur WINS. Identifie le serveur partenaire par son nom NetBIOS.</dd>
+
+
+
+		             <dt>[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b>}</dt>
+
+					 <dd>Indique le type de partenaire &agrave; ajouter&nbsp;: <b>0</b>-Collecteur, <b>1</b>-&Eacute;metteur, <b>2</b>-Les deux (par d&eacute;faut).</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>         <ul><li>Si l'adresse IP ne se r&eacute;sout pas, le param&egrave;tre de nom NetBIOS est utilis&eacute; pour cr&eacute;er l'enregistrement du partenaire. Autrement, le param&egrave;tre NetBIOS n'est pas utilis&eacute;.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande ajoute un partenaire de r&eacute;plication d'&eacute;mission/collecte avec une adresse IP &eacute;gale &agrave; 10.2.2.2 au serveur WINS actuel.</p>
+
+		       <p><b>add partner 10.2.2.2</b></p> </div>
+
+
+
+
+
+		   <p><a class="deplier" href="#">add pngserver</a></p> <div class="expand">
+
+			  <p>Ajoute une liste de serveurs Persona Non Grata au serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		     <p><b>add pngserver</b> [<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b> </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+				<dl>
+
+		             <dt>[<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le(s) serveur(s) Persona Non Grata &agrave; ajouter. Identifie chaque serveur par son adresse IP, plac&eacute;e entre accolades ({}). Si vous fournissez une liste, les adresses IP doivent &ecirc;tre s&eacute;par&eacute;es par des virgules et plac&eacute;es entre accolades ({}).</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>        <ul><li> Cette commande permet d'ajouter le ou les nouveaux serveurs apr&egrave;s avoir v&eacute;rifi&eacute; s'ils n'&eacute;taient pas en double. La liste Persona Non Grata (PNG) est utilis&eacute;e pour sp&eacute;cifier les propri&eacute;taires (autres serveurs WINS) dont les enregistrements doivent &ecirc;tre bloqu&eacute;s pendant la r&eacute;plication.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande ajoute les serveurs WINS 10.2.2.2 et 10.2.2.3 &agrave; la liste Persona Non Grata pour le serveur WINS actuel.</p>
+
+							<p><b>add pngserver {10.2.2.2,10.2.2.3}</b></p> </div>
+
+
+
+
+
+		<p><a class="deplier" href="#">add server</a></p> <div class="expand">
+
+			  <p>Ajoute un serveur WINS &agrave; la console WINS.</p>
+
+
+
+		      <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>add server</b> [<b>Server=</b>]{<b>\\</b><i>NomServeur</i> | <i>AdresseIPServeur</i>}</nobr></p>
+
+
+
+			  <h3>Param&egrave;tres</h3>
+
+				<dl>
+
+				<dt>[<b>Server=</b>]{<b>\\</b><i>NomServeur</i> | <i>AdresseIPServeur</i>}</dt>
+
+				<dd>Requis. Sp&eacute;cifie le serveur WINS &agrave; ajouter. Identifie le serveur par son nom NetBIOS ou son adresse IP.</dd>
+
+				</dl>
+
+
+
+
+
+		     <h3>Exemples</h3>
+
+			 <p>Dans l'exemple suivant, la commande ajoute un serveur d'adresse IP 172.17.32.28 &agrave; la console WINS.</p>
+
+			<p><b>add server Server=172.17.32.28</b></p> </div> </div>
+
+<p><a class="deplier" href="#">check</a></p> <div class="expand">
+
+
+
+
+
+			<p><a class="deplier" href="#">check database</a></p> <div class="expand">
+
+			  <p>V&eacute;rifie la coh&eacute;rence de la base de donn&eacute;es WINS. Utilis&eacute;e sans param&egrave;tres, cette commande v&eacute;rifie la coh&eacute;rence de tous les r&eacute;plicas dont l'intervalle de v&eacute;rification a expir&eacute;. En conditions de surcharge, la v&eacute;rification de la coh&eacute;rence n'est pas effectu&eacute;e imm&eacute;diatement, mais apr&egrave;s l'expiration de l'intervalle de v&eacute;rification.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>check database</b> [[<b>All=</b>]{<b>1</b> | <b>0</b>}] [[<b>Force=</b>]{<b>1</b> | <b>0</b>}] </nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>All=</b>]{<b>1</b> | <b>0</b>}</dt>
+
+					 <dd>Indique s'il faut effectuer une v&eacute;rification de la coh&eacute;rence sur tous les r&eacute;plicas ou sur ceux dont l'intervalle de v&eacute;rification a expir&eacute;&nbsp;: <b>1</b>-Tous, <b>0</b>-Autrement (par d&eacute;faut).</dd>
+
+		             <dt>[<b>Force=</b>]{<b>1</b> | <b>0</b>} </dt>
+
+					 <dd>Indique s'il faut remplacer la v&eacute;rification de la coh&eacute;rence WINS en conditions de surcharge&nbsp;: <b>1</b>-Remplacer, <b>0</b>-Autrement (par d&eacute;faut).</dd>
+
+				</dl>
+
+
+
+		     <h3>Remarques</h3>         <ul><li>La v&eacute;rification de la coh&eacute;rence pour tous les r&eacute;plicas est une op&eacute;ration intensive pour le r&eacute;seau et qui peut consommer beaucoup de ressources.</li>
+
+		                    <li>Des conditions de surcharge se produisent lorsque plusieurs commandes de v&eacute;rification de la coh&eacute;rence sont ex&eacute;cut&eacute;es en moins d'une heure.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande effectue une v&eacute;rification de la coh&eacute;rence pour tous les r&eacute;plicas. Si des conditions de surcharge existent, la v&eacute;rification de la coh&eacute;rence est effectu&eacute;e apr&egrave;s l'expiration de l'intervalle de v&eacute;rification.</p>
+
+							<p><b>check database 1</b></p>
+
+
+
+
+
+		    </div>
+
+
+
+			<p><a class="deplier" href="#">check name</a></p> <div class="expand">
+
+			  <p>V&eacute;rifie une liste d'enregistrements de noms par rapport &agrave; une s&eacute;rie de serveurs WINS sp&eacute;cifi&eacute;s.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>check name</b> {<b>NameFile=</b><i>NomFichier</i> | <b>NameList={</b><i>ListeNoms</i><b>}</b>} <wbr> {<b>ServerFile=</b><i>NomFichier</i> | <b>ServerList={</b><i>ListeAdressesIPServeurs</i><b>}</b>}<wbr>[<b>InclPartner=</b>{<b>Y</b> | <b>y</b>}]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		      <dl>
+
+		             <dt>{<b>NameFile=</b><i>NomFichier</i> |  <b>NameList={</b><i>ListeNoms</i><b>}</b>}
+
+</dt>
+
+					 <dd>Requis. Sp&eacute;cifie le fichier contenant la liste de noms &agrave; v&eacute;rifier ou sp&eacute;cifie une liste de noms &agrave; v&eacute;rifier. Si vous fournissez une liste, les noms doivent &ecirc;tre s&eacute;par&eacute;s par des virgules et plac&eacute;s entre accolades ({}).</dd>
+
+
+
+
+
+
+
+		             <dt>{<b>ServerFile=</b><i>NomFichier</i> | <b>ServerList={</b><i>ListeAdressesIPServeurs</i><b>}</b>} </dt>
+
+					 <dd>Requis. Sp&eacute;cifie le fichier contenant la liste des adresses IP des serveurs &agrave; v&eacute;rifier ou sp&eacute;cifie une liste d'adresses IP de serveurs &agrave; v&eacute;rifier. Si vous fournissez une liste, les adresses IP doivent &ecirc;tre s&eacute;par&eacute;es par des virgules et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+
+
+
+
+		             <dt><b>InclPartner=</b>{<b>Y</b> | <b>y</b>}</dt>
+
+					 <dd>Sp&eacute;cifie que tous les partenaires seront inclus dans la liste de serveurs. Par d&eacute;faut, les partenaires ne sont pas inclus dans la liste.</dd>
+
+				  </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			<ul> <li>Cette commande requiert l'utilisation de balises. Si le syst&egrave;me d&eacute;tecte des incoh&eacute;rences, il essaie de les r&eacute;soudre.</li>
+
+		                    <li>Le format de <i>Nom</i> &agrave; la fois dans <i>NomFichier</i> et <i>ListeNoms</i> est <i>Nom*16&egrave;mecar</i>, o&ugrave; <i>Nom</i> est le nom de l'enregistrement et 16&egrave;mecar est le 16&egrave;me caract&egrave;re de l'enregistrement.</li>
+
+		                    <li>Dans le fichier, les noms sont s&eacute;par&eacute;s par des virgules ou des retours chariot / changements de ligne.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+			                <p>Dans le premier exemple, la commande v&eacute;rifie les donn&eacute;es WINS dans les fichiers Noms.txt et Serveurs.txt, en supposant que ces fichiers sont situ&eacute;s &agrave; l'emplacement du chemin d'acc&egrave;s sp&eacute;cifi&eacute; (racine du lecteur D).</p>
+
+
+
+		                    <p>Dans le second exemple, la commande v&eacute;rifie les noms Nom1 avec comme 16&egrave;me caract&egrave;re 03, 00 et 20h respectivement sur les serveurs d'adresse IP 10.2.2.2 et 10.2.2.3.</p>
+
+
+
+			 <p><b>check name NameFile=D:\Noms.txt ServerFile=D:\Serveurs.txt</b></p>
+
+
+
+		                    <p><b>check name NameList={Nom1*03,Nom1*00,Nom1*20}</b> <b>ServerList={10.2.2.2,10.2.2.3}</b></p>
+
+
+
+
+
+		      </div>
+
+		<p><a class="deplier" href="#">check version</a></p> <div class="expand">
+
+			  <p>V&eacute;rifie la coh&eacute;rence des num&eacute;ros d'identification de version pour les propri&eacute;taires d'enregistrements WINS dans la base de donn&eacute;es WINS.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>check version</b> [<b>Server=</b>]<i>AdresseIP</i> [[<b>File=</b>]<i>NomFichier</i>] </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt> [<b>Server=</b>]<i>AdresseIP</i></dt>
+
+					<dd>Requis. Sp&eacute;cifie l'adresse IP du serveur WINS de d&eacute;part.</dd>
+
+
+
+		             <dt>[<b>File=</b>]<i>NomFichier</i></dt>
+
+					 <dd>Sp&eacute;cifie le fichier dans lequel stocker l'index de la table des adresses IP. Si vous omettez ce param&egrave;tre, la commande <b>check version</b> cr&eacute;e le fichier Wins.rec dans le r&eacute;pertoire en cours et stocke l'index de la table des adresses IP &agrave; cet endroit.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+
+
+			 <ul><li>Si vous fournissez un nom de fichier non valide, <i>NomFichier</i> devient Wins.rec dans le r&eacute;pertoire en cours.</li>
+
+			<li>Il se peut que vous deviez &eacute;largir la fen&ecirc;tre de commande afin de pouvoir visualiser correctement la table.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+			 <p> Dans l'exemple suivant, la commande v&eacute;rifie la coh&eacute;rence des num&eacute;ros de version des enregistrements des partenaires de r&eacute;plication pour un serveur WINS d'adresse IP 10.2.2.2. </p>
+
+			 <p><b>check version 10.2.2.2</b></p>
+
+
+
+		                 </div> </div>
+
+<p><a class="deplier" href="#">delete</a></p> <div class="expand">
+
+
+
+		<p><a class="deplier" href="#">delete name</a></p> <div class="expand">
+
+			  <p>Supprime un nom inscrit dans la base de donn&eacute;es du serveur WINS.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>delete name</b> [<b>Name=</b>]<b></b><i>NomInscrit</i> [<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i> [[<b>Scope=</b>]<i>Nom&Eacute;tendue</i>] </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		   <dl>
+
+		             <dt>[<b>Name=</b>]<b></b><i>NomInscrit</i></dt>
+
+					 <dd>Requis. Indique le nom inscrit &agrave; supprimer. </dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i></dt>
+
+					 <dd>Requis. Indique le 16&egrave;me caract&egrave;re du nom de l'enregistrement &agrave; supprimer en notation hexad&eacute;cimale.</dd>
+
+
+
+		             <dt>[<b>Scope=</b>]<i>Nom&Eacute;tendue</i> </dt>
+
+<dd>Sp&eacute;cifie l'identificateur d'&eacute;tendue NetBIOS pour l'enregistrement &agrave; supprimer.</dd>
+
+
+
+
+
+				 </dl>
+
+
+
+
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande supprime les enregistrements d'affichage des messages (03h) avec comme nom d'enregistrement H&Ocirc;TEA de la base de donn&eacute;es WINS.</p>
+
+							      <p><b>delete name Name=H&Ocirc;TEA EndChar=03</b> </p>
+
+
+
+		</div>
+
+		 <p><a class="deplier" href="#">delete owners</a></p> <div class="expand">
+
+			  <p>Supprime ou d&eacute;sactive une liste de propri&eacute;taires ainsi que leurs enregistrements de la base de donn&eacute;es situ&eacute;e sur le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>delete owners</b> [<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b> <wbr>[[<b>Op=</b>]{<b>0</b> | <b>1</b>}]</p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+
+
+		<dl>             <dt>[<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b> </dt>
+
+					 <dd>Requis.  Sp&eacute;cifie une liste de serveurs propri&eacute;taires dont les enregistrements doivent &ecirc;tre supprim&eacute;s. Identifie les serveurs par le biais de leurs adresses IP, qui doivent &ecirc;tre s&eacute;par&eacute;es par des virgules et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>Op=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique votre option&nbsp;: <b>0</b>-D&eacute;sactiver (par d&eacute;faut), <b>1</b>-Supprimer. </dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande supprime tous les enregistrements appartenant au serveur WINS d'adresse IP 10.0.0.1.</p>
+
+		             <p><b>delete owners Servers={10.0.0.1} Op=1</b></p> </div>
+
+
+
+
+
+			<p><a class="deplier" href="#">delete partner</a></p> <div class="expand">
+
+			  <p>Supprime soit tous les partenaires de r&eacute;plication soit un partenaire de r&eacute;plication sp&eacute;cifique de la liste des partenaires de r&eacute;plication sur le serveur WINS sp&eacute;cifi&eacute;.  Si cette commande est utilis&eacute;e sans param&egrave;tres, tous les partenaires de r&eacute;plication sont supprim&eacute;s des listes de partenaires &agrave; la fois &eacute;metteurs et collecteurs sans demande de confirmation de la part du syst&egrave;me.</p>
+
+
+
+		       <h3>Syntaxe</h3>
+
+
+
+		     <p><b>delete partner</b> [[<b>Server=</b>]<i>AdresseIP</i>] [[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b>}] [[<b>Confirm=</b>]{<b>Y</b>|<b>y</b>}] </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		  <dl>
+
+		             <dt> [<b>Server=</b>]<i>AdresseIP</i> </dt>
+
+					 <dd>Indique le partenaire &agrave; supprimer. Identifie le partenaire par son adresse IP.</dd>
+
+
+
+		             <dt>[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b>} </dt>
+
+					<dd>Indique le type de liste de partenaires &agrave; supprimer&nbsp;: <b>0</b>-Collecte, <b>1</b>-&Eacute;mission, <b>2</b>-Les deux (par d&eacute;faut).  </dd>
+
+
+
+		            <dt>[<b>Confirm=</b>]{<b>Y</b>|<b>y</b>} </dt>
+
+					 <dd>D&eacute;clenche et termine l'op&eacute;ration sans demande de confirmation.</dd>
+
+		       </dl>
+
+
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande supprime un partenaire de type &eacute;mission/collecte avec une adresse IP &eacute;gale &agrave; 10.0.0.1 du serveur WINS actuel sans demande de confirmation.</p>
+
+		            <p><b>delete partner Server=10.0.0.1 Type=2  Confirm=Y</b> </p> </div>
+
+
+
+
+
+
+
+		<p><a class="deplier" href="#">delete pngserver</a></p> <div class="expand">
+
+			  <p>Supprime la totalit&eacute; ou une partie des serveurs Persona Non Grata de la liste des serveurs Persona Non Grata sur le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+
+
+		             <p><b>delete pngserver</b> [<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b> </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		      <dl>
+
+		             <dt>[<b>Servers=</b>]<b>{</b><i>ListeAdressesIPServeurs</i><b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie une liste de serveurs Persona Non Grata &agrave; supprimer. Identifie les serveurs Persona Non Grata par le biais de leurs adresses IP, qui doivent &ecirc;tre s&eacute;par&eacute;es par des virgules et plac&eacute;es entre accolades ({}).</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>La liste Persona Non Grata (PNG) sp&eacute;cifie les propri&eacute;taires (autres serveurs WINS) dont les enregistrements doivent &ecirc;tre bloqu&eacute;s pendant la r&eacute;plication. Si vous sp&eacute;cifiez un ensemble vide ({}), la commande <b>delete pngserver</b> supprime tous les serveurs de la liste de serveurs PNG.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande supprime les serveurs WINS 10.2.2.2 et 10.2.2.3 de la liste Persona Non Grata pour ce serveur WINS.</p>
+
+		             <p><b>delete pngserver Servers={10.2.2.2,10.2.2.3}</b></p>
+
+
+
+					 </div>
+
+
+
+		<p><a class="deplier" href="#">delete records</a></p> <div class="expand">
+
+			  <p>Supprime la totalit&eacute; ou une partie des enregistrements du serveur WINS actuel ou marque les enregistrements comme d&eacute;sactiv&eacute;s.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>delete records</b> [<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> [<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}<wbr> </b> [[<b>Op=</b>]{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		    <dl>
+
+		             <dt>[<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> </dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version d'enregistrement minimum haut et minimum bas o&ugrave; commencer la suppression. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b>  </dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version d'enregistrement maximum haut et maximum bas o&ugrave; terminer la suppression. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt> [<b>Op=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique votre option&nbsp;: <b>0</b>-Supprimer (par d&eacute;faut), <b>1</b>-D&eacute;sactiver.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>Si vous d&eacute;finissez &agrave; la fois <b>MinVer=</b> et <b>MaxVer=</b> &agrave; la valeur {0,0}, la commande <b>delete records</b> supprime tous les enregistrements.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans le premier exemple, la commande marque tous les enregistrements situ&eacute;s sur le serveur WINS comme d&eacute;sactiv&eacute;s.</p>
+
+<p>Dans le second exemple, la commande supprime tous les enregistrements compris entre 2de2d et 2de3f inclus.</p>
+
+		            <p><nobr><b>delete records MinVer={0,0} MaxVer={0,0} Op=1</b></nobr></p>
+
+<p><b>delete records MinVer={0,2de2d} MaxVer={0,2de3f}</b></p> </div>
+
+
+
+			<p><a class="deplier" href="#">delete server</a></p> <div class="expand">
+
+			  <p>Supprime un serveur WINS de la console WINS.</p>
+
+
+
+			<h3>Syntaxe</h3>
+
+
+
+				<p><nobr><b>delete server</b> [<b>Server=</b>]{<b>\\</b><i>NomServeur</i> | <i>AdresseIPServeur</i>}</nobr></p>
+
+
+
+			<h3>Param&egrave;tres</h3>
+
+				<dl>
+
+				<dt>[<b>Server=</b>]{<b>\\</b><i>NomServeur</i> | <i>AdresseIPServeur</i>}</dt>
+
+				<dd>Requis. Sp&eacute;cifie le serveur WINS &agrave; supprimer. Identifie le serveur par son nom NetBIOS ou son adresse IP.</dd>
+
+				</dl>
+
+
+
+		     <h3>Exemples</h3>
+
+			 <p>Dans l'exemple suivant, la commande supprime le serveur d'adresse IP 172.31.255.254 de la console WINS.</p>
+
+			 <p><b>delete server Server=172.31.255.254</b></p> </div> </div>
+
+
+
+<p><a class="deplier" href="#">init</a></p> <div class="expand">
+
+
+
+
+
+		<p><a class="deplier" href="#">init backup</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche la sauvegarde de la base de donn&eacute;es WINS dans un r&eacute;pertoire sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, cette commande effectue une sauvegarde compl&egrave;te dans le chemin de sauvegarde par d&eacute;faut actuellement d&eacute;fini.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		     <p><nobr><b>init backup</b> [[<b>Dir=</b>]<i>R&eacute;pSauvegarde</i>] [[<b>Type=</b>]{<b>0</b> | <b>1</b>}] </nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		  <dl>
+
+		             <dt> [<b>Dir=</b>]<i>R&eacute;pSauvegarde</i> </dt>
+
+					 <dd>Sp&eacute;cifie le r&eacute;pertoire dans lequel les sauvegardes sont stock&eacute;es. Si ce param&egrave;tre est omis, le chemin de sauvegarde par d&eacute;faut actuellement d&eacute;fini est utilis&eacute;. </dd>
+
+
+
+		             <dt>[<b>Type=</b>]{<b>0</b> | <b>1</b>} </dt>
+
+					 <dd>Indique le type de sauvegarde&nbsp;: <b>0</b>-Sauvegarde compl&egrave;te (par d&eacute;faut), <b>1</b>-Sauvegarde incr&eacute;mentielle.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+			<ul><li>Une sauvegarde WINS ne peut &ecirc;tre utilis&eacute;e que pour une sauvegarde locale sur le m&ecirc;me serveur. La sauvegarde de serveurs WINS distants n'est pas prise en charge.</li> <li>Les fichiers de sauvegarde sont automatiquement cr&eacute;&eacute;s dans le sous-r&eacute;pertoire wins_bak du r&eacute;pertoire <b>Dir=</b>.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande provoque une sauvegarde compl&egrave;te de la base de donn&eacute;es WINS sur le serveur WINS local dans le dossier C:\FichiersWINS\wins_bak. WINS cr&eacute;e automatiquement le sous-r&eacute;pertoire wins_bak.</p>
+
+
+
+		<p><b>init backup Dir=C:\FichiersWINS Type=0</b></p>
+
+
+
+		</div>
+
+
+
+		<p><a class="deplier" href="#">init compact</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche le compactage de la base de donn&eacute;es du serveur WINS.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>init compact</b></p>
+
+		      <h3>Param&egrave;tres</h3>
+
+			  <p>aucun</p>
+
+
+
+
+
+		    </div>
+
+
+
+			<p><a class="deplier" href="#">init export</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche l'exportation de la base de donn&eacute;es du serveur WINS dans un fichier.</p>
+
+
+
+		   <h3>Syntaxe</h3>
+
+
+
+		             <p><b>init export</b></p>
+
+		     <h3>Param&egrave;tres</h3>
+
+			  <p>aucun</p>
+
+
+
+
+
+		    </div>
+
+
+
+			<p><a class="deplier" href="#">init import</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche l'importation de mappages statiques depuis un fichier Lmhosts.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>init import</b> [<b>File=</b>]<i>FichierImportation</i> </nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+
+
+		            <dl> <dt>[<b>File=</b>]<i>FichierImportation</i> </dt>
+
+					 <dd>Requis. Sp&eacute;cifie le fichier texte au format Lmhosts utilis&eacute; pour l'importation des mappages statiques dans la base de donn&eacute;es WINS.</dd></dl>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande importe les mappages statiques du fichier Fixedip.sam, situ&eacute; &agrave; l'emplacement du chemin d'acc&egrave;s C:\FichiersWINS, en tant que nouveaux mappages statiques dans la base de donn&eacute;es WINS locale.</p>
+
+
+
+		      <p><b>init import File=C:\FichiersWINS\Fixedip.sam</b></p> </div>
+
+
+
+			<p><a class="deplier" href="#">init pull</a></p> <div class="expand">
+
+			  <p>Active et envoie un d&eacute;clencheur de collecte &agrave; un autre serveur WINS.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>init pull</b> [<b>Server=</b>]{<i>NomServeurCollecte</i> | <i>AdresseIP</i>}</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]{<b>\\</b><i>NomServeurCollecte</i> | <i>AdresseIP</i>}</dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur WINS vers lequel envoyer un d&eacute;clencheur de collecte. Identifie le serveur par son nom de serveur ou son adresse IP.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>Si le nom de serveur fourni ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, l'op&eacute;ration &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande active et envoie un d&eacute;clencheur de collecte au serveur WINS 10.2.2.2.</p>
+
+		             <p><b>init pull Server=10.2.2.2</b></p> </div>
+
+		<p><a class="deplier" href="#">init pullrange</a></p> <div class="expand">
+
+			  <p>Active et r&eacute;cup&egrave;re une s&eacute;rie d'enregistrements d'un autre serveur WINS.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>init pullrange</b> [<b>Owner=</b>]<i>IPServeurPropri&eacute;taire</i>  [<b>Server=</b>]<i>IPServeurCollecte</i><wbr> [<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> [<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Owner=</b>]<i>IPServeurPropri&eacute;taire</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur WINS contenant les enregistrements &agrave; collecter. Identifie le serveur par son adresse IP.</dd>
+
+
+
+		             <dt> [<b>Server=</b>]<i>IPServeurCollecte</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur WINS qui collecte la s&eacute;rie d'enregistrements. Identifie le serveur par son adresse IP.</dd>
+
+
+
+		             <dt>[<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> </dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version maximum haut et maximum bas des enregistrements &agrave; collecter. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version minimum haut et minimum bas des enregistrements &agrave; collecter. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}). </dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+			       <ul><li>Si vous d&eacute;finissez &agrave; la fois <b>MaxVer=</b> et <b>MinVer=</b> &agrave; la valeur {0,0}, la commande <b>init pullrange</b> collecte la s&eacute;rie compl&egrave;te d'enregistrements.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                <p>Dans l'exemple suivant, la commande active et envoie un d&eacute;clencheur de collecte au serveur WINS 10.2.2.3 pour tous les enregistrements appartenant au serveur WINS 10.2.2.2.</p>
+
+		      <p><nobr><b>init pullrange Owner=10.2.2.2 Server=10.2.2.3 MaxVer={0,0}<wbr> MinVer={0,0}</b></nobr></p> </div>
+
+		<p><a class="deplier" href="#">init push</a></p> <div class="expand">
+
+			  <p>Active et envoie un d&eacute;clencheur d'&eacute;mission &agrave; un autre serveur WINS.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>init push</b> [<b>Server=</b>]{<b>\\</b><i>NomServeur&Eacute;mission</i> | <i>AdresseIP</i>}<wbr> [[<b>PropReq=</b>]{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]{<b>\\</b><i>NomServeur&Eacute;mission</i> | <i>AdresseIP</i>}</dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur WINS vers lequel envoyer un d&eacute;clencheur d'&eacute;mission. Identifie le serveur par son nom ou son adresse IP.</dd>
+
+
+
+		             <dt>[<b>PropReq=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique votre demande de propagation&nbsp;: <b>0</b>-&Eacute;mettre vers le serveur sp&eacute;cifi&eacute; uniquement (par d&eacute;faut), <b>1</b>-Obliger le serveur &agrave; propager le d&eacute;clencheur d'&eacute;mission vers tous ses partenaires. </dd>
+
+					</dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>Si le nom de serveur fourni ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, l'op&eacute;ration &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande active et envoie un d&eacute;clencheur d'&eacute;mission au serveur WINS 10.2.2.2 et oblige celui-ci &agrave; propager le d&eacute;clencheur vers tous ses partenaires de r&eacute;plication.</p>
+
+
+
+		       <p><nobr><b>init push Server=10.2.2.2 PropReq=1</b></nobr></p>
+
+
+
+			   </div>
+
+		<p><a class="deplier" href="#">init replicate</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche et force une r&eacute;plication imm&eacute;diate de la base de donn&eacute;es avec les partenaires de r&eacute;plication.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>init replicate</b></p>
+
+
+
+		      <h3>Param&egrave;tres</h3>
+
+			  	<p>aucun</p>
+
+
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>Cette commande d&eacute;clenche une r&eacute;plication d'&eacute;mission/collecte avec tous les partenaires de r&eacute;plication pour ce serveur. </li></ul>
+
+
+
+		   	   </div>
+
+
+
+		<p><a class="deplier" href="#">init restore</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche la restauration de la base de donn&eacute;es WINS depuis un r&eacute;pertoire et un fichier du serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>init restore</b> [<b>Dir=</b>]<i>R&eacute;pRestauration</i> </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Dir=</b>]<i>R&eacute;pRestauration</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le r&eacute;pertoire &agrave; partir duquel restaurer les fichiers.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>
+
+			           <ul><li>Les sauvegardes WINS ne peuvent &ecirc;tre que restaur&eacute;es localement sur le m&ecirc;me serveur. Vous ne pouvez pas restaurer la base de donn&eacute;es WINS depuis un ordinateur distant.</li>
+
+		                   <li> <b>Dir=</b> doit contenir un sous-r&eacute;pertoire wins_bak, qui lui-m&ecirc;me contient le fichier de base de donn&eacute;es, mais ce sous-r&eacute;pertoire ne doit pas &ecirc;tre inclus dans le param&egrave;tre <b>Dir=</b>.</li> </ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande restaure la base de donn&eacute;es WINS &agrave; partir du fichier de sauvegarde de base de donn&eacute;es situ&eacute; &agrave; l'emplacement C:\FichiersWINS.</p>
+
+		             <p><b>init restore Dir=C:\FichiersWINS</b> </p>
+
+
+
+		   	   </div>
+
+		<p><a class="deplier" href="#">init scavenge</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche le nettoyage de la base de donn&eacute;es WINS pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>init scavenge</b></p>
+
+
+
+		      <h3>Param&egrave;tres</h3>
+
+			  	<p>aucun</p>
+
+
+
+		     <h3>Remarques</h3>         <ul><li> Cette commande supprime les informations obsol&egrave;tes de la base de donn&eacute;es WINS.</li></ul>
+
+
+
+		   	   </div>
+
+		<p><a class="deplier" href="#">init search</a></p> <div class="expand">
+
+			  <p>D&eacute;clenche la recherche du nom d'enregistrement sp&eacute;cifi&eacute; dans la base de donn&eacute;es WINS.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>init search</b> [<b>Name=</b>]<i>NomEnregistrement</i> [[<b>EndChar=</b>]<i>Caract&egrave;reFin</i>] <wbr> [[<b>Case=</b>]{<b>0</b> | <b>1</b>}] [[<b>File=</b>]<i>NomFichier</i>]</nobr> </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		  <dl>
+
+		             <dt>[<b>Name=</b>]<i>NomEnregistrement</i> </dt>
+
+					 <dd>Requis. Sp&eacute;cifie le nom de l'enregistrement &agrave; rechercher.</dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>Caract&egrave;reFin</i> </dt>
+
+					 <dd>Indique le 16&egrave;me caract&egrave;re de l'enregistrement de nom NetBIOS. Si ce param&egrave;tre est omis, la recherche renvoie tous les enregistrements qui correspondent &agrave; la cha&icirc;ne de caract&egrave;res introduite en tant que valeur de <b>Name=</b>. Pour plus d'informations, consultez Remarques. </dd>
+
+
+
+		             <dt>[<b>Case=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique la pr&eacute;f&eacute;rence de casse pour le nom&nbsp;: <b>0</b>-Ignorer la casse du nom (par d&eacute;faut), <b>1</b>-Respecter la casse du nom.</dd>
+
+
+
+		             <dt>[<b>File=</b>]<i>NomFichier</i></dt>
+
+					 <dd>Sp&eacute;cifie le fichier dans lequel stocker la sortie ASCII en texte brut. Si ce param&egrave;tre est omis, la sortie est affich&eacute;e dans la fen&ecirc;tre d'invite de commandes.</dd>
+
+									   </dl>
+
+<h3>Remarques</h3>
+
+			           <ul><li>Si vous n'introduisez aucune valeur pour <b>EndChar=</b>, la recherche renvoie tous les enregistrements qui correspondent &agrave; la cha&icirc;ne de caract&egrave;res introduite en tant que valeur de <b>Name=</b>.  Par exemple, si la base de donn&eacute;es contient un enregistrement nomm&eacute; MYPC-1, une recherche qui utilise MYPC comme valeur du param&egrave;tre de nom renvoie tous les enregistrements commen&ccedil;ant par ce mod&egrave;le de nom, ind&eacute;pendamment du type d'enregistrement&nbsp;:</li>
+
+<p><table>
+
+	<tr>
+
+		<th>Nom d'enregistrement</th>
+
+		<th>Type d'enregistrement</th>
+
+</tr>
+
+	<tr>
+
+		<td>MYPC-1</td>
+
+		<td>[00h]Station de travail</td>
+
+</tr>
+
+	<tr>
+
+		<td>MYPC-1</td>
+
+		<td>[01h]Autre</td>
+
+</tr>
+
+	<tr>
+
+		<td>MYPC-1</td>
+
+		<td>[03h]Affichage des messages</td>
+
+</tr>
+
+</table></p>
+
+<p>Si vous sp&eacute;cifiez une valeur pour <b>EndChar=</b>, seuls les enregistrements qui correspondent au nom et au type d'enregistrement sont renvoy&eacute;s.  Par exemple, si la valeur de <b>Name=</b> est MYPC et que la valeur de EndChar est 00, la recherche suivante renvoie les r&eacute;sultats ci-dessous&nbsp;:</p>
+
+<p><table>
+
+	<tr>
+
+		<th>Nom d'enregistrement</th>
+
+		<th>Type d'enregistrement</th>
+
+</tr>
+
+	<tr>
+
+		<td>MYPC-1</td>
+
+		<td>[00h]Station de travail</td>
+
+</tr>
+
+</table></p></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande recherche les enregistrements nomm&eacute;s dc1 avec 1c comme caract&egrave;re de fin, ignore la casse du nom, et envoie les informations dans le fichier noms.txt situ&eacute; dans C:\FichiersWINS.</p>
+
+		             <p><nobr><b>init search Name=dc1 EndChar=1c Case=0 File=C:\FichiersWINS\noms.txt</b></nobr></p>
+
+
+
+			</div> </div>
+
+
+
+<p><a class="deplier" href="#">reset</a></p> <div class="expand">
+
+
+
+
+
+			<p><a class="deplier" href="#">reset counter</a></p> <div class="expand">
+
+			  <p>R&eacute;initialise les statistiques pour le serveur WINS local.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>reset counter</b></p>
+
+			<h3>Param&egrave;tres</h3>
+
+			<p>aucun</p>
+
+
+
+
+
+
+
+		</div> </div>
+
+
+
+<p><a class="deplier" href="#">set</a></p> <div class="expand">
+
+
+
+
+
+		<p><a class="deplier" href="#">set autopartnerconfig</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les informations de configuration automatique des partenaires de r&eacute;plication pour le serveur. Utilis&eacute;e sans param&egrave;tres, cette commande r&eacute;initialise la configuration automatique des partenaires (d&eacute;sactiv&eacute;e). </p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set autopartnerconfig</b> [[<b>State=</b>]{<b>0</b> | <b>1</b>}]<wbr> [[<b>Interval=</b>]<i>Valeur</i>] [[<b>TTL=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique le param&eacute;trage des informations de configuration automatique des partenaires de r&eacute;plication&nbsp;: <b>0</b>-R&eacute;initialiser (par d&eacute;faut), <b>1</b>-D&eacute;finir.</dd>
+
+
+
+		             <dt>[<b>Interval=</b>]<i>Valeur</i> </dt>
+
+					 <dd>Indique la valeur de l'intervalle de multidiffusion, en secondes.</dd>
+
+
+
+		             <dt>[<b>TTL=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur de la dur&eacute;e de vie (TTL, Time-To-Live) des datagrammes de multidiffusion entre les serveurs WINS partenaires. La valeur de la dur&eacute;e de vie doit &ecirc;tre comprise entre 1 et 32.</dd>
+
+		       </dl>
+
+
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit les informations de configuration automatique pour ce serveur WINS &agrave; un intervalle de multidiffusion de 3.600&nbsp;secondes et une valeur de dur&eacute;e de vie de 20.</p>
+
+
+
+		      <p><nobr><b>set autopartnerconfig State=0 Interval=3600 TTL=20</b></nobr></p> </div>
+
+
+
+		<p><a class="deplier" href="#">set backuppath</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres de sauvegarde pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set backuppath</b> [<b>Dir=</b>]<i>NouveauChemin</i><wbr> [[<b>Shutdown=</b>]{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		     <dl>
+
+		             <dt>[<b>Dir=</b>]<i>NouveauChemin</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le chemin d'acc&egrave;s de sauvegarde pour la base de donn&eacute;es du serveur. Si ce param&egrave;tre est omis, le chemin d'acc&egrave;s par d&eacute;faut est C:\.</dd>
+
+
+
+		             <dt>[<b>Shutdown=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique le param&eacute;trage de la sauvegarde pendant l'arr&ecirc;t&nbsp;: <b>0</b>-D&eacute;sactiver la sauvegarde de la base de donn&eacute;es WINS pendant l'arr&ecirc;t (par d&eacute;faut), <b>1</b>-Activer la sauvegarde de la base de donn&eacute;es WINS pendant l'arr&ecirc;t.</dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande provoque la sauvegarde automatique de la base de donn&eacute;es WINS dans C:\FichiersWINS par le serveur WINS lors de chaque arr&ecirc;t du serveur.</p>
+
+		             <p><nobr><b>set backuppath Dir=C:\FichiersWINS Shutdown=1</b></nobr></p> </div>
+
+				<p><a class="deplier" href="#">set burstparam</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres de la prise en charge du traitement en rafale pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set burstparam</b> [<b>State=</b>]{<b>0</b> | <b>1</b>} <wbr> [[<b>Value=</b>]<i>TailleFileAttente</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		     <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Requis. Indique le param&eacute;trage de la prise en charge du traitement en rafale&nbsp;: <b>0</b>-R&eacute;initialiser ou d&eacute;sactiver la prise en charge du traitement en rafale pour le serveur WINS, <b>1</b>-D&eacute;finir ou activer la prise en charge du traitement en rafale pour le serveur WINS.</dd>
+
+
+
+		             <dt>[<b>Value=</b>]<i>TailleFileAttente</i></dt>
+
+					<dd>Sp&eacute;cifie la valeur de la taille de file d'attente pour le mode rafale. La taille de file d'attente doit &ecirc;tre comprise entre 50 et 5.000.</dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit la taille de la file d'attente pour le mode rafale de mani&egrave;re &agrave; permettre 1.000 demandes d'inscription et de renouvellement de clients avant que le serveur WINS n'utilise la prise en charge du traitement en rafale.</p>
+
+		             <p><b>set burstparam State=1 Value=1000</b></p> </div>
+
+
+
+		<p><a class="deplier" href="#">set defaultparam</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres par d&eacute;faut pour la configuration du serveur WINS.</p>
+
+
+
+			 <h3>Syntaxe</h3>
+
+
+
+			 		 <p><b>set defaultparam</b></p>
+
+			 <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+			 <h3>Remarques</h3>
+
+
+
+			        <ul><li>Cette commande d&eacute;finit tous les param&egrave;tres de configuration du serveur WINS &agrave; leur valeur par d&eacute;faut.  Il est recommand&eacute; d'ex&eacute;cuter cette commande apr&egrave;s l'installation du service WINS afin de configurer le serveur avec des param&egrave;tres par d&eacute;faut.</li></ul> </div>
+
+
+
+		<p><a class="deplier" href="#">set logparam</a></p> <div class="expand">
+
+			  <p>D&eacute;finit ou r&eacute;initialise la base de donn&eacute;es ainsi que les param&egrave;tres d'enregistrement des &eacute;v&eacute;nements d&eacute;taill&eacute;s. Utilis&eacute;e sans param&egrave;tres, cette commande conserve les valeurs actuelles.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set logparam</b> [[<b>DBChange=</b>]{<b>0</b> | <b>1</b>}] [[<b>Event=</b>]{<b>0</b> | <b>1</b>}]</nobr> </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>DBChange=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique si vous voulez enregistrer dans un journal les modifications apport&eacute;es &agrave; la base de donn&eacute;es&nbsp;: <b>1</b>-Permettre l'enregistrement des modifications de la base de donn&eacute;es dans des fichiers journaux JET (par d&eacute;faut), <b>0</b>-R&eacute;initialiser cette option. </dd>
+
+
+
+		             <dt>[<b>Event=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique les d&eacute;tails des &eacute;v&eacute;nements&nbsp;: <b>1</b>-Enregistrer les &eacute;v&eacute;nements d&eacute;taill&eacute;s dans le journal des &eacute;v&eacute;nements du syst&egrave;me, <b>0</b>-R&eacute;initialiser cette option (par d&eacute;faut).</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			 <ul><li>Le moteur de la base de donn&eacute;es WINS peut enregistrer les modifications apport&eacute;es &agrave; la base de donn&eacute;es dans des fichiers s&eacute;par&eacute;s. Cette option est activ&eacute;e par d&eacute;faut car elle am&eacute;liore les performances des op&eacute;rations de la base de donn&eacute;es.</li>
+
+		              <li>Le serveur WINS peut enregistrer les informations des &eacute;v&eacute;nements d&eacute;taill&eacute;s dans le journal des &eacute;v&eacute;nements du syst&egrave;me. Cette option est d&eacute;sactiv&eacute;e par d&eacute;faut car elle consomme une grande quantit&eacute; de ressources.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit les param&egrave;tres de journalisation pour ce serveur WINS afin de permettre l'enregistrement des modifications de la base de donn&eacute;es dans des fichiers JET et d'enregistrer les &eacute;v&eacute;nements d&eacute;taill&eacute;s dans le journal des &eacute;v&eacute;nements du syst&egrave;me.</p>
+
+
+
+		       <p><b>set logparam Event=1</b></p> </div>
+
+
+
+		<p><a class="deplier" href="#">set migrateflag</a></p> <div class="expand">
+
+			  <p>D&eacute;finit l'indicateur de migration pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		            <p><nobr><b>set migrateflag</b> [<b>State=</b>]{<b>0</b> | <b>1</b>}</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		            <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					<dd>Requis. Indique l'&eacute;tat de l'indicateur de migration&nbsp;: <b>0</b>-D&eacute;finir l'indicateur de migration inactif, <b>1</b>-D&eacute;finir l'indicateur de migration actif. </dd>
+
+		       </dl>
+
+			<h3>Remarques</h3>
+
+<ul><li>L'indicateur de migration d&eacute;termine si des mappages statiques uniques peuvent &ecirc;tre remplac&eacute;s par des enregistrements dynamiques. </li></ul>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit l'indicateur de migration afin de permettre le remplacement des mappages statiques uniques par des enregistrements dynamiques pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+		            <p><b>set migrateflag State=1</b></p>
+
+
+
+		    	</div>
+
+
+
+		<p><a class="deplier" href="#">set namerecord</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les intervalles utilis&eacute;s pour d&eacute;terminer &agrave; quel moment les enregistrements de noms WINS sont renouvel&eacute;s, supprim&eacute;s et v&eacute;rifi&eacute;s sur le serveur WINS sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, cette commande conserve les valeurs actuelles.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set namerecord</b> [[<b>Renew=</b>]<i>Valeur</i>] [[<b>Extinction=</b>]<i>Valeur</i>] <wbr>[[<b>ExTimeout=</b>]<i>Valeur</i>] [[<b>Verification=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		      <dl>
+
+		             <dt>[<b>Renew=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur de l'intervalle de taux de renouvellement, en secondes.</dd>
+
+
+
+		             <dt>[<b>Extinction=</b>]<i>Valeur</i> </dt>
+
+					 <dd>Indique la valeur de l'intervalle d'extinction, en secondes.</dd>
+
+
+
+		             <dt>[<b>ExTimeout=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur du d&eacute;lai d'extinction, en secondes.</dd>
+
+
+
+		             <dt>[<b>Verification=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur de l'intervalle de v&eacute;rification, en secondes.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>          <ul><li>Tous les param&egrave;tres sont en option. Les valeurs pr&eacute;c&eacute;demment d&eacute;finies ou par d&eacute;faut des param&egrave;tres non utilis&eacute;s sont conserv&eacute;es. </li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit chacune de ces valeurs pour les enregistrements de noms sur ce serveur WINS.</p>
+
+		      <p><nobr><b>set namerecord Renew=3600 Extinction=7200 ExTimeout=86400 Verification=2073600</b></nobr></p> </div>
+
+
+
+		<p><a class="deplier" href="#">set periodicdbchecking</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres de v&eacute;rification p&eacute;riodique de la coh&eacute;rence de la base de donn&eacute;es pour le serveur WINS sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, cette commande conserve les valeurs actuelles.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set periodicdbchecking</b> [[<b>State=</b>]{<b>0</b> | <b>1</b>}] [[<b>MaxRec=</b>]<i>Valeur</i>]  <wbr>[[<b>CheckAgainst=</b>]{<b>0</b> | <b>1</b>}] [[<b>CheckEvery=</b>]<i>Valeur</i>] [[<b>Start=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		  <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Requis. Indique s'il faut v&eacute;rifier l'&eacute;tat de la base de donn&eacute;es WINS&nbsp;: <b>0</b>-D&eacute;sactiver, <b>1</b>-Activer (par d&eacute;faut). Si vous d&eacute;finissez la valeur de ce param&egrave;tre &agrave; 0, toutes les v&eacute;rifications seront d&eacute;sactiv&eacute;es ind&eacute;pendamment de la valeur des autres param&egrave;tres.</dd>
+
+
+
+		             <dt> [<b>MaxRec=</b>]<i>Valeur</i>  </dt>
+
+					 <dd>Sp&eacute;cifie le nombre maximal d'enregistrements v&eacute;rifi&eacute;s &agrave; chaque p&eacute;riode. Si ce param&egrave;tre est omis, sa valeur par d&eacute;faut est 30.000.
+
+		                              </dd>
+
+
+
+		             <dt>[<b>CheckAgainst=</b>]{<b>0</b> | <b>1</b>} </dt>
+
+					 <dd>Indique le serveur auquel il faut se r&eacute;f&eacute;rer pour la v&eacute;rification&nbsp;: <b>0</b>-Serveur propri&eacute;taire (par d&eacute;faut), <b>1</b>-Serveur s&eacute;lectionn&eacute; de mani&egrave;re al&eacute;atoire.</dd>
+
+
+
+		             <dt>[<b>CheckEvery=</b>]<i>Valeur</i></dt>
+
+					 <dd>Sp&eacute;cifie la fr&eacute;quence de la v&eacute;rification de la coh&eacute;rence de la base de donn&eacute;es WINS, en heures. Si ce param&egrave;tre est omis, sa valeur par d&eacute;faut est 24&nbsp;heures.</dd>
+
+
+
+		             <dt>[<b>Start=</b>]<i>Valeur</i></dt>
+
+					 <dd>Sp&eacute;cifie l'heure, en secondes, &agrave; laquelle il faut d&eacute;marrer la v&eacute;rification de la coh&eacute;rence.</dd>
+
+		       </dl>
+
+<h3>Remarques</h3>
+
+<ul><li>Afin de d&eacute;finir des intervalles de v&eacute;rification p&eacute;riodiques de la coh&eacute;rence, il est recommand&eacute; de sp&eacute;cifier des valeurs pour les param&egrave;tres <b>CheckEvery</b> et <b>Start</b>. Si vous voulez modifier les param&egrave;tres existants de la v&eacute;rification p&eacute;riodique de la coh&eacute;rence, indiquez uniquement des valeurs pour le param&egrave;tre <b>State</b> ainsi que pour le ou les param&egrave;tres que vous voulez modifier. Les param&egrave;tres pour lesquels vous ne fournissez pas de valeur restent inchang&eacute;s.</li></ul>
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande v&eacute;rifie la base de donn&eacute;es WINS en fonction d'un partenaire de r&eacute;plication al&eacute;atoire, chaque heure et en commen&ccedil;ant &agrave; 3.600&nbsp;secondes.</p>
+
+
+
+		  <p><nobr><b>set periodicdbchecking State=1 MaxRec=1000 CheckAgainst=1 CheckEvery=1 Start=3600</b></nobr> </p> </div>
+
+
+
+
+
+		<p><a class="deplier" href="#">set pullparam</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres du partenaire collecteur par d&eacute;faut pour le serveur WINS sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, cette commande conserve les valeurs pr&eacute;c&eacute;demment d&eacute;finies ou par d&eacute;faut. </p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set pullparam</b> [[<b>State=</b>]{<b>0</b> | <b>1</b>}]  [[<b>Strtup=</b>]{<b>0</b> | <b>1</b>}] <wbr>[[<b>Start=</b>]<i>Valeur</i>] [[<b>Interval=</b>]<i>Valeur</i>] [[<b>Retry=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		    <dl>
+
+		             <dt> [<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Requis. Indique si vous voulez que les connexions permanentes soient utilis&eacute;es avec les partenaires collecteurs&nbsp;: <b>0</b>-Ne pas utiliser les connexions permanentes avec les partenaires collecteurs, <b>1</b>-Utiliser les connexions permanentes avec les partenaires collecteurs.</dd>
+
+
+
+		             <dt> [<b>Strtup=</b>]{<b>0</b> | <b>1</b>} </dt>
+
+					 <dd>Indique si la r&eacute;plication de collecte doit commencer au d&eacute;marrage&nbsp;: <b>0</b>-Ne pas commencer la r&eacute;plication de collecte au d&eacute;marrage (par d&eacute;faut), <b>1</b>-Commencer la r&eacute;plication de collecte au d&eacute;marrage.</dd>
+
+
+
+		             <dt>[<b>Start=</b>]<i>Valeur</i>
+
+</dt>
+
+					 <dd>Sp&eacute;cifie l'heure de d&eacute;marrage du d&eacute;clencheur de collecte, en secondes.</dd>
+
+
+
+		             <dt>[<b>Interval=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur de l'intervalle de r&eacute;plication, en secondes.</dd>
+
+
+
+		             <dt>[<b>Retry=</b>]<i>Valeur</i></dt>
+
+					 <dd>Sp&eacute;cifie le nombre de r&eacute;essais de la r&eacute;plication.</dd>
+
+		       </dl>
+
+		<h3>Remarques</h3>
+
+<ul><li>Si vous ne sp&eacute;cifiez pas de valeur pour <b>Interval=</b>, seule une r&eacute;plication a lieu.</li><li>Si vous ne sp&eacute;cifiez pas de valeur pour <b>Start=</b>, l'ex&eacute;cution de la commande d&eacute;marre le d&eacute;clencheur de collecte.</li></ul>
+
+
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit les param&egrave;tres du partenaire collecteur par d&eacute;faut pour ce serveur WINS de mani&egrave;re &agrave; utiliser une connexion permanente avec les partenaires collecteurs, commencer la r&eacute;plication au d&eacute;marrage, d&eacute;marrer le d&eacute;clencheur de collecte dans 23.600&nbsp;secondes avec un intervalle de 259.200&nbsp;secondes, et r&eacute;essayer la r&eacute;plication &agrave; sept reprises.</p>
+
+
+
+		            <p><nobr><b>set pullparam State=1 Strtup=1 Start=23600 Interval=259200 Retry=7</b></nobr></p>
+
+
+
+		  	</div>
+
+
+
+		<p><a class="deplier" href="#">set pullpartnerconfig</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres de configuration pour le partenaire collecteur sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set pullpartnerconfig</b> [[<b>State=</b>]{<b>0</b> | <b>1</b>}] [<b>Server=</b>]<i>NomServeur</i> <wbr> [[<b>Start=</b>]<i>Valeur</i>] [[<b>Interval=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		     <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique l'&eacute;tat de l'indicateur de connexion permanente&nbsp;: <b>0</b>-D&eacute;sactiver, <b>1</b>-Activer (par d&eacute;faut).</dd>
+
+
+
+		             <dt> [<b>Server=</b>]<i>NomServeur</i></dt>
+
+					 <dd>Requis. Indique le nom de serveur ou l'adresse IP du partenaire de r&eacute;plication de collecte.</dd>
+
+
+
+		             <dt>[<b>Start=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique l'heure du d&eacute;but de la r&eacute;plication, en secondes.</dd>
+
+
+
+		             <dt>[<b>Interval=</b>]<i>Valeur</i></dt>
+
+					 <dd>Indique la valeur de l'intervalle entre les r&eacute;plications de collecte, en secondes.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>          <ul><li>Si le nom de serveur que vous fournissez pour le param&egrave;tre <b>Server=</b> ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, la fonction &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit la configuration du partenaire collecteur pour le serveur WINS actuel et pour le serveur WINS partenaire 10.2.2.2. La r&eacute;plication de collecte commence dans 3.600&nbsp;secondes et s'effectue toutes les 4.320&nbsp;secondes.</p>
+
+
+
+		       <p><nobr><b>set pullpartnerconfig State=1 Server=10.2.2.2 Start=3600 Interval=4320</b></nobr></p> </div>
+
+		<p><a class="deplier" href="#">set pushparam</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres du partenaire &eacute;metteur par d&eacute;faut pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set pushparam</b> [<b>State=</b>]{<b>0</b> | <b>1</b>}  [[<b>Strtup=</b>]{<b>0</b> | <b>1</b>}]<wbr> [[<b>AddChange=</b>]{<b>0</b> | <b>1</b>}] [[<b>Update=</b>]<i>Valeur</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Requis. Indique si vous voulez que les connexions permanentes soient utilis&eacute;es avec les partenaires &eacute;metteurs&nbsp;: <b>0</b>-Ne pas utiliser les connexions permanentes avec les partenaires &eacute;metteurs, <b>1</b>-Utiliser les connexions permanentes avec les partenaires &eacute;metteurs.</dd>
+
+
+
+		             <dt>[<b>Strtup=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique si la r&eacute;plication d'&eacute;mission doit commencer au d&eacute;marrage&nbsp;: <b>0</b>-Ne pas commencer la r&eacute;plication d'&eacute;mission au d&eacute;marrage (par d&eacute;faut), <b>1</b>-Commencer la r&eacute;plication d'&eacute;mission au d&eacute;marrage.</dd>
+
+
+
+		             <dt>[<b>AddChange=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique si vous voulez que la r&eacute;plication soit d&eacute;clench&eacute;e suite &agrave; une modification d'adresse&nbsp;: <b>0</b>-Ne pas d&eacute;clencher la r&eacute;plication suite &agrave; une modification d'adresse (par d&eacute;faut), <b>1</b>-D&eacute;clencher la r&eacute;plication suite &agrave; une modification d'adresse.</dd>
+
+
+
+		             <dt>[<b>Update=</b>]<i>Valeur</i></dt>
+
+					 <dd>Sp&eacute;cifie le nombre de modifications d'ID de version qui peuvent se produire avant la r&eacute;plication.</dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p>Dans l'exemple suivant, la commande d&eacute;finit les param&egrave;tres du partenaire &eacute;metteur par d&eacute;faut pour ce serveur WINS de mani&egrave;re &agrave; utiliser les connexions permanentes avec les partenaires &eacute;metteurs, commencer la r&eacute;plication d'&eacute;mission au d&eacute;marrage et en cas de modification des adresses, et &eacute;mettre vers les partenaires apr&egrave;s deux mises &agrave; jour de l'ID de version des enregistrements dont ce serveur WINS est le propri&eacute;taire.</p>
+
+
+
+		       <p><nobr><b>set pushparam State=1 Strtup=1 AddChange=1 Update=2</b></nobr></p> </div>
+
+
+
+		<p><a class="deplier" href="#">set pushpartnerconfig</a></p> <div class="expand">
+
+			  <p>D&eacute;finit les param&egrave;tres de configuration pour le partenaire &eacute;metteur sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set pushpartnerconfig</b> [[<b>State=</b>]{<b>0</b> | <b>1</b>}] <wbr> [<b>Server=</b>]<b>\\</b><i>NomServeur</i> [<b>Update=</b>]<i>Valeur</i></nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		    <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique l'&eacute;tat de l'indicateur de connexion permanente&nbsp;: <b>0</b>-D&eacute;sactiver, <b>1</b>-Activer (par d&eacute;faut).</dd>
+
+
+
+		             <dt>[<b>Server=</b>]<b>\\</b><i>NomServeur</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur partenaire &eacute;metteur pour lequel vous souhaitez d&eacute;finir les param&egrave;tres de configuration. Identifie le serveur par son nom de serveur ou son adresse IP.</dd>
+
+
+
+		             <dt>[<b>Update=</b>]<i>Valeur</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le seuil des mises &agrave; jour.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>          <ul><li>Si le nom de serveur fourni ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, la fonction &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande d&eacute;finit la configuration du partenaire &eacute;metteur du serveur WINS actuel par un serveur WINS partenaire d'adresse IP 10.2.2.2 et d&eacute;finit &agrave; la valeur 2 la limite du nombre de modifications d'ID de version autoris&eacute;es avant d'en informer les partenaires &eacute;metteurs.</p>
+
+
+
+		       <p><nobr><b>set pushpartnerconfig State=1 Server=10.2.2.2 Update=2</b></nobr></p> </div>
+
+
+
+
+
+		<p><a class="deplier" href="#">set replicateflag</a></p> <div class="expand">
+
+			  <p>D&eacute;finit l'indicateur de r&eacute;plication pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set replicateflag</b> [<b>State=</b>]{<b>0</b> | <b>1</b>}</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		     <dl>
+
+		             <dt>[<b>State=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Requis. Indique l'&eacute;tat de l'indicateur de r&eacute;plication&nbsp;: <b>0</b>-D&eacute;finir l'indicateur de r&eacute;plication inactif, <b>1</b>-D&eacute;finir l'indicateur de r&eacute;plication actif.</dd>
+
+
+
+		                              		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande active l'indicateur de r&eacute;plication pour ce serveur.</p>
+
+		             <p><b>set replicateflag  State=1</b></p> </div>
+
+
+
+
+
+
+
+
+
+
+
+		<p><a class="deplier" href="#">set startversion</a></p> <div class="expand">
+
+			  <p>D&eacute;finit la valeur de d&eacute;part du num&eacute;ro d'identification de version pour la base de donn&eacute;es.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>set startversion</b> [<b>Version=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		    <dl>
+
+		            <dt>[<b>Version=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					<dd>Requis. Sp&eacute;cifie la valeur de d&eacute;part du num&eacute;ro d'identification de version pour la base de donn&eacute;es WINS.  Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande d&eacute;finit la valeur de d&eacute;part du num&eacute;ro d'identification de version pour la base de donn&eacute;es WINS &agrave; 0.</p>
+
+		             <p><nobr><b>set startversion Version={0,0}</b></nobr></p> </div> </div>
+
+
+
+<p><a class="deplier" href="#">show</a></p> <div class="expand">
+
+
+
+
+
+		<p><a class="deplier" href="#">show browser</a></p> <div class="expand">
+
+			  <p>Affiche tous les enregistrements actifs [1Bh] de l'explorateur principal de domaine pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show browser</b></p>
+
+			<h3>Param&egrave;tres</h3>
+
+			<p>aucun</p>
+
+
+
+
+
+		</div>
+
+
+
+
+
+		<p><a class="deplier" href="#">show database</a></p> <div class="expand">
+
+			  <p>Affiche la base de donn&eacute;es et les enregistrements pour une liste partielle ou compl&egrave;te de serveurs propri&eacute;taires sp&eacute;cifi&eacute;s.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>show database</b> [<b>Servers=</b>]<b>{</b><i>AdressesIP</i><b>}</b>  [[<b>RecType=</b>]{<b>0</b> | <b>1</b> | <b>2</b>}] <wbr>[[<b>Count=</b>]<i>Compteur</i>] [[<b>Start=</b>]{<b>0</b> | <b>1</b>}] [[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i>]<wbr> [[<b>File=</b>]<i>NomFichier</i>]</nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		      <dl>
+
+		             <dt>[<b>Servers=</b>]<b>{</b><i>AdressesIP</i><b>}</b> </dt>
+
+					 <dd>Requis. Sp&eacute;cifie une liste de serveurs propri&eacute;taires dont les enregistrements doivent &ecirc;tre affich&eacute;s. Identifie les serveurs propri&eacute;taires par le biais de leurs adresses IP, qui doivent &ecirc;tre s&eacute;par&eacute;es par des virgules et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>RecType=</b>]{<b>0</b> | <b>1</b> | <b>2</b>}</dt>
+
+					 <dd>Indique le type d'enregistrement&nbsp;: <b>0</b>-Les deux (par d&eacute;faut), <b>1</b>-Statique, <b>2</b>-Dynamique.</dd>
+
+
+
+		             <dt>[<b>Count=</b>]<i>Compteur</i></dt>
+
+					 <dd>Sp&eacute;cifie le nombre d'enregistrements que vous voulez afficher. Si ce param&egrave;tre est omis, tous les enregistrements qui correspondent aux param&egrave;tres de la requ&ecirc;te sont renvoy&eacute;s.</dd>
+
+
+
+		             <dt>[<b>Start=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique o&ugrave; commencer le tri de l'affichage&nbsp;: <b>0</b>-Commencer &agrave; partir du d&eacute;but de la base de donn&eacute;es (par d&eacute;faut), <b>1</b>-Commencer &agrave; partir de la fin de la base de donn&eacute;es.</dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i></dt>
+
+					 <dd>Indique le 16&egrave;me caract&egrave;re des enregistrements, en notation hexad&eacute;cimale. Ce nombre filtre les enregistrements qui sont r&eacute;cup&eacute;r&eacute;s de la base de donn&eacute;es. Si ce param&egrave;tre est omis, tous les types d'enregistrement sont renvoy&eacute;s.</dd>
+
+
+
+		             <dt>[<b>File=</b>]<i>NomFichier</i></dt>
+
+					 <dd>Sp&eacute;cifie le fichier dans lequel la sortie format&eacute;e est enregistr&eacute;e. Si ce param&egrave;tre est omis, la sortie est affich&eacute;e dans la fen&ecirc;tre d'invite de commandes.</dd>
+
+		       </dl>
+
+		     <h3>Remarques</h3>          <ul><li>Si vous sp&eacute;cifiez un ensemble vide ({}) pour <b>Servers=</b>, la commande <b>show database</b> affiche les enregistrements pour tous les serveurs propri&eacute;taires.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande enregistre les 1000&nbsp;premiers enregistrements dynamiques de la base de donn&eacute;es WINS pour le serveur 10.2.2.2 dans le fichier texte sortie.txt.</p>
+
+
+
+		      <p><b>show database Servers={10.2.2.2} RecType=2 Count=1000 Start=0 Endchar=0   File=C:\FichiersWINS\sortie.txt</b></p> </div>
+
+		<p><a class="deplier" href="#">show info</a></p> <div class="expand">
+
+			<p>Affiche les informations de configuration pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		    <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show info </b></p>
+
+		    <h3>Param&egrave;tres</h3>
+
+			<p>aucun</p>
+
+
+
+		     <h3>Remarques</h3>
+
+			<ul> <li>Si elle est d&eacute;finie, cette commande affiche les informations de configuration WINS suivantes pour le serveur actuel&nbsp;:
+
+		                       <ul>
+
+							   	<li>Chemin d'acc&egrave;s de sauvegarde</li>
+
+		                        <li>Param&eacute;trage des enregistrements de noms</li>
+
+		                        <li>V&eacute;rification p&eacute;riodique de la coh&eacute;rence des bases de donn&eacute;es</li>
+
+		                        <li>Prise en charge du traitement en rafale</li>
+
+		                        <li>Param&egrave;tres de journalisation</li>
+
+		                        <li>Valeur de d&eacute;part du compteur de version</li></ul> </li>
+
+		      </ul>
+
+
+
+		</div>
+
+		<p><a class="deplier" href="#">show name</a></p> <div class="expand">
+
+			<p>Demande et affiche des informations d&eacute;taill&eacute;es concernant un enregistrement sp&eacute;cifique de la base de donn&eacute;es du serveur WINS actuel.</p>
+
+
+
+		       <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show name</b> [<b>Name=</b>]<i>NomEnregistrement</i> [<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i> [[<b>Scope=</b>]<i>Nom&Eacute;tendue</i>] </p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt> [<b>Name=</b>]<i>NomEnregistrement</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie l'enregistrement qui est l'objet de la requ&ecirc;te.</dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>16&egrave;meCarEnHex</i></dt>
+
+					 <dd>Requis pour toutes les requ&ecirc;tes sauf pour les enregistrements de type unique. Indique le 16&egrave;me caract&egrave;re en notation hexad&eacute;cimale.
+
+		                             </dd>
+
+
+
+		             <dt>[<b>Scope=</b>]<i>Nom&Eacute;tendue</i>]</dt>
+
+					<dd>Sp&eacute;cifie l'&eacute;tendue NetBIOS, si celle-ci est utilis&eacute;e.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                   <p> Dans l'exemple suivant, la commande affiche les informations actuellement enregistr&eacute;es pour l'enregistrement nomm&eacute; H&Ocirc;TEA, du type Serveur de fichiers [20h], qui existe dans la base de donn&eacute;es WINS sur le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		       <p><nobr><b>show name Name=H&Ocirc;TEA EndChar=20</b></nobr></p>
+
+
+
+		   </div>
+
+		<p><a class="deplier" href="#">show partner</a></p> <div class="expand">
+
+			<p>Affiche tous les partenaires collecteurs, &eacute;metteurs ou &eacute;metteurs/collecteurs pour le serveur WINS sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, cette commande affiche tous les partenaires collecteurs, &eacute;metteurs et &eacute;metteurs/collecteurs pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show partner</b> [[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}]</p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Type=</b>]{<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}</dt>
+
+					 <dd>Indique le type de partenaire &agrave; afficher&nbsp;: <b>0</b>-Tous (par d&eacute;faut), <b>1</b>-Collecte, <b>2</b>-&Eacute;mission, <b>3</b>-&Eacute;mission et collecte.</dd>
+
+		       </dl>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande affiche le nom du serveur, l'adresse IP et le type de r&eacute;plication de chaque partenaire de r&eacute;plication pour ce serveur WINS.</p>
+
+		             <p><b>show partner</b></p>
+
+
+
+			</div>
+
+			<p><a class="deplier" href="#">show partnerproperties</a></p> <div class="expand">
+
+			<p>Affiche les informations de configuration des partenaires par d&eacute;faut pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show partnerproperties</b></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+
+
+		     <h3>Remarques</h3>         <ul><li> Cette commande affiche la configuration automatique de partenaire ainsi que les param&egrave;tres d'&eacute;mission/collecte par d&eacute;faut pour le serveur WINS actuel.</li></ul> </div>
+
+
+
+		  <p><a class="deplier" href="#">show pullpartnerconfig</a></p> <div class="expand">
+
+			<p>Affiche les informations de configuration d'un partenaire collecteur.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show pullpartnerconfig</b> [<b>Server=</b>]{<i>Nom</i> | <i>AdresseIP</i>}</p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]{<i>Nom</i> | <i>AdresseIP</i>}</dt>
+
+					 <dd>Requis. Sp&eacute;cifie le partenaire collecteur pour lequel vous souhaitez afficher des informations de configuration. Identifie le partenaire par son nom ou son adresse IP.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>         <ul><li> Si le nom fourni ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, la fonction &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande affiche les informations de configuration du partenaire collecteur pour le serveur WINS 10.2.2.2.</p>
+
+
+
+		       <p><b>show pullpartnerconfig  Server=10.2.2.2</b></p> </div>
+
+
+
+		  <p><a class="deplier" href="#">show pushpartnerconfig</a></p> <div class="expand">
+
+			<p>Affiche les informations de configuration d'un partenaire &eacute;metteur.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show pushpartnerconfig</b> [<b>Server=</b>]{<i>Nom</i> | <i>AdresseIP}</i></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]{<i>Nom</i> | <i>AdresseIP}</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le partenaire &eacute;metteur pour lequel vous souhaitez afficher des informations de configuration. Identifie le partenaire &eacute;metteur par son nom ou son adresse IP.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>         <ul><li> Si le nom fourni ne peut pas &ecirc;tre r&eacute;solu en une adresse IP, la fonction &eacute;choue.</li></ul>
+
+
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande affiche les informations de configuration du partenaire &eacute;metteur pour le serveur WINS 10.2.2.2.</p>
+
+
+
+		       <p><b>show pushpartnerconfig Server= 10.2.2.2</b></p> </div>
+
+
+
+
+
+
+
+
+
+	  <p><a class="deplier" href="#">show recbyversion</a></p> <div class="expand">
+
+			<p>Affiche un jeu d'enregistrements pour un propri&eacute;taire, sp&eacute;cifi&eacute; par une plage d'identificateurs de version, et trie les enregistrements par version.</p>
+
+
+
+		       <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show recbyversion</b>  [<b>Server=</b>]<i>AdresseIP</i>  [<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}<wbr></b> [<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> [[<b>Name=</b>]<i>NomEnregistrement</i>] [[<b>EndChar=</b>]<i>16&egrave;meCar</i>] [<b>Case=</b>]{<b>0</b> | <b>1</b>}</p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		      <dl>
+
+		             <dt>[<b>Server=</b>]<i>AdresseIP</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur propri&eacute;taire pour lequel vous souhaitez afficher un jeu d'enregistrements. Identifie le serveur par son adresse IP.</dd>
+
+
+
+		             <dt>[<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					<dd>Requis. Sp&eacute;cifie la plage d'enregistrements &agrave; renvoyer par les num&eacute;ros de version maximum haut et maximum bas. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					<dd>Requis. Sp&eacute;cifie la plage d'enregistrements &agrave; renvoyer par les num&eacute;ros de version minimum haut et minimum bas. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>Name=</b>]<i>NomEnregistrement</i></dt>
+
+					 <dd>Sp&eacute;cifie les enregistrements &agrave; prendre en compte.</dd>
+
+
+
+		             <dt>[<b>EndChar=</b>]<i>16&egrave;meCar</i></dt>
+
+					 <dd>Indique le caract&egrave;re &agrave; prendre en compte, en notation hexad&eacute;cimale.</dd>
+
+
+
+		             <dt>[<b>Case=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+					 <dd>Indique s'il faut cr&eacute;er une comparaison qui respecte la casse&nbsp;: <b>0</b>-Ignorer la casse (par d&eacute;faut), <b>1</b>-Cr&eacute;er une comparaison qui respecte la casse.</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+			<ul><li> Si <b>Name=</b> n'est pas sp&eacute;cifi&eacute;, <b>EndChar=</b> et <b>Case=</b> sont ignor&eacute;s.</li>
+
+		                    <li>Si vous d&eacute;finissez &agrave; la fois <b>MinVer=</b> et <b>MaxVer=</b> &agrave; la valeur {0,0}, la commande <b>show recbyversion</b> affiche la plage compl&egrave;te d'enregistrements.</li>
+
+		       </ul>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande affiche le nombre total d'enregistrements (par version d'enregistrement) appartenant au serveur WINS 10.2.2.2.</p>
+
+		       <p><b>show recbyversion Server=10.2.2.2 MaxVer={0,0} MinVer={0,0}Name=dc1 EndChar=1c Case=0 </b></p> </div>
+
+
+
+		  <p><a class="deplier" href="#">show reccount</a></p> <div class="expand">
+
+			<p>Affiche le nombre d'enregistrements appartenant &agrave; un serveur WINS sp&eacute;cifique.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><nobr><b>show reccount</b>  [<b>Server=</b>]<i>AdresseIP</i>  [<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b> <wbr> [<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></nobr></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+		       <dl>
+
+		             <dt>[<b>Server=</b>]<i>AdresseIP</i></dt>
+
+					 <dd>Requis. Sp&eacute;cifie le serveur propri&eacute;taire pour lequel vous souhaitez afficher le nombre d'enregistrements. Identifie le serveur par son adresse IP.</dd>
+
+
+
+		             <dt>[<b>MaxVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version maximum haut et maximum bas des enregistrements &agrave; afficher. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+
+
+		             <dt>[<b>MinVer=</b>]<b>{</b><i>Haut</i><b>,</b><i>Bas</i><b>}</b></dt>
+
+					 <dd>Requis. Sp&eacute;cifie les num&eacute;ros de version minimum haut et minimum bas des enregistrements &agrave; afficher. Les valeurs haute et basse sont s&eacute;par&eacute;es par une virgule et plac&eacute;es entre accolades ({}).</dd>
+
+		       </dl>
+
+
+
+		     <h3>Remarques</h3>
+
+
+
+			 <ul><li>Si vous d&eacute;finissez &agrave; la fois <b>MinVer=</b> et <b>MaxVer=</b> &agrave; la valeur {0,0}, la commande <b>show reccount</b> compte la plage compl&egrave;te d'enregistrements.</li></ul>
+
+		     <h3>Exemples</h3>
+
+
+
+		                    <p>Dans l'exemple suivant, la commande affiche le nombre total d'enregistrements pour le serveur WINS 10.2.2.2.</p>
+
+		             <p><b>show reccount Server=10.2.2.2 MaxVer={0,0} MinVer={0,0}</b></p>
+
+
+
+			</div>
+
+
+
+		<p><a class="deplier" href="#">show server</a></p> <div class="expand">
+
+			<p>Affiche des informations pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show server</b></p>
+
+		     <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+		     <h3>Remarques</h3>         <ul><li> Cette commande affiche le nom et l'adresse IP du serveur WINS sp&eacute;cifi&eacute;.</li></ul> </div>
+
+				<p><a class="deplier" href="#">show serverstatistics</a></p> <div class="expand">
+
+			<p>Affiche des statistiques pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show statistics</b></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+
+
+
+
+		     </div>
+
+
+
+		<p><a class="deplier" href="#">show version</a></p> <div class="expand">
+
+			<p>Affiche la valeur maximale du compteur de version en cours pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		            <p><b>show version</b></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+
+
+
+
+
+
+		     </div>
+
+		<p><a class="deplier" href="#">show versionmap</a></p> <div class="expand">
+
+			<p>Affiche la table de mappage de num&eacute;ro de version maximum d'ID de propri&eacute;taire pour le serveur WINS sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+		     <h3>Syntaxe</h3>
+
+
+
+		             <p><b>show versionmap</b></p>
+
+
+
+		     <h3>Param&egrave;tres</h3>
+
+			 <p>aucun</p>
+
+
+
+		         </div> </div> <br> <noloc><span class="reuse" id="cmdformat">XOX</span></noloc> <br>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

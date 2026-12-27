@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Sauvegarde et récupération de données cryptées</title>
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="H1_30804821"></a>Sauvegarde et récupération de données cryptées</h1>
+
+<p>
+
+Les principales tâches d'administration associées au système de fichiers de cryptage sont la sauvegarde et la restauration des fichiers cryptés, la configuration d'une stratégie de récupération et la récupération des données cryptées.
+
+</p>
+
+
+
+<h2><a name="H2_30805109"></a>Sauvegarde et restauration de fichiers cryptés</h2>
+
+<p>
+
+Les copies de sauvegarde des fichiers cryptés sont également cryptées, à condition que vous utilisiez un programme de sauvegarde conçu pour <noloc>Windows&nbsp;XP</noloc>.
+
+</p>
+
+<p>
+
+Lors de la restauration de données cryptées, les données restent cryptées après l'opération de restauration.
+
+</p>
+
+
+
+<h2><a name="H2_30805385"></a>Récupération de données cryptées</h2>
+
+<p>
+
+La <i>récupération de données</i> fait référence au processus de décryptage d'un fichier sans avoir la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> de l'utilisateur qui a crypté le fichier.
+
+</p>
+
+<p>
+
+Il peut s'avérer nécessaire de récupérer les données avec un <a class="glossaire" role="button" tabindex="0" title="Personne qui reçoit un certificat de clé publique en vue de récupérer des données utilisateur cryptées avec EPS (Encrypting File System).">agent de récupération</a> si&nbsp;:
+
+<ul>
+
+<li>Un utilisateur quitte la société.</li>
+
+<li>Un utilisateur perd sa clé privée.</li>
+
+<li>Un représentant de la loi en fait la demande.</li>
+
+</ul>
+
+</p>
+
+<p>
+
+Pour récupérer un fichier, l'agent de récupération&nbsp;:
+
+<ol>
+
+<li>sauvegarde les fichiers cryptés&nbsp;;</li>
+
+<li>place les copies de sauvegarde sur un système sécurisé&nbsp;;</li>
+
+<li>importe leur certificat de récupération et leur clé privée sur ce système&nbsp;;</li>
+
+<li>restaure les fichiers de sauvegarde&nbsp;;</li>
+
+<li>décrypte les fichiers à l'aide de l'Explorateur Windows ou de la commande <b>cipher</b> du système de fichiers de cryptage.</li>
+
+</ol>
+
+</p>
+
+
+
+<h2><a name="H2_30806275"></a>Configuration d&rsquo;une stratégie de récupération</h2>
+
+<p>
+
+Vous pouvez utiliser le composant logiciel enfichable Stratégie de groupe pour définir une stratégie de récupération de données pour les serveurs membres d'un domaine ou pour des serveurs autonomes ou de groupe de travail. Vous pouvez demander un certificat de récupération ou exporter et importer les vôtres. </p>
+
+<p>
+
+Vous pouvez déléguer l'administration de la stratégie de récupération à un administrateur désigné. Bien qu'il soit préférable de limiter le nombre de personnes autorisées à récupérer des données cryptées, vous disposerez d'une alternative en cas de nécessité en autorisant plusieurs administrateurs à agir comme agents de récupération.</p>
+
+</body>
+
+</html>
+
+
+

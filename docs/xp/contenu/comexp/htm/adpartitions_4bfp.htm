@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Creating a Domainwide COM+ Partition</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_partconfiguring_a_domain_partition_on_a_local_machine"></a>Création d'une partition COM+ à l'échelle du domaine</h1>
+
+<p>Pour créer une partition COM+ à l'échelle du domaine, vous devez créer la partition (ainsi qu'un groupe de partitions pour la partition) dans Active Directory à l'aide de l'outil d'administration Utilisateurs et ordinateurs Active Directory. Vous devez ensuite créer les mêmes partitions sur le serveur d'application COM+, à l'aide de l'outil d'administration Services de composants. En créant sur le serveur d'application une partition COM+ ayant le même GUID qu'une partition COM+ dans Active Directory, vous établissez une liaison entre ces partitions et elles deviennent une partition COM+ unique à l'échelle du domaine.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Pour pouvoir effectuer les procédures suivantes dans Active Directory, vous devez être membre du groupe <b>Admins du domaine</b> ou <b>Administrateurs de l'entreprise</b> dans Active Directory, ou l'autorisation adéquate doit vous avoir été déléguée. Pour plus d'informations, consultez l'aide associée à l'outil d'administration Utilisateurs et ordinateurs Active Directory.</p>
+
+<p><b>Pour créer une partition COM+ à l'échelle du domaine</b>
+
+<ol>
+	<li class="tl">Créez une partition COM+ dans Active Directory&nbsp;:
+<ol type="a">
+	<li>À l'aide de l'outil d'administration Utilisateurs et ordinateurs Active Directory, sélectionnez <b>Fonctionnalités avancées</b> dans le menu <b>Affichage</b>.<br><br></li>
+
+	<li>Dans le dossier <b>System</b> du domaine, cliquez avec le bouton droit sur le dossier <b>ComPartitions</b>, puis sélectionnez <b>Nouvelle partition</b>. <br><br></li>
+
+	<li>Dans la page <b>Propriétés générales de la nouvelle partition</b>, tapez le nom et la description de la nouvelle partition, puis cliquez sur <b>OK</b>.</li>
+</ol>
+</p>
+	<li>Créez un groupe de partitions dans Active Directory&nbsp;:
+<ol type="a">
+	<li>À l'aide de l'outil d'administration Utilisateurs et ordinateurs Active Directory, sélectionnez <b>Fonctionnalités avancées</b> dans le menu <b>Affichage</b>.<br><br></li>
+
+	<li>Dans le dossier <b>Système</b> du domaine, cliquez avec le bouton droit sur le dossier <b>ComPartitionSets</b>, puis sélectionnez <b>Nouveau groupe de partitions</b>.<br><br></li>
+
+	<li>Dans la page <b>Propriétés générales du nouveau groupe</b>, tapez le nom et la description du nouveau groupe de partitions, puis cliquez sur <b>Suivant</b>. <br><br></li>
+
+	<li>Dans la page Configuration des partitions du nouveau groupe, cliquez sur les partitions à inclure dans le groupe de partitions, cliquez sur Ajouter, puis sur Suivant. <br><br></li>
+
+	<li>Dans la page Configuration des utilisateurs du nouveau groupe, cliquez sur Ajouter un utilisateur et sur Ajouter une unité d'organisation pour ajouter les utilisateurs et les unités d'organisation qui doivent être mappés vers le groupe de partitions, puis cliquez sur Terminer. </li>
+</ol>
+</li>
+
+	<li>Mappez les utilisateurs de domaine ou les unités d'organisation vers le groupe de partitions nouvellement créé&nbsp;:
+<ol type="a">
+	<li>À l'aide de l'outil d'administration Utilisateurs et ordinateurs Active Directory, cliquez avec le bouton droit sur le nom de l'utilisateur ou sur l'unité d'organisation à mapper vers un groupe de partitions, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Sous l'onglet <b>COM+</b>, sélectionnez dans la zone de liste <b>Groupe de partitions</b> le groupe de partitions vers lequel vous voulez mapper l'utilisateur ou l'unité d'organisation.</li>
+</ol>
+</li>
+
+	<li>Créez une partition COM+ sur le serveur d'application et liez-la à une partition COM+ dans Active Directory&nbsp;:
+<ol type="a">
+	<li>Vérifiez que les <a href="adpartitions_29v7.htm">partitions COM+ sont activées</a> pour le serveur d'application.<br><br></li>
+
+	<li>Dans l'arborescence de la console Services de composants, recherchez le nom de l'ordinateur sur lequel vous voulez créer la partition. Dans l'arborescence de la console, développez l'affichage jusqu'à ce que les dossiers de l'ordinateur soient visibles.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Partitions</b> <b>COM+</b>, sélectionnez <b>Nouveau</b>, puis cliquez sur <b>Partition</b> dans le sous-menu.<br><br></li>
+
+	<li>Dans l'<b>Assistant Installation de partition COM+</b>, cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Cliquez sur <b>Créer une partition vide</b>.<br><br></li>
+
+	<li>Cliquez sur le bouton <b>Parcourir l'annuaire</b>. La boîte de dialogue <b>Ajout d'une partition d'application du service d'annuaire</b> s'affiche alors.<br><br></li>
+
+	<li>Sélectionnez la partition COM+ dans Active Directory vers laquelle vous voulez créer une liaison. <br><br></li>
+
+	<li>Cliquez sur <b>Suivant</b>, puis sur <b>Terminer</b>.</li>
+</ol>
+</li>
+</ol>
+<br>
+</body>
+</html>

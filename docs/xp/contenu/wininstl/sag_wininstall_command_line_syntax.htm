@@ -1,0 +1,470 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Options de ligne de commande</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Options de ligne de commande</h1>
+
+
+
+<p>La syntaxe de la ligne de commande de Windows Installer contient les options suivantes&nbsp;:</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Option</th>
+
+<th>Paramètres</th>
+
+<th>Définition</th>
+
+</tr>
+
+<tr>
+
+<td><b>/i</b></td>
+
+<td>{<i>lot</i>|<i>code produit</i>}</td>
+
+<td>Installe ou configure un produit.
+
+<p>Par exemple, pour installer un produit à partir de A:\Exemple.msi, utilisez la commande suivante&nbsp;:<br>
+
+
+
+<b>msiexec /I A:\Exemple.msi</b>
+
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_install.htm">Pour installer un package à l'aide de la ligne de commande</a>.</p>
+
+<p>Pour plus d'informations sur l'installation de transformations à l'aide de la ligne de commande, reportez-vous à <a id="specLoc" href="sag_pro_wininstall_cmd_transforms.htm">Pour installer une transformation à l'aide de la ligne de commande</a> et à <a id="specLoc" href="sag_pro_wininstall_cmd_advertisingwithtransforms.htm">Pour installer et publier un produit à l'aide de la ligne de commande</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/a</b></td>
+
+<td><i>lot</i></td>
+
+<td>Option d'installation administrative.
+
+
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_admin_install.htm">Créer un lot d'installation administrative à partir de la ligne de commande</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/f</b></td>
+
+<td>[<b>p</b>][<b>o</b>][<b>e</b>][<b>d</b>][<b>c</b>][<b>a</b>][<b>u</b>][<b>m</b>][<b>s</b>][<b>v</b>]<p>{<i>lot</i>|<i>code produit</i>}</p></td>
+
+<td>Répare un produit. Cette option ignore toute valeur de propriété entrée dans la ligne de commande. 
+
+
+
+<p><b>p</b> - Procède à la réinstallation uniquement si le fichier est absent.</p>
+
+
+
+<p><b>o</b> - Procède à la réinstallation uniquement si le fichier est absent ou si une version antérieure est installée.</p>
+
+
+
+<p><b>e</b> - Procède à la réinstallation uniquement si le fichier est absent ou si une version équivalente ou antérieure est installée.</p>
+
+
+
+<p><b>d</b> - Procède à la réinstallation si le fichier est absent ou si une version différente est installée.</p>
+
+
+
+<p><b>c</b> - Procède à la réinstallation si le fichier est absent ou si la somme de contrôle stockée ne correspond pas à la valeur calculée.</p>
+
+
+
+<p><b>a</b> - Force la réinstallation de tous les fichiers.</p>
+
+
+
+<p><b>u</b> - Réécrit toutes les entrées de Registre spécifiques à l'utilisateur.</p> 
+
+
+
+<p><b>m</b> - Réécrit toutes les entrées de Registre requises spécifiques à l'ordinateur.</p>
+
+
+
+<p><b>s</b> - Remplace tous les raccourcis existants.</p>
+
+
+
+<p><b>v</b> - Exécute à partir de la source et remet en mémoire cache le lot local.</p>
+
+
+
+<p>Par exemple, vous pouvez réparer le lot à l'aide de la commande suivante&nbsp;:<br> <b>msiexec /fpecms Example.msi</b></p>
+
+
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_repair.htm">Réparer un lot à l'aide d'une ligne de commande</a>.</p>
+
+
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/x</b></td>
+
+<td>{<i>lot</i>|<i>code produit</i>}</td>
+
+<td><b>x</b> - Désinstalle un produit.
+
+<p>Par exemple, vous pouvez supprimer ou désinstaller un lot à l'aide de la commande suivante&nbsp;:<br> <b>msiexec /x Example.msi</b>
+
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_remove.htm">Supprimer un lot à l'aide de la ligne de commande</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/j</b></td>
+
+<td>[<b>u|m</b>]<i>lot</i>
+
+<p>[<b>u|m</b>]<i>lot</i>&nbsp;<b>/t</b>&nbsp;<i>liste&nbsp;transformations</i></p>
+
+<p>[<b>u|m</b>]<i>lot</i>&nbsp;<b>/g</b>&nbsp;<i>IDLangue</i></p></td>
+
+<td>Annonce un produit. Cette option ignore toute valeur de propriété entrée dans la ligne de commande.
+
+<p><b>u</b> - Annonce à l'utilisateur en cours.</p>
+
+
+
+<p><b>m</b> - Annonce à tous les utilisateurs de l'ordinateur.</p>
+
+
+
+<p><b>g</b> - Identificateur de langue.</p>
+
+
+
+<p><b>t</b> - Applique la transformation au lot annoncé.</p>
+
+<p>Par exemple, vous pouvez annoncer un lot à tous les utilisateurs de cet ordinateur à l'aide de la commande suivante&nbsp;:<br> <b>msiexec /jm Example.msi</b>
+
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_advertise.htm">Pour publier un lot à l'aide d'une ligne de commande</a> et <a id="specLoc" href="sag_pro_wininstall_cmd_advertisingwithtransforms.htm">Pour installer et publier un produit à l'aide de la ligne de commande</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/L</b></td>
+
+<td>[<b>i</b>][<b>w</b>][<b>e</b>][<b>a</b>][<b>r</b>][<b>u</b>][<b>c</b>][<b>m</b>][<b>p</b>][<b>v</b>][<b>+</b>][<b>!</b>]<i>fichier journal</i></td>
+
+<td>Spécifie le chemin d'accès du fichier journal. Les indicateurs suivants précisent les informations à enregistrer&nbsp;:
+
+
+
+<p><b>i</b> - Messages d'état</p>
+
+
+
+<p><b>w</b> - Avertissements non critiques</p>
+
+
+
+<p><b>e</b> - Tous les messages d'erreur</p>
+
+
+
+<p><b>a</b> - Démarrage des actions</p>
+
+
+
+<p><b>r</b> - Enregistrements spécifiques à certaines actions</p>
+
+
+
+<p><b>u</b> - Requêtes de l'utilisateur</p>
+
+
+
+<p><b>c</b> - Paramètres d&rsquo;interface de l&rsquo;utilisateur initial</p>
+
+
+
+<p><b>m</b> - Mémoire insuffisante</p>
+
+
+
+<p><b>p</b> - Propriétés du terminal</p>
+
+
+
+<p><b>v</b> - Mode documenté</p>
+
+
+
+<p><b>+</b> - Ajouter au fichier journal existant</p>
+
+
+
+<p><b>!</b> - Forcer l&rsquo;écriture de chaque ligne dans le fichier journal</p>
+
+
+
+<p><b>*</b> - Caractère générique&nbsp;; enregistrer toutes les informations, à l'exception de l'option <b>v</b>.</p>
+
+<p>Pour inclure l'option <b>v</b>, spécifiez <b>/L*v</b>.</p>
+
+
+
+<p>Par exemple, pour installer un lot et créer un fichier journal contenant les informations relatives à l'état, l'insuffisance de la mémoire et les messages d'erreur, utilisez la commande suivante&nbsp;: <br>
+
+
+
+<b>msiexec /i Example.msi /Lime fichier journal.txt</b>
+
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_pro_winsinstall_cmd_log_file.htm">Créer un fichier journal d'installation à l'aide de la ligne de commande</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/p</b></td>
+
+<td><i>lot correctif</i></td>
+
+<td>Applique un correctif. Pour appliquer un correctif à une image administrative installée, vous devez utiliser les combinaisons d'options suivantes&nbsp;:
+
+<p><b>/p</b> - <i>lot correctif</i></p>
+
+<p><b>/a</b> - <i>lot</i></p>
+
+<p>Par exemple, pour appliquer un correctif à un lot administratif, utilisez la syntaxe suivante&nbsp;: <br>
+
+
+
+<b> msiexec /p </b><i>lot correctif</i><b> /a Exemple.msi</b></p>
+
+
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/q</b></td>
+
+<td>{<b>n|b|r|f</b>}</td>
+
+<td>Définit un niveau d'interface utilisateur. 
+
+<p><b>qn</b> - 	Aucune interface utilisateur.</p>
+
+
+
+<p><b>qb</b> - 	Interface utilisateur de base.</p>
+
+
+
+<p><b>qr</b> - Interface utilisateur réduite avec affichage d'une boîte de dialogue modale à la fin de l'installation. </p>
+
+
+
+<p><b>qf</b> - Interface utilisateur intégrale avec affichage d'une boîte de dialogue modale à la fin.</p>
+
+
+
+<p><b>qn+</b> - Aucune interface utilisateur à l'exception de l'affichage d'une boîte de dialogue modale à la fin. </p>
+
+
+
+<p><b>qb+</b> - Interface utilisateur de base avec affichage d'une boîte de dialogue modale à la fin.</p>
+
+
+
+<p><b>qb-</b> - 	Interface utilisateur de base sans aucune boîte de dialogue modale.</p>
+
+<p class="indent">Notez que l'option <b>/qb+-</b> n'est pas un niveau d'interface utilisateur pris en charge.</p>
+
+
+
+<p>La boîte de dialogue modale ne s'affiche pas si l'utilisateur annule l'installation. </p>
+
+
+
+<p>Par exemple, pour afficher les options de l'interface utilisateur de base lors de l'installation du lot, utilisez la commande suivante&nbsp;: <br>
+
+
+
+<b>msiexec /qb Example.msi</b>
+
+</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/?</b>&nbsp;ou&nbsp;<b>/h</b></td>
+
+<td><i>Aucun</i></td>
+
+<td>Affiche les informations de copyright pour Windows Installer.
+
+<p><b>?</b> ou <b>h</b> - Affiche les informations de copyright et la version de Windows Installer.</p>
+
+<p>Par exemple, pour afficher la version et les informations de copyright , utilisez la commande suivante&nbsp;: <br>
+
+
+
+<b>msiexec /?</b>
+
+</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/y</b></td>
+
+<td><i>module</i></td>
+
+<td><b>y</b> - Appelle le système API DllRegisterServer pour auto-enregistrer les modules passés dans la ligne de commande. Par exemple&nbsp;:<br> <b>msiexec /y mon_fichier.dll</b>.
+
+<p>Cette option est utilisée uniquement pour les informations de Registre qui ne peuvent pas être ajoutées à l'aide des tables de Registre du fichier .msi.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>/z</b></td>
+
+<td><i>module</i></td>
+
+<td><b>z</b> - Appelle le système API DllUnRegisterServer pour annuler l'enregistrement des modules passés dans la ligne de commande. Par exemple&nbsp;:<br> <b>msiexec /z mon_fichier.dll</b>.
+
+<p>Cette option est utilisée uniquement pour les informations de Registre qui ne peuvent pas être supprimées à l'aide des tables de Registre du fichier .msi.</p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

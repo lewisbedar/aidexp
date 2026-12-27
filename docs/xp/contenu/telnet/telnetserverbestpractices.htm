@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Méthodes conseillées</title>
+
+	
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Méthodes conseillées</h1>
+
+
+
+<ul>
+
+<li><b>Fournir une sécurité aux utilisateurs</b><br>Pour contrôler l'accès des utilisateurs Telnet aux fichiers du serveur, utilisez uniquement NTFS sur la partition système. Créez un groupe UtilisateursTelnet auquel vous ajoutez tous les utilisateurs Telnet, puis assignez les autorisations correspondantes pour contrôler l'accès des membres aux fichiers et aux répertoires.</li>
+
+<li><b>Autoriser les utilisateurs à se déconnecter avant l'arrêt du service</b><br> Avant d'arrêter Telnet Server ou de le désinstaller, envoyez un message aux sessions des clients Telnet pour informer de l'arrêt imminent du service. Vous pouvez ensuite arrêter le service après que les utilisateurs ont eu l'opportunité de fermer leurs sessions.</li>
+
+	<li><b>Vérifier que la page de codes du client correspond à la page de codes du terminal UNIX</b><br> Si les utilisateurs doivent se connecter à Telnet Server à partir d'ordinateurs exécutant une version internationalisée d'UNIX (c'est-à-dire une version pouvant prendre en charge des langues européennes), vous devez vérifier que la page de codes utilisée par l'interpréteur de commandes peut afficher correctement les caractères étendus. Pour définir la page de codes de tous les utilisateurs lorsque ces derniers ouvrent une session, éditez <i><nobr>RacineSystème</nobr></i>\system\login.cmd pour y ajouter la commande <b>chcp</b> et définir ainsi la page de codes appropriée. Par exemple, pour prendre en charge la version anglaise et européenne (Ouest) d'UNIX, ajoutez la commande <b>chcp 1252</b>.</li>
+
+<li><b>Utiliser une police True Type dans la fenêtre d'invite de commandes lors de l'exécution de Telnet dans l'une des quatre langues d'Extrême-Orient prises en charge</b><br>
+
+</li>
+
+
+
+<p>Telnet prend en charge les langues d'Extrême-Orient suivantes&nbsp;: Japonais, Chinois simplifié, Coréen et Chinois traditionnel. Vous devez utiliser une police True Type dans la fenêtre d'invite de commandes pour afficher correctement les caractères de ces langues d'Extrême-Orient. Polices Raster est la police par défaut. </p>
+
+
+
+<p>Si vous utilisez régulièrement Telnet dans des langues d'Extrême-Orient, vous pouvez modifier cette propriété de façon permanente.</p>
+
+
+
+<ol>
+
+<li> Pour définir la police de la fenêtre d'invite de commandes, cliquez avec le bouton droit sur la barre de titre de cette fenêtre, puis cliquez sur <b>Propriétés</b>. </li>
+
+<li> Cliquez sur une police True Type, puis cliquez sur <b>OK</b>. </li>
+
+<li> Pour définir la police True Type sélectionnée comme police par défaut, dans la boîte de dialogue <b>Appliquer les propriétés au raccourci</b>, cliquez sur <b>Modifier le raccourci qui a permis d'ouvrir cette fenêtre</b>. </li>
+
+</ol>
+
+
+
+	</ul>
+
+
+
+</body>
+
+</html>
+

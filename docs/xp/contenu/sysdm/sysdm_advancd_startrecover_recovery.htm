@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Spécifier le comportement de Windows&nbsp;si le système s'arrête de façon inattendue</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sysdm_advancd_startrecover_recovery">Pour spécifier le comportement de <noloc>Windows</noloc> si le système s'arrête de façon inattendue</a></p>
+
+
+
+<p><noloc><span class="reuse" id="para10">XOX</span></noloc></p>
+
+
+
+<ol>
+
+<li>Dans le Panneau de configuration, ouvrez le composant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Système</a>.</li>
+
+<li>Dans l'onglet <b>Options avancées</b>, sous <b>Démarrage et récupération</b>, cliquez sur <b>Paramètres</b>.</li>
+
+<li>Sous <b>Défaillance du système</b>, activez les cases à cocher qui correspondent aux actions que vous voulez que <noloc>Windows</noloc> effectue si une <a class="glossaire" role="button" tabindex="0" title="Erreur grave qui affecte le système d&#x27;exploitation et qui risque de mettre vos données en péril. Le système d&#x27;exploitation génère un message clair, un écran signalant une erreur d&#x27;arrêt, plutôt que de poursuivre et d&#x27;altérer éventuellement vos données. L&#x27;erreur d&#x27;arrêt est aussi appelée erreur irrécupérable ou fatale.">Erreur d'arrêt</a> se produit&nbsp;:</li>
+
+<ul>
+
+<li><b>Écrire un événement dans le journal système</b> spécifie que des informations d'<a class="glossaire" role="button" tabindex="0" title="Tout fait important se produisant dans le système ou dans une application et devant être signalé aux utilisateurs ou consigné dans un journal.">événement</a> seront enregistrées dans le journal système.</li>
+
+<li><b>Envoyer une alerte administrative</b> indique que votre administrateur système sera informé.</li>
+
+<li><b>Redémarrer automatiquement</b> indique que <noloc>Windows</noloc> redémarrera automatiquement votre ordinateur.</li>
+
+</ul>
+
+<li>Sous <b>Écriture des informations de débogage</b>, choisissez le type d'informations que <noloc>Windows</noloc> doit enregistrer lorsque le système s'arrête inopinément&nbsp;:</li>
+
+<ul>
+
+<li><b>Image mémoire partielle</b> enregistre la plus petite quantité d'informations qui vous aidera à résoudre le problème. Cette option nécessite un <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> d'au moins 2&nbsp;Mo sur le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume de démarrage</a> de votre ordinateur, et indique que <noloc>Windows</noloc> doit créer un nouveau fichier chaque fois que le système s'arrête de façon inattendue. Un historique de ces fichiers est stocké dans le répertoire listé sous <b>Répertoire de l'image mémoire partielle</b>.</li>
+
+<li>L'<b>Image mémoire du noyau</b> n'enregistre que la mémoire du noyau, ce qui accélère l'enregistrement d'informations dans un fichier journal si le système s'arrête de façon inattendue. Selon la capacité en mémoire <a class="glossaire" role="button" tabindex="0" title="An acronym for Random Access Memory, semiconductor-based memory that can be read and written by the central processing unit (CPU) or other hardware devices. The term is generally understood to refer to volatile memory that does not permanently hold data or programs.">RAM</a> de votre ordinateur, vous devez disposer pour le fichier d'échange de 50 à 800&nbsp;Mo sur le volume d'amorçage. Le fichier est stocké dans le répertoire listé sous <b>Fichier de l'image mémoire</b>.</li>
+
+<li>L'<b>Image mémoire complète</b> enregistre la totalité de la mémoire système lorsque le système s'arrête de façon inattendue. Si vous choisissez cette option, vérifiez que vous disposez sur le volume d'amorçage d'un fichier d'échange d'une taille suffisante pour contenir la mémoire vive (RAM) physique en entier plus un mégaoctet (Mo). Le fichier est stocké dans le répertoire listé sous <b>Fichier de l'image mémoire</b>.</li>
+
+</ul>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="systemcp">xox</span></noloc></li>
+
+<li>Vous devez disposer d'un fichier d'échange d'un minimum de 2&nbsp;Mo sur le volume d'amorçage de l'ordinateur si vous sélectionnez <b>Écrire un événement dans le journal système</b> ou <b>Envoyer une alerte administrative</b>.</li>
+
+<li>Si vous choisissez <b>Image mémoire du noyau</b> ou <b>Image mémoire complète</b> et sélectionnez la case à cocher <b>Remplacer tous les fichiers existants</b>, <noloc>Windows</noloc> écrit toujours sur le même nom de fichier. Pour enregistrer les fichiers de vidage particuliers, vous devez <a class="glossaire" role="button" tabindex="0" title="Pour désactiver une option en supprimant la coche (X) d&#x27;une case à cocher. cliquez sur la case à cocher ou sélectionnez-la en appuyant sur ESPACE.">désactiver</a> la case à cocher <b>Remplacer tous les fichiers existants</b> et changer le nom du fichier après chaque erreur d'arrêt.</li>
+
+<li> Vous pouvez économiser de la mémoire si vous désactivez les cases à cocher <b>Écrire un événement dans le journal système</b> et <b>Envoyer une alerte administrative</b>. La mémoire économisée dépend de l'ordinateur, mais une quantité de 60&nbsp;Ko à 70&nbsp;Ko est généralement requise par ces fonctionnalités.</li>
+
+<li> Si vous contactez les Services de Support Technique des produits <noloc>Microsoft</noloc> à propos d'une erreur d'arrêt, il est probable que le fichier de vidage de la mémoire système généré par l'option <b>Écrire une information de débogage vers</b> vous sera demandé.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sysdm_advancd_perform_change_vmpagefile.htm">Modifier la taille du fichier d&#x27;échange de mémoire virtuelle</a></li><li><a href="protect_ff_c_recovcpanel.htm">Sélection des actions de récupération si Windows s&#x27;arrête de façon inattendue</a></li><li><a href="sysdm_overview.htm">Vue d&#x27;ensemble des propriétés du système</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

@@ -1,0 +1,342 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prompt</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Prompt</h1>
+
+
+
+<p>Permet de modifier l'invite de l'exécutable Cmd.exe.  Utilisée sans paramètres, la commande <b>prompt</b> permet de rétablir les paramètres par défaut de l'invite de commandes, à savoir la lettre du lecteur en cours, suivie du répertoire en cours et du symbole supérieur à (&gt;).</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>prompt</b> [<i>texte</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>texte</i></dt>
+
+
+
+	<dd>Représente n'importe quels textes et informations à inclure dans l'invite de commandes.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    L'invite de commandes peut être personnalisée de manière à afficher n'importe quel texte de votre choix, y compris des informations telles que le nom du répertoire courant, la date et l'heure ou le numéro de la version de <noloc>Windows&nbsp;XP</noloc> utilisée.
+
+    </li>
+
+    <li>
+
+    Le tableau ci-dessous contient la liste des combinaisons de caractères qu'il est possible d'inclure à la place ou en plus de toute chaîne de caractères dans l'option de ligne de commandes <i>texte</i>. Avec cette liste est également fournie une brève description du texte ou de l'information que chacune de ces combinaisons ajoute à l'invite de commandes.
+
+<table>
+
+<tr>
+
+<th>Caractère</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>$q </b></td>
+
+<td>= (signe égal)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$$</b> </td>
+
+<td>$ (signe dollar)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$t </b></td>
+
+<td>Heure actuelle</td>
+
+</tr>
+
+<tr>
+
+<td><b>$d </b></td>
+
+<td>Date actuelle</td>
+
+</tr>
+
+<tr>
+
+<td><b>$p </b></td>
+
+<td>Lecteur et chemin en cours</td>
+
+</tr>
+
+<tr>
+
+<td><b>$v </b></td>
+
+<td>Numéro de version de <noloc>Windows&nbsp;XP</noloc></td>
+
+</tr>
+
+<tr>
+
+<td><b>$n </b></td>
+
+<td>Lecteur en cours</td>
+
+</tr>
+
+<tr>
+
+<td><b>$g </b></td>
+
+<td>&gt; (signe supérieur à)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$l </b></td>
+
+<td>&lt; (signe inférieur à)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$b </b></td>
+
+<td>| (barre verticale)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$_ </b></td>
+
+<td>ENTRÉE-SAUT DE LIGNE</td>
+
+</tr>
+
+<tr>
+
+<td><b>$e </b></td>
+
+<td>Code d'échappement ANSI (code 27)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$h </b></td>
+
+<td>Retour arrière (pour supprimer un caractère écrit sur la ligne de commandes de l'invite)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$a</b></td>
+
+<td>&amp; (et commercial)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$c</b></td>
+
+<td>( (parenthèse gauche)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$f</b></td>
+
+<td>) (parenthèse droite)</td>
+
+</tr>
+
+<tr>
+
+<td><b>$s</b></td>
+
+<td>espace</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+    <li>
+
+    Lorsque les extensions de commandes sont activées, ce qui est le cas par défaut, la commande <b>prompt</b> prend en charge les caractères de formatage énumérés dans le tableau ci-dessous.
+
+<table>
+
+<tr>
+
+<th>Caractère</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>$+ </b></td>
+
+<td>Zéro ou plus et signe plus (+), selon la profondeur de la pile du répertoire <b>pushd</b>, un caractère pour chaque niveau de la pile. </td>
+
+</tr>
+
+<tr>
+
+<td><b>$m </b></td>
+
+<td>Nom distant associé à la lettre de lecteur en cours ou chaîne vide si le lecteur en cours n'est pas un lecteur réseau.</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+	<li>
+
+	Si vous incluez le caractère <b>$p</b> dans le paramètre texte, le disque est lu après chaque commande afin de déterminer le lecteur et le chemin en cours. Ceci risque de prendre du temps, surtout lorsqu'il s'agit de lecteurs de disquette.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans l'exemple ci-dessous, l'invite de commandes est définie de façon à afficher le lecteur et le chemin courants suivis du symbole &gt;&nbsp;: </p>
+
+<p>
+
+<b>prompt $p$g </b></p>
+
+<p>
+
+La commande suivante affiche une invite de deux lignes&nbsp;: l'heure actuelle apparaît sur la première ligne et la date actuelle sur la deuxième&nbsp;: </p>
+
+<p>
+
+<b>prompt time is: $t$_date is: $d </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

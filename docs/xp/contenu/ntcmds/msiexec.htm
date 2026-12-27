@@ -1,0 +1,874 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Msiexec</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Msiexec</h1>
+
+
+
+<p>Permet d'installer ou modifier un produit ou d'effectuer d'autres opérations dans Windows Installer à partir de la ligne de commande.</p>
+
+
+
+<p><a class="deplier" href="#">Pour installer ou configurer un produit</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/i</b> {<i>package</i>|<i>CodeProduit</i>}</p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/i</b></dt>
+
+<dd>Installe ou configure un produit.</dd>
+
+ <dt><i>package</i></dt>
+
+ <dd>Spécifie le nom du fichier de package Windows 	Installer.</dd>
+
+  <dt><i>CodeProduit</i> </dt>
+
+<dd>Spécifie l'identificateur global unique (GUID) du package d'installation de Windows Installer.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour installer un produit à partir de A:\Example.msi, tapez&nbsp;:</p>
+
+<p><b>msiexec /i A:\Example.msi</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour utiliser l'option d'installation administrative</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/a</b> <i>package</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt>/<b>a</b></dt>
+
+<dd>Applique l'option d'installation administrative</dd>
+
+<dt><i>package</i></dt>
+
+<dd>Nom du fichier de package Windows 	Installer.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul><li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour réparer un produit</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/f</b> [<b>p</b>][<b>o</b>][<b>e</b>][<b>d</b>][<b>c</b>][<b>a</b>][<b>u</b>][<b>m</b>][<b>s</b>][<b>v</b>]{<i>package</i>|<i>CodeProduit</i>}</p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/f</b></dt>
+
+  <dd>Active une ou plusieurs des options de la ligne de commande répertoriées dans le tableau suivant.
+
+<table width="100%">
+
+<tr>
+
+<th>Commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>p</b></td>
+
+<td>Procède à la réinstallation uniquement si le fichier est absent.</td>
+
+</tr>
+
+<tr>
+
+<td><b>o</b></td>
+
+<td>Procède à la réinstallation si le fichier est absent ou si une version antérieure est installée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>e</b></td>
+
+<td>Procède à la réinstallation si le fichier est absent ou si une version égale ou antérieure est installée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>d</b></td>
+
+<td>Procède à la réinstallation si le fichier est absent ou si une version différente est installée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>c</b></td>
+
+<td>Procède à la réinstallation si le fichier est absent ou si la somme de contrôle stockée ne correspond pas à la valeur calculée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>a</b></td>
+
+<td>Force la réinstallation de tous les fichiers.</td>
+
+</tr>
+
+<tr>
+
+<td><b>u</b></td>
+
+<td>Réécrit toutes les entrées de Registre spécifiques à l'utilisateur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>m</b></td>
+
+<td>Réécrit toutes les entrées de Registre spécifiques à l'ordinateur</td>
+
+</tr>
+
+<tr>
+
+<td><b>s</b></td>
+
+<td>Remplace tous les raccourcis existants.</td>
+
+</tr>
+
+<tr>
+
+<td><b>v</b></td>
+
+<td>S'exécute à partir de la source et remet en mémoire cache le package local.</td>
+
+</tr>
+
+</table>  
+
+</dd>  
+
+  <dt><i>package</i></dt>   
+
+ <dd>Nom du fichier de package Windows 	Installer.</dd>
+
+  <dt><i>CodeProduit</i></dt>
+
+<dd>Identificateur global unique (GUID) du package d'installation Windows Installer.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+  <li>Cette option ignore toutes les valeurs de propriétés que vous tapez sur la ligne de commande.</li>
+
+  <li>Cette option de ligne de commande prend par défaut la valeur <b>/fpecms</b>.</li> 
+
+  <li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour réparer le package d'installation, tapez&nbsp;:</p>
+
+<p><b>msiexec /fpecms Example.msi</b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour désinstaller un produit</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/x</b> {<i>package</i>|<i>CodeProduit</i>}</p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/x</b></dt> 
+
+ <dd>Désinstalle un produit.</dd>
+
+ <dt><i>package</i></dt>
+
+ <dd>Nom du fichier de package Windows 	Installer.</dd>
+
+  <dt><i>CodeProduit</i></dt>
+
+<dd>Identificateur global unique (GUID) du package d'installation Windows Installer.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour supprimer ou désinstaller un package, tapez&nbsp;:</p>
+
+<p><b>msiexec /x Example.msi</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour annoncer un produit</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/j</b> [{<b>u</b>|<b>m</b>}] <i>package</i></p>
+
+<p><b>msiexec</b> {<b>u</b>|<b>m</b>} <i>package</i>&nbsp;<b>/t</b>&nbsp;<i>ListeTransform</i> </p>
+
+<p><b>msiexec</b> {<b>u</b>|<b>m</b>} <i>package</i>&nbsp;<b>/g</b>&nbsp;<i>IDLangue</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+ <dt><b>/j</b></dt>
+
+<dd>Annonce un produit.</dd>
+
+<dt><b>u</b></dt>
+
+<dd>Annonce le produit à l'utilisateur en cours.</dd>
+
+<dt><b>m</b></dt>
+
+<dd>Annonce le produit à tous les utilisateurs de l'ordinateur.</dd>
+
+ <dt><i>package</i> </dt>   
+
+ <dd>Spécifie le fichier de package Windows 	Installer. </dd>
+
+<dt><b>/g</b> <i>IDLangue</i></dt>
+
+<dd>Identifie la langue.</dd>
+
+<dt><b>/t</b> <i>ListeTransform</i></dt>
+
+<dd>Applique la transformation au package d'installation annoncé.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Cette option ignore toutes les valeurs de propriétés que vous tapez sur la ligne de commande.</li>
+
+<li>Si vous souhaitez installer l'application avec des droits élevés, utilisez <b>/jm</b>.</li>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour annoncer un package à tous les utilisateurs de l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>msiexec /jm Example.msi</b></p>
+
+<p>Pour annoncer un package à tous les utilisateurs de l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>msiexec /jm Example.msi</b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour définir un niveau de journalisation</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/L</b> [<b>i</b>][<b>w</b>][<b>e</b>][<b>a</b>][<b>r</b>][<b>u</b>][<b>c</b>][<b>m</b>][<b>p</b>][<b>v</b>][<b>+</b>][<b>!</b>]<i>FichierJournal</i><b>.txt</b></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/L</b></dt>
+
+  <dd>Spécifie le chemin d'accès du fichier journal.</dd>
+
+  <dt><b>i</b></dt>
+
+  <dd>Enregistre dans le journal les messages d'état. </dd>
+
+  <dt><b>w</b></dt>
+
+  <dd>Enregistre dans le journal les avertissements récupérables.</dd> 
+
+  <dt><b>e</b></dt>
+
+  <dd>Enregistre dans le journal tous les messages d'erreur.</dd> 
+
+  <dt><b>a</b></dt>
+
+  <dd>Enregistre dans le journal les actions démarrées.</dd> 
+
+  <dt><b>r</b></dt>
+
+  <dd>Enregistre dans le journal des informations spécifiques aux actions.</dd> 
+
+  <dt><b>u</b></dt>
+
+  <dd>Enregistre dans le journal les demandes des utilisateurs.</dd> 
+
+  <dt><b>c</b></dt>
+
+  <dd>Enregistre dans le journal les paramètres initiaux de l'interface utilisateur.</dd> 
+
+  <dt><b>m</b></dt>
+
+  <dd>Enregistre dans le journal les cas de mémoire insuffisante.</dd> 
+
+  <dt><b>p</b></dt>
+
+  <dd>Enregistre dans le journal les propriétés du terminal.</dd> 
+
+  <dt><b>v</b></dt>
+
+  <dd>Enregistre dans le journal des données détaillées. Pour utiliser l'option <b>v</b>, spécifiez <b>/L*v</b>.</dd> 
+
+  <dt><b>+</b></dt>
+
+  <dd>Ajoute au fichier journal existant.</dd> 
+
+  <dt><b>!</b></dt>
+
+  <dd>Force l&rsquo;écriture de chaque ligne dans le fichier journal.</dd> 
+
+  <dt><b>*</b></dt>
+
+  <dd>Enregistre toutes les informations dans le journal, à l'exception de l'option <b>v</b>. Il s'agit d'un caractère générique.</dd> 
+
+  <dt><i>FichierJournal</i><b>.txt</b></dt>
+
+  <dd>Nom et chemin du fichier texte du journal.</dd>
+
+  
+
+  </dl>
+
+  <h2>Notes</h2>
+
+  <ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour insérer l'option <b>v</b> dans un fichier journal à l'aide de l'indicateur de caractère générique, tapez <b>/L*v</b> à l'invite de commande.</li>
+
+<li>Les options du fichier journal de Windows Installer peuvent aussi être utilisées avec les processus de désinstallation et de réparation.</li>	
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour installer un package d'installation et créer un fichier journal contenant des informations d'état ou relatives à l'insuffisance de la mémoire ainsi que les messages d'erreur, tapez&nbsp;:</p>
+
+<p><b>msiexec /i Example.msi /Lime logfile.txt</b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour appliquer un correctif</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/p</b> <i>PackageCorrectif</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/p</b></dt> 
+
+  <dd>Applique un correctif.</dd>
+
+  <dt><i>PackageCorrectif</i></dt> 
+
+  <dd>Spécifie le correctif à appliquer.</dd>
+
+  
+
+  </dl>
+
+  <h2>Notes</h2>
+
+<ul>
+
+<li>Pour appliquer un correctif à un package d'installation administrative, utilisez la syntaxe suivante&nbsp;: 
+
+<p><b>msiexec</b> <b>/p</b> <i>PackageCorrectif</i> <b>/a</b> <i>Exemple.msi</i></p>
+
+</li>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour installer une transformation à l'aide de la ligne de commande</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec /i</b> <i>package</i><b>TRANSFORMS</b>=<i>ListeTransform</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/i</b></dt>
+
+<dd>Installe ou configure un produit.</dd>
+
+<dt><i>package</i></dt>
+
+<dd>Spécifie le fichier de package Windows 	Installer.</dd>
+
+<dt><b>TRANSFORMS</b>=</dt>
+
+<dd>Propriété utilisée pour spécifier les fichiers de transformation (.mst) à appliquer au package.</dd>
+
+<dt><i>ListeTransform</i></dt>
+
+<dd>Liste de chemins séparés par des points-virgules.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour installer et publier un produit avec une transformation à l'aide de la ligne de commande</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec /i</b> <i>package</i> <b>/j</b>[<b>u</b>][<b>m</b>] <b>/t</b> <i>ListeTransform</i></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+	<dt><b>/i</b></dt>
+
+	<dd>Installe ou configure un produit.</dd>
+
+	<dt><i>package</i></dt>
+
+	<dd>Nom du fichier de package Windows 	Installer.</dd>
+
+<dt><b>/j</b></dt> 
+
+<dd>Annonce un produit. Cette option ignore toute valeur de propriété entrée dans la ligne de commande.</dd>
+
+<dt><b>u</b></dt>
+
+<dd>Annonce le produit à l'utilisateur en cours.</dd>
+
+<dt><b>m</b></dt>
+
+<dd>Annonce le produit à tous les utilisateurs de l'ordinateur.</dd>
+
+<dt><b>/t</b></dt>
+
+<dd>Applique la transformation au package d'installation annoncé.</dd>
+
+<dt><i>ListeTransform</i></dt>
+
+<dd>Liste de chemins séparés par des points-virgules.</dd>
+
+
+
+</dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour définir le niveau d'interface utilisateur</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/q</b>{<b>n</b>|<b>b</b>|<b>r</b>|<b>f</b>|<b>n+</b>|<b>b+</b>|<b>b-</b>}</p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/qn</b></dt> 
+
+  <dd>N'affiche aucune interface utilisateur.</dd> 
+
+  <dt><b>/qb</b></dt> 
+
+  <dd>Affiche une interface utilisateur de base.</dd> 
+
+  <dt><b>/qr</b></dt> 
+
+  <dd>Affiche une interface utilisateur réduite avec une boîte de dialogue modale à la fin de l'installation.</dd> 
+
+  <dt><b>/qf</b></dt> 
+
+  <dd>Affiche l'interface utilisateur intégrale avec une boîte de dialogue modale à la fin.</dd> 
+
+  <dt><b>/qn+</b></dt> 
+
+  <dd>N'affiche aucune interface utilisateur à l'exception de la boîte de dialogue modale à la fin.</dd> 
+
+  <dt><b>/qb+</b></dt> 
+
+  <dd>Affiche l'interface utilisateur de base avec une boîte de dialogue modale à la fin.</dd> 
+
+  <dt><b>/qb-</b></dt> 
+
+  <dd>Affiche une interface utilisateur de base sans aucune boîte de dialogue modale. </dd>
+
+  
+
+  </dl>
+
+<h2>Notes</h2>
+
+<ul>
+
+  <li><b>/qb+-</b> n'est pas un niveau d'interface utilisateur pris en charge. La boîte de dialogue modale ne s'affiche pas si l'utilisateur annule l'installation. </li>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Pour afficher les options de l'interface utilisateur de base pendant l'installation du package Example.msi, tapez&nbsp;:</p>
+
+<p><b>msiexec /qb Example.msi</b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour afficher les informations de copyright de Windows Installer</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> {<b>/?</b>|<b>/h</b>}</p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+	<dt>{<b>/?</b>|<b>/h</b>}</dt>
+
+	<dd>Affiche les informations de copyright et la version de Windows Installer.</dd>
+
+	</dl>
+
+	<h2>Notes</h2>
+
+<ul>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Appeler le système API DllRegisterServer pour auto-inscrire les modules passés dans la ligne de commande</a></p>
+
+<div class="expand">	
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/y</b> <i>module</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/y</b></dt> 
+
+  <dd>Appelle l'API système DllRegisterServer pour auto-enregistrer les modules passés dans la ligne de commande.</dd> 
+
+  <dt><i>module</i></dt> 
+
+<dd>Spécifie le nom de fichier du module.</dd>
+
+
+
+</dl>
+
+  <h2>Notes</h2>
+
+<ul>
+
+<li>Cette option est utilisée uniquement pour les informations de Registre qui ne peuvent pas être ajoutées à l'aide des tables de Registre du fichier .msi.</li>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>L'exemple suivant montre comment utiliser la commande <b>msiexec /y</b>&nbsp;:</p>
+
+<p><b>msiexec /y mon_fichier.dll</b></p></div>
+
+
+
+
+
+<p><a class="deplier" href="#">Appeler le système API DllUnRegisterServer pour désinscrire les modules passés dans la ligne de commande</a></p>
+
+<div class="expand">
+
+<h2>Syntaxe</h2>
+
+<p><b>msiexec</b> <b>/z</b> <i>module</i></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+  <dt><b>/z</b></dt> 
+
+  <dd>Appelle l'API système DllUnRegisterServer pour annuler l'enregistrement des modules passés dans la ligne de commande.</dd> 
+
+  <dt><i>module</i></dt> 
+
+<dd>Nom de fichier du module.</dd>
+
+
+
+</dl>
+
+  <h2>Notes</h2>
+
+<ul>
+
+<li>Cette option est utilisée uniquement pour les informations de Registre qui ne peuvent pas être ajoutées à l'aide des tables de Registre du fichier .msi.</li>
+
+<li>Les options de ligne de commande de Windows Installer ne respectent pas la casse.</li>
+
+<li>Pour plus d'informations sur les options de ligne de commande de Windows Installer, consultez les Rubriques connexes.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>L'exemple suivant montre comment utiliser la commande <b>msiexec /z</b>&nbsp;:</p>
+
+<p><b>msiexec /z mon_fichier.dll</b></p></div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../wininstl/sag_pro_winsinstall_cmd_install.htm">Installer un lot à l&#x27;aide de la ligne de commande</a></li><li><a href="../wininstl/sag_pro_wininstall_cmd_transforms.htm">Installer une transformation à l&#x27;aide de la ligne de commande</a></li><li><a href="../wininstl/sag_pro_wininstall_cmd_advertisingwithtransforms.htm">Installer et publier un produit avec une transformation à l&#x27;aide de la ligne de commande</a></li><li><a href="../wininstl/sag_pro_winsinstall_cmd_admin_install.htm">Créer un lot d&#x27;installation administrative à partir de la ligne de commande</a></li><li><a href="../wininstl/sag_pro_winsinstall_cmd_repair.htm">Réparer un lot à l&#x27;aide d&#x27;une ligne de commande</a></li><li><a href="../wininstl/sag_pro_winsinstall_cmd_remove.htm">Supprimer un lot à l&#x27;aide de la ligne de commande</a></li><li><a href="../wininstl/sag_pro_winsinstall_cmd_advertise.htm">Publier un lot à l&#x27;aide d&#x27;une ligne de commande</a></li><li><a href="../wininstl/sag_pro_winsinstall_cmd_log_file.htm">Créer un fichier journal d&#x27;installation à l&#x27;aide de la ligne de commande</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body></html>
+

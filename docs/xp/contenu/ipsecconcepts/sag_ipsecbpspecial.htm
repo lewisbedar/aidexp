@@ -1,0 +1,104 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Considérations relatives à IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecbpspecial">Considérations relatives à IPSec</a></h1>
+
+<p>Les considérations suivantes relatives à IPSec peuvent faciliter l'administration des stratégies IPSec.</p>
+
+
+<h2><a name="H2_358266992">Listes des filtres IP</a></h2>
+
+
+<p>Il est utile de suivre les conseils suivants lors de la configuration de listes de filtres IP&nbsp;:</p>
+
+<ul>
+
+<li>Utilisez des filtres généraux si vous voulez appliquer un seul filtre à un groupe d'ordinateurs. Lors de la configuration du filtre, par exemple, utilisez <b>Mon adresse IP</b>, <b>Toute adresse IP</b> ou une adresse de sous-réseau plutôt que de spécifier les adresses IP source et de destination d'un ordinateur donné.</li>
+
+<li>Définissez des filtres qui vous permettent de regrouper et de sécuriser le trafic provenant de sous-réseaux ou de segments de réseau associés logiquement.</li>
+
+<li>N'oubliez pas que l'ordre dans lequel les filtres apparaissent à l'affichage de la stratégie IPSec ne correspond nullement à l'ordre dans lequel ils sont appliqués. Les règles sont affichées par ordre alphabétique inverse, d'après le nom de la liste de filtres IP associée à chacune d'elles. Tous les filtres sont extraits simultanément par l'Agent de stratégie IPSec lors du démarrage du système, et ils sont traités et triés du plus spécifique au plus général.</li>
+
+</ul>
+
+<h2><a name="H2_358267390">Actions de filtrage</a></h2>
+
+<p>Il est utile de suivre les conseils suivants lors de la configuration d'actions de filtrage IP&nbsp;:</p>
+
+<ul>
+
+<li>Si vous voulez bloquer systématiquement un type de trafic particulier (à destination et en provenance d'adresses non valides ou de ports TCP spécifiques, par exemple), créez une action de filtrage de blocage en paramétrant l'option <b>Méthode de sécurité</b> sur <b>Refuser</b>.</li>
+
+<li>S'il existe un type de trafic spécifique qu'il ne faut jamais sécuriser, créez une action de filtrage d'autorisation en paramétrant l'option <b>Méthode de sécurité</b> sur <b>Autoriser</b>.</li>
+
+<li>Lorsque vous configurez des méthodes de sécurité personnalisées pour le trafic crypté, attribuez la valeur <b>&lt;Aucune&gt;</b> à la confidentialité ESP sélectionnée uniquement lorsqu'un protocole de couche supérieure assure le cryptage des données. </li>
+
+<li>Lors de la planification de scénarios Internet (notamment le tunneling IPSec entre des succursales), envisagez d'utiliser une liste de méthodes de sécurité qui implique des niveaux de sécurité élevés (comme 3DES uniquement), des durées de vie de clé courtes (inférieures à 50&nbsp;Mo) et PFS (Perfect Forward Secrecy) pour les clés principale et de session. Ces méthodes vous permettront de vous protéger contre les attaques par révélation de clé.</li>
+
+</ul>
+
+
+<h2><a name="H2_358268208">Connexions VPN à l'aide de L2TP</a></h2>
+
+<p>Si vous utilisez le protocole L2TP (Layer Two Tunneling Protocol) pour les connexions d'accès distant ou pour les connexions VPN de routeur à routeur, l'authentification par certificat constitue la méthode d'authentification par défaut pour les associations de sécurité de mode principal. Des certificats d'ordinateur doivent être installés soit sur le serveur VPN et le client d'accès distant (dans le cas des connexions d'accès distant), soit sur le routeur appelant et le routeur répondant (dans le cas des connexions VPN de routeur à routeur). La méthode la plus simple pour installer des certificats d'ordinateur consiste à configurer les domaines Windows&nbsp;2000 de façon à activer l'inscription automatique de ces certificats pour leurs membres. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Certificats d'ordinateur pour des connexions VPN de type L2TP/IPSec</a>.</p>
+
+<p>Lorsque vous utilisez la méthode d'authentification par certificat pour les connexions L2TP, la liste des autorités de certification n'est pas configurable. En revanche, chaque ordinateur impliqué dans la connexion L2TP envoie une liste d'autorités de certification racine à son homologue IPSec dont il accepte un certificat pour authentification. Les autorités de certification racines de la liste sont celles qui ont émis les certificats d'ordinateur en faveur de l'ordinateur en question. Supposons par exemple que les autorités de certification AutoCert1 et AutoCert2 aient émis des certificats pour l'ordinateur&nbsp;A. Durant la négociation de mode principal, ce dernier avertit son homologue IPSec qu'il accepte pour l'authentification uniquement des certificats émanant des autorités AutoCert1 et AutoCert2. Si l'homologue IPSec, l'ordinateur&nbsp;B, ne possède pas de certificat d'ordinateur valide émis par AutoCert1 ou par AutoCert2, la négociation de mode principal IPSec échoue.</p>
+
+<p>Lorsque vous utilisez la méthode d'authentification par certificat pour les connexions L2TP, la liste des autorités de certification n'est pas configurable. Avant de tenter d'établir une connexion L2TP, assurez-vous que l'une des conditions suivantes est remplie&nbsp;:</p>
+
+<ul>
+<li>
+Le client VPN et le serveur VPN disposent de certificats d'ordinateur qui ont été émis par la même Autorité de certification.
+</li>
+<li>
+Le client VPN et le serveur VPN disposent de certificats d'ordinateur qui ont été émis par des autorités de certification qui suivent une chaîne de certificat jusqu'à la même autorité racine.
+</li>
+</ul>
+
+<p>En général, le client VPN doit posséder un certificat d'ordinateur valide émanant d'une Autorité de certification qui suit une chaîne de certificat valide à partir de l'autorité émettrice jusqu'à une autorité racine approuvée par le serveur VPN.  Et inversement, le serveur VPN doit posséder un certificat d'ordinateur valide émanant d'une Autorité de certification qui suit une chaîne de certificat valide à partir de l'autorité émettrice jusqu'à une autorité racine approuvée par le client VPN.</p>
+
+<p>Supposons par exemple que les autorités de certification AutoCert1 et AutoCert2 aient émis des certificats d'ordinateur pour le client VPN. Durant la négociation de mode principal, ce dernier avertit le serveur VPN qu'il accepte pour l'authentification uniquement des certificats émanant des autorités AutoCert1 et AutoCert2. Si le serveur VPN ne possède pas de certificat d'ordinateur valide émis par une autorité qui suit une chaîne de certificat jusqu'à AutoCert1 ou AutoCert2, la négociation de mode principal IPSec échoue.</p>
+
+<p>En règle générale, c'est une seule Autorité de certification qui est chargée d'émettre les certificats de tous les ordinateurs d'une organisation. Dès lors, non seulement tous les ordinateurs de l'organisation disposent de certificats émanant de cette Autorité de certification unique, mais ils demandent en outre pour l'authentification des certificats émis par cette même autorité.</p>
+
+<p>Les clients VPN <noloc>Windows&nbsp;XP</noloc> prennent également en charge l'utilisation de l'authentification par clé pré-partagée pour créer des connexions L2TP/IPSec. Il s'agit cependant d'une méthode d'authentification qui présente certaines failles et qu'il ne faut par conséquent adopter que comme une solution provisoire, lorsque votre infrastructure de clés publiques (PKI, <i>public key infrastructure</i>) est déployée pour l'obtention de certificats d'ordinateur ou lorsque le recours à cette méthode est exigé par le serveur VPN.</p>
+
+<p>Dans le cas d'un client d'accès distant VPN <noloc>Windows&nbsp;XP</noloc>, vous pouvez activer l'authentification par clé pré-partagée et configurer une clé pré-partagée en cliquant sur le bouton <b>Paramètres IPSec</b> sous l'onglet <b>Sécurité</b> de la boîte de dialogue des propriétés de la connexion VPN (accessible via les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>).</p>
+
+<h2><a name="H2_358271971">Contrôleurs de domaine et serveurs DHCP, DNS ou WINS</a></h2>
+
+<p>Avant d'activer IPSec sur un ordinateur qui joue le rôle de contrôleur de domaine ou de serveur DHCP, DNS ou WINS, vérifiez si tous les clients utilisent IPSec. Si la stratégie IPSec attribuée n'est pas configurée pour permettre le retour à la communication en texte clair, qui rend possible la communication non sécurisée avec des clients ne prenant pas en charge IPSec, la négociation de sécurité échoue et l'accès à ces services réseau est refusé.</p>
+
+<h2><a name="H2_358270317">SNMP</a></h2>
+
+<p>Si vous utilisez le protocole SNMP (Simple Network Management Protocol) et que vos agents ou systèmes de gestion SNMP impliquent des ordinateurs <noloc>Windows&nbsp;XP</noloc> auxquels est attribuée une stratégie IPSec, vous pouvez ajouter à cette dernière une règle qui empêche la sécurisation des messages SNMP. La liste de filtres doit indiquer les adresses source et de destination de ces agents ou systèmes de gestion SNMP pour tout le trafic UDP qui utilise les ports&nbsp;161 et 162. L'action de filtrage doit être paramétrée sur <b>Autoriser</b>, de façon à laisser passer tout le trafic qui correspond à la liste de filtres IP.</p>
+
+</body>
+</html>
+
+ 

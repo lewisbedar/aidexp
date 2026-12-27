@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Protocole CHAP (Challenge Handshake Authentication Protocol)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="auth_chap">Protocole CHAP (Challenge Handshake Authentication Protocol)</a></h1>
+
+<p>Le protocole CHAP (Challenge Handshake Authentication Protocol) est une méthode d'authentification largement prise en charge dans laquelle la connaissance du mot de passe de l'utilisateur, plutôt que le mot de passe lui-même, est transmise au cours du processus d'authentification. Avec CHAP, le serveur d'accès à distance envoie au client d'accès à distance une chaîne d'interrogation. Le client d'accès à distance utilise la chaîne d'interrogation et le mot de passe de l'utilisateur pour calculer un hachage selon la méthode MD5 (Message Digest-5). Les fonctions ou algorithmes de hachage constituent une méthode de cryptage à sens unique parce qu'il est facile de calculer le résultat du hachage d'un bloc de données, mais qu'il est mathématiquement impossible de déterminer le bloc de données original à partir du hachage. Le hachage MD5 est renvoyé au serveur d'accès à distance. Le serveur d'accès à distance, qui connaît le mot de passe de l'utilisateur, effectue le calcul du même hachage et compare le résultat avec le hachage envoyé par le client. Si les valeurs correspondent, les informations d'identification fournies par le client d'accès à distance sont considérées comme authentiques.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>Vous ne pouvez pas utiliser MPPE (Microsoft Point-to-Point Encryption) si CHAP est utilisé pour authentifier la connexion.</li>
+<li>Si vous utilisez CHAP et que vous vous connectez à un serveur d'accès à distance fonctionnant sous Windows&nbsp;2000 avec le service de routage RAS (Routing and Remote Access), le compte d'utilisateur du client qui se connecte doit être configuré pour autoriser le stockage du mot de passe sous une forme cryptée mais réversible. Pour plus d'informations, consultez l'aide de Windows&nbsp;2000&nbsp;Server.</li>
+
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="howto_sec_dialup.htm">Configurer les paramètres de cryptage des données et d&#x27;authentification de l&#x27;identité pour une connexion d&#x27;accès à distance</a></li><li><a href="auth_mschap.htm">Protocole MS-CHAP (Microsoft Challenge Handshake Authentication Protocol)</a></li><li><a href="auth_mschapv2.htm">Protocole MS-CHAP v2 (Microsoft Challenge Handshake Authentication Protocol version 2)</a></li></ul></p>
+
+</body>
+</html>

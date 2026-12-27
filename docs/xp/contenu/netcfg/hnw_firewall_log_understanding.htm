@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Journalisation de la sécurité du pare-feu Windows</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Journalisation de la sécurité du pare-feu Windows</h1>
+
+<p>Si le pare-feu Windows est activé, il peut tenir à jour un journal de sécurité (ou enregistrement) des connexions réussies qui passent par le pare-feu et des connexions bloquées (paquets ignorés).</p>
+
+<p>Lorsque vous choisissez d'enregistrer les paquets ignorés, les informations sont collectées sur chaque tentative détectée de passage au travers du pare-feu et bloquée par le pare-feu Windows. Par exemple, si les paramètres du <a id="specLoc" href="../tcpip/sag_tcpip_und_icmp.htm">protocole ICMP (Internet Control Message Protocol)</a> n'autorisent pas les requêtes d'écho entrantes, telles que celles émises par les commandes <a class="glossaire" role="button" tabindex="0" title="Utilitaire qui vérifie les connexions à un ou plusieurs hôtes distants. La commande &lt;b&gt;ping&lt;/b&gt; utilise les paquets ICMP demande d&#x27;écho et réponse en écho afin de déterminer si un système IP donné d&#x27;un réseau fonctionne. La commande &lt;b&gt;Ping&lt;/b&gt; est utile pour diagnostiquer les défaillances d&#x27;un routeur ou d&#x27;un réseau IP.">Ping</a> et Tracert, et que votre réseau reçoit une requête d'écho externe, celle-ci est perdue et une entrée est ajoutée dans le journal.</p>
+
+<p>Lorsque vous choisissez d'enregistrer les connexions réussies, les informations sont collectées sur chaque connexion réussie qui passe par le pare-feu. Par exemple, lorsque votre ordinateur se connecte à un site Web à l'aide d'un navigateur Web, cette connexion est enregistrée dans le journal.</p>
+
+<p>Pour plus d'informations sur l'affichage d'un journal de sécurité du pare-feu Windows, consultez <a id="specLoc" href="hnw_firewall_view_log.htm">Afficher le fichier journal de sécurité</a>. Pour enregistrer le journal du pare-feu à un emplacement spécifique avec un nom donné, consultez <a id="specLoc" href="hnw_firewall_log_save.htm">Modifier le chemin et le nom du fichier journal de sécurité</a>.
+</p>
+
+<p>Le journal de sécurité comporte deux sections&nbsp;:</p> 
+<ul>
+<li>L'<i>en-tête</i> affiche des informations sur la version du journal de sécurité et les champs disponibles pour l'enregistrement des données, auquel vous pouvez ajouter des informations.</li>
+<li>Le <i>corps</i> est le rapport complet de toutes les informations collectées et enregistrées relatives au trafic ou aux tentatives de passage par le pare-feu. Le corps du journal de sécurité est une liste dynamique&nbsp;; les nouvelles entrées de données s'affichent en bas du journal. Pour plus d'informations sur la configuration de la journalisation de la sécurité, consultez <a id="specLoc" href="hnw_enable_security_logging.htm">Activer les options de journalisation de la sécurité</a>.</li></ul>
+
+<p>Les tableaux suivants décrivent les informations enregistrées dans le journal de sécurité&nbsp;:</p>
+
+<h2>Informations d'en-tête</h2>
+
+<table>
+<tr>
+<th><h3>Élément</h3></th>
+<th><h3>Description</h3></th>
+<th><h3>Exemple</h3></th>
+</tr>
+<tr><td>#Version&nbsp;:</td>
+ <td>Indique la version du journal de sécurité du pare-feu Windows installé.</td>
+ <td>1.5</td>
+</tr>
+<tr>
+<td>#Logiciel&nbsp;:</td>
+<td>Affiche le nom du journal de sécurité.</td>
+<td>Pare-feu Microsoft Windows</td>
+</tr>
+<tr><td>#Heure&nbsp;:</td>
+<td>Indique que tous les horodatages du journal sont exprimés en heure locale.</td>
+<td>Locale</td>
+</tr>
+<tr> <td>#Champs&nbsp;:</td> <td>Affiche une liste statique des champs du journal de sécurité pouvant recevoir des entrées si des données sont disponibles. Ces champs sont répertoriés dans le tableau Corps ci-dessous.</td>
+<td> src-ip </td></tr>
+</table>
+<h2>Données du corps</h2>
+
+<table>
+<tr><th><h3>Champs</h3></th>
+<th><h3>Description</h3></th>
+<th><h3>Exemple</h3></th>
+</tr>
+<tr>
+<td>Date</td>
+ <td>Indique l'année, le mois et le jour auxquels les transactions enregistrées ont eu lieu. Le format d'enregistrement des dates est&nbsp;: <pre>AAAA-MM-JJ</pre> où AAAA représente l'année, MM le mois et JJ le jour.</td>
+<td>2001-01-27</td>
+</tr>
+<tr>
+<td>Time</td><td> Indique l'heure, les minutes et les secondes auxquelles les transactions enregistrées ont eu lieu. Le format d'enregistrement des heures est&nbsp;: <pre>HH:MM:SS</pre> où HH représente l'heure (au format 24 heures), MM les minutes et SS les secondes.</td><td>21:36:59 </td>
+ </tr>
+<tr><td>Action</td>
+<td> Indique l'opération effectuée par le pare-feu. Les options disponibles pour le pare-feu sont OPEN, CLOSE, DROP et INFO-EVENTS-LOST. Une action INFO-EVENTS-LOST indique le nombre d'événements qui se sont produits mais qui n'ont pas été enregistrés dans le journal.</td><td>OPEN  </td></tr>
+<tr>
+<td>Protocol</td><td> Indique le protocole de communication utilisé. L'entrée du champ protocol peut également être un numéro qui désigne des paquets qui ne sont pas de type TCP, UDP ou ICMP.</td>
+<td>TCP </td></tr>
+<tr>
+<td>src-ip</td>
+<td> Indique l'adresse IP source (adresse IP de l'ordinateur qui tente d'établir une communication). </td><td>192.168.0.1</td>
+</tr>
+<tr>
+ <td>dst-ip</td>
+ <td> Indique l'adresse IP de destination d'une tentative de communication. </td>
+<td>192.168.0.1</td>
+ </tr>
+<tr>
+<td>src-port</td><td> Indique le numéro de port source de l'ordinateur émetteur. Seuls TCP et UDP affichent une entrée src-port valide. Tous les autres protocoles affichent une entrée src-port égale à&nbsp;<b>-</b>.</td>
+<td>4039</td>
+</tr>
+<tr><td>dst-port</td>
+<td> Indique le numéro de port de l'ordinateur de destination. Seuls TCP et UDP affichent une entrée dst-port valide. Tous les autres protocoles affichent une entrée dst-port égale à&nbsp;<b>-</b>.</td>
+<td>53</td>
+</tr>
+<tr><td>size</td><td> Indique la taille des paquets en octets.</td>
+<td>60</td>
+ </tr>
+<tr>
+<td>tcpflags</td>
+<td> Affiche les indicateurs de contrôle TCP présents dans l'en-tête TCP d'un paquet IP&nbsp;: 
+	<ul>
+	<li><b>A</b>ck Accusé de réception de champ significatif</li>
+	<li><b>F</b>in Aucune donnée supplémentaire de la part de l'émetteur</li>
+	<li><b>P</b>sh Fonction Push</li>
+	<li><b>R</b>st Réinitialisation de la connexion</li>
+	<li><b>S</b>yn Synchronisation des numéros de séquence</li>
+	<li><b>U</b>rg Champ significatif du pointeur urgent</li></ul>Les indicateurs sont écrits en lettres majuscules.</td><td>FAP</td></tr>
+<tr><td>tcpsyn</td>
+<td> Indique le numéro de séquence TCP présent dans le paquet. </td><td>1315819770</td></tr>
+<tr>
+ <td>tcpack</td>
+ <td> Indique le numéro d'accusé de réception TCP présent dans le paquet. </td>
+<td>2515999782</td>
+ </tr>
+<tr>
+<td>tcpwin</td>
+<td> Indique en octets la taille de la fenêtre TCP du paquet. </td>
+<td>64240</td>
+ </tr>
+<tr>
+<td>icmptype</td>
+ <td> Indique un nombre qui représente le champ Type du message <a class="glossaire" role="button" tabindex="0" title="Protocole de maintenance requis dans la suite TCP/IP qui rapporte les erreurs et permet la mise en place d&#x27;une connectivité simple. Le protocole ICMP est utilisé par l&#x27;outil Ping dans ses opérations de dépannage TCP/IP.">ICMP</a>.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>icmpcode</td>
+<td> Indique un nombre qui représente le champ Code du message ICMP.</td>
+<td>0</td>
+ </tr>
+<tr>
+<td>info</td>
+<td> Indique des informations dont le contenu dépend du type d'action qui s'est produit. Par exemple, une action INFO-EVENTS-LOST insère le nombre d'événements qui se sont produits mais qui n'ont pas été enregistrés dans le journal depuis la dernière occurrence de ce type d'événement.</td>
+<td>23</td>
+ </tr>
+</table>
+
+<a name="logging_options"></a>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>Par défaut, la journalisation de la sécurité du pare-feu Windows est désactivée. Pour activer la journalisation de la sécurité, consultez <a id="specLoc" href="hnw_enable_security_logging.htm">Activer les options de journalisation de la sécurité</a>.
+<li>La journalisation est disponible uniquement pour les connexions pour lesquelles le pare-feu Windows est activé.</li>
+</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../network/hnw_component_overvieww.htm">Vue d&#x27;ensemble des outils pour les réseaux domestiques ou de petite entreprise</a></li><li><a href="hnw_firewall_settings.htm">À quoi servent les paramètres du pare-feu Windows ?</a></li><li><a href="hnw_enable_security_logging.htm">Activer les options de journalisation de la sécurité</a></li></ul></p>
+
+</body>
+</html>

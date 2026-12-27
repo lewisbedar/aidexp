@@ -1,0 +1,194 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tcmsetup</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Tcmsetup</h1>
+
+
+
+<p>Installe ou désactive un client TAPI  </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tcmsetup</b> [<b>/q</b>] [<b>/x</b>] <b>/c</b> <i>Serveur1</i> [<i>Serveur2...</i>]</nobr></p>
+
+
+
+<p><nobr><b>tcmsetup</b></nobr> [<b>/q</b>] <b>/c /d</b></p>
+
+
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/q</b></dt>
+
+
+
+	<dd>Empêche l'affichage des messages.</dd>
+
+
+
+	<dt><b>/x</b></dt>
+
+
+
+	<dd>Spécifie que les rappels orientés connexion doivent être utilisés pour les réseaux sur lesquels le trafic est dense et où de nombreux paquets sont perdus. Lorsque ce paramètre est omis, ce sont les rappels sans connexion qui sont utilisés.</dd>
+
+	
+
+	<dt><b>/c</b></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'installation d'un client.</dd>
+
+
+
+	<dt><i>Serveur1</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom du serveur distant équipé des fournisseurs de service TAPI que le client doit utiliser. Le client utilise les lignes et les téléphones du fournisseur de services. Le client doit se trouver dans le même domaine que le serveur ou dans un domaine qui entretient une relation d'<a class="glossaire" role="button" tabindex="0" title="Relations logiques qui sont établies entre des domaines, permettant une authentification directe au cours de laquelle un domaine autorisé à approuver honore les authentifications d&#x27;ouverture de session d&#x27;un domaine approuvé. Les comptes d&#x27;utilisateurs et les groupes globaux définis sur un domaine approuvé peuvent recevoir des droits et autorisations d&#x27;accès sur un domaine privé à approuver, même si ces comptes ou groupes n&#x27;existent pas dans l&#x27;annuaire du domaine autorisé à approuver.">approbation</a> mutuelle avec le domaine contenant le serveur.</dd>
+
+	
+
+	<dt><i>Serveur2</i></dt>
+
+
+
+	<dd>Spécifie un ou plusieurs serveurs supplémentaires disponibles pour ce client. Si vous spécifiez plusieurs serveurs, séparez leurs noms d'un espace. </dd>
+
+
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Efface la liste des serveurs distants. Désactive le client TAPI en l'empêchant d'utiliser les fournisseurs de services TAPI qui se trouvent sur les serveurs distants.</dd>
+
+
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+	</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Pour que le service TAPI fonctionne correctement, vous devez exécuter la commande <b>tcmsetup</b> pour spécifier les serveurs distants qui doivent être utilisés par les clients TAPI.</li>
+
+    <li>Pour exécuter cette commande, vous devez appartenir au groupe Administrateurs. Si vous avez ouvert une session à partir d'un autre groupe, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utiliser la commande runas pour démarrer un programme en tant qu'administrateur</a>.
+
+    </li>
+
+	
+
+    <li>
+
+    Avant qu'un utilisateur client puisse utiliser un téléphone ou une ligne sur un serveur TAPI, l'administrateur du serveur de téléphonie doit affecter le téléphone ou la ligne à l'utilisateur.</li>
+
+	<li>La liste des serveurs de téléphonie créée par cette commande remplace toute liste de serveurs de téléphonie existante accessible au client. Vous ne pouvez pas recourir à cette commande pour ajouter un élément à une liste existante.
+
+    </li>
+
+   </ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p>
+
+<span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../tapi/tapi_client_install.htm">Spécifier les serveurs de téléphonie sur un ordinateur client</a></li><li><a href="runas.htm">Runas</a></li></ul>
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

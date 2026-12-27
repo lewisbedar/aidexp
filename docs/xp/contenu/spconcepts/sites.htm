@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Stratégie de groupe sur des sites</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Stratégie de groupe sur des sites</h1>
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe</a> appliqués aux objets d'un site <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> affectent tous les ordinateurs de ce <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">site</a>. Les informations relatives aux répertoires sont répliquées et disponibles sur tous les contrôleurs de domaine du site et sur les contrôleurs d'autres sites pour lesquels une liaison a été établie. Par conséquent, tout objet Stratégie de groupe lié à un site s'applique à tous les ordinateurs de ce site, quel que soit le domaine (dans la forêt) contenant les ordinateurs.</p>
+
+    <p>Cela permet à plusieurs domaines d'une même forêt de recevoir le même objet Stratégie de groupe (et les stratégies incluses), bien que l'objet Stratégie de groupe n'existe que comme entité stockée sur un seul domaine et doit être lu dans ce domaine quand les clients concernés lisent la Stratégie de groupe liée à leur site.</p>
+ 
+    <p>Si des domaines enfant appartiennent à un réseau étendu (WAN), la configuration du site doit le prendre en compte. Sinon, les ordinateurs d'un domaine enfant accèdent par liaison WAN à un objet Stratégie de groupe lié à un site. Ceci augmente le temps de traitement de la Stratégie de groupe.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="replicated.htm">	Stratégie de groupe dans des environnements répliqués</a> et <a id="specLoc" href="slowlinks.htm">	Stratégie de groupe sur des liaisons lentes</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+En règle générale, la Stratégie de groupe ne s'applique pas aux sites  mais aux domaines et aux unités d'organisation. Pour plus d'informations, consultez <a id="specLoc" href="gpedit_start.htm">Méthodes disponibles pour ouvrir le composant logiciel enfichable Stratégie de groupe</a>.</li>
+
+</ul>
+
+</body>
+</html>
+
+

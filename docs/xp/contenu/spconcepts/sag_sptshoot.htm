@@ -1,0 +1,383 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Résolution des problèmes</h1>
+<p>La résolution des problèmes liés à la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> passe en grande partie par l'étude des dépendances entre composants. Par exemple, Installation de logiciel dépend de Stratégie de groupe, qui dépend d'<a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Active Directory se fie à une configuration correcte des services du réseau. Pour résoudre des problèmes constatés sur un composant, il est utile de vérifier si les composants, les services et les ressources sur lesquels il repose fonctionnent correctement. Les journaux des événements sont utiles pour dépister les problèmes liés à ce type de dépendance hiérarchique.</p>
+
+
+<p class="uatshoot">Tests de base et collecte d'informations.</p>
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">J'ai besoin de savoir quels paramètres de stratégie sont appliqués.</a></p>
+	<div class="expand">
+<p>Les outils que vous pouvez utiliser pour voir quelle stratégie est appliquée sont <a id="specLoc" href="../rsop/rspintro.htm">Jeu de stratégie résultant</a> et <a id="specLoc" href="../ntcmds/gpresult.htm">gpresult</a>.</p>
+
+<p>Vous pouvez également vous procurer un rapport sur les stratégies auprès du Centre d'aide et de support de la manière suivante :
+<ol>
+<li>Cliquez sur le bouton <b>Démarrer</b>, puis sur <b>Aide et support</b>.</li>
+<li>Cliquez sur <b>Support</b>.</li>
+<li>Sous <b>Voir aussi</b>, cliquez sur <b>Informations avancées du système</b>.</li>
+<li>Sous <b>Informations avancées du système</b>, cliquez sur <b>Afficher les paramètres de stratégie de groupe appliqués</b>.</li>
+</ol>
+
+Le rapport contient les informations suivantes&nbsp;: nom de l'utilisateur et domaine&nbsp;; nom de l'ordinateur et domaine&nbsp;; date à laquelle les paramètres d'utilisateur et les paramètres de l'ordinateur ont été appliqués la dernière fois&nbsp;; détails de la Redirection de dossiers&nbsp;; scripts d'ouverture de session, de fermeture de session, de démarrage et d'arrêt&nbsp;; logiciels installés&nbsp;; et modèles d'administration. Le rapport fournit également des informations sur les paramètres de sécurité et sur les paramètres de connexion et proxy pour la maintenance d'Internet Explorer.
+</p>
+	</div>
+	</td>
+</tr>
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Je souhaite actualiser la stratégie.</a></p>
+	<div class="expand">
+<p>Utilisez <a id="specLoc" href="../ntcmds/refrgp.htm"><b>gpupdate</b></a>, qui déclenche l'actualisation immédiate de la stratégie et permet à certaines options d'être spécifiées sur la ligne de commande. <b>Gpupdate</b> est la solution améliorée proposée en remplacement de la commande <b>secedit /refreshpolicy</b> de Windows 2000. Pour plus d'informations, consultez <a id="specloc" href="gpe_refreshnow.htm">Pour actualiser immédiatement la stratégie de groupe</a>.
+</p>
+<p>Cependant, certains éléments de la stratégie, tels que les applications attribuées à l'ordinateur, ne s'appliquent qu'après redémarrage du système. Dans le cadre d'applications attribuées à l'utilisateur, ce dernier doit ouvrir puis fermer une session.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Je souhaite vérifier la connectivité de base du réseau.</a></p>
+	<div class="expand">
+<p>Exécutez la commande <a id="specLoc" href="../ntcmds/ping.htm">ping</a> sur un contrôleur de domaine.</p>
+<p>Assurez-vous que <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">DNS</a> fonctionne correctement.</p>
+
+<p>Pour les problèmes de connexion réseau, consultez <a id="specLoc" href="../netcfg/ras_overview.htm">À propos des connexions réseau</a>, <a id="specLoc" href="../netcfg/conn_reconfig.htm">Pour configurer une connexion</a> et <a id="specLoc" href="../netcfg/conn_lan.htm">Vue d'ensemble des connexions au réseau local</a>.</p>
+<p>Pour les éventuels problèmes liés à TCP/IP, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_ping.htm">Pour tester une configuration TCP/IP à l'aide de la commande ping</a>, <a id="specLoc" href="../tcpip/sag_tcpip_pro_pingconnect.htm">Pour tester les connexions TCP/IP à l'aide des commandes ping et net view</a> et <a id="specLoc" href="../tcpip/sag_tcpip_pro_tracert.htm">Pour suivre un chemin d'accès à l'aide de la commande <b>tracert</b></a>.</p>
+	</div>
+	</td>
+</tr>
+
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Je souhaite activer la journalisation.</a></p>
+	<div class="expand">
+<p>Vous pouvez définir une clé du Registre permettant d'écrire le journal de diagnostic Stratégie de groupe dans un fichier intitulé Userenv.log sur l'ordinateur client. Consultez la section &quot;Analyse de la stratégie de groupe avec les fichiers journaux (Monitoring Group Policy with Log Files)&quot; dans <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=105" title="http://www.microsoft.com/" target="_blank" rel="noopener">Résolution des problèmes de stratégie de groupe (Troubleshooting Group Policy)</a><span class="printOnly">(http://www.microsoft.com/)</span> sur le site Web de Microsoft.</p>
+<p>Vous pouvez également définir une clé du Registre permettant d'activer la journalisation documentée dans le journal des événements afin que vous puissiez le consulter dans l'Observateur d'événements. Pour plus d'informations, consultez <a id="specLoc" href="../els/event_overview.htm">Vue d'ensemble de l'Observateur d'événements</a> et &quot;Enregistrement des commentaires dans le journal des événements (Verbose Logging to Event Log)&quot; dans <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=105" title="http://www.microsoft.com/" target="_blank" rel="noopener">Résolution des problèmes de stratégie de groupe (Troubleshooting Group Policy)</a><span class="printOnly">(http://www.microsoft.com/)</span> sur le site Web de Microsoft.</p>
+<p>Pour plus d'informations sur la modification du Registre, consultez l'<a id="specLoc" href="../regedit/regedit_s0.htm">Éditeur du Registre</a>.</p>
+
+
+	</div>
+	</td>
+</tr>
+
+
+
+
+
+</table>
+
+<p class="uatshoot">Rencontrez-vous des difficultés lorsque vous utilisez le composant logiciel enfichable Stratégie de groupe&nbsp;?</p>
+
+<table class="uatshoot">
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">J'ai besoin d'aide pour utiliser les paramètres Stratégie de groupe individuels fournis avec les modèles d'administration.</a></p>
+	<div class="expand">
+	<p>Ces informations figurent désormais dans l'aide en ligne de Windows&nbsp;:
+	<table width="100%">
+<tr>
+<th>Fichier ADM</th>
+<th>Paramètres de la stratégie</th>
+</tr>
+<tr>
+<td>System.adm</td>
+<td>Ouvrez l'aide des <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres système</a></td>
+</tr>
+<tr>
+<td>Wmplayer.adm</td>
+<td>Ouvrez l'aide des <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres du Lecteur Windows Media</a></td>
+</tr>
+<tr>
+<td>Inetres.adm</td>
+<td>Ouvrez l'aide des <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres Internet Explorer</a></td>
+</tr>
+<tr>
+<td>Conf.adm</td>
+<td>Ouvrez l'aide des <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres NetMeeting </a></td>
+</tr>
+</table>
+	</p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Bien que disposant d'un accès en lecture, je ne peux pas ouvrir un objet Stratégie de groupe dans la console.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Un administrateur ne doit pas avoir uniquement un accès en lecture mais le contrôle total de l'objet Stratégie de groupe pour l'ouvrir dans la console Stratégie de groupe.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Devenez membre d'un groupe de sécurité doté du Contrôle total sur l'objet Stratégie de groupe. Par exemple, un administrateur de domaine peut gérer une Stratégie de groupe basée sur Active Directory. L'administrateur d'un ordinateur peut modifier l'objet Stratégie de groupe local de cet ordinateur.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Lorsque j'essaie de modifier un objet Stratégie de groupe, j'obtiens le message d'erreur &laquo;&nbsp;Impossible d'ouvrir l'objet Stratégie de groupe&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Ceci est généralement dû à un problème de réseau et en particulier à un problème de configuration du DNS (Domain Name System).</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que votre système DNS fonctionne correctement. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">DNS</a>.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Lorsque j'essaie de modifier un objet Stratégie de groupe, j'obtiens le message d'erreur &laquo;&nbsp;Conteneur Active Directory manquant&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;La Stratégie de groupe tente de lier un objet Stratégie de groupe à une unité d'organisation introuvable. Cette unité a peut-être été supprimée ou peut avoir été créée sur un autre contrôleur de domaine sans être répliquée sur le contrôleur que vous utilisez.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Limitez le nombre des administrateurs autorisés à apporter des modifications structurelles à Active Directory, ou à modifier un objet Stratégie de groupe à n'importe quel moment. Pensez à autoriser la réplication de ces changements avant même qu'ils n'interviennent et modifient l'unité d'organisation ou l'objet Stratégie de groupe.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Lorsque j'essaie de modifier un objet Stratégie de groupe, j'obtiens le message d'erreur &laquo;&nbsp;Échec de l'initialisation du composant logiciel enfichable&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;Cette erreur peut se produire si la Stratégie de groupe ne trouve pas le fichier framedyn.dll.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si vous utilisez des scripts d'installation, assurez-vous que vos scripts placent le répertoire <nobr>%windir%</nobr>\system32\wbem dans le chemin d'accès système. Par défaut, <nobr>%windir%</nobr>\system32\wbem figure déjà dans le chemin d'accès système&nbsp;; il est donc peu probable que vous rencontriez ce problème si vous n'utilisez pas de script d'installation.</p>	
+	</div>
+	</td>
+</tr>
+
+</table>
+
+<p class="uatshoot">Les paramètres de stratégie de groupe ne s'appliquent-ils pas&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Une Stratégie de groupe ne s'applique pas aux utilisateurs et aux ordinateurs appartenant à un groupe de sécurité, même si un objet Stratégie de groupe est lié à une unité d'organisation contenant ce groupe de sécurité.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Ce comportement est normal. La Stratégie de groupe affecte uniquement les utilisateurs et les ordinateurs contenus dans des sites, des domaines ou des unités d'organisation. Les objets Stratégie de groupe ne s'appliquent pas aux groupes de sécurité.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ne liez les objets Stratégie de groupe qu'à des sites, des domaines et des unités d'organisation. N'oubliez pas que l'emplacement d'un groupe de sécurité dans Active Directory n'est pas lié au fait que la Stratégie de groupe s'applique ou non aux utilisateurs et aux ordinateurs de ce groupe.</p>	
+<p>Pour plus d'informations, consultez <a id="specLoc" href="filter.htm">Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</a>.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La Stratégie de groupe n'affecte pas les utilisateurs et les ordinateurs d'un site, d'un domaine ou d'une unité d'organisation.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Le système peut empêcher les paramètres Stratégie de groupe d'agir sur les utilisateurs et les ordinateurs de différentes manières, volontairement ou non. Vous pouvez désactiver un objet Stratégie de groupe afin qu'il ne puisse pas affecter les utilisateurs, les ordinateurs, ou les deux. Il doit également être soit lié directement à une unité d'organisation contenant les utilisateurs et les ordinateurs, soit lié à un domaine ou une unité d'organisation parent pour lui permettre d'hériter des paramètres Stratégie de groupe.<br><br> Lorsque plusieurs objets Stratégie de groupe s'appliquent, ils sont traités dans l'ordre suivant&nbsp;: local, site, domaine, unité d'organisation. Par défaut, les paramètres appliqués en dernier sont prioritaires. En outre, il est possible de bloquer la Stratégie de groupe au niveau de n'importe quelle unité d'organisation ou de l'appliquer de force à l'aide du paramètre <b>Ne pas passer outre</b> appliqué à une liaison d'objet Stratégie de groupe particulière. <br><br>Enfin, l'utilisateur ou l'ordinateur doit appartenir à un ou plusieurs groupes de sécurité dotés des autorisations appropriées.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que la stratégie concernée n'est pas bloquée.<br><br>
+
+Assurez-vous qu'aucune stratégie de remplacement, définie à un niveau supérieur d'Active Directory, n'a été définie à <b>Ne pas passer outre</b>.<br><br>
+
+Si les options <b>Bloquer</b> et <b>Ne pas passer outre</b> sont utilisées, n'oubliez pas que l'option <b>Ne pas passer outre</b> est prioritaire. Pour plus d'informations, consultez <a id="specLoc" href="sag_inherit.htm">Héritage de stratégies</a>.<br><br>
+
+Assurez-vous que l'utilisateur ou l'ordinateur n'appartient pas à un groupe de sécurité dont l'entrée de contrôle d'accès (ACE) Appliquer la stratégie de groupe est définie à <b>Refuser</b>.<br><br>
+
+Assurez-vous que l'utilisateur ou l'ordinateur appartient au moins à un groupe de sécurité dont l'entrée de contrôle d'accès (ACE) Appliquer la stratégie de groupe est définie à <b>Autoriser</b>.<br><br>
+
+Assurez-vous que l'utilisateur ou l'ordinateur appartient au moins à un groupe de sécurité dont l'entrée de contrôle d'accès (ACE) Lecture est définie à <b>Autoriser</b>.</p>	
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="filter.htm">Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</a>.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La Stratégie de groupe n'affecte pas les utilisateurs et les ordinateurs d'un conteneur Active Directory.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Les objets Stratégie de groupe ne peuvent pas être liés à des conteneurs Active Directory autres que des sites, des domaines et des unités d'organisation.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Liez un objet Stratégie de groupe à une unité d'organisation parent du conteneur Active Directory. Ensuite, ces paramètres s'appliquent par défaut aux utilisateurs et aux ordinateurs du conteneur par héritage.</p>	
+<p>Pour plus d'informations, consultez <a id="specLoc" href="filter.htm">Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</a>.</p>
+
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La Stratégie de groupe ne s'applique pas à l'ordinateur local.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Les stratégies locales sont les moins prioritaires. N'importe quelle stratégie Active Directory peut les remplacer.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez quels objets Stratégie de groupe sont appliqués via Active Directory et si certains de leurs paramètres n'entrent pas en conflit avec les paramètres locaux.</p>	
+	</div>
+	</td>
+</tr>
+</table>
+
+<p class="uatshoot">Rencontrez-vous des problèmes avec le composant logiciel enfichable Installation de logiciel&nbsp;?</p>
+
+<table class="uatshoot">
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le logiciel que vous avez attribué à un ordinateur n'est pas disponible.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;L'ordinateur client n'a pas été redémarré.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Redémarrez-le.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le logiciel que vous avez attribué ou publié à un utilisateur n'est pas disponible sur l'ordinateur de ce dernier.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;L'utilisateur n'a pas fermé puis rouvert une session.</p>
+	<p><b>Solution :</b>&nbsp;&nbsp;Demandez à l'utilisateur de fermer puis de rouvrir une session.</p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les applications publiées n'apparaissent pas dans Ajout/Suppression de programmes du Panneau de configuration.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Il y a plusieurs raisons possibles.
+
+<ul>
+<li>La Stratégie de groupe n'a pas été appliquée.</li>
+<li>Impossible d'accéder à Active Directory.</li>
+<li>L'utilisateur n'a aucune application publiée dans les objets Stratégie de groupe en vigueur.</li>
+<li>Terminal Server est en cours d'exécution sur le client.</li>
+
+</ul>
+</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Étudiez ces possibilités les unes après les autres. Notez que le composant Installation de logiciel n'est pas pris en charge par les clients Terminal Server.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'activation d'un document appartenant à une application publiée n'entraîne pas l'installation de cette application.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'administrateur n'a pas défini d'installation automatique.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Consultez <a id="specLoc" href="appmgr_autoinstallpublishedapp.htm">Pour définir l'option d'installation automatique pour une application</a>.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'utilisateur reçoit un message d'erreur semblable à &laquo;&nbsp;La fonctionnalité que vous essayez d'installer est introuvable dans le répertoire source&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Cette erreur est peut-être liée à des problèmes de réseau ou d'autorisations.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que le réseau fonctionne correctement. Consultez également <a id="specLoc" href="appmgr_setaclsforappdep.htm">Pour définir des autorisations pour Installation de logiciel</a>.</p>	
+	</div>
+	</td>
+</tr>
+
+
+
+
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'utilisateur reçoit un message d'erreur semblable à &laquo;&nbsp;Ce produit n'est pas installé&nbsp;&raquo; ou &laquo;&nbsp;L'identificateur de fonctionnalité n'est pas inscrit&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;Il est possible qu'un utilisateur à profil itinérant ait ouvert une session sur deux ordinateurs à la fois. Ce mode d'utilisation n'est pas pris en charge dans le cadre de profils utilisateur itinérants.</p>
+	<p><b>Solution :</b>&nbsp;&nbsp;Demandez à l'utilisateur de se déconnecter d'un ordinateur avant d'ouvrir une session sur un autre. De cette manière, les raccourcis des applications seront mis à jour et fonctionneront sur le deuxième ordinateur. Plus aucun message d'erreur ne devrait alors apparaître.</p>	
+	</div>
+	</td>
+</tr>
+
+
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Après suppression d'une application, les raccourcis qui la concernent restent sur le Bureau de l'utilisateur.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;L'utilisateur a créé des raccourcis et Windows Installer n'en a pas connaissance.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;L'utilisateur doit supprimer les raccourcis manuellement.</p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Un utilisateur reçoit un message d'erreur semblable à &laquo;&nbsp;Une autre installation est déjà en cours&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Il est possible qu'une désinstallation soit en cours en arrière-plan sans que l'utilisateur en soit averti dans son interface ou que l'utilisateur ait déclenché deux installations simultanées par inadvertance (fonction non prise en charge).</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Réessayer plus tard.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'utilisateur ouvre une application déjà installée et Windows Installer démarre.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Il est possible qu'une application soit en cours de réparation automatique ou qu'une fonction demandée par l'utilisateur soit en cours d'ajout.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Aucune action n'est nécessaire.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'utilisateur reçoit un message d'erreur semblable à &laquo;&nbsp;Active Directory n'autorise pas le déploiement du package&nbsp;&raquo; ou &laquo;Impossible de préparer le package pour son déploiement&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;Il se peut que le package soit corrompu ou qu'il y ait un problème de réseau.</p>
+	<p><b>Solution :</b>&nbsp;&nbsp;Utilisez un package intact. Étudiez tous les problèmes de réseau possibles et prenez les mesures adéquates.</p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Lorsque je clique sur l'une des icônes Installation de logiciel dans l'arborescence de la console Stratégie de groupe, j'obtiens le message d'erreur &laquo;&nbsp;Échec de l'initialisation du composant logiciel enfichable&nbsp;&raquo;.</a></p>
+	<div class="expand">
+	<p><b>Cause :</b>&nbsp;Cette erreur peut se produire si le composant Installation de logiciel ne trouve pas le fichier framedyn.dll.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si vous utilisez des scripts d'installation, assurez-vous que vos scripts placent le répertoire <nobr>%windir%</nobr>\system32\wbem dans le chemin d'accès système. Par défaut, <nobr>%windir%</nobr>\system32\wbem figure déjà dans le chemin d'accès système&nbsp;; il est donc peu probable que vous rencontriez ce problème si vous n'utilisez pas de script d'installation.</p>	
+	</div>
+	</td>
+</tr>
+
+</table>
+
+<h2>Ressources relatives à la résolution des problèmes sur Internet</h2>
+<p>Pour obtenir de l'aide sur la résolution des problèmes connus, effectuez une recherche par mot clé dans la <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=161" title="http://www.microsoft.com/" target="_blank" rel="noopener">Base de connaissances Microsoft</a>. <span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+<p>Consultez le livre blanc <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=105" title="http://www.microsoft.com/" target="_blank" rel="noopener">Résolution des problèmes de stratégie de groupe (Troubleshooting Group Policy)</a><span class="printOnly">(http://www.microsoft.com/)</span>, qui traite également de la résolution des problèmes liés au composant Installation de logiciel.</p>
+
+<p>Les Kits de ressources techniques de Microsoft Windows proposent des articles tels que <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=180" title="http://www.microsoft.com/" target="_blank" rel="noopener">Extension et résolution des problèmes de stratégie de groupe (Extending and Troubleshooting Group Policy)</a><span class="printOnly">(http://www.microsoft.com/)</span>.</p>
+
+<p>Pour obtenir d'autres sources d'informations, consultez <a id="specloc" href="gpe_resources.htm">Ressources</a>.</p>
+
+</body>
+</html>
+
+
+
+

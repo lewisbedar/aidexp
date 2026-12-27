@@ -1,0 +1,222 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rsh</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Rsh</h1>
+
+
+
+<p>Permet d'exécuter des commandes sur des ordinateurs distants qui exécutent le service ou le démon RSH. <noloc>Windows&nbsp;XP</noloc> et Windows&nbsp;2000 ne fournissent pas de service RSH. Un service RSH (Rshsvc.exe) est fourni avec le kit de ressources techniques Windows&nbsp;2000. Utilisée sans paramètres, la commande <b>rsh</b> permet d'afficher l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>rsh</b> [<i>Hôte</i>] [<b>-l</b> <i>NomUtilisateur</i>] [<b>-n</b>] [<i>Commande</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>Hôte</i></dt>
+
+
+
+	<dd>Spécifie l'hôte distant (l'ordinateur) sur lequel exécuter la <i>Commande</i>.</dd>
+
+
+
+	<dt><b>-l</b> <i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie le nom d'utilisateur à utiliser sur l'ordinateur distant. Si cet élément est omis, le nom de l'utilisateur actuellement connecté est utilisé.</dd>
+
+	
+
+	<dt><b>-n</b></dt>
+
+
+
+	<dd>Redirige l'entrée de la commande <b>rsh</b> vers le périphérique défini à NULL. Cela empêche l'affichage des résultats de la commande sur l'ordinateur local.</dd>
+
+
+
+	<dt><i>Commande</i></dt>
+
+
+
+	<dd>Spécifie la commande à exécuter.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Séquence standard
+
+	<p>La commande <b>rsh</b> copie l'entrée standard vers la <i>Commande</i> distante, la sortie standard de la <i>Commande</i> distante vers sa sortie standard et l'erreur standard de la <i>Commande</i> distante vers son erreur standard. <b>Rsh</b> termine en principe son traitement en même temps que la commande distante.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation des symboles de redirection
+
+	<p>
+
+Pour que la redirection s'exécute sur l'ordinateur distant, placez les symboles de redirection entre guillemets, (par exemple <b>&quot;&gt;&gt;&quot;</b>). Si vous n'utilisez pas les guillemets, la redirection est effectuée sur l'ordinateur local. Par exemple, la commande suivante ajoute le <i>FichierDistant</i> au fichier local <i>FichierLocal</i>&nbsp;:</p>
+
+<p>
+
+<code>rsh autreordinateur cat fichierdistant &gt;&gt; fichierlocal</code></p>
+
+<p>
+
+La commande suivante ajoute le <i>FichierDistant</i> à l'<i>AutreFichierDistant</i>&nbsp;:</p>
+
+<p>
+
+<code>rsh autreordinateur cat fichierdistant &quot;&gt;&gt;&quot; autrefichierdistant</code></p></li>
+
+<li>Utilisation de la commande <b>rsh</b>
+
+<p>Lorsque vous utilisez un ordinateur qui exécute Windows&nbsp;XP Professionnel et qui est connecté à un domaine, le contrôleur de domaine principal de ce domaine doit être disponible pour vérifier le nom d'utilisateur car, dans le cas contraire, la commande <b>rsh</b> échoue.</p>
+
+    </li>
+
+    <li>
+
+    Fichier .rhosts
+
+	<p>
+
+Le fichier .rhosts donne généralement les droits d'accès réseau sur les systèmes Unix. Il contient les noms d'ordinateur et les noms de connexion associés ayant accès aux ordinateurs distants. Lorsque vous exécutez à distance les commandes <b>rcp</b>, <b>rexec</b> ou <b>rsh</b> avec un fichier .rhosts correctement configuré, il n'est pas nécessaire de fournir les informations d'ouverture de session et les mots de passe pour l'ordinateur distant.</p>
+
+<p>
+
+Le fichier .rhosts est un fichier texte dont chaque ligne correspond à une entrée. Une entrée se compose du nom d'ordinateur local, du nom d'utilisateur local et de commentaires éventuels. Chaque entrée est séparée par une tabulation ou un espace et les commentaires commencent par le signe dièse (#). Par exemple&nbsp;:</p>
+
+<p>
+
+<code>hôte7   #Cet ordinateur se trouve dans la salle 31A</code></p>
+
+<p>
+
+Le fichier .rhosts doit se trouver dans le répertoire de base de l'utilisateur sur l'ordinateur distant. Pour plus d'informations sur l'implémentation du fichier .rhosts sur un ordinateur distant, consultez la documentation du système distant.</p>
+
+    </li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour exécuter la commande <b>telcon</b> sur l'ordinateur distant vax1 en utilisant le nom admin1, tapez&nbsp;:</p>
+
+<p><b>rsh vax1 -l admin1 telcon</b></p>
+
+
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

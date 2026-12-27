@@ -1,0 +1,316 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Graftabl</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Graftabl</h1>
+
+
+
+<p>Donne la possibilité d'afficher un jeu de caractères étendus en mode graphique. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>graftabl</b> [<i>xxx</i>] [<b>/status</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>xxx</i></dt>
+
+
+
+	<dd>Indique la page de codes pour laquelle vous souhaitez définir la présentation des caractères étendus en mode graphique. Le tableau suivant affiche la liste des numéros d'identification de chaque page de codes valide ainsi que le pays/région ou la langue correspondante&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Pays/région</th>
+
+</tr>
+
+<tr>
+
+<td>437</td>
+
+<td>États-Unis</td>
+
+</tr>
+
+<tr>
+
+<td>850</td>
+
+<td>Multilingue (Latin I)</td>
+
+</tr>
+
+<tr>
+
+<td>852</td>
+
+<td>Slave (Latin II)</td>
+
+</tr>
+
+<tr>
+
+<td>855</td>
+
+<td>Cyrillique (Russe)</td>
+
+</tr>
+
+<tr>
+
+<td>857</td>
+
+<td>Turc</td>
+
+</tr>
+
+<tr>
+
+<td>860</td>
+
+<td>Portugais</td>
+
+</tr>
+
+<tr>
+
+<td>861</td>
+
+<td>Islandais</td>
+
+</tr>
+
+<tr>
+
+<td>863</td>
+
+<td>Français (Canada)</td>
+
+</tr>
+
+<tr>
+
+<td>865</td>
+
+<td>Nordique</td>
+
+</tr>
+
+<tr>
+
+<td>866</td>
+
+<td>Russe</td>
+
+</tr>
+
+<tr>
+
+<td>869</td>
+
+<td>Grec moderne</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+	<dt><b>/status </b></dt>
+
+
+
+	<dd>Identifie la page de codes utilisée par <b>graftabl</b>.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Pour plus d'informations sur l'utilisation des pages de codes, consultez <b>chcp</b> ou <b>mode</b> (définition des pages de codes des périphériques) dans les rubriques connexes.
+
+    </li>
+
+    <li>
+
+    <b>Graftabl</b> ne change pas la page de codes en entrée de console. <b>Graftabl</b> n'affecte que l'affichage à l'écran des caractères étendus de la page de codes spécifiée. Pour utiliser une autre page de codes, employez la commande <b>mode</b> ou <b>chcp</b>.
+
+    </li>
+
+    <li>Présentation des codes de sortie de <b>graftabl</b>
+
+	<p>
+
+Le tableau suivant affiche la liste de chacun des codes de sortie, accompagné d'une description sommaire. </p>
+
+<table width="100%">
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>Le jeu de caractères a été correctement chargé. Aucune page de codes précédente n'a été chargée.</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Un paramètre incorrect a été spécifié. Aucune action n'a été entreprise.</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>Une erreur fichier s'est produite.</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+	<li>
+
+	Vous pouvez utiliser le paramètre <i>errorlevel </i>sur la ligne de commande <b>if</b> dans un programme de commandes pour traiter les codes de sortie renvoyés par <b>graftabl</b>.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour charger en mémoire le jeu de caractères graphiques correspondant à la page de codes 437 (États-Unis), tapez&nbsp;:</p>
+
+<p>
+
+<b>graftabl 437</b></p>
+
+<p>
+
+Pour charger en mémoire le jeu de caractères graphiques correspondant à la page de codes 850 (multilingue), tapez&nbsp;:</p>
+
+<p>
+
+<b>graftabl 850 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="chcp.htm">Chcp</a></li><li><a href="mode.htm">Mode</a></li><li><a href="if.htm">If</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

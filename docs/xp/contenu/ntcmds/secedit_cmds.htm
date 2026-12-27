@@ -1,0 +1,426 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Secedit</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Secedit</h1>
+
+
+
+<p>Permet de configurer et d'analyser la sécurité du système en comparant la configuration actuelle à au moins un modèle.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">secedit /analyze</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>secedit <wbr>/analyze</b> <wbr><b>/db</b> <i>NomFichier</i>  <wbr>[<b>/cfg</b> <i>NomFichier</i>] <wbr>[<b>/log</b> <i>NomFichier</i>] <wbr>[<b>/quiet</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>/db</b> <i>NomFichier</i></dt>
+
+<dd>Obligatoire. Indique le chemin d'accès et le nom de fichier de la base de données qui contient la configuration stockée par rapport à laquelle l'analyse sera effectuée. Si le paramètre <i>NomFichier</i> spécifie une nouvelle base de données, l'option <nobr><b>/cfg</b> <i>NomFichier</i></nobr> de la ligne de commandes doit également être indiquée.</dd>
+
+
+
+<dt><b>/cfg</b> <i>NomFichier</i></dt>
+
+<dd>Spécifie le chemin d'accès et le nom de fichier du modèle de sécurité qui sera importé dans la base de données en vue d'une analyse. Cette option de ligne de commandes est uniquement valide lorsqu'elle est utilisée avec le paramètre <b>/db</b>. Si elle n'est pas spécifiée, l'analyse sera effectuée par rapport à n'importe quelle configuration déjà stockée dans la base de données.</dd>
+
+
+
+<dt><b>/log</b> <i>NomFichier</i></dt>
+
+<dd>Indique le chemin d'accès et le nom du fichier journal pour le processus. Si cette option n'est pas spécifiée, le fichier par défaut sera utilisé.</dd>
+
+
+
+<dt><b>/quiet</b></dt>
+
+<dd>Supprime les sorties écran et journal. Vous pouvez toutefois toujours analyser les résultats en utilisant le composant Configuration et analyse de la sécurité.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">secedit /configure</a></p>
+
+<div class="expand">
+
+<p>Cette commande permet de configurer la sécurité du système en appliquant un modèle stocké.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>secedit</b> <wbr><b>/configure</b> <wbr><b>/db </b> <i>NomFichier</i>  <wbr>[<b>/cfg </b> <i>NomFichier</i> ] <wbr>[<b>/overwrite</b>]<wbr>[<wbr><b>/areas</b> <i>zone1 zone2...</i>] <wbr>[<b>/log</b> <i>NomFichier</i>] <wbr>[<b>/quiet</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>/db</b> <i>NomFichier</i></dt>
+
+<dd>Obligatoire. Indique le nom de fichier de la base de données qui contient le modèle de sécurité devant être appliqué.</dd>
+
+
+
+<dt><b>/cfg</b> <i>NomFichier</i></dt>
+
+<dd>Permet de spécifier le nom de fichier du modèle de sécurité qui sera importé dans la base de données et appliqué au système. Cette option de ligne de commandes est uniquement valide lorsqu'elle est utilisée avec le paramètre <b>/db</b>. Si elle n'est pas spécifiée, le modèle déjà stocké dans la base de données sera appliqué.</dd>
+
+
+
+<dt><b>/overwrite</b></dt>
+
+<dd>Indique si le modèle de sécurité spécifié dans le paramètre <b>/cfg</b> doit remplacer ou non tout modèle ou tout modèle composite stocké dans la base de données au lieu d'ajouter les résultats au modèle stocké. Cette option de ligne de commandes est uniquement valide lorsqu'elle est utilisée avec le paramètre <b>/cfg</b>. Si elle n'est pas spécifiée, le modèle indiqué dans le paramètre <b>/cfg</b> sera ajouté au modèle stocké.</dd>
+
+
+
+<dt><b>/areas</b> <i>zone1 zone2...</i></dt>
+
+<dd>Spécifie les zones de sécurité à appliquer au système. Si aucune zone n'est spécifiée, toutes les zones sont appliquées au système. Chaque zone doit être délimitée par un espace.
+
+
+
+<table>
+
+<tr>
+
+<th>Nom des zones</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>SECURITYPOLICY</td>
+
+<td>Stratégie locale et stratégie de domaine du système, comprenant les stratégies de compte, les stratégies d'audit, etc.</td>
+
+</tr>
+
+<tr>
+
+<td>GROUP_MGMT</td>
+
+<td>Paramètres de groupes restreints pour n'importe quel groupe spécifié dans le modèle de sécurité.</td>
+
+</tr>
+
+<tr>
+
+<td>USER_RIGHTS</td>
+
+<td>Droits de connexion de l'utilisateur et privilèges accordés.</td>
+
+</tr>
+
+<tr>
+
+<td>REGKEYS</td>
+
+<td>Sécurité sur les clés de Registre locales.</td>
+
+</tr>
+
+<tr>
+
+<td>FILESTORE</td>
+
+<td>Sécurité sur les emplacements de fichiers locaux.</td>
+
+</tr>
+
+<tr>
+
+<td>SERVICES</td>
+
+<td>Sécurité pour tous les services définis.</td>
+
+</tr>
+
+</table>
+
+
+
+</dd>
+
+
+
+<dt><b>/log</b> <i>NomFichier</i></dt>
+
+<dd>Indique le nom du fichier journal pour le processus. Si cette option n'est pas spécifiée, c'est le chemin par défaut qui est utilisé.</dd>
+
+
+
+<dt><b>/quiet</b></dt>
+
+<dd>Supprime les sorties écran et journal.</dd>
+
+
+
+</dl>
+
+</div>
+
+<p><a class="deplier" href="#">secedit /export</a></p>
+
+<div class="expand">
+
+
+
+<p>Cette commande permet d'exporter un modèle stocké depuis une base de données de sécurité vers un fichier modèle de sécurité. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>secedit</b> <wbr><b>/export</b> <wbr>[<b>/mergedpolicy</b>] <wbr>[<b>/DB</b> <i>NomFichier</i>] <wbr>[<b>/CFG </b> <i>NomFichier</i>] <wbr>[<b>/areas</b> <i>zone1 zone2...</i>] <wbr>[<b>/log</b> <i>NomFichier</i>] <wbr>[<b>/quiet</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>/mergedpolicy</b></dt>
+
+<dd>Fusionne et exporte les paramètres de sécurité de la stratégie locale et de la stratégie de domaine.</dd>
+
+
+
+<dt><b>/db</b> <i>NomFichier</i></dt>
+
+<dd>Spécifie le fichier de la base de données qui contient le modèle à exporter. Si aucun nom de fichier de base de données n'est spécifié, c'est la base de données de stratégie du système qui est utilisée.</dd>
+
+
+
+<dt><b>/db</b> <i>NomFichier</i></dt>
+
+<dd>Spécifie le nom du fichier dans lequel enregistrer le modèle.</dd>
+
+
+
+<dt><b>/areas</b> <i>zone1 zone2...</i></dt>
+
+<dd>Spécifie les zones de sécurité qui doivent être exportées vers un modèle. Si aucune zone n'est spécifiée, toutes les zones sont exportées. Chaque zone doit être délimitée par un espace.
+
+
+
+<table>
+
+<tr>
+
+<th>Nom des zones</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>SECURITYPOLICY</td>
+
+<td>Spécifie la stratégie locale et la stratégie de domaine du système, comprenant les stratégies de compte, les stratégies d'audit, etc.</td>
+
+</tr>
+
+<tr>
+
+<td>GROUP_MGMT</td>
+
+<td>Spécifie les paramètres de groupes restreints pour n'importe quels groupes spécifiés dans le modèle de sécurité.</td>
+
+</tr>
+
+<tr>
+
+<td>USER_RIGHTS</td>
+
+<td>Spécifie les droits de connexion de l'utilisateur et les privilèges accordés.</td>
+
+</tr>
+
+<tr>
+
+<td>REGKEYS</td>
+
+<td>Spécifie la sécurité sur les clés de Registre locales.</td>
+
+</tr>
+
+<tr>
+
+<td>FILESTORE</td>
+
+<td>Spécifie la sécurité sur le stockage des fichiers en local.</td>
+
+</tr>
+
+<tr>
+
+<td>SERVICES</td>
+
+<td>Spécifie la sécurité pour tous les services définis.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+<dt><b>/log</b> <i>NomFichier</i></dt>
+
+<dd>Indique le nom du fichier journal pour le processus. Si cette option n'est pas spécifiée, c'est le chemin par défaut qui est utilisé.</dd>
+
+
+
+<dt><b>/quiet</b></dt>
+
+<dd>Supprime les sorties écran et journal.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">secedit /validate</a></p>
+
+<div class="expand">
+
+
+
+<p>Cette commande permet de valider la syntaxe du modèle de sécurité à importer dans une base de données en vue de son analyse ou de son application à un système.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><b>secedit <wbr>/validate</b> <i>NomFichier</i></p>
+
+
+
+<h2>Paramètre</h2>
+
+
+
+<dl>
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Spécifie le nom de fichier du modèle de sécurité que vous avez créé à l'aide du composant Modèles de sécurité.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>
+
+La commande <b>secedit /refreshpolicy</b> a été remplacée par la commande <b>gpupdate</b>. Pour plus d'informations sur l'actualisation des paramètres de sécurité, consultez <a id="specLoc" href="refrgp.htm">gpupdate</a>.
+
+</li>
+
+</ul>
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../secedit/sag_secedittopnode.htm">Automatiser les tâches de configuration de la sécurité</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

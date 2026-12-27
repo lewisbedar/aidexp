@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Mots clés de la réponse</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_how_rk">Mots clés de la réponse</a></h1>
+
+<p>
+Le mot clé d'une ligne de réponse spécifie la manière dont vous devez traiter les réponses que vous recevez de l'ordinateur distant&nbsp;:</p>
+
+<ul><li>
+
+<pre><code>OK=<i>réponse de l'ordinateur distant</i>&lt;<i>macro</i>&gt;</code></pre>
+
+<p>Le script continue à la ligne suivante s'il rencontre une réponse ou une macro.</p></li>
+<li>
+
+<pre><code>LOOP=<i>réponse de l'ordinateur distant</i>&lt;<i>macro</i>&gt;</code></pre>
+
+<p>Le script revient à la ligne précédente s'il rencontre une réponse ou une macro.</p></li>
+<li>
+
+<pre><code>CONNECT=<i>réponse de l'ordinateur distant</i>&lt;<i>macro</i>&gt;</code></pre>
+
+<p>Utilisé à la fin d'un script de modem qui a abouti. Il n'est généralement pas utile pour le fichier Switch.inf.</p></li>
+<li>
+
+<pre><code>ERROR=<i>réponse de l'ordinateur distant</i>&lt;<i>macro</i>&gt;</code></pre>
+
+<p>Force Connexions réseau à afficher un message d'erreur générique si la réponse est rencontrée. S'avère utile pour informer l'utilisateur que l'ordinateur distant a signalé une erreur spécifique.</p></li>
+<li>
+
+<pre><code>ERROR_DIAGNOSTICS=<i>réponse de l'ordinateur distant</i>&lt;diagnostics&gt;</code></pre>
+
+<p>Force Connexions réseau à afficher la cause spécifique d'une erreur retournée par le périphérique. Tous les périphériques ne signalent pas les erreurs spécifiques. Utilisez <b>ERROR=</b> si votre périphérique ne retourne pas d'erreur spécifique susceptible d'être identifiée à l'aide des diagnostics de Connexions réseau.</p></li>
+<li>
+
+<pre><code>NoResponse</code></pre>
+
+<p>Utilisé lorsque le périphérique distant n'envoie aucune réponse.</p></li></ul>
+
+<p>
+Comme une connexion attend toujours une réponse du périphérique distant, l'attente se prolonge jusqu'à la réception de cette réponse, sauf si la ligne COMMAND= est suivie d'une instruction NoResponse. Si une ligne COMMAND= n'est suivie d'aucune instruction de réponse, la ligne COMMAND= s'exécute, puis le script s'arrête à ce stade.</p>
+
+<p>Pour plus d'informations sur l'activation d'un script Switch.inf, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>. Pour plus d'informations sur les scripts Switch.inf, consultez <a id="specLoc" href="ras_how_arluss.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Switch.inf</a>.</p>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Utilisateurs itinérants et certificats</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="Using_certs_bootstrap">Utilisateurs itinérants et certificats</a></h1>
+
+<p>En tant qu'utilisateur itinérant, vous devez activer l'utilisation des certificats sur votre ordinateur. À moins que votre administrateur système préconfigure votre ordinateur avec des certificats d'ordinateur et d'utilisateur avant que vous le receviez, vous devez vous connecter à votre réseau d'entreprise à l'aide des méthodes d'authentification avec mot de passe traditionnelles pour obtenir vos certificats d'ordinateur et d'utilisateur. Au moment de la connexion, vous reliez votre ordinateur au domaine d'entreprise, vous obtenez des certificats et vous définissez la stratégie de certificats. Lors de la prochaine connexion à votre réseau d'entreprise, vous pourrez utiliser des méthodes d'authentification avec certificat telles qu'EAP.</p>
+
+<p>Pour activer l'utilisation des certificats sur un ordinateur, procédez comme suit&nbsp;:
+</p>
+
+<ol>
+<li>Connectez-vous au réseau d'entreprise à l'aide d'une connexion réseau PPTP ou d'accès à distance et de protocoles d'authentification tels que <nobr>MS-CHAP</nobr> ou <nobr>MS-CHAP&nbsp;v2</nobr>. Au moment de la connexion, votre nom d'ordinateur s'ajoute au domaine d'entreprise et reçoit les certificats d'ordinateur.</li>
+
+<p></p>
+
+<p></p>
+
+<li>Demandez un certificat d'utilisateur. Pour plus d'informations sur la demande de certificats, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsreqcert.htm">Pour demander un certificat</a>, <a id="specLoc" href="../cmconcepts/sag_cswprocs_reqcert.htm">Pour soumettre une demande de certificat d'utilisateur par l'intermédiaire du Web</a> et <a id="specLoc" href="../cmconcepts/sag_cmreqcerts.htm">Demande de certificats</a>.</li>
+<li>Créez une autre connexion utilisant l'authentification avec certificat, puis reconnectez-vous à l'aide de méthodes d'authentification avec certificat telles que EAP ou IPSec. Pour plus d'informations sur l'activation d'une connexion utilisant une carte à puce ou un autre certificat, consultez <a id="specLoc" href="howto_enable_smartcard.htm">Pour activer la carte à puce ou une autre authentification de certificats</a>. 
+</li>
+</ol>
+
+<p>Pour éviter cette procédure, demandez à votre administrateur système de charger des certificats d'ordinateur et d'utilisateur avant de vous déplacer avec votre ordinateur portable.</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+    <li>
+    Pour recevoir automatiquement des certificats d'ordinateur, il suffit d'implémenter des stratégies de clé publique (à l'aide de la Stratégie de groupe) grâce auxquelles les ordinateurs s'inscrivent automatiquement en vue de recevoir des certificats. Si la procédure de demande des certificats d'ordinateur n'est pas automatisée, vous devez ouvrir une session sur votre ordinateur en tant qu'administrateur, installer les services de certificats, puis demander un certificat d'ordinateur. Pour plus d'informations, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsmngcompcerts.htm">Pour gérer les certificats d'un ordinateur</a> et <a id="specLoc" href="../cmconcepts/sag_cmprocsstartcm.htm">Pour gérer les certificats de votre compte d'utilisateur</a>.
+    </li>
+</ul>
+
+</body>
+</html>

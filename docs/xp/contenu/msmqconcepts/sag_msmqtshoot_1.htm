@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes de mise à niveau pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758326163">Résolution des problèmes de mise à niveau pour Message Queuing</a></h1>
+
+<p>Cette rubrique fournit des instructions pour résoudre les problèmes liés à la mise à niveau de vos serveurs de contrôleurs MSMQ&nbsp;1.0 ou à l'exécution de l'Assistant Mise à niveau de Message Queuing.</p>
+
+<p>Si vous rencontrez des problèmes d'installation, consultez tout d'abord les fichiers journaux d'installation. Cela est particulièrement important lorsque vous effectuez une installation sans assistance, car vous n'avez pas d'autre moyen de savoir si quelque chose ne s'est pas bien déroulé. Le fichier journal d'installation de Message Queuing, Msmqinst.log, est situé dans le dossier <noloc>Windows</noloc> (en règle générale, C:\<noloc>Windows</noloc>). Si ce fichier n'indique pas de manière précise le problème, il est conseillé de consulter le fichier journal d'installation de <noloc>Windows&nbsp;XP</noloc>, Setuperr.log, qui est situé dans le dossier système (en règle générale, C:\Windows\System32).</p>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas exécuter l'Assistant Mise à niveau de Message Queuing.</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous devez disposer des autorisations d'administration d'entreprise ou appartenir au groupe Administrateurs de l'entreprise pour exécuter l'Assistant.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ajoutez-vous au groupe Administrateurs de l'entreprise.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le site dans lequel vous exécutez l'Assistant ne contient pas de serveur de catalogue global.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Configurez un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> dans le site local en tant que serveur de catalogue global. De plus, vous devez disposer d'au moins un contrôleur de domaine exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> en ligne dans chaque domaine sur lequel vous exécutez l'Assistant Mise à niveau de Message Queuing.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;<noloc>Microsoft</noloc> SQL Server n'est pas en cours d'exécution sur l'ordinateur.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Démarrez les services pour SQL Server.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Message Queuing est en cours d'exécution pendant que vous essayez d'exécuter l'Assistant une seconde fois sur l'ordinateur (par exemple lorsque l'Assistant a détecté des erreurs ou des incohérences dans la base de données MQIS).</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Arrêtez le service Message Queuing, puis exécutez à nouveau l'Assistant Mise à niveau de Message Queuing.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts3_9.htm">Configuration requise et considérations concernant la mise à niveau de Message Queuing</a>&nbsp;; <a id="specLoc" href="sag_msmqconcepts3_10.htm">Mise à niveau de vos ordinateurs MSMQ&nbsp;1.0</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'Assistant Mise à niveau de Message Queuing n'a pas été en mesure d'importer correctement la base de données MQIS</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;L'Assistant a recherché les erreurs dans la base de données MQIS avant de l'importer dans Active Directory. Des erreurs ou des incohérences existent dans la base de données MQIS, que l'Assistant n'a pas pu résoudre.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Effectuez les actions suivantes&nbsp;:</p>
+	<ol>
+	<li>Réexécutez l'Assistant et, lorsque le système vous le demande, activez la case à cocher <b>Scan database and log results only</b> et sélectionnez un type de journalisation.</li>
+<li>Recherchez et résolvez les erreurs du fichier journal.</li>
+</ol>
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts3_10.htm">Mise à niveau de vos ordinateurs MSMQ&nbsp;1.0</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+</table>
+
+</body>
+</html>

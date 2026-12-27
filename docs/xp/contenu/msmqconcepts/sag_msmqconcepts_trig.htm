@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Déclencheurs Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+
+<h1><a name="messagequeuingtriggers"></a>Déclencheurs Message Queuing</h1>
+
+<p>Déclencheurs Message Queuing est un service qui vous permet d'associer l'arrivée de chaque message entrant dans une file d'attente à une réponse qui varie en fonction du contenu du message et qui peut appeler un composant COM ou un programme exécutable autonome. Vous pouvez utiliser Déclencheurs Message Queuing pour définir des règles commerciales pouvant être appelées en réponse à ces messages, sans programmation supplémentaire. En règle générale, pour fournir ce type de fonctionnalité de gestion des messages, les développeurs doivent créer une application de réception qui met en œuvre un comportement particulier en fonction du message. Déclencheurs Message Queuing permet de mettre en œuvre le comportement voulu au stade de la file d'attente. Les développeurs d'applications n'ont plus besoin d'écrire de code d'infrastructure pour produire des fonctionnalités de gestion des messages de ce type.</p>
+
+<p>Déclencheurs Message Queuing fait partie intégrante de Message Queuing&nbsp;3.0. La version autonome précédente, Déclencheurs MSMQ, peut être installée sur les ordinateurs <noloc>Windows&nbsp;2000</noloc> exécutant Message Queuing&nbsp;2.0 ainsi que sur les ordinateurs <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> exécutant MSMQ&nbsp;1.0.</p> 
+
+<h2><a name="triggerelements"></a>Éléments déclencheurs</h2>
+
+<p>Chaque déclencheur est associé à une <i>file analysée</i> spécifique sur l'ordinateur local et est invoqué par le service Déclencheurs Message Queuing pour chaque message Message Queuing arrivant dans cette file d'attente. Un déclencheur est configuré de manière à obéir à une ou plusieurs <i>règles</i>. Une règle est définie par une ou plusieurs <i>conditions</i> et une <i>action</i> sous la forme d'un fichier exécutable ou d'un composant COM, qui est exécuté lorsque toutes les conditions associées à la règle sont réunies (évaluées comme vraies).</p> 
+
+<p>Un <i>déclencheur</i> est un mécanisme automatique d'implémentation d'une action spécifique en réponse à un événement de message. Dans le contexte de Déclencheurs Message Queuing, un événement est défini comme un ensemble d'une ou plusieurs conditions pouvant être satisfaites par l'arrivée d'un message dans une file. L'ensemble de tous les déclencheurs d'un ordinateur particulier s'appelle le <i>jeu de déclencheurs</i>.</p>
+
+<p>Une <i>condition</i> est un critère qui est appliqué à un message à son arrivée dans une file d'attente analysée. Une condition ne peut tester qu'une propriété de message. Chaque condition, ou jeu de conditions, est associée à une action.</p>
+
+<p>Une <i>action</i> est un comportement qui s'exécute lorsqu'une condition ou jeu de conditions se vérifie. Une action peut être exprimée comme un exécutable et une liste d'arguments ou comme un composant COM, une méthode et une liste de paramètres. Vous pouvez également invoquer d'autres types de fichiers en configurant les paramètres d'un fichier .exe. Par exemple, vous pouvez invoquer un fichier .msc en spécifiant mmc.exe comme le fichier exécutable et le chemin d'accès complet du fichier .msc comme paramètre.</p>
+
+<p>Une <i>règle</i> correspond à une paire condition-action. La règle spécifie l'action qui sera exécutée si une condition ou un jeu de conditions spécifique se vérifie. L'ensemble de toutes les règles (de tous les déclencheurs) d'un ordinateur particulier s'appelle le <i>jeu de règles</i>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Les déclencheurs peuvent être associés à des files d'attente situées sur l'ordinateur local et un ordinateur distant.</li>
+</ul>
+
+<h2><a name="messageprocessingtype"></a>Type de traitement des messages</h2>
+
+<p>Un type de traitement de message est défini pour chaque déclencheur. Les types de traitement des messages sont lecture, récupération et récupération transactionnelle.</p>
+
+<p>Si le type de traitement Lecture est sélectionné pour un déclencheur donné et que le service Déclencheurs Message Queuing est en cours d'exécution, celui-ci lit tous les messages arrivant dans la file d'attente analysée, vérifie s'ils remplissent les conditions de toutes les règles associées à la file d'attente, effectue toutes les actions prévues, mais ne les supprime pas de la file.</p> 
+
+<p>Si le type de traitement Récupération est sélectionné, le service Déclencheurs Message Queuing lit tous les messages arrivant dans la file d'attente analysée, vérifie s'ils remplissent les conditions de toutes les règles associées à la file d'attente, effectue toutes les actions prévues, mais ne les supprime pas de la file.</p> 
+
+<p>Le type de traitement Récupération transactionnelle est semblable au type de traitement Récupération à ceci près que le message est renvoyé à la file et que l'opération est annulée si l'une des opérations impliquées dans la récupération du message ne s'exécute pas correctement.</p> 
+
+<p>Lorsque les messages arrivent dans une file analysée, Message Queuing ne limite pas l'accès à ces messages au service Déclencheurs Message Queuing. Il est donc possible à une autre application Message Queuing d'ouvrir la file d'attente et de supprimer les messages avant que le service Déclencheurs Message Queuing réussisse à les traiter.</p>
+
+<h2><a name="serializednonserializedtriggers"></a>Déclencheurs sérialisés et non-sérialisés</h2>
+
+<p>Les déclencheurs Message Queuing peuvent être sérialisés ou non-sérialisés. Le type de déclencheur que vous définissez pour une file d'attente spécifique affecte la manière avec laquelle le service Déclencheurs Message Queuing traite les messages entrants. Si vous créez plusieurs déclencheurs pour une file particulière et qu'au moins un est sérialisé, tous les déclencheurs se comporteront comme des déclencheurs sérialisés, même s'ils ne sont pas définis comme tels. Les déclencheurs de type Récupération transactionnelle sont obligatoirement sérialisés.</p>
+
+<p>Un déclencheur sérialisé traite les messages dans leur ordre d'arrivée, en vérifiant s'ils remplissent les conditions de toutes les règles qui leur sont associées et en exécutant toutes les actions prévues avant de passer au message suivant. Lorsque des déclencheurs sérialisés sont définis, le fonctionnement du service Déclencheurs Message Queuing est moins rapide qu'avec des déclencheurs non-sérialisés car les messages sont traités un par un et que le service doit attendre que toutes les opérations soient effectuées sur chaque message.</p>
+
+<p>Les déclencheurs non-sérialisés traitent les messages plus rapidement, mais les messages ne sont pas nécessairement traités dans leur ordre d'arrivée. Les déclencheurs non-sérialisés assurent un débit plus rapide car le service Déclencheurs Message Queuing n'a pas à attendre que toutes les opérations associées à un message soient effectuées avant de commencer à traiter le message suivant. Il est recommandé que vous n'utilisiez qu'un seul déclencheur avec l'option sérialisée car l'ordre d'action des déclencheurs est aléatoire par rapport à leur GUID.</p>
+
+<h2><a name="processingmessages"></a>Traitement des messages</h2>
+
+<p>Le service Déclencheurs Message Queuing commence à traiter les messages dans la file d'attente dès le démarrage du service. Le service commence au début de la file et traite tous les messages qu'elle contient. Après avoir traité tous les messages existants, le service attend à la fin de la file d'attente l'arrivée de nouveaux messages. (Si le service est arrêté et redémarré, il traite à nouveau tous les messages de la file.)</p>
+
+<h3><a name="processmsgsamepriority"></a>Traitement de messages de même priorité</h3>
+
+<p>Lorsque tous les messages envoyés dans une file analysée présentent le même niveau de priorité, les nouveaux messages sont toujours placés à la fin de la file d'attente. Après avoir traité tous les messages existants dans la file, le service Déclencheurs Message Queuing active le déclencheur chaque fois qu'un message arrive à la fin de la file d'attente. Dans le cas d'une file d'attention surveillée par un déclencheur avec le type de traitement Lecture, une fois que le service Déclencheurs Message Queuing a lu plusieurs messages dans la file d'attente, il continue de lire les messages supplémentaires au fur et à mesure de leur arrivée à l'extrémité de la file d'attente, sans relire les messages plus anciens.</p>
+
+<h3><a name="processmsgdiffpriority"></a>Traitement de messages de priorité différente</h3>
+
+<p>Lorsque des messages de priorité différente arrivent dans une file d'attente, les nouveaux messages n'ont pas d'emplacement prédéfini dans la file. Par exemple, lorsqu'un message de haute priorité arrive dans la file, le service Déclencheurs Message Queuing traite le nouveau message quel que soit sa position, avant de reprendre le traitement des messages de priorité inférieure de la file.</p>
+
+<p>Lorsqu'un déclencheur avec le type de traitement Lecture est attribué à une file d'attente contenant deux messages de priorité 1 (message&nbsp;1 et message&nbsp;2) suivis par deux messages de priorité 2 (message&nbsp;3 et message&nbsp;4), le service Déclencheurs Message Queuing effectue un passage de lecture sur les messages 1, 2, 3 et 4 de la file. Lorsque le message 5, un nouveau message de priorité 1, arrive ensuite dans la file, il est placé entre les messages 2 et 3. Le service revient en arrière, lit le message 5 et reprend la lecture des messages&nbsp;3 et 4.</p>
+
+<p>Vous notez que, dans ce cas, le déclencheur est activé deux fois pour les messages 3 et 4. Vous pouvez éviter ce phénomène de lectures multiples en utilisant une file d'attente transactionnelle (où tous les messages sont de priorité 0). Pour plus d'informations sur les files d'attente transactionnelles, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_transactionalmessaging">Messagerie transactionnelle</a>.</p>
+
+<h3><a name="processmessagesextxact"></a>Traitement de messages au sein de transactions</h3>
+
+<p>Lorsqu'un message est récupéré au sein d'une transaction, Message Queuing ne remonte pas le curseur si la transaction est abandonnée. Prenons l'exemple d'une file contenant deux messages, les messages 1 et 2. Si vous supprimez le message 1 dans une transaction, Message Queuing placera le curseur sur le message&nbsp;2. Toutefois, si la transaction est abandonnée pour quelque raison que ce soit, le message&nbsp;1 est réinséré dans la file, mais le curseur reste sur le message 2.</p>
+
+<p>En matière de traitement des messages de type Lecture dans une file contenant un seul message, il se produit une situation intéressante lorsqu'un composant COM invoqué par une règle de déclencheur reçoit le message qui l'invoque alors que ce même composant COM est configuré comme faisant partie d'une transaction externe. Si une opération quelconque de la transaction ne peut être effectuée, la transaction est abandonnée et le message est renvoyé dans la file. Ensuite, si le déclencheur est sérialisé, le service Déclencheurs attend que le processus effectué par les composants COM se termine (soit abandonné) avant de recommencer à traiter les messages. Dans ce cas, le curseur de la file se place en position d'attente du message suivant, et le déclencheur n'invoque plus le composant COM pour le même message. Toutefois, si le déclencheur n'est pas sérialisé, dès que le service Déclencheurs a terminé de lire le message, il envoie une demande de lecture du message suivant et attend que le message apparaisse dans la file. Par conséquent, lorsque le composant COM transactionnel est invoqué, il y a déjà une opération de lecture en attente dans le système. Lorsque le message est renvoyé dans la file d'attente vide dans la transaction abandonnée, il arrive dans la file à la position pointée par le curseur. Dans ce cas, le message renvoyé est traité à nouveau, le composant COM est invoqué pour le même message, créant une boucle perpétuelle qui se poursuit jusqu'à l'arrivée d'un nouveau message ou jusqu'à ce que toutes les opérations de la transaction puissent être effectuées.</p>
+
+<h2><a name="sampleimplementtriggers"></a>Exemple d'implémentation de Déclencheurs Message Queuing</h2>
+
+<p>Supposons que vous créiez un nouveau déclencheur nommé DéclencheurPrivé, qui soit associé à la file d'attente privée PosteDeTravail\MaFile et qui possède deux règles&nbsp;: MaRègle1 et MaRègle2.</p>
+
+<p>Chacune de ces règles définit une condition (telle que «&nbsp;L'étiquette du message contient le mot Marketing&nbsp;») et une action à effectuer si la condition se vérifie (par exemple «&nbsp;ouvrir Pbrush.exe&nbsp;» avec le paramètre Étiquette de message).</p>
+
+<p>Lorsqu'un message arrive dans la file PosteDeTravail\MaFile, le service Déclencheurs Message Queuing en est notifié. Ensuite, pour le déclencheur DéclencheurPrivé défini pour cette file, les règles MaRègle1 et MaRègle2, qui sont associées à ce déclencheur, sont appliquées. Enfin, <noloc>Microsoft</noloc> Paint est ouvert si toutes les conditions de ces règles sont satisfaites (vraies).</p>
+
+<p>Pour plus d'informations sur l'implémentation du service Déclencheurs Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts_trig_inst.htm">Installation et exécution de Déclencheurs Message Queuing</a>.</p>
+
+</body>
+</html>

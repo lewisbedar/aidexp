@@ -1,0 +1,286 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Paramètres de la ligne de commande</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="ntbackup_command_line_parameters"></a> Paramètres de la ligne de commande
+
+</h1>
+
+
+
+<p>
+
+Vous pouvez exécuter des opérations de sauvegarde à partir de l'invite de commandes ou d'un fichier de commandes à l'aide de la commande <b>ntbackup</b> suivie de divers paramètres. Les crochets [] indiquent des paramètres facultatifs.
+
+</p>
+
+
+
+<p>
+
+<b>Syntaxe&nbsp;:</b>
+
+</p>
+
+
+
+<p>
+
+<b>ntbackup backup [<b>systemstate</b>] </b><b>&quot;</b><i>nom fichier bks</i><b>&quot; /J</b> <b>&quot;</b><i>nom travail</i><b>&quot;</b> [<b>/P</b> <b>&quot;</b><i>nom pool</i><b>&quot;</b>] [<b>/G</b> <b>&quot;</b><i>nom GUID</i><b>&quot;</b>] [<b>/T</b> <b> &quot;</b><i>nom bande</i><b>&quot;</b>] [<b>/N</b> <b>&quot;</b><i>nom média</i><b>&quot;</b>] [<b>/F</b> <b>&quot;</b><i>nom fichier</i><b>&quot;</b>] [<b>/D</b> <b>&quot;</b><i>description jeu</i><b>&quot;</b>] [<b>/A</b>] [<b>/V:yes|no</b>] [<b>/R:yes|no</b>] [<b>/L:</b><b>f|s|n</b>] [<b>/M</b> <i>type sauvegarde</i>] [<b>/RS:</b><b>yes|no</b>] [<b>/HC:</b><b>on|off</b>] [<b>/UM</b>] [<b>/SNAP:</b><b>on|off</b>]
+
+</p>
+
+
+
+<p>
+
+<b>Paramètres&nbsp;:&nbsp;</b></p>
+
+
+
+<p>
+
+<b>systemstate</b></p>
+
+
+
+<p>
+
+Indique que vous voulez sauvegarder les données sur l'<a class="glossaire" role="button" tabindex="0" title="Dans l&#x27;utilitaire de sauvegarde, ensemble de données propres au système qui peuvent être sauvegardées et restaurées. Les données d&#x27;Etat Système comprennent le registre, la base de données des inscriptions de classe COM et les fichiers d&#x27;amorçage système. Pour Whistler Server, les données sur l&#x27;état du système regroupent aussi la base de données des services de certificats (si le serveur fonctionne en tant que serveur de certificats). Si le serveur est un contrôleur de domaine, la base de données des services d&#x27;annuaire Active Directory et le répertoire SYSVOL font également partie des données sur l&#x27;état du système.">état du système</a>. Lorsque vous sélectionnez cette option, le type de sauvegarde passe à <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie tous les fichiers sélectionnés et les marque comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive est désactivé). Pour les sauvegardes normales, vous n&#x27;avez besoin que de la copie la plus récente du fichier ou de la bande de sauvegarde afin de restaurer les fichiers. En règle générale, une sauvegarde normale s&#x27;effectue la première fois que vous créez un jeu de sauvegarde.">normale</a> ou <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie tous les fichiers sélectionnés mais ne les marque pas comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive n&#x27;est pas désactivé). La copie s&#x27;avère utile lorsque vous souhaitez sauvegarder des fichiers entre des sauvegardes normales et incrémentielles, car elle n&#x27;affecte pas ces autres opérations de sauvegarde.">copie</a>.</p>
+
+
+
+<p>
+
+<i>nom fichier bks</i></p>
+
+
+
+<p>
+
+Spécifie le nom du fichier de sélection de sauvegarde (fichier .bks) à utiliser pour cette opération. Un fichier de sélection de sauvegarde contient des informations sur les fichiers et les dossiers sélectionnés pour la sauvegarde. Vous devez créer ce fichier à partir de l'interface utilisateur graphique (GUI) de l'utilitaire de sauvegarde.</p>
+
+
+
+<p><b>/J</b> <b>&quot;</b><i>nom travail</i><b>&quot;</b> </p>
+
+
+
+<p>
+
+Spécifie le nom de tâche à utiliser dans le <a class="glossaire" role="button" tabindex="0" title="Fichier dans lequel sont stockés les messages générés par une application, un service ou le système d&#x27;exploitation. Ces messages permettent de suivre l&#x27;exécution des opérations. Les serveurs Web, par exemple, gèrent des fichiers journaux qui répertorient toutes les requêtes adressées au serveur. Les fichiers journaux sont généralement des fichiers en texte clair (ASCII) qui possèdent souvent l&#x27;extension .log. &lt;p&gt;Dans l&#x27;utilitaire de sauvegarde, il s&#x27;agit d&#x27;un fichier qui contient un enregistrement de la date de création des bandes ainsi que le nom des fichiers et des répertoires qui ont été sauvegardés et restaurés. Le service Journaux et alertes de performance crée également des fichiers journaux.&lt;/p&gt;">fichier journal</a>. Le nom de la tâche décrit généralement les fichiers et les dossiers sauvegardés pendant l'opération de sauvegarde en cours ainsi que la date et l'heure de leur sauvegarde.</p>
+
+
+
+<p><b>/P</b> <b>&quot;</b><i>nom pool</i><b>&quot;</b> </p>
+
+
+
+<p>Spécifie le <a class="glossaire" role="button" tabindex="0" title="Ensemble logique de médias amovibles qui partagent les mêmes stratégies de gestion. Les applications utilisent les pools des médias pour contrôler l&#x27;accès à certaines bandes ou à certains disques au sein des bibliothèques gérées par le Stockage amovible. Il existe quatre pools de médias : non reconnu, d’importation, libre et spécifique à une application. Chaque pool de médias ne peut contenir que des médias ou d&#x27;autres pools de médias.">pool de médias</a> dont vous souhaitez utiliser les médias. Il s'agit généralement d'un sous-ensemble de la <a class="glossaire" role="button" tabindex="0" title="Ensemble logique de supports de stockage de données réservés à l&#x27;utilitaire Sauvegarde Microsoft Windows. Celui-ci utilise le Stockage amovible pour contrôler l&#x27;accès à certains supports déterminés d&#x27;une bibliothèque.">Sauvegarder un pool de médias</a> tel que 4mm DDS. Si vous choisissez ce paramètre, vous ne devez pas utiliser les commutateurs suivants&nbsp;: <b>/A /G /F /T</b>.</p>
+
+
+
+<p><b>/G</b> <b>&quot;</b><i>nom GUID</i><b>&quot;</b> </p>
+
+
+
+<p>Remplace ou effectue un ajout à cette bande. N'utilisez pas ce commutateur en même temps que <b>/P</b>.</p>
+
+
+
+<p><b>/T</b> <b>&quot;</b><i>nom bande</i><b>&quot;</b></p>
+
+
+
+<p>Remplace ou effectue un ajout à cette bande. N'utilisez pas ce commutateur en même temps que <b>/P</b>.</p>
+
+
+
+<p><b>/N</b> <b>&quot;</b><i>nom média</i><b>&quot;</b></p>
+
+
+
+<p>Spécifie le nouveau nom de la bande. Vous ne devez pas utiliser <b>/A</b> avec ce commutateur.</p>
+
+
+
+<p><b>/F</b> <b>&quot;</b><i>nom fichier</i><b>&quot;</b></p>
+
+
+
+<p>Chemin du disque logique et nom de fichier. Vous ne devez pas utiliser les commutateurs suivants avec ce commutateur&nbsp;: <b>/P /G /T</b>.</p>
+
+
+
+<p><b>/D</b> <b>&quot;</b><i>description jeu</i><b>&quot;</b></p>
+
+
+
+<p>Spécifie une étiquette pour chaque <a class="glossaire" role="button" tabindex="0" title="Ensemble de fichiers, dossiers et autres données qui ont été sauvegardés et stockés dans un fichier ou encore sur une ou plusieurs bandes.">jeu de sauvegarde</a>.</p>
+
+
+
+<p><b>/A</b></p>
+
+
+
+<p>Effectue un ajout. Soit <b>/G</b>, soit <b>/T</b> doit être utilisé avec ce commutateur. N'utilisez pas ce commutateur en même temps que <b>/P</b>.</p>
+
+
+
+<p><b>/V:yes|no</b></p>
+
+
+
+<p>Vérifie les données une fois la sauvegarde terminée.</p>
+
+
+
+<p><b>/R:yes|no</b></p>
+
+
+
+<p>Limite l'accès à la bande au <a class="glossaire" role="button" tabindex="0" title="Dans un environnement Windows, personne qui contrôle la définition des autorisations pour tous les objets et l&#x27;octroi des autorisations aux autres utilisateurs. &lt;p&gt;Dans l&#x27;environnement Macintosh, le propriétaire correspond à l&#x27;utilisateur responsable de la définition des autorisations pour un dossier sur un serveur. Un utilisateur Macintosh qui crée un dossier sur le serveur devient automatiquement propriétaire de ce dossier et peut en transmettre la propriété à une tierce personne. Chaque volume accessible aux Macintosh sur le serveur possède aussi un propriétaire.&lt;/p&gt;">propriétaire</a> ou aux membres du <a class="glossaire" role="button" tabindex="0" title="Ensemble d&#x27;utilisateurs, d&#x27;ordinateurs, de contacts et d&#x27;autres groupes. Les groupes peuvent être utilisés comme des ensembles de distribution électronique ou de sécurité. Les groupes de distribution ne sont utilisés que pour la messagerie. Les groupes de sécurité sont utilisés à la fois pour accorder l&#x27;accès à des ressources et comme listes de distribution électronique.">groupe</a> Administrateurs.</p>
+
+
+
+<p><b>/L:</b><b>f|s|n</b></p>
+
+
+
+<p>Spécifie le type du fichier journal&nbsp;: <b>f</b>=full (complet), <b>s</b>=summary (résumé), <b>n</b>=none (aucun fichier journal n'est créé).</p>
+
+
+
+<p><b>/M</b> <i>type sauvegarde</i></p>
+
+
+
+<p>Spécifie le type de sauvegarde. Il doit s'agir de l'une des options suivantes&nbsp;: normale, copie, <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie les fichiers créés ou modifiés depuis la dernière sauvegarde normale ou incrémentielle. Les fichiers traités ne sont pas marqués comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive n&#x27;est pas désactivé). Si vous combinez les sauvegardes normales et différentielles, vous devez disposer de la dernière sauvegarde normale et de la dernière sauvegarde différentielle pour pouvoir restaurer les fichiers et les dossiers.">différentielle</a>, <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie seulement les fichiers créés ou modifiés depuis la dernière sauvegarde normale ou incrémentielle. Les fichiers traités sont marqués comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive est désactivé). Si vous combinez les sauvegardes normales et incrémentielles, vous devez disposer des derniers jeux de sauvegarde normale et de tous les jeux de sauvegarde incrémentielle pour pouvoir restaurer vos données.">incrémentielle</a> ou <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie tous les fichiers sélectionnés qui ont été modifiés le jour de l&#x27;exécution de la sauvegarde quotidienne. Les fichiers traités ne sont pas marqués comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive n&#x27;est pas désactivé).">quotidienne</a>.</p>
+
+
+
+<p><b>/RS:yes|no</b></p>
+
+
+
+<p>Sauvegarde la base de données du <a class="glossaire" role="button" tabindex="0" title="Service de gestion des médias amovibles (notamment les bandes et les disques) et des périphériques de stockage (bibliothèques). Le Stockage amovible permet aux applications d&#x27;accéder aux mêmes ressources médias et de les partager.">Stockage amovible</a>.</p>
+
+
+
+<p><b>/HC:on|off</b></p>
+
+
+
+<p>Utilise si possible la <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité disponible sur certains périphériques à bande, qui compresse les données stockées sur le périphérique. Il s&#x27;agit généralement d&#x27;une option qui peut être activée ou désactivée dans le programme de sauvegarde.">compression matérielle</a> sur le lecteur de bande.</p>
+
+
+
+<p><b>/UM</b></p>
+
+
+
+<p>Recherche le premier média disponible, le formate et l'utilise pour l'opération de sauvegarde en cours. Vous devez utiliser le commutateur <b>/P</b> pour désigner le pool de médias d'un type de périphérique lorsque vous utilisez le commutateur <b>/UM</b> afin que l'utilitaire de sauvegarde recherche le type de média approprié (par exemple, 4mm DDS). Lorsque vous utilisez le commutateur <b>/UM</b>, la sauvegarde recherche un média disponible dans les pools de médias suivants&nbsp;: le pool libre, le pool d'importation, le pool non reconnu et le pool de sauvegarde. Lorsqu'un média disponible est trouvé, la recherche s'arrête et le média est formaté et utilisé sans autre intervention de votre part.  Cette commande n'est pas applicable aux chargeurs de bandes et ne doit être utilisée que si vous disposez d'un périphérique à bande autonome.</p>
+
+
+
+<p><b>/SNAP:on|off</b></p>
+
+
+
+<p>Spécifie si la sauvegarde est un <a class="glossaire" role="button" tabindex="0" title="Voliume représentant une duplication du volume original au moment de l&#x27;instantané.">instantané de volume</a>.</p>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>Vous ne pouvez pas restaurer de fichiers depuis la ligne de commande à l'aide de la commande <b>ntbackup</b>.</li>
+
+<li>
+
+Les commutateurs suivants prennent les valeurs par défaut définies dans l'interface utilisateur graphique (GUI) de l'utilitaire de sauvegarde, sauf s'ils sont modifiés par un commutateur de ligne de commande&nbsp;: <b>/V /R /L /M /RS /HC</b>. Par exemple, si la compression matérielle est activée dans la boîte de dialogue <b>Options</b> de l'utilitaire de sauvegarde, elle est utilisée à condition que <b>/HC</b> ne figure pas sur la ligne de commande. Mais si <b>/HC:off</b> est spécifié sur la ligne de commande, il prend le pas sur le paramètre de la boîte de dialogue <b>Options</b> et la compression n'est pas utilisée.</li>
+
+<li>Si les services <noloc>Windows</noloc> Media sont actifs sur votre ordinateur et que vous souhaitez sauvegarder les fichiers associés à ces services, consultez «&nbsp;Exécuter une sauvegarde avec les services <noloc>Windows</noloc> Media&nbsp;» dans la documentation en ligne des services <noloc>Windows</noloc> Media. Vous devez suivre les procédures décrites dans la documentation en ligne des services <noloc>Windows</noloc> Media avant de sauvegarder ou de restaurer les fichiers associés aux services <noloc>Windows</noloc> Media.</li>
+
+<li>Vous ne pouvez sauvegarder les données sur l'état du système que sur un <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateur local</a>. Vous ne pouvez pas sauvegarder les données sur l'état du système sur un <a class="glossaire" role="button" tabindex="0" title="L&#x27;ordinateur auquel vous ne pouvez accéder qu&#x27;au moyen d&#x27;une ligne ou d&#x27;un périphérique de communication, par exemple une carte réseau ou un modem.">ordinateur distant</a>.
+
+</li>
+
+<li>Si vous utilisez le Stockage amovible pour gérer des médias ou le <a class="glossaire" role="button" tabindex="0" title="Service de gestion des données utilisé pour faire migrer les fichiers faisant l&#x27;objet d&#x27;accès peu fréquents, du stockage local à un stockage distant. Les fichiers que l&#x27;on a fait migrer sont rappelés automatiquement et de manière transparente à la demande de l&#x27;utilisateur lorsque le fichier est ouvert.">Stockage étendu</a> pour stocker des données, vous devez sauvegarder régulièrement les fichiers situés dans les dossiers suivants&nbsp;:
+
+<p><i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">Systemroot</a></i>\System32\Ntmsdata</p>
+
+
+
+<p><i>Systemroot</i>\System32\Remotestorage</p>
+
+
+
+<p>Cela permet de garantir la restauration de la totalité des données du Stockage amovible et du Stockage étendu.</p></li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntbackup_batch_file.htm">Utilisation de fichiers de commandes pour sauvegarder des données</a></li><li><a href="ntbackup_command_line_examples.htm">Exemples de lignes de commandes</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

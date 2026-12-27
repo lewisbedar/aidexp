@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Boîte de dialogue Connexion</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h3>Boîte de dialogue Connexion</h3>
+
+
+
+<p>Vous devez vous connecter à l'infrastructure WMI pour utiliser les fonctions de WBEMTest. Cliquez sur <b>Connexion</b> dans la boîte de dialogue <b>Testeur WMI</b> pour vous connecter à l'infrastructure WMI. La boîte de dialogue <b>Connexion</b> s'affiche.</p>
+
+
+
+<p>Vous pouvez généralement accepter les valeurs par défaut affichées dans la boîte de dialogue <b>Connexion</b>. Les champs de cette boîte de dialogue sont décrit ci-après.</p>
+
+
+
+<ul>
+
+	<li>Le champ <b>Espace de noms</b> affiche l'espace de noms par défaut de votre ordinateur. Vous pouvez spécifier un espace de nom différent, appartenant à votre ordinateur ou à un autre ordinateur. Par exemple, pour accéder aux classes du fournisseur Win32, vous pouvez spécifier <b>root\cimv2</b>. Si vous souhaitez accéder à l'espace de noms cimv2 situé sur un ordinateur distant nommé <b>monserveur</b>, vous pouvez spécifier <b>\\monserveur\root\cimv2</b>. Pour que les ordinateurs distants soient accessibles, vous devez accorder l'autorisation de lecture ou d'écriture sur ces derniers à l'aide de l'application Contrôle WMI, Wbemcntl.exe. </li>
+
+
+
+	<li>Les champs <b>Connexion</b> spécifient les propriétés de la connexion à l'infrastructure WMI. Le champ <b>En utilisant</b> spécifie que <b>IWbemLocator</b> est utilisé pour obtenir le pointeur d'espace de noms initial vers l'infrastructure WMI sur un ordinateur hôte particulier. Le champ <b>Renvoi</b> spécifie qu'un pointeur <b>IWbemServices</b> est utilisé pour accéder aux informations WMI. Le champ <b>Dernière étape</b> spécifie que le traitement est synchrone.</li>
+
+
+
+	<li>Les champs <b>Informations d'identification</b> vous permettent de spécifier un nom d'utilisateur, un mot de passe et une autorité. Vous pouvez vous connecter à l'infrastructure WMI sous le nom d'un autre utilisateur, sous réserve que vous utilisiez d'autres informations d'identification que celles de l'utilisateur connecté. Si vous laissez ces champs vides, l'infrastructure WMI utilise les valeurs utilisées pour ouvrir la session Windows en cours.</li>
+
+
+
+	<li>Le champ <b>Paramètres régionaux</b> vous permet de spécifier des paramètres régionaux différents en saisissant un code de localisation. Si vous souhaitez utiliser les paramètres régionaux en cours, laissez ce champ vide. Si ce champ n'est pas vide, il doit contenir une chaîne qui indique les paramètres régionaux désirés à partir desquels les informations doivent être extraites. Dans le cas d'un identificateur de paramètres régionaux Microsoft, le format de la chaîne est «&nbsp;MS_xxxx&nbsp;», où <i>xxx</i> représente l'identificateur en notation hexadécimale. Par exemple, si les paramètres régionaux sont Anglais États-Unis, la chaîne est «&nbsp;MS_409&nbsp;».</li>
+
+
+
+	<li>Les boutons d'options <b>Interprétation des mots de passe vides</b> déterminent l'action entreprise si vous laissez le champ du mot de passe vide. L'infrastructure WMI traite un mot de passe vide différemment de l'absence totale de mot de passe. La valeur par défaut de ce champ est NULL et oblige WBEMTest à utiliser le mot de passe Windows en cours pour établir la connexion à l'infrastructure WMI. Si vous devez vous connecter à l'infrastructure WMI à l'aide d'un mot de passe vide, vous devez sélectionner le bouton d'option <b>Vide</b>.</li>
+
+
+
+	<li>Les boutons d'option <b>Niveau de représentation</b> vous permettent de définir le niveau de représentation DCOM (Distributed COM) que WBEMTest doit utiliser. Dans la plupart des cas, vous pouvez utiliser la valeur par défaut, <b>Emprunter l'identité</b>, de ces boutons d'option. Toutefois, certains fournisseurs peuvent nécessiter des valeurs de représentation spécifiques. Consultez la documentation du fournisseur utilisé si vous ignorez la valeur exacte à utiliser. En outre, le niveau de représentation que vous spécifiez doit être applicable au système d'exploitation utilisé. Par exemple, si vous spécifiez le niveau de représentation <b>Déléguer</b> alors que WBEMTest n'est pas exécuté sur un ordinateur utilisant le système d'exploitation <noloc>Windows&nbsp;XP Édition Personnelle</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc>, cette valeur est ignorée. 
+
+
+
+<p>Pour plus d'informations sur la représentation, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=157" title="http://www.microsoft.com/" target="_blank" rel="noopener">Définition du niveau d'emprunt d'identité DCOM pour l'API de script</a>. <span class="printOnly">(http://www.microsoft.com/)</span></p></li>
+
+
+
+	<li>Les boutons d'option <b>Niveau d'authentification</b> vous permettent de spécifier le niveau d'authentification DCOM (Distributed COM) à utiliser. Ces niveaux d'authentification déterminent la façon dont les informations sont authentifiées par DCOM. Généralement, vous pouvez utiliser la valeur par défaut, <b>Paquet</b>, pour ces boutons d'option. 
+
+</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+

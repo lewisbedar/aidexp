@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de la sécurité pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758327719">Vue d'ensemble de la sécurité pour Message Queuing</a></h1>
+
+<p>Message Queuing tire parti des différentes fonctionnalités de sécurité intégrées du système d'exploitation <noloc>Windows&nbsp;XP</noloc>. Plus précisément, Message Queuing utilise le contrôle d'accès, l'authentification des messages, le cryptage et l'audit d'accès pour la sécurité. Ces mêmes processus de sécurité s'appliquaient à MSMQ&nbsp;1.0. Cependant, le cryptage 128&nbsp;bits est désormais pris en charge en plus du cryptage 40&nbsp;bits.</p>
+
+<p>Le contrôle d'accès est utilisé pour limiter l'accès de l'utilisateur aux <a class="glossaire" role="button" tabindex="0" title="Entité, par exemple un fichier, un dossier, un dossier partagé, une imprimante ou un objet Active Directory, identifiée par un jeu nommé et distinct d&#x27;attributs. Les attributs d&#x27;un objet Fichier, par exemple, couvrent son nom, son emplacement et sa taille tandis que les attributs d&#x27;un objet Utilisateur Active Directory peuvent comporter le prénom, le nom et l&#x27;adresse de &lt;nobr&gt;messagerie&lt;/nobr&gt; de l&#x27;utilisateur. &lt;p&gt;Pour OLE et ActiveX, un objet peut aussi être n&#x27;importe quel élément d&#x27;information qui peut être lié (incorporé) à un autre objet.&lt;/p&gt;">objets</a> Message Queuing dans Active Directory et est implémenté en affectant des <a class="glossaire" role="button" tabindex="0" title="Structure de données qui contient des informations de sécurité associées à un objet protégé. Les descripteurs de sécurité comprennent des informations sur le propriétaire de l&#x27;objet, les utilisateurs qui peuvent y accéder et de quelle manière ainsi que sur les types d&#x27;accès qui feront l&#x27;objet d&#x27;audits.">descripteurs de sécurité</a> aux objets. Les objets Message Queuing comprennent les objets MsmqServices, msmq, File d'attente, Lien de routage et Paramètres MSMQ. (L'objet msmq de l'ordinateur local est également appelé objet de configuration MSMQ, par exemple, dans les noms des autorisations spécifiques à cet objet et dans l'Assistant Délégation de contrôle.) Un descripteur de sécurité répertorie les utilisateurs et les groupes auxquels l'accès à un objet est accordé ou refusé ainsi que les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> spécifiques affectées à ces utilisateurs et groupes.</p>
+
+<p>Les requêtes de sécurité à Active Directory et d'autres services d'annuaire, dans lesquels le client et le serveur sont en ligne et communiquent ensemble, sont implémentées à l'aide du protocole de sécurité Kerberos&nbsp;V5 (entre ordinateurs <noloc>Windows&nbsp;2000</noloc>) et de <noloc>Windows</noloc>&nbsp;NTLM (dans un souci de compatibilité avec MSMQ&nbsp;1.0 exécuté sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>). Par conséquent, Kerberos&nbsp;V5 et NTLM sont utilisés pour l'authentification du serveur, qui vérifie un serveur Message Queuing vis-à-vis d'un client.</p>
+
+<p>Kerberos&nbsp;V5 permet également la délégation des requêtes d'un contrôleur de domaine à un autre lorsqu'aucun contrôleur de domaine approprié n'est atteignable en un saut. Réciproquement, si une requête faite par un ordinateur utilisant NTLM n'atteint pas un contrôleur de domaine du même domaine que l'ordinateur émetteur en un seul saut, la session est terminée.</p>
+
+<p>L'authentification des messages, qui vérifie l'identité de l'expéditeur d'un message pour le récepteur, est implémentée à l'aide de <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificats</a>. Les messages sont authentifiés de manière asynchrone sans que l'expéditeur et le récepteur communiquent l'un avec l'autre.</p>
+
+<p>Le cryptage est implémenté à l'aide des algorithmes de clé publique (asymétrique) et de clé privée (symétrique). Le cryptage est utilisé par les applications Message Queuing pour crypter les messages envoyés par les ordinateurs Message Queuing.</p>
+
+<p>L'audit d'accès est utilisé pour enregistrer les utilisateurs qui essaient d'accéder aux objets Message Queuing dans Active Directory. Le descripteur de sécurité pour un objet indique les différents événements d'accès à auditer pour l'objet.</p>
+
+<p>En gérant les propriétés de la sécurité pour les objets, vous pouvez définir les autorisations, affecter la propriété et surveiller l'accès des utilisateurs.</p>
+
+<p>De plus, il existe plusieurs autres problèmes qui doivent être pris en compte avant de configurer la sécurité pour Message Queuing sur votre réseau. Ceux-ci sont décrits dans les sections suivantes.</p>
+
+<h2><a name="wr_Relaxedsecuritymodeconsiderations">Considérations relatives à la sécurité assouplie</a></h2>
+
+<p>Les serveurs Message Queuing s'exécutant sur des contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc> peuvent fonctionner à l'aide d'une sécurité assouplie pour Active Directory. Si elle est utilisée, la sécurité assouplie est activée au cours de l'installation du premier serveur Message Queuing sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> de votre forêt. Ce paramètre est ensuite répliqué sur tous les autres contrôleurs de domaine de chaque domaine de votre forêt. La sécurité assouplie doit être activée si les configurations d'exploitation suivantes s'appliquent dans votre société&nbsp;:</p>
+<ul>
+<li>Un environnement en mode mixte où les utilisateurs exécutant MSMQ 1.0 (sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc>) accèdent aux serveurs Message Queuing exécutés sur des contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc> pour utiliser les services d'annuaire. (Cela s'applique même si ces utilisateurs ont ouvert une session sur des comptes de domaine <noloc>Windows&nbsp;2000</noloc>.)</li>
+<li>Un domaine <noloc>Windows&nbsp;2000</noloc> où les utilisateurs exécutant Message Queuing (sur <noloc>Windows&nbsp;XP</noloc> ou <noloc>Windows&nbsp;2000</noloc>) ont ouvert une session sur des comptes de domaine <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>.</li>
+<li>Un environnement où les utilisateurs Message Queuing&nbsp;2.0 utilisent des comptes d'utilisateurs locaux pour ouvrir une session. (Toutefois, les clients dépendants ne peuvent pas s'exécuter sous un compte d'utilisateur local, et tout ordinateur qui envoie des requêtes à propos des objets Message Queuing directement à Active Directory sur un contrôleur de domaine, plutôt que par l'intermédiaire d'un serveur Message Queuing, ne sera pas capable d'accéder aux objets Message Queuing dans Active Directory lorsqu'il ouvrira une session avec un compte d'utilisateur local même si la sécurité pour Active Directory est assouplie.)</li>
+</ul>
+
+<p>Si une sécurité assouplie est activée, un serveur Message Queuing exécuté sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> pourra accéder à Active Directory dans son propre contexte de sécurité sous le compte LocalSystem sur le contrôleur de domaine applicable pour afficher les propriétés des objets Active Directory, notamment les objets msmq (configuration MSMQ) et les objets File d'attente, ou pour vérifier leurs paramètres de sécurité pour les clients pré-<noloc>Windows&nbsp;XP</noloc>, mais il ne pourra outrepasser aucune restriction de sécurité relative à la création des objets ou au paramétrage de leur sécurité.</p>
+
+<p>Pour les utilisateurs exécutant MSMQ 1.0, lorsque le service MSMQ effectue un appel RPC vers le serveur Message Queuing s'exécutant sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>, cet appel est équivalent à une ouverture de session anonyme dans le contexte de sécurité par défaut. Pour permettre ce type d'accès utilisateur anonyme à Active Directory, la sécurité du domaine est assouplie en n'imitant pas cet appel. Par conséquent, toutes les requêtes portant sur des objets Message Queuing dans Active Directory sont acceptées par les serveurs Message Queuing <noloc>Windows&nbsp;2000</noloc>. Cela signifie que les propriétés des objets Message Queuing peuvent être affichées, cela ne signifie pas que les messages peuvent être récupérés (supprimés) des files d'attente publiques.</p>
+
+<p>Vous pouvez également vérifier comment Message Queuing est configuré et modifier ce paramétrage après installation à l'aide de ADSI Edit. Pour plus d'informations sur cette procédure, consultez <a id="specLoc" href="msmq_sec_relax_security_adsiedit.htm">Assouplir la sécurité à l'aide de ADSI Edit</a>.</p>
+
+<p>Il est également possible de prendre en charge les utilisateurs MSMQ&nbsp;1.0 (et les autres configurations décrites) sans sécurité assouplie. Dans ce cas, vous devez accorder au groupe Tout le monde l'autorisation Lister le contenu sur tous les objets Ordinateur de chaque domaine. Toutefois, cela compromet énormément la sécurité du domaine.</p>
+
+<h2><a name="wr_themsmqserviceaccount">Considérations relatives au compte du service Message Queuing</a></h2>
+
+<p>À la différence d'autres programmes, qui sont exécutés par un <i>principal de sécurité</i> (utilisateur ou ordinateur), les services s'exécutent dans leur propre contexte de sécurité. Pour établir un contexte de sécurité, un service doit ouvrir une session sur le système, tout comme les principaux de sécurité. Le service Message Queuing peut s'exécuter sous le compte LocalSystem ou sous un compte d'utilisateur spécifique sur un ordinateur. Le compte LocalSystem est un compte d'utilisateur de domaine authentifié standard dans <noloc>Windows&nbsp;2000</noloc>. Par défaut, le service Message Queuing s'exécute sous le compte LocalSystem. Vous pouvez changer le compte sous lequel s'exécute ce service. Cela est utile lorsque vous essayez de fournir ce service avec des autorisations spécifiques.</p>
+
+<p>Les éléments suivants présentent les avantages de l'utilisation du compte LocalSystem pour exécuter le service Message Queuing&nbsp;:</p>
+<ul>
+<li>Le compte LocalSystem est un membre du groupe local Administrateurs.</li>
+<li>Le compte LocalSystem dispose déjà des droits nécessaires pour s'exécuter en tant que service.</li>
+<li>Le compte LocalSystem dispose déjà du privilège Generate Security Audits.</li>
+</ul>
+
+<p>Par défaut, si le service Message Queuing s'exécute sous le compte LocalSystem par défaut sur tous les ordinateurs d'une entreprise, les membres du groupe Utilisateurs authentifiés disposent de l'autorisation de lecture sur tous les objets Message Queuing dans Active Directory. Cette autorisation permet à ces utilisateurs de lire les attributs des objets Message Queuing dans Active Directory, mais ne contrôle pas le droit les utilisateurs de recevoir (et de supprimer) les messages dans les files d'attente. Vous devez changer le compte sous lequel s'exécute le service Message Queuing uniquement si vous ne souhaitez pas accorder l'autorisation de lecture à tous les membres du groupe Utilisateurs authentifiés. Dans ce cas, pour exécuter le service Message Queuing sous un compte d'utilisateur spécifique, vous devez procéder comme suit&nbsp;:</p>
+<ul>
+<li>Accorder l'autorisation de lecture pour tous les objets Message Queuing dans Active Directory au compte d'utilisateur.</li>
+<li>Ajouter le compte d'utilisateur dans le groupe Administrateurs local.</li></ul>
+<p>Pour une fonctionnalité plus complète, vous devez également accorder au compte d'utilisateur les privilèges suivants&nbsp;:</p>
+<ul>
+<li>Ouvrir une session en tant que service</li>
+<li>Agir en tant que partie du système d'exploitation</li>
+<li>Remplacer un jeton de niveau processus</li>
+<li>Augmenter les quotas</li>
+<li>Générer des audits de sécurité</li>
+</ul>
+
+<p>En outre, si vous utilisez un compte d'utilisateur local pour exécuter des applications Message Queuing sur des clients indépendants <noloc>Windows&nbsp;2000</noloc>, ceux-ci ne pourront pas authentifier les serveurs Message Queuing s'exécutant sur des contrôleurs de domaine. Ces contrôleurs de domaine permettent l'accès à Active Directory. Si l'authentification des serveurs Message Queuing est un impératif, vous devez plutôt utiliser un compte d'utilisateur de domaine.</p>
+
+<p>Pour plus d'informations sur la modification du compte sous lequel s'exécute le service Message Queuing, consultez&nbsp;<a id="specLoc" href="msmq_sec_change_user_account.htm">Modifier le compte du service Message Queuing</a>.</p>
+
+<h2><a name="wr_Othersecurityconsiderations">Autres considérations relatives à la sécurité</a></h2>
+
+<p>Message Queuing garantit la sécurité de tous les messages envoyés à partir d'un ordinateur source vers un ordinateur de destination. Pour garantir une sécurité totale, l'application réceptrice et la file d'attente de destination doivent être situées sur le même ordinateur. Car les messages sont stockés en texte brut dans la file de destination. L'accès au contenu d'une file d'attente à partir de l'ordinateur sur lequel est située la file d'attente est appelé <i>lecture locale</i>. L'accès au contenu d'une file d'attente à partir d'un ordinateur différent de celui sur lequel est située la file d'attente est appelé <i>lecture à distance</i>. Les messages ne sont pas cryptés ou authentifiés lorsqu'ils sont lus à distance. Cependant, Message Queuing ne garantit pas que les messages ne soient pas falsifiés.</p>
+
+<p>Par défaut, Internet Information Services (IIS) utilise un compte d'utilisateur local, qui est traité en tant que compte d'utilisateur anonyme par les autres ordinateurs du réseau. Les applications et les scripts ASP (Active Server Page) sont exécutés sous IIS et passent donc pour l'utilisateur anonyme lorsqu'ils envoient des requêtes à Active Directory. Étant donné que les utilisateurs anonymes n'appartiennent plus au groupe Tout le monde dans <noloc>Windows&nbsp;XP</noloc>, ces requêtes échouent, les applications et les scripts ASP ne peuvent repérer, créer et supprimer des files d'attente, et les messages envoyés à l'aide de scripts de ce type ne réussissent pas à atteindre leurs files d'attente de destination. Pour corriger cette situation, exécutez IIS sous le compte d'utilisateur de domaine de l'utilisateur ayant ouvert une session sur l'ordinateur où IIS est exécuté ou sous un compte d'utilisateur de domaine spécifié.</p>
+
+<p>Dans ce cas, l'ordinateur doit être approuvé pour la délégation pour autoriser plusieurs sauts de communication avec un contrôleur de domaine.</p>
+
+<p>Pour plus d'informations sur la modification des paramètres de sécurité pour IIS, consultez <a id="specLoc" href="msmq_sec_anonymous_user.htm">Modification des paramètres de sécurité pour les services Internet (IIS)</a>.</p>
+
+</body>
+</html>
+
+

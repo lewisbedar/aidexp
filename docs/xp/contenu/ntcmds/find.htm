@@ -1,0 +1,273 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Find</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Find</h1>
+
+
+
+<p>Cherche une chaîne de texte déterminée dans un ou plusieurs fichiers. Après avoir cherché la chaîne dans le(s) fichier(s) spécifié(s), <b>find</b> affiche toutes les lignes de texte qui contiennent la chaîne spécifiée.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>find</b> [<b>/v</b>] <wbr>[<b>/c</b>] <wbr>[<b>/n</b>] <wbr>[<b>/i</b>] <wbr><b>&quot;</b><i>chaîne</i><b>&quot;</b> <wbr>[[<i>Lecteur</i><b>:</b>][<i>Chemin</i>]<i>NomFichier</i>[...]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/v </b></dt>
+
+
+
+	<dd>Affiche toutes les lignes qui ne contiennent pas la <i>chaîne</i> spécifiée.</dd>
+
+
+
+	<dt><b>/c </b></dt>
+
+
+
+	<dd>Compte les lignes qui contiennent la <i>chaîne</i> spécifiée et affiche le total.</dd>
+
+	
+
+	<dt><b>/n </b></dt>
+
+
+
+	<dd>Fait précéder chaque ligne du fichier par son numéro.</dd>
+
+
+
+	<dt><b>/i </b></dt>
+
+
+
+	<dd>Spécifie que la recherche ignore la casse.</dd>
+
+	
+
+	<dt><b>&quot;</b><i>chaîne</i><b>&quot;</b></dt>
+
+
+
+	<dd>Important. Représente le groupe de caractères que vous voulez rechercher. Vous devez mettre <i>chaîne</i> entre guillemets (c'est-à-dire, <b>&quot;</b><i>chaîne</i><b>&quot;</b>).</dd>
+
+
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomDeFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier où la chaîne spécifiée doit être recherchée.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Spécification d'une chaîne
+
+	<p>
+
+Si vous n'utilisez pas <b>/i</b>, <b>find</b> recherche précisément les données spécifiées pour <i>chaîne</i>. Par exemple, la commande <b>find</b> traite différemment les caractères a et A. Toutefois, si vous utilisez <b>/i</b>, la commande <b>find</b> ignore la casse et traite a et A de la même manière. </p>
+
+<p>
+
+Si la chaîne à rechercher contient des guillemets (&quot; &quot;), utilisez deux paires de guillemets pour chaque paire contenue dans la chaîne (c'est-à-dire, <b>&quot;</b><i>ChaîneContenant<b>&quot;</b><b>&quot;</b>Guillemets</i><b>&quot;</b>). </p>
+
+    </li>
+
+    <li>
+
+    Emploi de <b>find</b> comme filtre
+
+	<p>
+
+Si vous omettez le nom de fichier, <b>find</b> se comporte comme un filtre, en prenant les données d'entrée de la source standard (généralement le clavier, un signe | ou un fichier redirigé) et en affichant toutes les lignes contenant la <b>chaîne</b>. </p>
+
+    </li>
+
+	<li>
+
+	Ordre dans la syntaxe de la commande
+
+	<p>
+
+Vous pouvez taper les paramètres et les options de ligne de commande de la commande <b>find</b> dans n'importe quel ordre.</p>
+
+	</li>
+
+	<li>
+
+	Emploi des caractères génériques
+
+	<p>
+
+Il n'est pas possible d'utiliser les caractères génériques (c'est-à-dire, * et ?) dans les noms de fichier ou les extensions que vous spécifiez avec la commande <b>find</b>. Pour rechercher une chaîne dans un jeu de fichiers que vous spécifiez à l'aide de caractères génériques, vous pouvez utiliser la commande <b>find</b> dans une commande <b>for</b>. </p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>/v</b> ou <b>/n</b> avec <b>/c</b>
+
+	<p>
+
+Si vous utilisez <b>/c</b> et <b>/v</b> dans la même ligne de commande, <b>find</b> affiche le nombre de lignes ne contenant pas la chaîne recherchée. Si vous spécifiez <b>/c</b> et <b>/n</b> dans la même ligne de commande, <b>find</b> ignore <b>/n</b>. </p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>find</b> avec des retours chariot
+
+	<p>
+
+La commande <b>find</b> ne reconnaît pas les retours chariot. Lorsque vous l'utilisez pour chercher un texte dans un fichier qui inclut des retours chariot, limitez la chaîne de recherche à un texte qui apparaît normalement entre ces retours (c'est-à-dire qui a peu de chances d'être interrompu par un tel retour). Par exemple, si vous cherchez la chaîne &quot;&nbsp;dossier fiscal&nbsp;&quot;, <b>find</b> ne la trouve que lorsqu'un retour chariot n'intervient pas entre le mot &quot;&nbsp;dossier&nbsp;&quot; et le mot &quot;&nbsp;fiscal&nbsp;&quot;. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour afficher toutes les lignes du fichier Crayon.pub qui contiennent la chaîne «&nbsp;Taille-crayon&nbsp;», tapez&nbsp;: </p>
+
+<p>
+
+<b>find &quot;Taille-crayon&quot; crayon.pub </b></p>
+
+<p>
+
+Pour trouver une chaîne qui contient du texte entre guillemets, vous devez d'abord mettre toute la chaîne entre guillemets. Deuxièmement, vous devez utiliser deux guillemets pour chaque guillemet contenu dans la chaîne. Pour trouver &quot;Les chercheurs ont écrit dans leur rapport la mention &quot;version préliminaire.&quot;  Il ne s'agit pas de la version définitive du rapport.&quot; dans Rapport.doc, tapez&nbsp;: </p>
+
+<p>
+
+<b>find &quot;Les chercheurs ont écrit dans leur rapport la mention &quot;&quot;version préliminaire.&quot;    Il ne s'agit pas de la version définitive du rapport.&quot; rapport.doc</b></p>
+
+<p>
+
+Pour chercher un jeu de fichiers, utilisez la commande <b>find</b> avec la commande <b>for</b>. Pour rechercher dans le répertoire courant les fichiers qui possèdent l'extension .bat et qui contiennent la chaîne &quot;INVITE&quot;, tapez&nbsp;: </p>
+
+<p>
+
+<b>for %f in (*.bat) do find &quot;INVITE&quot; %f</b> </p>
+
+<p>
+
+Pour rechercher dans votre disque dur et afficher les noms de fichier du lecteur C qui contiennent la chaîne &quot;UC&quot;, utilisez le signe | pour diriger les résultats d'une commande <b>dir</b> vers <b>find</b>, comme suit&nbsp;: </p>
+
+<p>
+
+<b>dir c:\ /s /b | find &quot;UC&quot; </b></p>
+
+<p>
+
+Comme <b>find</b> distingue les majuscules des minuscules lors de la recherche et que <b>dir</b> produit des données de sortie en majuscules, tapez la chaîne &ldquo;UC&rdquo; en majuscules ou utilisez l'option de ligne de commande <b>/i</b> avec <b>find</b>. </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="filters.htm">Utilisation de filtres</a></li><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

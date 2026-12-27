@@ -1,0 +1,389 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Cacls</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Cacls</h1>
+
+
+
+<p>Affiche ou modifie les fichiers DACL (Discretionary Access Control List).</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><noloc><b>cacls</b></noloc> <i>NomFichier</i> <noloc> [<b>/t</b>] <wbr>[<b>/e</b>] <wbr>[<b>/c</b>] <wbr>[<b>/g</b></noloc> <i>Utilisateur</i><noloc><b>:</b></noloc><i>autorisation</i><noloc>] <wbr>[<b>/r</b></noloc> <i>Utilisateur</i> <noloc> [...]] <wbr>[<b>/p</b></noloc> <i>Utilisateur</i><noloc><b>:</b></noloc><i>autorisation</i> <noloc> [...]] <wbr>[<b>/d</b></noloc> <i>Utilisateur</i> <noloc> [...]]</noloc></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>NomFichier</i></dt>
+
+
+
+	<dd>Requis. Affiche les listes DACL des fichiers spécifiés. </dd>
+
+
+
+	<dt><noloc><b>/t</b></noloc></dt>
+
+
+
+	<dd>Modifie les listes DACL des fichiers spécifiés dans le répertoire en cours ainsi que tous ses sous-répertoires.</dd>
+
+	
+
+	<dt><noloc><b>/e</b></noloc></dt>
+
+
+
+	<dd>Modifie une liste DACL au lieu de la remplacer.</dd>
+
+	
+
+	<dt><noloc><b>/c</b></noloc></dt>
+
+
+
+	<dd>Continue de modifier les listes DACL, en ignorant les erreurs.</dd>
+
+	
+
+	<dt><noloc><b>/g</b></noloc> <i>Utilisateur</i><noloc><b>:</b></noloc><i>autorisation</i></dt>
+
+
+
+	<dd>Accorde des droits d'accès à l'utilisateur spécifié. Le tableau suivant répertorie les valeurs admises pour <i>autorisation</i>.
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><noloc><b>n</b></noloc></td>
+
+<td>Aucune</td>
+
+</tr>
+
+<tr>
+
+<td><noloc><b>r</b></noloc></td>
+
+<td>Lecture</td>
+
+</tr>
+
+<tr>
+
+<td><noloc><b>w</b></noloc></td>
+
+<td>Écriture</td>
+
+</tr>
+
+<tr>
+
+<td><noloc><b>c</b></noloc></td>
+
+<td>Changer (écrire)</td>
+
+</tr>
+
+<tr>
+
+<td><b>f</b></td>
+
+<td>Contrôle total</td>
+
+</tr>
+
+</table>
+
+	</dd>
+
+	
+
+	<dt><b>/r</b> <i>Utilisateur</i></dt>
+
+
+
+	<dd>Révoque les droits d'accès de l'utilisateur spécifié.</dd>
+
+	
+
+	<dt><b>/p</b> <i>Utilisateur</i><b>:</b><i>autorisation</i></dt>
+
+
+
+	<dd>Remplace les droits d'accès de l'utilisateur spécifié.  Le tableau suivant répertorie les valeurs admises pour <i>autorisation</i>.
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>n</b></td>
+
+<td>Aucune</td>
+
+</tr>
+
+<tr>
+
+<td><b>r</b></td>
+
+<td>Lecture</td>
+
+</tr>
+
+<tr>
+
+<td><b>w</b></td>
+
+<td>Écriture</td>
+
+</tr>
+
+<tr>
+
+<td><b>c</b></td>
+
+<td>Changer (écrire)</td>
+
+</tr>
+
+<tr>
+
+<td><b>f</b></td>
+
+<td>Contrôle total</td>
+
+</tr>
+
+</table>
+
+	<dt><b>/d</b> <i>Utilisateur</i></dt></dd>
+
+
+
+	<dd>Refuse l'accès à l'utilisateur spécifié.</dd>
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Le tableau suivant vous permet d'interpréter les résultats.
+
+<table width="100%">
+
+<tr>
+
+<th>Sortie</th>
+
+<th>Portée de l'application de l'entrée de contrôle d'accès</th>
+
+</tr>
+
+<tr>
+
+<td>OI</td>
+
+<td>Ce dossier et les fichiers</td>
+
+</tr>
+
+<tr>
+
+<td>CI</td>
+
+<td>Ce dossier et les sous-dossiers</td>
+
+</tr>
+
+<tr>
+
+<td>IO</td>
+
+<td>L'entrée de contrôle d'accès ne s'applique pas au fichier/répertoire en cours.</td>
+
+</tr>
+
+<tr>
+
+<td>Aucun message en sortie</td>
+
+<td>Ce dossier uniquement</td>
+
+</tr>
+
+<tr>
+
+<td>(IO)(CI)</td>
+
+<td>Ce dossier, les sous-dossiers et les fichiers</td>
+
+</tr>
+
+<tr>
+
+<td>(OI)(CI)(IO)</td>
+
+<td>Les sous-dossiers et les fichiers seulement</td>
+
+</tr>
+
+<tr>
+
+<td>(CI)(IO)</td>
+
+<td>Les sous-dossiers seulement</td>
+
+</tr>
+
+<tr>
+
+<td>(OI)(IO)</td>
+
+<td>Les fichiers seulement</td>
+
+</tr>
+
+</table>
+
+
+
+</li>
+
+
+
+
+
+	<li>
+
+	Pour désigner plusieurs fichiers, vous pouvez utiliser des caractères génériques (? et*).
+
+	</li>
+
+    <li>
+
+    Vous pouvez désigner plusieurs utilisateurs.
+
+    </li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

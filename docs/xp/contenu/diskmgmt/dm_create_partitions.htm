@@ -1,0 +1,316 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer une partition ou un lecteur logique</title>
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_create_partitions">Pour créer une partition ou un lecteur logique</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur une zone non allouée d'un disque de base, puis cliquez sur <b>Nouvelle partition</b> ou cliquez avec le bouton droit sur <a class="glossaire" role="button" tabindex="0" title="Espace disponible que vous utilisez pour créer des lecteurs logiques au sein d&#x27;une partition étendue.">l'espace libre</a> d'une partition étendue, puis cliquez sur <b>Nouveau lecteur logique</b>.</li>
+
+<li> Dans l'Assistant Nouvelle partition, cliquez sur <b>Suivant</b>, puis sur <b>Partition principale</b>, <b>Partition étendue</b> ou <b>Lecteur logique</b>, puis suivez les instructions à l'écran.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous pouvez créer des partitions principales, des partitions étendues et des lecteurs logiques sur les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disques de base</a> uniquement.  Vous devez créer des <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">volumes de base</a> à la place de <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">volumes dynamiques</a> si cet ordinateur exécute également <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, Windows&nbsp;NT 4.0 ou <noloc><span class="reuse" id="personal">XOX</span></noloc>.</li>
+
+<li>Sur un disque <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, vous pouvez créer jusqu'à quatre partitions principales, ou créer trois partitions principales et une partition étendue.</li>
+
+<li>Sur un disque <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT( GUID partition table)</a>, vous pouvez créer jusqu'à 128 partitions principales.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque sur lequel vous voulez créer une partition principale ou étendue.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select partition</b> <i>n</i></p>
+
+
+
+<p>Sélectionnez le disque <i>n</i> sur lequel vous voulez créer la partition principale ou étendue.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;l'une des commandes suivantes&nbsp;:
+
+<p><nobr><b>create partition primary</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>ID=</b><i>octet | GUID</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<p>ou</p>
+
+
+
+<p><nobr><b>create partition extended</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+<p>ou</p>
+
+
+
+<p><nobr><b>create partition logical</b> [<b>size=</b><i>n</i>] [<b>offset=</b><i>n</i>] [<b>noerr</b>]</nobr></p>
+
+
+
+</li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select disk</b></nobr></td>
+
+<td>Sélectionne le disque spécifié, où <i>n</i> indique le numéro du disque, et lui transfère le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>create partition primary</b></nobr></td>
+
+<td>Crée une <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez créer sur les disques de base. Une partition principale est une partie de l&#x27;espace disque physique qui fonctionne comme un disque physiquement indépendant. Sur les disques MBR (Master Boot Record) de base, vous pouvez créer jusqu&#x27;à quatre partitions principales ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Sur les disques GPT de base, vous pouvez créer jusqu&#x27;à 128 partitions principales. Les partitions principales sont également appelées volumes.">partition principale</a> sur le <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> actuel. Après avoir créé la partition, le focus se déplace automatiquement sur la nouvelle partition. La partition ne reçoit pas de lettre de lecteur&nbsp;; vous devez utiliser la commande <b>assign</b> pour affecter une lettre de lecteur à la partition.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>create partition extended</b></nobr></td>
+
+<td>Crée une <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez uniquement créer sur les disques d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) de base. Utilisez une partition étendue si vous souhaitez disposer de plus de quatre volumes sur votre disque MBR de base. Contrairement aux partitions principales, vous ne formatez pas une partition étendue avec un système de fichiers en lui attribuant ensuite une lettre de lecteur. Il faut à la place créer un ou plusieurs lecteurs logiques au sein de la partition étendue. Après avoir créé un lecteur logique, vous le formatez et lui assignez une lettre de lecteur. Les disques MBR de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques.">partition étendue</a> sur le lecteur actuel. Après avoir créé la partition, le focus se déplace automatiquement sur la nouvelle partition. Une seule partition étendue peut être créée par disque. Cette commande échoue si vous essayez de créer une partition étendue au sein d'une autre partition étendue. Vous devez créer une partition étendue avant de pouvoir créer des lecteurs logiques.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>create partition logical</b></nobr></td>
+
+<td>Crée un <a class="glossaire" role="button" tabindex="0" title="Volume que vous créez au sein d&#x27;une partition étendue sur un disque MBR (Master Boot Record) de base. Les lecteurs logiques sont identiques aux partitions principales, à ceci près que vous êtes limité à quatre partitions principales par disque, tandis que vous vous créer autant de lecteurs logiques que vous voulez par disque. Un lecteur logique peut être formaté et une lettre de lecteur peut lui être assignée.">lecteur logique</a> dans la partition étendue. Après avoir créé la partition, le focus se déplace automatiquement sur le nouveau lecteur logique.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>size=</b><i>n</i></nobr></td>
+
+<td>Taille de la partition en méga-octets (Mo). Si aucune taille n'est donnée, la partition se poursuit jusqu'à ce que l'espace non alloué de la région en cours soit épuisé. La taille est ajustée aux cylindres&nbsp;; la taille est arrondie à la limite de cylindre la plus proche. Si, par exemple, vous spécifiez une taille de 500&nbsp;Mo, la partition est arrondie à 504&nbsp;Mo.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>offset=</b><i>n</i></nobr></td>
+
+<td>Le décalage d'octet par rapport auquel créer la partition. Si aucun décalage n'est fourni, la partition démarre au début du premier espace libre sur le disque.  Pour les disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, le décalage est ajusté aux cylindres&nbsp;et arrondi à la limite de cylindre la plus proche. Par exemple, si vous spécifiez un décalage de 27&nbsp;Mo alors que la taille du cylindre équivaut à 8&nbsp;Mo, le décalage est arrondi à la limite de 24&nbsp;Mo.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>ID=</b><i>octet | GUID</i></nobr></td>
+
+<td><p>Réservé aux fabricants OEM (Original Equipment Manufacturer).</p>
+
+
+
+<p class="caution">Attention</p>
+
+
+
+<ul>
+
+<li>La création de partitions avec ce paramètre peut entraîner une panne de votre ordinateur ou l'empêcher de démarrer. À moins d'être vous-même un fabricant OEM ou un informaticien professionnel expérimenté en disques GPT, ne créez pas de partitions sur des disques GPT à l'aide du paramètre <b>ID=</b><i>octet | GUID</i>. À la place, utilisez toujours la commande <b>create partition efi</b> pour créer des partitions système EFI, la commande <b>create partition msr</b> pour créer des partitions réservées Microsoft, et la commande <b>create partition primary</b> (sans le paramètre <b>ID=</b><i>octet | GUID</i>) pour créer des partitions principales sur des disques GPT.</li>
+
+</ul>
+
+
+
+<p>Pour les disques MBR, vous pouvez spécifier un octet de type de partition pour la partition. Si aucun octet de type de partition n'est spécifié sur un disque MBR, la commande <b>create partition primary</b> crée une partition de type 0x6. N'importe quel octet de type de partition peut être spécifié avec le paramètre <b>ID=</b><i>octet | GUID</i>. <b>DiskPart</b> ne vérifie pas la validité de l'octet de type de partition, pas plus qu'il n'effectue de contrôle du paramètre ID.</p>
+
+
+
+<p>Pour les disques GPT, vous pouvez spécifier un GUID de type de partition pour la partition que vous voulez créer&nbsp;:</p>
+
+
+
+<ul>
+
+<li><a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">Partition système EFI</a>&nbsp;: c12a7328-f81f-11d2-ba4b-00a0c93ec93b</li>
+
+<li><a class="glossaire" role="button" tabindex="0" title="Partition requise sur tout disque GPT (GUID partition table). Les composants système peuvent allouer des portions de la partition MSR en de nouvelles partitions réservées à leur usage. Par exemple, lorsque vous convertissez un disque GPT de base en disque dynamique, le système alloue une portion de la partition MSR afin de l&#x27;utiliser comme partition de métadonnées LDM (Logical Disk Manager). La taille de la partition MSR varie en fonction de la taille du disque GPT. Pour les disques de moins de 16 Go, la taille de la partition MSR est de 32 Mo. Pour les disques de plus de 16 Go, la taille de la partition MSR est de 128 Mo. La partition MSR n&#x27;est pas visible dans Gestion des disques, et vous ne pouvez pas stocker les données de la partition MSR ou les supprimer.">Partition réservée Microsoft</a>&nbsp;: e3c9e316-0b5c-4db8-817d-f92df00215ae</li>
+
+<li>Partition MSDATA&nbsp;: ebd0a0a2-b9e5-4433-87c0-68b6b72699c7</li>
+
+<li>Partition LDM Metadata sur un disque dynamique&nbsp;: 5808c8aa-7e8f-42e0-85d2-e1e90434cfb3</li>
+
+<li>Partition LDM Data sur un disque dynamique&nbsp;: af9b60a0-1431-4f62-bc68-3311714a69ad</li>
+
+</ul>
+
+
+
+<p>Si aucun GUID de type de partition n'est spécifié, la commande <b>create partition primary</b> crée une partition MSDATA. N'importe quel type de partition peut être spécifié avec le paramètre <b>ID=</b><i>octet | GUID</i>. <b>DiskPart</b> ne vérifie pas la validité du GUID de partition, pas plus qu'il n'effectue de contrôle du paramètre ID.</p></td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>noerr</b></nobr></td>
+
+<td>Pour script uniquement. En cas d'erreur, spécifie que <b>DiskPart</b> continue à traiter les commandes comme si l'erreur ne s'était pas produite. Sans le paramètre <b>noerr</b>, la détection d'une erreur entraîne la fermeture de <b>DiskPart</b> et l'affichage d'un code d'erreur.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Vous pouvez créer des partitions principales, des partitions étendues et des lecteurs logiques sur les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disques de base</a> uniquement.  Vous devez créer des <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">volumes de base</a> à la place de <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">volumes dynamiques</a> si cet ordinateur exécute également <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, Windows&nbsp;NT 4.0 ou <noloc><span class="reuse" id="personal">XOX</span></noloc>.</li>
+
+<li>Sur un disque <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, vous pouvez créer jusqu'à quatre partitions principales, ou créer trois partitions principales et une partition étendue.</li>
+
+<li>Sur un disque <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT( GUID partition table)</a>, vous pouvez créer jusqu'à 128 partitions principales.</li>
+
+<li>Vous ne pouvez pas créer de partitions sur un média amovible à l'aide de <b>DiskPart</b>.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_active_partition.htm">Marquer une partition comme active</a></li><li><a href="dm_delete_partition.htm">Supprimer une partition ou un lecteur logique</a></li><li><a href="sag_diskconcepts_04a.htm">Types de stockage et styles de partition</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+

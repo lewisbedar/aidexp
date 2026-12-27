@@ -1,0 +1,392 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>If</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>If</h1>
+
+
+
+<p>Assure le traitement conditionnel dans les programmes de commandes. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>if</b> [<b>not</b>] <b>errorlevel</b> <i>Nombre</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<p><nobr><b>if</b> [<b>not</b>] <i>Chaîne1</i><b>==</b><i>Chaîne2</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<p><nobr><b>if</b> [<b>not</b>] <b>exist </b><i>NomFichier</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<p>Si les extensions de commandes sont activées, utilisez la syntaxe suivante&nbsp;:</p>
+
+
+
+<p><nobr><b>if</b> [<b>/i</b>] <i>Chaîne1</i> <i>OpComparaison</i> <i>Chaîne2</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<p><nobr><b>if</b> <b>cmdextversion</b> <i>Nombre</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<p><nobr><b>if</b> <b>defined</b> <i>Variable</i> <i>Commande</i> [<b>else</b> <i>Expression</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>not </b></dt>
+
+
+
+	<dd>Spécifie que la commande doit être exécutée uniquement si la condition est fausse.</dd>
+
+
+
+	<dt><b>errorlevel</b> <i>Nombre</i></dt>
+
+
+
+	<dd>Spécifie que la condition est vraie uniquement si le programme précédent exécuté par Cmd.exe a renvoyé un code de sortie égal ou supérieur à <i>Nombre</i>.</dd>
+
+	
+
+	<dt><i>Commande</i></dt>
+
+
+
+	<dd>Spécifie la commande qui doit être exécutée si la condition précédente est remplie.</dd>
+
+	
+
+	<dt><i>Chaîne1</i><b>==</b><i>Chaîne2</i></dt>
+
+
+
+	<dd>Ne reconnaît que la condition est vraie que si <i>Chaîne1</i> et <i>Chaîne2</i> sont identiques. Ces valeurs peuvent être des chaînes littérales ou des variables de fichier de commandes (par exemple, <i>%1</i>). Vous n'avez pas besoin d'utiliser de guillemets autour des chaînes littérales.</dd>
+
+	
+
+	<dt><b>exist</b> <i>NomFichier</i></dt>
+
+
+
+	<dd>Ne reconnaît la condition comme étant vraie que si <i>NomFichier</i> existe.</dd>
+
+	
+
+	<dt><i>OpComparaison</i></dt>
+
+
+
+	<dd>Spécifie un opérateur de comparaison en trois lettres. Le tableau suivant répertorie les valeurs valides de <i>OpComparaison</i>.
+
+	<table width="100%">
+
+<tr>
+
+<th>Opérateur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>EQU</td>
+
+<td>Égal à</td>
+
+</tr>
+
+<tr>
+
+<td>NEQ</td>
+
+<td>Différent de</td>
+
+</tr>
+
+<tr>
+
+<td>LSS</td>
+
+<td>Inférieur à</td>
+
+</tr>
+
+<tr>
+
+<td>LEQ</td>
+
+<td>Inférieur ou égal à</td>
+
+</tr>
+
+<tr>
+
+<td>GTR</td>
+
+<td>Supérieur à</td>
+
+</tr>
+
+<tr>
+
+<td>GEQ</td>
+
+<td>Supérieur ou égal à</td>
+
+</tr>
+
+</table>
+
+	</dd>
+
+	
+
+	<dt><b>/i</b></dt>
+
+
+
+	<dd>Force les comparaisons de chaînes à ne pas tenir compte de la casse.  Vous pouvez utiliser <b>/i</b> sur la forme <i>Chaîne1</i><b>==</b><i>Chaîne2</i> de <b>if</b>.  Ces comparaisons sont génériques, en ce sens que si <i>Chaîne1</i> et <i>Chaîne2</i> sont tous deux constitués uniquement de chiffres numériques, les chaînes sont converties en nombres et une comparaison numérique est effectuée.</dd>
+
+	
+
+	<dt><b>cmdextversion</b> <i>Nombre</i></dt>
+
+
+
+	<dd>Spécifie qu'une condition est vraie uniquement si le numéro de version interne associé à l'extension de commande de Cmd.exe est supérieur ou égal à <i>Nombre</i>. La première version est égale à 1. Elle est incrémentée d'une unité lorsque des améliorations significatives sont ajoutées aux extensions de commandes. L'expression conditionnelle <b>cmdextversion</b> n'est jamais vraie lorsque les extensions de commandes sont désactivées (par défaut, les extensions de commandes sont activées).</dd>
+
+	
+
+	<dt><b>defined</b> <i>Variable</i></dt>
+
+
+
+	<dd>Ne reconnaît la condition comme étant vraie que si <i>Variable</i> est défini.</dd>
+
+	
+
+	<dt><i>Expression</i></dt>
+
+	
+
+	<dd>Spécifie qu'une commande de ligne de commande et tous ses paramètres doivent être transmis à la commande dans une clause <b>else</b>.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+	Si la condition spécifiée dans une commande <b>if</b> est vraie, la commande qui suit la condition est exécutée. Si la condition est fausse, la commande contenue dans la clause <b>if</b> est ignorée et déclenche l'exécution de la commande contenue dans la clause <b>else</b>, si cette commande existe.
+
+	</li>
+
+	<li>
+
+    Lorsqu'un programme s'arrête, il renvoie un code de sortie. Vous pouvez utiliser les codes de sortie comme conditions en utilisant le paramètre <b>errorlevel</b>.
+
+    </li>
+
+    <li>
+
+    Utilisation de <b>defined</b> <i>Variable</i>
+
+	<p>Si vous utilisez <b>defined</b> <i>Variable</i>, les trois variables suivantes sont ajoutées&nbsp;: <b>%errorlevel%</b>, <b>%cmdcmdline%</b> et <b>%cmdextversion%</b>.</p>
+
+<p>
+
+<b>%errorlevel%</b> se développe en une représentation sous forme de chaîne de la valeur en cours de <i>errorlevel</i>, à condition qu'il n'existe pas encore de variable d'environnement nommée ERRORLEVEL, auquel cas vous obtenez plutôt sa valeur.  L'exemple suivant montre comment utiliser <b>errorlevel</b> après avoir exécuté un programme de commandes&nbsp;:</p>
+
+<p><code>goto answer%errorlevel%<br> :answer0<br> echo Le programme a renvoyé le code 0<br> :answer1<br> echo Le programme a renvoyé le code 1<br> goto end<br> :end<br> echo Terminé ! </code></p>
+
+<p>
+
+Vous pouvez également utiliser les opérateurs de comparaison <i>OpComparaison</i> suivants&nbsp;:</p>
+
+<pre><code>if %errorlevel% LEQ 1 goto okay</code></pre>
+
+<p>
+
+<b>%cmdcmdline%</b> développe la ligne de commande d'origine passée à Cmd.exe avant un traitement quelconque par Cmd.exe, à condition qu'il n'existe pas encore de variable d'environnement nommée <b>cmdcmdline</b>, auquel cas vous obtenez plutôt sa valeur.</p>
+
+<p>
+
+<b>%cmdextversion%</b> se développe en une représentation sous forme de chaîne de la valeur en cours de <b>cmdextversion</b>, à condition qu'il n'existe pas encore de variable d'environnement nommée CMDEXTVERSION, auquel cas vous obtenez plutôt sa valeur.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de la clause <b>else</b>
+
+	<p>
+
+Vous devez utiliser la clause <b>else</b> sur la même ligne que la commande, après la clause <b>if</b>.  Exemple&nbsp;:</p>
+
+<pre><code>    IF EXIST nomfichier. (
+
+del nomfichier.
+
+) ELSE (
+
+echo nomfichier. manquant.
+
+)</code></pre>
+
+<p>
+
+L'exemple de code suivant ne fonctionne pas car vous devez terminer la commande <b>del</b> par une nouvelle ligne&nbsp;:</p>
+
+<pre><code>    IF EXIST nomfichier. del nomfichier. ELSE echo nomfichier. manquant</code></pre>
+
+<p>
+
+L'exemple de code suivant ne fonctionne pas car vous devez utiliser la clause <b>else</b> sur la même ligne que la fin de la commande <b>if</b>&nbsp;:</p>
+
+<pre><code>    IF EXIST nomfichier. del nomfichier.
+
+ELSE echo nomfichier. manquant</code></pre>
+
+<p>
+
+Pour tout mettre en forme sur une seule ligne, utilisez la structure suivante de l'instruction d'origine&nbsp;:</p>
+
+<pre><code>    IF EXIST nomfichier. (del nomfichier.) ELSE echo nomfichier. manquant</code></pre>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Si le fichier Produit.dat est introuvable, le message suivant s'affiche&nbsp;: </p>
+
+<p><code>  if not exist produit.dat echo Impossible de trouver le fichier de données </code></p>
+
+<p>
+
+Si une erreur survient pendant le formatage de la disquette placée dans le lecteur&nbsp;A, l'exemple suivant affiche un message d'erreur&nbsp;: </p>
+
+<p><code>  :begin<br> @echo off<br> format a: /s<br> if not errorlevel 1 goto end<br> echo Une erreur s'est produite durant le formatage.<br> :end<br> echo Fin du programme de commandes.</code></p>
+
+<p>Si aucune erreur ne s'est produite, le message d'erreur ne s'affiche pas.</p>
+
+<p>
+
+Vous ne pouvez pas utiliser la commande <b>if</b> pour vérifier directement l'existence d'un répertoire&nbsp;; cependant, un périphérique fictif (NUL) existe dans chaque répertoire. Par conséquent, vous pouvez vérifier sa présence pour déterminer si un répertoire existe. L'exemple suivant vérifie l'existence d'un répertoire&nbsp;:</p>
+
+<p>
+
+<code>  if exist c:monrep\nul goto traitement </code></p>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="batch.htm">Fichiers de commandes</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+					  
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Démarrer ou arrêter un journal de compteur, un journal de suivi ou une alerte manuellement</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsofot Windows"></span></div>
+
+
+
+<p class="procLabel">Pour démarrer ou arrêter un journal de compteur, un journal de suivi ou une alerte manuellement</p>
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b> et cliquez sur <b>Journaux de compteur</b>, <b>Journaux de suivi</b> ou sur <b>Alertes</b>.</li>
+
+
+
+<li>Dans le volet d'informations, cliquez avec le bouton droit sur le nom du journal ou de l'alerte que vous voulez démarrer ou arrêter et cliquez sur <b>Démarrer</b> pour commencer l'activité d'inscription au journal ou d'alerte que vous avez définie, ou cliquez sur <b>Arrêter</b> pour mettre fin à l'activité.</li>
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Le démarrage ou l'arrêt du journal ou de l'alerte peut prendre quelques instants. Cette modification est indiquée par le changement de couleur de l'icône, qui passe du vert (au démarrage) au rouge (à l'arrêt), et vice-versa. </li>
+
+</ul>
+
+ </div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<ol>
+
+  <li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez&nbsp;: <p><b>logman start</b> <i>nom_collection</i></p>
+
+ou
+
+<p><b>logman stop</b> <i>nom_collection</i></p></li>
+
+</ol>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>start</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Démarre la requête de collecte des données <i>nom_collection</i>. Utilisez cette option pour passer des collections planifiées aux collections manuelles. Utilisez le paramètre <b>update</b> dans la ligne de commande avec l'heure de début (<b>&ndash;b</b>), l'heure de fin (<b>&ndash;e</b>) ou l'heure de répétition (<b>&ndash;rt</b>) pour replanifier les collections.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>stop</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Arrête la requête de collecte des données <i>nom_collection</i>. Utilisez cette option pour passer des collections planifiées aux collections manuelles. Utilisez le paramètre <b>update</b> dans la ligne de commande avec l'heure de début (<b>&ndash;b</b>), l'heure de fin (<b>&ndash;e</b>) ou l'heure de répétition (<b>&ndash;rt</b>) pour replanifier les collections.</td>
+
+</tr>
+
+
+
+</table>
+
+
+
+Par exemple, pour arrêter la requête de collection nommée journal_perf, tapez :
+
+
+
+<p class="indent"><b>logman stop journal_perf</b></p>
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+</div>
+
+<p><a href="../ntcmds/nt_command_logman.htm">Rubriques connexes</a></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

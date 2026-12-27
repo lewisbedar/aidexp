@@ -1,0 +1,249 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: i (insert)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: i (insert)</h1>
+
+
+
+<p>Insère des lignes avant le numéro spécifié dans le fichier édité qui réside en mémoire. Utilisé sans paramètres, <b>i</b> démarre le mode d'insertion dans la ligne en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>i</b> [<i>ligne</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne </i></dt>
+
+
+
+	<dd>Spécifie le numéro de ligne avant laquelle Edlin.exe doit insérer des lignes. La valeur par défaut de <i>ligne</i> est le numéro de la ligne en cours.</dd>
+
+
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>Utilisation de la sous-commande <b>i </b>
+
+    <p>Si vous créez un fichier, vous devez taper la commande <b>i</b> avant d'insérer une ligne. Edlin.exe affiche le numéro de ligne suivant chaque fois que vous appuyez sur ENTRÉE. Pour quitter le mode d'insertion, appuyez sur CTRL+C.</p>
+
+	</li>
+
+    <li>
+
+    Renumérotation des lignes
+
+	<p>
+
+Lorsque vous quittez le mode insertion, la ligne placée après les lignes insérées devient la ligne en cours. Vous pouvez utiliser la sous-commande <b>l</b> (list) à l'invite * pour visualiser les lignes correctement renumérotées. </p>
+
+    </li>
+
+	<li>
+
+	Insertion de caractères de contrôle
+
+	<p>
+
+Pour insérer un caractère de contrôle dans le texte, tapez&nbsp;:</p>
+
+
+
+
+
+<p><b>^V</b> <i>symboleASCII</i></p>
+
+ 
+
+<p><i>symboleASCII</i> est le symbole ASCII qui représente le caractère de contrôle. Par exemple, pour insérer un caractère d'échappement (CTRL+[), tapez&nbsp;: </p>
+
+<p>
+
+<b>^V[</b></p>
+
+<p>
+
+Pour insérer un caractère générant un son (CTRL+G), tapez&nbsp;: </p>
+
+<p>
+
+<b>^VG</b></p>
+
+	</li>
+
+	<li>
+
+	Ajout de texte
+
+	<p>
+
+Si la valeur du paramètre <i>ligne</i> est supérieure au nombre de lignes contenues dans le fichier édité ou si vous spécifiez un symbole numéro (#) comme paramètre <i>ligne</i>, Edlin.exe ajoute la ligne insérée à la fin du fichier. Dans les deux cas, la dernière ligne insérée devient la ligne en cours. Si seule une partie du fichier est en mémoire, la ligne est ajoutée à la fin de cette partie. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Le texte suivant apparaît à l'écran lorsque vous avez utilisé la sous-commande <b>l </b> (list)&nbsp;: </p>
+
+<p><code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre potentiel. <br> 7: <br> 8: Bien à vous, <br> 9: <br> 10: S.L. Martin, président </code></p>
+
+<p>
+
+Pour insérer le texte avant la ligne 8, tapez&nbsp;:</p>
+
+<p><b>8I</b></p>
+
+
+
+<p>Edlin.exe affiche le résultat suivant&nbsp;: </p>
+
+<p>
+
+<code>8:*_ </code></p>
+
+<p>
+
+Tapez la ligne qui suit au point d'insertion sur la ligne 8&nbsp;: </p>
+
+<p>
+
+<code>8:</code><b>*Je pense que vous collaborerez avec plaisir avec</b> </p>
+
+<p>
+
+Appuyez sur ENTRÉE à la fin de chaque nouvelle ligne, puis tapez&nbsp;: </p>
+
+<p>
+
+<code>9:</code> <b>*Mme Lang au nouveau projet. N'hésitez <br> 10: *pas à me contacter<br> 11: *si je peux vous aider. </b></p>
+
+<p>
+
+Edlin.exe affiche le résultat suivant&nbsp;: </p>
+
+<p>
+
+<code>12:*_ </code></p>
+
+<p>
+
+Insérez une ligne vierge en appuyant sur ENTRÉE et terminez en appuyant sur CTRL+C sur la ligne suivante. Tapez <b>1l</b> pour voir les lignes correctement renumérotées&nbsp;: </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre potentiel. <br> 7: <br> 8: Je pense que vous collaborerez avec plaisir avec <br> 9: Mme Lang au nouveau projet. N'hésitez <br> 10: pas à me contacter<br> 11: si je peux vous aider. <br> 12: <br> 13:*Bien à vous, <br> 14: <br> 15: S.L. Martin, président </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,451 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prndrvr.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prndrvr.vbs</h1>
+
+
+
+<p>Ajoute, supprimer et répertorie les pilotes d'imprimante. Si vous utilisez la commande <b>prndrvr.vbs</b> sans paramètre, elle affiche l'aide pour la commande <b>prndrvr.vbs</b>.
+
+</p>
+
+
+
+<p><a class="deplier" href="#">Pour installer un pilote d'imprimante</a></p>
+
+<div class="expand">
+
+	
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prndrvr.vbs</b> <b>-a</b> <wbr> [<b>-m</b> <i>NomLecteur</i>] [<b>-v</b> {<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}]<wbr> [<b>-e</b> <i>Environnement</i>] [<b>-s</b> <i>OrdinateurDistant</i>] <wbr>[<b>-h</b> <i>Chemin</i>] [<b>-i</b> <i>NomFichier</i><b>.inf</b>]<wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-a</b></dt>
+
+<dd>Requis. Ce paramètre spécifie que vous voulez installer un pilote.</dd>
+
+<dt><b>-m</b> <i>NomLecteur</i></dt>
+
+<dd>Spécifie le nom du pilote que vous voulez installer. Les pilotes sont souvent nommés en fonction du modèle d'imprimante qu'ils prennent en charge. Consultez la documentation relative à l'imprimante pour obtenir plus d'informations.</dd>
+
+<dt><b>-v</b> {<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}</dt>
+
+<dd>Spécifie la version du pilote que vous voulez installer. Reportez-vous à la description du paramètre <b>-e</b> <i>Environnement</i> pour plus d'informations sur les versions disponibles pour chaque environnement. Si vous ne spécifiez aucune version, la version du pilote appropriée pour la version de Windows utilisée sur l'ordinateur sur lequel vous installez le périphérique est installée.
+
+<ul><li>La version <b>0</b> prend en charge Windows&nbsp;95, Windows&nbsp;98 et Windows&nbsp;Millennium&nbsp;Edition.</li>
+
+<li>La version <b>1</b> prend en charge Windows&nbsp;NT 3.51.</li>
+
+<li>La version <b>2</b> prend en charge Windows&nbsp;NT 4.0.</li>
+
+<li>La version <b>3</b> prend en charge Windows&nbsp;XP et Windows&nbsp;2000.</li></ul></dd>
+
+<dt><b>-e</b> <i>Environnement</i></dt>
+
+<dd>Spécifie l'environnement pour le pilote que vous voulez installer. Si vous ne spécifiez aucun environnement, l'environnement de l'ordinateur sur lequel vous installez le pilote est utilisé. Le tableau suivant répertorie les environnements de pilote disponibles et les versions correspondantes pour chacun.</dd>
+
+<table>
+
+<tr>
+
+<th>Environnement</th>
+
+<th>Versions disponibles</th>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT x86&quot;</b></td>
+
+<td>1, 2 et 3</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT Alpha_AXP&quot;</b></td>
+
+<td>1 et 2</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows IA64&quot;</b></td>
+
+<td>3</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT R4000&quot;</b></td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT PowerPC&quot;</b></td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows 4.0&quot;</b></td>
+
+<td>0</td>
+
+</tr>
+
+</table><dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie l'ordinateur distant sur lequel vous voulez installer le pilote. Si vous ne spécifiez aucun ordinateur, le pilote est installé sur l'ordinateur local.</dd>
+
+<dt><b>-h</b> <i>Chemin</i></dt>
+
+<dd>Spécifie le chemin d'accès du fichier du pilote. Si vous ne spécifiez aucun chemin, le chemin d'accès à l'emplacement à partir duquel Windows a été installé est utilisé. </dd>
+
+<dt><b>-i</b> <i>NomFichier</i><b>.inf</b></dt>
+
+<dd>Spécifie la version du pilote que vous voulez installer. Si vous ne spécifiez aucun nom de fichier, le fichier ntprint.inf est utilisé.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion, en utilisant les services&nbsp;WMI (Windows Management Instrumentation), sur l'ordinateur sur lequel vous voulez installer le pilote. Tous les membres du groupe Administrateurs pour cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez être connecté à un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour ajouter la version&nbsp;3 du pilote d'imprimante nommé «&nbsp;Pilote d'imprimante couleur 1&nbsp;» à l'ordinateur local, qui offre un environnement Windows&nbsp;NT&nbsp;x86, tapez&nbsp;:</p>
+
+<p><b>cscript prndrvr.vbs -a -m &quot;Pilote d'imprimante couleur 1&quot; -v 3 -e &quot;Windows&nbsp;NT x86&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour supprimer un pilote d'imprimante</a></p>
+
+<div class="expand">
+
+
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prndrvr.vbs</b> <b>-d</b> <wbr>[<b>-s</b> <i>OrdinateurDistant</i>] <wbr> <b>-m</b> <i>NomLecteur</i> <b>-v</b> {<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}<wbr> <b>-e</b> <i>Environnement</i></nobr></p> <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>]
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-d</b></dt>
+
+<dd>Requis. Ce paramètre spécifie que vous voulez supprimer un pilote.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie l'ordinateur distant à partir duquel vous voulez supprimer le pilote. Si vous ne spécifiez aucun ordinateur, le pilote est supprimé de l'ordinateur local.</dd>
+
+<dt><b>-m</b> <i>NomLecteur</i></dt>
+
+<dd>Requis. Spécifie le nom du pilote que vous voulez installer. Les pilotes sont souvent nommés en fonction du modèle d'imprimante qu'ils prennent en charge. Consultez la documentation relative à l'imprimante pour obtenir plus d'informations.</dd>
+
+<dt><b>-v</b> {<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}</dt>
+
+<dd>Requis. Indique la version du pilote à supprimer. Reportez-vous à la description du paramètre <b>-e</b> <i>Environnement</i>  pour plus d'informations sur les versions disponibles pour chaque environnement.
+
+<ul><li>La version <b>0</b> prend en charge Windows&nbsp;95, Windows&nbsp;98 et Windows&nbsp;Millennium&nbsp;Edition.</li>
+
+<li>La version <b>1</b> prend en charge Windows&nbsp;NT 3.51.</li>
+
+<li>La version <b>2</b> prend en charge Windows&nbsp;NT 4.0.</li>
+
+<li>La version <b>3</b> prend en charge Windows&nbsp;XP et Windows&nbsp;2000.</li></ul></dd>
+
+<dt><b>-e</b> <i>Environnement</i></dt>
+
+<dd>Requis. Spécifie l'environnement du pilote que vous voulez supprimer. Le tableau suivant répertorie les environnements de pilote disponibles et les versions correspondantes pour chacun d'entre eux.
+
+<table>
+
+<tr>
+
+<th>Environnement</th>
+
+<th>Versions disponibles</th>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT x86&quot;</b></td>
+
+<td>1, 2 et 3</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT Alpha_AXP&quot;</b></td>
+
+<td>1 et 2</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows IA64&quot;</b></td>
+
+<td>3</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT R4000&quot;</b></td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows&nbsp;NT PowerPC&quot;</b></td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;Windows 4.0&quot;</b></td>
+
+<td>0</td>
+
+</tr>
+
+</table></dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur sur lequel vous voulez supprimer le pilote, en utilisant les services&nbsp;WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs sur cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez être connecté à un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Lorsque vous supprimez un pilote, vous devez inclure les paramètres d'environnement et de version.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour répertorier les pilotes d'imprimante sur un ordinateur</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prndrvr.vbs</b> <b>-l</b><wbr> [<b>-s</b> <i>OrdinateurDistant</i>] <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>]  </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-l</b></dt>
+
+<dd>Requis. Spécifie que vous voulez répertorier tous les pilotes sur un ordianteur.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie l'ordinateur distant pour lequel vous voulez répertorier les pilotes. Si vous ne spécifiez aucun ordinateur, les pilotes sur l'ordinateur local sont répertoriés.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur pour lequel vous voulez répertorier les pilotes, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs sur cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez être connecté à un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour supprimer tous les pilotes d'imprimante non utilisés d'un ordinateur</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prndrvr.vbs</b> <b>-x</b><wbr> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-x</b></dt>
+
+<dd>Requis. Spécifie que vous voulez supprimer tous les pilotes inutilisés d'un ordinateur.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie l'ordinateur distant pour lequel vous voulez supprimer les pilotes. Si vous ne spécifiez pas d'ordinateur, les pilotes sont supprimés de l'ordinateur local.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur pour lequel vous voulez supprimer les pilotes, en utilisant les services&nbsp;WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs sur cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez être connecté à un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prncnfg.htm">Prncnfg.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prnmngr.htm">Prnmngr.vbs</a></li><li><a href="prnport.htm">Prnport.vbs</a></li><li><a href="prnqctl.htm">Prnqctl.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../wmic/wmi_overview.htm">Vue d&#x27;ensemble de WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 

@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Utilisation des pages Web des services de certificats Windows&nbsp;2000</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="a_sag_CSW_usingpages">Utilisation des pages Web des services de certificats Windows&nbsp;2000</a></h1>
+
+<p>
+Par défaut, chaque <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorité de certification</a> hébergée sur un serveur exécutant Windows&nbsp;2000 a des pages Web auxquelles les utilisateurs et les administrateurs peuvent accéder. Ces pages permettent d'effectuer diverses tâches liées à la demande de certificat. Ces pages sont situées à l'adresse <nobr>http://<i>nom_serveur</i><wbr>/certsrv</nobr>, où <i>nom_serveur</i> est le nom du serveur Windows&nbsp;2000 hébergeant l'autorité de certification. La partie <b>certsrv</b> de l'URL doit toujours être en lettres minuscules&nbsp;; sinon, les utilisateurs risquent de rencontrer des difficultés pour vérifier et récupérer les certificats en attente. Les utilisateurs peuvent accéder à ces pages Web à l'aide de Microsoft Internet Explorer version&nbsp;4.0 et ultérieure ou à l'aide de Netscape Navigator&nbsp;version&nbsp;3.01 et ultérieure.</p>
+<p>
+Les pages Web sont le <i>seul</i> moyen dont dispose les utilisateurs pour demander des <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificats</a> auprès d'autorités de certification autonomes. Elles sont facultatives lorsque vous demandez des certificats auprès d'autorités de certification d'entreprise. Pour plus d'informations sur les autorités de certification, consultez <a id="specLoc" href="sag_cmcertscas.htm">Certificats et autorités de certification</a>.
+</p>
+<p>
+Si les droits d'accès appropriés vous ont été accordés, vous pouvez effectuer les tâches suivantes à partir de ces pages Web&nbsp;:</p>
+<ul>
+<li>Demander un certificat de base. Pour plus d'informations, consultez <a id="specLoc" href="sag_cswprocs_reqcert.htm">Pour soumettre la demande de certificat d'un utilisateur via le Web</a>.</li>
+
+<li>Demander un certificat avec des options avancées. Pour plus d'informations, consultez <a id="specLoc" href="sag_cswprocs_reqadv.htm">Pour soumettre une demande de certificat avancée via le Web</a>.
+<p>Vous pouvez ainsi avoir un meilleur contrôle de la demande de certificat. Parmi les options à sélectionner par l'utilisateur qui sont disponibles dans une demande de certificat avancée, on peut citer&nbsp;:</p>
+<ul>
+<li>
+Les options de <b><a class="glossaire" role="button" tabindex="0" title="Code qui exécute les services d&#x27;authentification, de codage et de cryptage auxquels les applications Windows accèdent par l&#x27;intermédiaire de CryptoAPI. Un fournisseur de services cryptographiques est chargé de créer les clés, de les détruire et de les utiliser pour diverses opérations cryptographiques. Chaque fournisseur de service cryptographique fournit une mise en oeuvre différente de CryptoAPI. Certains proposent des algorithmes cryptographiques plus puissants tandis que d&#x27;autres contiennent des composants matériels, notamment des cartes à puce.">Cryptographic service provider (CSP)</a>.</b> Nom du fournisseur de services cryptographiques, taille de clé (512, 1024, etc.), <a class="glossaire" role="button" tabindex="0" title="Algorithme utilisé pour obtenir une valeur de hachage de certains éléments de données, notamment une clé de session ou de message. Un bon algorithme de hachage possède une qualité qui fait que toute modification des données d&#x27;entrée peut entraîner la modification de chaque bit de la valeur de hachage résultante. Pour cette raison, les hachages sont utiles dans la détection des modifications apportées à un grand objet de données, notamment un message. En outre, un bon algorithme de hachage rend impossible la construction, par calculs, de deux entrées indépendantes qui possèdent le même hachage. Les algorithmes de hachage habituels sont MD2, MD4, MD5, et SHA-1. L&#x27;algorithme de hachage est aussi appelé fonction de hachage.">algorithme de hachage</a> (SHA/RSA, SHA/DSA, MD2, MD5) et spécification de clé (échange ou signature).
+</li>
+<li>
+<b>Options de génération de clé.</b> Créer un nouveau jeu de clés ou utiliser un jeu de clés existant, marquer les clés comme étant exportables, activer la protection renforcée des clés et utiliser le magasin de l'ordinateur local pour générer la clé.
+</li>
+<li>
+<b>Options supplémentaires.</b> Enregistrer la demande dans un fichier PKCS&nbsp;#10 ou ajouter au certificat tout attribut spécifique de votre choix.
+</li></ul>
+
+<p>Les clients Netscape ne peuvent pas utiliser les pages Web des options avancées.</p>
+
+</li>
+<li><a id="specLoc" href="sag_cswprocs_pending.htm">Vérifier une demande de certificat en attente</a>
+<p>Si vous avez soumis une demande de certificat à une autorité de certification autonome, vous devrez vérifier l'état de la demande en attente afin de voir si l'autorité de certification a émis le certificat. Si le certificat a été émis, vous pouvez l'installer.
+</p>
+</li>
+<li>Récupérer le certificat de l'autorité de certification à placer dans votre magasin de certificats d'autorité racine approuvés. Pour plus d'informations, consultez <a id="specLoc" href="sag_cswprocs_reqcacert.htm">Pour récupérer le certificat d'une autorité de certification</a>.</li>
+<li>Récupérer la liste actuelle de révocation des certificats. Pour plus d'informations, consultez <a id="specLoc" href="sag_cswprocs_reqcrl.htm">Pour récupérer une liste de révocation de certificats</a>.</li>
+<li>Soumettre une demande de certificat à l&rsquo;aide d&rsquo;un fichier PKCS&nbsp;#10 ou PKCS&nbsp;#7. Pour plus d'informations, consultez <a id="specLoc" href="sag_cswprocs_reqfile.htm">Pour demander un certificat à l'aide d'un fichier PKCS&nbsp;#10 ou PKCS&nbsp;#7</a>.</li>
+
+
+<li>(Pour les administrateurs uniquement) Demander un certificat de carte à puce au nom d'un autre utilisateur. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour configurer une carte à puce pour l'ouverture de sessions utilisateur</a>.</li>
+</ul>
+
+</body>
+</html>
+
+
+
+
+ 

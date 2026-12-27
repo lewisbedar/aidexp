@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>V&eacute;rifier si des enregistrements de ressource A figurent dans DNS</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour v&eacute;rifier si des enregistrements de ressource A figurent dans DNS</p>
+
+        <ol>
+
+        <li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+        <li>Type&nbsp;:</li>
+
+        <p><b>nslookup</b> <i>adresse_IP_serveur_racine</i></p>
+
+        <li>Type&nbsp;:</li>
+
+        <p><b>nslookup</b></p>
+
+        
+
+        <li>&Agrave; l'invite suivante, tapez&nbsp;:
+
+        
+
+        <p><b>set q=A</b></p></li>
+
+        <li>&Agrave; l'invite suivante, tapez&nbsp;:
+
+        <p><i>nom_domaine_Active_Directory</i></p></li>
+
+     <li>Examinez les enregistrements de ressource renvoy&eacute;s pour y rechercher le <a class="glossaire" role="button" tabindex="0" title="Nom de domaine DNS qui a été déclaré sans ambiguïté afin d&#x27;indiquer une certitude absolue quant à son emplacement dans l&#x27;arborescence de l&#x27;espace de nom de domaine. Les noms de domaines complets diffèrent des noms relatifs dans la mesure où ils comprennent généralement un point (.) - par exemple, &lt;i&gt;host.example.microsoft.com.&lt;/i&gt; - pour qualifier leur position par rapport à la racine de l&#x27;espace de noms.">nom de domaine complet (FQDN - fully qualified domain name)</a> du contr&ocirc;leur de domaine.</li>
+
+
+
+<p>Si ces enregistrements n'existent pas, effectuez l'une des actions suivantes&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Si la zone <a class="glossaire" role="button" tabindex="0" title="Pour DNS, décrit un serveur DNS hôte d&#x27;une zone ou une zone contenant un nom ou un enregistrement. Lorsqu&#x27;un serveur DNS est configuré pour héberger une zone, celui-ci est appelé serveur faisant autorité pour les noms qui existent ou pourraient exister dans cette zone. Un serveur DNS est autorisé à répondre d&#x27;une manière faisant autorité aux requêtes de noms de domaines pour lesquels il fait autorité. On dit qu&#x27;une zone fait autorité sur un nom si ce nom existe ou pourrait exister dans une zone, et fait autorité sur un enregistrement si le nom du propriétaire de l&#x27;enregistrement existe ou pourrait exister dans une zone.">D'autorit&eacute;</a> pour le nom DNS (Domain Name System) du contr&ocirc;leur de domaine est configur&eacute;e de fa&ccedil;on &agrave; autoriser la <a class="glossaire" role="button" tabindex="0" title="Spécification mise à jour de la norme DNS qui permet aux hôtes qui stockent les informations de noms dans DNS d&#x27;inscrire et de mettre à jour dynamiquement leurs enregistrements dans les zones gérées par les serveurs DNS qui peuvent accepter et traiter les messages de mise à jour dynamique.">mise &agrave; jour dynamique</a>, utilisez la commande <b>ipconfig/registerdns</b> pour renouveler l'enregistrement aupr&egrave;s de DNS. Cette proc&eacute;dure doit &ecirc;tre effectu&eacute;e &agrave; partir de la ligne de commande, sur le contr&ocirc;leur de domaine qui n'a pas proc&eacute;d&eacute; &agrave; l'enregistrement de son <a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé pour mapper un nom de domaine DNS vers une adresse IP hôte sur le réseau.">enregistrement de ressource A (adresse)</a>.</li>
+
+<li>Si la zone faisant autorit&eacute; pour le nom DNS du contr&ocirc;leur de domaine n'est pas configur&eacute;e de sorte &agrave; autoriser les mises &agrave; jour dynamique, utilisez, sur un serveur DNS, la console DNS dans <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">Console de gestion Microsoft (MMC)</a> pour administrer ce serveur DNS et ajouter les enregistrements de ressource A requis ou activer la mise &agrave; jour dynamique. </li>
+
+    </ul>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="command">XOX</span></noloc>
+
+</li>
+
+<li>Pour plus d'informations sur l'utilitaire de ligne de commande <a class="glossaire" role="button" tabindex="0" title="Outil de ligne de commande utilisé pour établir un diagnostic de l&#x27;infrastructure DNS (Domain Name System).">nslookup</a>, cliquez sur <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+
+
+<p><a id="relTopics" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>

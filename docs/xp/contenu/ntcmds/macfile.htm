@@ -1,0 +1,642 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Macfile</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Macfile</h1>
+
+
+
+<p>
+
+Utilisez les commandes <b>macfile</b> à l'invite de commandes pour gérer le serveur de fichiers pour les serveurs, volumes, répertoires et fichiers Macintosh. Vous pouvez automatiser les tâches d'administration en insérant une série de commandes dans des fichiers de commandes que vous lancez manuellement ou à des moments prédéterminés.</p>
+
+ 
+
+
+
+<p><a class="deplier" href="#">Pour modifier les répertoires situés dans des volumes accessibles aux Macintosh.</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>macfile directory</b> <wbr>[<b>/server:</b><i>\\NomOrdinateur</i>] <wbr><b>/path:</b><i>Répertoire</i> [<b>/owner:</b><i>NomPropriétaire</i>] <wbr>[<b>/group:</b><i>NomGroupe</i>] <wbr>[<b>/permissions:</b><i>Autorisations</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/server:</b>\\<i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie le serveur sur lequel se trouve le répertoire à modifier. Si ce paramètre est omis, l'opération est exécutée sur l'ordinateur local.</dd>
+
+
+
+	<dt><b>/path:</b><i>Répertoire</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le chemin d&rsquo;accès du répertoire à modifier. Ce répertoire doit exister. <b>Macfile directory</b> ne crée pas de répertoires.</dd>
+
+	
+
+	<dt><b>/owner:</b><i>NomPropriétaire</i></dt>
+
+
+
+	<dd>Change le propriétaire du répertoire. Si ce paramètre est omis, le propriétaire reste inchangé.</dd>
+
+
+
+	<dt><b>/group:</b><i>NomGroupe</i></dt>
+
+
+
+	<dd>Spécifie ou modifie le groupe principal Macintosh associé au répertoire. Si ce paramètre est omis, le groupe principal reste inchangé.</dd>
+
+	
+
+	<dt><b>/permissions:</b><i>Autorisations</i></dt>
+
+
+
+	<dd>Définit des autorisations sur le répertoire pour le propriétaire, le groupe principal et tout le monde. Les autorisations sont définies par un nombre de onze chiffres. La valeur 1 octroie une autorisation et 0 révoque une autorisation (par exemple, 11111011000). La position du chiffre détermine l'autorisation définie, comme indiqué dans le tableau suivant. Si ce paramètre est omis, les autorisations restent inchangées.
+
+<table width="100%">
+
+<tr>
+
+<th><b>Position</b></th>
+
+<th><b>Autorisation définie</b></th>
+
+</tr>
+
+<tr>
+
+<td>Première</td>
+
+<td>OwnerSeeFiles (affichage des fichiers par le propriétaire)</td>
+
+</tr>
+
+<tr>
+
+<td>Deuxième</td>
+
+<td>OwnerSeeFolders (affichage des dossiers par le propriétaire)</td>
+
+</tr>
+
+<tr>
+
+<td>Troisième</td>
+
+<td>OwnerMakeChanges (modifications par le propriétaire)</td>
+
+</tr>
+
+<tr>
+
+<td>Quatrième</td>
+
+<td>GroupSeeFiles (affichage des fichiers par le groupe)</td>
+
+</tr>
+
+<tr>
+
+<td>Cinquième</td>
+
+<td>GroupSeeFolders (affichage des dossiers par le groupe)</td>
+
+</tr>
+
+<tr>
+
+<td>Sixième</td>
+
+<td>GroupMakeChanges (modifications par le groupe)</td>
+
+</tr>
+
+<tr>
+
+<td>Septième</td>
+
+<td>WorldSeeFiles (affichage des fichiers par tout le monde)</td>
+
+</tr>
+
+<tr>
+
+<td>Huitième</td>
+
+<td>WorldSeeFolders (affichage des dossiers par tout le monde)</td>
+
+</tr>
+
+<tr>
+
+<td>Neuvième</td>
+
+<td>WorldMakeChanges (modifications par tout le monde)</td>
+
+</tr>
+
+<tr>
+
+<td>Dixième</td>
+
+<td>Le répertoire ne peut pas être renommé, déplacé ou supprimé.</td>
+
+</tr>
+
+<tr>
+
+<td>Onzième</td>
+
+<td>Les modifications s'appliquent au répertoire en cours et à tous ses sous-répertoires.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Si les informations que vous fournissez contiennent des espaces ou des caractères spéciaux, entourez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom de l'ordinateur</i><b>&quot;</b>).</li>
+
+    <li>
+
+    Utilisez la commande <b>macfile</b> <b> directory</b> pour rendre un répertoire existant dans un volume accessible aux Macintosh disponible aux utilisateurs Macintosh. La commande <b>macfile</b> <b>directory</b> ne crée pas de répertoires. Utilisez le Gestionnaire de fichiers, l'invite de commandes ou la commande <b>macintosh new folder</b> pour créer un répertoire dans un volume accessible aux Macintosh avant d'utiliser la commande <b>macfile directory</b>.
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Cet exemple modifie les autorisations du sous-répertoire «&nbsp;ventes de mai&nbsp;» du volume «&nbsp;statistiques&nbsp;» accessible aux Macintosh situé sur le disque E du serveur local. Il octroie les autorisations SeeFiles (affichage des fichiers), SeeFolders (affichage des dossiers) et MakeChanges (modification) au propriétaire et les autorisations SeeFiles et SeeFolders à tous les autres utilisateurs, tout en empêchant que le répertoire soit renommé, déplacé ou supprimé.</p>
+
+<p><b>macfile directory /path:&quot;e:\statistiques\ventes de mai&quot; /permissions:11111011000</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour joindre les branches de ressources et de données d'un fichier Macintosh</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>macfile forkize</b> <wbr>[<b>/server:</b><i>\\NomOrdinateur</i>] <wbr>[<b>/creator:</b><i>NomCréateur</i>] <wbr>[<b>/type:</b><i>NomType</i>]  <wbr>[<b>/datafork:</b><i>CheminFichier</i>] <wbr>[<b>/resourcefork:</b><i>CheminFichier</i>] <wbr><b>/targetfile:</b><i>CheminFichier</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/server:</b>\\<i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie le serveur sur lequel les fichiers doivent être joints. Si ce paramètre est omis, l'opération est exécutée sur l'ordinateur local.</dd>
+
+
+
+	<dt><b>/creator:</b><i>NomCréateur</i></dt>
+
+
+
+	<dd>Spécifie le créateur du fichier. Le Finder Macintosh utilise l'option de ligne de commande <b>/creator</b> pour déterminer quelle application a créé le fichier.</dd>
+
+	
+
+	<dt><b>/type:</b><i>NomType</i></dt>
+
+
+
+	<dd>Spécifie le type du fichier. Le Finder Macintosh utilise l'option de ligne de commande <b>/type</b> pour déterminer le type du fichier dans l'application qui a créé ce fichier.</dd>
+
+	
+
+	<dt><b>/datafork</b>:<i>CheminFichier</i></dt>
+
+
+
+	<dd>Spécifie l'emplacement de la branche de données qui doit être jointe. Vous pouvez spécifier un chemin distant.</dd>
+
+	
+
+	<dt><b>/resourcefork</b>:<i>CheminFichier</i></dt>
+
+
+
+	<dd>Spécifie l'emplacement de la branche de ressources qui doit être jointe. Vous pouvez spécifier un chemin distant.</dd>
+
+	
+
+	<dt><b>/targetfile</b>:<i>CheminFichier</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'emplacement du fichier créé en joignant une branche de données et une branche de ressources, ou spécifie l'emplacement du fichier dont vous modifiez le type ou le créateur. Le fichier doit se trouver sur le serveur spécifié.</dd>
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Si les informations que vous fournissez contiennent des espaces ou des caractères spéciaux, entourez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom de l'ordinateur</i><b>&quot;</b>).</li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour créer le fichier Treeapp sur le volume D:\Release accessible aux Macintosh en utilisant la branche de ressources C:\Cross\Mac\Appcode et pour présenter ce nouveau fichier aux clients Macintosh en tant qu'application (les applications Macintosh utilisent le type APPL) avec MAGNOLIA comme créateur (signature), tapez :</p>
+
+<p><b>macfile forkize /resourcefork:c:\cross\mac\appcode /type:APPL /creator:MAGNOLIA /targetfile:D:\Release\Treeapp</b></p>
+
+<p>
+
+Pour modifier le créateur en Microsoft Word&nbsp;5.1 pour le fichier WORD.txt situé dans le répertoire D:\Word documents\Group files sur le serveur\\SERVERA, tapez :</p>
+
+<p><b>macfile forkize /server:\\servera /creator:MSWD /type:TEXT /targetfile:&quot;d:\Word documents\Group files\Word.txt&quot;</b></p>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour modifier le message d'ouverture de session et limiter les sessions</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>macfile server </b><wbr>[<b>/server:</b><i>\\NomOrdinateur</i>] <wbr>[<b>/maxsessions:</b>{<i>Nombre </i>|<i> </i><b>unlimited</b>}] <wbr>[<b>/loginmessage:</b><i>Message</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/server:</b>\\<i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie le serveur sur lequel des paramètres doivent être modifiés. Si ce paramètre est omis, l'opération est exécutée sur l'ordinateur local.</dd>
+
+
+
+	<dt><b>/maxsessions:</b>{<i>Nombre </i>| <b>unlimited</b>}</dt>
+
+
+
+	<dd>Spécifie le nombre maximum d'utilisateurs qui peuvent simultanément utiliser les serveurs de fichiers et d'impression Macintosh. Si ce paramètre est omis, la valeur de <b>maxsessions</b> pour le serveur reste inchangée.</dd>
+
+
+
+	<dt><b>/loginmessage:</b><i>Message</i></dt>
+
+
+
+	<dd>Modifie le message qui s'affichera lorsque les utilisateurs de Macintosh ouvriront une session sur le serveur de fichiers du serveur Macintosh. Le message d'ouverture de session est limité à 199 caractères. Si ce paramètre est omis, le message <b>loginmessage</b> reste inchangé pour le serveur. Pour supprimer un message d'ouverture de session existant, spécifiez le paramètre <b>/loginmessage</b>, mais laissez vide la variable <i>Message</i>.</dd>
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Si les informations que vous fournissez contiennent des espaces ou des caractères spéciaux, entourez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom de l'ordinateur</i><b>&quot;</b>).</li>
+
+   </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour fixer à cinq le nombre de sessions Serveur de fichiers et Serveur d'impression pour Macintosh qui sont autorisées sur le serveur local et pour ajouter le message d'ouverture de session «&nbsp;Déconnectez-vous des Serveurs pour Macintosh lorsque vous avez terminé.&nbsp;», tapez :</p>
+
+<p><b>macfile server /maxsessions:5 /loginmessage:&quot;Déconnectez-vous des Serveurs pour Macintosh lorsque vous avez terminé.&quot;</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour ajouter, modifier ou supprimer des volumes accessibles aux Macintosh</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>macfile volume</b> {<b>/add</b> | <b>/set</b>} <wbr>[<b>/server:</b><i>\\NomOrdinateur</i>] <wbr><b>/name:</b><i>NomVolume</i> <b>/path:</b><i>Répertoire</i> <wbr>[<b>/readonly:</b>{<b>true </b>| <b>false</b>}] <wbr>[<b>/guestsallowed:</b>{<b>true </b>| <b>false</b>}] <wbr>[<b>/password:</b><i>MotDePasse</i>] <wbr>[<b>/maxusers:</b>{<i>Nombre</i>| <b>unlimited</b>}]</nobr></p>
+
+
+
+
+
+<p><nobr><b>macfile volume</b> <b>/remove</b> <wbr>[<b>/server:</b><i>\\NomOrdinateur</i>] <wbr><b>/name:</b><i>NomVolume</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>{<b>/add</b> | <b>/set</b>} </dt>
+
+
+
+	<dd>Obligatoire lorsque vous ajoutez ou modifiez un volume accessible aux Macintosh. Ajoute ou modifie le volume spécifié.</dd>
+
+
+
+	
+
+	<dt><b>/server:</b>\\<i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie le serveur sur lequel un volume doit être ajouté, modifié ou supprimé. Si ce paramètre est omis, l'opération est exécutée sur l'ordinateur local.</dd>
+
+
+
+	<dt><b>/name:</b><i>NomVolume</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom du volume à ajouter, modifier ou supprimer. </dd>
+
+	
+
+	<dt><b>/path:</b><i>Répertoire</i></dt>
+
+
+
+	<dd>Obligatoire et valide uniquement lors de l'ajout d'un volume. Spécifie le chemin d'accès au répertoire racine du volume à ajouter. </dd>
+
+
+
+	<dt><b>/readonly:</b>{<b>true </b> | <b>false</b>}</dt>
+
+
+
+	<dd>Spécifie si les utilisateurs peuvent modifier des fichiers dans le volume. Tapez <b>true</b> pour spécifier que les utilisateurs ne peuvent pas modifier de fichiers dans le volume. Tapez <b>false</b> pour spécifier que les utilisateurs peuvent modifier des fichiers dans le volume. Si ce paramètre est omis lors de l'ajout d'un volume, la modification de fichiers est autorisée. Si ce paramètre est omis lors de la modification d'un volume, le paramètre readonly pour le volume reste inchangé.</dd>
+
+	
+
+	<dt><b>/guestsallowed:</b>{<b>true</b> | <b>false</b>}</dt>
+
+
+
+	<dd>Spécifie si les utilisateurs qui ouvrent une session en tant qu'invités peuvent utiliser le volume. Tapez <b>true</b> pour spécifier que les invités peuvent utiliser le volume. Tapez <b>false</b> pour spécifier que les invités ne peuvent pas utiliser le volume. Si ce paramètre est omis lors de l'ajout d'un volume, les invités peuvent utiliser le volume. Si ce paramètre est omis lors de la modification d'un volume, le paramètre <b>guestsallowed</b> du volume reste inchangé.</dd>
+
+
+
+	<dt><b>/password:</b><i>MotDePasse</i></dt>
+
+
+
+	<dd>Spécifie un mot de passe à fournir obligatoirement pour accéder au volume. Si ce paramètre est omis lors de l'ajout d'un volume, aucun mot de passe n'est créé. Si ce paramètre est omis lors de la modification d'un volume, le mot de passe reste inchangé.</dd>
+
+	
+
+	<dt><b>/maxusers:</b>{<i>Nombre </i>| <b>unlimited</b>}</dt>
+
+
+
+	<dd>Spécifie le nombre maximal d'utilisateurs qui peuvent utiliser simultanément les fichiers du volume. Si ce paramètre est omis lors de l'ajout d'un volume, un nombre illimité d'utilisateurs peut utiliser le volume. Si ce paramètre est omis lors de la modification d'un volume, la valeur <b>maxusers</b> reste inchangée.</dd>
+
+
+
+	<dt><b>/remove</b></dt>
+
+
+
+	<dd>Obligatoire lorsque vous supprimez un volume accessible aux Macintosh. Supprime le volume spécifié.</dd>
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Si les informations que vous fournissez contiennent des espaces ou des caractères spéciaux, entourez le texte de guillemets (par exemple, <b>&quot;</b><i>Nom de l'ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour créer un volume nommé Statistiques ventes US sur le serveur local en utilisant le répertoire Stats de l'unité E et pour spécifier que ce volume n'est pas accessible aux invités, tapez&nbsp;:</p>
+
+<p><b>macfile volume /add /name:&quot;Statistiques ventes US&quot; /guestsallowed:false /path:e:\Stats</b></p>
+
+<p>
+
+Pour modifier le volume créé ci-dessus afin qu'il soit en lecture seule et exige le mot de passe «&nbsp;saturn&nbsp;» et pour limiter à cinq le nombre maximal d'utilisateurs, tapez :</p>
+
+<p><b>macfile volume /set /name:&quot;Statistiques ventes US&quot; /readonly:true /password:saturn /maxusers:5</b></p>
+
+<p>
+
+Pour ajouter un volume nommé Conception paysage sur le serveur \\Magnolia en utilisant le répertoire Arbres de l'unité E et pour spécifier que ce volume est accessible aux invités, tapez&nbsp;:</p>
+
+<p><b>macfile volume /add /server:\\Magnolia /name:&quot;Conception paysage&quot; /path:e:\Arbres</b></p>
+
+<p>
+
+Pour supprimer le volume Rapports des ventes&nbsp;sur le serveur local, tapez :</p>
+
+<p><b>macfile volume /remove /name:&quot;Rapports des ventes&quot;</b></p>
+
+
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

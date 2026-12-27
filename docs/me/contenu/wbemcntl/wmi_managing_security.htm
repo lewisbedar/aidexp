@@ -1,0 +1,17 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+<title>Gestion de la s&eacute;curit&eacute; WMI</title>
+
+ <link rel="stylesheet" media="screen" type="text/css" href="coua.css"> <link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+</head>
+<body>
+<h1><a name="wmi_managing_security">Gestion de la s&eacute;curit&eacute; WMI</a></h1>
+<p>L'Infrastructure de gestion Windows (WMI, <i>Windows Management Instrumentation</i>) g&egrave;re un type de s&eacute;curit&eacute; restreinte dans laquelle chaque utilisateur est valid&eacute; avant d'&ecirc;tre autoris&eacute; &agrave; se connecter au service WMI sur l'ordinateur local ou un ordinateur distant. Cette s&eacute;curit&eacute; constitue une couche suppl&eacute;mentaire plac&eacute;e par-dessus la s&eacute;curit&eacute; existante du syst&egrave;me d'exploitation. Le composant WMI ne prend la priorit&eacute; sur aucun des param&egrave;tres de s&eacute;curit&eacute; fournis par le syst&egrave;me d'exploitation et n'interf&egrave;re pas sur leur fonctionnement.</p>
+<p>Par d&eacute;faut, tous les membres du groupe Administrateurs poss&egrave;dent le contr&ocirc;le total des services WMI sur l'ordinateur g&eacute;r&eacute;. Les autres utilisateurs ne re&ccedil;oivent les autorisations de lecture/&eacute;criture/ex&eacute;cution que sur leur ordinateur local.</p>
+<p>Vous pouvez modifier les autorisations soit en ajoutant un utilisateur au groupe Administrateurs de l'ordinateur g&eacute;r&eacute;, soit en autorisant des utilisateurs ou des groupes dans le service WMI et en d&eacute;finissant leur niveau d'autorisation. L'acc&egrave;s d&eacute;pend des espaces de noms WMI.</p>
+<p>Sur les ordinateurs ex&eacute;cutant Windows&nbsp;95 ou Windows&nbsp;98, tous les utilisateurs poss&egrave;dent le contr&ocirc;le total au niveau local. Il est cependant possible d'&eacute;tablir des autorisations pour les utilisateurs charg&eacute;s de la gestion &agrave; distance d'un ordinateur Windows&nbsp;95 ou Windows&nbsp;98.</p>
+<p>Le contr&ocirc;le de s&eacute;curit&eacute; n'a lieu que lorsque l'utilisateur se connecte au service de gestion Windows. Les modifications apport&eacute;es aux autorisations d'un utilisateur alors qu'il est connect&eacute; ne deviennent donc effectives que lorsqu'il d&eacute;marre de nouveau le service WMI. Si, par exemple, l'autorisation d'acc&egrave;s de l'utilisateur est r&eacute;voqu&eacute;e, cette modification n'entrera en vigueur que lorsque l'utilisateur aura quitt&eacute; le service WMI et tentera de se reconnecter &agrave; ce service.</p>
+</body>
+</html>

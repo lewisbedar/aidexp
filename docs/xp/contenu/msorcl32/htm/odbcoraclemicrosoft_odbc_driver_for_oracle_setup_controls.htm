@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body>
+
+
+
+<h1><a name="odbcoraclemicrosoft_odbc_driver_for_oracle_setup_controls"></a>Boîte de dialogue Programme d'installation de Microsoft ODBC pour Oracle</h1>
+
+<p>La boîte de dialogue <b>Programme d'installation de Microsoft ODBC pour Oracle</b> contient les commandes suivantes&nbsp;:</p>
+
+<table border="1" cellpadding="5" frame="below" rules="rows">
+
+<tr valign="top">
+<td width="26%"><b>Nom de la source de données</b></td>
+<td width="74%">Le nom ou l'identificateur utilisé par les applications pour appeler ou utiliser cette source de données. Les utilisateurs peuvent utiliser n'importe quelle méthode descriptive pour nommer une source de données. Ce champ est vide par défaut, mais nécessaire.</td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Description</b></td>
+<td width="74%">Contient les éventuels identificateurs descriptifs&nbsp;; vide par défaut.</td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Nom d'utilisateur</b></td>
+<td width="74%">Le nom d'utilisateur de la source de données. </td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Serveur</b></td>
+<td width="74%">L'alias de base de données créé dans SQL*Net Easy Configuration ou une chaîne de connexion. (Pour plus d'informations sur la construction des chaînes, voir <a href="odbcoracleconnection_string_attributes.htm">Attributs de chaîne de connexion</a>. Pour une description des chaînes de connexion personnelle et distante à une base de données, consultez le fichier d'aide d'Oracle.) </td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Traduction</b></td>
+<td width="74%">Cliquez sur <b>Sélectionner </b>pour choisir un convertisseur de données chargé&nbsp;; la valeur par défaut est <b>Pas de convertisseur</b>.</td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Performance</b></td>
+<td width="74%"><b>Taille de la mémoire tampon</b> spécifie la taille, en octets, allouée pour recevoir les données extraites. Le pilote optimise l'extraction, de sorte qu'une opération d'extraction du serveur Oracle renvoie suffisamment de lignes pour remplir une mémoire tampon de la taille spécifiée. Les valeurs plus importantes tendent à augmenter les performances lors de l'extraction d'un volume important de données.
+<p>Inclure REMARKS dans les fonctions du catalogue spécifie que le pilote doit renvoyer des colonnes Remarks pour le jeu de résultats <a href="odbcoraclesqlcolumns.htm">SQLColumns</a>. Désactivez cette option pour optimiser les performances.</p>
+
+<p>Lorsqu'elle est définie sur True (1), l'option Inclure SYNONYMS dans SQLColumns spécifie que l'appel de l'API SQLColumns() renvoie des informations de colonnes pour Tables, Vues et Synonymes. Le pilote extrait les informations de colonne plus rapidement lorsque cette valeur n'est pas définie (ou lorsque la valeur est définie sur 0).</p>
+</td>
+</tr>
+
+<tr valign="top">
+<td width="26%"><b>Personnalisation</b></td>
+<td width="74%"><b>Appliquer le standard ODBC DayOfWeek</b> définit le jeu de résultats sur un format particulier de jour de la semaine. Lorsqu'elle est sélectionnée, cette option spécifie que le jeu de résultats est conforme au format ODBC de jour de la semaine (dimanche = 1&nbsp;; samedi = 7). Dans le cas contraire le jeu de résultats est conforme au format de jour de la semaine Oracle (lundi = 1&nbsp;; dimanche = 7).
+<p><b>SQLDescribeCol renvoie toujours une valeur pour la précision</b> spécifie que l'appel de <b>SQLDescribeCol</b> renvoie 130 pour la précision lorsque Oracle ne fournit pas cette information. Certains types de données numériques Oracle ne comportent pas de précision fixe, comme par exemple les colonnes numériques calculées et les colonnes de type NUMBER sans précision ou échelle. Si cette case à cocher est désactivée, le pilote renvoie 0 pour ces types de colonnes.</p>
+</td>
+</tr>
+</table><br>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Vous trouverez des informations détaillées sur la programmation de ce pilote à l'adresse msdn.microsoft.com. (Ouvrez MSDN Library Online, puis le Kit de développement de plate-forme (Platform SDK) pour trouver le Kit de développement MDAC, qui contient une section intitulée Pilotes ODBC.) Le pilote Microsoft ODBC Driver pour Oracle ne prend en charge que SQL*Net 2.3 ou ultérieur. Pour plus d'informations sur les produits Oracle, consultez votre documentation Oracle. Consultez également les rubriques <a href="odbcoraclesoftware_support_levels.htm">Niveaux de support logiciel</a> et <a href="odbcoracleproduct_support.htm">Support produit</a> de ce fichier d'aide. </p>
+
+</body>
+</html>

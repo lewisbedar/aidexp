@@ -1,0 +1,1005 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rsm</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Rsm</h1>
+
+
+
+<p>Cette commande permet de gérer les ressources du média en utilisant l'utilitaire de stockage amovible. En utilisant la commande <b>rsm</b>, vous pouvez lancer des scripts de commandes pour les applications qui ne prennent pas en charge l'API du média de stockage amovible.</p>
+
+
+
+<p><a class="deplier" href="#">Pour allouer un média à partir d'un pool de médias</a></p>
+
+<div class="expand">	
+
+    <h3>Syntaxe</h3>
+
+<p><b>rsm allocate /m</b><i>NomPoolMédias</i> <b>/o</b>{<b>errunavail</b>|<b>new</b>|<b>next</b>} {<b>/l</b>{<b>g</b>|<b>f</b>}<i>IDMédiaLogique</i> | <b>/p</b>{<b>g</b>|<b>f</b>}<i>IDPartition</i>} [<b>/ln</b><i>NomMédiaLogique</i>] [<b>/ld</b><i>DescriptionMédiaLogique</i>] [<b>/pn</b><i>NomPartition</i>] [<b>/pd</b><i>DescriptionPartition</i>] [<b>/t</b><i>DélaiAttente</i>] [<b>/b</b>]
+
+   </p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+
+
+	<dt><b>/m</b><i>NomPoolMédias</i></dt>
+
+	<dd>Les médias sont alloués à partir d'un pool de médias que vous spécifiez. Cela signifie que ce pool contiendra des médias alloués.</dd>
+
+
+
+	
+
+	<dt><b>/o</b></dt>
+
+	<dd>Permet l'utilisation de l'un des paramètres répertoriés dans le tableau suivant&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>errunavail</b></td>
+
+<td>Empêche un opérateur de demander un nouveau média si aucun média ne peut être alloué en fonction des contraintes spécifiées.</td>
+
+</tr>
+
+<tr>
+
+<td><b>new</b></td>
+
+<td>Permet d'allouer une partition qui ne peut pas être partagée avec une autre application. Cela peut permettre de réserver la seconde face d'un média à deux faces.</td>
+
+</tr>
+
+<tr>
+
+<td><b>next</b>
+
+</td>
+
+<td>Alloue la face suivante d'un média qui a été précédemment allouée à l'aide du paramètre <b>new </b>.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+		
+
+
+
+	<dt><b>/l</b>{<b>g</b>|<b>f</b>}<i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média à allouer à l'aide de l'ID de média logique. Vous pouvez utiliser le GUID (avec l'option de commande <b>lg</b>) ou le nom convivial (avec l'option <b>lf</b>). <i>IDMédiaLogique</i> indique la face suivante à allouer pour les médias à plusieurs faces. Ce paramètre est facultatif et doit être utilisé avec l'option de commande <b>/o</b> et le paramètre <b>next</b>. Une fois l'allocation du média annulée, l'ID de média logique est invalide.</dd>
+
+	
+
+
+
+<dt><b>/p</b>{<b>g</b>|<b>f</b>}<i>IDPartition</i></dt>
+
+	<dd>Spécifie la partition à allouer à l'aide de l'ID de partition. Vous pouvez utiliser le GUID (avec l'option de commande <b>pg</b>) ou le nom convivial (avec l'option <b>pf</b>). Ce paramètre est facultatif et persiste même après la désallocation du média.</dd>
+
+
+
+<dt><b>/ln</b><i>NomMédiaLogique</i></dt>
+
+	<dd>Spécifie le média à allouer en indiquant le nom du média logique.</dd>
+
+	
+
+	<dt><b>/ld</b><i>DescriptionMédiaLogique</i></dt>
+
+	<dd>Spécifie le média à allouer en indiquant la description du média logique.</dd>
+
+	
+
+	<dt><b>/pn</b><i>NomPartition</i></dt>
+
+	<dd>Spécifie la partition à allouer en indiquant le nom de la partition.</dd>
+
+
+
+	<dt><b>/pd</b><i>DescriptionPartition</i></dt>
+
+	<dd>Spécifie la partition du média à allouer en indiquant la description de la partition.</dd>
+
+
+
+	<dt><b>/t</b><i>DélaiAttente</i></dt>
+
+	<dd>Spécifie le délai d'attente de la commande, en milisecondes. La valeur par défaut est&nbsp;Infini.</dd>
+
+	
+
+<dt><b>/b</b></dt>
+
+	<dd>Permet d'afficher uniquement le GUID pour l'opération d'allocation. Ceci simplifie les scripts lorsque vous souhaitez passer la sortie d'une commande à la suivante avec un minimum d'analyse.</dd>
+
+
+
+	
+
+	<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Vous pouvez utiliser les noms des médias logiques et les noms des faces dans d'autres commandes pour spécifier le média respectivement comme paramètre du commutateur <b>/lf</b> ou <b>/pf</b>. Si les noms de média logiques (qui sont des noms conviviaux) ne sont pas utilisés avec la commande allocate, vous pouvez utiliser uniquement les GUID dans les commandes suivantes pour spécifier les médias logiques.
+
+	</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour créer un pool de médias</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm createpool /m</b><i>NomPoolMédias</i> <b>/a</b>{<b>existing</b>|<b>always</b>|<b>new</b>} [<b>/t</b>{<b>g</b>|<b>f</b>}<i>IDTypePoolMédias</i>] [<b>/d</b>] [<b>/r</b>]</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/m</b><i>NomPoolMédias</i></dt>
+
+	<dd>Spécifie le nom du pool de médias à créer.</dd>
+
+	
+
+<dt><b>/a</b></dt>
+
+	<dd>Permet l'utilisation de l'un des paramètres répertoriés dans le tableau suivant&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>existing</b></td>
+
+<td>Ouvre le pool de médias existant ou renvoie une erreur si le pool de médias spécifié n'existe pas.</td>
+
+</tr>
+
+<tr>
+
+<td><b>always</b></td>
+
+<td>Ouvre le pool de médias existant ou, s'il est introuvable, en crée un.</td>
+
+</tr>
+
+<tr>
+
+<td><b>new</b>
+
+</td>
+
+<td>Crée un nouveau pool de médias ou renvoie une erreur si le pool de média spécifié existe déjà.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	<dt><b>/tg</b><i>IDTypePoolMédias</i></dt>
+
+	<dd>Spécifie le type de média que le pool de médias doit contenir en indiquant le GUID. Le type par défaut est le type du pool de médias qui contient d'autres pools de médias.</dd>
+
+	<dt><b>/tf</b><i>IDTypePoolMédias</i></dt>
+
+	<dd>Spécifie le type de média que le pool de médias doit contenir en indiquant le nom convivial. Le type par défaut est le type du pool de médias qui contient d'autres pools de médias.</dd>
+
+
+
+	
+
+	<dt><b>/d</b></dt>
+
+	<dd>Permet au pool de médias de récupérer automatiquement le média dans le pool de médias disponible. Si le commutateur <b>/d</b> est omis, le pool de médias n'autorise pas l'extraction du média du pool de médias disponible.</dd>
+
+	<dt><b>/r</b></dt>
+
+	<dd>Permet au pool de médias de renvoyer automatiquement le média dans le pool de médias disponible. Si le commutateur <b>/r</b> est omis, le pool de médias n'autorise pas le renvoie du média dans le pool de médias disponible.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour désallouer un média</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm deallocate /l</b>{<b>g</b>|<b>f</b>]<i>IDMédiaLogique</i> | <b>/p</b>{<b>g</b>|<b>f</b>}<i>IDPartition</i></p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/lg</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à désallouer en indiquant le GUID.</dd>
+
+<dt><b>/lf</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à désallouer en indiquant le nom convivial.</dd>
+
+	
+
+	<dt><b>/pg</b><i>IDPartition</i></dt>
+
+	<dd>Spécifie la face du média logique à désallouer en indiquant le GUID.</dd>
+
+<dt><b>/pf</b><i>IDPartition</i></dt>
+
+	<dd>Spécifie la face du média logique à désallouer en indiquant le nom convivial.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+	Vous pouvez utiliser le nom de média logique ou le nom de la partition pour spécifier le média logique à désallouer uniquement si l'un de ces noms a été spécifié avec la commande <b>allocate</b> avec les commutateurs <b>/ln</b> ou <b>/pn</b> respectivement. Dans le cas contraire, vous devez spécifier soit l'ID de média logique (LMID), soit l'ID de partition (PARTID).
+
+	</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour supprimer un pool de médias</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm deletepool /m</b><i>NomPoolMédias</i></p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/m</b><i>NomPoolMédias</i></dt>
+
+	<dd>Spécifie le nom du pool de médias à supprimer.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour démonter un média d'un lecteur</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm dismount</b> {<b>/l</b>{<b>g</b>|<b>f</b>}<i>IDMédiaLogique</i> | <b>/p</b>{<b>g</b>|<b>f</b>}<i>IDPartition</i><br> <b>rsm dismount</b> [<b>/o</b>[<b>deferred</b>]]}</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/lg</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à démonter en indiquant le GUID.</dd>
+
+<dt><b>/lf</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à démonter en indiquant le nom convivial.</dd>
+
+	
+
+	<dt><b>/pg</b><i>IDPartition</i></dt>
+
+	<dd>Spécifie la face du média logique à démonter en indiquant le GUID.</dd>
+
+<dt><b>/pf</b><i>IDPartition</i></dt>
+
+	<dd>Spécifie la face du média logique à démonter en indiquant le nom convivial.</dd>
+
+	<dt><b>/o</b></dt>
+
+	<dd>Utilisée avec le paramètre facultatif <b>deferred</b>, cette option de commande permet de marquer le média comme étant démontable mais de le conserver dans le lecteur. Les commandes mount suivantes peuvent être exécutées normalement. S'il n'est pas utilisé, le média est immédiatement démonté du lecteur.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+	Le nom de média logique ou le nom de partition ne permet de spécifier le média logique à démonter que si l'un de ces noms a été spécifié avec la commande <b>allocate</b> avec les commutateurs <b>/ln</b> ou <b>/pn</b> respectivement. Dans le cas contraire, vous devez spécifier soit l'ID de média logique (LMID), soit l'ID de partition (PARTID).
+
+	</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour éjecter un média d'une bibliothèque</a></p>
+
+<div class="expand">	
+
+<p>Le média à éjecter peut être spécifié de l'une des trois façons suivantes&nbsp;:</p>
+
+<ul>
+
+    <li>
+
+   vous pouvez spécifier le média logique à éjecter en utilisant soit l'ID de média physique (PMID), soit le nom de média logique.
+
+    </li>
+
+    <li>
+
+    Vous pouvez éjecter le média d'un connecteur que vous spécifiez dans une bibliothèque en particulier.
+
+    </li>
+
+    <li>
+
+    Vous pouvez éjecter le média d'un lecteur que vous spécifiez dans une bibliothèque en particulier.
+
+    </li>
+
+</ul>
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm eject</b> {<b>/p</b>{<b>g</b>|<b>f</b>}<i>IDMédiaPhysique</i> | <b>/s</b>{<b>g</b>|<b>f</b>}<i>IDConnecteur</i> <b>/l</b>{<b>g</b>|<b>f</b>}<i>IDBibliothèque</i> | <b>/d</b>{<b>g</b>|<b>f</b>}<i>IDLecteur</i> <b>/l</b>{<b>g</b>|<b>f</b>}<i>IDBibliothèque</i> <br> <b>rsm eject</b> [<b>/o</b><i>IDOpérationÉjection</i>]<br> <b>rsm eject</b> [<b>/a</b>{<b>start</b>|<b>stop</b>|<b>queue</b>}]<br> <b>rsm eject</b> [<b>/b</b>]</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+   		<dt><b>/pg</b><i>IDMédiaPhysique</i></dt>
+
+	<dd>Spécifie le média physique à éjecter en indiquant le GUID.</dd>
+
+<dt><b>/pf</b><i>IDMédiaPhysique</i></dt>
+
+	<dd>Spécifie le média physique à éjecter en indiquant le nom convivial.</dd>
+
+
+
+		<dt><b>/sg</b><i>IDConnecteur</i></dt>
+
+	<dd>Spécifie le connecteur du média à éjecter en indiquant le GUID.</dd>
+
+<dt><b>/sf</b><i>IDConnecteur</i></dt>
+
+	<dd>Spécifie le connecteur du média à éjecter en indiquant le nom convivial.</dd>
+
+
+
+   	<dt><b>/lg</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque contenant le connecteur ou le lecteur à partir duquel éjecter le média, en indiquant le GUID.</dd>
+
+<dt><b>/lf</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque contenant le connecteur ou le lecteur à partir duquel éjecter le média, en indiquant le nom convivial.</dd>
+
+	<dt><b>/dg</b><i>IDLecteur</i></dt>
+
+	<dd>Spécifie le lecteur du média à éjecter en indiquant le GUID.</dd>
+
+<dt><b>/df</b><i>IDLecteur</i></dt>
+
+	<dd>Spécifie le lecteur du média à éjecter en indiquant le nom convivial.</dd>
+
+
+
+   	
+
+	<dt><b>/o</b><i>IDOpérationÉjection</i></dt>
+
+	<dd>Utilisé pour spécifier le GUID pour une opération d'éjection en particulier. Le paramètre <b>/o</b> facultatif peut être utilisé en association avec le paramètre <b>/a</b> et le paramètre <b>stop</b> pour mettre fin à une opération d'éjection en particulier. Il peut également être utilisé en association avec le paramètre <b>/a</b> et le paramètre <b>start</b> pour afficher le GUID de l'opération d'éjection concernée.</dd>
+
+	<dt><b>/a</b></dt>
+
+	<dd>Permet l'utilisation de l'un des paramètres répertoriés dans le tableau suivant&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>Start</b></td>
+
+<td>La valeur par défaut permet de démarrer l'opération d'éjection immédiatement. Le média est éjecté, excepté si le délai d'attente est dépassé ou si une autre commande eject est lancée avec l'option de ligne de commande <b>/a</b> et le paramètre <b>stop</b>. Les commandes eject de ce type doivent également indiquer le GUID de l'opération d'éjection à l'aide de l'option de ligne de commande <b>/o</b>. Le paramètre timeout est spécifié dans l'objet bibliothèque (pour toutes les opérations d'éjection) de la bibliothèque. Pour définir ce paramètre, vous devez utiliser l'API de stockage amovible. Il peut également être utilisé en association avec le commutateur <b>/o</b> pour afficher le GUID d'une opération d'éjection en particulier.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Stop</b></td>
+
+<td>Permet de mettre fin à l'opération d'éjection avant l'expiration du délai d'attente. Il est possible de mettre fin à l'opération d'éjection concernée en utilisant le GUID affiché lorsque le paramètre <b>start</b> est utilisé avec le commutateur <b>/a </b> et le commutateur <b>/o</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Queue</b></td>
+
+<td>Permet de mettre le média dans une file d'attente en vue d'une éjection ultérieure. Il peut être utilisé pour les bibliothèques comportant des ports d'insertion/éjection (IE) à plusieurs connecteurs.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	<dt><b>/b</b></dt>
+
+	<dd>Affiche uniquement le GUID de l'opération d'éjection pour l'exécution d'un script.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour éjecter un média à partir d'un changeur ATAPI</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm ejectatapi /n</b><i>NuméroChangeurAtapi</i></p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/n</b><i>NuméroChangeurAtapi</i></dt>
+
+	<dd>Spécifie le numéro du changeur. <i>NuméroChangeurAtapi</i> correspond au chiffre situé à la fin de la chaîne du nom de périphérique du changeur. Par exemple, \\.\CdChanger0 a 0 pour numéro de changeur ATAPI.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</p></dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+	Avant d'exécuter cette commande, vous devez interrompre manuellement le service <b>ntmssvc</b>.
+
+	</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour inventorier le média dans une bibliothèque automatisée en particulier</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm inventory /l</b>{<b>g</b>|<b>f</b>}<i>IDBibliothèque</i> <b>/a</b>{<b>full</b>|<b>fast</b>|<b>default</b>|<b>none</b>|<b>stop</b>}</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+   	<dt><b>/lf</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque à inventorier en indiquant le nom convivial.</dd>
+
+	<dt><b>/lg</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque à inventorier en indiquant le GUID.</dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+	<dd>Obligatoire. Spécifie le type d'opération d'inventaire à effectuer. Le tableau suivant présente la liste des opérations d'inventaire autorisées.
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>Full</b></td>
+
+<td>Permet d'effectuer un inventaire complet des médias de la bibliothèque. L'utilitaire de stockage amovible monte chaque bande ou disque dans votre bibliothèque et lit l'identificateur on-media.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Fast</b></td>
+
+<td>Permet d'effectuer un inventaire des codes barres si la bibliothèque spécifiée dispose d'un lecteur de code barre. Si la bibliothèque ne dispose pas de lecteur de code barre, l'utilitaire de stockage amovible contrôle les connecteurs et lit l'identificateur on-media des médias reliés aux connecteurs précédemment vides.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Default</b></td>
+
+<td>Permet d'effectuer un inventaire en utilisant la méthode par défaut spécifiée dans la boîte de dialogue <b>Propriétés</b> de la bibliothèque.</td>
+
+</tr>
+
+<tr>
+
+<td><b>None</b></td>
+
+<td>Aucun inventaire n'est effectué.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Stop</b></td>
+
+<td>Permet d'interrompre l'inventaire en cours pour la bibliothèque spécifiée.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</p></dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour monter un média dans la bibliothèque spécifiée</a></p>
+
+<div class="expand">	
+
+<p>Le média logique à monter peut être indiqué à l'aide de l'ID de média logique (LMID) ou du nom de média logique.</p>
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm mount</b> {<b>/l</b>{<b>g</b>|<b>f</b>}<i>IDMédiaLogique</i> | <b>/p</b>{<b>g</b>|<b>f</b>}<i>IDPartition</i> | [<b>/s</b>{<b>g</b>|<b>f</b>}<i>IDConnecteur</i>  <b>/c</b>{<b>g</b>|<b>f</b>}<i>IDChangeur</i>}<br> <b>rsm mount</b> [<b>/d</b>{<b>g</b>|<b>f</b>}<i>IDLecteur</i>]<br> <b>rsm mount</b> <b>/o</b>{<b>errunavail</b>|<b>drive</b>|<b>read</b>|<b>write</b>|<b>offline</b>}<br> <b>rsm mount</b> [<b>/r</b>{<b>normal</b>|<b>high</b>|<b>low</b>|<b>highest</b>|<b>lowest</b>}]<br> <b>rsm mount</b> [<b>/t</b><i>DélaiAttente</i>]</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+    <dt><b>/lf</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à monter en indiquant le nom convivial.</dd>
+
+	
+
+   	<dt><b>/pf</b><i>IDPartition</i></dt>
+
+	<dd>Spécifie la face du média à monter en indiquant le nom convivial.</dd>
+
+	<dt><b>/pg</b><i>IDPartition</i></dt>
+
+<dt><b>/lg</b><i>IDMédiaLogique</i></dt>
+
+	<dd>Spécifie le média logique à monter en indiquant le GUID.</dd>
+
+	<dd>Spécifie la face du média à monter en indiquant le GUID.</dd>
+
+   	
+
+	<dt><b>/cg</b><i>IDChangeur</i></dt>
+
+
+
+	<dd>Spécifie le changeur qui contient le média à monter en indiquant le GUID. Cette option et ce paramètre ne peuvent être utilisés qu'en association avec le commutateur <b>/sg</b> et le GUID du connecteur.</dd><dt><b>/cf</b><i>IDChangeur</i></dt>
+
+	<dd>Spécifie le changeur qui contient le média à monter en indiquant le nom convivial. Cette option et ce paramètre ne peuvent être utilisés qu'en association avec le commutateur <b>/sg</b> et le GUID du connecteur.</dd>
+
+   	
+
+	<dt><b>/sg</b><i>IDConnecteur</i></dt>
+
+	<dd>Spécifie le connecteur qui contient le média à monter en indiquant le GUID. Cette option et ce paramètre ne peuvent être utilisés qu'en association avec le commutateur <b>/cg</b> et le GUID du changeur.</dd><dt><b>/sf</b><i>IDConnecteur</i></dt>
+
+	<dd>Spécifie le connecteur qui contient le média à monter en indiquant le nom convivial. Cette option et ce paramètre ne peuvent être utilisés qu'en association avec le commutateur <b>/cg</b> et le GUID du changeur.</dd>
+
+   	
+
+	<dt><b>/dg</b><i>IDLecteur</i></dt>
+
+	<dd>Spécifie le lecteur sur lequel monter en particulier le média applicable, en indiquant le GUID. Ce paramètre est facultatif et doit être utilisé en association avec le commutateur <b>/o</b> et le paramètre <b>drive</b>.</dd><dt><b>/df</b><i>IDLecteur</i></dt>
+
+	<dd>Spécifie le lecteur sur lequel monter en particulier le média applicable, en indiquant le nom convivial. Ce paramètre est facultatif et doit être utilisé en association avec le commutateur <b>/o</b> et le paramètre <b>drive</b>.</dd>
+
+	<dt><b>/o</b></dt>
+
+	<dd>Permet l'utilisation de l'un des paramètres répertoriés dans le tableau suivant&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>Errunavail</b></td>
+
+<td>Permet de générer une erreur si le média ou le lecteur n'est pas disponible.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Drive</b></td>
+
+<td>Indique qu'un lecteur en particulier doit être monté. Ce paramètre est utilisé en association avec le commutateur <b>/d</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Read</b>
+
+</td>
+
+<td>Monte le média pour un accès en lecture.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Write</b></td>
+
+<td>Monte le média pour un accès en écriture. Si ce paramètre est utilisé, le média complet n'est pas monté.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Offline</b></td>
+
+<td>Permet de générer une erreur si le média est déconnecté.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	<dt><b>/r</b></dt>
+
+	<dd>Spécifie l'ordre dans lequel monter le média ou la priorité (facultatif). La priorité dans laquelle monter le média peut également être spécifiée en utilisant l'un des paramètres suivants&nbsp;: <b>normal</b> (paramètre par défaut), <b>high</b>, <b>low</b>, <b>highest</b> ou <b>lowest</b>.</dd>
+
+	<dt><b>/t</b></dt>
+
+	<dd>Spécifie le délai d'attente de la commande, en milisecondes (facultatif). La valeur par défaut est&nbsp;Infini.</dd>
+
+<p><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></p>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Lorsque vous utilisez la commande mount, vous pouvez spécifier le média à monter en utilisant soit le commutateur <b>/l</b>, le commutateur <b>/p</b>, soit une association du commutateur <b>/s</b> et du commutateur <b>/c</b>.
+
+	</li>
+
+</ul>
+
+</div>	
+
+
+
+<p><a class="deplier" href="#">Pour actualiser une bibliothèque, un média physique ou tous les périphériques d'un type de média en particulier</a></p>
+
+<div class="expand">	
+
+<p>Cette commande génère une seule interrogation des périphériques cibles de manière à ce que la base de données de stockage amovible contienne l'état actuel du périphérique. Cette commande peut être utile après les opérations d'insertion ou d'éjection de médias.</p>
+
+
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm refresh</b> {<b>/l</b>{<b>g</b>|<b>f</b>]<i>IDBibliothèque</i> |<b> /p</b>{<b>g</b>|<b>f</b>}<i>IDMédiaPhysique</i> | <b>/tg</b><i>IDTypeMédia</i>}</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+   	<dt><b>/lg</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque à actualiser en indiquant le GUID.</dd>
+
+<dt><b>/lf</b><i>IDBibliothèque</i></dt>
+
+	<dd>Spécifie la bibliothèque à actualiser en indiquant le nom convivial.</dd>
+
+	
+
+	
+
+	<dt><b>/pg</b><i>IDMédiaPhysique</i></dt>
+
+	<dd>Spécifie le média physique à actualiser en indiquant le GUID.</dd>
+
+<dt><b>/pf</b><i>IDMédiaPhysique</i></dt>
+
+	<dd>Spécifie le média physique à actualiser en indiquant le nom convivial.</dd>
+
+	<dt><b>/tg</b><i>IDTypeMédia</i></dt>
+
+	<dd>Spécifie le type de média à actualiser. Seul le GUID peut être spécifié. Ce paramètre permet d'actualiser tous les périphériques de type média amovible en indiquant le GUID correspondant au type de média «&nbsp;média amovible&nbsp;». Ce GUID peut être déterminé à l'aide de la commande view de la façon suivante&nbsp;: <b>rsm view /tmedia_type /guiddisplay</b>.</dd>
+
+<b><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</b></dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher la liste des objets média</a></p>
+
+<div class="expand">	
+
+   <h3>Syntaxe</h3>
+
+	<p><b>rsm view /t</b>{<b>drive</b>|<b>library</b>|<b>changer</b>|<b>storageslot</b>|<b>iedoor</b>|<b>ieport</b>|<b>physical_media</b>| <b>media_pool</b>|<b>partition</b>|<b>logical_media</b>|<b>media_type</b>|<b>drive_type</b>|<b>librequest</b>}<br> <b>rsm view</b> [<b>/cg</b><i>IDConteneur</i>]<br> <b>rsm view</b> [<b>/guiddisplay</b>]<br> <b>rsm view</b> [<b>/b</b>]</p>
+
+   <h3>Paramètres</h3>
+
+   <dl>
+
+	<dt><b>/t</b> {<b>drive</b>|<b>library</b>|<b>changer</b>|<b>storageslot</b>|<b>iedoor</b>|<b>ieport</b>|<b>physical_media</b>| <b>media_pool</b>|<b>partition</b>|<b>logical_media</b>|<b>media_type</b>|<b>drive_type</b>|<b>librequest</b>}</dt>
+
+	<dd>Permet d'afficher la liste des objets média pour le type spécifié. Utilisée sans paramètres, cette commande affiche la liste de tous les pools de média du système de stockage amovible (collection de bibliothèques).</dd>
+
+	<dt><b>/cg</b><i>IDConteneur</i></dt>
+
+	<dd>Spécifie le GUID du conteneur d'objets. Le type de conteneur dépend du type d'objet (paramètre) spécifié avec le commutateur <b>/t</b>. Si l'ID de conteneur n'est pas spécifié, toutes les instances du type d'objet applicable sont affichées.</dd>
+
+	<dt><b>/guiddisplay</b></dt>
+
+	<dd>Affiche le GUID et le nom convivial des objets.</dd>
+
+	<dt><b>/b</b></dt>
+
+	<dd>Affiche uniquement le GUID pour l'exécution d'un script.</dd>
+
+<b><dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd></b>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Si le commutateur <b>/guiddisplay</b> et le commutateur <b>/b</b> ne sont pas utilisés, seuls les noms conviviaux des objets sont affichés.
+
+	</li>
+
+</ul>
+
+</div>	
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Si une commande aboutit, le code ERROR_SUCCESS est renvoyé. Toutes les commandes qui échouent renvoient un code d'erreur, qui peut être utilisé dans des scripts. Le code d'erreur est soit un code défini par le système, soit l'un des codes présenté dans le tableau suivant&nbsp;:
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Code d'erreur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>536870913</b></td>
+
+<td>Des arguments invalides ont été spécifiés. Cette erreur est en général générée par un espace placé après un commutateur d'argument, comme dans <b>/t&nbsp;50</b> au lieu de <b>/t50</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>536870914</b></td>
+
+<td>Des doublons de commutateurs d'arguments ont été spécifiés. La commande <b>allocate</b> a par exemple, été utilisée avec deux commutateurs <b>/m</b>.</td>
+
+</tr>
+
+<tr>
+
+<td><b>536870915</b></td>
+
+<td>Aucun GUID ne correspond au nom convivial spécifié. Vérifiez les majuscules et minuscules car les noms conviviaux respectent la différence entre les majuscules et les minuscules.</td>
+
+</tr>
+
+<tr>
+
+<td><b>536870916</b></td>
+
+<td>Un nombre insuffisant de commutateurs d'arguments a été utilisé. Assurez-vous qu'aucun commutateur obligatoire n'a été omis.</td>
+
+</tr>
+
+<tr>
+
+<td><b>536870917</b></td>
+
+<td>Un GUID invalide a été spécifié. Utilisez la commande <b>view</b> pour déterminer le GUID correct d'un objet.</td>
+
+</tr>
+
+<tr>
+
+<td><b>536870918</b></td>
+
+<td>Cette erreur n'est renvoyée que par la commande <b>ejectatapi</b>. Vérifiez que le changeur ATAPI fonctionne correctement.</td>
+
+</tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../rsmconcepts/sag_rsmconcepts_1.htm">Vue d&#x27;ensemble du Stockage amovible</a></li><li><a href="../rsmconcepts/sag_rsmunderstandnode.htm">Présentation du Stockage amovible</a></li><li><a href="../rsmconcepts/sag_rsmusingnode.htm">Utilisation du Stockage amovible</a></li></ul></p>
+
+
+
+</body>
+
+</html>

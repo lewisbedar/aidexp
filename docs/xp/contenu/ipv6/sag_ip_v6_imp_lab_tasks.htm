@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tâches de l'atelier de test IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Tâches de l'atelier de test IPv6</h1>
+
+<p>Les tâches suivantes s'appuient sur l'infrastructure de l'atelier de test mise en place dans <a id="specLoc" href="sag_ip_v6_imp_lab_inf.htm">Configuration de l'infrastructure</a> pour vous faire connaître les configurations IPv6 couramment utilisées sous <noloc>Windows&nbsp;XP</noloc>.</p>
+
+<ul>
+<li>
+Exécution d'une commande ping lien-local
+</li>
+<li>
+Création d'une infrastructure de routage statique
+</li>
+<li>
+Utilisation de la résolution des noms
+</li>
+<li>
+Utilisation d'adresses anonymes
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="reuse" id="testlab1">XOX</span></noloc>
+    </li>
+</ul>
+
+
+<h2><a name="task1"></a>Exécution d'une commande ping lien-local</h2>
+
+<p>Pour exécuter une commande ping en direction d'un hôte utilisant des adresses lien-local et afficher les entrées créées dans les caches de voisinage et d'itinéraire, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur DNS1, tapez la commande <b>ipv6 if</b> pour obtenir l'adresse lien-local de l'interface nommée <b>Connexion au réseau local</b>.
+</li>
+<li>
+Sur CLIENT1, tapez la commande <b>ipv6 if</b> pour obtenir l'adresse lien-local et l'identificateur de l'interface nommée <b>Connexion au réseau local</b>.
+</li>
+<li>
+Sur CLIENT1, tapez la syntaxe suivante afin d'envoyer une commande ping à l'adresse lien-local de DNS1&nbsp;:
+</li>
+<p><b>ping6</b> <i>AdresseLienLocalDNS1</i><b>%</b><i>IdentificateurInterface</i></p>
+<p>Par exemple, si l'adresse lien-local de DNS1 est FE80::2AA:FF:FE9D:10C5 et que l'identificateur de l'interface <b>Connexion au réseau local</b> de CLIENT1 a pour valeur 3, la commande est&nbsp;:</p>
+<p><b>ping6 FE80::2AA:FF:FE9D:10C5%3</b></p>
+<li>
+Sur CLIENT1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ipv6 nc</b></p>
+<p>pour afficher l'entrée de DNS1 figurant dans le cache de voisinage de CLIENT1. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nd.htm">Neighbor Discovery (ND)</a></p>
+<li>
+Sur CLIENT1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ipv6 rc</b></p>
+<p>pour afficher l'entrée de DNS1 figurant dans le cache d'itinéraire de CLIENT1. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nd.htm">Neighbor Discovery (ND)</a></p>
+<li>
+Sur CLIENT1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ipv6 rt</b></p>
+<p>pour afficher les entrées de la table de routage CLIENT1.  Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_routing_table.htm">La table de routage IPv6</a>.</p>
+</ol>
+
+
+<h2><a name="task3"></a>Création d'une infrastructure de routage statique</h2>
+
+<p>Pour configurer une infrastructure de routage statique afin que tous les nœuds de l'atelier de test soient accessibles à l'aide d'un trafic IPv6, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur ROUTEUR1, tapez la commande <b>ipv6 if</b> pour obtenir les adresses lien-local et les numéros d'index des interfaces du sous-réseau&nbsp;1 et du sous-réseau&nbsp;2.
+</li>
+<li>
+Sur ROUTEUR1, tapez les commandes suivantes&nbsp;:
+</li>
+
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau1</i> <b>forwards advertises</b></p>
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau2</i> <b>forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:1::/64</b> <i>IndexInterfaceSous-réseau1</i> <b>publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64</b> <i>IndexInterfaceSous-réseau2</i> <b>publish</b></p>
+<p><b>ipv6 rtu&nbsp;::/0</b> <i>IndexInterfaceSous-réseau2</i><b>/</b><i>AdresseROUTEUR2SurSous-réseau2</i> <b>publish</b></p>
+
+<p>où&nbsp;:</p>
+
+<ul>
+<li>
+<i>IndexInterfaceSous-réseau1</i> représente l'index de l'interface ROUTEUR1 sur le sous-réseau&nbsp;1&nbsp;;
+</li>
+<li>
+<i>IndexInterfaceSous-réseau2</i> représente l'index de l'interface ROUTEUR1 sur le sous-réseau&nbsp;2&nbsp;; 
+</li>
+<li>
+<i>AdresseROUTEUR2SurSous-réseau2</i> est l'adresse lien-local de l'interface ROUTEUR2 sur le sous-réseau&nbsp;2.
+</li>
+</ul>
+
+<p>Par exemple, si l'index d'interface du sous-réseau&nbsp;1 est 4, l'index d'interface du sous-réseau&nbsp;2 est 3 et l'adresse lien-local de l'interface du sous-réseau&nbsp;2 pour ROUTEUR2 est FE80::2AA:FF:FE87:4D5C, vous devez taper les commandes comme suit&nbsp;:</p>
+
+<p><b>ipv6 ifc 4 forwards advertises</b></p>
+<p><b>ipv6 ifc 3 forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:1::/64 4 publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64 3 publish</b></p>
+<p><b>ipv6 rtu&nbsp;::/0 3/FE80::2AA:FF:FE87:4D5C publish</b></p>
+
+<li>
+Sur ROUTEUR2, tapez la commande <b>ipv6 if</b> pour obtenir les adresses lien-local et les numéros d'index des interfaces du sous-réseau&nbsp;2 et du sous-réseau&nbsp;3.
+</li>
+<li>
+Sur ROUTEUR2, tapez les commandes suivantes&nbsp;:
+</li>
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau2</i> <b>forwards advertises</b></p>
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau3</i> <b>forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64</b> <i>IndexInterfaceSous-réseau2</i> <b>publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:3::/64</b> <i>IndexInterfaceSous-réseau3</i> <b>publish</b></p>
+<p><b>ipv6 rtu&nbsp;::/0</b> <i>IndexInterfaceSous-réseau2</i><b>/</b><i>AdresseROUTEUR1SurSous-réseau2</i> <b>publish</b></p>
+
+<p>Par exemple, si l'index d'interface du sous-réseau&nbsp;2 est 4, l'index d'interface du sous-réseau&nbsp;3 est 3 et l'adresse lien-local de l'interface du sous-réseau&nbsp;2 pour ROUTEUR1 est FE80::2AA:FF:FE9A:203F, vous devez taper les commandes comme suit&nbsp;:</p>
+
+<p><b>ipv6 ifc 4 forwards advertises</b></p>
+<p><b>ipv6 ifc 3 forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64 4 publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:3::/64 3 publish</b></p>
+<p><b>ipv6 rtu&nbsp;::/0 4/FE80::2AA:FF:FE9A:203F publish</b></p>
+
+<li>
+Sur CLIENT1, tapez la commande <b>ipv6 if</b> pour afficher sur l'interface LAN une nouvelle adresse basée sur le préfixe site-local FEC0:0:0:1::/64.
+</li>
+<li>
+Sur CLIENT1, tapez la commande <b>ipv6 rt</b> pour afficher de nouveaux itinéraires pour FEC0:0:0:1::/64, FEC0:0:0:2::/64 et&nbsp;::/0.
+</li>
+<li>
+Sur CLIENT2, tapez la commande <b>ipv6 if</b> pour afficher sur l'interface LAN une nouvelle adresse basée sur le préfixe site-local FEC0:0:0:3::/64.
+</li>
+<li>
+Sur CLIENT2, tapez la commande <b>ipv6 rt</b> pour afficher de nouveaux itinéraires pour FEC0:0:0:2::/64, FEC0:0:0:3::/64 et&nbsp;::/0.
+</li>
+<li>
+Sur CLIENT1, tapez la syntaxe ping6 suivante pour envoyer une commande ping à l'adresse CLIENT2 site-local&nbsp;:
+</li>
+<p><b>ping6</b> <i>CLIENT2AdresseSiteLocal</i></p>
+<li>
+Sur CLIENT1, tapez la commande <b>tracert6</b> avec l'option <b>-d</b> pour déterminer le tracé de l'itinéraire entre CLIENT1 et CLIENT2&nbsp;:
+</li>
+<p><b>tracert6 -d</b> <i>CLIENT2AdresseSiteLocal</i></p>
+<p>Le résultat de la commande tracert6 montre l'adresse lien-local de l'interface du sous-réseau&nbsp;1 pour ROUTEUR1 et l'adresse lien-local de l'interface du sous-réseau&nbsp;2 pour ROUTEUR2.</p>
+<li>
+Sur ROUTEUR1, tapez les commandes suivantes&nbsp;:
+</li>
+<p><b>ipv6 nc</b></p>
+<p>pour afficher les entrées de CLIENT1 et ROUTEUR2 figurant dans le cache de voisinage de ROUTEUR1.</p>
+<p><b>ipv6 rc</b></p>
+<p>pour afficher les entrées de DNS1 et ROUTEUR2 figurant dans le cache d'itinéraire de ROUTEUR1.</p>
+</ol>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> annonce actuellement à ce stade les préfixes hors liaison dans les messages d'annonce de routeurs. Les options d'informations sur les préfixes hors liaison deviennent des itinéraires dans la table de routage de l'hôte destinataire.
+</li>
+</ul>
+
+
+<h2><a name="task4"></a>Utilisation de la résolution des noms</h2>
+
+<p>Pour configurer DNS et le fichier Hosts local afin de résoudre les noms en adresses IPv6, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur DNS1, créez une zone nommée testlab.microsoft.com. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour ajouter une zone de recherche directe</a>.
+</li>
+<li>
+Créez un enregistrement de ressources AAAA (quadruple A) pour CLIENT2 à partir du nom DNS client2.testlab.microsoft.com pour son adresse IPv6 site-local. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour ajouter un enregistrement de ressource à une zone</a>.
+</li>
+<p>Par exemple, pour l'adresse site-local FEC0::3:260:8FF:FE52:F9D8 de CLIENT2, le contenu de l'enregistrement de ressources AAAA est&nbsp;:</p>
+<p>Nom&nbsp;: client2.testlab.microsoft.com </p>
+<p>Adresse&nbsp;:  FEC0::3:260:8FF:FE52:F9D8</p>
+<li>
+Sur CLIENT1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ping6 client2.testlab.microsoft.com</b></p>
+<p>Le nom client2.testlab.microsoft.com est résolu en l'adresse site-local correspondante à l'aide d'une requête DNS envoyée à DNS1.</p>
+<li>
+Sur CLIENT2, créez l'entrée suivante dans le fichier Hosts (situé dans le dossier <i>racinesystème</i>\System32\Drivers\Etc)&nbsp;:
+</li>
+<p><b>client1.testlab.microsoft.com</b> <i>CLIENT1AdresseSiteLocal</i></p>
+<li>
+Sur CLIENT2, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ping6 client1.testlab.microsoft.com</b></p>
+
+<p>Le nom client1.testlab.microsoft.com est résolu en l'adresse site-local correspondante à l'aide du fichier Hosts local.</p>
+</ol>
+
+<h2><a name="task6"></a>Utilisation d'adresses anonymes</h2>
+
+<p>Pour utiliser des adresses anonymes pour les préfixes d'adresse globaux, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur ROUTEUR1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ipv6 rtu 3000:0:0:1::/64</b> <i>IndexInterfaceSous-réseau1</i> <b>publish</b></p>
+<p>où <i>IndexInterfaceSous-réseau1</i> représente l'index de l'interface ROUTEUR1 sur le sous-réseau&nbsp;1.</p>
+<p>Par exemple, si l'index d'interface du sous-réseau&nbsp;1 est 4, la commande est&nbsp;:</p>
+<p><b>ipv6 rtu 3000:0:0:1::/64 4 publish</b></p>
+<li>
+Sur CLIENT1, tapez la commande <b>ipv6 if</b> pour afficher sur l'interface LAN une nouvelle adresse basée sur le préfixe global 3000:0:0:1::/64.
+</li>
+<p>Il doit y avoir deux adresses basées sur le préfixe 3000:0:0:1::/64. L'une utilise un identificateur d'interface basé sur l'adresse EUI-64 de l'interface. L'autre est une adresse anonyme dont est dérivé aléatoirement l'identificateur d'interface. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr7.htm">Identificateurs d'interface IPv6</a>.</p>
+<li>
+Sur ROUTEUR1, tapez la commande suivante&nbsp;:
+</li>
+<p><b>ipv6 rtu 3000:0:0:1::/64</b> <i>IndexInterfaceSous-réseau1</i> <b>life 0</b></p>
+
+<p>où <i>IndexInterfaceSous-réseau1</i> représente l'index de l'interface ROUTEUR1 sur le sous-réseau&nbsp;1.</p>
+<p>Par exemple, si l'index d'interface du sous-réseau&nbsp;1 est 4, la commande est&nbsp;:</p>
+
+<p><b>ipv6 rtu 3000:0:0:1::/64 4 life 0</b></p>
+
+<p>Cette commande supprime le préfixe global de la table de routage de ROUTEUR1, qui ne peut plus l'annoncer sur ses interfaces.</p>
+</ol>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+ 

@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+<title>Auditer l'accès au service d'annuaire</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Auditer l'accès au service d'annuaire</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Stratégie d'audit</p>
+<h2>Description</h2>
+
+<p>Détermine s'il faut auditer l'événement relatif à l'accès d'un utilisateur à un objet Active Directory pour lequel une liste de contrôle d'accès système (SACL, <i>System Access Control List</i>) est spécifiée.</p>
+
+<p> Par défaut, cette valeur est définie de façon à ce qu'il n'y ait pas d'audit dans l'objet Stratégie de groupe (GPO, <i>Group Policy Object</i>) du contrôleur de domaine par défaut et elle reste non définie pour les stations de travail et les serveurs pour lesquels elle n'a pas de sens.</p>
+
+<p>Si vous définissez ce paramètre de stratégie, vous pouvez spécifier s'il faut auditer les succès, auditer les échecs ou s'il ne faut auditer aucun type d'événements. Les audits des succès génèrent une entrée d'audit quand un utilisateur accède avec succès à un objet Active Directory pour lequel une SACL est spécifiée. Les audits des échecs génèrent une entrée d'audit quand un utilisateur échoue à accéder à un objet Active Directory pour lequel une SACL est spécifiée. Pour définir cette valeur de façon à ne rien auditer, dans la boîte de dialogue <b>Propriétés</b> pour ce paramètre de stratégie, activez la case à cocher <b>Définir ces paramètres de stratégie</b> et désactivez les cases à cocher <b>Opération réussie</b> et <b>Échec</b>. </p>
+
+
+
+
+<p>Remarquez que vous pouvez définir une SACL sur un objet Active Directory sous l'onglet <b>Sécurité</b> de la boîte de dialogue <b>Propriétés</b> de cet objet. Cela revient à <a id="specLoc" href="519.htm">Auditer l'accès aux objets</a>, mais uniquement pour les objets Active Directory et non pour les objets du système de fichiers et du Registre.</p>
+
+
+<p><b>Valeur par défaut&nbsp;:</b></p>
+<ul><li>Pas d'audit pour les contrôleurs de domaine. </li>
+<li>Non défini pour un ordinateur membre.</li></ul>
+
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

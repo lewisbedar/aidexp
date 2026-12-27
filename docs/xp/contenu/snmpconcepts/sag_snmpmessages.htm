@@ -1,0 +1,59 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+ 
+<title>Messages SNMP</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_187695522"></a>Messages SNMP</h1>
+
+<p>Lorsque des programmes de gestion SNMP (Simple Network Management Protocol) envoient des requêtes à un périphérique réseau, le logiciel <a class="glossaire" role="button" tabindex="0" title="Application qui s&#x27;exécute sur un périphérique géré par Protocole simplifié de gestion de réseau (SNMP, &lt;i&gt;Simple Network Management Protocol&lt;/i&gt;). L&#x27;application agent est l&#x27;objet d&#x27;activités de gestion. Un ordinateur exécutant un logiciel agent SNMP est également parfois appelé agent.">agent</a> de ce périphérique reçoit ces requêtes et récupère les informations provenant des <a class="glossaire" role="button" tabindex="0" title="Ensemble d&#x27;objets qui représentent différents types d&#x27;informations relatives à un périphérique, utilisé par le protocole SNMP (Simple Network Management Protocol) pour gérer le périphérique. Comme différents services de gestion réseau sont utilisés pour divers types de périphériques et de protocoles, chaque service possède son propre ensemble d&#x27;objets.">bases d'informations de gestion (MIB, &lt;I&gt;management information base&lt;/I&gt;)</a>. L'agent renvoie ensuite les informations demandées au programme de gestion SNMP à l'origine de la requête. Pour effectuer ces tâches, l'agent utilise les messages suivants&nbsp;:</p>
+<table>
+<tr>
+<th>Message SNMP</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Get</td>
+<td>Message de requête SNMP de base. Envoyé par un système de gestion SNMP, il permet de demander des informations sur une seule entrée de la base MIB, à un agent SNMP. Par exemple, la quantité d'espace disque libre.</td>
+</tr>
+<tr>
+<td>Get-next</td>
+<td>Message de requête plus élaboré, qui peut être utilisé pour parcourir toute l'arborescence des objets de gestion. Lors du traitement d'une requête Get-next pour un objet particulier, l'agent renvoie l'identité et la valeur de l'objet suivant dans la requête, selon un ordre logique. La requête Get-next est utile pour les tables dynamiques, comme une table de routage IP interne, par exemple.</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>Si l'accès en écriture est autorisé, ce message peut servir à envoyer et à affecter la valeur actualisée d'une base MIB à l'agent.</td>
+</tr>
+<tr>
+<td>Getbulk</td>
+<td>Demande que les données transférées par l'agent hôte soient aussi importantes que possible, tout en respectant les contraintes de taille du message. Cela permet de réduire le nombre d'échanges de protocoles nécessaires à la récupération d'un important volume d'informations de gestion. La taille maximale du message ne doit pas être supérieure à l'unité MTU (Unité de transmission maximale) du chemin, la taille maximale des trames autorisée pour une trame unique du réseau, au risque d'engendrer une fragmentation.</td>
+</tr>
+<tr>
+<td>Interruption</td>
+<td>Message non sollicité, envoyé depuis un agent SNMP à un système de gestion SNMP, lorsque l'agent détecte sur l'hôte géré, un événement local d'un certain type.  La console de gestion SNMP recevant le message d'interruption est appelée destination de l'interruption. Par exemple, un message d'interruption peut être envoyé à un événement de redémarrage du système.</td>
+</tr>
+</table>
+
+</body>
+</html>
+
+
+ 

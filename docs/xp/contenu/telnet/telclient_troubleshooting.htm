@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le client Telnet n'est pas restauré après la désinstallation des Services pour UNIX.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le programme d'installation a tenté de restaurer les fichiers Telnet d'origine, mais sans succès.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Restaurez les fichiers Telnet à partir du CD-ROM de Windows. Par exemple, voici les commandes à utiliser pour restaurer les fichiers nécessaires si le dossier système est C:\WINDOWS et que le CD-ROM source se trouve dans le lecteur D&nbsp;:</p>
+
+
+
+<p>C:\&gt;copy D:\I386\telnet.exe C:\WINDOWS\SYSTEM32<br> C:\&gt;expand -r D:\I386\tlntsvr.ex_ C:\WINDOWS\SYSTEM32<br> C:\&gt;expand -r D:\I386\tlntsvrp.dl_ C:\WINDOWS\SYSTEM32<br> C:\&gt;expand -r D:\I386\tlntsess.ex_ C:\WINDOWS\SYSTEM32</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les caractères et les lignes d'affichage du client Telnet ne sont pas alignés pendant la connexion aux Services Windows pour serveur Telnet UNIX.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Ce problème peut être dû à une incompatibilité entre la taille de la fenêtre du client Telnet et la taille maximale de la fenêtre Commande prise en charge par le serveur Telnet.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Essayez de réduire la taille de la fenêtre du client Telnet avant de vous reconnecter.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Si après une interruption, vous vous reconnectez à une session Telnet menée depuis un ordinateur UNIX vers un ordinateur Windows, le curseur peut perdre son alignement par rapport à l'invite.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Ce problème est provoqué par l'interruption des communications.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Tapez la commande Windows permettant d'effacer l'écran&nbsp;: <b>cls</b>.</p>
+
+	
+
+</div>
+
+	</td>
+
+</tr>
+
+</table>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="introduction_to_telnet.htm">Vue d&#x27;ensemble du client Telnet</a></li><li><a href="telnetserver_tro_troubleshooting.htm">Résolution des problèmes</a></li></ul></p>	
+
+</body>
+
+</html>
+

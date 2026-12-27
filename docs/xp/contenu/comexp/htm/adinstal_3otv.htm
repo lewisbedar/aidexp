@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Exporting COM+ Server Applications</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_exporting_com_server_applications"></a>Exportation d'applications serveur COM+</h1>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour exporter une application serveur COM+ afin de l'installer sur un ou plusieurs autres ordinateurs serveur. Par exemple, vous pouvez utiliser l'outil d'administration Services de composants pour exporter une application COM+ à partir d'un ordinateur de test, sur lequel l'application a été développée et testée, vers un ordinateur de production sur un site individuel.</p>
+
+<p class="indent"><b>Remarque</b>&nbsp;&nbsp;&nbsp;Les verrous d'application, assurant une protection contre les modifications ou une suppression, sont exportés avec l'application. </p>
+
+<p class="indent"><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;Vous pouvez installer une application serveur COM+ uniquement sur des ordinateurs qui exécutent Microsoft&reg; Windows&reg;&nbsp;2000 ou version ultérieure. Une application serveur nécessite une plate-forme prenant en charge les Services de composants. Par conséquent, si vous voulez installer une application COM+ sur un ordinateur qui exécute Microsoft Windows&nbsp;NT&reg;, Microsoft Windows&nbsp;98 ou Microsoft Windows&nbsp;95, vous devez exporter l'application en tant que proxy d'application plutôt qu'en tant qu'application serveur. Pour plus d'informations, consultez <a href="adinstal_6alv.htm">Exportation de proxy d'application COM+</a>.</p>
+
+<p><b>Pour exporter une application serveur COM+</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez sur l'application COM+ que vous voulez exporter.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur l'application, puis cliquez sur <b>Exporter</b>.<br><br></li>
+
+	<li>Dans la première boîte de dialogue de l'<b>Assistant Exportation d'applications COM+</b>, cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Informations sur l'exportation d'applications</b>, entrez le chemin d'accès complet du fichier d'application à créer. Si vous ne le connaissez pas, cliquez sur <b>Parcourir</b> pour localiser un répertoire existant. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Un fichier d'application serveur (.msi) portant le nom que vous spécifiez est créé lorsque vous terminez l'exécution de l'Assistant. Ce fichier contient toutes les informations nécessaires pour l'application COM+.</p>
+<p class="atl"><b>Remarque concernant la sécurité</b>&nbsp;&nbsp;&nbsp;Afin d'empêcher toute modification non autorisée de vos applications exportées, exportez les applications uniquement dans des répertoires dont l'accès en écriture est limité. Pour garantir davantage de sécurité, signez votre fichier d'application (.msi) à l'aide de Microsoft&reg; Authenticode&reg;.</p></li>
+
+	<li>Dans la boîte de dialogue <b>Informations sur l'exportation d'applications</b>, sous <b>Exporter en tant que</b>, cliquez sur <b>Application serveur&nbsp;:</b> <b>installation de cette application sur d'autres ordinateurs</b>. <br><br></li>
+
+	<li>Si vous voulez inclure des utilisateurs que vous avez attribués à des rôles pour l'application, activez la case à cocher <b>Exporter les identités des utilisateurs avec les rôles</b>. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Utilisez cette option uniquement si vous envisagez d'installer l'application sur un ordinateur qui s'exécute dans le même domaine de sécurité Microsoft&reg; Windows&reg; que l'ordinateur à partir duquel vous exportez l'application. Si vous ne le faites pas, les ID utilisateur attribués aux rôles risquent d'être non valides, ce qui peut provoquer des erreurs lorsque vous tentez d'installer l'application. Par ailleurs, soyez attentif lors de l'installation de l'application sur un ordinateur qui exécute une version de Windows dans une langue différente de celle de l'ordinateur à partir duquel vous exportez l'application. Certains noms d'utilisateurs et de groupes, tels qu'Administrateurs, sont traduits sur l'ordinateur cible. Ces utilisateurs doivent être à nouveau ajoutés au rôle avant de pouvoir accéder à l'application sur l'ordinateur cible. </p></li>
+
+	<li>Cliquez sur <b>Suivant</b>. <br><br></li>
+
+	<li>Dans la dernière boîte de dialogue, cliquez sur <b>Terminer</b>.
+<p class="atl"><b>Important</b>&nbsp;&nbsp;&nbsp;Si l'ID de classe (CLSID), l'identificateur de bibliothèque de types (TypeLibId) ou l'identificateur d'interface (IID) d'un composant change après l'exportation d'une application, vous devez exporter de nouveau l'application et la réinstaller. D'autres caractéristiques d'application (ainsi que l'exécutable binaire) peuvent également nécessiter une réinstallation après une nouvelle exportation de l'application. </p></li>
+</ol>
+<br>
+</body>
+</html>

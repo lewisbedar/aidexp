@@ -1,0 +1,148 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>MLD (Multicast Listener Discovery)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>MLD (Multicast Listener Discovery)</h1>
+
+
+<p>L'utilisation de la multidiffusion dans les réseaux IP est définie en tant que norme <nobr>TCP/IP</nobr> dans le document RFC&nbsp;1112, «&nbsp;Internet Group Management Protocol (IGMP)&nbsp;». Ce document RFC définit les extensions d'adresse et d'hôte pour le mode de prise en charge de la multidiffusion par les hôtes IP. Les concepts initialement développés pour la version actuelle d'IP, IPv4 (IP version&nbsp;4), s'appliquent également à IPv6.</p>
+
+<h2><a name="sag_ip_v6_what_is_multicasting">Qu'est-ce que la multidiffusion&nbsp;?</a></h2>
+
+<p>Le trafic multidiffusion est envoyé à une seule adresse mais traité par plusieurs hôtes. La multidiffusion est identique à un abonnement à un communiqué de presse. Lorsque seuls les abonnés reçoivent le communiqué de presse lors de sa publication, seuls les ordinateurs hôtes appartenant au groupe multidiffusion reçoivent et traitent le trafic envoyé à l'adresse réservée du groupe. L'ensemble des hôtes écoutant sur une adresse multidiffusion spécifique est appelé groupe multidiffusion.</p>
+
+<p>Voici d'autres aspects importants de la multidiffusion&nbsp;:</p>
+
+<ul>
+<li>Les membres du groupe sont dynamiques, ce qui permet aux hôtes de joindre et quitter le groupe à tout moment.</li>
+<li>L'émission de messages de membre de groupe permet de rejoindre les groupes multidiffusion. Dans IPv6, les messages MLD (Multicast Listener Discovery) permettent de déterminer les membres du groupe sur un segment réseau, également appelé liaison ou sous-réseau.</li>
+<li>Les groupes ne sont pas limités en taille et les membres peuvent être répandus à travers plusieurs segments réseau (si les routeurs de connexion prennent en charge la transmission du trafic multidiffusion et des informations sur les membres du groupe).</li>
+<li>Un hôte peut envoyer le trafic vers l'adresse du groupe même s'il n'appartient pas au groupe correspondant.</li>
+</ul>
+
+<h2><a name="sag_ip_v6_multicast_addressing">Adressage IPv6 multidiffusion</a></h2>
+
+<p>Les adresses IPv6 multidiffusion sont réservées et affectées à partir du préfixe de format 1111 1111 (0xFF). Le tableau ci-après présente une partie des adresses IPv6 multidiffusion réservées pour la multidiffusion IPv6 et enregistrées par l'IANA (Internet Assigned Numbers Authority).</p>
+
+<table>
+<tr>
+<th>Adresse IPv6 multidiffusion</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>FF02::1</td>
+<td>L'adresse «&nbsp;tous nœuds&nbsp;» utilisée pour atteindre tous les nœuds de la même liaison.</td>
+</tr>
+<tr>
+<td>FF02::2</td>
+<td>L'adresse «&nbsp;tous routeurs&nbsp;» utilisée pour atteindre tous les routeurs de la même liaison.</td>
+</tr>
+<tr>
+<td>FF02::4</td>
+<td>L'adresse «&nbsp;tous routeurs DVMRP (Distance Vector Multicast Routing Protocol)&nbsp;» utilisée pour atteindre tous les routeurs multidiffusion DVMRP de la même liaison.</td>
+</tr>
+<tr>
+<td>FF02::5</td>
+<td>L'adresse «&nbsp;tous routeurs OSPF (Open Shortest Path First)&nbsp;» utilisée pour atteindre tous les routeurs OSPF de la même liaison.</td>
+</tr>
+<tr>
+<td>FF02::6</td>
+<td>L'adresse «&nbsp;tous routeurs désignés OSPF&nbsp;» utilisée pour atteindre tous les routeurs désignés OSPF de la même liaison.</td>
+</tr>
+<tr>
+<td>FF02::1:FF<i>XX:XXXX</i>     </td>
+<td>L'adresse à sollicitation de nœud utilisée dans la résolution d'adresses pour résoudre l'adresse IPv6 d'un nœud lien-local en l'adresse de couche liaison correspondante. Les derniers 24&nbsp;bits (<i>XX:XXXX</i>) de l'adresse à sollicitation de nœud appartiennent à une adresse IPv6 monodiffusion. </td>
+</tr>
+</table>
+
+<p>Pour obtenir la liste complète et à jour des autres adresses IPv6 réservées à la multidiffusion, consultez le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=131" title="Lien vers le site Web Information Sciences Institute" target="_blank" rel="noopener">Site Web Information Sciences Institute</a>.</p>
+
+<p>Une adresse IPv6 multidiffusion unique identifie chaque groupe multidiffusion. L'adresse IPv6 réservée de chaque groupe est partagée par tous les membres d'hôtes du groupe qui écoutent et reçoivent des messages IPv6 envoyés à l'adresse du groupe.</p>
+
+<p>Les adresses IPv6 multidiffusion sont mappées vers un ensemble réservé d'adresses multidiffusion de contrôle d'accès au support (MAC). Pour plus d'informations sur le mappage d'adresses de multidiffusion IPv6 en adresses MAC Ethernet, consultez le document RFC&nbsp;2464, «&nbsp;Transmission of IPv6 Packets over Ethernet Networks&nbsp;».</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="reuse" id="para5">XOX</span></noloc>
+    </li>
+	</ul>
+	
+<h2>Messages MLD</h2>
+
+<p>Le protocole MLD est utilisé pour échanger des informations sur l'état des membres entre les routeurs IPv6 qui prennent en charge la multidiffusion et les membres des groupes multidiffusion d'un segment réseau. Les membres d'hôtes d'un groupe multidiffusion sont consignés dans un rapport par chaque hôte de membre et l'état des membres est régulièrement demandé par les routeurs multidiffusion. MLD est défini dans le document RFC&nbsp;2710, «&nbsp;Multicast Listener Discovery (MLD) for IPv6&nbsp;».</p>
+
+<p>Les types de messages MLD sont décrits dans le tableau ci-après.</p>
+
+<table>
+<tr>
+<th>Type de message MLD</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Requête d'écoute multidiffusion</td>
+<td>Envoyé par un routeur multidiffusion pour interroger un segment réseau à propos des membres de groupes. Les requêtes peuvent être générales (demande d'appartenance à tous les groupes) ou spécifique (demande d'appartenance à un groupe particulier).</td>
+</tr>
+
+<tr>
+<td>Rapport d'écoute multidiffusion</td>
+<td>Envoyé par un hôte lorsqu'il rejoint un groupe multidiffusion ou en réponse à une requête d'écoute multidiffusion MLD envoyée par un routeur.</td>
+</tr>
+
+<tr>
+<td>Écoute multidiffusion achevée</td>
+<td>Envoyé par un hôte lorsqu'il libère un groupe d'hôtes et correspond au dernier membre de ce groupe sur le segment réseau.</td>
+</tr>
+</table>
+
+<p>Les messages MLD sont envoyés en tant que messages ICMPv6.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+    </li>
+</ul>
+
+
+</body>
+</html>
+ 
+ 

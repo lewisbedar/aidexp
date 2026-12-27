@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Shift</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Shift</h1>
+
+
+
+<p>Permet de changer la position des paramètres de commandes dans un fichier de commandes.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>shift </b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>Aucun</dt>
+
+
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+	Utilisation de l'option de ligne de commandes <b>shift</b> avec des extensions de commandes
+
+    <p>
+
+Quand les extensions de commandes sont activées, ce qui est le cas par défaut, la commande <b>shift</b> prend en charge l'option de ligne de commandes <b>/n</b>, qui indique à la commande de démarrer le décalage au <i>n</i>ième argument, où <i>n</i> est une valeur comprise entre zéro et huit. Par exemple,</p>
+
+<p><b>SHIFT /2</b></p>
+
+<p>
+
+décale %3 à %2, %4 à %3, etc., sans toucher à %0 et %1.</p>
+
+    </li>
+
+    <li>
+
+    Mode de fonctionnement de la commande shift
+
+	<p>
+
+La commande <b>shift</b> change les valeurs des paramètres %0 à %9 en copiant chaque paramètre dans le précédent. En d'autres termes, la valeur de %1 est copiée dans %0, la valeur de %2 est copiée dans %1, et ainsi de suite. Cette commande s'avère utile pour écrire un fichier de commandes qui exécute la même opération sur tous les paramètres. </p>
+
+    </li>
+
+    <li>
+
+    Utilisation de plus de 10 paramètres de commandes
+
+	<p>
+
+Vous pouvez aussi utiliser la commande <b>shift</b> pour créer un fichier de commandes qui accepte plus de 10 paramètres. Si vous indiquez plus de 10 paramètres sur la ligne de commandes, ceux qui apparaissent après le dixième (%9) sont déplacés un à un dans %9.</p>
+
+    </li>
+
+	<li>
+
+	Utilisation de %* avec <b>shift</b>
+
+	<p>La commande <b>Shift</b> n'a aucun effet sur le paramètre de commande %*.</p></li>
+
+	<li>
+
+	Déplacement inverse des paramètres
+
+	<p>
+
+Il n'existe pas de commande <b>shift</b> inverse. Une fois la commande <b>shift</b> exécutée, il est impossible de récupérer le premier paramètre de commande (%0) qui existait avant le déplacement. </p>
+
+	</li>
+
+	
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Le fichier de commandes ci-dessous, appelé MaCopie.bat, indique comment utiliser la commande <b>shift</b> avec un nombre quelconque de paramètres. Il copie une liste de fichiers dans un répertoire spécifique. Les paramètres de commandes sont représentés par les arguments du répertoire et du nom de fichier. </p>
+
+<p><pre><code>
+
+@echo off
+
+rem MACOPIE.BAT copie un nombre quelconque de fichiers
+
+rem vers un répertoire
+
+rem La commande utilise la syntaxe suivante&nbsp;:
+
+rem macopie dir fichier1 fichier2 ... 
+
+set todir=%1
+
+:getfile
+
+shift
+
+if &quot;%1&quot;==&quot;&quot; goto end
+
+copy %1 %todir%
+
+goto getfile
+
+:end
+
+set todir=
+
+echo All done</code></pre></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="percent.htm">Utilisation des paramètres de commande</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

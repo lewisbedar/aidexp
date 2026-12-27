@@ -1,0 +1,257 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Diskcopy</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Diskcopy</h1>
+
+
+
+<p>Copie le contenu de la disquette insérée dans le lecteur source sur une disquette formatée ou non, placée dans le lecteur destination. Sans paramètres, <b>diskcopy</b> utilise le lecteur courant pour le disque source et le disque de destination.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>diskcopy</b> [<i>lecteur1</i><b>:</b> [<i>lecteur2</i><b>:</b>]] [<b>/v</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>lecteur1</i></dt>
+
+
+
+<dd>Désigne le lecteur où se trouve la disquette source.</dd>
+
+
+
+<dt><i>lecteur2</i></dt>
+
+
+
+<dd>Désigne le lecteur qui contient la disquette destination.</dd>
+
+	
+
+<dt><b>/v </b></dt>
+
+
+
+<dd>Vérifie que les informations sont correctement copiées. Cette option de ligne de commande ralentit le processus de copie.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation des disques
+
+<p>La commande <b>diskcopy</b> n'est opérationnelle que sur les disques amovibles, comme les disquettes. Il est impossible de l'utiliser sur un disque dur. Si vous spécifiez un lecteur de disque dur comme paramètre <i>lecteur1</i> ou <i>lecteur2</i>, <b>diskcopy</b> affiche le message d'erreur suivant&nbsp;:</p>
+
+<p><code>Spécification de lecteur non valide <br> Le lecteur spécifié n'existe pas <br> ou n'est pas amovible </code></p>
+
+<p>La commande <b>diskcopy</b> vous demande d'insérer les disquettes source et destination et attend que vous appuyiez sur une touche pour continuer.</p>
+
+<p>Une fois la copie achevée, <b>diskcopy</b> affiche le message suivant&nbsp;:</p>
+
+<p><code>Autres disquettes à copier (O/N)? </code></p>
+
+<p>Si vous appuyez sur O, <b>diskcopy</b> vous demande d'insérer les disquettes source et destination à utiliser pour l'opération de copie suivante. Pour arrêter le processus de <b>diskcopy</b>, appuyez sur N.</p>
+
+<p>Si vous copiez les informations sur une disquette non formatée placée dans <i>lecteur2</i>, <b>diskcopy</b> formate la disquette d'après le nombre de faces et de secteurs par piste de la disquette insérée dans <i>lecteur1</i>. Pendant le formatage de la disquette et la copie des fichiers, <b>diskcopy</b> affiche le message suivant&nbsp;:</p>
+
+<p><code>Formatage pendant la copie </code></p>
+
+</li>
+
+<li>Numéros de série des disquettes
+
+<p>Si la disquette source est dotée d'un numéro de série de volume, <b>diskcopy</b> crée un numéro de même nature pour la disquette destination et affiche ce numéro lorsque la copie s'achève.</p></li>
+
+<li>Omission des paramètres lecteur
+
+<p>Si vous omettez le paramètre <i>lecteur2</i>, <b>diskcopy</b> utilise le lecteur en cours comme lecteur destination. Si vous omettez les deux paramètres lecteur, <b>diskcopy</b> utilise le lecteur en cours pour les deux. Si <i>lecteur1</i> est le lecteur en cours, <b>diskcopy</b> vous demande d'insérer chaque disquette au fur et à mesure selon les besoins.</p></li>
+
+<li>Emploi d'un seul lecteur pour la copie
+
+<p>Si <i>lecteur1</i> et <i>lecteur2</i> sont identiques, <b>diskcopy</b> vous invite à permuter les disquettes au moment approprié. Si vous omettez les deux paramètres <i>lecteur</i> et si le lecteur en cours est un lecteur de disquette, <b>diskcopy</b> vous signale lorsque vous devez insérer une disquette dans le lecteur. Si les disquettes contiennent plus d'informations que la mémoire disponible ne peut en contenir, <b>diskcopy</b> ne peut alors pas lire toutes les données à la fois. La commande <b>diskcopy</b> lit la disquette source, écrit sur la disquette destination, puis vous invite à réinsérer la disquette source. Ce processus se poursuit jusqu'à ce que vous ayez copié l'ensemble de la disquette.</p></li>
+
+<li>Prévention de la fragmentation d'une disquette
+
+<p>Comme <b>diskcopy</b> crée une copie exacte de la disquette source sur la disquette destination, toute fragmentation de la disquette source est transférée vers la disquette destination. La fragmentation correspond à la présence de petites zones d'espace disque inutilisé entre des fichiers existants sur une disquette.</p>
+
+<p>Une disquette source fragmentée risque de ralentir le processus de recherche, de lecture ou d'écriture des fichiers. Pour éviter de transférer la fragmentation d'une disquette à l'autre, utilisez les commandes <b>copy</b> ou <b>xcopy</b> pour copier la disquette. Comme <b>copy</b> et <b>xcopy</b> copient les fichiers l'un après l'autre, la nouvelle disquette n'est pas fragmentée.</p>
+
+<p class="warning">Avertissement</p>
+
+<ul>
+
+<li>Il n'est pas possible d'utiliser <b>xcopy</b> pour copier une disquette de démarrage.</li>
+
+</ul>
+
+</li>
+
+<li>Description des codes de sortie de <b>diskcopy</b>
+
+<p>Le tableau suivant énumère chaque code de sortie accompagné d'une brève description.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>L'opération de copie a réussi</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Une erreur de lecture/écriture non fatale s'est produite</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>Une erreur matérielle fatale s'est produite</td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>Une erreur d'initialisation s'est produite</td>
+
+</tr>
+
+</table>
+
+<p>Pour traiter les codes de sortie renvoyés par <b>diskcomp</b>, vous pouvez utiliser <i>niveau_d'erreur</i> dans la ligne de commande <b>if</b> d'un programme de traitement par lots. Pour obtenir un exemple d'un programme de traitement par lots qui traite les codes de sortie, consultez <b>diskcomp</b> dans Rubriques connexes.</p></li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour copier la disquette du lecteur B sur la disquette du lecteur A, tapez&nbsp;:</p>
+
+<p><b>diskcopy b: a: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="copy.htm">Copy</a></li><li><a href="xcopy.htm">Xcopy</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

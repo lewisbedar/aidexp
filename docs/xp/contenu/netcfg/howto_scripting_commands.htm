@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Commandes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="howto_scripting_commands"></a>Commandes</h1>
+
+<p>Toutes les commandes sont des mots réservés, ce qui implique que vous ne pouvez pas déclarer des variables qui portent les mêmes noms que des commandes. Les commandes sont décrites dans le tableau suivant.</p>
+
+<table>
+<tr>
+<th>Commande</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+<tr>
+<td><b>delay</b> <i>nSecondes</i></td>
+<td>
+Marque un arrêt du nombre de secondes spécifiées par <i>nSecondes</i> avant d'exécuter la commande suivante du script.</td>
+<td>
+<code>delay&nbsp;2&nbsp;;&nbsp;marque&nbsp;1&nbsp;arrêt&nbsp;de&nbsp;2&nbsp;secondes</code>
+
+<p><code>delay&nbsp;x&nbsp;*&nbsp;3&nbsp;;&nbsp;marque&nbsp;1&nbsp;arrêt&nbsp;de&nbsp;x&nbsp;*&nbsp;3&nbsp;secondes</code></p></td>
+</tr>
+<tr>
+<td><b>getip</b> <i>valeur</i></td>
+<td>Attend qu'une <a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a> soit reçue de l'ordinateur distant. Si votre fournisseur de services Internet renvoie plusieurs adresses IP dans une même chaîne, utilisez la <i>valeur</i> pour spécifier l'adresse IP à utiliser par le script.</td>
+<td><code>;&nbsp;obtient&nbsp;la&nbsp;deuxième&nbsp;adresse&nbsp;IP
+<p>set ipaddr getip 2</p>		 
+<p>;&nbsp;assigne&nbsp;à&nbsp;une&nbsp;variable</p>
+
+<p>;&nbsp;la&nbsp;première&nbsp;adresse&nbsp;IP&nbsp;reçue</p>
+
+<p>szAddress = getip</p></code>
+</td>
+</tr>
+<tr>
+<td><b>goto</b> <i>étiquette</i></td>
+<td>Atteint l'emplacement du script spécifié par <i>étiquette</i> et poursuit l'exécution des commandes qui suivent.</td>
+<td><code>waitfor "Prompt:" until 10
+  <p>if !$SUCCESS then</p>
+	<p class="indent">
+    goto&nbsp;BailOut&nbsp;;&nbsp;atteint</p>
+
+<p class="indent">;BailOut&nbsp;et&nbsp;exécute</p>
+
+<p class="indent">
+    ;les&nbsp;commandes&nbsp;qui&nbsp;suivent</p>
+  <p>endif</p>
+  <p>transmit "bbs^M"</p>
+  <p>goto End</p>
+
+<p>BailOut:</p>
+  <p class="indent">
+    transmit "^M"
+</p></code></td>
+</tr>
+<tr>
+<td><b>halt</b></td>
+<td>Arrête le script. Cette commande ne supprime pas la fenêtre de terminal. Vous devez cliquer sur <b>Continuer</b> pour établir la connexion. Vous ne pouvez pas redémarrer le script.</td>
+<td></td>
+</tr>
+<tr>
+<td><b>if</b>&nbsp;<i>condition</i>&nbsp;<b>then</b>
+		<p class="indent">
+    <i>commandes</i>
+</p>
+	<b><p>endif</p></b>
+</td>
+<td>Exécute la série de <i>commandes</i> si <i>condition</i> a pour valeur TRUE.</td>
+<td><code>if $USERID == "John" then
+	<p class="indent">
+    transmit "Johnny^M"
+</p>
+
+<p>endif</p></code></td>
+</tr>
+<tr>
+<td><i>étiquette</i><b>:</b></td>
+<td>Spécifie l'emplacement à atteindre dans le script. Une étiquette doit être un nom unique et respecter les conventions d'affectation des noms des variables.</td>
+<td></td>
+</tr>
+<tr>
+<td><b>set port databits</b> 5 | 6 | 7 | 8</td>
+<td>Modifie le nombre de bits dans les octets qui sont envoyés et reçus au cours de la session. Le nombre de bits est compris entre&nbsp;5 et&nbsp;8. Si vous omettez cette commande, Connexions réseau utilise les paramètres spécifiés pour la connexion.</td>
+<td><code>set port databits 7</code></td>
+</tr>
+<tr>
+<td><b>set port parity</b> none | odd | even | mark | space</td>
+<td>Modifie le modèle de parité du port en cours de session. Si vous omettez cette commande, Connexions réseau utilise les paramètres spécifiés pour la connexion.</td>
+<td><code>set port parity even</code></td>
+</tr>
+<tr>
+<td><b>set port stopbits</b> 1 | 2</td>
+<td>Modifie le nombre de bits d'arrêt du port en cours de session. Ce nombre doit être&nbsp;1 ou&nbsp;2. Si vous omettez cette commande, Connexions réseau utilise les paramètres spécifiés pour la connexion.</td>
+<td><code>set port databits 2</code></td>
+</tr>
+<tr>
+<td><b>set screen keyboard</b>  on | off</td>
+<td>Active ou désactive la saisie au clavier dans la fenêtre de terminal de script.</td>
+<td><code>set screen keyboard on</code></td>
+</tr>
+<tr>
+<td><b>set ipaddr</b> <i>chaîne</i></td>
+<td>Spécifie l'adresse IP de la station de travail pour la session. <i>Chaîne</i> doit se présenter sous la forme d'une adresse IP.</td>
+<td><code>szIPAddress = "10.0.0.0"
+<p>set ipaddr szIPAddress</p>
+
+<p>set ipaddr "10.0.0.0"</p>
+
+<p>set ipaddr getip</p></code></td>
+</tr>
+<tr>
+<td><b>transmit</b> <i>chaîne</i> [ <b>, raw</b> ]</td>
+<td>Envoie les caractères spécifiés à l'aide de <i>chaîne</i> à l'ordinateur distant.
+<p>L'ordinateur distant reconnaît les séquences d'échappement et les conversions de signes insertion, si vous n'ajoutez pas l'option <b>raw</b> à la commande. L'option <b>raw</b> est utile pour transmettre les variables système $USERID et $PASSWORD lorsque le nom de l'utilisateur ou le mot de passe contient des séquences de caractères qui, sans l'option <b>raw</b>, sont interprétées comme des séquences d'échappement ou des signes insertion.</p></td>
+<td><code>transmit "slip" + "^M"
+<p>transmit $USERID, raw</p></code></td>
+</tr>
+<tr>
+<td><b>waitfor</b> <i>chaîne</i> [ <b>, matchcase</b> ] [ <b>then</b> <i>étiquette</i> { <b>,</b> <i>chaîne</i> [ <b>, matchcase</b> ] <b>then</b> <i>étiquette</i> } ] [ <b>until</b> <i>durée</i> ]</td>
+<td>Attend que l'ordinateur reçoive de l'ordinateur distant une ou plusieurs chaînes parmi les chaînes spécifiées. <i>chaîne</i> ne respecte pas la casse, à moins que vous n'ajoutiez l'option <b>matchcase</b>.
+<p>Si une chaîne correspondante est reçue et si l'option <b>then</b> <i>étiquette</i> est utilisée, cette commande atteint l'emplacement du fichier de script désigné par <i>étiquette</i>.</p>
+
+<p>L'option <b>until</b> <i>durée</i> facultative définit le nombre maximal de secondes pendant lesquelles votre ordinateur attend la réception de la chaîne avant d'exécuter la commande suivante. Sans cette option, votre ordinateur attend indéfiniment.</p>
+Si votre ordinateur reçoit une des chaînes spécifiées, la variable système $SUCCESS prend pour valeur TRUE. Sinon, elle prend pour valeur FALSE si le nombre de secondes spécifié par l'option <i>durée</i> est atteint avant que la chaîne ne soit reçue.  </td>
+<td><code>waitfor "Login:"
+<p>waitfor "Password?", matchcase</p>
+
+<p>waitfor "prompt:" until 10</p>
+
+<p>waitfor</p>
+	<p class="indent">
+    "Login:"	then DoLogin,
+</p>
+	<p class="indent">
+    "Password:"	then DoPassword,
+</p>
+	<p class="indent">
+    "BBS:"		then DoBBS,
+</p>
+	<p class="indent">
+    "Other:"	then DoOther
+</p>
+  <p>until 10</p></code></td>
+</tr>
+<tr>
+<td><b>while</b> <i>condition</i> <b>do</b>
+		<p class="indent">
+    <i>commandes</i>
+</p>
+
+<p><b>endwhile</b></p></td>
+<td>Exécute la série de <i>commandes</i> jusqu'à ce que la <i>condition</i> ait pour valeur FALSE.</td>
+<td><code>integer count = 0
+<p>while count &lt; 4 do</p>
+	<p class="indent">
+    transmit "^M"
+</p>
+	<p class="indent">
+    waitfor "Login:" until 10
+</p>
+	<p class="indent">
+    if !$SUCCESS then
+</p>
+		<p class="indent2">
+goto DoLogin
+</p>
+	<p class="indent">
+    endif
+</p>
+	<p class="indent">
+    count = count + 1
+</p>
+
+<p>endwhile</p>
+
+<p>...</p></code>
+</td>
+</tr>
+</table>
+
+<p>Pour plus d'informations sur l'automatisation du processus d'ouverture de session d'accès à distance à l'aide du langage de script Windows&nbsp;95, consultez <a id="specLoc" href="howto_scripting.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Windows</a>. Pour plus d'informations sur l'activation d'un script d'ouverture de session, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>.</p> 
+
+</body>
+</html>

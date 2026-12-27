@@ -1,0 +1,71 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Gestion des clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Gestion des clés</h1>
+
+<p>La clé constitue le numéro ou code secret nécessaire à la lecture, la modification ou la vérification de données sécurisées. Elle est associée à des algorithmes (un processus mathématique) pour sécuriser les données. <noloc>Windows&nbsp;XP</noloc> gère automatiquement la génération des clés et implémente les propriétés de clé suivantes pour optimiser la protection&nbsp;:</p>
+
+<ul>
+<li>
+Régénération dynamique des clés
+</li>
+<p>
+Une stratégie IPSec contrôle la fréquence de génération d'une nouvelle clé pendant la communication, à l'aide d'une méthode appelée régénération dynamique des clés. La communication est envoyée sous la forme de blocs de données, chaque bloc étant sécurisé à l'aide d'une clé distincte. Dès lors, il est impossible, même pour un intrus qui serait parvenu à intercepter une partie de la communication et les clés de session correspondantes, d'avoir accès au reste de la communication. Cette négociation de la sécurité à la demande et un service de gestion des clés automatique sont assurés par IKE, comme le définit la RFC&nbsp;2&nbsp;409, «&nbsp;The Internet Key Exchange (IKE)&nbsp;».
+</p>
+<p>
+Une stratégie IPSec vous permet de contrôler la fréquence de génération d'une nouvelle clé. Si aucune valeur n'est configurée, les clés sont recréées automatiquement selon des intervalles par défaut. 
+</p>
+<li>
+Longueurs de clé
+</li>
+<p>
+Chaque fois que la longueur d'une clé augmente d'un bit, le nombre de clés possibles est doublé, et le degré de difficulté de la violation d'une clé augmente ainsi de façon exponentielle. Une stratégie IPSec comprend plusieurs algorithmes qui autorisent les clés longues ou courtes. 
+</p>
+<li>
+Génération du support de gestion des clés&nbsp;: algorithme Diffie-Hellman
+</li>
+<p>
+Pour sécuriser la communication, deux ordinateurs doivent pouvoir se procurer une clé partagée commune (clé de session), sans avoir à se l'envoyer sur un réseau et donc à compromettre le secret. 
+</p>
+<p>
+L'algorithme Diffie-Hellman a supplanté le cryptage Rivest-Shamir-Adleman (RSA) et offre de meilleures performances. Il s'agit de l'un des algorithmes les plus anciens et les plus sûrs utilisés pour l'échange de clés. Les deux parties échangent publiquement des informations de gestion de clés, que <noloc>Windows&nbsp;XP</noloc> protège encore par une signature découlant d'une fonction de hachage. Les parties n'échangent jamais la véritable clé mais, après avoir échangé le support de gestion des clés, chacune est capable de générer la même clé partagée.
+</p>
+<p>
+Le support de gestion des clés Diffie-Hellman échangé par les deux parties peut être fondé sur un support de gestion des clés codé sur 768 ou 1&nbsp;024&nbsp;bits, appelé groupe Diffie-Hellman. La puissance du groupe Diffie-Hellman est proportionnelle à la puissance de la clé calculée à partir de l'échange Diffie-Hellman. Des groupes Diffie-Hellman puissants combinés à des clés longues augmentent le degré de difficulté du calcul requis pour tenter de déterminer la clé. 
+</p><p>
+IPSec utilise l'algorithme Diffie-Hellman pour fournir le support de gestion des clés pour toutes les autres clés de cryptage. La méthode Diffie-Hellman n'assure pas l'authentification. Dans l'implémentation IPSec de <noloc>Windows&nbsp;XP</noloc>, les identités sont authentifiées après l'échange de clés Diffie-Hellman, ce qui assure une certaine protection contre les attaques de l'intercepteur. 
+</p>
+</ul>
+
+
+</body>
+</html>
+
+
+
+ 

@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;pannage de l'Identification r&eacute;seau</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="messageHa"></a>D&eacute;pannage de l'Identification r&eacute;seau</h1>
+
+
+
+<p><b>Erreur&nbsp;:</b>&nbsp;&nbsp;Cet ordinateur est parvenu &agrave; r&eacute;soudre l'<a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé dans une zone pour inscrire et rechercher les services TCP/IP connus. L&#x27;enregistrement de ressource SRV est spécifié dans RFC 2782 et utilisé pour localiser les contrôleurs de domaine pour Active Directory.">service (SRV) resource record</a> <a class="glossaire" role="button" tabindex="0" title="Base de données distribuée et hiérarchique contenant des noms de domaines DNS mappés avec différents types de données telles que des adresses IP. Le système DNS permet de localiser des ordinateurs et des services à l&#x27;aide de noms significatifs pour l&#x27;utilisateur, et de découvrir d&#x27;autres informations stockées dans la base de données.">Domain Name System (DNS)</a> requis pour localiser un contr&ocirc;leur de domaine, mais il n'a pas r&eacute;ussi &agrave; localiser un contr&ocirc;leur de domaine pour le domaine <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> affich&eacute; dans le message d'erreur.</p>
+
+
+
+<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les <a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé pour mapper un nom de domaine DNS vers une adresse IP hôte sur le réseau.">A (address) resource records</a> requis pour le mappage du nom du contr&ocirc;leur de domaine sur son <a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">Adresse IP</a> ne figurent pas dans DNS.</p>
+
+
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez si les enregistrements de ressource A requis n'existent pas dans DNS &agrave; l'aide de l'utilitaire de ligne de commande <a class="glossaire" role="button" tabindex="0" title="Outil de ligne de commande utilisé pour établir un diagnostic de l&#x27;infrastructure DNS (Domain Name System).">Nslookup</a>.</p> 
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_dns_tro_dclocator_a_records_in_dns.htm">Pour vérifier si des enregistrements de ressource A figurent dans DNS</a>.</p>
+
+
+
+<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le contr&ocirc;leur de domaine annonc&eacute; dans DNS n'est peut-&ecirc;tre pas connect&eacute; au r&eacute;seau ou bien est connect&eacute; au r&eacute;seau mais n'est pas en cours d'ex&eacute;cution.</p>
+
+
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez la connectivit&eacute;, puis v&eacute;rifiez si le contr&ocirc;leur de domaine est en cours d'ex&eacute;cution.</p>    
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_tcpip_pro_ping.htm">Pour tester une configuration TCP/IP à l'aide de la commande ping</a>&nbsp;; <a id="specLoc" href="sag_dns_und_ad_join_requirements.htm">Configuration DNS requise pour l'adhésion à un domaine Active Directory</a>.</p>
+
+
+
+</body>
+
+</html>
+

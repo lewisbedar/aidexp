@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Méthodes conseillées</h1>
+
+<ul>
+
+<li><b>Faites preuve de prudence lorsque vous modifiez les paramètres par défaut.</b>
+<p>Une modification des paramètres par défaut d'un service risque d'entraver le bon fonctionnement de services essentiels. Il est très important de faire preuve de prudence lors de la modification des paramètres Type de démarrage et Ouvrir une session en tant que de services configurés pour démarrer automatiquement.</p></li>
+
+<li><b>Avant de modifier le paramètre Type de démarrage, assurez-vous que les services peuvent démarrer sans intervention de la part de l'utilisateur.</b>
+<p>Si vous décidez de configurer un service pour qu'il démarre automatiquement en même temps que le système, effectuez les tests appropriés pour vérifier que les services peuvent démarrer sans intervention de la part de l'utilisateur.</p></li>
+
+<li><b>Avant d'arrêter ou de suspendre le service Serveur, avertissez les utilisateurs connectés.</b>
+<p>Lorsque vous arrêtez le service Serveur, tous les utilisateurs connectés via le réseau à l'ordinateur sont déconnectés. De plus, l'ordinateur concerné ne peut pas être administré à distance, c'est pourquoi vous devez démarrer le service Serveur localement. Lorsque vous suspendez le service Serveur, seuls les utilisateurs appartenant aux groupes Administrateurs et Opérateurs de serveur de l'ordinateur local seront en mesure d'établir de nouvelles connexions à l'ordinateur.</p>
+
+<p>Après avoir arrêté le service Serveur, celui-ci démarre automatiquement lors du redémarrage de l'ordinateur, à moins que vous ne cliquiez sur <b>Manuel</b> ou sur <b>Désactivé</b> dans <b>Type de démarrage</b>. Pour plus d'informations sur la configuration du démarrage d'un service, consultez <a id="specLoc" href="sys_srv_configure_startup.htm">Pour configurer le démarrage d'un service</a>.</p></li>
+</ul>
+
+</body>
+</html>

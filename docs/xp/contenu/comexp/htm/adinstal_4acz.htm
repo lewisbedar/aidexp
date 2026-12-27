@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Installing COM+ Server Applications</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_installing_com_server_applications"></a>Installation d'applications serveur COM+</h1>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour installer des applications serveur COM+. Pour pouvoir effectuer cette procédure, vous devez être membre du rôle Administrateur sur l'application système de l'ordinateur cible. Dans la configuration par défaut, seuls les administrateurs de l'ordinateur local sont attribués à ce rôle. Pour plus d'informations, consultez <a href="adconfiguring_5zsp.htm">Paramétrage de la sécurité d'administration</a>.</p>
+
+<p class="indent"><b><b>Important&nbsp;&nbsp;&nbsp;</b>Vous pouvez installer une a</b>pplication serveur COM+ uniquement sur des ordinateurs qui exécutent Microsoft&reg; Windows&reg;&nbsp;2000 ou version ultérieure. Une application serveur nécessite une plate-forme prenant en charge les Services de composants. </p>
+
+<p>La configuration minimale pour une application est une configuration dans laquelle la sécurité n'est pas nécessaire. Si la sécurité est nécessaire pour l'application, utilisez l'outil d'administration Services de composants pour définir la sécurité au niveau du processus ou pour ajouter des utilisateurs à des rôles prédéfinis après l'installation de l'application. Pour plus d'informations sur la configuration de la sécurité pour votre application, consultez <a href="adsecureconcepts_27eh.htm">Administration de la sécurité de l'application</a>.</p>
+
+<p class="indent"><b><b>Remarque&nbsp;&nbsp;&nbsp;</b></b>Pour autoriser les utilisateurs réseau non authentifiés à exécuter une application COM+, les rôles de l'application doivent inclure l'utilisateur Anonyme. Dans Windows Server&nbsp;2003, l'utilisateur Anonyme n'est par défaut pas inclus dans le groupe Tout le monde. </p>
+
+<p><b>Pour installer une application serveur COM+ à l'aide de l'outil d'administration Services de composants</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, sous <b>Services de composants</b>, recherchez le dossier <b>Applications COM+</b> associé à l'ordinateur sur lequel vous voulez installer l'application. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Si la fonctionnalité de partitions COM+ est activée, vous pouvez rechercher le dossier <b>Applications COM+</b> dans le dossier <b>Partitions COM+</b> de l'ordinateur sur lequel vous voulez installer l'application. Pour plus d'informations sur le service Partitions COM+ et pour obtenir des instructions pour l'activer sur votre système, consultez <a href="adpartitions_3v1v.htm">Administration des partitions COM+</a>.</p></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Applications COM+</b>, pointez sur <b>Nouveau</b>, puis cliquez sur <b>Application</b>.<br><br></li>
+
+	<li>Dans la première boîte de dialogue de l'<b>Assistant Installation d'applications COM+</b>, cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Installer ou créer une application</b>, cliquez sur <b>Installer des applications préconstruites</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Installer à partir du fichier d'application</b>, recherchez et sélectionnez le fichier&nbsp;.msi de l'application que vous installez, puis cliquez sur <b>Ouvrir</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Sélectionner les fichiers d'application</b>, cliquez sur <b>Ajouter</b> pour rechercher et sélectionner les éventuelles autres applications que vous voulez installer, puis cliquez sur <b>Suivant</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Définir l'identité de l'application</b>, spécifiez l'identité de l'application, puis cliquez sur <b>Suivant</b>. 
+<p class="atl"><b>Remarque</b>&nbsp;&nbsp;&nbsp;La sélection par défaut est <b>Utilisateur interactif</b>. L'utilisateur interactif est l'utilisateur qui a ouvert une session sur le compte Windows de l'ordinateur qui exécute l'application. Vous pouvez sélectionner un utilisateur différent en cliquant sur <b>Cet utilisateur</b> et en entrant les détails relatifs à un utilisateur ou groupe Windows spécifique.</p></li>
+
+	<li>Dans la boîte de dialogue <b>Options d'installation d'applications</b>, spécifiez le répertoire dans lequel vous voulez installer l'application COM+, puis cliquez sur <b>Suivant</b>. 
+<p class="tl">Les fichiers de composants de l'application sont copiés du fichier&nbsp;.msi dans le répertoire d'installation. Le répertoire d'installation par défaut est le suivant&nbsp;:</p>
+<p class="tl">&nbsp;&nbsp;&nbsp;%Program Files%\COMPlus Applications\&lt;appid&gt;</p>
+<p class="tl">Vous pouvez soit accepter le répertoire par défaut, soit cliquer sur <b>Répertoire spécifique</b> et sur <b>Parcourir</b> pour rechercher un autre emplacement. </p>
+<p class="atl"><b>Remarque</b>&nbsp;&nbsp;&nbsp;Pour pouvoir effectuer cette procédure, l'identité de l'application spécifiée à l'étape&nbsp;8 doit posséder au moins un accès en lecture au répertoire d'installation. La personne qui exécute l'outil d'administration Services de composants au cours de ce processus doit quant à elle disposer d'un accès en écriture au répertoire d'installation.</p></li>
+
+	<li>Cliquez sur <b>Terminer</b>. </li>
+</ol>
+
+<p>La hiérarchie de l'arborescence de la console affiche à présent la nouvelle application dans le volet d'informations. Si vous installez plusieurs applications, les options sélectionnées aux étapes&nbsp;8 et&nbsp;9 s'appliquent à toutes les applications.</p>
+
+<p><b>Pour installer une application serveur COM+ à l'aide de l'Explorateur Windows</b>
+
+<ol>
+	<li>Sur l'ordinateur sur lequel vous voulez installer l'application COM+, localisez le fichier d'application serveur (.msi) à l'aide de l'Explorateur Windows. L'emplacement du fichier peut être local ou il peut se trouver sur un partage réseau.<br><br></li>
+
+	<li>Double-cliquez sur le fichier d'application serveur. Vous pouvez également cliquer avec le bouton droit sur le nom du fichier, puis cliquer sur <b>Installer</b>. Windows Installer installe automatiquement l'application serveur sur l'ordinateur cible.</li>
+</ol>
+
+<p><b>Pour installer une application serveur COM+ avec l'invite de commande</b></p>
+
+<p>À l'invite de commande, tapez la commande suivante&nbsp;:</p>
+
+<p><code><b>msiexec -i </b>[&lt;<b>property overrides</b>&gt;] &lt;<b>application_name</b>&gt;<b>.msi</b></code></p>
+
+<p>Outre les remplacements de propriétés standard de Windows Installer, vous pouvez spécifier l'option suivante afin de remplacer le répertoire d'installation par défaut de l'application COM+ par le répertoire spécifié&nbsp;:</p>
+
+<p><code><b>TARGETDIR = </b>&lt;<b>target installation directory</b>&gt; </code></p>
+
+<p><b>Alternative à ces procédures</b></p>
+
+<p>Vous pouvez installer une application COM+ en faisant glisser un fichier d'application de l'Explorateur Windows vers le volet d'informations de l'outil d'administration Services de composants tandis que le dossier <b>Applications COM+</b> d'un ordinateur est ouvert.</p>
+<br>
+</body>
+</html>

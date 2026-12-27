@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Appliquer les paramètres de sécurité</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1>Appliquer les paramètres de sécurité</h1>
+
+
+
+<p>Cette section aborde les différents points à prendre en considération lors de l'application des paramètres de sécurité.</p>
+
+
+
+<h2>À quel moment la stratégie est-elle appliquée</h2>
+
+
+
+<p>Lorsque vous avez terminé de modifier les paramètres de sécurité, ces derniers sont actualisés sur les ordinateurs liés à votre <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a>&nbsp;:
+
+
+
+<ul>
+
+<li>Lorsqu'un ordinateur est redémarré, ses paramètres de sécurité sont actualisés.
+
+</li>
+
+
+
+<li><noloc><span class="reuse" id="refreshpolicy">XOX</span></noloc>
+
+</li>
+
+</ul>
+
+</p>
+
+
+
+<p>Pour forcer un ordinateur à actualiser ses paramètres de sécurité ainsi que tous ses paramètres de <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>, consultez les instructions relatives à l'utilitaire de ligne de commandes <a id="specLoc" href="../ntcmds/refrgp.htm"><b>gpupdate</b></a>.
+
+</p>
+
+
+
+<h2>Priorité suivie lorsque plusieurs stratégies sont appliquées à un ordinateur</h2>
+
+
+
+<p>
+
+Lorsque des paramètres de sécurité sont définis par plusieurs stratégies, la priorité suivante s'applique (de la plus élevée à la plus faible)&nbsp;:
+
+<ul>
+
+<li>
+
+Stratégie de l'<a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a>
+
+</li>
+
+<li>
+
+Stratégie du <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a>
+
+</li>
+
+<li>
+
+Stratégie du <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">Site</a>
+
+</li>
+
+<li>
+
+Stratégie de l'<a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateur local</a>
+
+</li>
+
+</ul>
+
+</p>
+
+
+
+<p>Par exemple, lorsqu'il y a un conflit, la stratégie du domaine est prioritaire par rapport à la stratégie de sécurité locale d'un poste de travail qui est définie au niveau du domaine.  De la même façon, si ce même poste de travail est membre d'une unité d'organisation, les paramètres appliqués au niveau de la stratégie de sécurité de cette unité d'organisation sont prioritaires à la fois sur ceux appliqués au niveau du domaine et au niveau local.  Si le poste de travail est membre de plusieurs unités d'organisation, c'est l'unité qui le contient directement qui possède la priorité la plus élevée.</p>
+
+<p>Utilisez l'outil Jeux de stratégies résultants pour trouver quelles sont les stratégies appliquées à un ordinateur et l'ordre dans lequel elles le sont.  Pour plus d'informations, consultez <a id="specLoc" href="../rsop/rspintro.htm">Jeu de stratégie résultant </a>.</p>
+
+
+
+<a name="tattoo"></a><h2>Persistance des paramètres de sécurité</h2>
+
+
+
+<p>
+
+Les paramètres de sécurité peuvent persister même s'ils ne sont plus définis dans la stratégie d'origine qui a permis leur application.
+
+</p>
+
+
+
+<p>La persistance des paramètres de sécurité se produit lorsque&nbsp;:
+
+
+
+<ul>
+
+<li>
+
+Les paramètres n'étaient pas définis sur l'ordinateur local au moment où la stratégie de sécurité a été appliquée.
+
+</li>
+
+<li>
+
+Les paramètres s'appliquent à un objet du Registre dans la sous-arborescence du noeud <b>Registre</b>.
+
+</li>
+
+<li>Les paramètres s'appliquent à un objet Système de fichiers.
+
+</li>
+
+</ul>
+
+</p>
+
+
+
+<p>
+
+Lorsqu'une stratégie de groupe est appliquée à un ordinateur, cet ordinateur stocke les paramètres de sécurité locale dans une base de données. Si un objet Stratégie de groupe définit un paramètre de sécurité, puis ne le définit plus, ce paramètre est remplacé par celui stocké dans la base de données. Si aucun paramètre n'existe dans la base de données, il ne peut donc pas être remplacé et il reste appliqué tel quel. Ce comportement est parfois désigné par le terme <i>marquage</i>.
+
+</p>
+
+<p>
+
+Les paramètres de fichier et de Registre sont définis par la stratégie de sécurité tant qu'une autre valeur ne leur est pas appliquée.
+
+</p>
+
+
+
+<h2>Filtre des paramètres de sécurité basé sur l'appartenance à un groupe</h2>
+
+
+
+<p>
+
+Vous pouvez également décider que tel ou tel ordinateur se verra appliquer ou non un objet Stratégie de groupe en lui attribuant ou en lui refusant l'autorisation <b>Appliquer la stratégie de groupe</b> ou <b>Lecture</b> pour cet objet Stratégie de groupe. Ces deux autorisations sont nécessaires pour appliquer une stratégie de groupe.
+
+</p>
+
+
+
+
+
+</body>
+
+</html>
+

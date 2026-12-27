@@ -1,0 +1,117 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Action de filtrage</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecnegpol">Action de filtrage</a></h1>
+
+<p>Une action de filtrage définit les exigences en matière de sécurité qu'implique la transmission des données. Une action de filtrage peut être configurée pour remplir les fonctions suivantes&nbsp;:</p>
+<ul>
+<li>Autoriser le trafic (<b>Autoriser</b>)</li>
+<p>
+IPSec transmet le trafic à destination et en provenance du pilote TCP/IP sans modification ni exigence de sécurité. Cette option convient au trafic à partir de certains ordinateurs spécifiques qui ne prennent pas en charge IPSec. Veillez à limiter la liste de filtres IP à une étendue minimale lorsque vous utilisez ce type d'action de filtrage, de façon à ne pas laisser passer un trafic qui doit être sécurisé.
+</p>
+<li>Bloquer le trafic (<b>Refuser</b>)</li>
+<p>
+IPSec bloque le trafic de façon silencieuse. Veillez à utiliser une liste de filtres IP qui définit la plus petite étendue de trafic possible lorsque vous utilisez une action de filtrage de blocage, afin de ne pas entraver la communication d'ordinateurs valides.
+</p>
+<li>Négocier la sécurité IP (<b>Négocier la sécurité</b>)</li>
+<p>
+IPSec nécessite la négociation d'associations de sécurité et l'envoi ou la réception de trafic protégé à l'aide d'IPSec. Si vous sélectionnez cette option, vous pouvez également configurer les éléments suivants&nbsp;:
+</p>
+
+<ul>
+<li>Les méthodes de sécurité et leur ordre</li>
+<p>
+Pour plus d'informations, consultez <a id="specLoc" href="#sec_method">Méthodes de sécurité IPSec</a>.
+</p>
+<li>L'acceptation du trafic entrant initial non sécurisé (<b>Accepter les communications non sécurisées mais toujours répondre en utilisant IPSec</b>)</li>
+<p>
+IPSec permet qu'un paquet entrant correspondant à la liste de filtres configurée ne soit pas sécurisé (non protégé par IPSec). Cependant, la réponse sortante au paquet entrant doit, quant à elle, être protégée. Cette option est utile si vous utilisez la règle de réponse par défaut pour des clients. Si un groupe de serveurs est configuré pour utiliser une règle qui sécurise les communications avec n'importe quelle adresse IP et qui accepte des communications non sécurisées en ne répondant toutefois que par des communications sécurisées, l'activation de la règle de réponse par défaut sur des ordinateurs clients garantit que ces derniers répondront à la demande de négociation de la sécurité émise par le serveur. Cette option doit être désactivée pour les ordinateurs sécurisés connectés à Internet afin d'éviter les attaques de refus de service.
+</p>
+<li>L'autorisation de la communication avec des ordinateurs sur lesquels IPSec n'est pas activé (<b>Autoriser une communication non sécurisée avec un ordinateur qui n'utilise pas IPSec</b>)</li>
+<p>
+Si nécessaire, IPSec repasse en mode de communication non sécurisé. Il est probable, à nouveau, que vous ayez à limiter la liste de filtres IP à une étendue minimale. Sinon, en cas d'échec de la négociation pour quelque raison que ce soit, il se peut des données soient envoyées sans être sécurisées et ce, pour toutes les communications auxquelles s'applique la règle contenant cette action de filtrage. Envisagez de désactiver cette option si la communication non sécurisée constitue un problème à vos yeux. Sachez toutefois que cela risquer de bloquer la communication avec des ordinateurs qui ne peuvent pas lancer IPSec, comme des systèmes d'ancienne génération. Cette option doit être désactivée pour les ordinateurs sécurisés connectés à Internet afin d'éviter les attaques de refus de service.
+</p>
+<li>La génération de clés de session à partir de nouveau support de gestion des clés (<b>Session de clé principale PFS [Perfect Forward Secrecy]</b>)</li>
+<p>
+Cette option détermine si un support de gestion des clés principales existant peut être utilisé pour produire une nouvelle clé de session. L'activation d'une session de clé principale PFS garantit que le support de gestion des clés principales ne peut pas être employé pour générer plus d'une clé de session. Alors, un nouvel échange de clé Diffie-Hellman est effectué afin de produire un nouveau support de gestion des clés avant que la nouvelle clé de session ne soit générée. Cette option ne requiert pas la réauthentification de mode principal et exige moins de ressources que l'option Clé principale PFS  (Perfect Forward Secrecy).
+</p>
+</ul>
+</ul>
+
+<p>Pour plus d'informations sur la configuration des actions de filtrage, consultez <a id="specLoc" href="ipsec_neg-policy_create.htm">Pour ajouter ou modifier des actions de filtrage</a>.</p>
+
+<h2><a name="sec_method">Méthodes de sécurité IPSec</a></h2>
+
+<p>Chaque méthode de sécurité définit les exigences en matière de sécurité de toute communication à laquelle s'applique la règle associée. En créant plusieurs méthodes d'authentification, vous augmentez vos chances de trouver une méthode commune à deux ordinateurs. Le composant IKE lit la liste des méthodes de sécurité par ordre décroissant et envoie une liste des méthodes de sécurité autorisées à l'autre homologue. La première méthode commune aux deux ordinateurs est choisie. En général, les méthodes les plus sûres sont placées en haut de la liste et les moins sûres en bas de liste.</p>
+
+<h3><a name="H2_358268570">Méthodes de sécurité prédéfinies</a></h3>
+
+<p>Les méthodes de sécurité suivantes sont prédéfinies&nbsp;:</p>
+
+<ul>
+<li>Cryptage et intégrité</li>
+<p>
+Utilise le protocole ESP pour assurer la confidentialité (le cryptage) des données au moyen de l'algorithme 3DES (Triple Data Encryption Standard), pour garantir l'intégrité et l'authentification des données à l'aide de l'algorithme d'intégrité SHA1 (Secure Hash Algorithm&nbsp;1) et pour conserver la durée de vie par défaut des clés, à savoir 100&nbsp;Mo/1&nbsp;heure. Si vous devez absolument protéger les données et l'adressage (en-tête IP), vous pouvez créer une méthode de sécurité personnalisée. Si vous n'avez pas besoin de cryptage, utilisez la méthode de sécurité <b>Intégrité uniquement</b>.
+</p>
+<li>Intégrité uniquement</li>
+<p>
+Utilise le protocole ESP pour assurer l'intégrité et l'authentification des données au moyen de l'algorithme d'intégrité SHA1 et conserver la durée de vie par défaut des clés (100&nbsp;Mo, 1&nbsp;heure). Dans cette configuration, ESP ne garantit pas la confidentialité (le cryptage) des données. Ces fonctionnalités sont appropriées lorsque votre plan de sécurité implique des niveaux de sécurité standard.
+</p>
+</ul>
+
+<h3><a name="H2_358269344">Méthodes de sécurité personnalisées</a></h3>
+
+<p>Si les paramètres des méthodes prédéfinies <b>Cryptage et intégrité</b> ou <b>Intégrité uniquement</b> ne répondent pas à vos besoins en termes de sécurité, vous pouvez définir des méthodes de sécurité personnalisées. Par exemple, vous pouvez recourir à des méthodes personnalisées si le cryptage, l'intégrité des adresses, des algorithmes plus puissants ou des durées de vie de clés particulières sont requis. La définition d'une méthode de sécurité personnalisée vous permet de configurer les éléments suivants&nbsp;:</p>
+
+<ul>
+<li>Protocoles de sécurité</li>
+<p>Lors de la création d'une méthode de sécurité personnalisée, les protocoles AH (<b>Intégrité des adresses et des données sans cryptage</b>) et ESP (<b>Cryptage et intégrité des données</b>) peuvent être activés si le cryptage des données et l'intégrité de l'en-tête IP sont requis. Si vous choisissez d'activer les deux, vous ne devez pas spécifier d'algorithme d'intégrité pour ESP. L'algorithme que vous sélectionnez pour AH assure l'intégrité.</p>
+<li>Algorithme d'intégrité</li>
+<ul>
+<li>MD5 (Message Digest&nbsp;5), qui génère une clé&nbsp;128&nbsp;bits.</li>
+<li>SHA1 (Secure Hash Algorithm&nbsp;1), qui génère une clé&nbsp;160&nbsp;bits. SHA1 assure un hachage plus puissant que MD5 et est conforme à la norme FIPS (Federal Information Processing Standard).</li>
+</ul>
+<li>Algorithme de cryptage</li>
+<ul>
+<li>L'algorithme 3DES est le plus fiable parmi les combinaisons DES, mais est un peu plus lent. Il traite chaque bloc trois fois, à l'aide d'une clé unique de 56&nbsp;bits.</li>
+<li>DES est utilisé lorsque la sécurité renforcée qu'offre 3DES est inutile (3DES sollicite par ailleurs beaucoup plus de ressources). DES utilise une clé 56&nbsp;bits.</li>
+</ul>
+<li>Paramètres de la clé de session</li>
+<p>Les paramètres de la clé de session déterminent le moment où une nouvelle clé est générée, et non la manière dont elle est générée. Une durée de vie peut être exprimée en kilo-octets, en secondes ou les deux. Par exemple, si la communication dure 10&nbsp;000 secondes et que vous définissez une durée de vie des clés de 1000&nbsp;secondes, 10 clés seront générées pour achever le transfert. Cela garantit que, même si un intrus parvient à déterminer une clé de session et à déchiffrer une partie de la communication, il ne lui sera pas possible de déchiffrer la totalité de la communication. Par défaut, de nouvelles clés de session sont générées chaque fois que 100&nbsp;Mo de données ont été transmises ou toutes les heures. Notez qu'à chaque fois que la durée de vie d'une clé parvient à échéance, non seulement la clé est actualisée ou régénérée, mais l'association de sécurité est également renégociée.</p>
+</ul>
+
+<h3><a name="H2_358271210">Interfonctionnement des paramètres de cryptage</a></h3>
+
+<p>Lorsque IPSec assure la confidentialité des données entre un ordinateur <noloc>Windows&nbsp;XP</noloc> (ou un ordinateur Windows&nbsp;2000 qui dispose de High Encryption Pack ou du Service Pack&nbsp;2 ou ultérieur) et un autre ordinateur qui n'utilise pas l'algorithme 3DES, vous devez inclure l'algorithme DES à la liste des méthodes de sécurité. À défaut, l'ordinateur avec lequel vous essayez de communiquer risque de ne pas pouvoir conclure un accord de sécurité commun avec le vôtre. Si la confidentialité des données n'est pas nécessaire, vous pouvez sélectionner le format ESP avec un algorithme d'intégrité uniquement et définir <b>&lt;Aucun&gt;</b> pour le degré de cryptage. Sinon, vous pouvez sélectionner un format AH avec un algorithme d'intégrité.</p>
+
+<p>Pour plus d'informations sur la configuration des méthodes de sécurité, consultez <a id="specLoc" href="ipsec_sm_create.htm">Pour ajouter ou modifier des méthodes de sécurité IPSec</a>.</p>
+
+</body>
+</html>
+
+ 

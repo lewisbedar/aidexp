@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Enabling Process Dump</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_enabling_process_dump"></a>Activation du vidage du processus</h1>
+
+<p>La fonctionnalité de vidage du processus peut être utilisée pour obtenir des informations sur l'état d'une application lorsqu'une exception se produit, lorsque l'application échoue ou qu'elle se bloque. Pour obtenir une description des scénarios dans lesquels vous devez utiliser l'outil de vidage du processus dans COM+, consultez <a href="adprocessdump_1jhv.htm">Concepts de l'outil de vidage du processus</a>.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Les Services de composants n'effectuent aucune opération de gestion des fichiers de vidage. La taille des fichiers de vidage est généralement importante&nbsp;; il est donc recommandé aux utilisateurs de supprimer ou d'archiver ces fichiers de façon périodique.</p>
+
+<p><b>Pour vider une application lors d'une exception ou d'un échec</b>
+
+<ol>
+	<li>Dans l'outil d'administration Services de composants, recherchez l'application COM+ pour laquelle vous voulez activer le vidage du processus et cliquez dessus avec le bouton droit, puis cliquez sur <b>Propriétés</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'application, cliquez sur l'onglet <b>Vidage</b>.<br><br></li>
+
+	<li>Dans la zone de texte <b>Répertoire de vidage des images</b>, entrez le chemin d'accès complet au fichier de vidage. N'incluez pas le nom du fichier. Le chemin d'accès par défaut est %SystemRoot%\system32\com\dmp. <br><br></li>
+
+	<li>Dans la zone de liste <b>Nombre maximal d'images de vidage</b>, entrez le nombre maximal de fichiers de vidage à générer avant qu'une opération de remplacement ait lieu. La plage valide est comprise entre&nbsp;1 et 200&nbsp;fichiers&nbsp;; la valeur par défaut est&nbsp;5 fichiers.<br><br></li>
+
+	<li>Sous <b>Autoriser le traitement du vidage des images</b>, activez la case à cocher <b>Autoriser le vidage d'images lors d'une erreur de l'application</b>.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p><b>Pour vider une application lorsqu'elle se bloque</b>
+
+<ol>
+	<li class="tl">Dans le dossier <b>Exécution des processus</b> de l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'application COM+ qui est bloquée, puis cliquez sur <b>Vider</b>. </p>
+	<li class="tl">Un fichier de vidage est généré dans le dossier spécifié dans la zone de texte <b>Répertoire de vidage des images</b> sous l'onglet <b>Vidage</b> des pages de propriétés de l'application.</p></ol>
+
+<p>Pour plus d'informations sur la désactivation du vidage du processus, consultez <a href="adprocessdump_7m40.htm">Désactivation du vidage du processus</a>.</p>
+<br>
+</body>
+</html>

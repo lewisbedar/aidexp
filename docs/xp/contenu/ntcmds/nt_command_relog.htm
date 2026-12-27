@@ -1,0 +1,340 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Relog</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Relog</h1>
+
+
+
+<p>Extrait des compteurs de performances des journaux de compteurs de performances dans d'autres formats, tels que <b>TSV</b> (pour le texte délimité par des tabulations), <b>CSV</b> (pour le texte délimité par des virgules), <b>BIN</b> (pour le texte binaire) ou <b>SQL</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>relog</b> [<i>NomFichier</i> [<i>nomfichier ...</i>]] [<b>-a</b>] [<b>-c</b>  <i>Chemin</i> [<i>chemin ...</i>]]</nobr> [<b>-cf</b> <i>NomFichier</i>] [<b>-f</b>  {<b>bin</b>|<b>csv</b>|<b>tsv</b>|<b>SQL</b>}] [<b>-t</b> <i>valeur</i>] [<b>-o</b> {<i>fichiersortie</i> | <i>Compteur_journalDSN!</i>}] [<b>-b</b> <i>M/j/aaaa</i> <i>[[hh:]mm:]ss</i>] [<b>-e</b> <i>M/j/aaaa</i> <i>[[hh:]mm:]ss</i>] [<b>-config</b> <i>NomFichier</i>] [<b>-q</b>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>NomFichier</i> [<i>nomfichier ...</i>]</dt>
+
+
+
+<dd>Spécifie le chemin du journal d'un compteur de performances existant. Vous pouvez indiquer plusieurs fichiers d'entrée.</dd>
+
+
+
+<dt><b>-a</b> </dt>
+
+
+
+<dd>Ajoute le fichier de sortie au lieu de l'écraser. Cette option ne s'applique pas au format SQL pour lequel la valeur par défaut est toujours l'ajout.</dd>
+
+
+
+<dt><b>-c</b> <i>Chemin</i> [<i>chemin ...</i>]</dt>
+
+
+
+<dd>Spécifie le chemin d'accès du compteur de performances à enregistrer. Pour spécifier plusieurs chemins d'accès de compteurs de performances, séparez-les par un espace et insérez les chemins d'accès des compteurs entre guillemets (par exemple, <b>&quot;</b><i>CheminCompteur1</i>&nbsp;<i>CheminCompteur2</i><b>&quot;</b>).</dd>
+
+
+
+<dt><b>-cf</b> <i>Nomfichier</i></dt>
+
+
+
+<dd>Spécifie le chemin d'accès du fichier texte qui répertorie les compteurs de performances à inclure dans un fichier d'enregistrement. Utilisez cette option pour répertorier les chemins d'accès dans un fichier d'entrée, à raison d'un chemin par ligne. Par défaut, tous les compteurs dans le fichier journal d'origine sont enregistrés.</dd>
+
+
+
+<dt><b>-f</b> {<b>bin</b>|<b>csv</b>|<b>tsv</b>|<b>SQL</b>}</dt>
+
+
+
+<dd>Spécifie le chemin d'accès du format de fichier de sortie. Le format par défaut est <i>bin</i>. Dans le cas d'une base de données&nbsp;SQL, le fichier de sortie spécifie le journal_compteurDSN!. Pour spécifier l'emplacement de la base de données, vous pouvez utiliser le Gestionnaire&nbsp;ODBC afin de configurer le&nbsp;DNS&nbsp;(Database&nbsp;System&nbsp;Name).</dd>
+
+
+
+<dt><b>-t</b> <i>valeur</i></dt>
+
+
+
+<dd>Spécifie les intervalles d'échantillon dans &quot;<i>n</i>&quot; enregistrements. Inclut chaque énième point de données dans le fichier d'enregistrement. La valeur par défaut est chaque point de données.</dd>
+
+
+
+<dt><b>-o</b> {<i>fichiersortie</i> | <i>Journal_CompteurDSN!</i>}</dt>
+
+
+
+<dd>Spécifie le chemin d'accès de la base de données SQL ou du fichier de sortie dans lesquels les compteurs seront écrits.</dd>
+
+
+
+<dt><b>-b</b> <i>M/j/aaaa</i> <i>hh[:mm[:ss]]</i></dt>
+
+
+
+<dd>Spécifie l'heure de début pour la copie du premier enregistrement à partir du fichier d'entrée. La date et l'heure doivent posséder le format adéquat (<i>M/j/aaaa</i> <i>hh:mm:ss</i>).</dd>
+
+
+
+<dt><b>-e</b> <i>M/j/aaaa</i> <i>hh[:mm[:ss]]</i></dt>
+
+
+
+<dd>Spécifie l'heure de fin pour la copie du dernier enregistrement à partir du fichier d'entrée. La date et l'heure doivent posséder le format adéquat (<i>M/j/aaaa</i> <i>hh:mm:ss</i>).</dd>
+
+
+
+<dt><b>-config</b> <i>Nom_fichier</i></dt>
+
+
+
+<dd>Spécifie le chemin d'accès du fichier de paramètres contenant les paramètres de la ligne de commande.</dd>
+
+
+
+<dt><b>-q</b></dt>
+
+
+
+<dd>Affiche les compteurs de performances et les plages horaires des fichiers journaux spécifiés dans le fichier d'entrée.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>
+
+Format du chemin d'accès du compteur
+
+<p>Le format général des chemins de compteur est le suivant&nbsp;: [\\<i>Ordinateur</i>]\<i>objet</i>[parent/<i>instance#index</i>]\<i>compteur</i>] où&nbsp;:</p>
+
+<p>Les composants parent, instance, index et compteur du format peuvent contenir un nom valide ou un caractère générique. Les composants ordinateur, parent, instance et index ne sont pas nécessaires pour tous les compteurs.</p>
+
+<p>Vous déterminez les chemins d'accès des compteurs en fonction du compteur proprement dit. Par exemple, l'objet <i>DisqueLogique</i> a un <i>index</i> d'instance. Vous devez donc spécifier le <i>#index</i> ou un caractère générique. Par conséquent, vous pouvez utiliser le format suivant&nbsp;:</p>
+
+<p>\DisqueLogique(*/*#*)\*</p>
+
+<p>Par comparaison, l'objet <i>Processus</i> ne nécessite pas d'<i>index</i> d'instance. Par conséquent, vous pouvez utiliser le format suivant&nbsp;:</p>
+
+<p>\Processus(*)\Processus ID</p>
+
+<p>La liste ci-dessous présente les formats possibles&nbsp;:</p>
+
+<ul>
+
+<li>\\machine\objet(parent/instance#index)\compteur</li>
+
+<li>\\machine\objet(parent/instance)\compteur</li>
+
+<li>\\machine\objet(instance#index)\compteur</li>
+
+<li>\\machine\objet(instance)\compteur</li>
+
+<li>\\machine\objet\compteur</li>
+
+<li>\objet(parent/instance#index)\compteur</li>
+
+<li>\objet(parent/instance)\compteur</li>
+
+<li>\objet(instance#index)\compteur</li>
+
+<li>\objet(instance)\compteur</li>
+
+<li>\objet\compteur</li>
+
+</ul>
+
+
+
+<p>Si un caractère générique est spécifié dans le nom du parent, toutes les instances de l'objet spécifié correspondant à l'instance spécifiée et aux champs du compteur sont renvoyées.</p>
+
+<p>Si un caractère générique est spécifié dans le nom de l'instance, toutes les instances de l'objet et de l'objet parent spécifiés seront renvoyées si tous les noms d'instance correspondant à l'index spécifié correspondent au caractère générique.</p>
+
+<p>Si un caractère générique est spécifié dans le nom de compteur, tous les compteurs de l'objet spécifié sont renvoyés.</p>
+
+<p>Les chemins de compteur partiels (par exemple, pro*) ne sont pas pris en charge.</p>
+
+</li>
+
+<li>Fichiers compteur
+
+<p>Les fichiers compteur sont des fichiers texte qui répertorient un ou plusieurs compteurs de performances dans le journal existant. Copiez le nom complet du compteur à partir du journal ou de la sortie <b>-q</b> au format [\\<i>Ordinateur</i> \ <i>objet</i> [<i>instance</i>] \ <i>compteur</i>]. Indiquez un chemin de compteur par ligne.</p>
+
+</li>
+
+<li>
+
+Copie des compteurs
+
+<p>Lors de son exécution, la commande Relog copie les compteurs spécifiés à partir de chaque enregistrement dans le fichier d'entrée, en convertissant le format si nécessaire. Les chemins d'accès avec des caractères génériques sont autorisés dans le fichier compteur.</p>
+
+</li>
+
+<li>
+
+Enregistrement des sous-ensembles de fichiers d'entrée
+
+<p>Utilisez le paramètre <b>-t</b> pour indiquer que les fichiers d'entrée sont insérés dans des fichiers de sortie, tous les énièmes enregistrements. Par défaut, les données sont reconsignées à partir de chaque enregistrement.</p>
+
+</li>
+
+<li>
+
+Utilisation des paramètres <b>-b</b> et <b>-e</b> avec les fichiers journaux
+
+<p>Vous pouvez spécifier que vos journaux de sortie incluent des enregistrements antérieurs à l'heure de début (<b>-b</b>) afin de fournir des données pour les compteurs qui nécessitent des valeurs de calcul de la valeur formatée. Le fichier de sortie comprendra les derniers enregistrements des fichiers d'entrée avec des dates antérieures au paramètre d'heure de fin&nbsp;(<b>-e</b>).</p>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-config</b>
+
+<p>Le contenu du fichier de paramètres utilisé avec l'option <b>-config</b> doit avoir le format suivant&nbsp;:</p>
+
+<p>[<i>option_commande</i>]</p>
+
+<p><i>valeur</i></p>
+
+où <i>option_commande</i> est une option de la ligne de commande et <i>valeur</i> spécifie sa valeur. Par exemple&nbsp;:
+
+<p>[o]</p>
+
+<p>output.txt</p>
+
+<p>[f]</p>
+
+<p>csv</p>
+
+<p>[t]</p>
+
+<p>5</p>
+
+</li>
+
+
+
+<li>
+
+<p>Pour plus d'informations sur l'incorporation de <b>Relog</b> dans vos scripts <a class="glossaire" role="button" tabindex="0" title="Infrastructure de gestion qui, dans Windows, prend en charge la surveillance et le contrôle des ressources du système par l&#x27;intermédiaire d&#x27;un jeu commun d&#x27;interfaces, et qui fournit un modèle de fonctionnement, de configuration et d&#x27;état de Windows qui se caractérise par sa cohérence et son organisation logique.">WMI (Windows Management Instrumentation)</a>, reportez-vous à l'analyse et aux journaux de scripts à l'adresse <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=257" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web des kits de ressources Microsoft <noloc>Windows</noloc></a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour échantillonner les journaux de suivi existants à des intervalles fixes de&nbsp;30, répertorier les chemins d'accès de compteurs, les fichiers de sortie et les formats, tapez la commande suivante&nbsp;:</p>
+
+
+
+<p><b>Relog c:\perflogs\daily_trace_log.blg -cf counter_file.txt -o c:\perflogs\reduced_log.csv -t 30 -f csv</b></p>
+
+
+
+<p>Pour échantillonner les journaux de suivi existants à des intervalles fixes de&nbsp;30, répertorier les chemins d'accès de compteurs et les fichiers de sortie, tapez la commande suivante&nbsp;:</p>
+
+
+
+<p><b>Relog c:\perflogs\daily_trace_log.blg  -cf counter_file.txt -o c:\perflogs\reduced_log.blg -t 30</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_command_logman.htm">Logman</a></li><li><a href="nt_command_tracerpt.htm">Tracerpt</a></li><li><a href="nt_command_typeperf.htm">Typeperf</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

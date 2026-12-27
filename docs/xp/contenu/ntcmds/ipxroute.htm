@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ipxroute</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Ipxroute</h1>
+
+<p>
+
+Affiche et modifie les informations relatives aux tables de routage utilisées par le protocole IPX.  Utilisé sans paramètres, <b>ipxroute</b> affiche les paramètres par défaut des paquets envoyés aux adresses inconnues, de diffusion et multidiffusion.</p>
+
+
+
+
+
+<h2>Syntaxe</h2>
+
+<p>
+
+<b>ipxroute serveurs</b> [<b>/type=</b><i>x</i>]</p>
+
+<p>
+
+<b>ipxroute ripout</b> <i>Réseau</i></p>
+
+<p>
+
+<b>ipxroute resolve</b> {<b>guid</b> | <b>name</b>} {<i>GUID</i> | <i>NomCarte</i>}</p>
+
+<p>
+
+<b>ipxroute board=</b><i>n</i> [<b>def</b>] [<b>gbr</b>] [<b>mbr</b>] [<b>remove=</b><i>xxxxxxxxxxxx</i>]</p>
+
+<p>
+
+<b>ipxroute config</b></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+
+
+	<dt><b>serveurs</b> [<b>/type=</b><i>x</i>]</dt> 
+
+
+
+	<dd>Affiche la table des points d'accès au service (SAP, <i>Service Access Point</i>) pour le type de serveur spécifié. <i>x</i> doit être un entier. <b>/type=4</b>, par exemple, affiche tous les serveurs de fichiers. Si vous ne spécifiez pas <b>/type</b>, <b>ipxroute servers</b> affiche tous les types de serveurs, en les répertoriant par nom.</dd>
+
+
+
+	<dt><b>ripout</b> <i>Réseau</i></dt>
+
+	<dd>Détecte si <i>Réseau</i> est accessible en consultant la table de routage de la pile IPX et en envoyant une demande RIP si nécessaire. <i>Réseau</i> représente le numéro de segment du réseau IPX</dd>.
+
+
+
+	<dt><b>resolve</b> {<b>guid</b> | <b>name</b>} {<i>GUID</i> | <i>NomCarte</i>}</dt>
+
+	<dd>Interprète le nom du GUID à partir de son nom convivial, ou le nom convivial à partir de son GUID.</dd>
+
+	
+
+	<dt><b>carte=</b><i>n</i></dt>
+
+	<dd>Spécifie la carte réseau qui fait l'objet de la requête ou pour laquelle vous définissez des paramètres.</dd>
+
+
+
+	<dt><b>def</b></dt>
+
+	<dd>Envoie les paquets en diffusion ALL ROUTES. Si un paquet est transmis à une adresse MAC unique ne figurant pas dans la table de routage source, <b>ipxroute</b> envoie ce paquet par défaut à la diffusion SINGLE ROUTES.</dd>
+
+
+
+	<dt><b>gbr</b></dt>
+
+	<dd>Envoie les paquets en diffusion ALL ROUTES. Si un paquet est transmis à l'adresse de diffusion (FFFFFFFFFFFF), <b>ipxroute</b> l'envoie par défaut à la diffusion SINGLE ROUTES.</dd>
+
+
+
+	<dt><b>mbr</b></dt>
+
+	<dd>Envoie les paquets en diffusion ALL ROUTES. Si un paquet est transmis à une adresse multidiffusion (C000xxxxxxxx), <b>ipxroute</b> l'envoie par défaut à la diffusion SINGLE ROUTES.</dd>
+
+
+
+	<dt><b>remove=</b><i>xxxxxxxxxxxx</i></dt>
+
+	<dd>Supprime l'adresse de nœud donnée de la table de routage source.</dd>
+
+
+
+	<dt><b>config</b></dt>
+
+	<dd>Affiche des informations sur toutes les liaisons pour lesquelles IPX est configuré.</dd>
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+
+
+<h2>Exemple</h2>
+
+
+
+Pour afficher les segments réseau liés à la station de travail, son adresse de nœud et le type de trame utilisé, tapez la commande suivante&nbsp;:
+
+
+
+<p><b>ipxroute config</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p>
+
+<span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="tcpip_utils.htm">Utilitaires et services TCP/IP</a></li></ul>
+
+</p>
+
+</body>
+
+</html>
+
+
+
+
+

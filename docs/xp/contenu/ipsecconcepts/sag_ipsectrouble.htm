@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSectrouble">Résolution des problèmes</a></h1>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le trafic n'est pas sécurisé.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Aucune association de sécurité (SA, <i>Security Association</i>) IPSec pour la sécurisation du trafic (également appelée SA matérielle) n'est établie.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ce problème peut se produire soit si les listes de filtres n'ont pas été configurées correctement, soit si les communications non sécurisées sont autorisées (par une fonction appelée «&nbsp;retour à la communication en texte clair&nbsp;»). Examinez les stratégies attribuées aux deux homologues IPSec et, d'après les règles, les listes de filtres et les paramètres d'action de filtrage, déterminez si IPSec exige la sécurisation du trafic. Vérifiez si l'option <b>Autoriser une communication non sécurisée avec un ordinateur qui n'utilise pas IPSec</b> de l'onglet <b>Méthodes de sécurité</b> de l'action de filtrage appropriée est activée. À l'aide du journal d'audit, déterminez la cause de l'échec de la négociation.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a>&nbsp;; <a id="specLoc" href="ipsec_sm_create.htm">Pour ajouter ou modifier des méthodes de sécurité IPSec</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La négociation de l'association de sécurité IPSec échoue.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Aucune association de sécurité IPSec pour la sécurisation du trafic (également appelée SA matérielle) n'est établie. Si le retour à la communication en texte clair est activé pour permettre à des ordinateurs sécurisés de communiquer avec des ordinateurs n'utilisant pas IPSec, un échec de la négociation était à prévoir.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Un échec de la négociation entre deux ordinateurs utilisant IPSec se produit souvent lorsque les stratégies par défaut sont utilisées sur deux homologues IPSec alors que l'un d'entre eux (ou les deux) ne fait pas partie d'un domaine Active Directory. Les ordinateurs Windows&nbsp;XP Édition familiale ne prennent en charge ni l'appartenance à un domaine Active Directory, ni la méthode d'authentification Kerberos&nbsp;V5. Ou, c'est cette méthode qui est utilisée par les stratégies par défaut, et elle ne fonctionne pas sur les ordinateurs n'appartenant pas à un domaine Active Directory. Un échec de la négociation entre deux ordinateurs IPSec trouve généralement son origine dans la non-concordance d'une méthode d'échange de clés, d'authentification ou de sécurité. Examinez les stratégies attribuées aux deux homologues IPSec et, d'après les paramètres avancés, les règles, les listes de filtres et les paramètres d'action de filtrage, déterminez si IPSec doit sécuriser le trafic. Si c'est le cas, vérifiez s'il n'existe pas une erreur de concordance d'une méthode d'échange de clés, d'authentification ou de sécurité qui entrave la négociation d'une association de sécurité matérielle. À l'aide du journal d'audit, déterminez la cause de l'échec de la négociation.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a>&nbsp;; <a id="specLoc" href="ipsec_sm_create.htm">Pour ajouter ou modifier des méthodes de sécurité IPSec</a>&nbsp;; <a id="specLoc" href="ipsec_authentication.htm">Pour définir les méthodes d'authentification IPSec</a>&nbsp;; <a id="specLoc" href="ipsec_key_exchange_sm.htm">Pour créer des méthodes de sécurité pour l'échange de clés</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La négociation d'une association de sécurité IPSec échoue avec l'authentification par certificat.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les certificats d'ordinateur voulus ne sont pas installés sur les homologues IPSec.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Installez les certificats d'ordinateur voulus sur les homologues IPSec.</p>
+	<p><b>Cause:</b>&nbsp;&nbsp;Une Autorité de certification (CA, <i>Certification Authority</i>) incorrecte est sélectionnée dans la méthode d'authentification.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Pour les règles de chaque homologue IPSec, sélectionnez l'Autorité de certification qui a délivré le certificat d'ordinateur installé sur l'autre homologue IPSec.</p>
+
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a>&nbsp;; <a id="specLoc" href="sag_ipsecauthenticte.htm">Méthodes d'authentification</a>&nbsp;; <a id="specLoc" href="ipsec_authentication.htm">Pour définir les méthodes d'authentification IPSec</a></p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Certains ordinateurs sont incapables de communiquer avec des ordinateurs sécurisés.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les ordinateurs sécurisés utilisent une stratégie de verrouillage qui exige des ordinateurs clients qu'ils établissent des communications sécurisées. Les ordinateurs qui ne sont pas en mesure de communiquer ne disposent pas d'une règle qui prescrit l'établissement de communications sécurisées.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vous pouvez soit autoriser les demandes de connexion entrante non sécurisées sur les serveurs sécurisés, soit créer pour les ordinateurs ne pouvant pas communiquer d'autres règles qui leur permettront d'établir une communication sécurisée avec les ordinateurs sécurisés.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="ipsec_neg-policy_create.htm">Pour ajouter ou modifier des actions de filtrage</a></p>	
+<br>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les ordinateurs clients ne prennent pas en charge IPSec et les ordinateurs sécurisés interdisent les communications non sécurisées.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vous pouvez soit installer des clients prenant en charge IPSec, soit reconfigurer les ordinateurs sécurisés de sorte qu'ils autorisent la communication avec des ordinateurs n'utilisant pas IPSec. </p>
+<br>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Certains ordinateurs sont pourvus d'une stratégie dont la méthode d'échange de clés, d'authentification ou de sécurité ne correspond pas à celle de la stratégie des ordinateurs sécurisés.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Examinez les stratégies attribuées aux deux homologues IPSec et, d'après les paramètres avancés, les règles, les listes de filtres et les paramètres d'action de filtrage, déterminez si IPSec doit sécuriser le trafic. Si c'est le cas, vérifiez s'il n'existe pas une erreur de concordance d'une méthode d'échange de clés, d'authentification ou de sécurité qui entrave la négociation d'une association de sécurité matérielle. À l'aide du journal d'audit, déterminez la cause de l'échec de la négociation.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a>&nbsp;; <a id="specLoc" href="ipsec_sm_create.htm">Pour ajouter ou modifier des méthodes de sécurité IPSec</a>&nbsp;; <a id="specLoc" href="ipsec_authentication.htm">Pour définir les méthodes d'authentification IPSec</a>&nbsp;; <a id="specLoc" href="ipsec_key_exchange_sm.htm">Pour créer des méthodes de sécurité pour l'échange de clés</a></p>	
+
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La stratégie IPSec de l'ordinateur local n'est pas utilisée.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'ordinateur fait partie d'un domaine Active Directory et reçoit une stratégie IPSec s'appliquant au domaine.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Tous les membres du domaine reçoivent une stratégie IPSec au niveau du domaine, qui est prioritaire sur la stratégie IPSec locale et ses paramètres. Pour empêcher cela, supprimez l'ordinateur du domaine.</p>
+<br>
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les services IPSec ne sont pas en cours d'exécution.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Démarrez ou redémarrez les services IPSec.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsecparestart.htm">Pour redémarrer les services IPSec</a></p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'attribution ou la suppression de l'attribution d'une stratégie de sécurité IP est impossible</a>.</p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Il est impossible d'attribuer une stratégie (ou d'en supprimer l'attribution) lorsque des stratégies de sécurité IP sont utilisées pour Active Directory.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Pour attribuer des stratégies basées sur Active Directory, utilisez Stratégies de sécurité IP du composant logiciel enfichable Stratégie de groupe.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="ipsec_sec_pol_assign_domain_policy.htm">Pour attribuer une stratégie IPSec ou supprimer son attribution dans une stratégie de groupe</a></p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">DES est utilisé alors que 3DES est indispensable</a>.</p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'homologue IPSec est un ordinateur Windows&nbsp;2000 sur lequel ni Windows&nbsp;2000 High Encryption Pack, ni le Service Pack&nbsp;2 (ou ultérieur) Windows&nbsp;2000 n'est installé.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Installez soit Windows&nbsp;2000 High Encryption Pack, soit le Service Pack&nbsp;2 (ou ultérieur) Windows&nbsp;2000 sur cet ordinateur Windows&nbsp;2000.</p>
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Du trafic non sécurisé est envoyé à un serveur sécurisé.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le client utilise la règle de réponse par défaut.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Lorsque le client utilise la règle de réponse par défaut, il envoie des paquets non sécurisés soit au moment où il établit la communication, soit quand il la rétablit après un délai suffisamment long pour qu'un dépassement de délai se produise au niveau de l'association de sécurité de mode rapide et de la liste de filtres dynamique. Pour empêcher ce genre de situation, créez des règles supplémentaires pour les ordinateurs clients qui établissent toujours des communications sécurisées avec des serveurs sécurisés.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsecsec_con.htm">Considérations relatives à la sécurité IPSec</a></p>	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'Observateur d'événements affiche des messages d'erreur relatifs à IPSec</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le problème peut provenir de l'Agent de stratégie IPSec ou du service Oakley.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Consultez les journaux des événements système et sécurité en y recherchant des messages susceptibles de vous aider à déterminer la cause du problème.</p>
+	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Un message d'erreur s'affiche pour signaler que l'emplacement d'une stratégie est incorrect</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Cette erreur peut se produire si l'Agent de stratégie IPSec tente d'extraire une stratégie à partir d'un emplacement de stockage incorrect. </p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Examinez les événements propres à l'Agent de stratégie IPSec dans son journal ainsi que dans l'Observateur d'événements et recherchez-y des éventuels messages indiquant l'emplacement à partir duquel la stratégie est extraite (Registre local ou domaine). Si la clé <nobr><b>HKLM</b>\<b>SOFTWARE</b><wbr>\<b>Policies</b><wbr>\<b>Microsoft</b><wbr>\<b>Windows</b><wbr>\<b>IPSec</b><wbr>\<b>GPTIPSECPolicy</b></nobr> a la valeur&nbsp;1, cela signifie que la stratégie IPSec est extraite d'Active Directory. Elle est tirée du Registre dans les autres cas. Au démarrage, l'ordinateur local avertit l'utilisateur qu'une stratégie de domaine est en vigueur. Si la stratégie est supposée s'appliquer au domaine mais qu'elle ne peut être extraite, vous pouvez supprimer <nobr><b>HKLM</b>\<b>SOFTWARE</b><wbr>\<b>Microsoft</b><wbr>\<b>Windows</b><wbr>\<b>CurrentVersion</b><wbr>\<b>Group Policy</b><wbr>\<b>History</b></nobr> et redémarrer l'ordinateur.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+     Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, sauvegardez toutes les données importantes de votre ordinateur.
+    </li>
+</ul>
+	
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Afficher les journaux des événements</a>.</p>	
+
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">L'Observateur d'événements affiche un message d'erreur indiquant un index SPI incorrect</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Cette erreur peut survenir si la valeur de la durée de vie d'une clé est trop faible ou si l'association de sécurité a expiré, mais que l'expéditeur continue à transmettre des données au destinataire.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Pour identifier le problème et le corriger, utilisez le Moniteur de sécurité IP pour examiner le nombre de nouvelles clés générées. Si le nombre de nouvelles clés générées est trop grand par rapport au temps durant lequel la connexion est restée active, définissez des durées de vie des clés plus longues dans la stratégie. Les valeurs appropriées des connexions Ethernet à trafic intense sont supérieures à 50&nbsp;mégaoctets et à cinq minutes. Cet événement est généralement enregistré dans le journal quand une association de sécurité a été supprimée sur l'un des homologues IPSec, alors que l'autre homologue envoie du trafic sécurisé en utilisant cette association. Il s'agit d'un problème, en général temporaire, qui se produit sur les systèmes très occupés et qui se résout automatiquement.</p>
+	
+
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le composant logiciel enfichable Moniteur de sécurité IP affiche le message d'erreur «&nbsp;Le serveur IPSec n'est pas disponible ou n'est pas compatible avec le moniteur IPSec&nbsp;».</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous utilisez le composant logiciel enfichable Moniteur de sécurité IP pour surveiller IPSec sur un ordinateur Windows&nbsp;2000.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Le composant logiciel enfichable Moniteur de sécurité IP peut être utilisé uniquement pour l'analyse de la sécurité du protocole Internet (IPSec) sur les ordinateurs <noloc>Windows&nbsp;XP</noloc>. Pour contrôler IPSec sur un ordinateur Windows&nbsp;2000, employez la commande ipsecmon à l'invite de commandes Windows&nbsp;2000 de l'ordinateur en question.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a></p>	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Je ne parviens pas à configurer IPSec ou à afficher les statistiques IPSec sur un ordinateur à l'aide de la commande ipseccmd.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous utilisez ipseccmd pour configurer IPSec ou afficher les statistiques IPSec sur un ordinateur Windows&nbsp;2000.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;La commande ipseccmd peut être utilisée uniquement pour la configuration de la sécurité du protocole Internet (IPSec) sur les ordinateurs <noloc>Windows&nbsp;XP</noloc>. Pour configurer des stratégies IPSec, des filtres et des actions de filtrage à l'invite de commandes d'un ordinateur Windows&nbsp;2000, utilisez la commande ipsecpol contenue dans le Kit de ressources techniques de Windows&nbsp;2000 Server.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_ipsec_tools.htm">Outils de résolution des problèmes</a></p>	
+	</div>
+	</td>
+</tr>
+
+</table>
+
+</body>
+</html>
+
+ 

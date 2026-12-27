@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Obtention d'une prise en charge de pilote de périphérique Plug-and-Play</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="pnp_driver_support">Obtention d'une prise en charge de pilote de périphérique Plug-and-Play</a></h1>
+
+<p><noloc>Windows</noloc> <a class="glossaire" role="button" tabindex="0" title="En matière de logiciel, ajouter des dossiers et des fichiers de programme à votre disque dur et des données connexes à votre Registre afin que votre logiciel s&#x27;exécute correctement. L&#x27;installation se distingue de la mise à jour dans laquelle les fichiers de programme, les dossiers et les entrées de Registre existants sont mis à jour et remplacés par une version plus récente. &lt;p&gt;En matière de matériel, connecter physiquement le périphérique à l&#x27;ordinateur, charger les pilotes de périphériques sur l&#x27;ordinateur, et configurer les paramètres ainsi que les propriétés du périphérique.&lt;/p&gt;">installe</a> un périphérique <a class="glossaire" role="button" tabindex="0" title="Ensemble de spécifications développé par Intel qui permet à un ordinateur de détecter et de configurer automatiquement un périphérique, ainsi que d&#x27;installer les pilotes appropriés.">Plug-and-Play</a> et son <a class="glossaire" role="button" tabindex="0" title="Programme qui permet à un périphérique spécifique, comme un modem, un adaptateur réseau ou une imprimante de communiquer avec le système d&#x27;exploitation. Tout périphérique installé sur votre système ne peut être utilisé par Windows que lorsque le pilote approprié a été installé et configuré. &lt;p&gt;Si un périphérique est répertorié dans la liste de compatibilité matérielle (HCL), un pilote est généralement fourni avec Windows. Les pilotes de périphériques se chargent automatiquement (pour tous les périphériques activés) au démarrage de l&#x27;ordinateur, et s&#x27;exécutent ensuite de manière invisible.&lt;/p&gt;">pilote</a> automatiquement. Cependant, si vous choisissez d'installer un pilote ou un <a class="glossaire" role="button" tabindex="0" title="Tout équipement qui peut être connecté à un réseau ou à un ordinateur ; par exemple, une imprimante, une manette de jeu, une carte modem ou tout autre équipement périphérique. Les périphériques requièrent normalement un pilote de périphérique pour fonctionner avec &lt;noloc&gt;Windows&lt;/noloc&gt;.">périphérique</a> matériel ancien, il se peut que la prise en charge Plug-and-Play soit incomplète ou totalement absente.</p>
+		
+<p>Dans certains cas, l'utilisation d'un pilote Plug-and-Play avec un périphérique <a class="glossaire" role="button" tabindex="0" title="Périphérique (par exemple, une imprimante, un modem ou un contrôleur de jeu) dont les paramètres matériels doivent être configurés manuellement avant utilisation. Les périphériques non Plug-and-Play deviennent une denrée toujours plus rare ; nombre de fabricants abandonnent leur production au profit des périphériques Plug-and-Play. Le modèle non Plug-and-Play concerne traditionnellement les équipements plus anciens.">non Plug-and-Play</a> permet de bénéficier de certaines fonctionnalités Plug-and-Play. Bien que le système ne puisse pas reconnaître le matériel et charger les pilotes appropriés automatiquement, le logiciel Plug-and-Play peut surveiller l'installation en allouant les ressources, en dialoguant avec le composant Options d'alimentation du Panneau de configuration et en enregistrant les problèmes éventuels dans le <a class="glossaire" role="button" tabindex="0" title="Processus d&#x27;enregistrement d&#x27;une entrée d&#x27;audit dans le journal d&#x27;audit quand certains événements se produisent, notamment le démarrage et l&#x27;arrêt des services ou les ouvertures et fermetures de session des utilisateurs et l&#x27;accès aux ressources. L&#x27;Observateur d&#x27;événements vous permet d&#x27;examiner les événements Windows ainsi que les événements d&#x27;intégration réseau AppleTalk.">journal des événements</a>.</p>
+
+<p>Généralement, il est impossible d'installer un matériel non Plug-and-Play sans effectuer de configuration manuelle. Utilisez l'Assistant Ajout de matériel, accessible via le Panneau de configuration, ou le <a class="glossaire" role="button" tabindex="0" title="Outil d&#x27;administration qui vous permet de gérer les périphériques de votre ordinateur. Grâce au Gestionnaire de périphériques, vous pouvez afficher et modifier les propriétés des périphériques, mettre à jour les pilotes de périphérique, configurer les paramètres des périphériques et désinstaller ces derniers.">Gestionnaire de périphériques</a> pour modifier les paramètres de ces périphériques anciens.</p>
+
+<p>Avant de <a class="glossaire" role="button" tabindex="0" title="En matière de logiciel, suppression de votre disque dur des dossiers et des fichiers de programme et suppression des données correspondantes dans le Registre afin que le logiciel ne soit plus disponible. &lt;p&gt;En matière de matériel, suppression de votre disque dur des pilotes de périphérique correspondant et retrait physique du périphérique de l&#x27;ordinateur.&lt;/p&gt;">désinstaller</a> un périphérique Plug-and-Play, vous devez utiliser le Gestionnaire de périphériques pour informer <noloc>Windows</noloc> de votre intention. Une fois que <noloc>Windows</noloc> a reçu cette notification, les pilotes du périphérique ne sont plus chargés automatiquement au démarrage de l'ordinateur.</p>
+
+<p class="important">Important</p>
+
+<ul>
+<li>Vous devez avoir ouvert une session en tant qu'administrateur ou que membre du groupe Administrateurs pour installer un périphérique à l'aide de l'Assistant Ajout de matériel (accessible via le Panneau de configuration) ou du Gestionnaire de périphériques. Si votre ordinateur est connecté à un réseau, les paramètres de stratégie réseau peuvent également vous empêcher d'installer un matériel. Si un administrateur a déjà chargé les pilotes du périphérique, vous pouvez installer le périphérique même si vous n'avez pas les privilèges de l'administrateur.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hardware_install_device.htm">Installer un périphérique non Plug-and-Play</a></li><li><a href="../devmgr/devmgr_changing_drivers.htm">Mettre à jour ou changer un pilote de périphérique</a></li><li><a href="hardware_overview.htm">Vue d&#x27;ensemble du matériel</a></li><li><a href="hardware_install_pnp_device.htm">Installer un périphérique</a></li><li><a href="../devmgr/devmgr_start_stop_nonplugplay_drivers.htm">Démarrer et arrêter des pilotes non Plug-and-Play</a></li><li><a href="../howto/snap_dev_mgr.htm">Utilisation du Gestionnaire de périphériques</a></li><li><a href="../howto/snap_event_viewer.htm">Utilisation de l&#x27;Observateur d&#x27;événements</a></li><li><a href="../howto/app_start_hardware_wizard.htm">Utilisation de l&#x27;Assistant Ajout de matériel</a></li></ul></p>
+
+</body>
+</html>

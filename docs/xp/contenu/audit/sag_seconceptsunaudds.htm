@@ -1,0 +1,128 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Paramètres d'audit des objets</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_SEconceptsUnAudDS">Paramètres d'audit des objets</a></h1>
+
+<p>
+
+À chaque objet est associé un ensemble d&rsquo;informations de sécurité, ou <a class="glossaire" role="button" tabindex="0" title="Structure de données qui contient des informations de sécurité associées à un objet protégé. Les descripteurs de sécurité comprennent des informations sur le propriétaire de l&#x27;objet, les utilisateurs qui peuvent y accéder et de quelle manière ainsi que sur les types d&#x27;accès qui feront l&#x27;objet d&#x27;audits.">descripteur de sécurité</a>. Une partie de ce descripteur spécifie les groupes ou les utilisateurs autorisés à accéder à un objet, ainsi que les types d&rsquo;accès (autorisations) qui leur sont accordés. Cette partie du descripteur de sécurité constitue la <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un descripteur de sécurité d&#x27;objet qui accorde ou refuse à des utilisateurs ou groupes particuliers l&#x27;autorisation d&#x27;accéder à l&#x27;objet. Seul le propriétaire de l&#x27;objet peut modifier les autorisations accordées ou refusées dans un ACL discrétionnaire. Cela signifie que l&#x27;accès à l&#x27;objet est à la discrétion de son propriétaire.">discretionary access control list (DACL)</a>.
+
+</p>
+
+<p>
+
+Outre les informations sur les autorisations, le descripteur de sécurité d&rsquo;un objet contient également des informations relatives à l&rsquo;audit de l&rsquo;objet. Ces informations d'audit sont appelées <a class="glossaire" role="button" tabindex="0" title="Partie du descripteur de sécurité d&#x27;un objet qui spécifie les événements qui sont audités par utilisateur ou par groupe. Les accès aux fichiers, les tentatives d&#x27;ouverture de session et les arrêts du système constituent des exemples d&#x27;événements audités.">system access control list (SACL)</a>. Plus particulièrement, une liste SACL indique les éléments suivants&nbsp;:
+
+<ul>
+
+<li>Les comptes de groupes ou d&rsquo;utilisateurs à auditer lors d&rsquo;un accès à l&rsquo;objet.</li>
+
+<li>Les événements d'accès à auditer pour chaque groupe ou utilisateur. La modification d'un fichier est un exemple d'événement d&rsquo;accès.</li>
+
+<li>Un attribut de réussite ou d&rsquo;échec pour chaque événement d&rsquo;accès, sur la base des autorisations accordées à chaque groupe et utilisateur dans la DACL de l&rsquo;objet.</li>
+
+</ul>
+
+</p>
+
+<p>
+
+En général, les types d&rsquo;accès pouvant être audités diffèrent selon qu&rsquo;ils concernent des fichiers et des dossiers ou des objets Active Directory. Les différents types d&rsquo;accès sont traités dans les sections suivantes.
+
+</p>
+
+
+
+
+
+<p>
+
+Un audit peut être appliqué à un objet puis, par héritage, à ses objets enfants éventuels. Par exemple, l&rsquo;audit des tentatives infructueuses d&rsquo;écriture dans un dossier peut être transmis par héritage à tous les fichiers de ce dossier. Pour plus d'informations, consultez <a id="specLoc" href="acl_inherit_auditing.htm">Influence de l'héritage sur l'audit des fichiers et des dossiers</a>.
+
+</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>Pour auditer des fichiers et des dossiers, vous devez conduire une session en tant que membre du groupe Administrateurs.</li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="acl_inherit_auditing.htm">Influence de l&#x27;héritage sur l&#x27;audit des fichiers et des dossiers</a></li><li><a href="acl_applyonto_auditing.htm">Sélection de l&#x27;emplacement où doivent être appliquées les entrées d&#x27;audit</a></li><li><a href="../howto/snap_event_viewer.htm">Utilisation de l&#x27;Observateur d&#x27;événements</a></li><li><a href="../howto/snap_gpe.htm">Utilisation de la Stratégie de groupe</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+

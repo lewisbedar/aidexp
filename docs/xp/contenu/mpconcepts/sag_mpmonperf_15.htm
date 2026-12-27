@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Contrôle de la mémoire disponible</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_mgkn">Contrôle de la mémoire disponible</a></h1>
+
+<p>
+
+	L'utilisation de la mémoire est probablement le facteur le plus important dans les performances du système. Un des signes qui vous permet de vous rendre compte du manque de mémoire dans votre système est lorsque celui-ci procède à des <i>paginations</i> fréquentes. La pagination est une procédure qui consiste à déplacer des blocs de code et de données de taille fixe de la mémoire RAM vers le disque au moyen d'unités appelées des <i>pages</i> pour libérer de la mémoire à d'autres fins. Bien qu'une fréquence de pagination raisonnable soit nécessaire car elle permet à <noloc>Windows&nbsp;XP</noloc> d'utiliser davantage de mémoire qu'il en existe réellement, une pagination constante pèse lourdement sur les performances du système.  La réduction de la pagination améliore de façon significative le temps de réaction du système.</p>
+
+
+
+<p>Cette section vous explique comment déterminer si votre système dispose d'une quantité de mémoire satisfaisante et d'une configuration appropriée à son rôle et comment débuter l'analyse de son activité de pagination. (La pagination et les facteurs connexes sont traités en détail dans la section intitulée
+
+
+
+<a id="specLoc" href="#excess_page">Contrôle d'une pagination excessive</a>.)</p>
+
+
+
+<h2><a name="H2_106218580">Contrôle de votre configuration</a></h2>
+
+
+
+<p>Avant de commencer l'analyse détaillée de l'utilisation qui est faite de la mémoire sur votre ordinateur, vérifiez que celui-ci est équipé et configuré correctement&nbsp;:</p>
+
+
+
+<ol>
+
+<li>Assurez-vous que votre système dispose de la quantité de mémoire recommandée pour l'exécution de <noloc>Windows&nbsp;XP</noloc> et de tous vos programmes ou services. Calculez la quantité de mémoire disponible sur votre système par rapport aux besoins en mémoire de votre système d'exploitation et de vos programmes. Consultez la documentation du produit pour les programmes ou services que vous exécutez, afin de vérifier que la mémoire est adaptée.
+
+<p>
+
+Pour voir la quantité de mémoire système, consultez
+
+
+
+<a id="specLoc" href="sag_mpmonperf_seemem.htm">Pour déterminer la quantité de mémoire vive (RAM) sur votre ordinateur</a>.
+
+
+
+
+
+Pour estimer vos besoins en mémoire, commencez par la mémoire requise pour le système d'exploitation et ajoutez les facteurs suivants&nbsp;:</p>
+
+<ul>
+
+<li>Nombre d'utilisateurs multiplié par la taille moyenne des fichiers de données ouverts par utilisateur</li>
+
+<li>Nombre de programmes exécutés sur l'ordinateur serveur, multiplié par la taille moyenne des programmes exécutés sur le serveur</li>
+
+</ul>
+
+
+
+<p>Si vous n'êtes pas sûr de la mémoire requise pour l'exécution d'un processus, vous pouvez noter son espace de travail dans le Moniteur système, l'arrêter et observer l'effet produit sur l'activité de pagination de votre ordinateur. La quantité de mémoire libérée par les programmes en fin d'exécution, correspond à la quantité de mémoire vive physique supplémentaire nécessaire sur le système.</p></li>
+
+<li>
+
+Vérifiez que les paramètres du système sont appropriés à votre mode d'utilisation de l'ordinateur. Lorsque vous installezl <noloc>Windows&nbsp;XP</noloc>, le programme d'installation configure votre ordinateur avec des paramètres qui l'optimisent pour le partage de fichiers. Toutefois, dans certains cas, cette configuration peut occasionner une pagination excessive sur votre ordinateur, en obligeant le système à conserver une plage de travail importante pour le cache système. Si vous n'utilisez pas l'ordinateur pour le partage de fichier ou pour d'autres programmes qui nécessitent l'activation de ce paramètre, vous pouvez le désactiver pour réduire la quantité de pagination.
+
+<p>
+
+Pour modifier ces paramètres, consultez
+
+
+
+<a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour configurer les paramètres liés à la mémoire sur votre ordinateur</a>.</p></li>
+
+
+
+</ol>
+
+
+
+<h2><a name="H2_106220813">Analyse des compteurs de mémoire</a></h2>
+
+<p>
+
+Pour analyser une situation de mémoire insuffisante, commencez par les compteurs d'objets suivants&nbsp;:</p>
+
+<ul>
+
+<li>Mémoire\Octets disponibles</li>
+
+<li>Mémoire\Pages/s</li>
+
+</ul>
+
+<p>Octets disponibles indique combien d'octets de mémoire sont actuellement disponibles pour être utilisés par des processus. Pages/s indique le nombre de pages qui sont, soit extraites du disque à cause de défauts de page matériels, soit écrites sur le disque pour libérer de l'espace dans l'espace de travail, à la suite de défauts de page.</p>
+
+
+
+<p>Une valeur insuffisante pour Octets disponibles (4 Mo ou moins) peut indiquer un manque de mémoire global dans votre ordinateur ou qu'un programme ne libère pas de mémoire.  Si la valeur de Pages/s est supérieure ou égale à&nbsp;20, effectuez une recherche plus approfondie sur l'activité de pagination. Une valeur élevée pour Pages/s peut indiquer un problème de mémoire ou, au contraire, être la conséquence d'un programme en cours d'exécution qui utilise un fichier mappé en mémoire.</p>
+
+
+
+<p>Vous devez analyser les valeurs Octets disponibles, ainsi que Pages/s et Pourcentage d'utilisation du fichier d'échange, afin de déterminer si vous vous trouvez dans ce cas de figure. Si vous êtes en cours de lecture d'un fichier mappé en mémoire non mis en cache, vous devez aussi observer une activité normale ou faible du cache. Pour plus d'informations, consultez
+
+
+
+<a id="specLoc" href="#excess_page">Contrôle d'une pagination excessive</a>.)
+
+
+
+</p>
+
+<p>Si vous suspectez une fuite de mémoire, analysez les compteurs Mémoire\Octets disponibles et Mémoire\Octets dédiés et observez le comportement de la mémoire, puis analyser les compteurs Processus\Octets privés, Processus\Plage de travail et Processus\Nombre de handles pour les processus qui vous semblent perdre de la mémoire.  Analysez également les compteurs Mémoire\Octets de réserve non paginée, Mémoire\Allocations de réserve non paginée et Processus(<i>nom_processus</i>)\Octets de réserve non paginée, si vous pensez qu'un processus en mode noyau provoque la fuite de mémoire.  
+
+</p>
+
+<h2><a name="excess_page">Contrôle d'une pagination excessive</a></h2>
+
+
+
+<p>Dans la mesure où une pagination excessive peut faire une utilisation substantielle du disque dur, il est possible de confondre un manque de mémoire qui provoque une pagination avec un engorgement du disque qui se traduit par une pagination. En conséquence, lorsque vous recherchez les causes d'une pagination, là où il ne semble pas y avoir un manque de mémoire, veillez à effectuer un suivi des compteurs d'utilisation du disque ainsi que des compteurs de mémoire suivants&nbsp;:</p>
+
+<ul>
+
+<li>Disque logique\% Temps du disque</li>
+
+<li>Disque physique\Long. moy. de file d'attente du disque</li>
+
+</ul>
+
+<p>
+
+Par exemple, groupez Lectures de pages/s avec %&nbsp;Temps du disque et Long. moy. de file d'attente du disque. Si un faible taux d'opérations de lecture de pages coïncide avec des valeurs élevées de %&nbsp;Temps du disque et Long. moy. de file d'attente du disque, il peut y avoir engorgement du disque. Toutefois, si une augmentation de la longueur de file d'attente ne s'accompagne pas d'une baisse du taux de lectures de pages, cela traduit un manque de mémoire certain.</p>
+
+<p>
+
+Pour déterminer l'impact d'une pagination excessive sur l'activité du disque, multipliez les valeurs des compteurs Disque physique\Moy. disque sec/Transfert et Mémoire\Pages/s. Si le produit de ces compteurs est supérieur à&nbsp;0,1, cela signifie que la pagination occupe plus de&nbsp;10&nbsp;pour cent du temps d'accès au disque. Si cela se produit sur une longue période, vous avez probablement besoin de davantage de mémoire.</p>
+
+
+
+<h2><a name="H2_106223796">Étude de l'activité des programmes</a></h2>
+
+<p>
+
+Recherchez ensuite une pagination excessive due à l'exécution de programmes. Si possible, arrêtez le programme dont la valeur de la plage de travail est la plus élevée, et vérifiez si cela modifie sensiblement le taux de pagination. Si vous suspectez une pagination excessive, vérifiez le compteur Mémoire\Pages/s. Ce compteur indique le nombre de pages qui ont dû être lues à partir du disque parce qu'elles ne se trouvaient pas dans la mémoire physique. (Notez la différence entre ce compteur et le compteur Défauts de page/s, qui indique seulement que les données n'étaient pas immédiatement disponibles dans l'espace de travail spécifié en mémoire.)</p>
+
+
+
+<h2><a name="H2_106224390">Contrôle de la taille du fichier d'échange</a></h2>
+
+<p>
+
+Vous disposez de plusieurs options pour gérer votre fichier d'échange de manière à optimiser les performances&nbsp;:</p>
+
+<ul>
+
+<li><b>Vous pouvez placer un fichier d'échange sur d'autres lecteurs de disque.</b> Si vous possédez plusieurs disques durs, il est conseillé de diviser le fichier d'échange afin d'accélérer le temps d'accès. Si vous avez deux disques durs et que vous divisez le fichier d'échange, les deux disques peuvent accéder simultanément à des données, ce qui augmente considérablement le débit. Cependant, si vous avez deux disques durs dont l'un est plus rapide que l'autre, il peut être plus efficace de stocker le fichier d'échange uniquement sur le disque le plus rapide.  Il peut être nécessaire de procéder à quelques essais avant d'arriver à la configuration la mieux adaptée à votre système.</li>
+
+
+
+<li><b>Vous pouvez augmenter la taille du fichier d'échange.</b> Lorsque vous démarrez <noloc>Windows&nbsp;XP</noloc>, celui-ci crée automatiquement un fichier d'échange  (Pagefile.sys) sur le disque sur lequel le système d'exploitation est installé. <noloc>Windows&nbsp;XP</noloc> utilise le fichier d'échange pour fournir de la mémoire virtuelle. La taille recommandée du fichier d'échange équivaut à 1 fois et demi la quantité de mémoire vive (RAM) disponible sur votre système. Cependant, la taille du fichier dépend également de la quantité d'espace libre disponible sur votre disque dur lors de la création du fichier. Vous pouvez connaître la taille réelle du fichier d'échange de votre système en regardant la taille du fichier indiquée pour Pagefile.sys dans l'Explorateur Windows.
+
+
+
+<p>Si vous avez encore suffisamment d'espace sur votre disque, vous pouvez augmenter la taille du fichier d'échange. Si vos utilisateurs ont tendance à exécuter plusieurs programmes simultanément, ils verront sans doute ces programmes démarrer plus vite en augmentant la taille du fichier d'échange.</p>
+
+
+
+<p>Bien que vous puissiez rétablir à la fois la taille initiale et la taille maximale du fichier d'échange, il est plus utile d'étendre la taille initiale de ce fichier, plutôt que d'obliger le système d'exploitation à allouer davantage d'espace au fichier d'échange lorsque les programmes démarrent, ce qui fragmente le disque.</p>
+
+
+
+<p>Si le fichier d'échange atteint sa taille maximale, un message d'avertissement s'affiche et le système peut s'arrêter. Pour voir si le fichier d'échange approche de sa limite supérieure avant de l'atteindre, vérifiez la taille réelle du fichier et comparez-la à la valeur maximale de la taille du fichier d'échange dans l'utilitaire Système du Panneau de configuration. Si ces deux valeurs sont proches, vous devez envisager d'augmenter la taille initiale du fichier d'échange ou d'exécuter moins de programmes.</p>
+
+<p>
+
+Les compteurs de fichier d'échange offrent une autre manière de savoir si la taille du fichier Pagefile.sys est ou non adaptée.</p>
+
+<ul>
+
+<li>Fichier d'échange\Pourcentage d'utilisation</li>
+
+<li>Fichier d'échange\% Usage maximum (octets)</li>
+
+</ul>
+
+<p>Si la valeur Usage maximum approche du paramètre de taille maximal du fichier d'échange ou que la valeur Pourcentage d'utilisation avoisine les&nbsp;100&nbsp;pour cent, vous devez envisager d'augmenter la taille initiale du fichier. </p></li>
+
+</ul>
+
+<p>
+
+Si plusieurs fichiers d'échange sont répartis sur plusieurs lecteurs de disque, le nom du chemin d'accès de chaque fichier apparaît comme une instance du type d'objet Fichier d'échange. Vous pouvez soit ajouter un compteur pour chaque fichier d'échange, soit sélectionner l'instance _Total pour consulter des données utilisées conjointement, pour tous vos fichiers d'échange.</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

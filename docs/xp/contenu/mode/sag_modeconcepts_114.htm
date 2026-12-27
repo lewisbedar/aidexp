@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+<title>Contrôle de flux</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_MODEconcepts_114">Contrôle de flux</a></h1>
+
+<p>Dans une connexion, six liens différents entrent en jeu&nbsp;: de l'ordinateur d'émission au modem d'émission, du modem d'émission au modem de réception, du modem de réception à l'ordinateur, et vice-versa. Chacun peut posséder des vitesses de transmission des données différentes. Lorsque le modem de réception est temporairement incapable d'accepter les données, il doit pouvoir indiquer au modem d'émission de ralentir ou de l'attendre. Le contrôle de flux est la méthode permettant à un modem de contrôler la vitesse à laquelle les données sont envoyées par les autres modems.</p>
+
+<p>En cas de mauvaise configuration du contrôle de flux, la connexion au système distant peut se révéler impossible, le taux de transfert peut être considérablement réduit ou la connexion interrompue. Si vous constatez de nombreuses erreurs et retransmissions de données lors du téléchargement de fichiers, vérifiez les paramètres du modem et du programme de communication en ce qui concerne le contrôle de flux. Les paramètres du contrôle de flux doivent être les mêmes entre le programme de communication et le modem. De nombreux programmes de communication les définissent automatiquement en fonction du modem, mais parfois, ces paramètres doivent être configurés séparément.</p>
+
+<h2><a name="H2_127818278"></a>Contrôle de flux matériel</h2>
+
+<p>Le contrôle de flux matériel (RTS/CTS) dépend du modem pour le contrôle du flux de données. Il doit être utilisé pour les modems ultra rapides ou les modems utilisant la compression des données.</p>
+
+<h2><a name="H2_127818481"></a>Contrôle de flux logiciel</h2>
+
+<p>Le contrôle de flux logiciel (également appelé XON/XOFF ou CTRL+S/CTRL+Q) utilise les caractères de données pour indiquer le démarrage ou l'arrêt du flux de données. Cela permet au modem d'envoyer un caractère de contrôle pour signaler à l'autre modem d'arrêter la transmission tandis qu'il rattrape son retard.</p>
+
+<p>Le contrôle de flux logiciel est plus lent et moins recommandé que le contrôle de flux matériel. Le contrôle de flux logiciel n'est utilisé que pour la transmission de données textuelles. Il ne peut être utilisé pour le transfert de fichiers binaires car les données binaires peuvent contenir des caractères spéciaux de contrôle de flux.</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_modeconcepts_001.htm">Vue d&#x27;ensemble du modem</a></li><li><a href="mode_data_connection_preferences.htm">Modifier les paramètres de données de connexion</a></li></ul></p>
+
+</body>
+</html>

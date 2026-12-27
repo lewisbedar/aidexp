@@ -1,0 +1,2056 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Netsh pour RAS</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Commandes Netsh pour RAS</h1>
+
+
+
+<p>Vous pouvez administrer des serveurs d'acc&egrave;s distant en tapant des commandes &agrave; l'invite de commandes du contexte Netsh RAS. L'invite de commandes Netsh RAS vous permet d'administrer des serveurs plus rapidement sur des connexions r&eacute;seau lentes, et de cr&eacute;er des scripts afin d'automatiser l'administration d'un grand nombre de serveurs.</p>
+
+
+
+<p>Pour ex&eacute;cuter ces commandes Netsh sur un ordinateur distant fonctionnant sous Windows&nbsp;2000&nbsp;Server, vous devez tout d'abord utiliser Connexion au Bureau &agrave; distance pour vous connecter &agrave; un ordinateur fonctionnant sous Windows&nbsp;2000&nbsp;Server qui ex&eacute;cute Terminal Server. Des diff&eacute;rences fonctionnelles peuvent appara&icirc;tre entre les commandes du contexte Netsh sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+
+<p>Pour plus d'informations sur Netsh, consultez <a id="specLoc" href="netsh.htm">Utilisation de Netsh</a>.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">help</a></p> <div class="expand">
+
+	  <p>Affiche l'aide de ligne de commande pour les commandes disponibles dans le contexte Netsh RAS.</p>
+
+	<h3>Syntaxe</h3>
+
+
+
+		<p><nobr><b>help</b></nobr></p>
+
+
+
+	  <h3>Param&egrave;tres</h3>
+
+	  <p>aucun</p>
+
+
+
+	<h3>Remarques</h3>
+
+	<ul>
+
+    	<li>Vous pouvez &eacute;galement afficher l'aide de ligne de commande en tapant l'une des commandes ci-dessous &agrave; l'invite de commandes du contexte Netsh RAS&nbsp;: <b>?</b>, <b>/?</b> ou <b>-?</b>.</li>
+
+	</ul> </div>
+
+
+
+<p><a class="deplier" href="#">show activeservers</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche la liste des annonces des serveurs d'acc&egrave;s distant.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show activeservers</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show client</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche la liste des clients d'acc&egrave;s distant connect&eacute;s &agrave; ce serveur.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show client</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">dump</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche la configuration du serveur d'acc&egrave;s distant sous forme de script.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><b>dump</b></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">show tracing</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche si le suivi est activ&eacute; pour le composant sp&eacute;cifi&eacute;. Utilis&eacute;e sans param&egrave;tres, la commande <b>show tracing</b> affiche la liste de tous les composants install&eacute;s et indique si le suivi est activ&eacute; pour chacun d'eux.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show tracing</b> [<i>Composant</i>]</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>Composant</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le composant &agrave; propos duquel vous souhaitez afficher des informations.</dd>
+
+
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set tracing</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Active ou d&eacute;sactive le suivi pour le composant sp&eacute;cifi&eacute;.</p>
+
+
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>set tracing</b> <i>Composant</i> {<b>enabled</b> | <b>disabled</b>}</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>Composant</i></dt>
+
+
+
+	<dd>Requis. Indique le composant dont vous souhaitez activer ou d&eacute;sactiver le suivi. Utilisez <b>*</b> pour d&eacute;signer tous les composants. </dd>
+
+
+
+	<dt>{<b>enabled</b> | <b>disabled</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si vous voulez activer ou d&eacute;sactiver le suivi pour le composant sp&eacute;cifi&eacute;.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Pour afficher la liste de tous les composants install&eacute;s, utilisez la commande <b>show tracing</b> sans param&egrave;tres.</li>
+
+</ul>
+
+
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour d&eacute;finir le suivi pour le composant PPP, tapez&nbsp;:</p>
+
+<p><b>set tracing ppp enabled</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show authmode</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche si les clients de l'acc&egrave;s &agrave; distance qui utilisent certains types de p&eacute;riph&eacute;riques doivent &ecirc;tre authentifi&eacute;s.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show authmode</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set authmode</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Sp&eacute;cifie si les clients de l'acc&egrave;s &agrave; distance qui utilisent certains types de p&eacute;riph&eacute;riques doivent &ecirc;tre authentifi&eacute;s.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>set authmode</b> {<b>standard</b> | <b>nodcc</b> | <b>bypass</b>}</nobr></p>
+
+
+
+		<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+
+
+	<dt>{<b>standard</b> | <b>nodcc</b> | <b>bypass</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si les clients de l'acc&egrave;s &agrave; distance qui utilisent certains types de p&eacute;riph&eacute;riques doivent &ecirc;tre authentifi&eacute;s. Le param&egrave;tre <b>standard</b> indique que les clients qui utilisent n'importe quel type de p&eacute;riph&eacute;rique doivent &ecirc;tre authentifi&eacute;s. Le param&egrave;tre <b>nodcc</b> indique que les clients qui utilisent n'importe quel type de p&eacute;riph&eacute;rique, &agrave; l'exception d'un p&eacute;riph&eacute;rique &agrave; connexion directe, doivent &ecirc;tre authentifi&eacute;s. Le param&egrave;tre <b>bypass</b> indique qu'aucun client ne doit &ecirc;tre authentifi&eacute;.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add authtype</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Ajoute un type d'authentification &agrave; la liste de ceux que le serveur d'acc&egrave;s distant doit utiliser pour tenter de n&eacute;gocier l'authentification.</p>
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>add authtype</b><wbr> {<b>pap</b>|<b>spap</b>|<b>md5chap</b>|<b>mschap</b>|<b>mschapv2</b>|<b>eap</b>} </nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>pap</b>|<b>spap</b>|<b>md5chap</b>|<b>mschap</b>|<b>mschapv2</b>|<b>eap</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie quel type d'authentification ajouter &agrave; la liste de ceux que le serveur d'acc&egrave;s distant doit utiliser pour tenter de n&eacute;gocier l'authentification. Le param&egrave;tre <b>pap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser le protocole d'authentification de mot de passe (PAP, Password Authentication Protocol) (texte en clair). Le param&egrave;tre <b>spap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser le protocole d'authentification de mot de passe Shiva (SPAP, Shiva Password Authentication Protocol). Le param&egrave;tre <b>md5chap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser le protocole d'authentification de n&eacute;gociation par d&eacute;fi (CHAP, Challenge Handshake Authentication Protocol), utilisant le sch&eacute;ma de hachage Message Digest&nbsp;5 pour crypter la r&eacute;ponse. Le param&egrave;tre <b>mschap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser le protocole d'authentification de n&eacute;gociation par d&eacute;fi Microsoft (MSCHAP, Microsoft Challenge-Handshake Authentication Protocol). Le param&egrave;tre <b>mschapv2</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser la Version&nbsp;2 de MSCHAP. Le param&egrave;tre <b>eap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant doit utiliser le protocole EAP (Extensible Authentication Protocol).</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le serveur d'acc&egrave;s distant tentera de n&eacute;gocier l'authentification en commen&ccedil;ant par le protocole le plus s&eacute;curis&eacute; et en terminant par le moins s&eacute;curis&eacute;. Apr&egrave;s que le client et le serveur se sont mis d'accord sur un type d'authentification, la n&eacute;gociation PPP s'effectue en fonction des RFC appropri&eacute;s.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">delete authtype</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Supprime un type d'authentification de la liste de ceux que le serveur d'acc&egrave;s distant doit utiliser pour tenter de n&eacute;gocier l'authentification. </p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>delete authtype</b> <wbr>{<b>pap</b>|<b>spap</b>|<b>md5chap</b>|<b>mschap</b>|<b>mschapv2</b>|<b>eap</b>}</nobr></p>
+
+
+
+		<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>pap</b>|<b>spap</b>|<b>md5chap</b>|<b>mschap</b>|<b>mschapv2</b>|<b>eap</b>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie quel type d'authentification supprimer de la liste de ceux que le serveur d'acc&egrave;s distant doit utiliser pour tenter de n&eacute;gocier l'authentification. Le param&egrave;tre <b>pap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser le protocole d'authentification de mot de passe (PAP, Password Authentication Protocol) (texte en clair). Le param&egrave;tre <b>spap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser le protocole d'authentification de mot de passe Shiva (SPAP, Shiva Password Authentication Protocol). Le param&egrave;tre <b>md5chap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser le protocole d'authentification de n&eacute;gociation par d&eacute;fi (CHAP, Challenge Handshake Authentication Protocol), utilisant le sch&eacute;ma de hachage Message Digest&nbsp;5 pour crypter la r&eacute;ponse. Le param&egrave;tre <b>mschap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser le protocole d'authentification de n&eacute;gociation par d&eacute;fi Microsoft (MSCHAP, Microsoft Challenge-Handshake Authentication Protocol). Le param&egrave;tre <b>mschapv2</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser la Version&nbsp;2 de MSCHAP. Le param&egrave;tre <b>eap</b> sp&eacute;cifie que le serveur d'acc&egrave;s distant ne doit pas utiliser le protocole EAP (Extensible Authentication Protocol).</dd>
+
+
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show authtype</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Indique le(s) type(s) d'authentification que le serveur d'acc&egrave;s distant utilise pour tenter de n&eacute;gocier l'authentification.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show authtype</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add link</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Ajoute une propri&eacute;t&eacute; de liaison &agrave; la liste des propri&eacute;t&eacute;s de liaison que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>add link</b> {<b>swc</b> | <b>lcp</b>}</nobr></p>
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>{<b>swc</b> | <b>lcp</b>}</dt>
+
+	<dd>Requis. Indique la propri&eacute;t&eacute; de liaison &agrave; ajouter &agrave; la liste des propri&eacute;t&eacute;s de liaison que PPP doit n&eacute;gocier. Le param&egrave;tre <b>swc</b> indique la prise en compte de la compression logicielle (MPPC). Le param&egrave;tre <b>lcp</b> indique l'impl&eacute;mentation des extensions LCP (Link Control Protocol) de la suite de protocoles PPP.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete link</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Supprime une propri&eacute;t&eacute; de liaison de la liste des propri&eacute;t&eacute;s de liaison que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>delete link</b> {<b>swc</b> | <b>lcp</b>}</nobr></p>
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>{<b>swc</b> | <b>lcp</b>}</dt>
+
+	<dd>Requis. Indique la propri&eacute;t&eacute; de liaison &agrave; supprimer de la liste des propri&eacute;t&eacute;s de liaison que PPP doit n&eacute;gocier. Le param&egrave;tre <b>swc</b> indique la suppression de la compression logicielle (MPPC). Le param&egrave;tre <b>lcp</b> indique la suppression des extensions LCP (Link Control Protocol) de la suite de protocoles PPP.</dd>
+
+    </dl> </div>
+
+
+
+<p><a class="deplier" href="#">show link</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche les propri&eacute;t&eacute;s de liaison que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show link</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add multilink</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Ajoute un type de liaisons multiples &agrave; la liste des types de liaisons multiples que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>add multilink</b> {<b>multi</b> | <b>bacp</b>}</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>{<b>multi</b> | <b>bacp</b>}</dt>
+
+	<dd>Requis. Indique le type de liaisons multiples &agrave; ajouter &agrave; la liste des types de liaisons multiples que PPP doit n&eacute;gocier. Le param&egrave;tre <b>multi</b> indique la prise en compte des sessions PPP &agrave; liaisons multiples. Le param&egrave;tre <b>bacp</b> indique la prise en charge du protocole de contr&ocirc;le d'attribution de bande passante (BACP, Bandwidth Allocation Control Protocol).</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete multilink</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Supprime un type de liaisons multiples de la liste des types de liaisons multiples que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>delete multilink</b> {<b>multi</b> | <b>bacp</b>}</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>{<b>multi</b> | <b>bacp</b>}</dt>
+
+	<dd>Requis. Indique le type de liaisons multiples &agrave; supprimer de la liste des types de liaisons multiples que PPP doit n&eacute;gocier. Le param&egrave;tre <b>multi</b> indique la suppression des sessions PPP &agrave; liaisons multiples. Le param&egrave;tre <b>bacp</b> indique la suppression du protocole de contr&ocirc;le d'attribution de bande passante (BACP, Bandwidth Allocation Control Protocol). </dd>   </dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show multilink</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche les types de liaisons multiples que PPP doit n&eacute;gocier.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show multilink</b></nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add registeredserver</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Inscrit le serveur sp&eacute;cifi&eacute; en tant que serveur d'acc&egrave;s distant dans le domaine Active Directory indiqu&eacute;. Utilis&eacute;e sans param&egrave;tres, la commande <b>add registeredserver</b> inscrit l'ordinateur sur lequel vous tapez la commande dans son domaine principal.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+	<p><nobr><b>add registeredserver</b> [[<b>domain=</b>]<i>NomDomaine</i>] [[<b>server=</b>]<i>NomServeur</i>]</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>[<b>domain=</b>]<i>NomDomaine</i></dt>
+
+	<dd>Indique le nom du domaine dans lequel il faut inscrire le serveur. Si vous ne sp&eacute;cifiez pas de domaine, le serveur est inscrit dans son domaine principal.</dd>
+
+	<dt>[<b>server=</b>]<i>NomServeur</i></dt>
+
+	<dd>Indique le nom DNS ou l'adresse IP du serveur &agrave; inscrire. Si vous ne sp&eacute;cifiez pas de serveur, l'ordinateur sur lequel vous tapez la commande est inscrit.</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete registeredserver</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Supprime l'inscription du serveur sp&eacute;cifi&eacute; en tant que serveur d'acc&egrave;s distant du domaine Active Directory indiqu&eacute;. Utilis&eacute;e sans param&egrave;tres, la commande <b>delete registeredserver</b> supprime l'inscription de l'ordinateur sur lequel vous tapez la commande de son domaine principal.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+	<p><nobr><b>delete registeredserver</b> [[<b>domain=</b>]<i>NomDomaine</i>] [[<b>server=</b>]<i>NomServeur</i>]</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>[<b>domain=</b>]<i>NomDomaine</i></dt>
+
+	<dd>Indique le nom du domaine dans lequel il faut supprimer l'inscription. Si vous ne sp&eacute;cifiez pas de domaine, l'inscription est supprim&eacute;e du domaine primaire de l'ordinateur sur lequel vous tapez la commande.</dd>
+
+	<dt>[<b>server=</b>]<i>NomServeur</i></dt>
+
+	<dd>Indique le nom DNS ou l'adresse IP du serveur dont vous voulez supprimer l'inscription. Si vous ne sp&eacute;cifiez pas de serveur, l'inscription de l'ordinateur sur lequel vous tapez la commande est supprim&eacute;e.</dd>
+
+	</dl> </div>
+
+
+
+
+
+<p><a class="deplier" href="#">show registeredserver</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche les informations d'&eacute;tat du serveur sp&eacute;cifi&eacute; et inscrit en tant que serveur d'acc&egrave;s distant dans le domaine Active Directory indiqu&eacute;. Utilis&eacute;e sans param&egrave;tres, la commande <b>show registeredserver</b> affiche les informations de l'ordinateur sur lequel vous tapez la commande dans son domaine principal.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+	<p><nobr><b>show registeredserver</b> [[<b>domain=</b>]<i>NomDomaine</i>] [[<b>server=</b>]<i>NomServeur</i>]</nobr></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt>[<b>domain=</b>]<i>NomDomaine</i></dt>
+
+	<dd>Indique le nom du domaine dans lequel est inscrit le serveur &agrave; propos duquel vous souhaitez afficher des informations. Si vous ne sp&eacute;cifiez pas de domaine, les informations du serveur inscrit dans le domaine primaire de l'ordinateur sur lequel vous tapez la commande sont affich&eacute;es.</dd>
+
+	<dt>[<b>server=</b>]<i>NomServeur</i></dt>
+
+	<dd>Indique le nom DNS ou l'adresse IP du serveur dont vous voulez afficher les informations. Si vous ne sp&eacute;cifiez pas de serveur, les informations de l'ordinateur sur lequel vous tapez la commande sont affich&eacute;es.</dd>
+
+	</dl> </div>
+
+<p><a class="deplier" href="#">show user</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Affiche les propri&eacute;t&eacute;s d'un ou plusieurs utilisateurs d'acc&egrave;s distant particuliers. Utilis&eacute;e sans param&egrave;tres, la commande <b>show user</b> affiche les propri&eacute;t&eacute;s de tous les utilisateurs d'acc&egrave;s distant.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>show user</b> [<b>name=</b><i>NomUtilisateur</i>] <wbr>[[<b>mode=</b>] {<b>permit</b> | <b>report</b>}]</nobr></p>
+
+
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt><b>name=</b><i>NomUtilisateur</i></dt>
+
+	<dd>Indique le nom d'ouverture de session de l'utilisateur dont vous souhaitez afficher les propri&eacute;t&eacute;s. Si vous ne sp&eacute;cifiez aucun utilisateur, les propri&eacute;t&eacute;s de tous les utilisateurs sont affich&eacute;es.</dd>
+
+	<dt><b>mode=</b> {<b>permit</b> | <b>report</b>}</dt>
+
+	<dd>Sp&eacute;cifie s'il faut afficher les propri&eacute;t&eacute;s de tous les utilisateurs ou uniquement de ceux dont l'autorisation d'acc&egrave;s &agrave; distance est activ&eacute;e (param&egrave;tre &laquo;&nbsp;permit&nbsp;&raquo;). Le param&egrave;tre <b>permit</b> sp&eacute;cifie qu'il faut afficher les propri&eacute;t&eacute;s uniquement des utilisateurs dont l'autorisation d'acc&egrave;s &agrave; distance est activ&eacute;e. Le param&egrave;tre <b>report</b> sp&eacute;cifie qu'il faut afficher les propri&eacute;t&eacute;s de tous les utilisateurs.</dd>
+
+	</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set user</a></p>
+
+
+
+	<div class="expand">
+
+	<p>D&eacute;finit les propri&eacute;t&eacute;s de l'utilisateur d'acc&egrave;s distant sp&eacute;cifi&eacute;.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><nobr><b>set user</b> [<b>name=</b>]<i>NomUtilisateur</i><wbr> [<b>dialin</b>] {<b>permit</b> | <b>deny</b> | <b>policy</b>}<wbr> [<b>cbpolicy</b>] {<b>none</b> | <b>caller</b> | <b>admin</b> [<b>cbnumber=</b>]<i>Num&eacute;roRappel</i>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+	<dl>
+
+	<dt><b>name=</b><i>NomUtilisateur</i></dt>
+
+	<dd>Requis. Indique le nom d'ouverture de session de l'utilisateur dont vous souhaitez d&eacute;finir les propri&eacute;t&eacute;s.</dd>
+
+	<dt>[<b>dialin</b>] {<b>permit</b> | <b>deny</b> | <b>policy</b>}</dt>
+
+	<dd> Requis. Sp&eacute;cifie dans quelles circonstances l'utilisateur doit &ecirc;tre autoris&eacute; &agrave; se connecter. Le param&egrave;tre <b>permit</b> sp&eacute;cifie que l'utilisateur est toujours autoris&eacute; &agrave; se connecter. Le param&egrave;tre <b>deny</b> sp&eacute;cifie que l'utilisateur n'est jamais autoris&eacute; &agrave; se connecter. Le param&egrave;tre <b>policy</b> sp&eacute;cifie que les strat&eacute;gies d'acc&egrave;s distant doivent d&eacute;terminer si l'utilisateur est autoris&eacute; &agrave; se connecter ou non.</dd>
+
+	<dt>[<b>cbpolicy</b>] {<b>none</b> | <b>caller</b> | <b>admin</b> [<b>cbnumber=</b>]<i>Num&eacute;roRappel</i>}</dt>
+
+	<dd>Requis. Sp&eacute;cifie la strat&eacute;gie de rappel pour l'utilisateur. La fonctionnalit&eacute; de rappel permet &agrave; l'utilisateur d'&eacute;conomiser le co&ucirc;t de l'appel t&eacute;l&eacute;phonique utilis&eacute; pour la connexion &agrave; un serveur d'acc&egrave;s distant. Le param&egrave;tre <b>none</b> sp&eacute;cifie qu'il ne faut pas rappeler l'utilisateur. Le param&egrave;tre <b>caller</b> sp&eacute;cifie qu'il faut rappeler l'utilisateur au num&eacute;ro indiqu&eacute; par celui-ci au moment de la connexion. Le param&egrave;tre <b>admin</b> indique qu'il faut rappeler l'utilisateur au num&eacute;ro sp&eacute;cifi&eacute; par le param&egrave;tre <i>Num&eacute;roRappel</i>.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Pour les utilisateurs qui se trouvent dans un domaine en mode mixte, les param&egrave;tres <b>policy</b> et <b>deny</b> sont &eacute;quivalents.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour permettre &agrave; l'utilisateur &laquo;&nbsp;GuestUser&nbsp;&raquo; de se connecter et d'&ecirc;tre rappel&eacute; au num&eacute;ro 4255551212, tapez&nbsp;:</p>
+
+<p><b>set user guestuser permit admin 4255551212</b></p>
+
+
+
+
+
+</div>
+
+<h2>Commandes du contexte Netsh RAS IP</h2>
+
+
+
+<p>Les commandes suivantes sont sp&eacute;cifiques au contexte <b>RAS IP</b> de l'environnement Netsh.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">dump</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Cr&eacute;e un script contenant la configuration IP d'un serveur d'acc&egrave;s distant. Si vous enregistrez ce script dans un fichier, vous pouvez utiliser celui-ci pour r&eacute;tablir les param&egrave;tres de configuration IP.</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><b>dump</b></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+
+
+	<p>aucun</p>
+
+
+
+</div>
+
+<p><a class="deplier" href="#">show config</a></p>
+
+
+
+<div class="expand">
+
+<p>Affiche la configuration IP actuelle du serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show config</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set negotiation</a></p>
+
+
+
+<div class="expand">
+
+<p> Sp&eacute;cifie si le serveur d'acc&egrave;s distant doit autoriser la configuration IP pour toutes les connexions client que le serveur accepte.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set negotiation</b> {<b>allow</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>allow</b> | <b>deny</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si IP est autoris&eacute; pour les connexions client. Le param&egrave;tre <b>allow</b> autorise IP pour les connexions client. Le param&egrave;tre <b>deny</b> interdit IP pour les connexions client.</dd>
+
+</dl>
+
+
+
+</div>
+
+<p><a class="deplier" href="#">set access</a></p>
+
+
+
+
+
+<div class="expand">
+
+<p>Sp&eacute;cifie si le trafic r&eacute;seau IP provenant des clients doit &ecirc;tre transmis au(x) r&eacute;seau(x) au(x)quel(s) est connect&eacute; le serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set access</b> {<b>all</b> | <b>serveronly</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>all</b> | <b>serveronly</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si les clients peuvent acc&eacute;der au serveur d'acc&egrave;s distant ainsi qu'&agrave; tout r&eacute;seau auquel celui-ci est connect&eacute;. Le param&egrave;tre <b>all</b> autorise les clients &agrave; atteindre d'autres r&eacute;seaux par l'interm&eacute;diaire du serveur. Le param&egrave;tre <b>serveronly</b> autorise les clients &agrave; atteindre uniquement le serveur.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set addrassign</a></p>
+
+
+
+<div class="expand">
+
+<p> D&eacute;finit la m&eacute;thode utilis&eacute;e par le serveur d'acc&egrave;s distant pour assigner des adresses IP &agrave; ses clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set addrassign</b> {<b>auto</b> | <b>pool</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>auto</b> | <b>pool</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si les adresses IP doivent &ecirc;tre assign&eacute;es &agrave; l'aide de DHCP ou &agrave; partir d'un pool d'adresses d&eacute;tenu par le serveur d'acc&egrave;s distant. Le param&egrave;tre <b>auto</b> sp&eacute;cifie que les adresses doivent &ecirc;tre assign&eacute;es &agrave; l'aide de DHCP. Si aucun serveur DHCP n'est disponible, une adresse priv&eacute;e al&eacute;atoire est assign&eacute;e. Le param&egrave;tre <b>pool</b> sp&eacute;cifie que les adresses doivent &ecirc;tre assign&eacute;es &agrave; partir d'un pool.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">set addrreq</a></p>
+
+
+
+<div class="expand">
+
+<p> Sp&eacute;cifie si les clients de l'acc&egrave;s &agrave; distance sont autoris&eacute;s &agrave; demander leurs propres adresses IP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set addrreq</b> {<b>allow</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>allow</b> | <b>deny</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si les clients sont autoris&eacute;s &agrave; demander leurs propres adresses IP. Le param&egrave;tre <b>allow</b> autorise les clients &agrave; demander des adresses. Le param&egrave;tre <b>deny</b> emp&ecirc;che les clients de demander des adresses.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set broadcastnameresolution</a></p> <div class="expand">
+
+
+
+<p>Active ou d&eacute;sactive la r&eacute;solution de noms de diffusion &agrave; l'aide de NetBIOS sur TCP/IP. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set broadcastnameresolution</b> {<b>enabled</b> | <b>disabled</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>enabled</b> | <b>disabled</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie l'activation ou la d&eacute;sactivation de la r&eacute;solution de noms de diffusion &agrave; l'aide de NetBIOS sur TCP/IP.</dd>
+
+
+
+</dl>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">add range</a></p>
+
+
+
+<div class="expand">
+
+<p>Ajoute une plage d'adresses au pool d'adresses IP statiques que le serveur d'acc&egrave;s distant peut assigner aux clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add range</b> [<b>from</b>=]<i>AdresseIPD&eacute;but</i> [<b>to</b>=]<i>AdresseIPFin</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>[<b>from</b>=]<i>AdresseIPD&eacute;but</i> [<b>to</b>=]<i>AdresseIPFin</i></dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie la plage d'adresses IP &agrave; ajouter. Le param&egrave;tre <i>AdresseIPD&eacute;but</i> indique la premi&egrave;re adresse IP de la plage d'adresses. Le param&egrave;tre <i>AdresseIPFin</i> indique la derni&egrave;re adresse IP de la plage d'adresses.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour ajouter la plage d'adresses IP allant de 10.2.2.10 &agrave; 10.2.2.20 au pool d'adresses IP statiques que le serveur d'acc&egrave;s distant peut assigner, tapez&nbsp;:</p>
+
+<p><b>add range from=10.2.2.10 to=10.2.2.20</b></p>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">delete range</a></p>
+
+
+
+<div class="expand">
+
+<p>Supprime une plage d'adresses du pool d'adresses IP statiques que le serveur d'acc&egrave;s distant peut assigner aux clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete range</b> [<b>from</b>=]<i>AdresseIPD&eacute;but</i> [<b>to</b>=]<i>AdresseIPFin</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>[<b>from</b>=]<i>AdresseIPD&eacute;but</i> [<b>to</b>=]<i>AdresseIPFin</i></dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie la plage d'adresses IP &agrave; supprimer. Le param&egrave;tre <i>AdresseIPD&eacute;but</i> indique la premi&egrave;re adresse IP de la plage d'adresses. Le param&egrave;tre <i>AdresseIPFin</i> indique la derni&egrave;re adresse IP de la plage d'adresses.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour supprimer la plage d'adresses IP allant de 10.2.2.10 &agrave; 10.2.2.20 du pool d'adresses IP statiques que le serveur d'acc&egrave;s distant peut assigner, tapez&nbsp;:</p>
+
+<p><b>delete range from=10.2.2.10 to=10.2.2.20</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete pool</a></p>
+
+
+
+<div class="expand">
+
+<p>Supprime toutes les adresses du pool d'adresses IP statiques que le serveur d'acc&egrave;s distant peut assigner aux clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete pool</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<p>aucun</p>
+
+
+
+</dl> </div>
+
+
+
+<h2>Commandes du contexte Netsh RAS IPX</h2>
+
+
+
+<p>Les commandes suivantes sont sp&eacute;cifiques au contexte <b>RAS IPX</b> de l'environnement Netsh. <noloc><span class="reuse" id="IPX32">XOX</span></noloc></p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">dump</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Cr&eacute;e un script contenant la configuration IPX du serveur d'acc&egrave;s distant. Si vous enregistrez ce script dans un fichier, vous pouvez utiliser celui-ci pour r&eacute;tablir les param&egrave;tres de configuration IPX.
+
+</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><b>dump</b></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show config</a></p>
+
+
+
+<div class="expand">
+
+<p>Affiche la configuration IPX actuelle du serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show config</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set negotiation</a></p>
+
+
+
+<div class="expand">
+
+<p> Sp&eacute;cifie si le serveur d'acc&egrave;s distant doit autoriser la configuration IPX pour toutes les connexions client que le serveur accepte.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set negotiation</b> {<b>allow</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>allow</b> | <b>deny</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si le syst&egrave;me autorise la configuration IPX. Le param&egrave;tre <b>allow</b> autorise la configuration IPX. Le param&egrave;tre <b>deny</b> emp&ecirc;che la configuration IPX.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set access</a></p>
+
+
+
+<div class="expand">
+
+<p>Sp&eacute;cifie si le trafic r&eacute;seau IPX provenant des clients doit &ecirc;tre transmis au(x) r&eacute;seau(x) au(x)quel(s) est connect&eacute; le serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set access</b> {<b>all</b> | <b>serveronly</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>all</b> | <b>serveronly</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si le trafic IPX doit &ecirc;tre transf&eacute;r&eacute;. Le param&egrave;tre <b>all</b> permet au trafic IPX d'&ecirc;tre transf&eacute;r&eacute;. Le param&egrave;tre <b>serveronly</b> emp&ecirc;che au trafic d'&ecirc;tre transf&eacute;r&eacute;.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set netassign</a></p>
+
+
+
+<div class="expand">
+
+<p> D&eacute;finit la m&eacute;thode utilis&eacute;e par le serveur d'acc&egrave;s distant pour assigner des adresses IPX &agrave; ses clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set netassign</b><wbr> [<b>method</b>] {<b>auto</b> | <b>pool</b> | <b>autosame</b> | <b>poolsame</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>	<dt>[<b>method</b>] {<b>auto</b> | <b>pool</b> | <b>autosame</b> | <b>poolsame</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie la m&eacute;thode utilis&eacute;e par le serveur d'acc&egrave;s distant pour assigner des adresses IPX aux clients. Le param&egrave;tre <b>auto</b> indique que le serveur d'acc&egrave;s distant doit assigner un num&eacute;ro r&eacute;seau IPX al&eacute;atoire diff&eacute;rent &agrave; chaque client. Le param&egrave;tre <b>pool</b> indique que le serveur d'acc&egrave;s distant doit assigner une adresse IPX diff&eacute;rente &agrave; chaque client &agrave; partir d'un pool d'adresses. Le param&egrave;tre <b>autosame</b> indique que le serveur d'acc&egrave;s distant doit g&eacute;n&eacute;rer un num&eacute;ro r&eacute;seau IPX al&eacute;atoire et l'assigner &agrave; tous les clients. Le param&egrave;tre <b>poolsame</b> indique que le serveur d'acc&egrave;s distant doit assigner une adresse &agrave; tous les clients &agrave; partir d'un pool d'adresses.</dd>
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Dans la plupart des configurations, les param&egrave;tres <b>autosame</b> et <b>poolsame</b> sont recommand&eacute;s car ils conservent les num&eacute;ros r&eacute;seau et r&eacute;duisent le trafic r&eacute;seau.</li>
+
+<li>Avant d'assigner un num&eacute;ro r&eacute;seau &agrave; un client, le serveur d'acc&egrave;s distant doit v&eacute;rifier si ce num&eacute;ro est d&eacute;j&agrave; utilis&eacute; sur l'Intranet auquel le serveur est connect&eacute;. Par cons&eacute;quent, il se peut que certaines adresses du pool ne soient pas assign&eacute;es.</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set pool</a></p>
+
+
+
+<div class="expand">
+
+<p>Sp&eacute;cifie le pool d'adresses IPX &agrave; partir duquel le serveur d'acc&egrave;s distant peut assigner des adresses aux clients.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set pool</b> [<b>firstnet</b>=]<i>AdresseIPX</i> <wbr>[<b>size</b>=]{<i>TaillePool</i> | <b>0</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>[<b>firstnet</b>=]<i>AdresseIPX</i></dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie, en notation hexad&eacute;cimale, la premi&egrave;re adresse IPX du pool.</dd>
+
+
+
+	<dt>[<b>size</b>=]{<i>TaillePool</i> | <b>0</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie la taille du pool ou indique que cette taille peut augmenter en fonction des besoins. Le param&egrave;tre <i>TaillePool</i> indique, en notation d&eacute;cimale, le nombre d'adresses IPX dans le pool. Le param&egrave;tre <b>0</b> indique que la taille du pool peut augmenter en fonction des besoins.      </dd>
+
+
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour sp&eacute;cifier que le pool d'adresses IPX doit d&eacute;marrer &agrave; AAAAAAA et que sa taille peut augmenter en fonction des besoins, tapez&nbsp;:</p>
+
+<p><b>set pool AAAAAAA 0</b></p> </div>
+
+
+
+<p><a class="deplier" href="#">set nodereq</a></p>
+
+
+
+<div class="expand">
+
+<p>Sp&eacute;cifie si les clients de l'acc&egrave;s &agrave; distance sont autoris&eacute;s &agrave; demander leurs propres num&eacute;ros de n&oelig;ud IPX. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set nodereq</b> {<b>allow</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>allow</b> | <b>deny</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si les clients sont autoris&eacute;s &agrave; demander leurs propres num&eacute;ros de n&oelig;ud IPX. Le param&egrave;tre <b>allow</b> autorise de telles demandes. Le param&egrave;tre <b>deny</b> les interdit.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+
+
+<h2>Commandes du contexte Netsh RAS AppleTalk</h2>
+
+
+
+
+
+<p>Les commandes suivantes sont sp&eacute;cifiques au contexte <b>RAS AppleTalk</b> de l'environnement Netsh. Le protocole AppleTalk n'est pas disponible dans <noloc>Windows&nbsp;XP &Eacute;dition Familiale</noloc> et <noloc>Windows&nbsp;XP Professionnel</noloc>.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">dump</a></p>
+
+
+
+	<div class="expand">
+
+	<p>Cr&eacute;e un script contenant la configuration AppleTalk du serveur d'acc&egrave;s distant. Si vous enregistrez ce script dans un fichier, vous pouvez utiliser celui-ci pour r&eacute;tablir les param&egrave;tres de configuration AppleTalk.
+
+</p>
+
+
+
+	<h3>Syntaxe</h3>
+
+
+
+	<p><b>dump</b></p>
+
+
+
+	<h3>Param&egrave;tres</h3>
+
+	<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show config</a></p>
+
+
+
+<div class="expand">
+
+<p>Affiche la configuration AppleTalk actuelle du serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show config</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set negotiation</a></p>
+
+
+
+<div class="expand">
+
+<p> Sp&eacute;cifie si le serveur d'acc&egrave;s distant doit autoriser la configuration AppleTalk pour toutes les connexions client que le serveur accepte.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set negotiation</b> {<b>allow</b> | <b>deny</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>allow</b> | <b>deny</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie si le syst&egrave;me autorise la configuration AppleTalk. Le param&egrave;tre <b>allow</b> autorise la configuration. Le param&egrave;tre <b>deny</b> emp&ecirc;che la configuration.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set access</a></p>
+
+
+
+<div class="expand">
+
+<p>Sp&eacute;cifie si le trafic r&eacute;seau AppleTalk provenant des clients doit &ecirc;tre transf&eacute;r&eacute; au(x) r&eacute;seau(x) au(x)quel(s) est connect&eacute; le serveur d'acc&egrave;s distant. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set access</b> {<b>all</b> | <b>serveronly</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>all</b> | <b>serveronly</b>}</dt>
+
+
+
+	<dd>Requis. Sp&eacute;cifie s'il faut transf&eacute;rer le trafic r&eacute;seau AppleTalk. Le param&egrave;tre <b>all</b> permet au trafic d'&ecirc;tre transf&eacute;r&eacute;. Le param&egrave;tre <b>serveronly</b> emp&ecirc;che au trafic d'&ecirc;tre transf&eacute;r&eacute;.</dd>
+
+</dl>
+
+
+
+
+
+</div>
+
+
+
+<h2>Commandes du contexte Netsh RAS AAAA</h2>
+
+
+
+<p>Les commandes suivantes sont sp&eacute;cifiques au contexte <b>RAS AAAA</b> de l'environnement Netsh.</p>
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">dump</a></p> <div class="expand">
+
+<p>Affiche la configuration AAAA d'un serveur d'acc&egrave;s distant sous forme de script.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>dump</b></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">add acctserv</a></p> <div class="expand">
+
+<p> Sp&eacute;cifie l'adresse IP ou le nom DNS d'un serveur RADIUS &agrave; utiliser pour la gestion des comptes, ainsi que les options de la gestion des comptes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add acctserv</b> [<b>name</b>=]<i>IDServeur</i> <wbr>[[<b>secret</b>=]<i>SecretPartag&eacute;</i>]<wbr> [[<b>init-score</b>=]<i>Priorit&eacute;Serveur</i>] <wbr>[[<b>port</b>=]<i>Port</i>]<wbr> [[<b>timeout</b>=]<i>Secondes</i>] <wbr>[[<b>messages</b>] {<b>enabled</b> | <b>disabled</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur RADIUS.</dd>
+
+<dt>[<b>secret</b>=]<i>SecretPartag&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie le secret partag&eacute;.</dd>
+
+<dt>[<b>init-score</b>=]<i>Priorit&eacute;Serveur</i></dt>
+
+<dd>Sp&eacute;cifie l'&eacute;tendue initiale (priorit&eacute; serveur).</dd>
+
+<dt>[<b>port</b>=]<i>Port</i></dt>
+
+<dd>Sp&eacute;cifie le port vers lequel les demandes de gestion de comptes doivent &ecirc;tre envoy&eacute;es.</dd>
+
+<dt>[<b>timeout</b>=]<i>Secondes</i></dt>
+
+<dd>Sp&eacute;cifie le d&eacute;lai, exprim&eacute; en secondes, au terme duquel le serveur RADIUS doit &ecirc;tre marqu&eacute; comme non disponible s'il demeure inactif.</dd>
+
+<dt>[<b>messages</b>] {<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie s'il faut envoyer les messages indiquant une comptabilisation active/inactive. Le param&egrave;tre <b>enabled</b> indique que les messages doivent &ecirc;tre envoy&eacute;s. Le param&egrave;tre <b>disabled</b> indique que les messages ne doivent pas &ecirc;tre envoy&eacute;s.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete acctserv</a></p> <div class="expand">
+
+<p> Supprime un serveur RADIUS de gestion de comptes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete acctserv</b> [<b>name</b>=]<i>IDServeur</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set acctserv</a></p> <div class="expand">
+
+<p> Fournit l'adresse IP ou le nom DNS d'un serveur RADIUS &agrave; utiliser pour la gestion de comptes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add acctserv</b> [<b>name=</b>]<i>IDServeur</i><wbr> [[<b>secret=</b>]<i>SecretPartag&eacute;</i>]<wbr> [[<b>init-score=</b>]<i>Priorit&eacute;Serveur</i>] <wbr>[[<b>port=</b>]<i>Port</i>]<wbr> [[<b>timeout=</b>]<i>Secondes</i>]<wbr> [[<b>messages</b>] {<b>enabled</b> | <b>disabled</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name=</b>]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur RADIUS.</dd>
+
+<dt>[<b>secret=</b>]<i>SecretPartag&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie le secret partag&eacute;.</dd>
+
+<dt>[<b>init-score=</b>]<i>Priorit&eacute;Serveur</i></dt>
+
+<dd>Sp&eacute;cifie l'&eacute;tendue initiale (priorit&eacute; serveur).</dd>
+
+<dt>[<b>port=</b>]<i>Port</i></dt>
+
+<dd>Sp&eacute;cifie le port sur lequel envoyer les demandes d'authentification.</dd>
+
+<dt>[<b>timeout=</b>]<i>Secondes</i></dt>
+
+<dd>Sp&eacute;cifie le d&eacute;lai, exprim&eacute; en secondes, au terme duquel le serveur RADIUS doit &ecirc;tre marqu&eacute; comme non disponible.</dd>
+
+<dt>[<b>messages=</b>] {<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie s'il faut envoyer les messages indiquant une comptabilisation active/inactive.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show acctserv</a></p> <div class="expand">
+
+<p>Affiche des informations d&eacute;taill&eacute;es &agrave; propos d'un serveur de gestion de comptes. Utilis&eacute;e sans param&egrave;tres, la commande <b>show acctserv</b> affiche des informations sur tous les serveurs de gestion de comptes qui sont configur&eacute;s.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show acctserv</b> [[<b>name</b>=]<i>IDServeur</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Sp&eacute;cifie le nom DNS ou l'adresse IP du serveur RADIUS &agrave; propos duquel vous souhaitez afficher des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">add authserv</a></p> <div class="expand">
+
+
+
+<p> Fournit l'adresse IP ou le nom DNS du serveur RADIUS auquel les demandes d'authentification doivent &ecirc;tre transmises.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>add authserv</b><wbr> [<b>name</b>=]<i>IDServeur</i> <wbr>[[<b>secret</b>=]<i>SecretPartag&eacute;</i>]<wbr> [[<b>init-score</b>=]<i>Priorit&eacute;Serveur</i>] <wbr>[[<b>port</b>=]<i>Port</i>]<wbr> [[<b>timeout</b>=]<i>Secondes</i>]<wbr> [[<b>signature</b>] {<b>enabled</b> | <b>disabled</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur RADIUS.</dd>
+
+<dt>[<b>secret</b>=]<i>SecretPartag&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie le secret partag&eacute;.</dd>
+
+<dt>[<b>init-score</b>=]<i>Priorit&eacute;Serveur</i></dt>
+
+<dd>Sp&eacute;cifie l'&eacute;tendue initiale (priorit&eacute; serveur).</dd>
+
+<dt>[<b>port</b>=]<i>Port</i></dt>
+
+<dd>Sp&eacute;cifie le port vers lequel les demandes d'authentification doivent &ecirc;tre envoy&eacute;es.</dd>
+
+<dt>[<b>timeout</b>=]<i>Secondes</i></dt>
+
+<dd>Sp&eacute;cifie le d&eacute;lai, exprim&eacute; en secondes, au terme duquel le serveur RADIUS doit &ecirc;tre marqu&eacute; comme non disponible s'il demeure inactif.</dd>
+
+<dt>[<b>signature</b>] {<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie s'il faut utiliser les signatures num&eacute;riques. Le param&egrave;tre <b>enabled</b> indique que les signatures num&eacute;riques doivent &ecirc;tre utilis&eacute;es. Le param&egrave;tre <b>disabled</b> indique que les signatures num&eacute;riques ne doivent pas &ecirc;tre utilis&eacute;es.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete authserv</a></p> <div class="expand">
+
+<p> Supprime un serveur RADIUS d'authentification.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>delete authserv</b> [<b>name</b>=]<i>IDServeur</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur &agrave; supprimer.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set authserv</a></p> <div class="expand">
+
+<p> Fournit l'adresse IP ou le nom DNS du serveur RADIUS auquel les demandes d'authentification doivent &ecirc;tre transmises.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set authserv</b> [<b>name=</b>]<i>IDServeur</i><wbr> [[<b>secret=</b>]<i>SecretPartag&eacute;</i>]<wbr> [[<b>init-score=</b>]<i>Priorit&eacute;Serveur</i>] <wbr>[[<b>port=</b>]<i>Port</i>] <wbr>[[<b>timeout=</b>]<i>Secondes</i>]<wbr> [[<b>signature</b>] {<b>enabled</b> | <b>disabled</b>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name=</b>]<i>IDServeur</i></dt>
+
+<dd>Requis. Indique le nom DNS ou l'adresse IP du serveur RADIUS.</dd>
+
+<dt>[<b>secret=</b>]<i>SecretPartag&eacute;</i></dt>
+
+<dd>Sp&eacute;cifie le secret partag&eacute;.</dd>
+
+<dt>[<b>init-score=</b>]<i>Priorit&eacute;Serveur</i></dt>
+
+<dd>Sp&eacute;cifie l'&eacute;tendue initiale (priorit&eacute; serveur).</dd>
+
+<dt>[<b>port=</b>]<i>Port</i></dt>
+
+<dd>Sp&eacute;cifie le port sur lequel envoyer les demandes d'authentification.</dd>
+
+<dt>[<b>timeout=</b>]<i>Secondes</i></dt>
+
+<dd>Sp&eacute;cifie le d&eacute;lai, exprim&eacute; en secondes, au terme duquel le serveur RADIUS doit &ecirc;tre marqu&eacute; comme non disponible.</dd>
+
+<dt>[<b>signature=</b>] {<b>enabled</b> | <b>disabled</b>}</dt>
+
+<dd>Sp&eacute;cifie s'il faut utiliser les signatures num&eacute;riques.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show authserv</a></p> <div class="expand">
+
+<p>Affiche des informations d&eacute;taill&eacute;es &agrave; propos d'un serveur d'authentification. Utilis&eacute;e sans param&egrave;tres, la commande <b>show authserv</b> affiche des informations sur tous les serveurs d'authentification qui sont configur&eacute;s.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show authserv</b> [[<b>name</b>=]<i>IDServeur</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>[<b>name</b>=]<i>IDServeur</i></dt>
+
+<dd>Sp&eacute;cifie le nom DNS ou l'adresse IP du serveur RADIUS &agrave; propos duquel vous souhaitez afficher des informations.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set acco</a></p> <div class="expand">
+
+<p>Sp&eacute;cifie le fournisseur de comptes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set acco</b> <b>provider</b> {<b>windows</b> | <b>radius</b> | <b>none</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><b>provider</b> {<b>windows</b> | <b>radius</b> | <b>none</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie si la gestion de comptes doit &ecirc;tre effectu&eacute;e et par quel serveur. Le param&egrave;tre <b>windows</b> sp&eacute;cifie que la s&eacute;curit&eacute; Windows doit effectuer la gestion de comptes. Le param&egrave;tre <b>radius</b> sp&eacute;cifie qu'un serveur RADIUS doit effectuer la gestion de comptes. Le param&egrave;tre <b>none</b> sp&eacute;cifie qu'il ne faut pas effectuer de gestion de comptes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show acco</a></p> <div class="expand">
+
+<p>Affiche le fournisseur de comptes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show acco</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">set authe</a></p> <div class="expand">
+
+<p>Sp&eacute;cifie le fournisseur d'authentification.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>set authe</b> <b>provider</b> {<b>windows</b> | <b>radius</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><b>provider</b> {<b>windows</b> | <b>radius</b>}</dt>
+
+<dd>Requis. Sp&eacute;cifie quelle technologie doit effectuer l'authentification. Le param&egrave;tre <b>windows</b> sp&eacute;cifie que la s&eacute;curit&eacute; Windows doit effectuer l'authentification.  Le param&egrave;tre <b>radius</b> sp&eacute;cifie qu'un serveur RADIUS doit effectuer l'authentification.</dd>
+
+</dl> </div>
+
+
+
+
+
+<p><a class="deplier" href="#">show authe</a></p> <div class="expand">
+
+<p>Affiche le fournisseur d'authentification.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>show authe</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+</body>
+
+</html>
+

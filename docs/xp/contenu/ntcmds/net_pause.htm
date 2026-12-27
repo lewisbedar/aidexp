@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net pause</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net pause</h1>
+
+
+
+<p>Suspend les services en cours d'ex&eacute;cution.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net pause</b> <i>service</i></nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>service</i></dt>
+
+
+
+	<dd>Obligatoire. Sp&eacute;cifie le service dont vous souhaitez suspendre l'ex&eacute;cution. Le tableau suivant r&eacute;pertorie l'ensemble des valeurs de <i>service</i>.
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>netlogon</b></td>
+
+<td>Suspend l'ex&eacute;cution du service Ouverture de session r&eacute;seau.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;nt lm security support provider&quot;</b></td>
+
+<td>Suspend l'ex&eacute;cution du service Fournisseur de la prise en charge de s&eacute;curit&eacute; LM NT.</td>
+
+</tr>
+
+<tr>
+
+<td><b>schedule</b></td>
+
+<td>Suspend l'ex&eacute;cution du service Planificateur de t&acirc;ches.</td>
+
+</tr>
+
+<tr>
+
+<td><b>server</b></td>
+
+<td>Suspend l'ex&eacute;cution du service Serveur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>workstation</b></td>
+
+<td>Suspend l'ex&eacute;cution du service Station de travail.</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisez la commande <b>net pause</b> sur un serveur avant d'arr&ecirc;ter un service afin de laisser aux utilisateurs le temps de terminer leurs t&acirc;ches ou se d&eacute;connecter des ressources. Suspendre l'ex&eacute;cution d'un service met celui-ci en attente, mais le logiciel n'est pas supprim&eacute; de la m&eacute;moire. Les utilisateurs d&eacute;j&agrave; connect&eacute;s &agrave; la ressource peuvent achever leurs t&acirc;ches, mais il est impossible d'&eacute;tablir de nouvelles connexions &agrave; la ressource.
+
+<p>
+
+Si vous envisagez d'arr&ecirc;ter un service qui affecte des ressources partag&eacute;es, suspendez-le d'abord. Utilisez la commande <b>net send</b> pour diffuser un message signalant l'arr&ecirc;t imminent du service. Apr&egrave;s avoir laiss&eacute; aux utilisateurs suffisamment de temps pour qu'ils finissent l'op&eacute;ration ex&eacute;cut&eacute;e sur une ressource, utilisez <b>net stop</b> pour arr&ecirc;ter le service.</p>
+
+<p>
+
+Pour relancer un service suspendu, utilisez la commande <b>net continue</b>.</p>
+
+</li>
+
+<li>Vous ne pouvez pas suspendre l'ex&eacute;cution de tous les services.  Voici les cons&eacute;quences qu'a une suspension des services&nbsp;: </li>
+
+<ul>
+
+<li>
+
+La suspension du service Connexion r&eacute;seau emp&ecirc;che l'ordinateur de traiter les demandes de connexion. Si le domaine poss&egrave;de d'autres serveurs de connexion, les utilisateurs peuvent toujours se connecter au r&eacute;seau.</li>
+
+<li>
+
+La suspension du service Serveur emp&ecirc;che les utilisateurs d'&eacute;tablir de nouvelles connexions aux ressources partag&eacute;es du serveur. Elle emp&ecirc;che les ouvertures de session utilisateur sur le r&eacute;seau si ce dernier ne comporte pas d'autre serveur d'ouverture de session. Cette op&eacute;ration n'a aucun impact sur les connexions existantes. Les administrateurs peuvent se connecter au serveur m&ecirc;me quand il est suspendu.</li>
+
+<li>
+
+Quand le service Station de travail est suspendu, le nom d'utilisateur, le mot de passe et les connexions restent d&eacute;finis, mais les demandes d'impression sont envoy&eacute;es aux imprimantes reli&eacute;es &agrave; l'ordinateur et non aux imprimantes raccord&eacute;es au r&eacute;seau.</li>
+
+</ul>
+
+<li>Si le nom d'un service contient des espaces, entourez le texte de guillemets (comme dans <b>&quot;</b><i>nom service</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour suspendre le service Serveur, tapez : </p>
+
+<p>
+
+<b>net pause server</b></p>
+
+<p>
+
+Si le nom du service se compose de deux mots ou davantage, vous devez le placer entre guillemets.  Par exemple, tapez ceci pour suspendre l'ex&eacute;cution du service Fournisseur de la prise en charge de s&eacute;curit&eacute; LM NT&nbsp;:</p>
+
+<p>
+
+<b>net pause &quot;nt lm security support provider&quot;</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="net_continue.htm">Net continue</a></li><li><a href="net_start.htm">Net start</a></li><li><a href="net_stop.htm">Net stop</a></li><li><a href="net_use.htm">Net use</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

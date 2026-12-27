@@ -1,0 +1,220 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rmdir (rd)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Rmdir (rd)</h1>
+
+
+
+<p>Supprime un répertoire.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>rmdir </b>[<i>Lecteur</i><b>:</b>]<i>Chemin</i> [<b>/s</b>] [<b>/q</b>]</nobr></p>
+
+
+
+<p><nobr><b>rd </b>[<i>Lecteur</i><b>:</b>]<i>Chemin</i> [<b>/s</b>] [<b>/q</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du répertoire à supprimer.</dd>
+
+
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Supprime le répertoire spécifié et tous ses sous-répertoires, y compris tous les fichiers qui y figurent. Ce commutateur est utilisé pour supprimer une arborescence.</dd>
+
+	
+
+	<dt><b>/q</b></dt>
+
+
+
+	<dd>Exécute la commande <b>rmdir</b> en mode silencieux. Supprime les répertoires sans confirmation.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation de la commande <b>rmdir</b> sur la console de récupération
+
+<p>La commande <b>rmdir</b> est disponible, avec d'autres paramètres, à partir de la console de récupération.</p></li>
+
+    <li>
+
+    Impossibilité de supprimer un répertoire contenant des fichiers cachés ou système
+
+	<p>
+
+Il est impossible de supprimer un répertoire qui contient des fichiers, fichiers cachés ou système compris. Si vous tentez de supprimer ce type de répertoire, le message suivant s'affiche&nbsp;: </p>
+
+<p>
+
+<code>Répertoire non vide </code></p>
+
+<p>
+
+Utilisez la commande <b>dir</b> pour afficher la liste des fichiers cachés et système, et la commande <b>attrib</b> pour supprimer les attributs cachés et système de ces fichiers. Pour plus d'informations, consultez Rubriques connexes. </p>
+
+    </li>
+
+    <li>
+
+    Utilisation de la barre oblique inverse avec le paramètre chemin
+
+	<p>
+
+Si vous insérez une barre oblique inverse (\) avant le premier nom de répertoire dans le chemin d'accès, ce répertoire est traité comme un sous-répertoire du répertoire racine et ce, quel que soit le répertoire en cours. Si vous n'insérez pas cette barre avant ce premier nom, il est traité comme un sous-répertoire du répertoire courant. </p>
+
+    </li>
+
+    <li>
+
+    Suppression du répertoire en cours
+
+	<p>
+
+Il n'est pas possible d'utiliser la commande <b>rmdir</b> pour supprimer le répertoire en cours. Vous devez d'abord passer à un répertoire différent (qui n'est pas un sous-répertoire du répertoire en cours), puis utiliser <b>rmdir</b> suivie d'un chemin d'accès. Si vous tentez de supprimer le répertoire en cours, le message suivant s'affiche&nbsp;: </p>
+
+<p>
+
+<code>Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus.</code></p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour supprimer un répertoire nommé \User\Simon, assurez-vous d'abord qu'il est vide comme indiqué ci-dessous&nbsp;: Pour effectuer cette opération, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir \user\simon /a </b></p>
+
+<p>
+
+Seuls les signes . (point) et .. (deux points consécutifs) doivent être affichés. </p>
+
+<p>
+
+Ensuite, à partir de n'importe quel répertoire, à l'exception de \User\Simon, tapez&nbsp;: </p>
+
+<p>
+
+<b>rmdir \user\simon </b></p>
+
+<p>
+
+Pour supprimer le répertoire \User et tous les fichiers et sous-répertoires qu'il contient, tapez&nbsp;:</p>
+
+<p>
+
+<b>rmdir /s \user</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="attrib.htm">Attrib</a></li><li><a href="mkdir.htm">Mkdir</a></li><li><a href="dir.htm">Dir</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

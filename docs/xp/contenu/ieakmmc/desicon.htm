@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Création d'icônes de barre d'outils pour Internet Explorer 6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+<body>
+
+
+<h1>Création d&rsquo;icônes de barre d&rsquo;outils pour Internet Explorer 6</h1>
+
+<p>Pour créer une icône de barre d'outils, vous devrez fournir chaque image en deux dimensions pour les deux états de la barre d'outils (dégradé de gris pour l'état par défaut et couleur pour l'état actif, quand l'utilisateur y pointe la souris), et en deux tons de couleur. Descriptif des images nécessaires&nbsp;:</p>
+
+ <ul>
+	<li>Une image couleur 20 par 20 pixels (palette demi-teintes Windows 256 couleurs)</li>
+	<li>Une image grisée 20 par 20 pixels (palette demi-teintes Windows 256 couleurs)</li>
+	<li>Une image couleur 20 par 20 pixels (palette Windows 16 couleurs)</li>
+	<li>Une image grisée 20 par 20 pixels (palette Windows 16 couleurs)</li>
+	<li>Une image couleur 16 par 16 pixels (palette Windows 16 couleurs)</li>
+	<li>Une image grisée 16 par 16 pixels (palette Windows 16 couleurs)</li>
+</ul>
+
+<p>Ces images ressemblent à&nbsp;:</p>
+
+<p><img alt="Images nécessaires aux icônes" height="20" src="all.gif" width="145"></p>
+
+<h2>Conception d'icônes de barre d'outils</h2>
+
+<p>Voici quelques points généraux qu&rsquo;il faut avoir en tête lors de la création d&rsquo;icônes de barre d&rsquo;outils&nbsp;:</p>
+
+<ul>
+	<li>Vérifiez que les transitions visuelles entre vos images par défaut et vos images actives s'effectuent en douceur. Pour tester facilement cet effet, créez des couches distinctes d'images par défaut et d'images actives dans un programme images photo afin de voir les images les unes au-dessus des autres.</li>
+	<li>Lorsque vous créez des icônes 16 couleurs, utilisez la palette Windows 16 couleurs. Qu&rsquo;il s&rsquo;agisse des états actifs ou par défaut, le pourtour de l&rsquo;icône doit être en noir sauf si cela nuit à la qualité graphique de l&rsquo;image. C&rsquo;est le cas, par exemple, pour une flèche ou un «&nbsp;X&nbsp;». Les images doivent être légèrement ombrées et en deux dimensions.</li>
+	<li>Lorsque vous créez des icônes en 256 couleurs, utilisez la palette demi-teintes Windows. Qu&rsquo;il s&rsquo;agisse des états actifs ou par défaut, les icônes doivent avoir des pourtours appropriés grisés ou colorés en haut et sur le côté gauche, et noirs en bas ainsi que sur le côté droit. Le dégradé et le contraste visuel peuvent être plus soutenus que pour des images 16 couleurs, avec une source lumineuse en provenance du coin supérieur gauche et un ombrage approprié.</li>
+</ul>
+
+<h2>Création de fichiers .ico</h2>
+
+<p>Vous devez créer deux fichiers .ico pour une icône&nbsp;:</p>
+
+<ul>
+	<li>Le premier fichier .ico contient les images actives (couleur) dans les deux dimensions et tons de couleur.</li>
+	<li>Le deuxième fichier .ico contient des images par défaut (nuances de gris) dans les deux dimensions et tons de couleur.</li>
+</ul>
+
+<p>Il est recommandé d'utiliser un programme graphique pour dessiner vos icônes et un environnement de développement tel que Microsoft Visual C++ Development Studio, pour créer les fichiers .ico.</p>
+
+<p>Les deux fichiers icônes contiennent les graphiques suivants&nbsp;:</p>
+
+<p><img alt="Deux icônes" height="196" src="ico.gif" width="218"></p>
+
+<h2>Dessiner vos images</h2>
+
+<ol>
+	<li>Après avoir dessiné vos images dans un programme graphique, placez les images 16-couleurs et celles 256 couleurs dans deux fichiers distincts.</li>
+	<li>Indexez chaque fichier sur la palette appropriée, soit la palette Windows 16 couleurs soit la palette Windows demi-tons.</li> 
+	<li>Enregistrez chaque fichier au format .bmp.</li>
+</ol>
+
+<h2>Création de vos fichiers icônes dans Visual C++&nbsp;:</h2>
+
+<ol>
+	<li>Ouvrez chaque fichier .bmp</li>
+	<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Nouveau</b>, puis cliquez sur <b>Icône</b>. Par défaut, la fenêtre icône qui s&rsquo;ouvre affiche un pictogramme standard 32 par 32 pixels.</li>
+	<li>Dans la fenêtre Icône, cliquez sur <b>Nouvelle image du périphérique</b>. Cliquez sur <b>Personnaliser</b>, puis créez ces images du périphérique&nbsp;:
+	  <ul>
+		  <li>Une image 16 couleurs, 22 par 20 pixels </li> 
+		  <li>Une image 256 couleurs, 22 par 20 pixels </li> 
+		  <li>Une image 16 couleurs, 18 par 16 pixels </li>
+	  </ul>
+	  <p>Ces pictogrammes sont plus larges de deux pixels que ceux qui reflètent la largeur réelle du bouton. Centrez vos images dans la zone image du périphérique.</p></li>
+
+	<li>Supprimez le pictogramme par défaut 32 par 32 pixels.</li>
+	<li>Copiez et collez les images couleur de vos fichiers .bmp dans la dimension et le ton de l'image système appropriés.</li>
+	<li>Pour rendre l'arrière-plan transparent, sélectionnez la couleur transparente dans la palette couleurs et remplissez l'arrière-plan de chaque image pour laquelle vous désirez de la transparence.</li>
+	<li>Enregistrez ce fichier au format .ico.</li>
+	<li>Pour créer votre fichier .ico par défaut (nuances de gris), suivez les mêmes étapes. </li>
+</ol>
+     
+</body>
+</html>

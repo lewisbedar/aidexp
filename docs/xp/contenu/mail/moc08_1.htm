@@ -1,0 +1,56 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Conseils de d&eacute;pannage g&eacute;n&eacute;ral</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h2><a name="mo8_generaltips"></a>Conseils de d&eacute;pannage g&eacute;n&eacute;ral</h2>
+<p>
+Vous pouvez contr&ocirc;ler les transmissions et modifier la configuration pour pr&eacute;venir les incidents. Si des erreurs surviennent malgr&eacute; cela, la recherche des probl&egrave;mes doit &ecirc;tre effectu&eacute;e en plusieurs endroits.</p>
+<h3><a name="mo8_regularreviews"></a>Contr&ocirc;les r&eacute;guliers</h3>
+<p>
+Vous pouvez configurer votre syst&egrave;me pour qu'il contr&ocirc;le r&eacute;guli&egrave;rement les transmissions et qu'il &eacute;limine les goulets d'&eacute;tranglement avant qu'ils n'engendrent des difficult&eacute;s.</p>
+<p>
+<a name="mo8_ndrsbadmail"></a><b>Configuration d'une bo&icirc;te aux lettres pour la r&eacute;ception de rapports de non remise et de courriers non remis</b></p>
+<p>
+Vous ne pouvez pas cr&eacute;er de bo&icirc;tes aux lettres dans le service SMTP Microsoft. Cependant, vous pouvez y indiquer le nom et le chemin d'acc&egrave;s &agrave; une bo&icirc;te aux lettres existante sur un autre serveur, qui peut recevoir des copies de rapports de non-remise et des courriers non remis. Vous pouvez par exemple cr&eacute;er une bo&icirc;te aux lettres sur un client et l'appeler Administrateur. Une fois cette option d&eacute;finie, vous pouvez contr&ocirc;ler continuellement les rapports de non remise ainsi que les messages non remis et corriger les probl&egrave;mes de transmission d&egrave;s leur apparition. Les messages non remis ont l'extension .bad.</p>
+<p>
+<a name="mo8_perfcounters"></a><b>Utilisation des compteurs de performances pour mesurer la charge du serveur et identifier les goulets d'&eacute;tranglement</b></p>
+<p>
+L'Analyseur de performances est un excellent outil pour l'analyse des informations relatives au flux de processus. Analysez r&eacute;guli&egrave;rement les donn&eacute;es des compteurs pour ajuster les param&egrave;tres de configuration avant que des probl&egrave;mes ne surviennent. Vous pouvez contr&ocirc;ler des &eacute;l&eacute;ments tels que le nombre de messages dans une file d'attente, le nombre de connexions, le nombre moyen de tentatives et de destinataires ainsi que le nombre d'octets envoy&eacute;s. L'Analyseur de performances est un outil d'administration de Windows 2000 Server. Si les valeurs d'un compteur sp&eacute;cifique augmentent continuellement, vous devez en rechercher l'origine pour proc&eacute;der aux ajustements n&eacute;cessaires.</p>
+<p>
+Pour plus d'informations sur l'utilisation de l'Analyseur de performances, voir <a href="moc07_5.htm">Analyse des performances et de configuration SMTP </a>.</p>
+<h3><a name="mo8_problemresolution"></a>R&eacute;solution des incidents</h3>
+<p>
+Lorsqu'une erreur survient, utilisez les m&eacute;thodes suivantes pour commencer &agrave; r&eacute;soudre l'incident.</p>
+<p>
+<a name="mo8_events"></a><b>Consultation des &eacute;v&eacute;nements dans l'Observateur d'&eacute;v&eacute;nements</b></p>
+<p>
+Les journaux des &eacute;v&eacute;nements syst&egrave;me, applications et s&eacute;curit&eacute; consignent les &eacute;v&eacute;nements du service SMTP et des autres processus de l'ordinateur. Vous pouvez consulter les &eacute;v&eacute;nements dans les journaux pour d&eacute;terminer la cause d'une erreur.</p>
+<p>
+<a name="mo8_reviewqueue"></a><b>Consultation des fichiers .rtr stock&eacute;s dans le r&eacute;pertoire Queue pour d&eacute;terminer pourquoi les messages ne sont pas remis</b></p>
+<p>
+Il se peut que les messages ne soient pas remis parce que le serveur distant est en panne et que la file d'attente se remplit progressivement&nbsp;; mais les messages peuvent ne pas &ecirc;tre remis pour plusieurs autres raisons. Si ce probl&egrave;me survient, vous pouvez ouvrir les fichiers de transcription (.rtr) distants dans le r&eacute;pertoire Queue pour d&eacute;terminer la raison pour laquelle les messages n'ont pas &eacute;t&eacute; remis la premi&egrave;re fois et pourquoi ceux-ci sont conserv&eacute;s dans la file d'attente en attendant d'&ecirc;tre de nouveau envoy&eacute;s.</p>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

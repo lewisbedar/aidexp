@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de fichiers de commande (.inf) de périphérique</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="i_ppp_inf">Utilisation de fichiers de commande (.inf) de périphérique</a></h1>
+
+<p>
+Connexions réseau utilise les fichiers Switch.inf et Pad.inf pour automatiser le processus d'ouverture de session interactif sur les serveurs, ainsi que pour initialiser les <a class="glossaire" role="button" tabindex="0" title="Périphérique qui connecte un périphérique non-X.25, notamment un modem, à un réseau à commutation de paquets X.25.">PAD (<i>Packet Assemblers/Disassemblers</i>)</a>. Ces fichiers de commande (.inf) de périphérique, situés dans le dossier <i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a></i>\System32\Ras utilisent les mêmes commandes et la même syntaxe pour communiquer automatiquement avec des périphériques ou des ordinateurs. </p>
+
+<h2>Switch.inf</h2>
+
+<p>
+Les commandes de ce fichier vous permettent de vous connecter au réseau par l'intermédiaire d'un hôte de sécurité ou d'un ordinateur distant qui exige que vous ouvriez une session de manière interactive (par exemple, un serveur UNIX). Vous pouvez créer un script en tapant le nom du périphérique entre parenthèses, puis en ajoutant une ou plusieurs commandes à la suite du nom du périphérique. Lorsque vous avez créé le script, activez-le (sous l'onglet <b>Sécurité</b>) pour chaque connexion qui l'utilisera. Vous pouvez recourir aux scripts avant de numéroter (par exemple, pools de modems) ou après (par exemple, en utilisant des hôtes de sécurité ou en ouvrant une session sur un serveur distant). Pour plus d'informations, consultez <a id="specLoc" href="ras_how_arluss.htm#ras_how_arluss">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Switch.inf</a>.</p>
+
+<h2>Pad.inf</h2>
+
+<p>
+Vous pouvez utiliser les commandes de ce fichier lorsque vous vous connectez au réseau par l'intermédiaire d'un PAD&nbsp;X.25. La plupart des PAD intègrent des scripts dans Pad.inf. Si nécessaire, vous pouvez créer un script en tapant le nom du périphérique entre parenthèses, puis en ajoutant une ou plusieurs commandes à la suite du nom de périphérique. Lorsque vous avez créé le script, activez-le (sous l'onglet <b>Sécurité</b>) pour chaque connexion qui l'utilisera. </p>
+
+</body>
+</html>

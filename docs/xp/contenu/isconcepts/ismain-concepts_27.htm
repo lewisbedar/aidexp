@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+                      "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+<title>D&eacute;tection et r&eacute;cup&eacute;ration des erreurs</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+</head>
+<body>
+<h1><a name="H1_126332458"></a>D&eacute;tection et r&eacute;cup&eacute;ration des erreurs</h1>
+<p class="uatshoot">Quels sont les probl&egrave;mes rencontr&eacute;s&nbsp;?</p>
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Pertes de notifications de documents</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> Pendant le fonctionnement normal du service d'indexation, toutes les modifications des documents sont automatiquement suivies si les r&eacute;pertoires index&eacute;s se trouvent sur des volumes NTFS ou FAT. Si le taux de modification des documents est tr&egrave;s &eacute;lev&eacute;, des pertes de notifications peuvent se pr&eacute;senter, sp&eacute;cialement sur des volumes FAT.</p>
+<p><b>Solution&nbsp;:</b> Aucune intervention manuelle n'est requise. Le service d'indexation programme automatiquement une analyse incr&eacute;mentielle du r&eacute;pertoire o&ugrave; les notifications ont &eacute;t&eacute; perdues.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<p><a class="deplier" href="#">La connexion r&eacute;seau a &eacute;t&eacute; interrompue</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> Si le r&eacute;pertoire est situ&eacute; physiquement sur un partage distant et que la connexion &agrave; ce partage est interrompue, le service d'indexation d&eacute;tecte le probl&egrave;me et scrute le partage afin de d&eacute;tecter le moment du r&eacute;tablissement de la connexion.</p>
+<p><b>Solution&nbsp;:</b> Aucune intervention manuelle n'est requise.</p> </div>
+</td>
+</tr>
+<tr>
+<td>
+<p><a class="deplier" href="#">Impossible d'indexer les documents</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> Si le service d'indexation d&eacute;tecte des documents endommag&eacute;s, ou se trouve confront&eacute; &agrave; des probl&egrave;mes r&eacute;p&eacute;t&eacute;s d'acc&egrave;s &agrave; un document, les documents concern&eacute;s sont marqu&eacute;s comme non index&eacute;s. Il est &eacute;galement possible que le probl&egrave;me se situe au niveau du filtre utilis&eacute; pour indexer les documents.</p>
+<p><b>Solution&nbsp;:</b> Vous pouvez obtenir une liste des documents non index&eacute;s &agrave; l'aide du formulaire de requ&ecirc;te du service d'indexation. Si les difficult&eacute;s d'indexation se reproduisent constamment pour un type particulier de document, contactez le fabricant du filtre concern&eacute;. Pour plus d'informations sur l'obtention d'une liste de documents non index&eacute;s, consultez <a id="specLoc" href="ismain-procedures_24.htm">Obtenir une liste de documents non index&eacute;s</a>.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<p><a class="deplier" href="#">Disque plein</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> L'indexation s'interrompt momentan&eacute;ment lorsque la partition o&ugrave; est enregistr&eacute; le catalogue arrive &agrave; saturation. Si l'espace disque de cette partition est v&eacute;ritablement insuffisant (inf&eacute;rieur &agrave; 20&nbsp;m&eacute;gaoctets), le service d'indexation est suspendu jusqu'&agrave; ce que de l'espace soit rendu disponible. Lorsque la partition commence &agrave; se remplir, un message s'inscrit dans le journal des &eacute;v&eacute;nements de l'application.</p>
+<p><b>Solution&nbsp;:</b> Surveillez le journal des &eacute;v&eacute;nements et, si un de ces messages y figure, lib&eacute;rez l'espace disque demand&eacute;.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<p><a class="deplier" href="#">Donn&eacute;es endommag&eacute;es</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> Il est possible qu'un &eacute;v&eacute;nement catastrophique ait entra&icirc;n&eacute; des dommages irr&eacute;parables aux donn&eacute;es de l'index.</p>
+	<p><b>Solution&nbsp;:</b> Les donn&eacute;es existantes du service d'indexation sont supprim&eacute;es et tous les documents r&eacute;index&eacute;s. Si les dommages sont d&eacute;tect&eacute;s au d&eacute;marrage du service d'indexation, la r&eacute;indexation s'ex&eacute;cute de fa&ccedil;on automatique. Cependant, s'ils sont d&eacute;cel&eacute;s pendant le fonctionnement normal, un message est inscrit dans le journal des &eacute;v&eacute;nements et aucune autre requ&ecirc;te n'est autoris&eacute;e. D&egrave;s l'inscription de ce message dans le journal des &eacute;v&eacute;nements, arr&ecirc;tez et red&eacute;marrez le service d'indexation.</p>
+<p> Lorsque le service d'indexation effectue la r&eacute;cup&eacute;ration automatique, un message d'&eacute;v&eacute;nement est inscrit dans le journal des &eacute;v&eacute;nements.</p>
+<p>Pour plus d'informations sur les messages d'&eacute;v&eacute;nements, consultez <a id="specLoc" href="ismain-concepts_78.htm">Messages d'&eacute;v&eacute;nements du service d'indexation</a>.
+</p>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

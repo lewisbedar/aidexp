@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Rôle de l'Éditeur de stratégie système</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Rôle de l'Éditeur de stratégie système</h1>
+
+<p>Bien que l'Éditeur de stratégie système (Poledit.exe) ait été en grande partie remplacé par la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>, il est encore utile dans certaines circonstances. Si vous procédez à une mise à niveau de votre système à partir de versions anciennes de Windows, consultez <a id="specLoc" href="migration.htm">Problèmes de migration</a>.</p>
+
+<ul>
+<li><b>Gestion des ordinateurs équipés de Windows&nbsp;95 ou Windows&nbsp;98&nbsp;:</b> L'Éditeur de stratégie système doit être exécuté localement sur les ordinateurs équipés de Windows&nbsp;98 ou de Windows&nbsp;95, pour créer des fichiers Config.pol compatibles avec le système d'exploitation local.</li>
+<li><b>Gestion des ordinateurs équipés de Windows&nbsp;NT&nbsp;4.0 Workstation et de Windows&nbsp;NT&nbsp;4.0 Server&nbsp;:</b> Ces ordinateurs ont également besoin de leur propre style de fichier .pol&nbsp;: (NTconfig.pol).</li>
+<li><b>Gestion des ordinateurs autonomes&nbsp;:</b> Un ordinateur Windows&nbsp;2000 n'appartenant à aucun domaine n'est pas soumis à la Stratégie de groupe non locale via <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. La seule Stratégie de groupe s'appliquant à un ordinateur de ce type est la Stratégie de groupe locale dont les paramètres couvrent tous les utilisateurs de l'ordinateur. Pour plus d'informations sur la stratégie de groupe locale, consultez <a id="specloc" href="sag_spconcepts_26.htm">Stratégie de groupe locale</a>. Pour fournir des paramètres applicables à plusieurs utilisateurs, écrivez un fichier Registry.pol à l'aide de l'Éditeur de stratégie système. La version Windows 2000 de l'Éditeur de stratégie système est la seule compatible avec Windows 2000.</li>
+</ul>
+
+<p>Alors que les anciennes versions de l'Éditeur de stratégie système n'utilisaient que des fichiers .adm codés <a class="glossaire" role="button" tabindex="0" title="Schéma de codage standard de caractères à un octet utilisé pour les données à base de texte. ASCII utilise des combinaisons de nombres 7 bits ou 8 bits désignés pour représenter 128 ou 256 caractères possibles. L&#x27;ASCII Standard utilise 7 bits pour représenter toutes les lettres majuscules et minuscules, les chiffres 0 à 9, les signes de ponctuation et les caractères de contrôle spéciaux utilisés en anglais (États-Unis). La plupart des ordinateurs actuels bâtis autour d&#x27;un processeur x86 prennent en charge l&#x27;utilisation des codes ASCII étendus (« supérieurs »). Les codes ASCII étendus permettent d&#x27;utiliser le huitième bit de chaque caractère pour identifier 128 caractères (symbole) spéciaux supplémentaires, des lettres de langues étrangères ainsi que des symboles graphiques.">ASCII</a>, la version Windows&nbsp;2000 prend également en charge les fichiers .adm codés <a class="glossaire" role="button" tabindex="0" title="Standard de codage des caractères développé par le consortium Unicode couvrant pratiquement toutes les langues écrites existantes. Le répertoire des caractères Unicode inclut plusieurs formes de représentation, notamment les formes d&#x27;encodage UTF-8, UTF-16 et UTF-32. La plupart des interfaces Windows adoptent l&#x27;encodage UTF-16.">Unicode</a>.</p>
+
+<p>Pour les clients Windows&nbsp;2000 et Windows&nbsp;XP, utilisez plutôt la <a id="specLoc" href="sag_sptopnode.htm">Stratégie de groupe</a>. Pour plus d'informations, consultez <a id="specloc" href="sag_sp_bestprac.htm">Méthodes conseillées</a>.</p>
+</body>
+</html>
+
+
+
+

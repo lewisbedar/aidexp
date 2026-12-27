@@ -1,0 +1,160 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Rechercher des types d'événements spécifiques</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel"><a name="nt_findevent_how_ev">Pour rechercher des types d'événements spécifiques</a></p>
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+<div class="expand">
+<ol>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a>.</li>
+<li>Dans l'arborescence de la console, cliquez sur le journal dans lequel vous souhaitez effectuer la recherche.</li>
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Rechercher</b>.</li>
+<li>Sous <b>Types d'événements</b>, cliquez sur les types d'événements que vous souhaitez rechercher.</li>
+<li>Dans <b>Source de l'événement</b>, <b>Catégorie</b>, <b>ID de l'événement</b>, <b>Utilisateur</b>, <b>Ordinateur</b> ou <b>Description</b>, fournissez des informations supplémentaires sur l'événement ou les événements recherchés.</li>
+<li>Cliquez sur <b>Suivant</b>.</li>
+</ol>
+<p class="note">Remarque</p>
+<ul>
+<li><span class="smart" id="eventviewer">XOX</span></li>
+<li>Dans la zone <b>Description</b>, tapez un texte correspondant à une partie de la description d'un enregistrement d'événement. Pour plus d'informations sur les autres champs, cliquez avec le bouton droit sur le nom du champ, puis cliquez sur <b>Qu'est-ce que c'est&nbsp;?</b>.</li>
+<li>Pour restaurer les critères de recherche par défaut, cliquez sur <b>Paramètres par défaut</b> avant de cliquer sur le bouton <b>Suivant</b>.</li>
+<li>Les paramètres de recherche restent dans <b>Rechercher</b> pendant toute la session en cours. Les paramètres par défaut sont restaurés lorsque vous démarrez à nouveau l'Observateur d'événements.</li>
+<li>Si vous recherchez des groupes d'événements au lieu d'un petit nombre d'événements individuels, vous pouvez également filtrer le journal. Pour plus d'informations, consultez Rubriques connexes.</li>
+</ul>
+</div>
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez&nbsp;:
+	<p><nobr><b>eventquery</b>[<b>.vbs</b>] [-?]</nobr> <nobr>[<b>-s</b> <i>Ordinateur</i> [<b>-u</b> <i>Domaine\Utilisateur</i> [<b>-p</b> <i>Mot de passe</i>]]]</nobr> <nobr>[<b>-fi</b> <i>Nom de filtre</i> ]</nobr> <nobr>[<b>-fo</b> {<b>TABLE</b>|<b>LIST</b>|<b>CSV</b>}]</nobr> <nobr>[<b>-r</b> <i>Gamme d'événements</i></nobr> <nobr>[<b>-nh</b>]</nobr> <nobr>[<b>-v</b>]</nobr> <nobr>[<b>-l</b> {<b>APPLICATION</b>|<b>SYSTEM</b>|<b>SECURITY</b>|&quot;<b>DNS Server</b>&quot;|<b>LOG</b>|<i>Nom du journal service d'annuaire</i>|<b>*</b>}]</nobr></p>
+	 </li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>-?</td>
+<td>Affiche de l'aide sur Eventquery.vbs</td>
+</tr>
+<tr>
+<td><b>-s</b> <i>Ordinateur</i></td>
+<td>Spécifie le nom d'un ou plusieurs ordinateurs distants. Il s'agit par défaut de l'ordinateur local.</td>
+</tr>
+<tr>
+<td><b>-u</b> <i>Domaine\Utilisateur</i></td>
+<td>Utilisé lorsqu'un mot de passe est requis.</td>
+</tr><tr>
+<td><b>-p</b> <i>Mot de passe</i></td>
+<td>Utilisé lorsque la stratégie de sécurité réseau le requiert.</td>
+</tr><tr>
+<td><b>-fi</b> <i>Nom de filtre</i></td>
+<td>Spécifie les types d'événements à inclure ou à exclure de la requête.</td>
+</tr><tr>
+<td><b>-fo</b> {<b>TABLE</b>|<b>LIST</b>|<b>CSV</b>}</td>
+<td>Format de sortie à utiliser.</td>
+</tr><tr>
+<td><b>-r</b> <i>Gamme d'événements</i></td>
+<td>Gamme des événements à répertorier.</td>
+</tr><tr>
+<td><nobr><b>-nh</b></nobr></td>
+<td>Supprime les en-têtes de colonnes dans les sorties aux formats tableau et .csv.</td>
+</tr><tr>
+<td><b>-v</b></td>
+<td>Spécifie que des commentaires sur les tâches doivent être affichés dans la sortie.</td>
+</tr><tr>
+<td><b>-l</b> {<b>APPLICATION</b>|<b>SYSTEM</b>|<b>SECURITY</b>|&quot;<b>DNS Server</b>&quot;|<b>LOG</b>|<i>Nom du journal service d'annuaire</i>|<b>*</b>}</td>
+<td>Indique les journaux à surveiller.</td>
+</tr>
+
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>eventquery.vbs -?</b></p>
+</li>
+
+<li>Les valeurs suivantes sont valides pour le paramètre <b>-fi</b> <i>Nom de filtre</i>&nbsp;:<br>
+<p><table>
+<tr>
+<th>Datetime</th>
+<td>eq, ne, ge, le, gt, lt</td>
+<td>mm/jj/aa(aaaa), hh:mm:ssAM(/PM)</td>
+</tr>
+<tr>
+<th>Type</th>
+<td>eq, ne</td>
+<td>ERROR|INFORMATION|WARNING|SUCCESSAUDIT|FAILUREAUDIT</td>
+</tr>
+<tr>
+<th>ID</th>
+<td>eq, ne, ge, le, gt, lt</td>
+<td>entier non négatif</td>
+</tr>
+<tr>
+<th>Utilisateur</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Ordinateur</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Source</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Catégorie</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide</td>
+</tr>
+
+</table></p></li>
+</ul>
+
+</div>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hc_view_refresh.htm">Actualiser un journal des événements</a></li><li><a href="nt_viewdetail_how_ev.htm">Afficher des détails supplémentaires sur un événement</a></li><li><a href="selecting_another_log.htm">Ajouter une autre vue d&#x27;un journal des événements</a></li><li><a href="nt_viewevtlogs_how_nt.htm">Sélectionner un autre ordinateur</a></li><li><a href="event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="nt_filteringevents_how_ev.htm">Filtrer les événements dans un journal des événements</a></li><li><a href="event_commandline.htm">Gestion des journaux des événements à partir de la ligne de commande</a></li></ul></p>
+
+</body>
+</html>
+
+
+

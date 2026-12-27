@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Préparation d'un réseau Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+
+<h1><a name="H1_758330295"></a>Préparation d'un réseau Message Queuing</h1>
+
+<p>L'évaluation des exigences de croissance de votre société et la planification de votre réseau en conséquence, est la première étape de déploiement de votre infrastructure et de vos applications Message Queuing. <a name="UL_758330918"></a></p>
+
+<p>Au fur et à mesure que l'utilisation de Message Queuing augmente au sein de votre société, le trafic de messagerie augmente aussi. Vous devez prévoir d'installer des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveurs Message Queuing</a> pour router les messages sur des liaisons de communication à bande passante plus large. Tous les sites doivent être connectés par des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, lien de communication établi entre des sites Windows pour le routage des messages. Des serveurs Message Queuing spécialement configurés et disposant de services de routage sont utilisés pour créer un lien de routage entre les sites.">liens de routage</a> aux autres sites. Pour la redondance de liaisons, il est conseillé si possible d'utiliser plusieurs liens de routage pour le routage intersite.</p>
+
+<h2><a name="wr_siteconsiderations">Considérations relatives aux sites</a></h2>
+
+<p>Tous les sites sont déterminés au cours de la planification et de l'installation de <noloc>Windows&nbsp;2000</noloc> Server dans votre société. Il n'existe pas une topologie de site séparée comme dans les versions précédentes de Message Queuing. Cela simplifie la planification de votre site.</p>
+
+<p>Toutefois, tenez compte des facteurs répertoriés dans le tableau suivant&nbsp;:</p>
+
+<table>
+<tr>
+<th>Considérations relatives aux sites</th>
+<th>Exigence ou suggestion</th>
+</tr>
+<tr>
+<td>Liaison de communication</td>
+<td>La liaison de communication entre les sites doit être permanente.</td>
+</tr>
+<tr>
+<td>Bande passante réseau disponible</td>
+<td>La bande passante réseau doit être en mesure de prendre en charge le volume des messages transmis sur ce site.</td>
+</tr>
+<tr>
+<td>Performances</td>
+<td>Le nombre de contrôleurs de domaine présents sur chaque site affecte les performances. Chaque contrôleur de domaine supplémentaire dans un site génère plus de trafic réseau pour la réplication <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> sur l'ensemble de ce site. Vous devez mesurer les avantages de la redondance par rapport à la baisse de performance liée à l'augmentation de réplication.</td>
+</tr>
+<tr>
+<td>Organisationnelle</td>
+<td>Regroupez les utilisateurs qui travaillent sur le même site afin d'améliorer les performances générales du système, de réduire le trafic réseau et l'utilisation des ressources. </td>
+</tr>
+</table>
+
+<h2><a name="wr_sitelinkconsiderations">Considérations relatives au lien de routage</a></h2>
+
+<p>Si votre société dispose de plus d'un site <noloc>Windows&nbsp;2000</noloc>, vous devez créer des liens de routage pour garantir le routage des messages entre les différents sites <noloc>Windows&nbsp;2000</noloc>. La route prise par les messages entre les sites peut être déterminée par le <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, nombre permettant de déterminer la route que les messages peuvent emprunter entre deux sites. Ce nombre représente le coût financier relatif de la communication sur une liaison. Un lien de routage possède un coût de lien de routage par défaut égal à 1 qui ne doit pas être modifié, sauf en présence de plusieurs liens de routage entre deux sites et pour autant que vous vouliez appliquer le routage des messages sur un lien de routage déterminé.">coût des liens de routage</a>. Tous les liens de routage ont un coût par défaut égal à 1. Vous ne devez modifier les coûts des liens de routage que dans le cas où des routes alternatives existent en plus des liens de routage existants et que vous souhaitez appliquer une route plutôt qu'une autre à l'aide des coûts des liens individuels.</p>
+
+<p>Les coûts des liens peuvent être utilisés pour sélectionner le meilleur itinéraire des messages inter-sites et peuvent être basés sur la vitesse ou le coût monétaire de la liaison de communication physique sous-jacente. Après avoir déterminé le nom de sites <noloc>Windows&nbsp;2000</noloc> de votre forêt, vous devez décider si vous souhaitez indiquer des coûts différents pour les liens de routage. Pour plus d'informations la modification des coûts des liens de routage, consultez <a id="specLoc" href="msmq_net_change_intersite_cost.htm">Modification du coût d'un lien de routage</a>.</p>
+
+<p>Pour plus d'informations sur les sites, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_msmqsites">Sites</a>.</p>
+
+<h2><a name="wr_serverconsiderations">Considérations relatives au serveur Message Queuing</a></h2>
+
+<p>Le nombre de serveurs Message Queuing avec routage activé (serveurs de routage) que vous déployez dans votre société peut dépendre des facteurs suivants&nbsp;:</p>
+<ul>
+<li>Le nombre de sites entre lesquels vous effectuez le routage des messages.</li>
+<li>La fréquence de mise hors connexion des ordinateurs clients. Les serveurs Message Queuing avec les services de routage sont nécessaires pour disposer de la fonction d'envoi différé des messages lorsque les ordinateurs source et de destination ne sont pas en ligne en même temps.</li>
+</ul>
+
+<p>Pour des raisons de performances et d'adaptabilité, il est conseillé d'installer les serveurs de routage Message Queuing sur plusieurs ordinateurs dans chaque site <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<p>De plus, dans la mesure où les serveurs de routage Message Queuing répondent aux demandes de diffusion que les clients génèrent lors de la reconnaissance de site automatique, il est conseillé d'installer au moins un serveur de routage Message Queuing sur chaque site <noloc>Windows&nbsp;2000</noloc> de votre forêt.</p>
+
+<p>Les serveurs de routage d'entrée et de sortie doivent être disponibles pour les clients mobiles qui sont déconnectés du réseau la plupart du temps ou connectés au réseau à l'aide d'un serveur d'accès distant.</p>
+
+<p>Il n'existe aucune restriction technique ou limitation à l'installation de serveurs de routage Message Queuing sur les contrôleurs de domaine. Toutefois, étant donné que les rôles principaux des contrôleurs de domaine consistent à authentifier les utilisateurs, à traiter les requêtes Active Directory et à maintenir la sécurité du domaine, tenez compte du fait que l'installation de serveurs de routage Message Queuing sur des contrôleurs de domaine peut affecter leurs performances et la sécurité du domaine.</p> 
+
+<p>Enfin, chaque <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">client dépendant</a> de votre réseau a besoin d'un serveur de prise en charge, celui-ci pouvant être n'importe quel serveur Message Queuing avec ou sans routage activé.</p>
+
+<p>Pour plus d'informations sur les considérations relatives au matériel, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts2_2.htm">Sélection du matériel du serveur Message Queuing</a>.</p>
+
+<h2><a name="wr_independentclientconsiderations">Considérations relatives au client indépendant</a></h2>
+
+<p>Les avantages du déploiement de clients indépendants dans votre société sont les suivants&nbsp;:</p>
+<ul><a name="UL_758337911"></a>
+<li>Ils ne sont pas dépendants d'un serveur Message Queuing pour envoyer ou recevoir les messages et les communications synchrones avec un serveur Message Queuing ne sont pas nécessaires.</li>
+<li>La charge de la messagerie peut être répartie sur plusieurs serveurs Message Queuing en configurant les clients indépendants afin qu'ils utilisent des serveurs Message Queuing spécifiques (serveurs de routage en entrée et en sortie).</li>
+<li>Ils prennent en charge la mobilité&nbsp;; les clients indépendants peuvent se déplacer d'un site à l'autre.</li>
+<li>Les utilisateurs mobiles qui sont déconnectés du réseau peuvent continuer à recevoir des messages sur les serveurs de routage en entrée qui leur sont affectés. Cependant, dans la mesure où les paramètres de routage sont ignorés lorsque les clients indépendants se connectent à un nouveau site, cette configuration fonctionne mieux si les clients indépendants ne se reconnectent pas au réseau à partir d'un autre site.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Les utilisateurs mobiles qui exécutent les applications Message Queuing lorsqu'ils sont déconnectés du réseau peuvent faire peser une charge supplémentaire sur le réseau. Cela se produit lorsqu'ils essaient d'envoyer ou de recevoir un grand nombre de messages lorsqu'ils se reconnectent au réseau. Cette charge temporaire peut être transférée à des serveurs Message Queuing supplémentaires pour empêcher une baisse des performances.
+</li>
+</ul>
+
+<h2><a name="wr_dependentclientconsiderations">Considérations relatives au client dépendant</a></h2>
+
+<p>Vous devez décider si vous souhaitez déployer des clients dépendants dans votre société. L'utilisation de clients dépendants présente les avantages suivants&nbsp;:</p>
+
+<ul><a name="UL_758339388"></a>
+<li>L'espace disque du serveur est utilisé pour stocker des messages. Lorsque cela est nécessaire, vous mettez à niveau uniquement les ressources du serveur (par exemple la mémoire et l'espace disque) afin d'améliorer les performances de Message Queuing, au lieu de mettre à niveau tous les ordinateurs clients.</li>
+<li>Avec moins de points d'administration, vous avez moins d'ordinateurs à sauvegarder et moins de journaux et de <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke des messages non transactionnels qui ne peuvent pas être remis ou qui ont expiré. Ces files d&#x27;attente stockent ces messages sur l&#x27;ordinateur sur lequel ils ont expiré. Les messages de ces files d&#x27;attente sont enregistrés sur disque et demeurent donc récupérables.">files d'attente de lettres mortes</a> à surveiller.</li>
+<li>Si le client dépendant est souvent hors connexion et le serveur ne l'est pas, moins de ressources sont utilisées.</li>
+</ul>
+
+<p>Les clients dépendants présentent également les inconvénients suivants&nbsp;:</p>
+<ul><a name="UL_758342664"></a>
+<li>Dans la mesure où le service Message Queuing s'exécute sur le serveur de prise en charge, les messages cryptés envoyés ou reçus par les clients dépendants voyagent entre le client dépendant et le serveur de prise en charge en texte brut.</li>
+
+<li>Le temps d'accès à la file d'attente est plus lent pour un client dépendant que pour un client indépendant. Cela est dû au fait que l'accès à la file d'attente se fait par l'intermédiaire d'une connexion RPC.</li>
+
+<li>Des problèmes de performances peuvent survenir si plusieurs clients dépendants se connectent à leur serveur de prise en charge en même temps pour envoyer ou recevoir des messages.</li>
+
+<li>Les files d'attente de client dépendant sont situées sur leur serveur de prise en charge et il n'est pas évident de savoir à quel client dépendant appartient chaque file.</li>
+
+<li>Lorsque le logiciel du client dépendant est désinstallé, les files d'attente associées ne sont pas automatiquement supprimées sur le serveur de prise en charge.</li>
+
+<li>Dans la mesure où les communications d'un client dépendant passent par le serveur de prise en charge, si la communication avec le serveur de prise en charge est lente ou coûteuse (par exemple, entre deux sites), toutes les communications des clients dépendants sont également lentes et coûteuses.</li>
+
+<li>Les clients dépendants ne peuvent pas s'exécuter sous un compte d'utilisateur local.</li>
+
+<li>Les nouvelles fonctions Message Queuing de <noloc>Windows&nbsp;XP</noloc>, telles que le transport HTTP, les déclencheurs Message Queuing et l'envoi de messages vers plusieurs destinations, ne sont pas accessibles aux clients dépendants. Par conséquent, les listes de distribution et les noms de formats multi-éléments ne sont pas pris en charge pour les clients dépendants.</li>
+
+<li>Les clients dépendants ne peuvent pas être installés sur des ordinateurs en mode groupe de travail ou sur des ordinateurs 64 bits.</li>
+
+<li>Les clients dépendants ne seront plus pris en charge dans les versions ultérieures de Message Queuing.</li>
+</ul>
+
+<p>En raison de ces limitations, il est recommandé de déployer des clients indépendants plutôt que des clients dépendants lorsque cela est faisable.</p>
+
+<a name="UL_758343014"></a>
+
+<h2><a name="wr_licensingconsiderations">Considérations relatives aux licences</a></h2>
+
+<p>Les applications Message Queuing peuvent communiquer avec un plus grand nombre de serveurs que les applications réseau traditionnelles. Pour cette raison, une licence par siège est plus économique pour vos ordinateurs Message Queuing.</p>
+
+<p>Message Queuing compte les licences d'accès client <noloc>Windows&nbsp;2000</noloc> Server. Si aucune licence d'accès client n'est disponible, les applications Message Queuing peuvent ne pas être en mesure d'envoyer des messages et d'ouvrir toutes les files d'attente. Message Queuing applique les règles suivantes pour compter les licences d'accès client&nbsp;:</p>
+
+<ul><a name="UL_758341686"></a>
+<li>Un client indépendant qui s'exécute sur <noloc>Windows&nbsp;XP Professionnel</noloc> ne peut pas utiliser plus de 10&nbsp;sessions Message Queuing en même temps et des sessions de lecture à distance avec d'autres clients indépendants qui s'exécutent sur <noloc>Windows&nbsp;XP Professionnel</noloc>.</li>
+
+<li>Un client dépendant ne compte pas les licences d'accès client, mais son serveur de prise en charge compte les sessions ou les files d'attente ouvertes pour le client dépendant. Toutes les sessions Message Queuing, les sessions lecture à distance et les files d'attente ouvertes par les clients dépendants sont comptées. Le nombre de clients dépendants qui peut être pris en charge est limité au nombre de licences d'accès client serveur sur le serveur.</li>
+
+<li>Toutes les sessions utilisées par un ordinateur Message Queuing ne comptent qu'une fois. Par exemple, si un ordinateur qui exécute <noloc>Windows&nbsp;XP Professionnel</noloc> dispose d'une session Message Queuing et d'une session lecture à distance avec un ordinateur qui exécute <noloc>Windows&nbsp;2000</noloc> Server, le serveur compte ces sessions comme une licence.</li>
+
+<li>Les ordinateurs qui exécutent <noloc>Windows&nbsp;XP Professionnel</noloc> ne comptent pas les sessions avec les ordinateurs exécutant <noloc>Windows&nbsp;2000</noloc> Server, cependant les ordinateurs qui exécutent <noloc>Windows&nbsp;2000</noloc> Server ne comptent pas les sessions avec les ordinateurs qui exécutent <noloc>Windows&nbsp;XP Professionnel</noloc>.</li>
+</ul>
+
+<p>Pour plus d'informations sur les licences pour <noloc>Windows&nbsp;2000</noloc> Server, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Modes de licence</a>.</p>
+
+<h2><a name="wr_internetdeployconsiderations">Considérations relatives au déploiement de l'Internet</a></h2>
+
+<p>Si votre réseau est destiné à envoyer ou recevoir des messages via l'Internet, tenez compte des problèmes suivants&nbsp;:</p>
+
+<ul>
+<li><b>Équilibrage de charge réseau.</b> Pour plus d'évolutivité et de disponibilité, Message Queuing s'intègre avec des mécanismes d'équilibrage de charge réseau communs tels que l'Équilibrage de charge réseau (NLB, <i>Network Load Balancing</i>), NAT, LocalDirector de Cisco et la répétition alternée DNS. Pour plus d'informations sur les fermes Web à équilibrage de charge, consultez <a id="specLoc" href="sag_msmqconcepts1_6.htm#wr_NLBclusters">Clusters NLB pour Message Queuing</a>.</li>
+
+<li><b>Messagerie via les réseaux de périmètre.</b> La plupart des sociétés se connectent à l'Internet à l'aide d'un serveur proxy et d'un réseau de périmètre (également appelé réseau DMZ) protégé par des pare-feu. Le serveur proxy est un médiateur entre l'intranet de la société et de monde de l'Internet. Il assure la mise en cache et le découplage. Message Queuing utilise un proxy HTTP pour se connecter aux adresses Web et remettre les messages HTTP. Message Queuing doit par conséquent connaître le nom du serveur proxy et le port auquel il devra se connecter. En outre, il peut exister une liste de noms de cibles qui contournent la connexion proxy, c'est-à-dire des adresses Web auxquelles il n'est pas nécessaire d'accéder via le serveur proxy. Une tentative d'établissement de connexion directe est effectuée avec ces cibles. Toutes les informations sur les serveurs proxy se trouvent dans les clés de registre.</li>
+</ul>
+
+</body>
+</html>

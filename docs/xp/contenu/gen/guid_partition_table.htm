@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Table de partition GUID</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="Guid_Partition_Table">Table de partition GUID</a></h1>
+
+
+
+<p>Au lieu d'un <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type x86, ensemble des principales routines logicielles qui testent le matériel au démarrage, démarrent le système d&#x27;exploitation et prennent en charge le transfert des données entre les périphériques. Le BIOS est stocké dans une mémoire morte (MEM) afin de pouvoir être exécuté au moment de la mise sous tension de l&#x27;ordinateur. Bien qu&#x27;il revête une importance critique au niveau des performances, le BIOS est généralement invisible aux yeux des utilisateurs de l&#x27;ordinateur.">BIOS</a>, les ordinateurs &eacute;quip&eacute;s de processeurs de la famille Intel <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a> utilisent l'EFI (Extensible Firmware Interface) entre le microprogramme, le mat&eacute;riel et le syst&egrave;me d'exploitation de l'ordinateur. L'EFI inclut un nouveau style de partitionnement de disque, &agrave; savoir la table de partition GUID (GPT).</p>
+
+
+
+<p>Compar&eacute; au style de partitionnement de disque <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">master boot record (MBR)</a>, qui prend en charge des volumes d'une taille maximale de 2&nbsp;t&eacute;raoctets et jusqu'&agrave; 4&nbsp;partitions primaires par disque (ou trois partitions primaires, une partition &eacute;tendue et un nombre illimit&eacute; de lecteurs logiques), la table de partition GUID prend en charge des volumes d'une taille maximale de 18&nbsp;exaoctets et jusqu'&agrave; 128&nbsp;partitions par disque. Contrairement aux disques partitionn&eacute;s MBR, les donn&eacute;es critiques pour le fonctionnement de la plate-forme sont situ&eacute;es dans des partitions et non dans des secteurs non partitionn&eacute;s ou cach&eacute;s. De plus, les disques partitionn&eacute;s GPT poss&egrave;dent des tables de partition primaires et de sauvegarde redondantes afin d'am&eacute;liorer l'int&eacute;grit&eacute; de la structure des donn&eacute;es des partitions.</p>
+
+
+
+<p>La Gestion des disques d&eacute;signe les disques utilisant le style de partitionnement GPT (GUID Partition Table) sous le terme de disques GPT et les disques utilisant le style de partitionnement MBR (Master Boot Record) sous le terme de disques MBR. Vous pouvez effectuer les m&ecirc;mes t&acirc;ches sur les disques GPT que sur les disques MBR, aux exceptions suivantes&nbsp;:</p>
+
+<ul>
+
+<li>Les disques GPT sont prises en charge uniquement par <noloc>Windows&nbsp;XP Édition 64 bits</noloc>. Vous ne pouvez pas d&eacute;placer des disques GPT sur des ordinateurs ex&eacute;cutant les versions 32&nbsp;bits de <noloc>Windows&nbsp;XP</noloc>. Pour la Gestion des disques d'ordinateurs ex&eacute;cutant une version 32&nbsp;bits de <noloc>Windows&nbsp;XP</noloc>, les disques GPT apparaissent comme des disques MBR de base avec une seule partition recouvrant la totalit&eacute; du disque, mais dont les donn&eacute;es ne sont pas accessibles.</li>
+
+<li>Le chargeur du syst&egrave;me d'exploitation et la partition d'amor&ccedil;age doivent r&eacute;sider sur un disque GPT. Les autres disques durs peuvent &ecirc;tre soit des disques MBR soit des disques GPT.</li>
+
+<li>Vous pouvez avoir &agrave; la fois des disques MBR et GPT dans un m&ecirc;me groupe de disques dynamique. Vous pouvez &eacute;galement avoir un m&eacute;lange de disques GPT et MBR de base, qui ne font pas partie de groupes de disques.</li>
+
+<li>Vous ne pouvez convertir un disque MBR en un disque GPT et vice versa que si le disque est vide.</li>
+
+<li>Vous ne pouvez pas utiliser le style de partitionnement GPT sur des m&eacute;dias amovibles, des disques d&eacute;tachables qui utilisent un bus s&eacute;rie universel (USB) ou des interfaces IEEE&nbsp;1394 (&eacute;galement appel&eacute;s FireWire), ou sur des disques organis&eacute;s en clusters qui sont connect&eacute;s &agrave; des bus SCSI partag&eacute;s ou Fibre Channel utilis&eacute;s par le service de clusters.</li>
+
+</ul>
+
+<p>Vous pouvez cr&eacute;er des partitions sur des disques GPT de base &agrave; l'aide de l'utilitaire de microprogramme EFI diskpart.efi, l'utilitaire de ligne de commande diskpart.exe ou le programme Gestion des disques de <noloc>Windows&nbsp;XP Édition 64 bits</noloc>.</p>
+
+<p>Dans un sc&eacute;nario de r&eacute;cup&eacute;ration d'urgence, consultez la documentation fournie avec votre ordinateur pour recr&eacute;er ou restaurer un disque GPT.</p>
+
+
+
+<p>Pour plus d'informations sur DiskPart.exe, consultez <a id="specLoc" href="../ntcmds/diskpart.htm">DiskPart</a>. Pour plus d'informations sur le composant logiciel enfichable Gestion des disques, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble de la gestion des disques</a>. Pour plus d'informations sur diskpart.efi, consultez le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkID=127" title="Lien vers le site Web Intel" target="_blank" rel="noopener">site Web Intel</a>.</p>
+
+
+
+<p>Pour plus d'informations sur la gestion des disques GPT et MBR, consultez <a id="specLoc" href="extensible_firmware_interface.htm">Extensible Firmware Interface (EFI)</a>.</p>
+
+<p><noloc><span class="reuse" id="para5">XOX</span></noloc></p>
+
+</body>
+
+</html>
+
+ 
+

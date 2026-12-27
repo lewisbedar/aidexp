@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Personnalisation de l'Assistant Recherche</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+<body>
+
+<h1>Personnalisation de l&rsquo;Assistant Recherche</h1>
+
+<p>Grâce à son système de critères de recherche, l&rsquo;Assistant Recherche de Microsoft Windows offre une solution efficace évitant de multiples consultations. En effet, cet outil de recherche par tâche permet aux utilisateurs de spécifier le type d&rsquo;informations recherché au lieu d&rsquo;indiquer le moteur de recherche à utiliser. L&rsquo;Assistant Recherche s&rsquo;ouvre dans le volet de recherche situé dans la partie gauche du navigateur lorsque l&rsquo;utilisateur clique sur le bouton <b>Rechercher</b>.</p>
+
+<p>Vous pouvez personnaliser ce volet afin de répondre aux besoins de votre entreprise. Pour ce faire, indiquez l&rsquo;URL du volet de recherche dans la section Stratégie de groupe de Internet Explorer. </p>
+
+<p>Le volet de recherche peut être personnalisé à l&rsquo;aide de la fonctionnalité en vigueur dans le navigateur Internet Explorer. Ceci inclut JScript (compatible avec la norme ECMA 262), Visual Basic Scripting Edition (VBScript), les contrôles ActiveX, Dynamic HTML, les configurations de cadre, les feuilles de style CSS (Style Sheets), etc.</p>
+
+<p>Les résultats de la recherche s&rsquo;affichent généralement dans le volet de recherche. Il est très important pour les utilisateurs d'être en mesure d'exploiter facilement les résultats de tout service de recherche. Vous pouvez utiliser la fonctionnalité du volet de recherche pour stocker des éléments précis d'informations, tels que des résumés de textes, des URL ou la taille d'un fichier. Ces informations figurent dans les info-bulles qui apparaissent lorsque le pointeur est placé au-dessus d&rsquo;un résultat. Ainsi, la page de résultats reste simple et fournit des informations détaillées selon les besoins.</p> 
+
+<p>Pour tout renseignement sur la personnalisation de l&rsquo;Assistant Recherche, consultez la suite de la rubrique. Pour plus d&rsquo;informations sur le script et Dynamic HTML, consultez le <a href="http://go.microsoft.com/fwlink/?LinkId=578" target="_blank" rel="noopener">site Web MSDN Online</a>. </p>
+
+<h2><a name="#sa_th"></a>Techniques de personnalisation de l&rsquo;Assistant Recherche</h2>
+
+<p>L'Assistant Recherche peut être personnalisé pour répondre à des besoins de recherche particuliers. Par exemple, des informations supplémentaires sur les résultats de recherche peuvent être stockées dans des info-bulles et les résultats de la recherche peuvent être mis en évidence dans une page Web spécifique. </p>
+
+<h3>Mise en surbrillance des réponses pertinentes de la recherche</h3>
+
+ <p>Dans Internet Explorer 6, il est aisé de créer des Guides de recherche personnalisés afin de chercher des pages Web correspondant à un mot ou une phrase. La nouvelle méthode NavigateAndFind charge une page Web spécifiée et analyse le document à la recherche d&rsquo;une correspondance pour la chaîne fournie. S'il existe une correspondance, la chaîne dans le document est mise en surbrillance.</p>
+  
+<p>L'exemple suivant ouvre le site Web de Microsoft et cherche les mots «&nbsp;Microsoft Corporation&nbsp;». </p>
+
+<code>window.external.NavigateAndFind(&quot;http://www.microsoft.com&quot;,&quot;Microsoft Corporation&quot;);</code>
+
+<a name="Tooltips"></a><h3>Info-bulles/résumés</h3>
+
+<p>Pour vous permettre de conserver de la place dans la fenêtre du navigateur et d'améliorer la lecture des résultats de la recherche, Internet Explorer vous permet de définir les informations spécifiques à un lien donné qui devraient être incluses dans une info-bulle. Pour cela, vous définissez l&rsquo;attribut TITLE= d&rsquo;une balise HTML. </p>
+
+<p>L'exemple suivant donne plus d'informations sur le lien&nbsp;:</p>
+
+<code>&lt;A HREF=&quot;http://www.alpineskihouse.com/&quot; TITLE=&quot;Derniers résultats et actualités sportives mis à jour toutes les heures. Interviews des meilleurs joueurs&quot;&gt; alpineskihouse - Dernières nouvelles sportives&lt;/A&gt;</code>
+
+<p>Pointez sur ce lien pour voir comment les résultats apparaîtraient&nbsp;: <a href="#Tooltips" title="Derniers résultats et actualités sportives mis à jour toutes les heures.  Entretiens avec les vainqueurs">Dernières actualités sportives</a></p>
+
+<a name="Linetool"></a><h4>Nouvelles lignes dans les info-bulles</h4>
+
+<p>L'info-bulle va automatiquement à la ligne après 7,5&nbsp;cm environ et peut contenir au moins un paragraphe de texte. Cependant, le texte de l'info-bulle ne peut pas dépasser 1&nbsp;024&nbsp;caractères. Vous pouvez également forcer une nouvelle ligne ou des espaces de tabulation dans la description en utilisant des caractères réservés &amp;#10; et &amp;#13 pour retour chariot et retour à la ligne, et &amp;#09 pour des espaces de tabulation. </p>
+
+<p>L'exemple suivant comprend un retour chariot et un retour à la ligne après la ligne 1 de l'info-bulle&nbsp;:</p>
+  
+<code>&lt;A HREF=&quot;http://www.microsoft.com&quot; TITLE=&quot;Le texte qui s&rsquo;affichera sur la ligne1&amp;#10;&amp;#13; Le texte qui s&rsquo;affichera sur la ligne2&amp;#10; &amp;#09;Le texte qui s&rsquo;affichera sur la ligne3&amp;#10; &amp;#09;Le texte qui s&rsquo;affichera sur la ligne4&quot;&gt; Utilisation de lignes multiples dans les info-bulles&lt;/A&gt;</code>
+
+  <p>Pointez sur ce lien pour voir comment les résultats apparaîtraient&nbsp;: <a href="#Linetool" title="Le texte qui s&#x27;affichera sur la ligne1&amp;#10;&amp;#13; Le texte qui s’affichera sur la ligne2&amp;#10;&amp;#09;Le texte qui s’affichera sur la ligne3&amp;#10;&amp;#09;Le texte qu&#x27;il s&#x27;affichera sur la ligne4">Utilisation de lignes multiples dans les info-bulles</a> </p>
+
+</body>
+</html>

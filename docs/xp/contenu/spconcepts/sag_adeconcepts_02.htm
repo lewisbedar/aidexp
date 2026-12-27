@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Affichage administrateur du composant Installation de logiciel</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<a name="H2_83008504"></a>
+
+<h1><a name="wr_sag_ADEconcepts_02">Affichage administrateur du composant Installation de logiciel</a></h1>
+
+<p>Pour gérer les logiciels de leur organisation, les administrateurs doivent généralement exécuter les étapes suivantes&nbsp;: préparation, gestion et suppression.</p>
+
+<h2><a name="H2_52299844"></a>Préparation </h2>
+
+<p>Avant d'utiliser Installation de logiciel, assurez-vous que vous disposez du package Windows Installer (.msi) correspondant au programme que vous souhaitez installer. Le package est souvent fourni avec le logiciel. Si le programme choisi ne fournit aucun package Windows Installer, vous devez en générer un. D'autres utilitaires sont mis à votre disposition pour reconstituer le package du programme que vous comptez installer. Ensuite, vous pouvez utiliser des <i>transformations</i> pour personnaliser le package d'installation. Les transformations (extension .mst) sont parfois appelées &laquo;&nbsp;modifications&nbsp;&raquo;. Pour plus d'informations, consultez <a id="specLoc" href="appmgr_packagemodstop.htm">Utiliser les modifications de package</a> et <a id="specloc" href="ade_types.htm">Types de fichiers le plus souvent rencontrés dans Installation de logiciel</a>.</p>
+
+<p>L'étape suivante consiste à créer un partage réseau, appelé «&nbsp;point de distribution de logiciels&nbsp;», contenant les packages (fichiers .msi), les transformations (fichiers .mst), les fichiers programmes et les composants. Pour faciliter le travail d'administration, il est préférable (mais facultatif) de conserver les packages avec les fichiers programmes. Les packages et les transformations doivent absolument rester ensemble. Les administrateurs ont également souvent intérêt à utiliser des systèmes de fichiers DFS (Distributed File System) pour gérer ces points de distribution de logiciels. </p>
+<p>Enfin, assurez-vous que les utilisateurs disposent d'un droit de lecture sur le point de distribution de logiciels et d'un droit d'écriture sur la cible de l'installation, en particulier si le programme est destiné à un serveur de fichiers réseau.</p>
+
+<h2><a name="H3_83011774"></a>Gestion</h2>
+<p>Vous pouvez utiliser le composant Installation de logiciel pour gérer des programmes au sein de votre organisation. Vous pouvez attribuer des programmes à des ordinateurs ou des utilisateurs ou même les publier auprès d'utilisateurs.</p>
+
+<p>L'attribution et la publication de programmes passent par les phases suivantes pendant le cycle de vie du logiciel&nbsp;:</p>
+
+<ul>
+<li><b>Phase d'évaluation&nbsp;:</b> Dans le cas de l'évaluation d'un nouveau programme, il est souhaitable de n'impliquer que quelques utilisateurs. Pendant cette phase, l'ancienne version du programme est utilisée par défaut et par la majorité des utilisateurs. Un nouvel utilisateur installe la version attribuée ou publiée. Cette étape est souvent appelée phase &laquo;&nbsp;pilote&nbsp;&raquo;. Elle constitue le moment idéal pour mettre à l'épreuve les options du composant Installation de logiciel, telles que l'attribution ou la publication d'une application, et s'avère moins contraignante. Vous pouvez également essayer de définir l'option d'installation automatique pour permettre à un utilisateur d'installer le logiciel lorsqu'il tente d'ouvrir un fichier portant l'extension associée à l'application concernée. Vous pouvez enfin utiliser les options <b>De base</b> ou <b>Toutes</b> pour l'installation de l'interface utilisateur (consultez <a id="specloc" href="appmgr_setappdefault.htm">Pour définir les valeurs par défaut de Installation de logiciel</a> pour en connaître la procédure). Ces options contrôlent le niveau de visibilité dont dispose l'utilisateur lors de la procédure d'installation.</li>
+<p>Pour plus d'informations, consultez <a id="specloc" href="appmgr_assignapp.htm">Pour attribuer une application</a>, <a id="specloc" href="appmgr_publish.htm">Pour publier une application</a> et <a id="specLoc" href="appmgr_autoinstallpublishedapp.htm">	Pour définir l'option d'installation automatique pour une application</a>.</p>
+
+
+<li><b>Phase de transfert&nbsp;:</b> Pendant cette phase, le nouveau programme est mis à la disposition d'un plus grand nombre d'utilisateurs. La nouvelle version du programme devient la version par défaut, utilisée par la majorité. Un nouvel utilisateur n'a pas d'autre choix que celui d'installer le nouveau programme. Vous pouvez laisser certains utilisateurs sans attribution si le moment choisi pour la mise à niveau risque de gêner leur travail.</li>
+</ul>
+
+<h2><a name="H3_83013100"></a>Suppression</h2>
+<p>Lorsqu'un administrateur supprime un programme, il doit sélectionner l'une des possibilités suivantes (tout choix exclut l'autre)&nbsp;:</p>
+
+<ul>
+<li><b>Désinstaller immédiatement&nbsp;:</b> Pour utiliser cette option, personne ne doit être en train d'utiliser le programme. Les utilisateurs ayant encore le programme sur leur ordinateur reçoivent une annonce qui supprime le programme.</li>
+
+<li><b>Interdire de nouvelles installations&nbsp;:</b> Cette option permet aux utilisateurs de continuer à utiliser le logiciel déjà installé sur leur système.</li>
+
+</ul>
+Pour plus d'informations, consultez <a id="specloc" href="appmgr_removeapp.htm">	Pour supprimer une application gérée</a>.
+
+<h3><a name="H4_83014461"></a>Suppression sur le serveur</h3>
+<p>Lorsque vous êtes sûr que votre organisation n'a plus besoin d'une ancienne version, vous pouvez supprimer le package Windows Installer, les fichiers programmes et leurs composants. Il est préférable d'archiver le package d'installation, les fichiers programmes et leurs composants avant de supprimer les fichiers du point de distribution de logiciels.</p>
+
+Pour plus d'informations, consultez&nbsp;:
+<ul>
+<li><a id="specLoc" href="ade.htm">Installation de logiciel</a></li>
+<li><a id="specloc" href="sag_sp_bestprac.htm">Méthodes conseillées</a> </li>
+<li><a id="specloc" href="sag_sptshoot.htm">Résolution des problèmes</a> </li>
+<li><a id="specloc" href="gpe_resources.htm">Ressources</a></li>
+</ul>
+
+</body>
+</html>
+
+
+
+

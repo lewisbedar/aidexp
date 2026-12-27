@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Accès réseau&nbsp;: Modèle de partage et de sécurité pour les comptes locaux</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Accès réseau&nbsp;: Modèle de partage et de sécurité pour les comptes locaux</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+<p>Détermine comment les ouvertures de session réseau utilisant des comptes locaux sont authentifiées. Si ce paramètre est défini à <b>Classique</b>, les ouvertures de session qui utilisent des informations d'identification de comptes locaux s'authentifient avec ces informations. Si ce paramètre est défini à <b>Invité seul</b>, les ouvertures de session qui utilisent des comptes locaux sont automatiquement mappées sur le compte Invité. Le modèle Classique permet un contrôle précis de l'accès aux ressources. Avec le modèle Classique, vous pouvez accorder différents types d'accès à différents utilisateurs pour la même ressource. Avec le modèle Invité seul, tous les utilisateurs sont traités de la même manière. Tous les utilisateurs s'authentifient en tant que Invité et ils reçoivent tous le même niveau d'accès à une ressource donnée, qui peut être Lecture seule ou Modifier.</p>
+
+<p>Deux modèles sont disponibles&nbsp;:</p>
+<ul><li>Classique&nbsp;: les utilisateurs locaux s'identifient avec leur propre compte.</li>
+    <li>Invité seul&nbsp;: les utilisateurs locaux s'identifient en tant que Invité.</li>
+</ul>
+<p><b>Valeur par défaut&nbsp;:</b> Invité seul sur Windows&nbsp;XP Professionnel.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Ce paramètre n'a pas d'impact sur les ouvertures de session réseau qui utilisent des comptes de domaine.</li>
+    <li>Ce paramètre n'a pas d'impact sur les ouvertures de session interactives qui sont effectuées à distance avec des services comme Telnet ou Terminal Server.</li>
+	<li>Quand l'ordinateur n'est pas joint à un domaine, ce paramètre adapte les onglets <b>Partage</b> et <b>Sécurité</b> de l'Explorateur Windows pour les faire correspondre au modèle de partage et de sécurité qui est utilisé.</li>
+</ul>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>Avec le modèle Invité seul, tous les utilisateurs qui peuvent accéder à votre ordinateur via le réseau (y compris des utilisateurs Internet anonymes) peuvent accéder à vos ressources partagées. Vous devez protéger votre ordinateur contre les accès non autorisés à l'aide du Pare-feu Windows ou d'un dispositif similaire. De la même façon, avec le modèle Classique, les comptes locaux doivent être protégés par un mot de passe&nbsp;; dans le cas contraire, ces comptes d'utilisateurs peuvent être utilisés par n'importe quel utilisateur pour accéder à des ressources système partagées. </li>
+</ul>
+<p><i>Cette stratégie ne s'applique pas aux ordinateurs fonctionnant sous Windows&nbsp;2000.</i></p>
+<p>Pour plus d'informations, consultez :</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+

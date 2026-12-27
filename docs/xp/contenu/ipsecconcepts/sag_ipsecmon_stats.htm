@@ -1,0 +1,237 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Statistiques du Moniteur de sécurité IP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Statistiques du Moniteur de sécurité IP</h1>
+
+
+
+<h2>Statistiques IKE</h2>
+
+<p>Le tableau suivant décrit les éléments de la liste des statistiques IKE du composant logiciel enfichable Moniteur de sécurité IP.</p>
+
+<table width="100%">
+<tr>
+<th>Statistique IKE</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Acquisition active</td>
+<td>Une acquisition est une demande émise par le pilote IPSec de réalisation d'une tâche par IKE. La statistique Acquisition active comprend la demande en suspens et le nombre de demandes éventuellement en file d'attente. En général, le nombre d'acquisitions actives est égal à&nbsp;1. Lorsque la charge est lourde, ce nombre est égal à 1 plus le nombre de demandes mises en file d'attente par IKE avant d'être traitées.</td>
+</tr>
+<tr>
+<td>Réception active</td>
+<td>Nombre de messages IKE reçus mis en file d'attente avant d'être traités.</td>
+</tr>
+<tr>
+<td>Échecs d'acquisition</td>
+<td>Nombre de fois où une acquisition a échoué.</td>
+</tr>
+<tr>
+<td>Échecs de réception</td>
+<td>Nombre de fois où la fonction Windows Sockets <b>WSARecvFrom()</b> a échoué lors de la réception de messages IKE.</td>
+</tr>
+<tr>
+<td>Échecs d'émission</td>
+<td>Nombre de fois où la fonction Windows Sockets <b>WSASendTo()</b> a échoué lors de l'envoi de messages IKE.</td>
+</tr>
+<tr>
+<td>Acquisition de la taille du segment</td>
+<td>Nombre d'entrées figurant dans le segment d'acquisition, qui stocke les acquisitions actives. Ce nombre croît lorsque la charge est importante, puis diminue à mesure que le temps passe et que le segment d'acquisition se vide.</td>
+</tr>
+<tr>
+<td>Réception de la taille du segment</td>
+<td>Nombre d'entrées figurant dans les tampons de réception IKE pour les messages IKE entrants.</td>
+</tr>
+<tr>
+<td>Échec des négociations</td>
+<td>Nombre total d'échecs de négociation qui ont eu lieu pendant la négociation de mode principal (phase&nbsp;I) ou de mode rapide (phase&nbsp;II). Si vous rencontrez des difficultés pour établir une communication sécurisée, effectuez une tentative et vérifiez si le nombre d'échecs de négociation augmente. Si c'est le cas, contrôlez les paramètres des méthodes d'authentification et de sécurité afin de déterminer s'il existe une configuration incorrecte ou une non-concordance dans la méthode d'authentification (telle que l'emploi de clés pré-partagées non couplées) ou dans les paramètres et méthodes de sécurité.</td>
+</tr>
+<tr>
+<td>Échecs d'authentification</td>
+<td>Nombre total d'échecs d'authentification des identités (Kerberos, certificat et clé pré-partagée) qui ont eu lieu durant la négociation de mode principal. Si vous rencontrez des difficultés pour établir une communication sécurisée, effectuez une tentative et vérifiez si le nombre d'échecs d'authentification augmente. Si c'est le cas, contrôlez les paramètres d'authentification afin de déterminer s'il existe une configuration incorrecte ou une non-concordance dans la méthode d'authentification (telle que l'emploi de clés pré-partagées non couplées).</td>
+</tr>
+<tr>
+<td>Cookies non valides reçus</td>
+<td>Un cookie est une valeur contenue dans un message IKE reçu et qui est utilisée par IKE pour déterminer l'état d'un mode principal actif. Un cookie figurant dans un message IKE reçu qui ne correspond à aucun mode principal actif n'est pas valide.</td>
+</tr>
+<tr>
+<td>Acquisition totale</td>
+<td>Nombre total de demandes de travail soumises par IKE au pilote IPSec.</td>
+</tr>
+<tr>
+<td>Obtention totale de SPI</td>
+<td>Nombre total de demandes soumises par IKE au pilote IPSec en vue d'obtenir un index des paramètres de sécurité (SPI, <i>Security Parameters Index</i>).</td>
+</tr>
+<tr>
+<td>Ajouts de clés</td>
+<td>Nombre d'associations de sécurité de mode rapide sortantes ajoutées par IKE au pilote IPSec.</td>
+</tr>
+<tr>
+<td>Mises à jour de clés</td>
+<td>Nombre d'associations de sécurité de mode rapide entrantes ajoutées par IKE au pilote IPSec.</td>
+</tr>
+<tr>
+<td>Obtenir les échecs SPI</td>
+<td>Nombre total de demandes soumises par IKE au pilote IPSec en vue d'obtenir un index SPI unique et ayant échoué.</td>
+</tr>
+<tr>
+<td>Échec de l'addition de clés</td>
+<td>Nombre de demandes d'ajout d'associations de sécurité de mode rapide sortantes soumises par IKE au pilote IPSec et ayant échoué.</td>
+</tr>
+<tr>
+<td>Échec de la mise à jour de clés</td>
+<td>Nombre de demandes d'ajout d'associations de sécurité de mode rapide entrantes soumises par IKE au pilote IPSec et ayant échoué.</td>
+</tr>
+<tr>
+<td>Taille de la liste ISADB</td>
+<td>Nombre d'entrées d'état de mode principal, y compris les modes principaux négociés, en cours et ayant échoué sans avoir été supprimés.</td>
+</tr>
+<tr>
+<td>Taille de la liste de connexion</td>
+<td>Nombre d'entrées d'état de mode rapide.</td>
+</tr>
+<tr>
+<td>Mode principal Oakley</td>
+<td>Nombre total de créations d'associations de sécurité ayant réussi durant les négociations de mode principal.</td>
+</tr>
+<tr>
+<td>Mode rapide Oakley</td>
+<td>Nombre total de créations d'associations de sécurité ayant réussi durant les négociations de mode rapide. Dans la mesure où plusieurs associations de sécurité de mode rapide sont généralement créées pour chaque association de sécurité de mode principal, ce nombre ne correspond pas nécessairement au nombre indiqué pour Mode principal Oakley.</td>
+</tr>
+<tr>
+<td>Paquets non valides reçus</td>
+<td>Nombre de messages IKE reçus et n'étant pas valides, parmi lesquels figurent notamment les messages IKE dotés de champs d'en-tête non valides, de longueurs de charge utile incorrectes et de valeurs incorrectes pour le cookie du répondeur (alors qu'il devrait indiquer la valeur&nbsp;0). Les messages IKE non valides résultent souvent de la retransmission de messages IKE obsolètes ou de la non-concordance de clés pré-partagées entre homologues IPSec.</td>
+</tr>
+<tr>
+<td>Associations logicielles</td>
+<td>Nombre total de négociations qui ont abouti à l'emploi du texte brut (également appelées SA logicielles). En général, ce nombre est directement lié au nombre d'associations formées avec des ordinateurs qui n'ont pas répondu à des tentatives de négociation de mode principal. Il peut s'agir non seulement d'ordinateurs qui n'utilisent pas IPSec, mais aussi d'ordinateurs qui utilisent IPSec tout en étant dépourvus d'une stratégie IPSec qui leur permette de négocier la sécurité avec leur homologue IPSec. Bien que les SA logicielles ne résultent pas de négociations de mode principal ou rapide, elles sont considérées comme des associations de sécurité de mode rapide.</td>
+</tr>
+</table>
+
+
+<h2>Statistiques IPSec</h2>
+
+<p>Le tableau suivant décrit les éléments de la liste des statistiques IPSec du composant logiciel enfichable Moniteur de sécurité IP.</p>
+
+<table width="100%">
+<tr>
+<th>Statistique IPSec</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Associations de sécurité actives</td>
+<td>Nombre d'associations de sécurité IPSec actives.</td>
+</tr>
+<tr>
+<td>Associations de sécurité déchargées</td>
+<td>Nombre d'associations de sécurité IPSec actives déchargées vers un composant matériel.</td>
+</tr>
+<tr>
+<td>Opérations de clés en attente</td>
+<td>Nombre d'opérations de clés IPSec en cours.</td>
+</tr>
+<tr>
+<td>Ajouts de clés</td>
+<td>Nombre total de négociations d'association de sécurité IPSec ayant réussi.</td>
+</tr>
+<tr>
+<td>Suppressions de clé</td>
+<td>Nombre de suppressions de clés des associations de sécurité IPSec.</td>
+</tr>
+<tr>
+<td>Nouvelles clés</td>
+<td>Nombre d'opérations de changement de clé pour des associations de sécurité IPSec.</td>
+</tr>
+<tr>
+<td>Tunnels actifs</td>
+<td>Nombre de tunnels IPSec actifs.</td>
+</tr>
+<tr>
+<td>Paquets SPI erronés</td>
+<td>Nombre total de paquets pour lesquels l'index SPI n'était pas correct. Cet index met en correspondance les paquets entrants avec des associations de sécurité. Un index SPI incorrect peut signifier que l'association de sécurité entrante a expiré et qu'un paquet utilisant l'ancien SPI vient d'arriver. Ce nombre est susceptible d'augmenter si les intervalles de changement de clé sont courts et que le nombre d'associations de sécurité est élevé. Puisque l'expiration des associations de sécurité est un processus normal, un paquet SPI erroné ne signifie pas nécessairement que la sécurité IP est défaillante.</td>
+</tr>
+<tr>
+<td>Paquets non décryptés</td>
+<td>Nombre total de paquets qui n'ont pas pu être décryptés. De tels échecs peuvent indiquer l'arrivée d'un paquet dont l'association de sécurité a expiré. Si l'association de sécurité expire, la clé de session employée pour décrypter le paquet est également supprimée. Cela ne signifie pas nécessairement que la sécurité IP est défaillante.</td>
+</tr>
+<tr>
+<td>Paquets non authentifiés</td>
+<td>Nombre total de paquets dont les données n'ont pas pu être vérifiées. De tels échecs sont généralement causés par l'expiration de l'association de sécurité.</td>
+</tr>
+<tr>
+<td>Paquets avec détection de relecture</td>
+<td>Nombre total de paquets contenant un champ Sequence Number valide.</td>
+</tr>
+<tr>
+<td>Octets confidentiels envoyés</td>
+<td>Nombre total d'octets envoyés à l'aide du protocole ESP.</td>
+</tr>
+<tr>
+<td>Octets confidentiels reçus</td>
+<td>Nombre total d'octets reçus à l'aide du protocole ESP.</td>
+</tr>
+<tr>
+<td>Octets authentifiés envoyés</td>
+<td>Nombre total d'octets envoyés à l'aide du protocole AH.</td>
+</tr>
+<tr>
+<td>Octets authentifiés reçus</td>
+<td>Nombre total d'octets reçus à l'aide du protocole AH.</td>
+</tr>
+<tr>
+<td>Octets de transport envoyés</td>
+<td>Nombre total d'octets envoyés à l'aide du mode de transport IPSec.</td>
+</tr>
+<tr>
+<td>Octets de transport reçus</td>
+<td>Nombre total d'octets reçus à l'aide du mode de transport IPSec.</td>
+</tr>
+<tr>
+<td>Octets envoyés dans les tunnels</td>
+<td>Nombre total d'octets envoyés à l'aide du mode de tunnel IPSec.</td>
+</tr>
+<tr>
+<td>Octets reçus dans les tunnels</td>
+<td>Nombre total d'octets reçus à l'aide du mode de tunnel IPSec.</td>
+</tr>
+<tr>
+<td>Octets déchargés envoyés</td>
+<td>Nombre total d'octets envoyés à l'aide du déchargement matériel.</td>
+</tr>
+<tr>
+<td>Octets déchargés reçus</td>
+<td>Nombre total d'octets reçus à l'aide du déchargement matériel.</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

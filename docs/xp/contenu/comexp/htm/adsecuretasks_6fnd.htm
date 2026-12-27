@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring the Software Restriction Policy</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_configuring_the_software_restriction_policy"></a>Configuration de la stratégie de restriction logicielle</h2>
+
+<p>Lorsque vous définissez explicitement les niveaux de confiance de restriction logicielle d'une application COM+, vous remplacez les paramètres par défaut à l'échelle du système pour la stratégie de restriction logicielle. Cela s'avère souvent nécessaire pour les applications serveur COM+, car la stratégie de restriction à l'échelle du système est définie de manière identique pour toutes les applications serveur (car elles s'exécutent toutes dans le même fichier, dllhost.exe). </p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Lorsque vous définissez le niveau de confiance d'une application bibliothèque COM+, la stratégie de restriction logicielle à l'échelle du système pour cette application est affectée. Pour avoir une vue d'ensemble de l'utilisation de la stratégie de restriction logicielle dans COM+, consultez <a href="adsecureconcepts_9rqx.htm">Stratégie de restriction logicielle</a>.</p>
+
+<p><b>Pour définir la stratégie de restriction logicielle</b>
+
+<ol>
+	<li>Cliquez avec le bouton droit sur l'application COM+ pour laquelle vous définissez la stratégie de restriction, puis cliquez sur <b>Propriétés</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'application, cliquez sur l'onglet <b>Sécurité</b>.<br><br></li>
+
+	<li>Sous <b>Stratégie de restriction logicielle</b>, activez la case à cocher <b>Appliquer la stratégie de restriction logicielle</b> pour activer le paramétrage du niveau de confiance&nbsp;; la désactivation de cette case à cocher entraîne l'utilisation par COM+ de la stratégie de restriction logicielle à l'échelle du système pour l'application.<br><br></li>
+
+	<li>Dans la zone <b>Niveau de restriction</b>, sélectionnez le niveau approprié. Les niveaux de confiance sont les suivants, du moins élevé au plus élevé&nbsp;:
+<ul type="disc">
+	<li><b>Rejeté</b>&nbsp;&nbsp;&nbsp;L'application ne peut pas utiliser les privilèges complets de l'utilisateur. Les composants avec n'importe quel niveau de confiance de stratégie de restriction peuvent y être chargés.<br><br></li>
+
+	<li><b>Non restreint</b>&nbsp;&nbsp;&nbsp;L'application dispose d'un accès non restreint aux privilèges de l'utilisateur. Seuls les composants disposant d'un niveau de confiance Non restreint peuvent y être chargés.</li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Le niveau de confiance sélectionné est pris en compte au prochain démarrage de l'application. </p>
+<br>
+</body>
+</html>

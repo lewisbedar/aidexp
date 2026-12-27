@@ -1,0 +1,934 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ipseccmd</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Ipseccmd</h1>
+
+
+
+<p>Configure des stratégies IPSec (Internet Protocol Security) dans un service d'annuaire, ou dans un Registre local ou distant. Ipseccmd est une ligne de commande qui constitue une autre forme d'utilisation du composant logiciel enfichable MMC (Microsoft Management Console ) pour les stratégies IPSec (Internet Protocol Security). Ipseccmd comporte trois modes&nbsp;: le mode dynamique, le mode statique et le mode requête.</p>
+
+
+
+<p>Pour afficher la syntaxe de la commande, cliquez sur celle-ci&nbsp;:</p>
+
+<p><a class="deplier" href="#">Mode dynamique de ipseccmd</a></p>
+
+<div class="expand">
+
+
+
+<p>Vous pouvez utiliser le mode dynamique de Ipseccmd pour inclure des règles anonymes dans la stratégie IPSec existante, en ajoutant ces règles à la base de données des stratégies IPSec (Internet Protocol Security). Les règles ajoutées seront présentes même après le redémarrage des services IPSEC. L'utilisation du mode dynamique a pour avantage de faire coexister les règles que vous ajoutez avec la stratégie IPSec basée sur le domaine. Le mode dynamique est le mode par défaut pour Ipseccmd.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<ul>
+
+<li>Pour ajouter une règle, utilisez la syntaxe suivante&nbsp;:</li>
+
+<p><nobr><b>ipseccmd</b> [<b>\\</b><i>NomOrdinateur</i>] <b>-f</b> <i>ListeFiltres</i> [<b>-n</b> <i>ListeStratégiesNégociation</i>]<wbr> [<b>-t</b> <i>AdresseTunnel</i>] [<b>-a</b> <i>ListeMéthodesAuth</i>] [<b>-1s</b> <i>ListeMéthodesSécurité</i>] [<b>-1k</b> <i>ParamètresChangementCléModePrincipal</i>]<wbr> [<b>-1p</b>] [<b>-1f</b> <i>ListeFiltresModePrincipal</i>] [<b>-1e</b> <i>DélaiExpirationSALogicielle</i>] [<b>-soft</b>]<wbr> [<b>-confirm</b>] [{<b>-dialup</b> | <b>-lan</b>}]</nobr></p>
+
+
+
+<li>Pour supprimer toutes les stratégies dynamiques, utilisez la syntaxe suivante&nbsp;:</li>
+
+<p><nobr><b>ipseccmd -u</b></nobr></p>
+
+</ul>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><b>\\</b><i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie le nom d'un ordinateur distant auquel vous souhaitez ajouter une règle. </dd>
+
+
+
+	<dt><b>-f</b> <i>ListeFiltres</i></dt>
+
+
+
+	<dd>Nécessaire pour la première syntaxe. Spécifie un ou plusieurs filtres, séparés par des espaces, pour les associations de sécurité (SA) de mode rapide. Chaque spécification de filtre définit un ensemble du trafic réseau affecté par cette règle.</dd>
+
+
+
+	<dt><b>-n</b> <i>ListeStratégiesNégociation</i></dt>
+
+
+
+	<dd>Spécifie une ou plusieurs méthodes de sécurité, séparées par des espaces, pour la sécurisation du trafic défini par la liste des filtres.</dd>
+
+
+
+	<dt><b>-t</b> <i>AdresseTunnel</i></dt>
+
+
+
+	<dd>Spécifie le point d'arrêt du tunnel pour le mode de tunnel sous la forme d'une adresse IP ou d'un nom de domaine DNS.</dd>
+
+
+
+	<dt><b>-a</b> <i>ListeMéthodesAuth</i></dt>
+
+
+
+	<dd>Spécifie une ou plusieurs méthodes d'authentification, séparées par des espaces.</dd>
+
+
+
+	<dt><b>-1s</b> <i>ListeMéthodesSécurité</i></dt>
+
+
+
+	<dd>Spécifie une ou plusieurs méthodes de sécurité d'échange de clés, séparées par des espaces.</dd>
+
+
+
+	<dt><b>-1k</b> <i>ParamètresChangementCléModePrincipal</i></dt>
+
+
+
+	<dd>Spécifie les paramètres de changement de clé SA du mode principal.</dd>
+
+	
+
+	<dt><b>-1p</b></dt>
+
+
+
+	<dd>Implémente le mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé principale.</dd>
+
+
+
+	<dt><b>-1f</b> <i>ListeFiltresModePrincipal</i></dt>
+
+
+
+	<dd>Spécifie un ou plusieurs filtres, séparés par des espaces, pour les associations de sécurité du mode principal.</dd>
+
+	
+
+	<dt><b>-1e</b> <i>DélaiExpirationSALogicielle</i></dt>
+
+
+
+	<dd>Spécifie le délai d'expiration des associations de sécurité logicielles en secondes.</dd>
+
+	
+
+	<dt><b>-soft</b></dt>
+
+
+
+	<dd>Active les associations de sécurité logicielles.</dd>
+
+	
+
+	<dt><b>-confirm</b></dt>
+
+
+
+	<dd>Spécifie l'affichage d'un message de confirmation avant l'ajout de la règle ou de la stratégie.</dd>
+
+	
+
+	<dt>{<b>-dialup</b> | <b>-lan</b>}</dt>
+
+
+
+	<dd>Spécifie si la règle s'applique uniquement à des connexions d'accès à distance ou à des connexions aux réseaux locaux (LAN).</dd>
+
+	
+
+	<dt><b>-u</b></dt>
+
+
+
+	<dd>Nécessaire pour la seconde syntaxe. Spécifie que toutes les règles dynamiques sont supprimées.</dd>
+
+	
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>
+
+Ipseccmd ne peut pas être utilisé pour configurer des règles sur des ordinateurs exécutant Windows&nbsp;2000.
+
+</li>
+
+	<li>
+
+	Si vous ne spécifiez pas le paramètre <i>NomOrdinateur</i>, la règle est ajoutée à l'ordinateur local.
+
+	</li>
+
+	<li>
+
+	Si vous utilisez le paramètre <i>NomOrdinateur</i>, vous devez le faire avant tous les autres paramètres&nbsp;; en outre, vous devez disposer d'autorisations d'administrateur sur l'ordinateur auquel vous souhaitez ajouter la règle.
+
+	</li>
+
+	<li>
+
+	Pour le paramètre <b>-f</b>, une spécification de filtre se compose d'un ou plusieurs filtres séparés par des espaces et définis par le format&nbsp;: 
+
+</li>
+
+<p><i>AdresseSource</i><b>/</b><i>MasqueSource</i><b>:</b><i>PortSource</i><b>=</b><i>AdresseDest</i><b>/</b><i>MasqueDest</i><b>:</b><i>PortDest</i><b>:</b><i>Protocole</i></p>
+
+
+
+<ul>
+
+<li>
+
+<i>MasqueSource</i>, <i>PortSource</i>, <i>MasqueDest</i> et <i>PortDest</i> sont facultatifs. Si vous les omettez, le masque 255.255.255.255 et tous les ports sont utilisés pour le filtre.
+
+</li>
+
+<li>
+
+<i>Protocole</i> est facultatif. Si vous l'omettez, tous les protocoles sont utilisés pour le filtre. Si vous spécifiez un protocole, vous devez également spécifier le port ou faire précéder le protocole de deux signes des deux-points (::). (Consultez le premier exemple pour le mode dynamique.) Le protocole doit être le dernier élément du filtre. Vous pouvez utiliser les symboles de protocoles suivants&nbsp;: ICMP, UDP, RAW ou TCP.
+
+</li>
+
+<li>
+
+Vous pouvez créer des filtres en miroir en remplaçant le signe égal (=) par un signe plus (+).
+
+</li>
+
+<li>
+
+Vous pouvez remplacer <i>AdresseSource</i><b>/</b><i>MasqueSource</i> ou <i>AdresseDest</i><b>/</b><i>MasqueDest</i> par les valeurs du tableau suivant.</li>
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>0</b></td>
+
+<td>Mon adresse ou mes adresses</td>
+
+</tr>
+
+<tr>
+
+<td><b>*</b></td>
+
+<td>N'importe quelle adresse</td>
+
+</tr>
+
+<tr>
+
+<td><i>NomDNS</i></td>
+
+<td>Nom de domaine DNS. Si le nom DNS correspond à plusieurs adresses, il est ignoré.</td>
+
+</tr>
+
+<tr>
+
+<td><i>GUID</i></td>
+
+<td>Identificateur unique global (GUID) d'une interface réseau locale ayant la forme 12345678-1234-1234-1234-123456789ABC. La spécification d'un GUID n'est pas prise en charge lorsque le paramètre <b>-n</b> est utilisé en mode statique.</td>
+
+</tr>
+
+</table>
+
+
+
+<li>
+
+Vous pouvez activer la règle de réponse par défaut en indiquant <b>default</b> pour la spécification de filtre.  </li>
+
+<li>
+
+Vous pouvez spécifier un filtre d'autorisation en mettant la spécification de filtre entre parenthèses. Vous pouvez spécifier un filtre de blocage en mettant la spécification de filtre entre crochets ([ ]).
+
+</li>
+
+<li>
+
+Si vous utilisez des masques de sous-réseau basés sur une classe d'adresse Internet (les masques de sous-réseau sont définis le long de frontières d'octets), vous pouvez recourir à une notation sous forme de caractères génériques pour spécifier ces masques de sous-réseau. Par exemple, 10.*.*.* est identique à 10.0.0.0/255.0.0.0 et 10.92.*.* est identique à 10.92.0.0/255.255.0.0.
+
+</li>
+
+</ul>
+
+
+
+<p><b>Exemples de filtres</b></p>
+
+
+
+<p>Pour créer des filtres en miroir dans le but de filtrer le trafic TCP entre Ordinateur1 et Ordinateur2, tapez&nbsp;:</p>
+
+<p><b>Ordinateur1+Ordinateur2::TCP</b></p> 
+
+<p>Pour créer un filtre applicable à tout le trafic TCP entre le sous-réseau 172.31.0.0/255.255.0.0, port 80 et le sous-réseau 10.0.0.0/255.0.0.0, port 80, tapez&nbsp;:
+
+</p>
+
+<p><b>172.31.0.0/255.255.0.0:80=10.0.0.0/255.0.0.0:80:TCP</b></p>
+
+<p>
+
+Pour créer un filtre en miroir qui autorise le trafic entre l'adresse IP locale et l'adresse IP 10.2.1.1, tapez&nbsp;:
+
+</p>
+
+<p><b>(0+10.2.1.1)</b></p> 
+
+</ul>
+
+<ul>
+
+	<li>Pour le paramètre <b>-n</b>, une ou plusieurs stratégies de négociation sont séparées par des espaces et se présentent sous l'une des formes suivantes&nbsp;: 
+
+	</li>
+
+<ul>
+
+<li>
+
+<b>esp[</b><i>AlgCryp</i><b>,</b><i>AlgAuth</i><b>]</b><i>ChangementClé</i><b>PFS</b><b>[</b><i>Groupe</i><b>]</b>
+
+</li>
+
+<li>
+
+<b>ah[</b><i>AlgHach</i><b>]</b>
+
+</li>
+
+<li>
+
+<b>ah[</b><i>AlgHach</i><b>]+esp[</b><i>AlgCryp</i><b>,</b><i>AlgAuth</i><b>]</b>
+
+</li>
+
+</ul>
+
+
+
+
+
+<p>où <i>AlgCryp</i> peut être <b>none</b>, <b>des</b> ou <b>3des</b>, <i>AlgAuth</i> peut être <b>none</b>, <b>md5</b> ou <b>sha</b>, et <i>AlgHach</i> peut être <b>md5</b> ou <b>sha</b>.</p>
+
+
+
+<ul>
+
+<li>
+
+La configuration <b>esp[none,none]</b> n'est pas prise en charge.
+
+</li>
+
+<li>
+
+Le paramètre <b>sha</b> fait référence à l'algorithme de hachage SHA1.
+
+</li>
+
+<li>
+
+Le paramètre <i>ChangementClé</i> est facultatif et spécifie le nombre de kilo-octets (indiqué en plaçant un <b>K</b> après ce nombre) ou le nombre de secondes (indiqué en plaçant un <b>S</b> après ce nombre) précédant un changement de clé de l'association de sécurité de mode rapide. Pour spécifier les deux paramètres de changement de clé, séparez les deux nombres par une barre transversale (/). Par exemple, pour effectuer le changement de clé de l'association de sécurité (SA) de mode rapide toutes les heures et tous les 5 méga-octets de données, tapez&nbsp;:
+
+</li>
+
+<p><b>3600S/5000K</b></p>
+
+<li>
+
+Le paramètre <b>PFS</b> est facultatif et implémente le mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé de session. Par défaut, le mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé de session est désactivé.
+
+</li>
+
+<li>
+
+Le paramètre <i>Groupe</i> est facultatif et spécifie le groupe Diffie-Hellman du mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé de session. Pour le groupe Diffie-Hellman Faible(1), spécifiez <b>PFS1</b> ou <b>P1</b>. Pour le groupe Diffie-Hellman moyen(2), spécifiez <b>PFS2</b> ou <b>P2</b>. Par défaut, la valeur de groupe du mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé de session est extraite à partir des paramètres en cours du mode principal.
+
+</li>
+
+<li>
+
+Si vous ne spécifiez pas de stratégies de négociation, les stratégies de négociation par défaut sont les suivantes&nbsp;:
+
+
+
+<ul>
+
+<li>
+
+esp[3des,sha]
+
+</li>
+
+<li>
+
+esp[3des,md5]
+
+</li>
+
+<li>
+
+esp[des,sha]
+
+</li>
+
+<li>
+
+esp[des,md5]
+
+</li>
+
+</ul>
+
+
+
+</li>
+
+</ul>
+
+
+
+	<li>
+
+	Si vous omettez le paramètre <b>-t</b>, le mode de transport IPSec est utilisé.
+
+	</li>
+
+	<li>Pour le paramètre <b>-a</b>, une ou plusieurs méthodes d'authentification sont séparées par des espaces et se présentent sous l'une des formes suivantes&nbsp;: 
+
+	</li>
+
+
+
+<ul>
+
+<li>
+
+<b>preshare:&quot;</b><i>ChaîneCléPréPartagée</i><b>&quot;</b>
+
+</li>
+
+<li>
+
+<b>kerberos</b>
+
+</li>
+
+<li>
+
+<b>cert:&quot;</b><i>InfoAutoritéCertification</i><b>&quot;</b>
+
+</li>
+
+</ul>
+
+
+
+<p> Le paramètre <i>ChaîneCléPréPartagée</i> spécifie la chaîne de caractères de la clé pré-partagée. Le paramètre <i>InfoAutoritéCertification</i> spécifie le nom unique du certificat tel qu'il est affiché dans le composant logiciel enfichable des stratégies de sécurité IP lorsque le certificat est sélectionné comme méthode d'authentification pour une règle. Les paramètres <i>ChaîneCléPréPartagée</i> et <i>InfoAutoritéCertification</i> respectent la casse. Vous pouvez abréger la méthode en utilisant la première lettre&nbsp;: <b>p</b>, <b>k</b> ou <b>c</b>. Si vous omettez le paramètre <b>-a</b>, la méthode d'authentification par défaut est Kerberos.</p>
+
+
+
+	<li>Pour le paramètre <b>-1s</b>, une ou plusieurs méthodes de sécurité d'échange de clés sont séparées par des espaces et définies par le format suivant&nbsp;:</li>
+
+
+
+<p><i>AlgCryp</i><b>-</b><i>AlgHach</i><b>-</b><i>NumGroupe</i></p>
+
+
+
+<p>où <i>AlgCryp</i> peut être <b>des</b> ou <b>3des</b>, <i>AlgHach</i> peut être <b>md5</b> ou <b>sha</b>, et <i>NumGroupe</i> peut être <b>1</b> pour le groupe Diffie-Hellman Faible(1) ou <b>2</b> pour le groupe Diffie-Hellman Moyen(2). Si vous omettez le paramètre <b>-1s</b>, les méthodes de sécurité d'échange de clés par défaut sont 3des-sha-2, 3des-md5-2, des-sha-1 et des-md5-1.</p>
+
+	<li>Pour le paramètre <b>-1k</b>, vous pouvez spécifier le nombre d'associations de sécurité (SA) de mode rapide (indiqué en plaçant un <b>Q</b> après ce nombre) ou le nombre de secondes (indiqué en plaçant un <b>S</b> après ce nombre), afin d'effectuer un changement de clé de l'association de sécurité (SA) de mode principal. Pour spécifier les deux paramètres de changement de clé, vous devez séparer les deux nombres par une barre transversale (/). Par exemple, pour effectuer le changement de clé de l'association de sécurité (SA) de mode principal toutes les 10 associations de sécurité (SA) de mode rapide et toutes les heures, tapez&nbsp;:</li>
+
+<p><b>10Q/3600S</b></p>
+
+<p>Si vous omettez le paramètre <b>-1k</b>, les valeurs par défaut pour le changement de clé de mode principal sont représentées par un nombre illimité d'associations de sécurité (SA) de mode rapide et 480 minutes.</p>
+
+	<li>
+
+	Le mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé principale est désactivé par défaut.
+
+	</li>
+
+	<li>Pour le paramètre <b>-1f</b>, la syntaxe permettant d'indiquer les spécifications de filtres de mode principal est la même que pour le paramètre <b>-f</b>, sauf que vous ne pouvez pas spécifier de filtres d'autorisation, de filtres de blocage, de ports ni de protocoles. Si vous omettez le paramètre <b>-1f</b>, les filtres de mode principal sont automatiquement créés d'après les filtres de mode rapide.</li>
+
+	<li>Si vous omettez le paramètre <b>-1e</b>, le délai d'expiration des associations de sécurité (SA) logicielles est de 300&nbsp;secondes. Cependant, les associations de sécurité (SA) logicielles sont désactivées sauf si vous incluez le paramètre <b>-soft</b>.
+
+	</li>
+
+	<li>
+
+	Une confirmation est disponible en mode dynamique uniquement.
+
+	</li>
+
+	<li>
+
+	Si vous ne spécifiez ni le paramètre <b>-dialup</b> ni le paramètre <b>-lan</b>, la règle s'applique à toutes les cartes.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour créer une règle qui utilise l'en-tête d'authentification (AH) avec le hachage MD5 pour l'ensemble du trafic entrant et sortant de l'ordinateur local, tapez&nbsp;:</p>
+
+
+
+<p><b>ipseccmd -f 0+* -n ah[md5]</b></p>
+
+
+
+
+
+<p>Pour créer une règle de tunnel destinée au trafic entre 10.2.1.1 et 10.2.1.13 via le point d'arrêt du tunnel 10.2.1.13, pour obtenir le mode de tunnel d'en-tête d'authentification via l'algorithme de hachage SHA1, pour implémenter le mécanisme PFS (Perfect Forward Secrecy ) activé pour la clé principale et recevoir un message de confirmation précédant la création de la règle, tapez&nbsp;:</p>
+
+
+
+<p><b>ipseccmd -f 10.2.1.1=10.2.1.13 -t 10.2.1.13 -n ah[sha] -1p -c</b></p>
+
+
+
+<p>Pour créer une règle sur l'ordinateur nommé servsoc1 et l'appliquer à l'ensemble du trafic entre les ordinateurs servsoc1 et servsoc2, en associant l'en-tête d'authentification à la charge de sécurité d'encapsulation (ESP), avec une authentification de clé pré-partagée, tapez&nbsp;:</p>
+
+
+
+<p><b>ipseccmd \\servsoc1 -f servsoc2+servsoc1 -n ah[md5]+esp[des,sha]  -a p:&quot;authsociété&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Mode statique de ipseccmd</a></p>
+
+<div class="expand">
+
+
+
+<p>Vous pouvez utiliser le mode statique de Ipseccmd pour créer des stratégies nommées et des règles nommées. Vous pouvez également utiliser le mode statique pour modifier des stratégies et des règles existantes, à condition qu'elles aient été créées à l'origine avec Ipseccmd. La syntaxe du mode statique combine la syntaxe du mode dynamique à des paramètres qui lui permettent d'opérer à un niveau de stratégie.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>ipseccmd</b> <i>ParamètresModeDynamique</i> <b>-w</b> <i>Type</i>[<b>:</b><i>Emplacement</i>] <wbr><b>-p</b> <i>NomStratégie</i>[<b>:</b><i>FréquenceInterrogation</i>] <b>-r</b> <i>NomRègle</i> [{<b>-x</b> | <b>-y</b>}] [<b>-o</b>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>ParamètresModeDynamique</i></dt>
+
+
+
+	<dd>Nécessaire. Spécifie un ensemble de paramètres de mode dynamique pour une règle IPSec, comme indiqué précédemment.</dd>
+
+
+
+	<dt><b>-w</b> <i>Type</i>[<b>:</b><i>Emplacement</i>]</dt>
+
+
+
+	<dd>Nécessaire. Spécifie que les stratégies et les règles sont écrites dans le Registre local, dans le Registre d'un ordinateur distant ou dans un domaine Active Directory.</dd>
+
+
+
+	<dt><b>-p</b> <i>NomStratégie</i>[<b>:</b><i>FréquenceInterrogation</i>]</dt>
+
+
+
+	<dd>Nécessaire. Spécifie le nom de la stratégie et la fréquence, en minutes, de la vérification des modifications de la stratégie. Si <i>NomStratégie</i> contient des espaces, utilisez des guillemets autour du texte (comme ceci&nbsp;:  <b>&quot;</b><i>Nom&nbsp;Stratégie</i><b>&quot;</b>).
+
+</dd>
+
+	
+
+	
+
+	<dt><b>-r</b> <i>NomRègle</i></dt>
+
+
+
+	<dd>Nécessaire. Spécifie le nom de la règle. Si <i>NomRègle</i> contient des espaces, utilisez des guillemets autour du texte (comme ceci&nbsp;:  <b>&quot;</b><i>Nom&nbsp;Règle</i><b>&quot;</b>).</dd>
+
+	
+
+	<dt>[{<b>-x</b> | <b>-y</b>}]</dt>
+
+
+
+	<dd>Spécifie si la stratégie de Registre local est assignée. Le paramètre <b>-x</b> spécifie que la stratégie de Registre local est assignée. Le paramètre <b>-y</b> spécifie que la stratégie de Registre local n'est pas assignée.</dd>
+
+	
+
+	<dt><b>-o</b></dt>
+
+
+
+	<dd>Spécifie que la règle ou la stratégie doit être supprimée.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>
+
+	Pour le paramètre <b>-w</b>, le <i>Type</i> est soit <b>reg</b> pour spécifier le Registre de l'ordinateur local ou d'un ordinateur distant, soit <b>ds</b> pour spécifier Active Directory.</li>
+
+<ul>
+
+<li>Si vous spécifiez <b>reg</b> pour le paramètre <i>Type</i> sans utiliser le paramètre <i>Emplacement</i>, la règle est créée pour le Registre de l'ordinateur local.</li>
+
+<li>Si vous spécifiez <b>reg</b> pour le paramètre <i>Type</i> et que vous spécifiez également le nom d'un ordinateur distant pour le paramètre <i>Emplacement</i>, la règle est créée pour le Registre de l'ordinateur distant spécifié.</li>
+
+<li>Si vous spécifiez <b>ds</b> pour le paramètre <i>Type</i> sans utiliser le paramètre <i>Emplacement</i>, la règle est créée pour le domaine Active Directory auquel appartient l'ordinateur local.</li>
+
+<li>Si vous spécifiez <b>ds</b> pour le paramètre <i>Type</i> et que vous spécifiez également un domaine Active Directory pour le paramètre <i>Emplacement</i>, la règle est créée pour le domaine spécifié.
+
+	</li>
+
+</ul>
+
+	<li>Pour le paramètre <b>-p</b>, si une stratégie portant le même nom existe déjà, la règle spécifiée est ajoutée à la stratégie. Dans le cas contraire, une stratégie est créée avec le nom spécifié. Si vous spécifiez un entier pour le paramètre <i>FréquenceInterrogation</i>, la fréquence d'interrogation de la stratégie est définie à partir du nombre de minutes correspondant.
+
+	</li>
+
+	<li>Pour le paramètre <b>-r</b>, si une règle portant le même nom existe déjà, la règle est modifiée pour refléter les paramètres spécifiés dans la commande. Par exemple, si vous incluez le paramètre <b>-f</b> dans une règle existante, seuls les filtres de cette règle sont remplacés. S'il n'existe aucune règle portant le même nom, une règle est créée avec le nom spécifié.
+
+	</li>
+
+	<li>Pour le paramètre <b>-o</b>, tous les aspects de la stratégie spécifiée sont supprimés. N'utilisez pas ce paramètre si d'autres stratégies pointent vers les objets de la stratégie à supprimer.
+
+	</li>
+
+	<li>
+
+	<p>L'utilisation du mode statique se différencie de l'utilisation du mode dynamique de la façon suivante. En mode dynamique, vous indiquez les filtres d'autorisation et de blocage dans <i>ListeFiltres</i>, que vous identifiez à l'aide du paramètre <b>-f</b>. En mode statique, vous indiquez les filtres d'autorisation et de blocage dans <i>ListeStratégiesNégociation</i>, que vous identifiez à l'aide du paramètre <b>-n</b>. Outre les paramètres décrits pour <i>ListeStratégiesNégociation</i> en mode dynamique, vous pouvez également utiliser les paramètres <b>block</b>, <b>pass</b> ou <b>inpass</b> en mode statique. Le tableau suivant répertorie ces paramètres ainsi qu'une description de leur comportement.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Paramètre</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>block</b></td>
+
+<td>Les stratégies restantes dans <i>ListeStratégiesNégociation</i> sont ignorées et tous les filtres sont transformés en filtres de blocage.</td>
+
+</tr>
+
+<tr>
+
+<td><b>pass</b></td>
+
+<td>Les stratégies restantes dans <i>ListeStratégiesNégociation</i> sont ignorées et tous les filtres sont transformés en filtres d'autorisation.</td>
+
+</tr>
+
+<tr>
+
+<td><b>inpass</b></td>
+
+<td>Les filtres d'entrée autorisent une communication initiale non sécurisée, mais les réponses sont sécurisées grâce à IPSec.</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour créer une stratégie nommée Stratégie de domaine par défaut comportant une fréquence d'interrogation de 30&nbsp;minutes dans le domaine Active Directory auquel appartient l'ordinateur local, avec une règle nommée Serveurs sécurisés applicable à l'ensemble du trafic entre l'ordinateur local et les ordinateurs ServeurSécurisé1 et ServeurSécurisé2, tout en utilisant les méthodes d'authentification Kerberos et de clé pré-partagée, tapez&nbsp;:</p>
+
+
+
+<p><b>ipseccmd -f 0+ServeurSécurisé1 0+ServeurSécurisé2 -a k p:&quot;authsociété&quot; -w ds -p &quot;Stratégie de domaine par défaut&quot;:30 -r &quot;Serveurs sécurisés&quot; </b></p>
+
+
+
+<p>Pour créer et assigner une stratégie locale nommée Moi vers les autres, avec une règle nommée Sécuriser mon trafic, en utilisant un filtre en miroir pour l'ensemble du trafic vers l'ordinateur local, ainsi qu'une méthode d'authentification par clé pré-partagée, tapez&nbsp;:</p>
+
+
+
+<p><b>ipseccmd -f 0+* -a p:&quot;authlocale&quot; -w reg -p &quot;Moi vers les autres&quot; -r &quot;Sécuriser mon trafic&quot; -x</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Mode requête de ipseccmd</a></p>
+
+<div class="expand">
+
+<p>Vous pouvez utiliser le mode requête de Ipseccmd pour afficher les données de la base de données des stratégies de sécurité IPSec.</p>
+
+
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>ipseccmd</b> [<b>\\</b><i>NomOrdinateur</i>] <b>show</b> {{[<b>filters</b>] | [<b>policies</b>]<wbr>  | [<b>auth</b>] | [<b>stats</b>] | [<b>sas</b>]} | <b>all</b>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><b>\\</b><i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie, à partir de son nom, l'ordinateur distant dont vous souhaitez afficher les données. </dd>
+
+
+
+	<dt><b>show</b></dt>
+
+
+
+	<dd>Nécessaire. Indique que Ipseccmd doit s'exécuter en mode requête.</dd>
+
+
+
+	<dt><b>filters</b></dt>
+
+
+
+	<dd>Affiche les filtres de mode principal et de mode rapide.</dd>
+
+
+
+	<dt><b>policies</b></dt>
+
+
+
+	<dd>Affiche les stratégies de mode principal et de mode rapide.</dd>
+
+
+
+	<dt><b>auth</b></dt>
+
+
+
+	<dd>Affiche les méthodes d'authentification de mode principal.</dd>
+
+
+
+	<dt><b>stats</b></dt>
+
+
+
+	<dd>Affiche les statistiques sur Internet Key Exchange (IKE) et IPSec.</dd>
+
+
+
+	<dt><b>sas</b></dt>
+
+
+
+	<dd>Affiche les associations de sécurité (SA) de mode principal et de mode rapide.</dd>
+
+
+
+	<dt><b>all</b></dt>
+
+
+
+	<dd>Affiche l'ensemble des types de données ci-dessus.</dd>
+
+	
+
+	<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>
+
+Ipseccmd ne peut pas être utilisé pour afficher les données IPSec des ordinateurs exécutant Windows&nbsp;2000.
+
+</li>
+
+	<li>
+
+	Si vous n'utilisez pas le paramètre <i>NomOrdinateur</i>, les informations de l'ordinateur local sont affichées.
+
+	</li>
+
+	<li>
+
+	Si vous utilisez le paramètre <i>NomOrdinateur</i>, vous devez le faire avant tous les autres paramètres ; en outre, vous devez disposer d'autorisations d'administrateur sur l'ordinateur dont vous souhaitez afficher les informations.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour afficher les filtres et les stratégies de mode principal et de mode rapide pour l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>ipseccmd show filters policies</b></p>
+
+
+
+<p>Pour afficher toutes les informations IPSec de l'ordinateur distant Serveur1, tapez la commande suivante&nbsp;:</p>
+
+<p><b>ipseccmd \\Server1 show all</b></p>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../ipsecconcepts/ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="../ipsecconcepts/sag_ipsec_tools.htm">Outils de résolution des problèmes</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../ipsecconcepts/sag_ipsecintroduct.htm">Vue d&#x27;ensemble de la sécurité du protocole Internet</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

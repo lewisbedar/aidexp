@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+<title>Vue d'ensemble des protocoles et normes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_MODEconcepts_112">Vue d'ensemble des protocoles et normes</a></h1>
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Protocoles qui déterminent la manière dont les modems convertissent les données numériques en signaux analogiques à transmettre sur les lignes téléphoniques. &lt;p&gt;Initialement, Bell a défini des normes de modulation appliquées aux États-Unis tandis que la CCITT définissait des recommandations internationales. L&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; (anciennement appelée CCITT) définit aujourd&#x27;hui des recommandations généralement adoptées par les fabricants de modems tant aux États-Unis que dans les autres pays. Les recommandations de la série V de l&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; (notamment V.34 et V.90) définissent la transmission des données par l&#x27;intermédiaire du réseau téléphonique. Les suffixes &lt;i&gt;-bis&lt;/i&gt; et &lt;i&gt;-ter&lt;/i&gt; (par exemple, &lt;i&gt;V.32bis&lt;/i&gt;) indiquent des versions ultérieures.&lt;/p&gt;">standards de modulation</a> sont publiés par le secteur de standardisation <a class="glossaire" role="button" tabindex="0" title="Secteur de l&#x27;ITU (International Telecommunication Union) responsable des normes de télécommunication. L&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; remplace le CCITT (Comité Consultatif International de Télégraphie et Téléphonie). Parmi ses responsabilités, citons la normalisation de la conception et des fonctions des modems ainsi que la normalisation des protocoles de transmission de télécopies et par réseau. L&#x27;ITU est un organisme international au sein duquel les gouvernements et le secteur privé coordonnent les réseaux et les services de télécommunication à l&#x27;échelle planétaire.">ITU-T</a> (International Telecommunications Union Telecommunication Standardization Sector). Ces standards ITU-T sont souvent appelés séries V car ils sont désignés par un préfixe V (par exemple, V.34). Les suffixes <i>bis</i> et <i>terbo</i> de certaines normes désignent les deuxièmes et troisièmes révisions.</p>
+
+<p>Les sociétés privées, telles que Bell Systems, Western Electric et AT&amp;T ont également défini des normes qui étaient plus répandues par le passé. Elles sont à présent pour la plupart, obsolètes ou utilisées conjointement avec les normes ITU-T. En l'occurrence, les normes Bell Systems auparavant largement utilisées aux États-Unis, sont toujours gérées par de nombreux modems pour permettre la compatibilité avec des versions antérieures.</p>
+
+<p>Les nouveaux protocoles améliorent généralement la rapidité de la communication. Pour pouvoir communiquer entre eux, deux modems doivent prendre en charge le même protocole. Le jeu d'instructions de la puce du modem permet de déterminer les protocoles pris en charge et les vitesses de transmission des données. Tout pilote installé sur votre ordinateur remplit la même fonction pour les modems dépendant d'un logiciel.</p>
+
+<h2><a name="wr_compatibility">Compatibilité et vitesse</a></h2>
+
+<p>Les modems conçus par différents fabricants, voire les différents modèles d'un même fabricant, peuvent ne pas être compatibles avec certains paramètres ou dans des circonstances déterminées. Même les modems qui appliquent le jeu de commandes AT Hayes peuvent parfois être incapables de communiquer avec d'autres modems compatibles Hayes.</p>
+
+<p>Les diverses techniques utilisées pour que les modems atteignent des vitesses extrêmement élevées augmentent davantage encore les problèmes de compatibilité. Même les modems respectant une norme de modulation, de compression et de correction d'erreurs peuvent se révéler incapables de communiquer entre eux à des vitesses plus élevées. Par conséquent, les protocoles les plus rapides ont spécifié des solutions pour les protocoles les moins rapides.</p>
+
+<p>Lorsqu'un modem se connecte à un autre modem, le modem appelant envoie une tonalité à l'aide de la modulation sélectionnée. Si le modem appelé prend en charge la même modulation, la connexion a lieu immédiatement. Dans le cas contraire, les modems essaient de se replier sur un type de modulation inférieur, jusqu'à ce que la modulation commune la plus élevée soit trouvée. Les modems gèrent généralement cette solution de repli grâce aux normes de modulation de l'ITU-T. Un modem V.90 se replie sur la norme V.34, tandis qu'un modem V.34 se replie sur la norme V.32bis puis V.32.</p>
+
+<p>Même après s'être connectés à l'aide d'une modulation particulière, deux modems peuvent également trouver une vitesse de repli inférieure lorsque la fiabilité de la connexion ne peut être assurée. Par exemple, les connexions V.32bis et V.34 peuvent être effectuées aux vitesses suivantes&nbsp;:</p>
+
+<table>
+<tr>
+<th>
+Modulation</th>
+<th>Vitesses de connexion (bits/s)</th>
+</tr>
+<tr>
+<td>V.32bis</td>
+<td>14,400, 12,000, 9600, 7000</td>
+</tr>
+<tr>
+<td>V.34</td>
+<td>33&nbsp;600, 31&nbsp;200, 28&nbsp;800, ..., 2&nbsp;400&nbsp;bits/s</td>
+</tr>
+</table>
+
+<p>Étant donné qu'un modem peut se replier sur un protocole plus lent ou sur des vitesses inférieures sans modification de protocole, les vitesses de transmission inférieures à la normale n'indiquent pas forcément un problème avec votre ligne ou votre modem.</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_modeconcepts_001.htm">Vue d&#x27;ensemble du modem</a></li><li><a href="sag_modeconcepts_116.htm">Vue d&#x27;ensemble du protocole de modulation V.90</a></li></ul></p>
+
+</body>
+</html>

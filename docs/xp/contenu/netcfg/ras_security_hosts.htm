@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Hôtes de sécurité</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_security_hosts"></a>Hôtes de sécurité</h1>
+
+<p>
+Un hôte de sécurité est un périphérique d'authentification qui vérifie si une connexion est autorisée à se connecter à un <a class="glossaire" role="button" tabindex="0" title="Ordinateur Windows exécutant le service de routage et d&#x27;accès distant et configuré pour fournir un accès à distance.">serveur d'accès à distance</a>. Cette vérification complète la sécurité déjà assurée par Connexions réseau et Windows&nbsp;2000 Server. Vous avez le choix entre les deux types d'hôtes de sécurité suivants&nbsp;: </p>
+
+<ul><li>Les hôtes de sécurité qui vérifient l'authentification pendant un appel de modem
+<p>
+Ce type d'hôte de sécurité se situe entre vous et le serveur d'accès à distance et vérifie l'authentification avant même celle du serveur d'accès à distance. Cet hôte de sécurité offre généralement une couche supplémentaire de sécurité, car il exige une clé matérielle pour fournir l'authentification. Avant que l'utilisateur soit autorisé à accéder au serveur d'accès à distance, l'hôte de sécurité vérifie s'il est en possession de la clé requise. Cette architecture ouverte permet à l'administrateur système de choisir parmi plusieurs hôtes de sécurité afin d'optimiser la sécurité de Connexions réseau, mais la vérification de l'authentification est limitée aux appels de modem.</p>
+
+<p>
+Prenons l'exemple d'un système de sécurité constitué de deux périphériques matériels&nbsp;: l'hôte de sécurité et la carte de sécurité. L'hôte de sécurité est installé entre le serveur d'accès à distance et son modem. La carte de sécurité est un petit appareil de la taille d'une carte de crédit qui ressemble à une calculatrice de poche dépourvue de touches. La carte de sécurité affiche un numéro d'accès différent par minute. Ce numéro est synchronisé sur le numéro correspondant calculé chaque minute au niveau de l'hôte de sécurité. Au moment de la connexion, vous envoyez à l'hôte le code confidentiel et le numéro qui figurent sur la carte de sécurité. Si ceux-ci correspondent au numéro calculé sur l'hôte, l'hôte de sécurité vous connecte au serveur d'accès à distance.</p>
+
+<p>
+Un autre hôte de sécurité du même type vous demande de taper un nom d'utilisateur (identique ou non au nom d'utilisateur de l'accès distant) et un mot de passe (différent du mot de passe d'accès distant). L'hôte de sécurité doit être configuré de façon à permettre au serveur d'accès à distance d'initialiser le modem avant que les fonctions de sécurité soient prises en compte. Le serveur d'accès à distance doit également être en mesure d'initialiser directement le modem connecté à l'hôte de sécurité sans avoir à subir de contrôles de sécurité de la part de l'hôte de sécurité.</p>
+
+</li>
+<li>Les hôtes de sécurité qui sont appelés pendant le processus d'authentification de la connexion
+<p>
+Ce type d'hôte de sécurité exécute une authentification personnalisée pendant le processus d'authentification d'accès distant. Ce type d'authentification est susceptible d'optimiser ou de remplacer la vérification standard des informations d'identification du réseau de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> grâce à Routage et accès distant. Les serveurs <a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;authentification de sécurité basé sur les clients et les serveurs, qui est largement utilisé par les fournisseurs de services Internet sur des serveurs distants non-Windows. RADIUS est le protocole le plus connu pour l&#x27;authentification et l&#x27;autorisation des utilisateurs de réseaux d&#x27;accès à distance et de transmission utilisant une connexion tunnel.">RADIUS</a> constituent des exemples de ce type d'hôte de sécurité dans la mesure où ils authentifient les utilisateurs à la place de Routage et accès distant. Grâce à l'introduction du <a class="glossaire" role="button" tabindex="0" title="Extension du protocle PPP (Point-to-Point) qui permet l&#x27;utilisation de mécanismes d&#x27;authentification arbitraires pour la validation des connexions PPP.">protocole EAP (Extensible Authentication Protocol)</a>, d'autres fabricants peuvent désormais créer des interfaces entre l'authentification d'accès distant et leurs propres serveurs propriétaires. Ces types de serveur sont utilisés pour vérifier les <a class="glossaire" role="button" tabindex="0" title="Périphérique de la taille d&#x27;une carte de crédit utilisée avec un code confidentiel pour permettre l&#x27;authentification par certificats et la connexion individuelle à l&#x27;entreprise. Les cartes à puce stockent de manière sécurisée les certificats, les clés publiques et privées, les mots de passe et autres types d&#x27;informations personnelles. Un lecteur de carte à puce connecté à l&#x27;ordinateur lit les cartes à puces.">cartes à puce</a> ainsi que d'autres formes d'authentification étendue.</p>
+
+</li></ul>
+
+<p class="note">Remarque</p>
+
+<ul>
+<li>
+Pour utiliser d'autres périphériques de sécurité lors de votre connexion, activez le mode Terminal afin de dialoguer avec l'hôte de sécurité. Pour plus d'informations, consultez <a id="specLoc" href="ras_how_urtfrl.htm">Pour ouvrir une session sur un ordinateur distant à l'aide de Terminal</a>.</li>
+
+<li>Si vous démarrez le service RRAS à partir de la ligne de commande, vous devez également configurer les ports dans le pare-feu Windows afin que RRAS fonctionne correctement. Pour ce faire, sous l'onglet <b>Exceptions</b> du pare-feu Windows, cliquez sur <b>Ajouter un port</b>, puis ouvrez les ports suivants&nbsp;: PPTP – TCP port 1723, L2TP – UDP port 1701 et IKE – UDP port 500. Pour ouvrir ces ports pour une connexion spécifique, utilisez <b>Paramètres de connexion réseau</b> sous l'onglet <b>Avancé</b>.</li>
+
+</ul>
+
+</body>
+</html>

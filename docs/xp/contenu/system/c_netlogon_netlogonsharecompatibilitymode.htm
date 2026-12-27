@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Compatibilité du partage Accès réseau</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Compatibilité du partage Accès réseau</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session réseau\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Ce paramètre contrôle si le partage Accès réseau créé par le service Accès réseau sur un contrôleur de domaine doit prendre en charge la compatibilité de la sémantique de partage de fichiers avec les applications antérieures.</p><p>Lorsque vous activez ce paramètre, le partage Accès réseau respecte la sémantique de partage de fichiers qui accorde les demandes d'accès en lecture exclusif aux fichiers du partage, même lorsque l'appelant ne dispose que d'une autorisation de lecture.</p><p>Lorsque vous désactivez ou ne configurez pas ce paramètre, le partage Accès réseau accorde un accès en lecture partagé aux fichiers du partage lorsque l'accès exclusif est demandé et que l'appelant ne dispose que d'une autorisation de lecture.</p><p>Par défaut, le partage Accès réseau accorde un accès en lecture partagé aux fichiers du partage lorsque l'accès exclusif est demandé.</p><p>Remarque : le partage Accès réseau est un partage créé par le service Accès réseau qui doit être utilisé par les ordinateurs clients du domaine. Le comportement par défaut du partage Accès réseau permet de s'assurer qu'aucune application disposant uniquement d'une autorisation de lecture sur les fichiers du partage Accès réseau ne peut verrouiller les fichiers en demandant un accès en lecture exclusif , qui peut empêcher la mise à jour des paramètres de stratégie de groupe sur les clients du domaine. Lorsque vous activez ce paramètre, une application qui repose sur sa capacité à verrouiller les fichiers sur le partage Accès réseau avec une autorisation de lecture uniquement est en mesure d'interdire aux clients de la stratégie de groupe de lire les fichiers et, de manière générale, la disponibilité du partage Accès réseau sur le domaine est réduite.</p><p>Si vous activez ce paramètre, les administrateurs de domaine doivent s'assurer que les seules applications qui utilisent la fonction de lecture exclusive dans le domaine sont celles approuvées par l'administrateur.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

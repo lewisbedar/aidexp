@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Msg</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Msg</h1>
+
+
+
+<p>Envoie un message à un utilisateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>msg</b> <wbr>{<i>NomUtilisateur</i>|<i>NomSession</i>|<i>IDSession</i>|<b>@</b><i>NomFichier</i>|<b>*</b>} <wbr>[<b>/server:</b><i>NomServeur</i>] <wbr>[<b>/time:</b><i>secondes</i>] <wbr>[<b>/v</b>] <wbr>[<b>/w</b>] <wbr>[<i>message</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Nom de l'utilisateur auquel vous souhaitez adresser le message.</dd>
+
+
+
+<dt><i>NomSession</i></dt>
+
+<dd>Nom de la session à laquelle vous souhaitez envoyer un message.</dd>
+
+
+
+<dt><i>IDSession</i></dt>
+
+<dd>Identificateur numérique de la session dont l'utilisateur doit recevoir un message.</dd>
+
+
+
+<dt><b>@</b><i>NomFichier</i></dt>
+
+<dd>Identifie un fichier contenant la liste des noms d'utilisateurs, des noms de sessions et des ID de sessions auxquelles adresser un message.</dd>
+
+
+
+<dt><b>*</b></dt>
+
+<dd>Envoie le message à tous les noms d'utilisateurs sur le système.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Indique le serveur Terminal Server dont la session ou l'utilisateur doit recevoir le message. Si vous n'indiquez pas de données, la commande, <b>/server</b> utilise le serveur auquel vous êtes actuellement connecté.</dd>
+
+
+
+<dt><b>/time:</b><i>secondes</i></dt>
+
+<dd>Indique la durée pendant laquelle votre message reste affiché sur l'écran de l'utilisateur. Lorsque le délai est atteint, le message disparaît. Si aucune durée n'est définie, le message demeure sur l'écran de l'utilisateur jusqu'à ce que celui-ci clique sur <b>OK</b>, une fois sa lecture terminée.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+<dd>Affiche des informations sur les actions en cours d'exécution.</dd>
+
+
+
+<dt><b>/w</b></dt>
+
+<dd>Attend un accusé de réception de la part de l'utilisateur indiquant que le message a bien été reçu. Utilisez ce paramètre avec <b>/time:</b><i>secondes</i> pour éviter l'apparition éventuelle de délais d'attente trop longs si l'utilisateur ne répond pas immédiatement. L'utilisation de ce paramètre avec l'option <b>/v</b> est également utile.</dd>
+
+
+
+<dt><i>message</i></dt>
+
+<dd>Texte du message que vous souhaitez envoyer. Si vous ne tapez pas de message, vous êtes invité à le faire, sinon une entrée standard (STDIN) est indiquée pour le message. Pour envoyer un message contenu dans un fichier, tapez le symbole supérieur à (&gt;) suivi du nom du fichier.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Si vous n'indiquez pas de nom d'utilisateur ou de session, la commande <b>msg</b> affiche un message d'erreur. Lorsque vous indiquez le nom d'une session, celle-ci doit être active.
+
+    </li>
+
+    <li>
+
+    L'utilisateur doit posséder une autorisation d'envoi de message pour pouvoir envoyer un message.
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour envoyer le message intitulé <i>Rendez-vous aujourd'hui au musée</i> à toutes les sessions de l'utilisateur JEAN, tapez&nbsp;:</p>
+
+<p><b>msg JEAN Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<p>Pour envoyer le même message à la session MODEM02, tapez&nbsp;:</p>
+
+<p><b>msg modem02 Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<p>Pour envoyer le message à la session 12, tapez&nbsp;:</p>
+
+<p><b>msg 12 Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<p>Pour envoyer le message à toutes les sessions contenues dans le fichier LISTUTIL, tapez&nbsp;:</p>
+
+<p><b>msg @listutil Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<p>Pour envoyer le message à tous les utilisateurs ayant ouvert une session, tapez&nbsp;:</p>
+
+<p><b>msg * Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<p>Pour envoyer le message à tous les utilisateurs, avec un délai d'accusé de réception de 10&nbsp;secondes par exemple, tapez&nbsp;:</p>
+
+<p><b>msg * /TIME:10 Rendez-vous aujourd'hui au musée</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

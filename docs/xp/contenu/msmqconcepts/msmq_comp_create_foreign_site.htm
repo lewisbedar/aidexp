@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Cr&eacute;er des sites non-Windows 2000</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour cr&eacute;er des sites non-Windows 2000</p>
+
+<ol>
+<li>Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sites et services Active Directory</a>.</li>
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Afficher le n&oelig;ud des services</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>MsmqServices</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Sites et services Active Directory</li>
+			<li class="branch">Services</li> 
+			<li class="branch">MsmqServices</li> 
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Nouveau site &eacute;tranger</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Nouvel objet&nbsp;-&nbsp;Site &eacute;tranger</b>, tapez le nom du nouveau site sous <b>Nom du site &eacute;tranger</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Vous pouvez d&eacute;marrer les Sites et services Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal Server sur un contr&ocirc;leur de domaine ou un serveur membre <noloc>Windows&nbsp;2000</noloc> disposant du composant logiciel enfichable. Le composant logiciel enfichable Sites et services Active Directory n'est pas livr&eacute; avec <noloc>Windows&nbsp;XP</noloc> Professionnel et ne peut pas &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel &agrave; partir de l'installation des Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+<li>Cette proc&eacute;dure ne peut &ecirc;tre ex&eacute;cut&eacute;e que par des utilisateurs poss&eacute;dant des autorisations d'administration de domaine.</li>  
+<li>Un lien de routage d&eacute;finit l'itin&eacute;raire pour la connectivit&eacute; entre deux sites, aussi bien un site non-Windows 2000 qu'un site Windows 2000&nbsp;; en outre, un portail de site repr&eacute;sente le serveur de routage Message Queuing ou l'un des serveurs de ce type sur lesquels le trafic des messages entre deux sites est configur&eacute; pour le transfert (consultez la section Rubriques connexes). Pour fournir une connectivit&eacute; &agrave; un site non-Windows 2000, vous devez effectuer les t&acirc;ches suivantes&nbsp;:
+<ol>
+<li>Cr&eacute;ez un lien de routage entre le site non-Windows 2000 et un site Message Queuing <noloc>Windows&nbsp;2000</noloc> qui contient un serveur Message Queuing ex&eacute;cutant une application de connexion (consultez la section Rubriques connexes).</li>
+<li>D&eacute;finissez le serveur Message Queuing en tant que portail de site pour le lien de routage (consultez la section Rubriques connexes).</li>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur l'objet <b>msmq</b> de l'ordinateur ex&eacute;cutant l'application de connexion.</li>
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+<li>Sur la page <b>Sites</b>, sous <b>Tous les Sites</b>, s&eacute;lectionnez le site non-Windows 2000, puis cliquez sur <b>Ajouter</b> pour ajouter ce site &agrave; la liste des sites o&ugrave; r&eacute;side ce serveur, et par cons&eacute;quent, l'ajouter au site non-Windows 2000.</li>
+</ol>
+</li>
+<li>Pour supprimer un site non-Windows 2000, dans l'arborescence Sites et services Active Directory, cliquez avec le bouton droit sur le nom du site non-Windows 2000 situ&eacute; sous <b>Sites</b>, puis cliquez sur <b>Supprimer</b>. Avant de supprimer un site non-Windows 2000, vous devez actualiser la liste des sites. Pour ce faire, cliquez avec le bouton droit sur <b>Sites</b>, puis sur <b>Actualiser</b>.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts4_3.htm">Administration d&#x27;un réseau Message Queuing</a></li><li><a href="sag_msmqconcepts1_2.htm">Routage de messages</a></li><li><a href="msmq_net_add_site_link.htm">Créer des liens de routage</a></li><li><a href="msmq_net_change_site_gate.htm">Modifier les portails de site d&#x27;un lien de routage</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul></p>
+
+</body>
+</html>
+

@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Expressions r&eacute;guli&egrave;res</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_47">Expressions r&eacute;guli&egrave;res</a></h1>
+<p>Les expressions r&eacute;guli&egrave;res sont des jeux de symboles qui permettent de cr&eacute;er des requ&ecirc;tes de valeurs de propri&eacute;t&eacute;, dans des propri&eacute;t&eacute;s diff&eacute;rentes de <b>Contents</b> et <b>All</b>. Pour obtenir un tableau des symboles d'expressions r&eacute;guli&egrave;res reconnus par le langage de requ&ecirc;te, consultez <a id="specLoc" href="ismain-concepts_66.htm">Op&eacute;rateurs d'expressions r&eacute;guli&egrave;res</a>.</p>
+<p>Les propri&eacute;t&eacute;s <b>Contents</b> et <b>All</b> ne sont pas utilisables avec des expressions r&eacute;guli&egrave;res.</p>
+<p>Le tableau ci-dessous fournit quelques exemples des formes longue et courte de requ&ecirc;tes utilisant des expressions r&eacute;guli&egrave;res&nbsp;: </p>
+<table>
+<tr>
+<th>Forme courte</th>
+<th>Forme longue</th>
+<th>R&eacute;sultat</th></tr>
+<tr>
+<td>#filename *.avi</td>
+<td>{prop name=filename} {regex}*.avi {/regex}</td>
+<td>Tout fichier comportant l'extension .avi (extension attribu&eacute;e en g&eacute;n&eacute;ral aux fichiers son ou d'images anim&eacute;es)</td>
+</tr>
+</table>
+<p class="note">Remarque</p>
+<ul>
+<li> Toute requ&ecirc;te de propri&eacute;t&eacute; contenant un ast&eacute;risque (*), un point d'interrogation (?) ou une barre verticale (|) est consid&eacute;r&eacute;e comme une expression r&eacute;guli&egrave;re quel que soit le mode indiqu&eacute;.
+</li>
+</ul>
+<h2><a name="H2_126334272"></a>Exemples de requ&ecirc;tes d'expressions r&eacute;guli&egrave;res</h2>
+<table>
+<tr>
+<th>Exemple</th>
+<th>Requ&ecirc;te</th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>Groupe</td>
+<td><b>#filename = *|(ss|,ing|).cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier se terminent par &laquo;&nbsp;ss&nbsp;&raquo; ou &laquo;&nbsp;ing&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Op&eacute;rateur <b>NOT</b> (<b>^</b>)</td>
+<td><b>#filename = |[^f]*.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier commencent par une lettre diff&eacute;rente de &laquo;&nbsp;f&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Op&eacute;rateur de plage (<b>-</b>)</td>
+<td><b>#filename = |[a-d]*.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier commencent par une lettre comprise dans l'intervalle a - c et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Nombre exact</td>
+<td><b>#filename = *s|{2|}.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier se terminent exactement par deux &laquo;&nbsp;s&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Au moins une correspondance</td>
+<td><b>#filename = es|{1,|}.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier constituent des combinaisons de la cha&icirc;ne &laquo;&nbsp;es&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;. Les fichiers &laquo;&nbsp;es.cxx&nbsp;&raquo; et &laquo;&nbsp;eses.cxx&nbsp;&raquo; remplissent la condition, ce qui n'est pas le cas du fichier &laquo;&nbsp;esese.cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Correspondances entre deux variables sp&eacute;cifiques</td>
+<td><b>#filename = ci|{2,4}.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier constituent des combinaisons de deux &agrave; quatre occurrences de la cha&icirc;ne &laquo;&nbsp;ci&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;. Les fichiers &laquo;&nbsp;cici.cxx&nbsp;&raquo; et &laquo;&nbsp;cicicici.cxx&nbsp;&raquo; remplissent la condition, ce qui n'est pas le cas du fichier &laquo;&nbsp;ci.cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Z&eacute;ro occurrences ou plus</td>
+<td><b>#filename = c|*ss.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier commencent par aucun ou plusieurs caract&egrave;res &laquo;&nbsp;c&nbsp;&raquo;, se terminent par &laquo;&nbsp;ss&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;. Les fichiers &laquo;&nbsp;ss.cxx&nbsp;&raquo;, &laquo;&nbsp;css.cxx&nbsp;&raquo; et &laquo;&nbsp;cccccss.cxx&nbsp;&raquo; r&eacute;pondent &agrave; la condition, ce qui n'est pas le cas du fichier &laquo;&nbsp;esese.cxx&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Z&eacute;ro ou une occurrence</td>
+<td><b>#filename = c|?ss.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier commencent par aucun ou un caract&egrave;re &laquo;&nbsp;c&nbsp;&raquo;, se terminent par &laquo;&nbsp;ss&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;. Les fichiers d&eacute;nomm&eacute;s &laquo;&nbsp;ss.cxx&nbsp;&raquo; et &laquo;&nbsp;css.cxx&nbsp;&raquo; satisfont &eacute;galement &agrave; cette requ&ecirc;te.</td>
+</tr>
+<tr>
+<td>Une ou plusieurs occurrences</td>
+<td><b>#filename = c|+ss.cxx</b></td>
+<td>Renvoie tous les documents dont les noms de fichier commencent par un ou plusieurs caract&egrave;res &laquo;&nbsp;c&nbsp;&raquo;, se terminent par &laquo;&nbsp;ss&nbsp;&raquo; et l'extension est &laquo;&nbsp;cxx&nbsp;&raquo;. Les fichiers &laquo;&nbsp;css.cxx&nbsp;&raquo; et &laquo;&nbsp;cccccss.cxx&nbsp;&raquo; r&eacute;pondent &agrave; la condition, ce qui n'est pas le cas du fichier &laquo;&nbsp;ss.cxx&nbsp;&raquo;.</td>
+</tr>
+</table>
+</body>
+</html>

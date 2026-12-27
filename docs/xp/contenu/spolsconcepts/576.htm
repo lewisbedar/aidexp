@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Sécurité réseau&nbsp;: Niveau d'authentification LAN Manager</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Sécurité réseau&nbsp;: Niveau d'authentification LAN Manager</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+<p>Détermine quel protocole d'authentification stimulation / réponse est utilisé pour les ouvertures de session réseau. Ce choix affecte comme suit le niveau de protocole d'authentification utilisé par les clients, le niveau de sécurité négocié de la session, ainsi que le niveau d'authentification accepté par les serveurs&nbsp;:</p>
+
+<ul>
+<li><b>Envoyer les réponses LM et NTLM&nbsp;:</b> Les clients utilisent l'authentification LM et NTLM et n'utilisent jamais une sécurité de session NTLMv2&nbsp;; les contrôleurs de domaine acceptent l'authentification LM, NTLM et NTLMv2.</li>
+<li><b>Envoyer LM et NTLM - utiliser la sécurité de session NTLM version 2 si négociée&nbsp;:</b> Les clients utilisent l'authentification LM et NTLM et utilisent une sécurité de session NTLMv2 si le serveur la prend en charge&nbsp;; les contrôleurs de domaine acceptent l'authentification LM, NTLM et NTLMv2.</li>
+<li><b>Envoyer uniquement les réponses NTLM&nbsp;:</b> Les clients utilisent seulement l'authentification NTLM et utilisent la sécurité de session NTLMv2 si le serveur la prend en charge&nbsp;; les contrôleurs de domaine acceptent l'authentification LM, NTLM et NTLMv2.</li>
+<li><b>Envoyer la réponse NTLMv2 uniquement :</b> Les clients utilisent l'authentification NTLMv2 uniquement et utilisent la sécurité de session NTLMv2 si le serveur la prend en charge ; les contrôleurs de domaine acceptent les authentifications LM, NTLM et NTLMv2.</li>
+<li><b>Envoyer uniquement les réponses NTLMv2 \ refuser LM&nbsp;:</b> Les clients utilisent seulement l'authentification NTLMv2 et utilisent la sécurité de session NTLMv2 si le serveur la prend en charge&nbsp;; les contrôleurs de domaine refusent LM (ils acceptent seulement l'authentification NTLM et NTLMv2).</li>
+<li><b>Envoyer uniquement les réponses NTLMv2\refuser LM et NTLM&nbsp;:</b> Les clients utilisent uniquement l'authentification NTLMv2 et utilisent la sécurité de session NTLMv2 si le serveur la prend en charge&nbsp;; les contrôleurs de domaine refusent LM et NTLM (ils acceptent uniquement l'authentification NTLMv2).</li>
+</ul>
+
+<p><b>Valeur par défaut&nbsp;:</b></p>
+<ul>
+    <li><b>Envoyer les réponses LM et NTLM </b> sur les serveurs.</li>
+    <li>Non défini sur les stations de travail.</li>
+</ul>
+
+<p class="important">Important</p>
+<ul>
+    <li>
+      Ce paramètre peut affecter la capacité des ordinateurs Windows&nbsp;2000 Server, Windows&nbsp;2000 Professionnel et <noloc>Windows&nbsp;XP Professionnel</noloc> à communiquer sur le réseau avec des clients Windows&nbsp;NT&nbsp;4.0 ou version antérieure. Par exemple, au moment où ces lignes sont écrites, les ordinateurs fonctionnant sous Windows&nbsp;NT&nbsp;4.0 antérieur à SP4 ne prennent pas en charge NTLMv2. Les ordinateurs fonctionnant sous Windows&nbsp;95 et Windows&nbsp;98 ne prennent pas en charge NTLM.
+    </li>
+	    <li>
+
+La modification de ce paramètre peut avoir une incidence sur la compatibilité des clients, services et applications. Pour obtenir des informations de compatibilité sur ce paramètre, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=24278" title="http://www.microsoft.com/" target="_blank" rel="noopener">Sécurité réseau&nbsp;: Niveau d'authentification Lan Manager</a> <span class="printOnly">(http://go.microsoft.com/fwlink/?LinkId=24278)</span> sur le site Web de Microsoft.
+
+      </li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

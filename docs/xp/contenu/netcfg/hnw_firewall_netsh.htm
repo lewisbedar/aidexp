@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Configuration du pare-feu Windows à partir de la ligne de commande</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Configuration du pare-feu Windows à partir de la ligne de commande</h1>
+
+<p>Les utilisateurs expérimentés peuvent utiliser la ligne de commande pour configurer le pare-feu Windows. Vous pouvez utiliser l'outil de ligne de commande netsh dans ce but.</p>
+
+<p>Les commandes netsh décrites dans le tableau suivant sont disponibles pour <noloc><span class="reuse" id="sp2full">XOX</span></noloc>. L'ajout de «&nbsp; /?&nbsp;» à la commande affiche l'aide relative à cette commande.</p>
+
+<table>
+<tr>
+<th>Groupe</th>
+<th>Commande</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Ajouter</td>
+<td><b>netsh firewall add allowedprogram</b></td>
+<td>Ajouter la configuration du programme autorisé au pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall add portopening</b></td>
+<td>Ajouter la configuration du port au pare-feu Windows</td>
+</tr>
+<tr>
+<td>Supprimer</td>
+<td><b>netsh firewall delete allowedprogram</b></td>
+<td>Supprimer la configuration du programme autorisé au pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall delete portopening</b></td>
+<td>Supprimer la configuration du port du pare-feu Windows</td>
+</tr>
+<tr>
+<td>Réinitialiser</td>
+<td><b>netsh firewall reset</b></td>
+<td>Réinitialiser la configuration du pare-feu Windows à sa valeur par défaut</td>
+</tr>
+<tr>
+<td>Définir</td>
+<td><b>netsh firewall set allowedprogram</b></td>
+<td>Modifier la configuration du programme autorisé du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set icmpsettings</b></td>
+<td>Modifier la configuration ICMP du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set logging</b></td>
+<td>Modifier la configuration de la journalisation du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set notifications</b></td>
+<td>Modifier la configuration de la notification du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set opmode</b></td>
+<td>Modifier la configuration opérationnelle du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set portopening</b></td>
+<td>Modifier la configuration du port du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall set service</b></td>
+<td>Modifier la configuration du service du pare-feu Windows</td>
+</tr>
+<tr>
+<td>Afficher</td>
+<td><b>netsh firewall show allowedprogram</b></td>
+<td>Afficher la configuration du programme autorisé du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show config</b></td>
+<td>Afficher la configuration du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show currentprofile</b></td>
+<td>Afficher le profil actuel du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show icmpsettings</b></td>
+<td>Afficher la configuration ICMP du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show logging</b></td>
+<td>Afficher la configuration de la journalisation du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show notifications</b></td>
+<td>Afficher la configuration de la notification du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show opmode</b></td>
+<td>Afficher la configuration opérationnelle du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show portopening</b></td>
+<td>Afficher la configuration du port du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show service</b></td>
+<td>Afficher la configuration du service du pare-feu Windows</td>
+</tr>
+<tr>
+<td></td>
+<td><b>netsh firewall show state</b></td>
+<td>Afficher l'état actuel du pare-feu Windows</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Les commandes <b>Set machine</b>, <b>Set online</b>, <b>Set offline</b> et <b>Dump</b> ne sont pas prises en charge dans le pare-feu Windows. Ces commandes ne font rien.</li>
+<li>La commande <b>Show</b> affiche uniquement les paramètres configurés localement. Les paramètres de stratégie de groupe ne sont pas affichés sauf dans l'état Show.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Disable</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<a name="bootcons_disable"></a>
+
+<h1>Disable</h1>
+
+<p>
+
+Désactive un <a class="glossaire" role="button" tabindex="0" title="Programme, routine ou processus qui exécute une fonction système déterminée en vue de prendre en charge d&#x27;autres programmes, plus particulièrement à un bas niveau (proche du matériel). Lorsque des services sont fournis par l&#x27;intermédiaire d&#x27;un réseau, ils peuvent être publiés dans Active Directory, afin de faciliter l&#x27;utilisation et l&#x27;administration assujetties à un service. Parmi les services, citons le service Gestionnaire de comptes de sécurité, le service de réplication de fichiers et le service de routage et d&#x27;accès distant.">service</a> du système Windows&nbsp;XP, Windows&nbsp;2000 ou Windows&nbsp;NT&nbsp;4.0  ou un <a class="glossaire" role="button" tabindex="0" title="Programme qui permet à un périphérique spécifique, comme un modem, un adaptateur réseau ou une imprimante de communiquer avec le système d&#x27;exploitation. Tout périphérique installé sur votre système ne peut être utilisé par Windows que lorsque le pilote approprié a été installé et configuré. &lt;p&gt;Si un périphérique est répertorié dans la liste de compatibilité matérielle (HCL), un pilote est généralement fourni avec Windows. Les pilotes de périphériques se chargent automatiquement (pour tous les périphériques activés) au démarrage de l&#x27;ordinateur, et s&#x27;exécutent ensuite de manière invisible.&lt;/p&gt;">pilote de périphérique</a>. La commande <b>disable</b> n'est disponible que si vous utilisez la <a class="glossaire" role="button" tabindex="0" title="Interface de ligne de commande qui propose un jeu restreint de commandes d&#x27;administration utiles pour réparer un ordinateur.">console de récupération</a>.</p>
+
+<p>
+
+<b>disable</b> {[<i>nom_du_service</i>] | [<i>nom_du_pilote_de_périphérique</i>]}</p>
+
+<p>
+
+<b>Paramètres</b></p>
+
+<p>
+
+<i>nom_du_service</i></p>
+
+<p>
+
+Nom du service système que vous souhaitez désactiver.</p>
+
+<p>
+
+<i>nom_du_pilote_de_périphérique</i></p>
+
+<p>
+
+Nom du pilote de périphérique que vous souhaitez désactiver.</p>
+
+<p><b>Exemple</b></p>
+
+<p>L'exemple suivant désactive le service Eventlog&nbsp;:</p>
+
+<p><b>disable eventlog</b></p>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+La commande <b>disable</b> définit le type de démarrage SERVICE_DISABLED pour le service ou le pilote que vous spécifiez.     </li>
+
+    <li>
+
+Lorsque vous utilisez la commande <b>disable</b> pour désactiver un service système ou un pilote de périphérique, le nom du type de démarrage précédent pour le service système ou le pilote de périphérique s'affiche à l'écran. Il est recommandé de noter ce nom quelque part pour le cas où vous seriez contraint de restaurer le type de démarrage d'origine en utilisant la commande <b>enable</b>. </li>
+
+<li>Il existe cinq types de démarrages. Les trois premiers, SERVICE_AUTO_START, SERVICE_DISABLED et SERVICE_DEMAND_START, correspondent aux types de démarrages standard, Automatique, Désactivé et Manuel, que vous configurez habituellement en utilisant Services dans l'outil d'administration Gestion de l'ordinateur. Les deux derniers, SERVICE_BOOT_START et SERVICE_SYSTEM_START, sont généralement utilisés pour configurer le mode de chargement des pilotes de périphériques, notamment au démarrage de l'ordinateur ou de Windows.    </li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="recovery_console_overview.htm">Vue d&#x27;ensemble de la console de récupération</a></li><li><a href="recovery_run_console.htm">Démarrer l&#x27;ordinateur et utiliser la console de récupération</a></li><li><a href="recovery_install_console.htm">Installer la console de récupération comme option de démarrage</a></li><li><a href="recovery_delete_console.htm">Supprimer la console de récupération</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

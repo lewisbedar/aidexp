@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Dévolution de suffixe DNS principal</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Dévolution de suffixe DNS principal</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Réseau\Client DNS\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine si le client DNS effectue une diminution du suffixe DNS principal dans un processus de résolution de nom.</p><p>Lorsqu'un utilisateur soumet une demande pour un nom en une seule partie, tel que exemple, un client DNS local attache un suffixe, tel que microsoft.com, ce qui produit la demande exemple.microsoft.com, avant d'envoyer la demande à un serveur DNS.</p><p>Si une liste de recherche de suffixe DNS n'est pas spécifiée, le client DNS attache le suffixe DNS principal à un nom en une seule partie, et, si cette demande échoue, le suffixe DNS spécifique à la connexion est attaché pour une nouvelle demande. Si aucune de ces demandes n'est résolue, le client diminue le suffixe DNS principal de l'ordinateur (supprime la partie du nom la plus à gauche du suffixe DNS principal), attache ce suffixe DNS principal diminué au nom en une seule partie, et soumet cette nouvelle demande à un serveur DNS.</p><p>Par exemple, si le suffixe DNS principal ooo.aaa.microsoft.com est attaché au nom en une seule partie non terminé par un point exemple et que la demande DNS pour exemple.ooo.aaa.microsoft.com échoue, le client DNS diminue à nouveau le suffixe DNS principal (supprime la partie la plus à gauche), et soumet une demande pour exemple.aaa.microsoft.com. Si cette demande échoue, le suffixe DNS principal est encore diminué et la demande exemple.microsoft.com est soumise. Si cette demande échoue, la diminution continue et la demande exemple.microsoft.com est soumise. Le suffixe DNS principal ne sera pas diminué davantage car le suffixe DNS a deux parties, microsoft.com. Le suffixe DNS principal ne peut pas être diminué à moins de deux parties.</p><p>Si ce paramètre est activé, les clients DNS sur les ordinateurs auxquels ce paramètre est appliqué tentent de résoudre les noms qui sont des concaténations du nom en une seule partie à résoudre et du suffixe DNS principal diminué.</p><p>Si ce paramètre est désactivé, les clients DNS sur les ordinateurs auxquels ce paramètre est appliqué ne tentent pas de résoudre les noms qui sont des concaténations du nom en une seule partie à résoudre et du suffixe DNS principal diminué.</p><p>Si ce paramètre n'est pas configuré, il n'est appliqué à aucun ordinateur et les ordinateurs utilisent leur configuration locale.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

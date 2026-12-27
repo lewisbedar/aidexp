@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Modèles de sécurité prédéfinis</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsofot Windows"></span></div>
+
+
+
+<h1><a name="H1_359524727">Modèles de sécurité prédéfinis</a></h1>
+
+<p>Les modèles de sécurité prédéfinis sont fournis comme point de départ pour créer des stratégies de sécurité que vous pouvez personnaliser en fonction des besoins de votre entreprise. Vous pouvez personnaliser les modèles à l'aide du composant logiciel enfichable <a id="specLoc" href="sag_scetopnode.htm">Modèles de sécurité</a>. Une fois ces modèles personnalisés, vous pouvez les utiliser pour configurer un ordinateur individuel ou des milliers d'ordinateurs à la fois.  Pour configurer des ordinateurs individuels, vous pouvez utiliser le composant logiciel enfichable  <a id="specLoc" href="../scmconcepts/sag_scmtopnode.htm">Configuration et analyse de la sécurité</a>, l'outil d'invite de commande <a id="specLoc" href="../secedit/sag_secedittopnode.htm">Secedit.exe </a> ou importer le modèle dans <a id="specLoc" href="../lpeconcepts/lpe_topnode.htm">Stratégie de sécurité locale</a>. Pour configurer plusieurs machines, importez un modèle dans <a id="specLoc" href="../secsetconcepts/sag_secsettopnode.htm">Paramètres de sécurité</a>, qui est une extension de la stratégie de groupe. Vous pouvez également utiliser un modèle de sécurité comme ligne de base pour analyser d'éventuelles défaillances de la sécurité ou violations de stratégie dans un système à l'aide du composant logiciel enfichable Configuration et analyse de la sécurité. Par défaut, les modèles de sécurité prédéfinis sont enregistrés dans :</p>
+
+<p><nobr><i>RacineSystème</i><wbr>\Security<wbr>\Templates</nobr></p>
+
+
+
+<ul>
+
+<li><b>Sécurité par défaut (Setup security.inf)</b></li>
+
+<p>Setup security.inf est un modèle spécifique aux ordinateurs qui représente les paramètres de sécurité par défaut qui s'appliquent lors de l'installation du système d'exploitation, en même temps que les autorisations de fichier pour la racine du lecteur système.  Vous pouvez utiliser ce modèle ou des parties de ce modèle pour la récupération d'urgence. N'appliquez jamais le modèle Setup security.inf à une stratégie de groupe.</p>
+
+
+
+
+
+<li><b>Compatible (Compatws.inf)</b></li>
+
+<p>Les autorisations par défaut pour les stations de travail et les serveurs sont initialement accordées aux trois groupes locaux suivants : Administrateurs, Utilisateurs avec pouvoir et Utilisateurs. Les Administrateurs bénéficient du plus grand nombre de <a class="glossaire" role="button" tabindex="0" title="Droit d&#x27;un utilisateur d&#x27;effectuer une tâche spécifique, qui affecte généralement l&#x27;ensemble du système informatique plutôt qu&#x27;un objet particulier. Les privilèges sont attribués par les administrateurs à des utilisateurs ou groupes d&#x27;utilisateurs particuliers dans le cadre de la configuration des paramètres de sécurité de l&#x27;ordinateur.">privilèges</a> et les Utilisateurs, du plus petit nombre. C'est pourquoi, vous pouvez augmenter considérablement la sécurité, la fiabilité et le coût total de la possession système en :</p>
+
+<ul>
+
+<li>
+
+vous assurant que les utilisateurs finaux sont membres du groupe Utilisateurs ;
+
+</li>
+
+<li>
+
+déployant des applications qui peuvent être correctement exécutées par des membres du groupe Utilisateurs.</li></ul>
+
+
+
+<p>Les personnes bénéficiant des privilèges Utilisateurs peuvent correctement exécuter des applications faisant partie du programme Certifié pour Windows.  Toutefois, il est possible qu'ils ne puissent pas exécuter des applications qui ne sont pas certifiées dans un contexte Utilisateurs. Si des applications non certifiées doivent être prises en charge, vous avez le choix entre deux options :</p>
+
+<ol>
+
+<li>
+
+Autoriser les membres du groupe Utilisateurs à être membres du groupe Utilisateurs avec pouvoir.
+
+</li>
+
+<li>Alléger les autorisations par défaut accordées au groupe Utilisateurs.
+
+</li>
+
+</ol>
+
+
+
+
+
+<p>Les Utilisateurs avec pouvoir bénéficiant de capacités particulières, telle que la création d'utilisateurs, de groupes, d'imprimantes et de partages, certains administrateurs préfèrent alléger les autorisations par défaut du groupe Utilisateurs plutôt que d'autoriser des utilisateurs finaux à être membres du groupe Utilisateurs avec pouvoir. C'est précisément ce à quoi le modèle Compatible est destiné. Le modèle Compatible change les autorisations par défaut d'accès aux fichiers et au Registre accordées au groupe Utilisateurs d'une manière qui correspond aux exigences de la plupart des applications non certifiées. En outre, étant donné qu'il est supposé que l'administrateur qui applique le modèle Compatible ne souhaite pas que les utilisateurs finaux soient des Utilisateurs avec pouvoir, ce modèle supprime également tous les membres du groupe Utilisateurs avec pouvoir. Pour plus d'informations, consultez <a id="specLoc" href="sce_upgrade_and_clean.htm">Paramètres de sécurité par défaut</a>.</p>
+
+
+
+<p>Pour plus d'informations sur le Programme certifié pour Windows, consultez le<a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=138" title="http://msdn.microsoft.com/" target="_blank" rel="noopener">Microsoft Web site</a>. <span class="printOnly">(http://msdn.microsoft.com)</span></p>
+
+<p>N'appliquez pas le modèle Compatible aux contrôleurs de domaine.  Par exemple, n'importez pas le modèle Compatible vers la Stratégie de domaine par défaut ou la Stratégie de contrôleur de domaine par défaut. </p>
+
+
+
+<li><b>Sécurisé (Secure*.inf)</b></li>
+
+<p>Le modèle Sécurisé définit les paramètres de sécurité améliorés les moins susceptibles d'influencer la compatibilité avec les applications. Par exemple, le modèle Sécurisé définit des paramètres de mot de passe, de verrouillage et d'analyse plus approfondis.</p> 
+
+
+
+<p>Par ailleurs, il limite l'utilisation de LAN Manager et des protocoles d'authentification NTLM en configurant les clients afin qu'ils envoient uniquement des réponses NTLMv2 et en configurant les serveurs afin qu'ils refusent les réponses de LAN Manager.</p>
+
+
+
+<ul>
+
+<li>Pour appliquer Securecs.inf à une machine membre, tous les contrôleurs de domaine contenant les comptes de tous les utilisateurs qui se connectent au client doivent exécuter Windows NT 4.0 Service Pack 4 ou supérieur.</li> 
+
+
+
+<li>Si un serveur est configuré avec Securews.inf, les clients disposant d'un compte local sur ce serveur ne pourront pas s'y connecter à partir d'un ordinateur client exécutant LAN Manager, qui utilise ce compte local.</li>
+
+
+
+<li>Si un contrôleur de domaine est configuré avec Securedc.inf, les utilisateurs possédant un compte dans ce domaine ne pourront pas se connecter à un des serveurs membres à partir d'un ordinateur client exécutant LAN Manager, qui utilise ce compte de domaine.</li>
+
+
+
+<li>Les clients qui exécutent LAN Manager utilisent Windows pour Workgroups et les plates-formes Windows 95 et Windows 98 sur lesquelles le Pack Client DS n'est pas installé. Si le Pack CLient DS est installé sur Windows 95 ou Windows 98, ces clients peuvent utiliser NTLMv2. Windows Millennium Edition prend en charge NTLMv2 sans modification supplémentaire.</li></ul>
+
+
+
+<p>Le modèle Sécurisé fournit aussi des restrictions supplémentaires pour les utilisateurs anonymes (par exemple, les utilisateurs provenant de domaines non dignes de confiance) en interdisant à ces derniers :</p>
+
+<ul>
+
+<li>d'énumérer des noms de compte et des partages ;</li>
+
+<li>d'effectuer des traductions de <a class="glossaire" role="button" tabindex="0" title="Structure de données de longueur variable qui identifie les comptes d&#x27;utilisateur, de groupe et d&#x27;ordinateur. Chaque compte du réseau reçoit un SID personnel au moment de sa création. Les processus internes de Windows se réfèrent au SID d&#x27;un compte plutôt qu&#x27;à son nom d&#x27;utilisateur ou de groupe.">SID</a> en nom ou de nom en SID.</li>
+
+</ul>
+
+<p>Enfin, le modèle Sécurisé active la signature des paquets SMB côté serveur, qui est désactivée par défaut pour les stations de travail et les serveurs. Étant donné que la signature des paquets SMB côté client est activée par défaut, elle doit toujours être négociée lorsque les stations de travail et les serveurs fonctionnent au niveau Sécurisé.</p>
+
+
+
+<li><b>Hautement sécurisé (hisec*.inf)</b></li>
+
+<p>Le modèle Hautement sécurisé, le niveau supérieur du modèle sécurisé, impose des restrictions supplémentaires aux niveaux du cryptage et des signatures nécessaires pour l'authentification et pour les données qui circulent sur les canaux sécurisés et entres les clients et les serveurs SMB.   Par exemple, tandis que le modèle Sécurisé impose aux serveurs de refuser les réponses de LAN Manager,  le modèle Hautement sécurisé leur impose de refuser les réponses de LAN Manager et les réponses NTLM.   Tandis que le modèle Sécurisé active la signature des paquets SMB côté serveur, le modèle Hautement sécurisé la demande. En outre, le modèle Hautement sécurisé exige un cryptage fort et la signature pour les données de canaux sécurisés qui établissent des relations de confiance de domaine à membre et de domaine à domaine. </p> 
+
+<ul><li>Pour appliquer Hisecws.inf à un ordinateur :</li>
+
+<ul><li>Tous les contrôleurs du domaine contenant les comptes de tous les utilisateurs qui se connecteront au client doivent exécuter Windows NT 4.0 Service Pack 4 ou ultérieur.</li>
+
+<li>Tous les contrôleurs de domaine du domaine auquel le client est rattaché doivent exécuter Windows&nbsp;2000.</li></ul>
+
+<li>Pour appliquer Hisecdc.inf à un contrôleur de domaine, tous les contrôleurs de domaine de tous les domaines approuvés ou autorisés à approuvés doivent exécuter Windows 2000.</li>
+
+<li>Si un serveur est configuré avec Hisecws.inf, les clients disposant d'un compte local sur ce serveur ne pourront pas s'y connecter à partir d'un client qui ne prend pas en charge NTLMv2.</li>
+
+<li>Si un serveur est configuré avec Hisecws.inf, tous les clients qui souhaitent utiliser SMB pour se connecter à ce serveur devront activer la signature des paquets SMB. Tous les ordinateurs qui exécutent Windows&nbsp;2000 et Windows XP Professionnel activent par défaut la signature des paquets SMB côté client.</li>
+
+<li>Si un contrôleur de domaine est configuré avec Hisecdc.inf, un utilisateur disposant d'un compte dans ce domaine ne pourra pas se connecter à un serveur membre à partir d'un client ne prenant pas en charge NTLMv2.</li>
+
+<li>Si un contrôleur de domaine est configuré avec Hisecdc.inf, alors les clients LDAP (Lightweight Directory Access Protocol) ne pourront pas établir de liaison avec le serveur Active Directory LDAP sauf si une signature de données est négociée. Les demandes de liaison qui utilisent ldap_simple_bind ou ldap_simple_bind_s sont rejetées. Par défaut, tous les clients LDAP Microsoft fournis avec <noloc>Windows&nbsp;XP Professional</noloc> demandent la signature de données si TLS\SSL n'est pas déjà utilisé.  Si TLS\SSL est utilisé, alors la signature de données est considérée comme devant être négociée.</li></ul>
+
+
+
+<p>Les clients ne prenant pas en charge NTLMv2 sont notamment Windows pour Workgroups, les clients Windows NT antérieurs au Service Pack 4 et les plates-formes Windows 95 et Windows 98 sur lesquelles le Pack Client DS n'est pas installé.</p>
+
+
+
+<p>Outre les restrictions supplémentaires concernant l'utilisation des protocoles LAN Manager et la nécessité de crypter et de signer les canaux sécurisés et le trafic SMB, le modèle Hautement sécurisé limite également l'utilisation des données de connexion mises en cache, telles que celles qui sont stockées par Winlogon et Noms d'utilisateurs et mots de passe stockés.</p>
+
+
+
+<p>Finalement, Hisecws.inf utilise les paramètres de groupe limités pour&nbsp;:
+
+<ul>
+
+<li>Supprimer tous les membres du groupe Utilisateurs avec pouvoir.</li>
+
+<li>S'assurer que seul les administrateurs de domaine et le compte local Administrateur sont membres du groupe local Administrateurs.</li>
+
+</ul>
+
+Hisecws définit ces restrictions de groupe en supposant que seuls des applications certifiées pour Windows&nbsp;2000 ont été déployées.  Avec des applications certifiées, ni le modèle Compatible non sécurisé, ni le groupe non sécurisé Utilisateurs avec pouvoir n'est nécessaire.   Au lieu de cela, les utilisateurs peuvent exécuter des applications certifiées correctement sous le contexte sécurisé d'un Utilisateur normal, qui est défini par les paramètres de sécurité par défaut du système de fichiers et par le Registre. 
+
+</p>
+
+
+
+<li><b>Sécurité de la racine du système (Rootsec.inf)</b></li>
+
+<p>Rootsec.inf spécifie les nouvelles autorisations de racine offertes par Windows XP Professionnel. Par défaut, Rootsec.inf définit ces autorisations pour la racine du lecteur système. Vous pouvez utiliser ce modèle pour réappliquer les autorisations d'accès au répertoire racine si elles ont été modifiées par inadvertance ou vous pouvez modifier le modèle pour appliquer les mêmes autorisations d'accès à la racine à d'autres volumes. Comme spécifié, le modèle n'écrase pas les autorisations explicites définies sur les objets enfants ; il propage uniquement les autorisations qui ont été héritées par les objets enfants. </p>
+
+
+
+<li><b>Aucun SID utilisateur Terminal Server (Notssid.inf)</b></li>
+
+<p>Le système de fichiers par défaut et les listes de contrôle d'accès au Registre situées sur les serveurs accordent des autorisations à un SID Terminal Server. Le SID Terminal Server est utilisé uniquement lorsque Terminal Server est exécuté en mode de compatibilité d'application. Si Terminal Server n'est pas en cours d'utilisation, ce modèle peut être appliqué pour supprimer les SID Terminal Server inutiles du système de fichiers et des emplacements du Registre.  Toutefois, la suppression de l'entrée du contrôle d'accès du SID Terminal Server du système de fichiers par défaut et des emplacements du Registre n'augmente pas la sécurité du système. Au lieu de supprimer les SID Terminal Server, il vous suffit d'exécuter Terminal Server en mode de sécurité complète. Lorsque Terminal Server est exécuté en mode de sécurité complète, le SID Terminal Server n'est pas utilisé.</p>
+
+</ul>
+
+<p class="caution">Attention</p>
+
+<ul>
+
+ <li>Ces modèles de sécurité sont construits dans l'hypothèse qu'ils seront appliqués à des ordinateurs utilisant les paramètres de sécurité par défaut. En d'autres termes, ces modèles modifient de manière incrémentielle les paramètres de sécurité par défaut, s'ils sont présents sur l'ordinateur. Ils <i>n'installent pas</i> les paramètres de sécurité par défaut avant d'effectuer les modifications. </li>
+
+
+
+	<li>Les modèles de sécurité prédéfinis ne doivent pas être appliqués aux systèmes de production sans test préalable permettant d'assurer que le niveau approprié de fonctionnalité applicative est maintenu pour votre architecture réseau et système.</li>
+
+</ul>
+
+  <p>
+
+Vous pouvez afficher les paramètres des modèles de sécurité dans Modèles de sécurité. Vous pouvez également afficher les fichiers *.inf en fichiers texte. Ces fichiers sont situés dans :</p>
+
+<p><nobr>%windir%</nobr><nobr>\Security<wbr>\Templates</nobr></p>
+
+	<p>Vous ne pouvez pas sécuriser des systèmes Windows XP Professionnel installés sur des systèmes de fichiers FAT.</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sce_newconfig.htm">Définir un modèle de sécurité</a></li><li><a href="sce_predefined.htm">Personnaliser un modèle de sécurité prédéfini</a></li><li><a href="sce_assignpolicy.htm">Appliquer un modèle de sécurité à une stratégie locale</a></li><li><a href="sce_assignpolicy2.htm">Importer un modèle de sécurité dans un objet Stratégie de groupe</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+ 
+
+
+

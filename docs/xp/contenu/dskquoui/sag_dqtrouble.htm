@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Résolution des problèmes</h1>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+<td>
+<p><a class="deplier" href="#">L'onglet <b>Quota</b> n'apparaît pas dans la boîte de dialogue <b>Propriétés</b> d'un volume formaté avec le système de fichiers FAT.</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;: </b>Comme les quotas de disque ne peuvent être définis que sur les volumes formatés avec le système de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, l'onglet <b>Quota</b> n'apparaît pas pour les volumes formatés avec <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>.</p>
+<p><b>Solution&nbsp;: </b>Formatez avec NTFS les volumes dont vous souhaitez suivre ou limiter l'utilisation de l'espace disque.</p>
+<p><b>Voir aussi</b> <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Quotas et volumes NTFS convertis</a>.</p>	
+</div>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><a class="deplier" href="#">Impossible de supprimer une entrée de quota.</a></p>
+<div class="expand">
+
+<p><b>Cause&nbsp;:</b> Vous ne pouvez pas supprimer une entrée de quota pour un compte d'utilisateur tant que tous les fichiers que l'utilisateur possède n'ont pas été supprimés du	volume ou qu'un autre utilisateur a pris possession des fichiers.</p>
+
+<p><b>Solution&nbsp;:</b> Déplacez, supprimez ou appropriez-vous tous les fichiers que possède cet utilisateur sur le volume.</p>
+
+<p><b>Voir aussi</b> <a id="specLoc" href="nt_quota_deleteuserentries.htm">Pour supprimer des entrées de quota</a>.</p>	
+</div>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><a class="deplier" href="#">En essayant d'ajouter des fichiers à un volume, un utilisateur reçoit un message «&nbsp;espace disque insuffisant&nbsp;».</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;: </b>L'utilisateur a dépassé la limite de quota.</p>
+<p><b>Solution&nbsp;: </b>Augmentez la limite de quota de l'utilisateur, déplacez ou supprimez des fichiers du volume, ou désactivez la case à cocher <b>Refuser de l'espace disque aux utilisateurs qui dépassent leur limite de quota</b> sous l'onglet <b>Quota</b> de la feuille de propriétés du volume.</p>
+<p><b>Voir aussi</b> <a id="specLoc" href="nt_quota_enable.htm">Pour activer les quotas de disque</a>.</p>	
+</div>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><a class="deplier" href="#">Des utilisateurs ont dépassé leur limite de quota pendant l'exécution de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>.</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;: </b>Les quotas de disque ne fonctionnent que sur <noloc>Windows&nbsp;2000</noloc> et sur <noloc>Windows&nbsp;XP</noloc>. Si vous définissez des limites de quota de disque sur un ordinateur configuré pour exécuter <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et <noloc>Windows&nbsp;XP</noloc>, les utilisateurs peuvent dépasser leur limite de quota pendant l'exécution de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>. En pareil cas, dès le démarrage suivant de <noloc>Windows&nbsp;XP</noloc>, les utilisateurs qui ont dépassé leur limite de quota pendant l'exécution de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> ne peuvent plus ajouter de fichiers au volume auquel s'applique le quota.</p>
+	
+<p><b>Solution&nbsp;: </b>Pour permettre aux utilisateurs d'ajouter d'autres fichiers au volume durant l'exécution de <noloc>Windows&nbsp;XP</noloc>, consultez le problème précédent. Pour empêcher les utilisateurs de dépasser leur limite de quota sur un volume durant l'exécution de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, révoquez leur autorisation Écriture sur le volume.</p>
+
+<p><b>Voir aussi</b> <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Autorisations de dossier</a> et <a id="specLoc" href="../misc/dual_booting.htm">Installation de plusieurs systèmes d'exploitation sur votre ordinateur</a>.</p>	
+</div>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><a class="deplier" href="#">Les entrées de quota semblent obsolètes.</a></p>
+<div class="expand">
+<p><b>Cause&nbsp;:</b> La case à cocher <b>Activer la gestion de quota</b> de l'onglet <b>Quota</b> n'est pas activée pour le volume. Windows conserve toutes les informations de quota existantes mais ne peut les mettre à jour que si les quotas sont activés.</p>
+<p><b>Solution&nbsp;:</b> Activer les quotas de disque. Pour obtenir des instructions sur l'activation des quotas de disque, consultez <a id="specLoc" href="nt_quota_enable.htm">Pour activer les quotas de disque</a>.</p>
+</div>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><a class="deplier" href="#">Impossible d'activer les quotas pour un volume d'un ordinateur distant.</a></p>
+<div class="expand">
+<p><b>Solution&nbsp;:</b> Établir une connexion avec le volume distant, puis activer les quotas. Pour obtenir des instructions sur l'établissement d'une connexion avec un volume distant et la gestion des quotas sur ce volume, consultez <a id="specLoc" href="nt_quota_displayquotainfoon_remotecomputer.htm">Pour gérer les quotas de disque sur un ordinateur distant</a>. Pour obtenir des instructions sur l'activation des quotas de disque, consultez <a id="specLoc" href="nt_quota_enable.htm">Pour activer les quotas de disque</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>
+
+
+
+
+
+

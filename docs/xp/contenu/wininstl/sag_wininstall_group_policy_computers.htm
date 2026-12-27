@@ -1,0 +1,552 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Gestion des options pour les ordinateurs via la stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1>Gestion des options pour les ordinateurs via la stratégie de groupe</h1>
+
+
+
+<p>Windows Installer peut être configuré à l'aide des composants Stratégie de groupe et Active Directory pour gérer les options d'installation de l'ordinateur.</p>
+
+
+
+<p>Le tableau suivant décrit les stratégies impliquées dans la gestion des options d'ordinateur Stratégie de groupe pour Windows Installer. Pour configurer ces stratégies, ouvrez Stratégie de groupe en suivant la procédure décrite dans <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Démarrer le composant logiciel enfichable Stratégie de groupe</a>. Ensuite, dans l'arborescence de la console, cliquez sur le nœud <b>Windows Installer</b>.</p>
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch"><i>Nom de la stratégie applicable</i></li>
+
+
+
+			<li class="branch">Configuration de l'ordinateur</li> 
+
+
+
+			<li class="branch">Modèles d'administration</li> 
+
+	
+
+			<li class="branch">Windows Installer</li>
+
+
+
+		
+
+		</ul>
+
+	</div>
+
+
+
+
+
+<table>
+
+<tr>
+
+<th>Stratégie</th>
+
+<th>Détails</th>
+
+</tr>
+
+<tr>
+
+<td nowrap=""><b>Désactiver Windows Installer</b></td>
+
+<td>Désactive ou restreint l'utilisation de Windows Installer.
+
+
+
+<p>Cette stratégie empêche les utilisateurs d'installer un logiciel sur leur système ou leur permet de n'installer que les programmes proposés par un administrateur.</p>
+
+
+
+<p>Si vous activez cette stratégie, vous pouvez utiliser les options de la zone <b>Désactiver Windows Installer</b> pour définir une stratégie d'installation.</p>
+
+
+
+<dl>
+
+<dt><b>Jamais</b></dt>
+
+<dd>Windows Installer est intégralement activé. Les utilisateurs peuvent installer et mettre à niveau les logiciels. Windows Installer est activé par défaut dans Windows.</dd>
+
+
+
+<dt><b>Uniquement pour les applications non-gérées</b></dt>
+
+<dd>Les utilisateurs peuvent installer uniquement les programmes publiés (disponibles dans Ajout/Suppression de programmes) ou définis par un administrateur (proposés sur le Bureau).</dd>
+
+
+
+<dt><b>Toujours</b></dt>
+
+<dd>Windows Installer est désactivé.</dd>
+
+</dl>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Cette stratégie affecte Windows Installer uniquement. Elle n'empêche pas les utilisateurs d'employer d'autres méthodes pour installer et mettre à niveau des programmes.
+
+    </li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>Toujours installer avec des droits élevés</b></td>
+
+<td>Windows Installer utilise les autorisations système lors de l'installation de programmes sur le système.
+
+
+
+<p>Cette stratégie s'étend à toutes les applications que les droits élevés réservent généralement aux programmes attribués à l'utilisateur (proposés sur le Bureau) ou à l'ordinateur (automatiquement installés), ou disponibles dans Ajout/Suppression de programmes (Panneau de configuration). Cette stratégie permet aux utilisateurs d'installer des programmes qui requièrent l'accès à des répertoires que l'utilisateur n'a peut-être pas le droit d'ouvrir ou de modifier, notamment les répertoires situés sur des ordinateurs à accès hautement restreint.</p>
+
+
+
+<p>Si vous désactivez cette stratégie, ou si vous ne la configurez pas, le système applique les autorisations de l'utilisateur actuel lors de l'installation des programmes qui ne sont pas distribués ou proposés par un administrateur.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Cette stratégie s'affiche dans les dossiers Configuration de l'ordinateur et Configuration de l'utilisateur. Pour l'appliquer, vous devez l'activer dans les deux dossiers.
+
+    </li>
+
+</ul>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+
+
+<td><b>Désactiver l'annulation</b></td>
+
+<td>Cette stratégie empêche Windows Installer de générer et d'enregistrer les fichiers nécessaires pour annuler une installation qui a été interrompue ou qui a échoué.
+
+<p>De plus, <b>Désactiver l'annulation</b> empêche Windows Installer d'enregistrer l'état initial du système et la fréquence des modifications qu'il apporte au cours de l'installation, mais aussi de conserver des fichiers censés être supprimés par la suite. Windows Installer ne pourra pas alors rétablir l'état initial de l'ordinateur en cas d'échec de l'installation.</p>
+
+<p>Cette stratégie permet de réduire l'espace disque temporaire requis pour installer des applications. Elle empêche également les utilisateurs malveillants d'interrompre une installation afin de recueillir les données relatives à l'état interne de l'ordinateur ou de rechercher les fichiers système sécurisés. N'utilisez cependant cette stratégie qu'en cas de besoin, car une installation incomplète peut empêcher le fonctionnement du système ou d'un programme.</p>
+
+<p> Cette stratégie s'affiche dans les dossiers Configuration de l'ordinateur et Configuration de l'utilisateur. Pour l'appliquer, vous devez l'activer dans les deux dossiers.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Désactiver la boîte de dialogue pour une nouvelle source</b></td>
+
+<td>Empêche les utilisateurs de rechercher les fichiers d'installation lorsqu'ils ajoutent des fonctions ou des composants à un programme installé.
+
+
+
+<p>Cette stratégie désactive le bouton <b>Parcourir</b> adjacent à la liste <b>Utiliser la fonctionnalité de</b> dans la boîte de dialogue de Windows Installer. Les utilisateurs doivent sélectionner un fichier source d'installation dans la liste <b>Utiliser la fonctionnalité de</b> configurée par l'administrateur.</p>
+
+
+
+<p>Cette stratégie s'applique même si l'installation est exécutée dans l'environnement de sécurité de l'utilisateur.</p>
+
+
+
+<p>Si vous la désactivez, ou si vous ne la configurez pas, le bouton <b>Parcourir</b> est activé lorsqu'une installation est exécutée dans le contexte de sécurité de l'utilisateur. Toutefois, seuls les administrateurs peuvent utiliser ce bouton lorsqu'une installation est exécutée avec des droits système élevés, comme c'est le cas des installations proposées sur le Bureau ou dans Ajout/Suppression de programmes.</p>
+
+
+
+<p>Cette stratégie affecte Windows Installer uniquement. Elle n'empêche pas les utilisateurs de rechercher les fichiers d'installation au moyen d'autres explorateurs, comme l'Explorateur Windows ou les Favoris réseau.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Désactiver les correctifs</b></td>
+
+<td>Empêche les utilisateurs d'installer des correctifs logiciels pour mettre à niveau leurs programmes.
+
+
+
+<p>Les correctifs logiciels sont des mises à jour ou des mises à niveau qui remplacent uniquement les fichiers de programme qui ont été modifiés. Dans la mesure où ceux-ci peuvent facilement véhiculer des programmes nuisibles, certaines installations interdisent leur utilisation.</p>
+
+
+
+<p>Cette stratégie s'applique uniquement aux installations exécutées dans l'environnement de sécurité de l'utilisateur. Par défaut, les utilisateurs qui ne sont pas administrateurs ne peuvent appliquer des correctifs logiciels aux installations exécutées avec des droits système élevés, comme celles proposées sur le Bureau ou dans Ajout/Suppression de programmes.</p>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>Désactiver la confirmation de sécurité IE pour les scripts de Windows Installer</b></td>
+
+<td>Permet aux programmes pour le Web d'installer des logiciels sur l'ordinateur sans avertir l'utilisateur.
+
+
+
+<p>Par défaut, lorsqu'un script hébergé par un navigateur Internet essaie d'installer un programme sur le système, ce dernier avertit l'utilisateur et l'invite à accepter ou refuser l'installation. Cette stratégie supprime l'avertissement et autorise la poursuite de l'installation sans intervention de la part de l'utilisateur.</p>
+
+
+
+<p>Elle est destinée aux entreprises qui distribuent des programmes à leurs employés à l'aide d'outils pour le Web. Toutefois, dans la mesure où elle peut comporter des risques pour la sécurité, elle doit être utilisée avec vigilance.</p></td>
+
+</tr>
+
+<tr>
+
+<td><b>Permet le contrôle par l'utilisateur des installations</b></td>
+
+<td><p>Permet aux utilisateurs de modifier les options d'installation réservées généralement aux administrateurs exclusivement.</p>
+
+
+
+<p>Cette stratégie contourne certaines fonctions de sécurité de Windows Installer. Elle permet la poursuite de certaines installations qui devraient s'interrompre en raison d'une violation de la sécurité.</p>
+
+
+
+<p>Les fonctions de sécurité de Windows Installer empêchent les utilisateurs de modifier les options d'installation réservées généralement aux administrateurs, comme par exemple la définition du répertoire dans lequel les fichiers sont placés. Si Windows Installer détecte qu'un lot a autorisé l'utilisateur à modifier une option protégée, il arrête l'installation et affiche un message d'erreur. Ces fonctions de sécurité fonctionnent uniquement si le programme d'installation est exécuté dans un contexte de sécurité privilégié, dans lequel il a accès à des répertoires dont l'accès est refusé à l'utilisateur.</p>
+
+
+
+<p>Cette stratégie est conçue pour des environnements moins restrictifs. Elle permet de contourner les erreurs contenues dans un programme d'installation qui empêchent l'installation du logiciel.</p></td>
+
+</tr>
+
+<tr>
+
+<td><b>Autorise l'utilisateur à rechercher une source alors qu'elle est en cours d'élévation</b></td>
+
+<td>Les utilisateurs peuvent rechercher des fichiers d'installation au cours d'installations privilégiées.
+
+<p>Cette stratégie active le bouton <b>Parcourir</b> adjacent à la boîte de dialogue <b>Utiliser la fonctionnalité de</b>. Les utilisateurs peuvent rechercher des fichiers d'installation, même pendant l'exécution du programme d'installation avec des droits système élevés. Par défaut, seuls les administrateurs système peuvent utiliser le bouton Parcourir au cours des installations avec des droits élevés, comme celles qui sont proposées sur le Bureau ou dans Ajout/Suppression de programmes.</p>
+
+<p>Dans la mesure où l'installation bénéficie de droits système élevés, les utilisateurs peuvent parcourir des répertoires auxquels leurs propres autorisations ne leur donnent pas accès.</p>
+
+<p>Cette stratégie ne s'applique pas aux installations exécutées dans le contexte de sécurité de l'utilisateur. Pour plus d'informations, reportez-vous à la stratégie «&nbsp;Désactiver la boîte de dialogue pour une nouvelle source&nbsp;».</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Autorise l'utilisateur à utiliser une source de média alors qu'elle est en cours d'élévation</b></td>
+
+<td>Au cours d'une installation privilégiée, les utilisateurs peuvent installer des programmes à partir de médias amovibles, tels que disquettes et CD-ROM.
+
+<p>Cette stratégie autorise les utilisateurs à installer des programmes à partir de médias amovibles, même pendant l'exécution du programme d'installation avec des droits système élevés. Par défaut, ils peuvent installer des programmes à partir de ce type de média uniquement si l'installation s'exécute dans le contexte de sécurité de l'utilisateur. Au cours des installations privilégiées, comme celles des applications proposées sur le Bureau ou dans Ajout/Suppression de programmes, seuls les administrateurs système peuvent utiliser un média amovible.</p>
+
+<p>Cette stratégie ne s'applique pas aux installations exécutées dans le contexte de sécurité de l'utilisateur. Par défaut, les utilisateurs peuvent installer des programmes à partir de médias amovibles si l'installation s'exécute dans leur propre contexte de sécurité.</p>
+
+<p>Pour plus d'informations, reportez-vous à la stratégie «&nbsp;Désactiver la source de média pour toutes les installations&nbsp;» dans <a id="specLoc" href="sag_wininstall_group_policy_users.htm">Gestion des options pour les utilisateurs via la stratégie de groupe</a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Autorise l'utilisateur à appliquer un correctif aux produits élevés</b></td>
+
+<td>Les utilisateurs peuvent mettre à niveau les programmes lors des installations privilégiées.
+
+<p>Cette stratégie autorise tous les utilisateurs à installer des correctifs, même pendant l'exécution du programme d'installation avec des droits système élevés. Les correctifs logiciels sont des mises à jour ou des mises à niveau qui remplacent uniquement les fichiers de programme qui ont été modifiés. Dans la mesure où ceux-ci peuvent facilement véhiculer des programmes nuisibles, certaines installations interdisent leur utilisation.</p>
+
+<p>Par défaut, seuls les administrateurs système peuvent appliquer des correctifs au cours des installations avec des droits élevés, comme celles qui sont proposées sur le Bureau ou dans Ajout/Suppression de programmes.</p>
+
+<p>Cette stratégie ne s'applique pas aux installations exécutées dans le contexte de sécurité de l'utilisateur. Par défaut, les utilisateurs peuvent installer des correctifs destinés à des programmes s'exécutant dans leur propre contexte de sécurité. Reportez-vous également à la stratégie «&nbsp;Désactiver les correctifs&nbsp;».</p></td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Autorise l'administrateur à installer à partir d'une session de services Terminal Server</b></td>
+
+<td>Les administrateurs des services Terminal Server peuvent installer et configurer des programmes à distance.
+
+<p>Par défaut, les administrateurs système peuvent installer un programme uniquement s'ils ont ouvert une session sur l'ordinateur où s'effectue l'installation du programme. Cette stratégie crée une exception pour les ordinateurs Terminal Server.</p>
+
+<p>Cette stratégie intéresse les administrateurs système uniquement. Les autres utilisateurs ne peuvent pas installer des programmes à distance.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Transformations cache dans l'emplacement sécurisé sur la station de travail</b></td>
+
+<td>Des copies des fichiers de transformation sont enregistrées dans un emplacement sécurisé sur l'ordinateur local.
+
+<p>Les fichiers de transformation se composent d'instructions de modification ou de personnalisation d'un programme au cours de son installation. Par défaut, Windows Installer les stocke dans le dossier Application Data du profil de l'utilisateur. Lorsqu'un utilisateur réinstalle, supprime ou répare une installation, le fichier de transformation est disponible, même si l'utilisateur se trouve à un autre ordinateur ou n'est pas connecté au réseau.</p>
+
+<p>Si vous activez cette stratégie, le fichier de transformation est enregistré dans un emplacement sécurisé sur l'ordinateur de l'utilisateur, et non dans son profil d'utilisateur. Pour répéter une installation dans laquelle un fichier de transformation a été utilisé, Windows Installer a besoin de ce fichier&nbsp;; l'utilisateur doit donc se servir du même ordinateur ou être connecté au média d'origine ou à un média identique pour la réinstallation, la suppression ou la réparation de l'installation.</p>
+
+<p>Cette stratégie est conçue pour les entreprises où des précautions spéciales doivent être prises pour empêcher toute modification sans autorisation ou malveillante des fichiers de transformation.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+
+
+<td><b>Enregistrement dans un journal</b>
+
+<p>Entrez une ou plusieurs des options de mode d'enregistrement d'installation suivantes&nbsp;:</p>
+
+<p>[<b>i</b>][<b>w</b>][<b>e</b>][<b>a</b>][<b>r</b>][<b>u</b>][<b>c</b>][<b>m</b>][<b>p</b>][<b>v</b>][<b>o</b>]
+
+</p>
+
+</td>
+
+<td>Cette stratégie indique les types d'événements que Windows Installer enregistre dans son journal des transactions pour chaque installation. Le journal, appelé msi.log, figure dans le répertoire Temp du volume système.
+
+
+
+<p> Pour indiquer l'enregistrement d'un type d'événement, entrez la lettre qui le représente. Vous pouvez entrer les lettres dans n'importe quel ordre et indiquer autant de types d'événement que vous voulez. Pour désactiver l'enregistrement, supprimez toutes les lettres de la zone.</p>
+
+
+
+<p>Les options d'enregistrement de Windows Installer sont les suivantes&nbsp;:</p>
+
+<table>
+
+<tr>
+
+<th>Mode</th>
+
+<th>Entrée du journal</th>
+
+</tr>
+
+<tr>
+
+<td><b>I</b></td>
+
+<td>Messages d'état</td>
+
+</tr>
+
+<tr>
+
+<td><b>w</b></td>
+
+<td>Avertissements non critiques</td>
+
+</tr>
+
+<tr>
+
+<td><b>e</b></td>
+
+<td>Tous les messages d'erreur</td>
+
+</tr>
+
+<tr>
+
+<td><b>a</b></td>
+
+<td>Démarrage des actions</td>
+
+</tr>
+
+<tr>
+
+<td><b>R</b></td>
+
+<td>Enregistrements spécifiques à certaines actions</td>
+
+</tr>
+
+<tr>
+
+<td><b>u</b></td>
+
+<td>Requêtes de l'utilisateur</td>
+
+</tr>
+
+<tr>
+
+<td><b>c</b></td>
+
+<td>Paramètres d&rsquo;interface de l&rsquo;utilisateur initial</td>
+
+</tr>
+
+<tr>
+
+<td><b>M</b></td>
+
+<td>Mémoire insuffisante</td>
+
+</tr>
+
+<tr>
+
+<td><b>P</b></td>
+
+<td>Propriétés du terminal</td>
+
+</tr>
+
+<tr>
+
+<td><b>v</b></td>
+
+<td>Mode documenté</td>
+
+</tr>
+
+<tr>
+
+<td><b>O</b></td>
+
+<td>Espace disque insuffisant</td>
+
+</tr>
+
+
+
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+    Si vous désactivez cette stratégie, ou si vous ne la configurez pas, Windows Installer enregistre les types d'événement par défaut, représentés par les lettres <b>iweap</b>.
+
+    </li>
+
+    <li>
+
+   Pour inclure tous les événements possibles dans le fichier journal de l'installation, entrez <b>iwearucmpvo</b>. Vous augmenterez alors considérablement le temps nécessaire à l'installation.
+
+    </li>
+
+</ul>
+
+<p></p>
+
+
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

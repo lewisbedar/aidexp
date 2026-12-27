@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Replicating COM+ Applications</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_replicating_com_applications"></a>Réplication d'applications COM+</h1>
+
+<p>Il peut s'avérer nécessaire de répliquer toutes les applications COM+ ainsi que leurs configurations d'un ordinateur (principal) vers un autre ordinateur (cible de réplication). La réplication est utile pour les scénarios suivants&nbsp;:
+
+<ul type="disc">
+	<li>batterie de serveurs Web&nbsp;;<br><br></li>
+
+	<li>cluster avec basculement&nbsp;;<br><br></li>
+
+	<li>ordinateur de test vers ordinateur de production.</li>
+</ul>
+
+<p>Vous pouvez répliquer des applications manuellement en exportant puis en installant de façon répétée chacune des applications de l'ordinateur principal. Cependant, vous trouverez peut-être plus simple d'effectuer cette tâche fastidieuse et susceptible d'engendrer des erreurs à l'aide d'un utilitaire de réplication (comrepl.exe) pour les applications COM+, fourni par Microsoft&reg; Windows&reg;&nbsp;2000 et version ultérieure. Cet utilitaire de réplication permet de copier toutes les applications COM+ d'un ordinateur principal vers un ordinateur cible. Il permet également de répliquer toutes les configurations COM+ à l'échelle de l'ordinateur. </p>
+
+<p>Pour utiliser l'utilitaire comrepl, tapez la commande suivante à l'invite de commande&nbsp;:</p>
+
+<p><code><b>comrepl </b>&lt;<b>sourceComputer</b>&gt; &lt;<b>targetComputerList</b>&gt; [<b>/n </b>[<b>/v</b>]]&nbsp; </code></p>
+
+<p>Les paramètres de ligne de commande sont décrits dans le tableau suivant.</p>
+<table>
+
+<tr valign="top">
+<td class="label" width="32%"><b>Paramètre</b></td>
+<td class="label" width="68%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="32%"><code>&lt;<b>sourceComputer</b>&gt;</code></td>
+<td width="68%">Nom de l'ordinateur source.</td>
+</tr>
+
+<tr valign="top">
+<td width="32%"><code>&lt;<b>targetComputerList</b>&gt;</code></td>
+<td width="68%">Noms des ordinateurs cibles, séparés par des espaces.</td>
+</tr>
+
+<tr valign="top">
+<td width="32%"><b><code>/n</code></b></td>
+<td width="68%">Suppression de l'invite de confirmation avant le démarrage de la réplication.</td>
+</tr>
+
+<tr valign="top">
+<td width="32%"><b><code>/v</code></b></td>
+<td width="68%">Reproduction de la sortie du fichier journal dans la console.</td>
+</tr>
+</table>
+
+<p><b>Remarques</b>
+
+<ul type="disc">
+	<li>Les Services de composants doivent déjà être installés sur tous les ordinateurs cibles, car seules les données de configuration et les applications sont répliquées, et non les Services de composants.<br><br></li>
+
+	<li>L'utilisateur doit passer les vérifications de rôles de l'application système sur les ordinateurs source et cible. <br><br></li>
+
+	<li>Aucun compte d'ordinateur local pouvant être utilisé par des rôles n'est répliqué. <br><br></li>
+
+	<li>Les ordinateurs cibles doivent être en ligne. <br><br></li>
+
+	<li>L'utilisateur est responsable de la réplication, vers les ordinateurs cibles, de toutes les données qui ne sont pas liées aux Services de composants (par exemple les tables de base de données, les fichiers de données, etc.). <br><br></li>
+
+	<li>L'ordinateur cible est uniquement identifié par son nom.</li>
+</ul>
+<br>
+</body>
+</html>

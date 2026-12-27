@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Scénarios d'entreprise pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758327502"></a>Scénarios d'entreprise pour Message Queuing</h1>
+
+<p>Les scénarios suivants montrent les avantages de l'utilisation de Message Queuing pour différentes situations commerciales. Ils servent également d'exemples représentatifs pour les différentes options disponibles lors de l'utilisation de Message Queuing.</p>
+
+<p>Dans la mesure où les différences entre l'utilisation des serveurs et des clients Message Queuing affectent les détails d'implémentation, et non les scénarios commerciaux en tant que tels, les scénarios employés demeurent volontairement simples. Les développeurs d'applications doivent consulter le kit Message Queuing SDK pour obtenir des exemples représentatifs d'applications Message Queuing.</p>
+
+<h2><a name="wr_floorautomation">Scénario d'automatisation de bas niveau</a></h2>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration d'un scénario d'automatisation de bas niveau</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s07ag_msmqconcept1_5.gif">
+</span>
+
+<p>Vous pouvez utiliser Message Queuing pour contrôler la fabrication automatisée d'un produit qui est fabriqué par une machine industrielle contrôlée numériquement, c'est-à-dire, qui est à son tour contrôlée par un ordinateur. Dans l'exemple de l'illustration jointe, Message Queuing est utilisé pour regrouper les demandes de travail et gérer le flux d'informations pour la production.</p>
+
+<p>Les fonctionnalités suivantes de Message Queuing sont indispensables pour le succès de l'automatisation de bas niveau&nbsp;:</p>
+<ul><a name="UL_758329612"></a>
+<li><b>Remise des messages garantie</b>&nbsp;: Permet de s'assurer que chaque message est remis et vous garantit un système de messagerie fiable.</li>
+
+<li><b>Priorité des messages</b>&nbsp;: Route les messages de façon efficace. Par exemple, bien que les messages d'assurance qualité (QA) doivent être remis tôt ou tard, ils ne doivent pas barrer la remise des messages urgents.</li>
+
+<li><b>Messagerie sans connexion</b>&nbsp;: Permet à tous les ordinateurs et toutes les machines d'interagir comme un unique système.</li>
+
+<li><b>Prise en charge de plusieurs plates-formes</b>&nbsp;: Intègre les ordinateurs personnels et les systèmes hérités. Par exemple, un package comptable peut résider sur un gros système MVS IBM et communiquer avec des applications Message Queuing qui résident sur des ordinateurs personnels à l'aide de <noloc>Microsoft</noloc> MSMQ-MQSeries Bridge. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_foreignsites">Support inter-plates-formes et connectivité avec les ordinateurs étrangers</a>.</li>
+
+<li><b>Performances</b>&nbsp;: Étant donné que les messages peuvent être remis très rapidement et peuvent contrôler les processus de production en temps réel, par exemple la température de cuisson.</li>
+
+<li><b>Remise asynchrone</b>&nbsp;: Permet à des périphériques plus rapides de poursuivre le traitement sans avoir à attendre la réponse de périphériques plus lents.</li>
+</ul>
+
+<h2><a name="wr_ticketsales">Scénario de vente de billets</a></h2>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration d'un scénario de vente de billets</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s08ag_msmqconcept1_5.gif">
+</span>
+
+<p>L'illustration jointe montre comment plusieurs clients peuvent accéder à un serveur Web de ventes de billets à l'aide de Internet. Les clients Web affichent des pages HTML qui indiquent la disponibilité des billets, leur coût et l'emplacement correspondant.</p>
+
+<p>Une société qui vend des billets pour des événements peut utiliser les fonctionnalités suivantes de Message Queuing pour améliorer son système&nbsp;:</p>
+<ul><a name="UL_758330381"></a>
+
+<li><b>Connexions Internet</b>&nbsp;: Accepte les commandes sur Internet à l'aide d'une application Message Queuing et de composants COM conjointement avec ASP (Active Server Pages) et les Services Internet (IIS). Cela est effectué par l'intermédiaire de formulaires Web, qui fournissent la sécurité et la prise en charge de plusieurs plates-formes. Étant donné que IIS et Message Queuing ne sont pas fournis avec <noloc>Windows&nbsp;XP</noloc> Édition Personnelle, cette opération ne peut pas être effectuée sur les ordinateur exécutant cette plate-forme.</li>
+
+<li><b>Messagerie sans connexion</b>&nbsp;: Mise à jour du compte et envoi des tickets, réalisés de manière asynchrone.</li>
+
+<li><b>Prise en charge de plusieurs plates-formes</b>&nbsp;: Intègre les ordinateurs personnels et les systèmes hérités. Par exemple, le serveur de vente des tickets peut s'exécuter sur un ordinateur UNIX. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_foreignsites">Support inter-plates-formes et connectivité avec les ordinateurs étrangers</a>.</li>
+</ul>
+
+<h2><a name="wr_publishandsubscribe">Scénario de publication et abonnement</a></h2>
+
+<p>Message Queuing peut être utilisé pour simplifier le développement de programmes de publication et abonnement standard, par exemple des services d'informations en continu et des services d'abonnement à des données financières. Bien qu'un programme serveur doive envoyer en continu des données à jour d'un type donnée au client, le serveur n'a pas besoin de renvoyer les données si le client n'est pas connecté ou pas disponible.</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration d'un scénario de publication et d'abonnement</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s09ag_msmqconcept1_5.gif">
+</span>
+
+<p>L'illustration jointe décrit un scénario de publication et d'abonnement qui indique au personnel des ventes en déplacement l'état des marchandises disponibles. Une application Message Queuing peut également être utilisée pour prendre des commandes et les deux systèmes peuvent être intégrés. Cependant, pour simplifier les détails de cet exemple, ce scénario de publication et d'abonnement ne traite que de la propagation des informations.</p>
+
+<p>Dans cette illustration, les clients en déplacement extraient les données contenues dans le champ. Les serveurs régionaux extraient les données du serveur principal et uniquement les types d'informations auxquelles le client est abonné. Chaque client extrait ensuite les informations auxquelles il est abonné. Cela réduit les coûts de communication inter-sites et mobiles.</p>
+
+<p>Dans ce scénario, les serveurs régionaux et le centre de données sont situés dans des sites différents. Les messages sont routés entre le centre de données et les sites situés le long des liens de routage, dans lesquels le serveur principal et les serveurs régionaux sont configurés en tant que portails de site.</p>
+
+<p>Les fonctionnalités suivantes de Message Queuing sont indispensables pour le succès des programmes de publication et d'abonnement.</p>
+<ul><a name="UL_758332663"></a>
+
+<li><b>Messagerie sans connexion et priorité des messages</b>&nbsp;: Message Queuing est responsable de la remise des messages. Vous n'avez pas à vous préoccuper des informations qui ont expiré (et donc qui ne sont plus utiles) ou des informations qui n'ont pas été remises à temps.</li>
+
+<li><b>Sécurité</b>&nbsp;: Permet de s'assurer que les informations sont remises au client approprié et que les services ne sont pas utilisés sans rémunération.</li>
+</ul>
+
+<h2><a name="wr_bankingatm">Scénario bancaire</a></h2>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration d'un scénario bancaire</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s10ag_msmqconcept1_5.gif">
+</span>
+
+<p>Les transactions financières ont besoin d'une programmation basée sur la sécurité et les transactions. Les transactions des distributeurs de billets nécessitent également une messagerie sans connexion. Dans l'illustration jointe, chaque distributeur dispose de sa propre base de données locale. Même si la base de données locale, régionale ou centrale est temporairement hors connexion, le distributeur peut toujours traiter les transactions.</p>
+
+<p>Dans ce scénario, les centres de données régionaux, disposant chacun de connexions directes aux différents centres de donnés locaux qui communiquent directement avec plusieurs distributeurs, sont localisés dans des sites différents. Les messages sont routés entre le centre de données du siège social et les sites situés le long des liens de routage, dans lesquels le serveur principal du siège social et les serveurs des centres de données régionaux sont configurés en tant que portails de site.</p>
+
+<p>Ce scénario bancaire utilise les fonctionnalités Message Queuing suivantes&nbsp;:</p>
+<ul><a name="UL_758333694"></a>
+
+<li><b>Messagerie sans connexion</b>&nbsp;: Pour les communications entre les distributeurs de billets et les centres régionaux.</li>
+
+<li><b>Messagerie transactionnelle</b>&nbsp;: Pour l'envoi des messages qui se produit de manière synchrone avec la mise à jour des bases de données financières. Les messages sont remis une seule fois.</li>
+
+<li><b>Sécurité</b>&nbsp;: Pour assurer l'intégrité du système. Les voleurs ne peuvent pas se faire passer pour un distributeur de billets et les transactions ne peuvent pas être surveillées par des personnes qui essaient de voler des numéros de compte et des numéros d'identification personnels.</li>
+</ul>
+
+<h2><a name="wr_stockbrokerage">Scénario boursier</a></h2>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration d'un scénario boursier</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s11ag_msmqconcept1_5.gif">
+</span>
+
+<p>Dans l'exemple suivant, les clients communiquent par téléphone avec les courtiers en bourse qui font des demandes d'opérations en leur nom. Le serveur de transactions effectue les tâches suivantes dans l'ordre indiqué&nbsp;:</p>
+<ol><a name="UL_758335052"></a>
+<li>Interroge le serveur de comptes pour vérifier que la transaction peut être effectuée.</li>
+
+<li>Vérifie la transaction avec le serveur de gestion des risques.</li>
+
+<li>Place la demande d'opération sur le serveur boursier.</li>
+</ol>
+
+<p>Le serveur boursier effectue la transaction, puis met à jour de manière asynchrone le compte du client et le serveur de gestion des risques.</p>
+
+<p>Ce scénario boursier utilise les fonctionnalités Message Queuing suivantes&nbsp;:</p>
+<ul><a name="UL_758334537"></a>
+<li><b>Sécurité</b>&nbsp;: Authentification, cryptage et audit d'accès des messages pour assurer un environnement sécurisé.</li>
+
+<li><b>Prise en charge de plusieurs plates-formes</b>&nbsp;: Intègre les ordinateurs personnels et les systèmes hérités. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_foreignsites">Support inter-plates-formes et connectivité avec les ordinateurs étrangers</a>.</li>
+
+<li><b>Transactions (uniques)</b>&nbsp;: Pour la remise des messages garantie, assurance d'opérations comptables précises.</li>
+
+<li><b>Messagerie sans connexion</b>&nbsp;: Pour la mise à jour des comptes et une évaluation des risques de façon asynchrone.</li>
+</ul>
+
+</body>
+</html>
+
+
+

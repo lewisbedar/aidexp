@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Propriétés de sécurité</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Propriétés de sécurité</h1>
+
+<p>IPSec permet d'associer les propriétés suivantes aux communications sécurisées&nbsp;: </p>
+
+<ul>
+<li>
+Anti-relecture
+</li>
+<p>
+Garantit l'unicité de chaque paquet IP. La fonction d'anti-relecture est également appelée «&nbsp;protection contre la relecture&nbsp;». Elle garantit que les données interceptées par un intrus ne peuvent pas être réutilisées ou relues pour établir une session ou obtenir des informations de façon illicite. Dès lors, un intrus ne sera pas en mesure, par exemple, d'intercepter un message pour ensuite utiliser ce dernier afin d'accéder illégalement aux ressources, éventuellement des mois plus tard. 
+</p>
+<li>
+Intégrité
+</li>
+<p>
+Protège les données contre toute modification non autorisée pendant le transit, garantissant ainsi que les données reçues sont strictement identiques à celles qui ont été envoyées. Des fonctions de hachage signent chaque paquet à l'aide d'un total de contrôle cryptographique utilisant une clé secrète partagée. Seuls l'expéditeur et le récepteur sont en possession de la clé employée pour calculer ce total de contrôle. Si le contenu du paquet a changé, la vérification du total de contrôle échoue et le paquet est rejeté.
+</p>
+<li>
+Confidentialité (cryptage)
+</li>
+<p>
+Assure que les données sont consultées par les destinataires visés uniquement. Pour cela, les données sont cryptées avant la transmission, de sorte qu'elles ne puissent pas être lues durant la transmission, même si le paquet est surveillé ou intercepté. Seuls les ordinateurs impliqués dans la communication et en possession de la clé secrète partagée sont en mesure de lire les données une fois celles-ci décryptées. Cette propriété est facultative et dépend des paramètres de la stratégie IPSec.
+</p>
+<li>
+Authentification
+</li>
+<p>
+Vérifie qu'un message n'a pu être envoyé que par un ordinateur en possession de la clé secrète partagée. Cette dernière est incluse dans le calcul associé au code d'authentification du message que l'expéditeur intègre dans le message. Le récepteur effectue le même calcul et si son résultat ne correspond pas au code d'authentification figurant dans le message, ce dernier est rejeté. Ce code d'authentification équivaut au total de contrôle cryptographique utilisé pour assurer l'intégrité du message. 
+</p>
+
+</ul>
+
+</body>
+</html>
+
+ 

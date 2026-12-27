@@ -1,0 +1,87 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Mode de tunnel</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Mode de tunnel</h1>
+
+<p>Le mode de tunnel assure la protection de la totalité d'un paquet IP en le considérant comme une charge utile AH ou ESP. En mode de tunnel, un paquet IP complet est encapsulé avec un en-tête AH ou ESP et un en-tête IP supplémentaire. Les adresses IP de l'en-tête IP extérieur représentent les points de terminaison du tunnel, alors que celles de l'en-tête IP encapsulé constituent les véritables adresses source et de destination.</p>
+
+
+<h2>Mode de tunnel AH</h2>
+
+<p>Comme le montre l'illustration suivante, le mode de tunnel AH encapsule un paquet IP avec un en-tête AH et un en-tête IP, puis signe ce nouveau paquet en vue d'en garantir l'intégrité et l'authentification.</p>
+	 
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Mode de tunnel AH</a></span>
+
+<span class="printonly"><img src="../ntart/s17ag_ipsecconcepts.gif"></span>
+
+
+
+<h2>Mode de tunnel ESP</h2>
+
+<p>Comme le montre l'illustration suivante, le mode de tunnel ESP encapsule un paquet IP avec un en-tête ESP et un en-tête IP, ainsi qu'un code de fin d'authentification ESP.</p>
+	 
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Mode de tunnel ESP</a></span>
+
+<span class="printonly"><img src="../ntart/s19ag_ipsecconcepts.gif"></span>
+
+<p>La partie signée du paquet indique l'endroit où le paquet a été signé pour en garantir l'intégrité et l'authentification. Sa partie cryptée désigne quant à elle les informations qui sont protégées dans un souci de confidentialité.</p>
+
+<p>Dans la mesure où un nouvel en-tête de tunneling est ajouté au paquet, tout ce qui suit l'en-tête ESP est signé (à l'exception du code de fin d'authentification ESP) puisqu'il est encapsulé dans le paquet en mode de tunnel. L'en-tête d'origine est inséré après l'en-tête ESP. L'ensemble du paquet est assorti d'un code de fin ESP avant le cryptage. Tout ce qui suit l'en-tête ESP est crypté, à l'exception du code de fin ESP. Cela comprend l'en-tête d'origine qui est désormais considéré comme appartenant à la partie données du paquet. </p>
+
+<p>La charge utile ESP tout entière est ensuite encapsulée dans le nouvel en-tête de tunnel, qui n'est pas crypté. Les informations de ce nouvel en-tête de tunnel sont utilisées uniquement pour router le paquet de sa source à sa destination. </p>
+
+<p>Si le paquet est transmis via un réseau public, il est routé vers l'adresse IP du serveur tunnel pour l'intranet récepteur. Dans la plupart des cas, le paquet est destiné à un ordinateur de l'intranet. Le serveur tunnel décrypte le paquet, supprime l'en-tête ESP et utilise l'en-tête IP d'origine pour router le paquet vers l'ordinateur de destination dans l'intranet.</p>
+
+<p>ESP et AH peuvent être combinés en cas de tunneling, ce qui garantit non seulement la confidentialité du paquet IP en mode de tunnel, mais aussi l'intégrité et l'authentification du paquet tout entier.</p>
+
+<h2>Utilisation de tunnels IPSec</h2>
+
+<p>Les tunnels IPSec garantissent la sécurité du trafic IP uniquement. Le tunnel est configuré pour protéger le trafic entre deux adresses&nbsp;IP ou deux sous-réseaux&nbsp;IP. Si le tunnel est utilisé entre deux ordinateurs au lieu de deux routeurs (également appelés passerelles), la même adresse IP se trouve à l'extérieur et à l'intérieur de la charge utile AH ou ESP. Dans <noloc>Windows&nbsp;XP</noloc>, IPSec ne prend pas en charge les tunnels spécifiques aux protocoles ou aux ports. La configuration s'effectue au moyen des composants logiciels enfichables Stratégies de sécurité IP et Stratégie de groupe, par la définition et l'activation de deux règles&nbsp;:</p>
+
+<ol>
+<li>
+Règle pour le trafic sortant du tunnel
+</li>
+<p>
+La règle du trafic sortant est configurée avec une liste de filtres décrivant le trafic qui doit être envoyé par le tunnel et un point de terminaison du tunnel correspondant à une adresse IP configurée sur l'homologue du tunnel IPSec (c'est-à-dire l'ordinateur ou le routeur situé à l'autre extrémité du tunnel).
+</p>
+<li>
+Règle pour le trafic entrant du tunnel
+</li>
+<p>
+La règle du trafic entrant est configurée avec une liste de filtres décrivant le trafic qui doit être reçu par le tunnel et un point de terminaison du tunnel correspondant à une adresse IP locale (c'est-à-dire l'ordinateur ou le routeur situé du côté local du tunnel).
+</p>
+</ol>
+
+<p>Des actions de filtrage, des méthodes d'authentification et d'autres paramètres doivent en outre être spécifiés pour chaque règle.</p>
+
+<p>Pour obtenir des informations conceptuelles sur les paramètres de tunnel des stratégies IPSec, consultez <a id="specLoc" href="sag_ipsectunnelui.htm">Point de terminaison du tunnel</a>. Pour plus d'informations sur la configuration d'un tunnel IPSec, consultez <a id="specLoc" href="ipsec_tunneling.htm">Pour spécifier un tunnel IPSec</a>. Pour plus d'informations sur l'emploi de tunnels dans le cadre de réseaux privés virtuels, consultez <a id="specLoc" href="sag_ipsectunnel.htm">Création d'un réseau privé virtuel avec IPSec</a>.</p>
+
+</body>
+</html>
+ 

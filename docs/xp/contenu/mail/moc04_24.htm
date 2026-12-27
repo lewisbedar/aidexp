@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Requiert le cryptage TLS</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h3><a name="mo4_securinglinesusingssl"></a>Requiert le cryptage TLS</h3>
+<p>
+Vous pouvez exiger que tous les clients utilisent le cryptage TLS, protocole de s&eacute;curit&eacute; g&eacute;n&eacute;rique semblable au protocole SSL, pour se connecter au serveur virtuel SMTP (Simple Mail Transfer Protocol) par d&eacute;faut. Cette option permet de s&eacute;curiser la connexion, mais n&rsquo;est pas destin&eacute;e &agrave; l'authentification. </p>
+<p>
+Pour utiliser le cryptage TLS pour le serveur virtuel, vous devez cr&eacute;er des paires de cl&eacute;s et configurer des certificats de cl&eacute;s. Les clients peuvent ensuite utiliser TLS pour crypter la session &agrave; l'aide du service SMTP Microsoft, et tous les messages sont alors envoy&eacute;s. Le service SMTP Microsoft peut &eacute;galement crypter les sessions des serveurs distants &agrave; l'aide de TLS.</p>
+<h3>Pour cr&eacute;er et g&eacute;rer des certificats de cl&eacute;s</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Acc&egrave;s</b>, cliquez sur <b>Certificat</b> sous <b>Communication s&eacute;curis&eacute;e</b> pour d&eacute;finir de nouveaux certificats de cl&eacute;s et g&eacute;rer les certificats de cl&eacute;s install&eacute;s pour le serveur virtuel SMTP. </li>
+</ol>
+<p>
+Les paires de cl&eacute;s sont constitu&eacute;es d'un certain nombre d'octets indiquant le niveau de s&eacute;curit&eacute; de la cl&eacute;. Vous pouvez renforcer la s&eacute;curit&eacute; en augmentant le niveau de cryptage pour le faire passer de 40&nbsp;bits (valeur par d&eacute;faut) &agrave; 128&nbsp;bits. Plus le nombre d'octets est &eacute;lev&eacute;, plus il est difficile de d&eacute;crypter l'&eacute;l&eacute;ment. <b>Les utilisateurs souhaitant un acc&egrave;s s&eacute;curis&eacute; doivent utiliser le m&ecirc;me niveau de cryptage que celui que vous avez d&eacute;fini, sinon les messages seront retourn&eacute;s avec un rapport de non-remise</b>.</p>
+
+<h3>Pour d&eacute;finir les niveaux de cryptage TLS pour le serveur</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Acc&egrave;s</b>, cliquez sur <b>Authentification</b> sous <b>Contr&ocirc;le d'acc&egrave;s</b> pour afficher la bo&icirc;te de dialogue <b>Authentification</b>.</li>
+<li>
+Cliquez sur <b>Authentification de base</b>.</li>
+<li>
+Activez la case &agrave; cocher <b>Requiert le cryptage TLS</b>.
+</li>
+</ol>
+<p>
+<b>Remarque</b>&nbsp;&nbsp;&nbsp;&nbsp;Deux options TLS suppl&eacute;mentaires sont disponibles. Pour utiliser le cryptage TLS pour les connexions sortantes, cliquez sur <b>S&eacute;curit&eacute; sortante</b> sous l'onglet <b>Remise</b>, puis sur <b>Cryptage TLS</b>. De plus, lorsqu'un serveur auquel vous vous connectez g&eacute;n&eacute;ralement n&eacute;cessite l'utilisation du cryptage TLS pour les connexions entrantes, vous pouvez cr&eacute;er un domaine distant et, pendant la proc&eacute;dure, cliquer sur <b>Cryptage TLS</b>.</p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

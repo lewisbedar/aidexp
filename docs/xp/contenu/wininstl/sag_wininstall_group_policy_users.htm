@@ -1,0 +1,280 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Gestion des options pour les utilisateurs via la stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Gestion des options pour les utilisateurs via la stratégie de groupe</h1>
+
+
+
+<p>Windows Installer peut être configuré à l'aide des composants Stratégie de groupe et Active Directory pour gérer les options d'installation de l'utilisateur.</p>
+
+
+
+<p>Le tableau suivant décrit les stratégies impliquées dans la gestion des options utilisateur Stratégie de groupe pour Windows Installer. Pour configurer ces stratégies, ouvrez Stratégie de groupe en suivant la procédure décrite dans <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Démarrer le composant logiciel enfichable Stratégie de groupe</a>. Dans l'arborescence de la console, cliquez sur le nœud <b>Windows Installer</b>.</p>
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch"><i>Nom de la stratégie applicable</i></li>
+
+
+
+			<li class="branch">Configuration de l'utilisateur</li> 
+
+
+
+			<li class="branch">Modèles d'administration</li> 
+
+	
+
+			<li class="branch">Windows Installer</li>
+
+		</ul>
+
+	</div>
+
+
+
+<table>
+
+<tr>
+
+<th>Stratégie</th>
+
+<th>Détails</th>
+
+</tr>
+
+<tr>
+
+<td nowrap=""><b>Toujours installer avec des droits élevés</b></td>
+
+<td>Indique à Windows Installer d'utiliser les autorisations système lors de l'installation de programmes sur le système.
+
+
+
+<p>Cette stratégie s'étend à toutes les applications que les droits élevés réservent généralement aux programmes attribués à l'utilisateur (proposés sur le Bureau) ou à l'ordinateur (automatiquement installés), ou disponibles dans Ajout/Suppression de programmes (Panneau de configuration). Cette stratégie permet aux utilisateurs d'installer des programmes qui requièrent l'accès à des répertoires que l'utilisateur n'a peut-être pas le droit d'ouvrir ou de modifier, notamment les répertoires situés sur des ordinateurs à accès hautement restreint.</p>
+
+
+
+<p>Si vous désactivez cette stratégie, ou si vous ne la configurez pas, le système applique les autorisations de l'utilisateur actuel lors de l'installation des programmes qui ne sont pas distribués ou proposés par un administrateur.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Cette stratégie s'affiche dans les dossiers Configuration de l'ordinateur et Configuration de l'utilisateur. Pour l'appliquer, vous devez l'activer dans les deux dossiers.
+
+    </li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>Ordre de recherche</b>
+
+<p>Entrez une ou plusieurs des options d'ordre de recherche suivantes&nbsp;:<br> [<b>n</b>][<b>m</b>][<b>u</b>]</p>
+
+
+
+</td>
+
+<td>Indique l'ordre dans lequel Windows Installer recherche les fichiers d'installation.
+
+
+
+<p>Par défaut, Windows Installer explore d'abord le réseau, les médias amovibles (lecteur de disquette, de CD-ROM ou de DVD) et enfin Internet (URL).</p>
+
+
+
+<p>Pour modifier cet ordre, activez la stratégie, puis entrez les lettres représentant chaque fichier source dans l'ordre que vous souhaitez&nbsp;:</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Option</th>
+
+<th>Type de média</th>
+
+</tr>
+
+<tr>
+
+<td><b>n</b></td>
+
+<td>Cette option ajoute le réseau dans la recherche des fichiers sources.</td>
+
+</tr>
+
+<tr>
+
+<td><b>m</b></td>
+
+<td>Cette option ajoute les médias amovibles dans la recherche des fichiers sources.</td>
+
+</tr>
+
+<tr>
+
+<td><b>u</b></td>
+
+<td>Cette option ajoute Internet dans la recherche des fichiers sources.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Pour exclure un fichier source, n'indiquez pas ou supprimez la lettre représentant le type de source correspondant.
+
+    </li>
+
+</ul>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>Désactiver l'annulation</b></td>
+
+<td>Empêche Windows Installer de générer et d'enregistrer les fichiers nécessaires pour annuler une installation qui a été interrompue ou qui a échoué.
+
+
+
+<p>Cette stratégie empêche Windows Installer d'enregistrer l'état initial du système et la séquence de modifications effectuées durant l'installation. Elle l'empêche également de conserver les fichiers qui seront supprimés ultérieurement. Windows Installer ne pourra pas alors rétablir l'état initial de l'ordinateur en cas d'échec de l'installation.</p>
+
+
+
+<p>Cette stratégie permet de réduire l'espace disque temporaire requis pour installer des applications. Elle empêche également les utilisateurs malveillants d'interrompre une installation afin de recueillir les données relatives à l'état interne de l'ordinateur ou rechercher les fichiers système sécurisés. Cependant, une installation incomplète empêchant le fonctionnement du système ou d'une application, cette stratégie ne doit être utilisée qu'en cas de nécessité absolue.</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Cette stratégie s'affiche dans les dossiers Configuration de l'ordinateur et Configuration de l'utilisateur. Pour l'appliquer, vous devez l'activer dans les deux dossiers.
+
+    </li>
+
+</ul>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Désactiver la source de média pour toutes les installations</b></td>
+
+<td>Cette stratégie empêche les utilisateurs d'installer des programmes à partir de médias amovibles.
+
+<p>Si un utilisateur tente d'installer un programme à partir d'un média amovible, comme un CD-ROM, une disquette ou un disque DVD, un message l'informe que ce support est introuvable.</p>
+
+<p>Cette stratégie s'applique même si l'installation est exécutée dans l'environnement de sécurité de l'utilisateur.</p>
+
+<p>Si vous la désactivez, ou si vous ne la configurez pas, l'utilisateur peut procéder à l'installation à partir du média amovible lorsqu'une installation est exécutée dans le contexte de sécurité de l'utilisateur. Toutefois, seuls les administrateurs système peuvent utiliser un média amovible lorsqu'une installation est exécutée avec des droits système élevés, comme c'est le cas des installations proposées sur le Bureau ou dans Ajout/Suppression de programmes.</p></td>
+
+
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+ 
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+

@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble des connexions VPN (Virtual Private Network)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="conn_vpn">Vue d'ensemble des connexions VPN (Virtual Private Network)</a>
+</h1>
+
+<p>Avec les protocoles PPTP (Point-to-Point Tunneling Protocol) ou L2TP (Layer Two Tunneling Protocol) qui sont automatiquement installés sur votre ordinateur, vous pouvez accéder en toute sécurité aux ressources d'un réseau en vous connectant à un <a class="glossaire" role="button" tabindex="0" title="Ordinateur Windows exécutant le service de routage et d&#x27;accès distant et configuré pour fournir un accès à distance.">serveur d'accès à distance</a> par l'intermédiaire d'Internet ou d'un autre réseau. L'utilisation de réseaux privés et publics en vue de créer une connexion réseau porte le nom de réseau privé virtuel (VPN, <i>Virtual Private Network</i>). Le tableau suivant décrit les avantages de l'utilisation des connexions VPN.</p>
+
+<table>
+<tr>
+<th>
+Avantage</th>
+<th>Exemple</th>
+</tr>
+<tr>
+<td>Réduction des coûts</td>
+<td>Internet est utilisé comme connexion au lieu d'un numéro vert ou d'un numéro de téléphone longue distance. Comme le fournisseur de services Internet assure la gestion du matériel de communication, notamment les modems et les cartes <a class="glossaire" role="button" tabindex="0" title="Ligne téléphonique numérique utilisée pour obtenir une bande passante plus importante. En Amérique du Nord, le RNIS est généralement disponible sous deux formes : BRI (Basic Rate Interface) est constitué de deux canaux B de 64 kilobits par seconde (kbits/s) et d&#x27;un canal D de 16 kbits/s ; PRI (Primary Rate Interface) est constitué de 23 canaux B de 64 kbits/s et d&#x27;un canal D de 64 kbits/s. Une ligne RNIS doit être installée par la compagnie du téléphone à la fois sur le site appelant et sur le site appelé.">RNIS</a> , vous ne devez plus les acheter et les gérer pour votre réseau.</td>
+</tr>
+<tr>
+<td>Sous-traitance des réseaux d'accès à distance</td>
+<td>Vous pouvez passer un appel local à la compagnie du téléphone ou au fournisseur de services Internet qui vous connecte ensuite à un serveur d'accès à distance et à votre réseau d'entreprise. C'est la compagnie du téléphone ou le fournisseur de services Internet qui gère les modems et les lignes téléphoniques requis pour l'accès à distance. Comme le fournisseur de services Internet prend en charge des configurations de matériels de communications complexes, un administrateur réseau est libre de gérer de manière centralisée les comptes des utilisateurs au niveau du serveur d'accès à distance.
+</td>
+</tr>
+<tr>
+<td>Sécurité améliorée</td>
+<td>La connexion sur Internet est cryptée et sécurisée. De nouveaux protocoles d'authentification et de cryptage sont appliqués par le serveur d'accès à distance. Les données sensibles sont masquées aux utilisateurs d'Internet, mais un réseau privé virtuel permet aux utilisateurs agréés d'y accéder en toute sécurité.</td>
+</tr>
+<tr>
+<td>Prise en charge de protocole réseau</td>
+<td>La plupart des protocoles réseau courants (notamment <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> et <a class="glossaire" role="button" tabindex="0" title="Protocole réseau d&#x27;origine NetWare qui contrôle l&#x27;adressage et le routage des paquets à l&#x27;intérieur des réseaux locaux et entre eux. IPX ne garantit pas qu&#x27;un message sera complet (qu&#x27;aucun paquet ne sera perdu).">IPX</a>) étant pris en charge, vous pouvez exécuter à distance n'importe quelle application tributaire de ces protocoles. <noloc><span class="reuse" id="IPX32">XOX</span></noloc></td>
+</tr>
+<tr>
+<td>Sécurité des adresses IP</td>
+<td>Le réseau privé virtuel étant crypté, les adresses que vous spécifiez sont protégées et Internet ne voit que l'adresse IP externe. Si les <a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresses IP</a> de votre organisation ne sont pas conformes, les répercussions sont substantielles, puisqu'aucun frais administratif n'est lié à la modification des adresses IP pour l'accès à distance par l'intermédiaire d'Internet.</td>
+</tr>
+</table>
+
+<p>Il existe deux moyens de créer une connexion VPN&nbsp;: en appelant un fournisseur de services Internet ou en se connectant directement à Internet, comme illustré dans les exemples qui suivent.</p>
+
+<p>Dans le premier exemple, la connexion VPN appelle d'abord un fournisseur de services Internet. Dès que la connexion est établie, un deuxième appel est passé au serveur d'accès à distance qui établit le tunnel PPTP ou L2TP. Après authentification, vous pouvez accéder au réseau d'entreprise, de la manière illustrée ci-dessous.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion VPN par l'intermédiaire d'un fournisseur de services Internet</a></span> <span class="printonly"><img src="../ntart/xns_k02.gif"></span>
+
+<p>
+Dans le deuxième exemple, l'utilisateur qui est déjà connecté à Internet compose le numéro du serveur d'accès à distance à l'aide d'une connexion VPN. Cet utilisateur peut être, par exemple, une personne dont l'ordinateur est connecté à un réseau local, un utilisateur de modem câble ou un abonné à un service de type ADSL pour lequel la connectivité IP est immédiatement établie après la mise sous tension de l'ordinateur de l'utilisateur. Le pilote PPTP ou L2TP crée un tunnel sur Internet et se connecte au serveur d'accès à distance compatible PPTP ou L2TP. Après authentification, l'utilisateur peut accéder au réseau d'entreprise, atteignant ainsi le même but que dans l'exemple précédent.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion VPN au moyen d'une connexion Internet existante</a></span> <span class="printonly"><img src="../ntart/xns_k03.gif"></span>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>
+La connexion directe à Internet implique l'accès IP direct sans passer par l'intermédiaire d'un fournisseur de services Internet. (Dans certains hôtels, par exemple, il est possible de se connecter à Internet au moyen d'un câble Ethernet.)
+</li>
+<li>Si vous disposez d'un client actif Proxy Winsock, vous ne pouvez pas créer de réseau privé virtuel. Un client Proxy Winsock redirige immédiatement les données vers un serveur proxy configuré, avant qu'elles puissent être traitées de la manière requise par un réseau privé virtuel. Pour créer un réseau privé virtuel, vous devez désactiver le client Proxy Winsock.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="access_pptp.htm">Protocole PPTP (Point-to-Point Tunneling Protocol)</a></li><li><a href="access_l2tp.htm">Protocole L2TP (Layer Two Tunneling Protocol)</a></li><li><a href="vpn_adv_cost.htm">Réduction des coûts d&#x27;accès aux réseaux privés virtuels</a></li><li><a href="vpn_adv_security.htm">Sécurité VPN améliorée</a></li><li><a href="vpn_adv_prot_support.htm">Prise en charge des protocoles réseau des réseaux privés virtuels</a></li><li><a href="vpn_adv_address_sec.htm">Sécurité des adresses IP</a></li><li><a href="howto_conn_vpn.htm">Établir une connexion VPN (Virtual Private Network)</a></li><li><a href="vpn_administration.htm">Administration des réseaux privés virtuels</a></li></ul></p>
+
+</body>
+</html>

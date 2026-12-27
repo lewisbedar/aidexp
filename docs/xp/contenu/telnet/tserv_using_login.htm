@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de login.cmd</title>
+
+	
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Utilisation de login.cmd</h1>
+
+
+
+<p>Le programme login.cmd s'exécute chaque fois qu'un utilisateur se connecte au serveur Telnet. Vous pouvez éditer le fichier login.cmd pour modifier le texte qui s'affiche lorsqu'un utilisateur se connecte, ou pour exécuter d'autres programmes.</p>
+
+
+
+<p>Lorsque les Services Windows pour UNIX sont installés, le programme est copié sur <nobr>%RacineSystème%</nobr>\system32\login.cmd. Il affiche ceci&nbsp;:</p>
+
+
+
+<p><code>@echo off<br> rem<br> rem&nbsp;&nbsp;Script de connexion global par défaut pour le serveur Telnet<br> rem<br> rem&nbsp;&nbsp;Dans l'installation par défaut, ce script de commande est exécuté<br> rem&nbsp;&nbsp;lorsque le shell de commande initial est invoqué. Celui-ci essaie à son<br> rem&nbsp;&nbsp;tour d'invoquer le script de connexion de<br> rem&nbsp;&nbsp;l'utilisateur.<br> rem<br> echo<br> *====================================================<br> echo<br> Bienvenue à Microsoft Telnet Server.<br> echo<br> *===============================================<br> cd /d %HOMEDRIVE%\%HOMEPATH%</code></p>
+
+
+
+<p>Dans l'exemple suivant, le fichier a été modifié pour permettre l'affichage du texte &quot;Bienvenue sur mon serveur Telnet&quot; et exécuter <b>net&nbsp;config</b> pour afficher des informations sur la configuration du serveur&nbsp;:</p>
+
+
+
+<p><code>@echo off<br> rem<br> rem&nbsp;&nbsp;Script de connexion global par défaut pour le serveur Telnet<br> rem<br> rem&nbsp;&nbsp;Dans l'installation par défaut, ce script de commande est exécuté<br> rem&nbsp;&nbsp;lorsque le shell de commande initial est invoqué. Celui-ci essaie à son<br> rem&nbsp;&nbsp;tour d'invoquer le script de connexion de<br> rem&nbsp;&nbsp;l'utilisateur.<br> rem<br> echo<br> *================================================<br> echo<br> Bienvenue sur mon serveur Telnet<br> echo<br> *================================================<br> cd /d <nobr>%HOMEDRIVE%</nobr>\<nobr>%HOMEPATH%</nobr> net config server</code></p>
+
+
+
+</body>
+
+</html>
+

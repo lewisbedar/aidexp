@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Moving a User Account or Group to a Different Role</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h3><a name="_comad_moving_a_user_account_or_group_to_a_different_role"></a>Déplacement d'un compte d'utilisateur ou d'un groupe d'utilisateurs vers un autre rôle</h3>
+
+<p>Si les privilèges d'un utilisateur changent ou si des rôles sont ajoutés à une application, vous pouvez déplacer un compte d'un rôle à un autre. Pour déplacer un compte d'utilisateur ou un groupe d'utilisateurs d'un rôle à un autre, vous devez supprimer le compte d'utilisateur ou le groupe d'utilisateurs de son rôle actuel, puis l'attribuer au nouveau rôle.</p>
+
+<p><b>Pour déplacer un compte d'utilisateur ou un groupe d'utilisateurs d'un rôle à un autre</b>
+
+<ol>
+	<li>Supprimez le compte d'utilisateur ou le groupe d'utilisateurs du rôle auquel il ne doit plus appartenir comme suit&nbsp;:
+<ol type="a">
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, recherchez l'application COM+ contenant le rôle en question. Dans l'arborescence de la console, développez l'affichage jusqu'à ce que les utilisateurs du rôle soient visibles. <br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le compte d'utilisateur ou le groupe d'utilisateurs que vous voulez supprimer, puis cliquez sur <b>Supprimer</b>.<br><br></li>
+
+	<li>Lorsque la boîte de dialogue <b>Confirmer la suppression de l'élément</b> s'affiche, cliquez sur Oui pour supprimer le compte d'utilisateur ou le groupe d'utilisateurs.</li>
+</ol>
+
+<p class="tl">Le compte d'utilisateur ou le groupe d'utilisateurs supprimé du rôle ne figure plus dans le dossier <b>Utilisateurs</b>. </p></li>
+
+	<li>Attribuez le compte d'utilisateur ou le groupe d'utilisateurs supprimé aux rôles auxquels il doit à présent appartenir comme suit&nbsp;:
+<ol type="a">
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, recherchez l'application COM+ contenant le rôle auquel vous voulez ajouter le compte d'utilisateur ou le groupe d'utilisateurs. Dans l'arborescence de la console, développez l'affichage jusqu'à ce que les rôles de l'application soient visibles. <br><br></li>
+
+	<li>Recherchez le rôle auquel vous voulez ajouter le compte d'utilisateur ou le groupe d'utilisateurs. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Si le rôle recherché ne se trouve pas dans le dossier <b>Rôles</b>, cela signifie qu'il n'a pas été ajouté à l'application. Il doit y être ajouté par le développeur avant que vous puissiez attribuer des comptes d'utilisateurs au rôle.</p></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Utilisateurs</b> du rôle, pointez sur <b>Nouveau</b>, puis cliquez sur Utilisateur. <br><br></li>
+
+	<li>Dans le volet inférieur de la fenêtre <b>Sélectionner les utilisateurs ou les groupes</b>, tapez le nom qualifié complet de l'utilisateur ou du groupe que vous voulez ajouter. Si vous ne connaissez pas son nom, cliquez sur le bouton <b>Avancé</b>, puis sur <b>Rechercher</b> afin d'afficher la liste des utilisateurs et des groupes d'utilisateurs du domaine sélectionné. Sélectionnez un utilisateur ou un groupe d'utilisateurs dans la liste <b>Nom (RDN)</b>, puis cliquez sur <b>OK</b>.<br><br></li>
+
+	<li>Lorsque vous avez terminé d'ajouter le compte d'utilisateur ou le groupe d'utilisateurs au rôle, cliquez sur <b>OK</b>. </li>
+</ol>
+
+<p class="tl">Une icône s'affiche dans le dossier <b>Utilisateurs</b> pour chacun des comptes d'utilisateurs ou groupes d'utilisateurs que vous avez attribués au rôle.</p></li>
+</ol>
+
+<p>La modification d'adhésion aux rôles du compte d'utilisateur ou du groupe d'utilisateurs est prise en compte au prochain démarrage de l'application. </p>
+<br>
+</body>
+</html>

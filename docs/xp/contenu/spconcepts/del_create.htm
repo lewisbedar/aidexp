@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+					  
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Déléguer la création d'objets Stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="procLabel">Pour déléguer la création d'objets Stratégie de groupe</p>
+<ol>
+    	<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>. </li>
+<li>Dans l'arborescence de la console, cliquez sur <b>Users</b>.</li>
+
+    	<li>Dans la colonne <b>Nom</b> du volet d'informations, double-cliquez sur <b>Propriétaires créateurs de la stratégie de groupe</b>.</li>
+		<li>Dans la boîte de dialogue des <b>Propriétés de Propriétaires créateurs de la stratégie de groupe</b>, cliquez sur l'onglet <b>Membres</b>.</li>
+    	<li>Cliquez sur <b>Ajouter</b>, puis double-cliquez sur le nom de chaque utilisateur ou groupe de sécurité auquel vous souhaitez déléguer les droits de création.</li>
+<li>Cliquez sur <b>OK</b> dans la boîte de dialogue <b>Sélectionnez Utilisateurs, Contacts ou Ordinateurs</b>, puis sur <b>OK</b> dans la boîte de dialogue <b>Propriétés de Propriétaires créateurs de la stratégie de groupe</b>.</li>
+
+    </ol>
+
+<p class="note">Remarques</p>
+	<ul>
+	<li>Pour démarrer Utilisateurs et ordinateurs Active Directory, ouvrez une <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau à distance</a> vers un contrôleur de domaine Windows&nbsp;2000 ou un serveur membre sur lequel les Outils d'administration Windows&nbsp;2000 sont installés. Vous devez ouvrir une session en tant qu'administrateur du domaine sur le serveur pour effectuer cette procédure.</li>
+	<li>Par défaut, seuls les administrateurs de domaine, les administrateurs d'entreprise, les propriétaires créateurs de stratégie de groupe et le système d'exploitation peuvent créer de nouveaux <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe</a>. Si l'administrateur de domaine souhaite accorder le droit de créer des objets Stratégie de groupe à une personne autre qu'un administrateur ou à un groupe, cette personne ou ce groupe peut être ajouté au groupe de sécurité Propriétaires créateurs de la stratégie de groupe. Lorsqu'un utilisateur, autre qu'un administrateur mais membre du groupe Propriétaires créateurs de la stratégie de groupe, crée un objet Stratégie de groupe, il devient à la fois le créateur et le propriétaire de cet objet ; il est donc en mesure de modifier l'objet Stratégie de groupe. Être membre du groupe Propriétaires créateurs de la stratégie de groupe donne à l'utilisateur un contrôle total sur les objets Stratégie de groupe qu'il a créés ou ceux qui lui ont été clairement délégués. En revanche, l'appartenance à un tel groupe ne lui confère aucun autre droit sur d'autres objets Stratégie de groupe du domaine (les utilisateurs qui ne sont pas administrateurs ne peuvent disposer de droits sur les objets qu'ils n'ont pas créés).</li>
+		<li>Lorsqu'un administrateur crée un objet Stratégie de groupe, le groupe Admins du domaine devient Propriétaire créateur de l'objet Stratégie de groupe.</li>
+		<li>Lorsque vous déléguez cette tâche à des utilisateurs qui ne sont pas administrateurs, pensez également à leur déléguer la possibilité de gérer les liens d'une unité d'organisation spécifique. Et ce pour une raison très simple : un utilisateur qui n'est pas administrateur ne peut pas, par défaut, gérer des liens et il n'est donc pas en mesure d'utiliser le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory pour créer un objet Stratégie de groupe.</li>
+	</ul> 
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="gpedit_start.htm">Méthodes disponibles pour ouvrir le composant logiciel enfichable Stratégie de groupe.</a></li><li><a href="gpedit_startfromds.htm">Ouvrir une stratégie de groupe à partir de Utilisateurs et ordinateurs Active Directory</a></li><li><a href="gpedit_startfromadsitemgr.htm">Ouvrir une stratégie de groupe à partir de Sites et services Active Directory</a></li><li><a href="gpedit_startstandalone.htm">Ouvrir une stratégie de groupe en tant que composant logiciel enfichable MMC autonome</a></li><li><a href="startgpstandaloneenv.htm">Modifier l&#x27;objet Stratégie de groupe local</a></li></ul></p>
+</body>
+</html>
+

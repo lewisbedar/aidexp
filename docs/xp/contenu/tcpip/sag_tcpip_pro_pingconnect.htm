@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tester les connexions TCP/IP à l'aide des commandes ping et net view</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_PingConnect">Pour tester les connexions TCP/IP à l'aide des commandes ping et net view</a></p>
+
+
+
+<ol>
+
+<li>
+
+Pour tester la connectivité <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> à l'aide de la commande <a id="specLoc" href="../ntcmds/ping.htm">ping</a>, utilisez les informations affichées par la commande <b>ipconfig</b> pour vous assurer que votre carte réseau ne présente pas l'état <b>Média déconnecté</b>.</li>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>, puis envoyez une requête ping à l'hôte souhaité en utilisant son <a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">Adresse IP</a>.
+
+</li>
+
+
+
+<p>Si la commande <b>ping</b> échoue et que le message <b>Délai d'attente de la demande dépassé</b> s'affiche, assurez-vous que l'adresse IP de l'hôte est correcte, que l'hôte est opérationnel et que toutes les passerelles (routeurs) situées entre votre ordinateur et l'hôte sont opérationnelles.</p>
+
+
+
+<li>
+
+Pour tester la résolution du nom de l'hôte à l'aide de la commande <b>ping</b>, exécutez cette dernière sur l'hôte en utilisant le nom de celui-ci.
+
+</li>
+
+
+
+<p>Si la commande <b>ping</b> échoue et que le message <b>Impossible de trouver le nom du système cible</b> s'affiche, assurez-vous que le nom de l'hôte est correct et qu'il peut être résolu par votre <a class="glossaire" role="button" tabindex="0" title="Service qui maintient les informations à propos d&#x27;une partie de la base de données DNS (Domain Name System) et répond aux requêtes DNS pour les résoudre. Un ordinateur exécutant ce service est également appelé serveur DNS.">serveur DNS</a>.</p>
+
+
+
+<li>
+
+Pour tester la connectivité TCP/IP à l'aide de la commande <b>net view</b>, ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a> et tapez <b>net view\\</b><i>nom_ordinateur</i>. La commande <b>net&nbsp;view</b> permet de répertorier les partages de fichiers et d'imprimantes d'un ordinateur <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> en établissant une connexion provisoire. S'il n'y a pas de partage de fichiers ou d'imprimantes sur l'ordinateur indiqué, la commande <b>net&nbsp;view</b> affiche le message <b>La liste est vide</b>.
+
+</li>
+
+
+
+<p>Si la commande <b>net&nbsp;view</b> échoue et que le message <b>L'erreur système&nbsp;53 s'est produite</b> s'affiche, assurez-vous que le nom <i>nom_ordinateur</i> est correct, que l'ordinateur <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> est opérationnel et que toutes les passerelles (routeurs) situées entre votre ordinateur et l'ordinateur <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> sont opérationnelles.</p>
+
+
+
+<p>Si la commande <b>net view</b> échoue et que le message <b>L'erreur système&nbsp;53 s'est produite. Accès refusé.</b> s'affiche, vérifiez si vous avez ouvert une session à l'aide d'un compte ayant l'autorisation d'afficher les partages sur l'ordinateur distant.</p>
+
+
+
+<p>Pour mieux résoudre ce problème de connectivité, procédez comme suite&nbsp;:</p>
+
+
+
+<ul><li>Utilisez la commande <b>ping</b> sur <i>nom_ordinateur</i>.
+
+<p>Si la commande <b>ping</b> échoue et que le message <b>Impossible de trouver le nom du système cible</b> s'affiche, le nom <i>nom_ordinateur</i> ne peut pas être traduit en adresse IP.</p></li>
+
+<li>Utilisez la commande <b>net&nbsp;view</b> et l'adresse IP de l'ordinateur <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> comme suit&nbsp;:
+
+<p> <b>net view \\</b><i>adresse_IP</i></p>
+
+
+
+<p>Si la commande <b>net&nbsp;view</b> aboutit, cela signifie que le nom <i>nom_ordinateur</i> a été traduit dans une adresse IP erronée.</p>
+
+
+
+<p>Si la commande <b>net&nbsp;view</b> échoue et que le message <b>L'erreur système 53 s'est produite</b> s'affiche, cela signifie que le service Partage de fichiers et d'imprimantes pour les réseaux Microsoft n'est pas en cours d'exécution sur l'ordinateur distant.</p></li>
+
+</ul>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Si la commande <b>ping</b> est introuvable ou qu'elle échoue, vous pouvez, à l'aide de l'Observateur d'événements, examiner le journal système afin de rechercher si des problèmes ont été signalés par le programme d'installation ou le service Protocole Internet <nobr>(TCP/IP)</nobr>.</li>
+
+<li>La commande ping utilise des messages de demande et de réponse d'écho ICMP (Internet Control Message Protocol). La transmission de ce trafic peut être entravée par des stratégies de filtrage des paquets éventuellement définies sur les routeurs, les pare-feu ou autres types de passerelles de sécurité.</li>
+
+<li>Cette procédure suppose l'utilisation exclusive du protocole <nobr>TCP/IP</nobr>. Si vous utilisez d'autres protocoles, comme le protocole de transport compatible NWLink IPX/SPX/NetBIOS, les commandes <b>net view</b> risquent de fonctionner correctement même s'il existe des problèmes de résolution de noms et d'établissement de connexions avec TCP/IP. Une tentative d'établissement d'une connexion <b>net view</b> a lieu avec tous les protocoles installés. Si la connexion <b>net view</b> avec <nobr>TCP/IP</nobr> échoue, une tentative de connexion <b>net view</b> avec le protocole de transport compatible NWLink IPX/SPX/NetBIOS est effectuée.</li>
+
+<li>La commande ipconfig est l'équivalent pour la ligne de commande de la commande winipcfg, disponible dans Windows&nbsp;Millennium Edition, Windows&nbsp;98 et Windows&nbsp;95. <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc> ne propose pas d'outil graphique équivalent à la commande winipcfg. Vous pouvez toutefois obtenir des fonctionnalités équivalentes d'affichage et de renouvellement d'une adresse IP en ouvrant les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>, en cliquant avec le bouton droit sur une connexion réseau, en cliquant sur <b>État</b> puis sur l'onglet <b>Prise en charge</b>.</li>
+
+
+
+<p>Utilisée sans paramètre, la commande ipconfig affiche l'adresse IP, le masque de sous-réseau et la passerelle par défaut de toutes les cartes.</p>
+
+
+
+<li>Pour exécuter ipconfig, vous devez ouvrir l'invite de commandes et ensuite taper <b>ipconfig</b>.</li>
+
+<li><noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="IPX32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_ping.htm">Tester une configuration TCP/IP à l&#x27;aide de la commande ping</a></li><li><a href="../howto/snap_event_viewer.htm">Utilisation de l&#x27;Observateur d&#x27;événements</a></li><li><a href="../ntcmds/ping.htm">Ping</a></li><li><a href="../ntcmds/net_use.htm">Net use</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

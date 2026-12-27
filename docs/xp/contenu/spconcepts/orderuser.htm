@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Ordre de traitement des paramètres</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_52299204"></a>Ordre de traitement des paramètres</h1>
+
+<p>Cette section décrit de manière détaillée l'ordre dans lequel les paramètres <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> des utilisateurs et des ordinateurs sont traités dans Windows&nbsp;XP. Pour obtenir des informations sur le traitement des paramètres de <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégie</a> et savoir quand ce traitement intervient dans le cadre du démarrage de l'ordinateur et de l'ouverture d'une session utilisateur, consultez les étapes&nbsp;3 et&nbsp;8 dans la section <a id="specloc" href="orderofevents.htm">Ordre des événements lors du démarrage et de l'ouverture de session</a>.</p>
+
+<p>Les paramètres Stratégie de groupe sont traités dans l'ordre suivant&nbsp;:</p>
+<ol>
+
+<li><b>Objet Stratégie de groupe local&nbsp;:</b> Chaque ordinateur Windows&nbsp;XP dispose exactement d'un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> stocké localement sur le système.</li>
+<li><b>Site&nbsp;:</b> Les objets Stratégie de groupe liés au <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">site</a> sont traités ensuite. Le traitement est synchrone et se déroule dans l'ordre spécifié par l'administrateur.</li>
+<li><b>Domaine&nbsp;:</b> Le traitement de plusieurs objets Stratégie de groupe liés au <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a> est synchrone et se déroule dans l'ordre spécifié par l'administrateur.</li>
+<li><b>Unités d'organisation&nbsp;:</b> Les objets Stratégie de groupe liés à l'<a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a> la plus élevée dans la hiérarchie <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> sont traités en premier&nbsp;; viennent ensuite les objets Stratégie de groupe liés à son unité d'organisation enfant et ainsi de suite. Les derniers éléments à être traités sont les objets Stratégie de groupe liés à l'unité d'organisation contenant l'utilisateur ou l'ordinateur. <p>Un objet Stratégie de groupe peut être lié au niveau d'une unité d'organisation dans la hiérarchie Active Directory&nbsp;; il est aussi possible d'en lier plusieurs ou de n'en lier aucun. Si plusieurs objets Stratégie de groupe sont liés à une unité d'organisation, leur traitement est synchrone et se déroule également dans l'ordre spécifié par l'administrateur.</p></li>
+</ol>
+
+<p>Cet ordre signifie que l'objet Stratégie de groupe local est traité en premier et que les objets Stratégie de groupe liés à l'unité d'organisation dont l'ordinateur ou l'utilisateur est un membre direct sont traités en dernier et remplacent de facto les objets Stratégie de groupe antérieurs.</p>
+
+<h2><a name="H2_52301568"></a>Exceptions à l'ordre établi par défaut</h2>
+
+<p>L'ordre de traitement par défaut des paramètres est soumis aux exceptions suivantes&nbsp;:</p>
+<ul><li>Si un objet Stratégie de groupe (non local) lié à un site, un domaine ou une unité d'organisation est défini à <b>Ne pas passer outre</b>, aucun de ses paramètres de stratégie ne peut être remplacé. Si plusieurs objets Stratégie de groupe sont définis à <b>Ne pas passer outre</b>, le plus élevé dans la hiérarchie Active Directory (ou dans la hiérarchie spécifiée par l'administrateur à chaque niveau fixé dans Active Directory) est prioritaire.
+<p>Notez que les paramètres <b>Ne pas passer outre</b> et <b>Désactivé</b> concernent les liaisons des objets Stratégie de groupe et non les objets eux-mêmes. Un objet Stratégie de groupe peut être lié plusieurs fois à la même unité d'organisation et les paramètres <b>Ne pas passer outre</b> et <b>Désactivé</b> peuvent être configurés indépendamment sur chacune des liaisons. Bien qu'il soit rarement utile d'établir plusieurs liaisons entre un objet Stratégie de groupe et une seule et même unité d'organisation, cette capacité illustre la souplesse de l'infrastructure Stratégie de groupe.</p>
+<p>Pour plus d'informations sur la définition des liaisons à <b>Ne pas passer outre</b> et <b>Désactivé</b>, consultez <a id="specLoc" href="nooverride.htm">Pour empêcher le remplacement d'un objet Stratégie de groupe</a> et <a id="specLoc" href="disablegpolink.htm">Pour désactiver une liaison d'objets Stratégie de groupe</a>. </p>
+</li>
+
+<li>Quel que soit le site, le domaine ou l'unité d'organisation, l'héritage Stratégie de groupe peut être identifié de manière sélective à l'aide du paramètre <b>Bloquer l'héritage de stratégies</b>. Cependant, les liaisons des objets Stratégie de groupe définies à <b>Ne pas passer outre</b> sont toujours appliquées et ne peuvent pas être bloquées.
+<p>Le paramètre <b>Bloquer l'héritage de stratégies</b> s'applique directement au site, au domaine ou à l'unité d'organisation. Il ne s'applique ni aux objets Stratégie de groupe, ni à leurs liaisons. Ainsi, <b>Bloquer l'héritage de stratégies</b> dévie tous les paramètres Stratégie de groupe susceptibles d'atteindre le site, le domaine ou l'unité d'organisation par le haut (par liaison à des parents dans la hiérarchie Active Directory), quels que soient les objets Stratégie de groupe dont ces paramètres proviennent. Cependant, <b>Bloquer l'héritage de stratégies</b> ne dévie pas les paramètres Stratégie de groupe des objets directement liés au site, au domaine ou à l'unité d'organisation sur lequel ou laquelle le paramètre <b>Bloquer l'héritage de stratégies</b> a été activé.</p>
+
+</li>
+
+<li><b>Bouclage&nbsp;:</b> Il s'agit d'un paramètre de stratégie de groupe avancé qui est utile pour les ordinateurs fonctionnant dans un environnement fermé, comme un kiosque, un laboratoire, une salle de cours ou un comptoir de réception. Pour obtenir une description du bouclage, double-cliquez sur <b>Mode de traitement par boucle de rappel de la stratégie de groupe utilisateur</b> dans le volet d'informations de <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">Microsoft Management Console (MMC)</a>, puis cliquez sur l'onglet <b>Expliquer</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Modèles d'administration</li> 
+	
+			<li class="branch">Système</li>
+
+			<li class="branch">Stratégie de groupe</li> 
+
+		</ul>
+	</div>
+
+<p>Le bouclage offre une alternative à la méthode utilisée par défaut pour obtenir la liste classée des objets Stratégie de groupe dont les paramètres Configuration utilisateur affectent un utilisateur. Par défaut, les paramètres d'un utilisateur proviennent d'une liste d'objets Stratégie de groupe qui dépend de l'emplacement de cet utilisateur dans Active Directory.  Dans la liste, les objets Stratégie de groupe sont classés selon l'ordre suivant&nbsp;: objets liés au site, objets liés au domaine, puis objets liés à l'unité d'organisation&nbsp;; leur héritage est déterminé par l'emplacement de l'utilisateur dans Active Directory et dans un ordre spécifié par l'administrateur à chaque niveau.</p>
+<p>Le bouclage peut être défini à <b>Non configuré</b>, <b>Activé</b> ou <b>Désactivé</b>, tout comme n'importe quel paramètre Stratégie de groupe. À l'état <b>Activé</b>, deux paramètres de bouclage sont possibles&nbsp;: <b>Fusionner</b> ou <b>Remplacer</b>.</p>
+
+<p><b>Bouclage avec remplacement&nbsp;:</b> Dans ce cas, la liste des objets Stratégie de groupe de l'utilisateur est entièrement remplacée par la liste des objets Stratégie de groupe de l'ordinateur, déjà disponible et obtenue lors du démarrage de l'ordinateur (à l'étape&nbsp;2 de la section <a id="specloc" href="orderofevents.htm">Ordre des événements lors du démarrage et de l'ouverture de session</a>). Les paramètres Configuration utilisateur de cette liste sont appliqués à l'utilisateur.</p>
+<p><b>Bouclage avec fusion&nbsp;:</b> Dans le cas d'un <b>Bouclage avec fusion</b>, la liste des objets Stratégie de groupe est une concaténation. La liste par défaut de l'étape 2 relative aux ordinateurs dans <a id="specloc" href="orderofevents.htm">Ordre des événements lors du démarrage et de l'ouverture de session</a> s'ajoute à la liste par défaut de l'étape&nbsp;7 relative aux utilisateurs ; l'utilisateur obtient les paramètres de configuration appliqués à l'utilisateur dans la liste concaténée. Notez que la liste des objets Stratégie de groupe relative à l'ordinateur s'applique plus tard, et a donc priorité en cas de conflit avec des paramètres de la liste de l'utilisateur.</p>
+</li>
+<li>Un ordinateur faisant partie d'un <a class="glossaire" role="button" tabindex="0" title="Regroupement simple d&#x27;ordinateurs, conçu uniquement pour aider les utilisateurs à trouver des imprimantes et des dossiers partagés à l&#x27;intérieur de ce groupe. Les groupes de travail dans Windows n&#x27;offrent pas les comptes d&#x27;utilisateurs centralisés et l&#x27;authentification proposés par les domaines.">groupe de travail</a> traite uniquement l'objet Stratégie de groupe local.</li>
+</ul>
+
+</body>
+</html>
+
+

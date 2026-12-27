@@ -1,0 +1,98 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv6</h1>
+
+
+<p>
+Cette configuration requiert trois ordinateurs (deux hôtes et un routeur) et la configuration du routeur en complément de l'installation du protocole IPv6. Elle comprend deux segments réseau distincts (également appelés liaisons ou sous-réseaux) et un routeur compatible IPv6 qui transmet les paquets IPv6 entre les hôtes des segments.
+</p>
+
+<p>
+L'illustration suivante montre la configuration de deux hôtes sur des segments réseau distincts connectés par un routeur.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Deux hôtes sur des segments réseau distincts connectés par un routeur</a></span>
+
+<span class="printonly"><img src="../ntart/s17ag_ip6.gif"></span>
+
+<p>
+Par défaut, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> configure les adresses lien-local de chaque interface correspondant aux cartes réseau Ethernet installées. Les adresses lien-local possèdent le préfixe FE80::/64. Les 64&nbsp;derniers bits de l'adresse IPv6 correspondent à l'identificateur d'interface, tel que dérivé de l'adresse MAC 48 bits de la carte réseau. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr7.htm">Identificateurs d'interface IPv6</a>. Grâce aux adresses lien-local, l'hôte A et l'hôte B peuvent communiquer avec l'ordinateur routeur, mais pas l'un avec l'autre.</p>
+
+<p>Dans cette configuration, des préfixes supplémentaires site-local sont annoncés par le routeur. Les préfixes site-local permettent aux hôtes A et B de configurer automatiquement les adresses site-local dérivées de l'adresse MAC 48&nbsp;bits de la carte réseau. Une fois que les hôtes A et B possèdent des adresses site-local, ils peuvent communiquer entre eux.</p>
+
+<p>Sur l'ordinateur routeur, tapez la commande <b>ipv6 if</b> pour obtenir les numéros d'index d'interface des deux cartes Ethernet. Le sous-réseau 1 représente le segment réseau auquel est relié l'hôte A. Le sous-réseau 2 représente le segment réseau auquel est relié l'hôte B.</p>
+
+<p>Après avoir obtenu les numéros d'index d'interface, tapez les commandes suivantes sur l'ordinateur routeur&nbsp;:</p>
+
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau1</i> <b>forwards advertises</b></p>
+<p><b>ipv6 ifc</b> <i>IndexInterfaceSous-réseau2</i> <b>forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:1::/64</b> <i>IndexInterfaceSous-réseau1</i> <b>publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64</b> <i>IndexInterfaceSous-réseau2</i> <b>publish</b></p>
+
+<p>où&nbsp;:</p>
+
+<ul>
+<li>
+<i>IndexInterfaceSous-réseau1</i> représente l'index d'interface de la carte de l'ordinateur routeur reliée au sous-réseau&nbsp;1&nbsp;;
+</li>
+<li>
+<i>IndexInterfaceSous-réseau2</i> représente l'index d'interface de la carte de l'ordinateur routeur reliée au sous-réseau&nbsp;2. 
+</li>
+</ul>
+
+<p>Par exemple, si les index d'interface de sous-réseau&nbsp;1 et de sous-réseau&nbsp;2 de l'ordinateur routeur sont respectivement 4 et 3, les commandes sont&nbsp;:</p>
+
+<p><b>ipv6 ifc 4 forwards advertises</b></p>
+<p><b>ipv6 ifc 3 forwards advertises</b></p>
+<p><b>ipv6 rtu FEC0:0:0:1::/64 4 publish</b></p>
+<p><b>ipv6 rtu FEC0:0:0:2::/64 3 publish</b></p>
+
+<p>Vous devez patienter pendant environ 30&nbsp;secondes, le temps que l'ordinateur routeur annonce de nouveaux préfixes site-local sur les sous-réseaux 1 et 2 et que les hôtes A et B configurent automatiquement des adresses site-local à partir de ces préfixes.</p>
+
+<p>Sur l'hôte A, tapez la commande <b>ipv6 if</b> pour savoir si une nouvelle adresse IPv6 basée sur le préfixe site-local FEC0:0:0:1::/64 existe pour la carte Ethernet. Sur l'hôte B, tapez la commande <b>ipv6 if</b> pour savoir si une nouvelle adresse IPv6 basée sur le préfixe site-local FEC0:0:0:2::/64 existe pour la carte Ethernet.</p>
+
+<p>Sur l'hôte A, adressez une commande ping à l'hôte B à partir de l'adresse site-local de l'hôte B au moyen de la syntaxe <b>ping6</b>. Par exemple, si l'adresse site-local de l'hôte B est FEC0::2:260:97FF:FE02:6EA5, la commande est <b>ping6 FEC0::2:260:97FF:FE02:6EA5</b>.</p>
+
+<p>Pour plus d'informations sur les configurations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf_node.htm">Configurations IPv6</a>.</p>
+
+<p>Pour plus d'informations sur l'utilisation du protocole IPv6 dans un atelier de test, consultez <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+ 

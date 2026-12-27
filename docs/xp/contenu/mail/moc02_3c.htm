@@ -1,0 +1,60 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Remise des messages distants</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+
+<h3>Remise des messages distants</h3>
+<p>
+Le tableau suivant d&eacute;crit les processus utilis&eacute;s par le service SMTP Microsoft pour la remise des messages distants. Il indique &eacute;galement les onglets permettant d'en configurer les options. </p>
+<p><table>
+<tr>
+<th valign="bottom">Processus</th>
+<th valign="bottom">
+Description</th>
+</tr>
+<tr>
+<td>
+Tri et mise en file d'attente des messages en vue de leur remise</td>
+<td>
+Les messages restent dans le r&eacute;pertoire de file d'attente. Les destinataires de chaque message sont tri&eacute;s par nom de domaine afin que le service SMTP Microsoft puisse les regrouper et les envoyer en blocs. La remise de plusieurs messages au cours d'une session garantit d&egrave;s lors l&rsquo;optimisation des connexions.</td>
+</tr>
+<tr>
+<td>
+Confirmation de l&rsquo;&eacute;tat du serveur de destination (Est-il pr&ecirc;t &agrave; recevoir les messages ?)</td>
+<td>
+Le service SMTP Microsoft se connecte au serveur de messagerie de destination. Si ce dernier n'est pas disponible, le message demeure en file d'attente, puis est renvoy&eacute; selon des intervalles d&eacute;finis, avec toutefois un nombre maximal d'essais. Ces param&egrave;tres de nouvelles tentatives peuvent &ecirc;tre d&eacute;finis &agrave; l&rsquo;aide de l'onglet <b>Remise</b>.</td>
+</tr>
+<tr>
+<td>
+Envoi du message</td>
+<td>
+Une fois les destinataires v&eacute;rifi&eacute;s, le message est envoy&eacute;. C&rsquo;est lorsque le serveur de destination accuse r&eacute;ception du message que le processus de remise par le service SMTP Microsoft s'ach&egrave;ve. Les options de remise sont d&eacute;crites ci-apr&egrave;s&nbsp;:
+<p>
+Si vous avez activ&eacute; la s&eacute;curit&eacute; TLS (Transport Layer Security) pour la remise &agrave; distance, le service SMTP Microsoft crypte tous les messages sortants. Vous pouvez &eacute;galement activer ou d&eacute;sactiver cette fonction pour un domaine distant sp&eacute;cifique. Le cryptage TLS peut &ecirc;tre d&eacute;fini au moyen de la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>, &agrave; laquelle vous pouvez acc&eacute;der en cliquant sur <b>S&eacute;curit&eacute; sortante</b>, sous l'onglet <b>Remise</b>.</p>
+<p>
+Vous pouvez envoyer tous les messages destin&eacute;s &agrave; des domaines distants &agrave; un h&ocirc;te actif, qui les enverra ensuite &agrave; leurs destinataires. Cet h&ocirc;te actif peut &ecirc;tre d&eacute;fini dans la bo&icirc;te de dialogue <b>Options de remise avanc&eacute;es</b>, &agrave; laquelle vous pouvez acc&eacute;der en cliquant sur <b>Options avanc&eacute;es</b>, sous l'onglet <b>Remise</b>.</p>
+</td>
+</tr>
+</table> </p>
+<p>
+Pour des informations d&eacute;taill&eacute;es sur la configuration du service SMTP Microsoft &agrave; l'aide des onglets correspondants, voir <a href="moc04_1.htm">Vue d&rsquo;ensemble du service SMTP Microsoft</a>.</p>
+
+
+</body>
+</html>
+
+ 

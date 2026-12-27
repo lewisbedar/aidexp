@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Autres fonctions de la boîte de dialogue Éditeur d'objets</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h4>Autres fonctions de la boîte de dialogue Éditeur d'objets</h4>
+
+
+
+<p>Les boutons suivants apparaissent également sur la boîte de dialogue Éditeur d'objets&nbsp;:</p>
+
+
+
+<ul>
+
+	<li>Cliquez sur <b>Fermer</b> pour fermer la boîte de dialogue Éditeur d'objets.</li>
+
+
+
+	<li>Cliquez sur <b>Enregistrer l'objet</b> pour enregistrer les modifications apportées à la classe ou à l'instance en cours.</li>
+
+
+
+	<li>Cliquez sur <b>Afficher les fichiers MOF</b> pour ouvrir la boîte de dialogue <b>MOF</b>, qui contient le code MOF (Managed Object Format) à partir duquel vous pouvez construire l'objet en cours. Notez que le code MOF affiché dans cette boîte de dialogue peut différer du code MOF ayant servi à la création de la classe ou de l'instance. Le fichier MOF initial peut contenir des commentaires et un formatage différents de ceux présentés dans ce texte. Pour plus d'informations, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=154" title="http://www.microsoft.com/" target="_blank" rel="noopener">Langage MOF (Managed Object Format)</a><span class="printOnly">(http://www.microsoft.com/)</span></li>
+
+
+
+	<li>Cliquez sur <b>Superclasse</b> pour exécuter une requête de schéma qui affiche la classe dont est dérivée la classe ou l'instance en cours.</li>
+
+
+
+	<li>Cliquez sur <b>Dérivées</b> pour exécuter une requête de schéma qui affiche les classes filles de la classe ou de l'instance en cours.</li>
+
+
+
+	<li>Cliquez sur <b>Instances</b> pour afficher les instances de la classe en cours.</li>
+
+
+
+	<li>Utilisez les boutons d'option <b>Type de mise à jour</b> pour contrôler la mise à jour des classes. Les tableaux ci-après décrivent deux groupes de boutons d'option qui contrôlent le processus de mise à jour.</li>
+
+</ul>
+
+
+
+<table width="100%">
+
+
+
+<tr>
+
+<th>Type de mise à jour</th>
+
+<th>Signification</th>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Créer seulement</b> </td>
+
+<td>Utilisé uniquement pour la création. L'opération d'enregistrement échoue si la classe ou l'instance existe déjà.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Mettre à jour seulement</b></td>
+
+<td>Impose la mise à jour de l'appel. L'opération d'enregistrement ne réussit que si la classe ou l'instance existe.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>L'un ou l'autre</b></td>
+
+<td>La classe ou l'instance est créée si elle n'existe pas, ou écrasée si elle existe.</td>
+
+</tr>
+
+</table><br>
+
+
+
+<table>
+
+
+
+<tr>
+
+<th>Type de mise à jour</th>
+
+<th>Signification</th>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Compatible</b></td>
+
+<td>Autorise la mise à jour d'une classe en l'absence de classes dérivées ou d'instances correspondantes. Autorise également les mises à jour systématiques si les modifications ne portent que sur des qualificateurs peu importants, tel que le qualificateur de la description. Cette valeur est la valeur par défaut de ce bouton d'option et assure la compatibilité avec les versions précédentes de l'infrastructure WMI. Si la classe possède des instances, la mise à jour échoue.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Sûr</b></td>
+
+<td>Autorise la mise à jour des classes même en présence de classes filles, sous réserve que la modification ne génère aucun conflit avec les classes filles. L'ajout à la classe de base d'une nouvelle propriété mentionnée nulle part dans les classes filles illustre ce type de mise à jour. Si la classe possède des instances, la mise à jour échoue.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>Forcé </b></td>
+
+<td>Impose la mise à jour des classes en cas de conflit avec les classes filles. Par exemple, cette valeur impose une mise à jour si un qualificateur de classe a été défini dans une classe fille et que la classe de base essaie d'ajouter le même qualificateur, en conflit avec le qualificateur existant. En mode forcé, ce conflit est résolu par suppression du qualificateur dans la classe fille. Si la classe possède des instances, la mise à jour échoue.</td>
+
+</tr>
+
+</table><br>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wbemtest_70l4.htm">Boîte de dialogue Éditeur d&#x27;objets</a></li><li><a href="wbemtest_1nso.htm">Boîte de dialogue MOF</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

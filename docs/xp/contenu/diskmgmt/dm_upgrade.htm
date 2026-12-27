@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Convertir un disque de base en disque dynamique</title>
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_upgrade">Pour convertir un disque de base en disque dynamique</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur le disque de base à convertir, cliquez sur <b>Convertir en disque dynamique</b>, puis suivez les instructions à l'écran.</li>
+
+
+
+<p>Si cet élément de menu ne s'affiche pas, vous avez peut-être cliqué avec le bouton droit sur un volume au lieu d'un disque, le disque a peut-être déjà été converti en disque dynamique ou vous utilisez un ordinateur portable. (<noloc><span class="reuse" id="dynamicvol">XOX</span></noloc>) De plus, vous ne pouvez pas convertir en disques dynamiques les disques de cluster connectés à des bus SCSI ou Fibre Channel partagés. Le service Cluster prend uniquement en charge les disques de base.)</p>
+
+
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Pour plus d'informations sur la conversion de disques de base en disques dynamiques, consultez <b>Rubriques connexes</b>.</li>
+
+<li>Après avoir converti un disque de base en disque dynamique, vous ne pouvez pas remodifier les volumes dynamiques en partitions. Vous devez plutôt supprimer tous les volumes dynamiques sur le disque puis utiliser la commande <b>Convertir en disque de base</b>. Pour conserver vos données, vous devez les sauvegarder ou les déplacer sur un autre volume. Pour plus d'informations sur la commande <b>Convertir en disque de base</b>, cliquez <b>Rubriques connexes</b>.</li>
+
+<li>Avant de convertir des disques, fermez tous les programmes s'exécutant à partir de ces disques.</li>
+
+<li>Pour que la conversion réussisse, les disques MBR (Master Boot Record) à convertir doivent contenir au moins 1 Mo d'espace pour la base de données de disques dynamiques. Windows&nbsp;2000 et <noloc><span class="reuse" id="pro">XOX</span></noloc> réservent automatiquement cet espace lors de la création de partitions ou de volumes sur un disque&nbsp;; toutefois, les disques contenant des partitions ou des volumes créés par d'autres systèmes d'exploitation ne disposent peut-être pas de cet espace. (Cet espace peut exister sans être visible dans Gestion des disques.)</li>
+
+<li>Une fois converti, un disque dynamique ne contient pas de volumes de base (partitions principales ou lecteurs logiques), et n'est pas accessible par les systèmes d'exploitation <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, Windows&nbsp;NT ou <noloc><span class="reuse" id="personal">XOX</span></noloc>. Les disques dynamiques se sont accessibles qu'à Windows&nbsp;2000 ou <noloc><span class="reuse" id="pro">XOX</span></noloc>.</li>
+
+<li>Lorsque vous convertissez un disque de base en disque dynamique, toutes les partitions existantes ou les lecteurs logiques contenus dans le disque de base deviennent des volumes simples sur le disque dynamique.</li>
+
+<li>Ne convertissez pas en disques dynamiques les disques qui contiennent plusieurs installations de <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Lorsqu'un disque est converti en dynamique, les entrées de partition de toutes les partitions du disque sont supprimées, à l'exception de celles des volumes système et d'amorçage du système d'exploitation en cours d'exécution. La conversion d'un disque en dynamique n'entraîne pas la vérification de la présence d'autres installations de Windows, et supprime les entrées de partition de tous les autres volumes d'amorçage sur le disque. De plus, les entrées de registre relatives aux volumes dans la deuxième installation deviennent obsolètes, ce qui vous empêche de démarrer ce système d'exploitation.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque que vous voulez convertir en disque dynamique.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select disk</b> <i>n</i></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>convert dynamic</b></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select disk</b></nobr></td>
+
+<td>Sélectionne le disque spécifié, où <i>n</i> indique le numéro du disque, et lui transfère le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>convert dynamic</b></nobr></td>
+
+<td>Convertit un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> en <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disque dynamique</a>.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour plus d'informations sur la conversion de disques de base en disques dynamiques, consultez <b>Rubriques connexes</b>.</li>
+
+<li>Après avoir converti un disque de base en disque dynamique, vous ne pouvez pas remodifier les volumes dynamiques en partitions. Vous devez plutôt supprimer tous les volumes dynamiques sur le disque puis utiliser la commande <b>convert basic de DiskPart</b>. Pour conserver vos données, vous devez les sauvegarder ou les déplacer sur un autre volume. Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+<li>Avant de convertir des disques, fermez tous les programmes s'exécutant à partir de ces disques.</li>
+
+<li>Pour que la conversion réussisse, les disques MBR (Master Boot Record) à convertir doivent contenir au moins 1 Mo d'espace pour la base de données de disques dynamiques. Windows&nbsp;2000 et <noloc><span class="reuse" id="pro">XOX</span></noloc> réservent automatiquement cet espace lors de la création de partitions ou de volumes sur un disque&nbsp;; toutefois, les disques contenant des partitions ou des volumes créés par d'autres systèmes d'exploitation ne disposent peut-être pas de cet espace. (Cet espace peut exister sans être visible dans Gestion des disques.)</li>
+
+<li>Une fois converti, un disque dynamique ne contient pas de partitions ou de lecteurs logiques, et n'est pas accessible par les systèmes d'exploitation <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, Windows&nbsp;NT ou <noloc><span class="reuse" id="personal">XOX</span></noloc>. Les disques dynamiques se sont accessibles qu'à Windows&nbsp;2000 ou <noloc><span class="reuse" id="pro">XOX</span></noloc>.</li>
+
+<li>Lorsque vous convertissez un disque de base en disque dynamique, toutes les partitions existantes ou les lecteurs logiques contenus dans le disque de base deviennent des volumes simples sur le disque dynamique.</li>
+
+<li>Ne convertissez pas en disques dynamiques les disques qui contiennent plusieurs installations de <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Lorsqu'un disque est converti en dynamique, les entrées de partition de toutes les partitions du disque sont supprimées, à l'exception de celles des volumes système et d'amorçage du système d'exploitation en cours d'exécution. La conversion d'un disque en dynamique n'entraîne pas la vérification de la présence d'autres installations de Windows, et supprime les entrées de partition de tous les autres volumes d'amorçage sur le disque. De plus, les entrées de registre relatives aux volumes dans la deuxième installation deviennent obsolètes, ce qui vous empêche de démarrer ce système d'exploitation.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_diskconcepts_10.htm">Conversion d&#x27;un disque de base en disque dynamique</a></li><li><a href="dm_revert_disk.htm">Remodifier un disque dynamique en disque de base</a></li><li><a href="sag_diskconcepts_11.htm">Prendre en charge les médias amovibles</a></li><li><a href="sag_diskconcepts_04a.htm">Types de stockage et styles de partition</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="dm_dynamic_overview.htm">Disques et volumes dynamiques</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

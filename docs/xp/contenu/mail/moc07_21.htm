@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Fichier journal ODBC</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo7_odbclogging"></a>Fichier journal ODBC</h3>
+<ul>
+<li>
+Vous devez installer une base de donn&eacute;es conforme au standard ODBC (Open database connectivity) avant d'utiliser ce format de fichier.</li>
+<li>
+Les donn&eacute;es sont enregistr&eacute;es dans une base de donn&eacute;es.</li>
+<li>
+Plusieurs enregistrements sont cr&eacute;&eacute;s pour une transmission unique.</li>
+</ul>
+<p>
+</p>
+<p>
+Le tableau suivant d&eacute;crit les champs et les types de donn&eacute;es d'un fichier journal de transactions ODBC.</p>
+<p><table>
+<tr>
+<th valign="bottom">Nom de champ</th>
+<th valign="bottom">Type de donn&eacute;es</th>
+<th valign="bottom">Description</th>
+</tr>
+<tr>
+<td>
+ClientHost</td>
+<td>
+varchar(255)</td>
+<td>
+Adresse IP du client</td>
+</tr>
+<tr>
+<td>
+Username</td>
+<td>
+varchar(255)</td>
+<td>
+Nom de domaine du client</td>
+</tr>
+<tr>
+<td>
+LogTime</td>
+<td>
+datetime</td>
+<td>
+Date et heure de connexion</td>
+</tr>
+<tr>
+<td>
+Service</td>
+<td>
+varchar(255)</td>
+<td>
+Service IIS (Internet Information Services)</td>
+</tr>
+<tr>
+<td>
+Machine</td>
+<td>
+varchar(255)</td>
+<td>
+Nom de l'ordinateur</td>
+</tr>
+<tr>
+<td>
+ServerIP</td>
+<td>
+varchar(50)</td>
+<td>
+Adresse IP du serveur</td>
+</tr>
+<tr>
+<td>
+ProcessingTime</td>
+<td>
+integer</td>
+<td>
+Temps de traitement en millisecondes</td>
+</tr>
+<tr>
+<td>
+BytesRecvd</td>
+<td>
+integer</td>
+<td>
+Octets re&ccedil;us par le serveur</td>
+</tr>
+<tr>
+<td>
+BytesSent</td>
+<td>
+integer</td>
+<td>
+Octets envoy&eacute;s par le serveur</td>
+</tr>
+<tr>
+<td>
+ServiceStatus</td>
+<td>
+integer</td>
+<td>
+Code r&eacute;ponse du protocole SMTP (Simple Mail Transfer Protocol)</td>
+</tr>
+<tr>
+<td>
+Win32Status</td>
+<td>
+integer</td>
+<td>
+Code d'&eacute;tat ou d'erreur de Windows 2000 Server (le code dont la valeur est &eacute;gale &agrave; 0 signale que l'op&eacute;ration a abouti)</td>
+</tr>
+<tr>
+<td>
+Operation</td>
+<td>
+varchar(255)</td>
+<td>
+Commande du protocole SMTP</td>
+</tr>
+<tr>
+<td>
+Target</td>
+<td>
+varchar(255)</td>
+<td>
+Destinataire</td>
+</tr>
+<tr>
+<td>
+Parameters</td>
+<td>
+varchar(255)</td>
+<td>
+</td>
+</tr>
+</table></p>
+</body>
+</html>
+
+ 

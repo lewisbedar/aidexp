@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring Application Recycling</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_configuring_process_recycling"></a>Configuration du recyclage d'application</h1>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour configurer le recyclage d'application COM+. Pour plus d'informations sur les concepts de base concernant le recyclage d'application, consultez <a href="adprocessrecycling_9oxf.htm">Concepts d'administration du recyclage d'application</a>.</p>
+
+<p><b>Pour configurer le recyclage d'application pour une application COM+</b></p>
+
+<p class="indent"><b><b>Remarque&nbsp;&nbsp;&nbsp;</b></b>Vous ne pouvez pas recycler une application COM+ qui a été configurée pour une exécution en tant que service Windows.
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'application COM+ à recycler, puis cliquez sur <b>Propriétés</b>. <br><br></li>
+
+	<li>Sous l'onglet <b>Mise en pool et recyclage</b>, entrez des valeurs pour <b>Limite de durée de vie (min)</b>, <b>Limite de la mémoire (Ko)</b>, <b>Délai d'expiration (min)</b>, <b>Limite de l'appel</b> et <b>Limite de l'activation</b>, selon les critères que vous voulez utiliser.
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Lorsque la valeur&nbsp;0 (valeur par défaut) est affectée à <b>Limite de durée de vie</b>, <b>Limite de la mémoire</b>, <b>Limite de l'appel</b> ou à <b>Limite de l'activation</b>, le recyclage d'application est désactivé pour le critère correspondant. Lorsque ces quatre critères ont la valeur&nbsp;0, le recyclage d'application est désactivé pour l'application sélectionnée.</p>
+<ul type="disc">
+	<li><b>Limite de durée de vie</b> indique le nombre maximal de minutes pendant lesquelles un processus peut s'exécuter avant son recyclage. La plage valide est comprise entre&nbsp;0 et 30&nbsp;240 minutes (21&nbsp;jours). Le nombre de minutes par défaut est&nbsp;0.<br><br></li>
+
+	<li><b>Limite de la mémoire</b> indique la quantité maximale d'utilisation de la mémoire de processus (en kilo-octets) avant le recyclage du processus. Si l'utilisation de la mémoire du processus dépasse le nombre spécifié pendant plus d'une minute, le processus est recyclé. La plage valide est comprise entre 0 et 1&nbsp;048&nbsp;576&nbsp;Ko&nbsp;; la quantité par défaut de l'utilisation de la mémoire est de 0&nbsp;Ko.<br><br></li>
+
+	<li><b>Délai d'expiration</b> indique le nombre de minutes pendant lesquelles attendre la libération de toutes les références externes à des objets du processus, avant l'arrêt forcé. La plage valide est comprise entre&nbsp;1 et 1&nbsp;440 minutes (24&nbsp;heures)&nbsp;; le délai d'expiration par défaut est de 15&nbsp;minutes. Cette valeur est uniquement utilisée lorsqu'il a déjà été déterminé qu'un processus sera recyclé en fonction des autres critères.<br><br></li>
+
+	<li><b>Limite de l'appel</b> indique le nombre maximal d'appels que peuvent accepter les objets d'application avant le recyclage du processus. La plage valide est comprise entre 0 et 1&nbsp;048&nbsp;576 appels&nbsp;; le nombre d'appels par défaut est&nbsp;0.<br><br></li>
+
+	<li><b>Limite de l'activation</b> indique le nombre maximal d'activations d'objets d'application à accepter avant le recyclage du processus. La plage valide est comprise entre&nbsp;0 et 1&nbsp;048&nbsp;576 activations&nbsp;; le nombre d'activations par défaut est&nbsp;0.</li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

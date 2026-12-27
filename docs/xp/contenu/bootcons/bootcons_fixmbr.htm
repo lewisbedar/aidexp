@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fixmbr</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<a name="bootcons_fixmbr"></a>
+
+<h1>Fixmbr</h1>
+
+<p>
+
+Répare le <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">enregistrement de démarrage principal</a> du disque de démarrage. La commande <b>fixmbr</b> n'est disponible que si vous utilisez la <a class="glossaire" role="button" tabindex="0" title="Interface de ligne de commande qui propose un jeu restreint de commandes d&#x27;administration utiles pour réparer un ordinateur.">console de récupération</a>.</p>
+
+<p>
+
+<b>fixmbr</b> [<i>nom_de_périphérique</i>]</p>
+
+<p>
+
+<b>Paramètre</b></p>
+
+<p>
+
+<i>nom_de_périphérique</i></p>
+
+<p>
+
+Périphérique (lecteur) sur lequel vous souhaitez écrire un nouveau secteur de démarrage principal. Ce nom peut être obtenu à partir de la sortie de la commande <b>map</b>. Exemple de nom de périphérique correct&nbsp;:</p>
+
+<p><b> \Device\HardDisk0.</b></p>
+
+<p><b>Exemple</b></p>
+
+<p>L'exemple suivant écrit un nouveau secteur de démarrage principal sur le périphérique spécifié&nbsp;:</p>
+
+<p><b>fixmbr \Device\HardDisk0</b></p>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+Si vous ne spécifiez pas un <i>nom_de_périphérique</i>, un nouveau secteur de démarrage principal sera écrit sur le périphérique d'amorçage, c'est-à-dire le lecteur sur lequel votre système primaire est chargé.</li>
+
+<li>Si une signature de table de partition non standard ou non valide est détectée, vous serez invité à confirmer votre volonté de poursuivre. Si vous n'avez aucune difficulté pour accéder à vos lecteurs, il est recommandé de ne pas continuer. L'écriture d'un nouveau secteur de démarrage principal sur votre partition système peut endommager vos tables de partition et rendre vos partitions inaccessibles.</li>
+
+</ul> 
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="recovery_console_overview.htm">Vue d&#x27;ensemble de la console de récupération</a></li><li><a href="bootcons_map.htm">Map</a></li><li><a href="bootcons_fixboot.htm">Fixboot</a></li><li><a href="bootcons_diskpart.htm">Diskpart</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

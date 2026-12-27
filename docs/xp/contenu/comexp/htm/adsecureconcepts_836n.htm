@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Authentication in COM+</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_authentication_in_com_"></a>Authentification dans COM+</h2>
+
+<p>L'authentification correspond au processus permettant de déterminer que les appelants sont réellement ceux qu'ils prétendent être, en vérifiant l'authenticité d'une identité déclarée. En règle générale, cette opération peut être effectuée par le serveur et le client, chacun authentifiant l'autre. Mais il s'avère particulièrement important pour une application serveur qui autorise des clients, comme avec la sécurité basée sur les rôles, d'effectuer également l'authentification. L'authentification des clients est une condition préalable à une stratégie d'autorisation pertinente, car si vous n'êtes pas sûr que l'identité du client que vous vérifiez est authentique, votre application repose fondamentalement sur le système d'honneur.</p>
+
+<p>Pour les applications COM+, vous pouvez activer et configurer administrativement l'authentification, après quoi elle fonctionne de manière transparente. Vous spécifiez administrativement un niveau d'authentification à l'aide de l'outil d'administration Services de composants ou des fonctions du Kit de développement d'administration.</p>
+
+<p>Pour une application serveur COM+, vous pouvez effectuer votre choix parmi plusieurs niveaux d'authentification qui fournissent divers degrés de sécurité, depuis aucune authentification jusqu'au cryptage de chaque paquet et de tous les paramètres d'appel de méthode. Une sécurité plus élevée est associée à certains coûts de performance, cependant, vous devez en tenir compte lors de la configuration de votre application. COM+ évalue le niveau d'authentification spécifié par le client et le serveur, puis utilise celui qui présente la plus grande sécurité. Cela vous permet de contrôler seul administrativement le niveau d'authentification minimal du côté serveur.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Vous ne devez jamais spécifier un niveau d'authentification par programme à l'aide de <b>CoInitializeSecurity</b> dans une application COM+. COM+ appelle <b>CoInitializeSecurity</b> à votre place et cet appel ne peut être effectué qu'une fois par processus.</p>
+
+<p>Pour une application bibliothèque COM+, l'authentification est en grande partie contrôlée par le processus hôte. Cependant, vous pouvez configurer l'application bibliothèque afin qu'elle ne participe pas à l'authentification. Les appels au sein de l'application peuvent en fait être authentifiés ou non, et dans ce dernier cas, l'authentification des clients réussit toujours. Pour plus d'informations à ce sujet, consultez <a href="adsecureconcepts_0flf.htm">Sécurité de l'application bibliothèque</a>.</p>
+
+<p>Pour obtenir une description des niveaux d'authentification, consultez <a href="adcom_5wdo.htm">Niveau d'authentification</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur le paramétrage de l'authentification des applications serveur et bibliothèque COM+, consultez <a href="adsecuretasks_4fxb.htm">Paramétrage de l'authentification dans COM+</a>.</p>
+<br>
+</body>
+</html>

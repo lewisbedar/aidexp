@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Création et modification des formats</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="Aliases_CreatingEditingOutput">Création et modification des formats</a></h1>
+
+
+
+<p>Les formats sont fournis par la ligne de commande WMI ou sont des fichiers XSL. Les fichiers XSL des formats figurent dans le répertoire WBEM. Les formats sont utilisés avec <b>GET</b>, <b>LIST</b> ou <b>ASSOC</b>. Pour désigner des formats particuliers, vous pouvez utiliser la syntaxe <b>GET /FORMAT:</b>, <b>LIST /FORMAT:</b>, <b>GET /ALL</b>, <b>GET /VALUE</b> ou <b>ASSOC /FORMAT:</b>. </p>
+
+
+
+<p>Si vous créez des formats personnalisés, vous devez également les définir dans la propriété Formats de la classe MSFT_CliAlias. Chaque format doit porter un nom unique au sein de l'alias.</p>
+
+
+
+<p>La ligne de commande WMI offre les formats de sortie suivants&nbsp;:</p>
+
+
+
+<ul>
+
+    <li>
+
+    wmiclimofformat.xsl&nbsp;: convertit les données XML au format MOF. Si des alias ou d'autres objets WMI sont définis dans le format XML, ce fichier XSL permet de les convertir en données MOF en vue de leur compilation au format MOFCOMP. - format /FORMAT:MOF.
+
+    </li>
+
+    <li>
+
+    wmiclitableformat.xsl&mdash;/ALL ou /FORMAT:TABLE.
+
+    </li>
+
+    <li>
+
+    wmiclitableformatnosys.xsl&nbsp;: identique à wmiclitableformat.xsl, mais n'est pas en mesure d'afficher les propriétés système WMI (propriétés du chemin WMI des instances, etc.).
+
+    </li>
+
+    <li>
+
+    wmiclivalueformat.xsl&mdash;format /VALUE (une ligne par valeur).
+
+    </li>
+
+</ul>
+
+
+
+WMI comporte d'autres fichiers XSL utilisables avec la ligne de commande WMI&nbsp;:
+
+
+
+<ul>
+
+    <li>
+
+    mof.xsl&nbsp;: convertit les données XML au format MOF. Si des alias ou d'autres objets WMI sont définis dans le format XML, ce fichier XSL permet de les convertir en données MOF en vue de leur compilation au format MOFCOMP.
+
+    </li>
+
+    <li>
+
+    xml.xsl&nbsp;: permet de générer les données XML au format XML. Toutes les données de la ligne de commande WMI étant extraites au format XML, celui-ci les restitue telles qu'elles apparaissent à la ligne de commande WMI. Cela peut vous être utile pour créer vos propres fichiers XSL. La génération de données au format XML permet également d'alimenter les systèmes qui acceptent les données XML.
+
+    </li>
+
+    <li>
+
+	hform.xsl&nbsp;: générées au format html, les données sont affichées dans un tableau vertical (une ligne par nom de propriété ou d'instance). Le tableau peut être très long.
+
+    </li>
+
+    <li>
+
+	htable.xsl&nbsp;:générées au format html, les données sont affichées dans un tableau horizontal (une ligne par instance). Le tableau peut être très large.
+
+    </li>
+
+    <li>
+
+	texttable.xsl&nbsp;: identique à wmiclitableformatnosys.xsl.
+
+    </li>
+
+    <li>
+
+	texttablewsys&nbsp;: identique à wmiclitableformat.xsl.
+
+    </li>
+
+    <li>
+
+	textvaluelist&nbsp;: identique à wmiclivalueformat.xsl, mais les noms de propriétés ne sont pas répartis sur les différentes lignes et le format est plus compact.
+
+    </li>
+
+</ul>
+
+<h2>Comment créer et modifier les formats</h2>
+
+
+
+<p>Utilisez un éditeur XSL. Vous pouvez dans un premier temps capturer des données XML en vue de les manipuler dans l'éditeur XSL à titre d'expérimentation.</p>
+
+<p>Si vous le souhaitez, vous pouvez ajouter les formats à la classe d'alias. Cela favorise la visibilité et l'utilisation des formats.</p>
+
+
+
+</body>
+
+</html>
+
+
+

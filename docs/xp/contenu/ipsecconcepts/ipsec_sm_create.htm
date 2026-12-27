@@ -1,0 +1,94 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Ajouter ou modifier des méthodes de sécurité IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_sm_create">Pour ajouter ou modifier des méthodes de sécurité IPSec</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier.</li>
+<li>Cliquez sur la règle à modifier, puis sur <b>Modifier</b>.</li>
+<li>Sous l'onglet <b>Action de filtrage</b>, double-cliquez sur l'action de filtrage à modifier.</li>
+<li>Sous l'onglet <b>Méthodes de sécurité</b>, cliquez sur <b>Négocier la sécurité</b> (facultatif).</li>
+<li>Indiquez si vous souhaitez ajouter une méthode de sécurité ou modifier une méthode existante&nbsp;:</li>
+<ul>
+<li>
+Pour ajouter une nouvelle méthode de sécurité, cliquez sur <b>Ajouter</b>.
+</li>
+<li>Si vous voulez reconfigurer une méthode existante, double-cliquez sur celle-ci.
+</li>
+</ul>
+
+<li>Sélectionnez le niveau de sécurité&nbsp;:</li>
+
+<ul>
+<li>
+<b>Cryptage et intégrité</b>
+</li>
+<p>
+Utilisez le protocole ESP pour assurer la confidentialité (le cryptage) des données au moyen de l'algorithme 3DES (Triple Data Encryption Standard), pour garantir l'intégrité des données et l'authentification à l'aide de l'algorithme d'intégrité SHA1 (Secure Hash Algorithm&nbsp;1) et pour conserver la durée de vie par défaut des clés (100&nbsp;Mo, 1&nbsp;heure).
+</p>
+
+<li>
+<b>Intégrité uniquement</b>
+</li>
+<p>
+Utilisez le protocole ESP pour assurer l'intégrité des données et l'authentification au moyen de l'algorithme d'intégrité SHA1 et conserver la durée de vie par défaut des clés (100&nbsp;Mo, 1&nbsp;heure). ESP n'est pas configuré pour garantir la confidentialité (le cryptage) des données.
+</p>
+
+<li>
+<b>Personnalisé</b>
+</li>
+<p>
+Cliquez sur <b>Paramètres</b> pour personnaliser la méthode de sécurité ou la durée de vie des clés.
+</p>
+</ul>
+
+<li>Répétez cette procédure afin de configurer d'autres méthodes de sécurité pour l'action de filtrage.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+<li>Cliquez sur <b>Supprimer</b> pour supprimer la méthode de sécurité sélectionnée.</li>
+<li>Cliquez sur <b>Monter</b> pour remonter la méthode de sécurité sélectionnée d'un niveau. Répétez cette procédure jusqu'à ce que la méthode de sécurité présente le degré de priorité souhaité.</li>
+<li>Cliquez sur <b>Descendre</b> pour baisser la méthode de sécurité sélectionnée d'un niveau. Répétez cette procédure jusqu'à ce que la méthode de sécurité présente le degré de priorité souhaité.</li>
+<li>Pour plus d'informations sur l'impact qu'a la durée de vie des clés sur la sécurité, consultez Rubriques connexes.</li>
+<li>
+Lors de la négociation de la sécurité, l'initiateur propose cette liste de méthodes de sécurité au répondeur. Le répondeur donne son accord sur la première méthode (du haut vers le bas) qu'il trouve dans sa propre liste des méthodes de sécurité. Si aucune des méthodes de sécurité proposées ne correspond à une entrée de la liste du répondeur, ce dernier fait échouer la négociation.
+</li>
+<li>
+Sur les ordinateurs Windows&nbsp;2000, le Service Pack&nbsp;2 (ou ultérieur) ou High Encryption Pack doivent être installés pour pouvoir utiliser l'algorithme 3DES. Si le paramètre d'algorithme 3DES est affecté à un ordinateur Windows&nbsp;2000 alors que High Encryption Pack ou le Service Pack&nbsp;2 (ou ultérieur) n'est pas installé, le paramètre d'algorithme 3DES de la méthode de sécurité est converti en paramètre d'algorithme DES, lequel est plus faible. Quant aux ordinateurs <noloc>Windows&nbsp;XP</noloc>, ils prennent en charge 3DES et ne nécessitent pas l'installation de High Encryption Pack.
+</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="sag_ipsec_und15.htm">Protection par clés</a></li><li><a href="ipsec_sm_custom.htm">Configurer des méthodes de sécurité IPSec avancées</a></li><li><a href="sag_ipsecnegpol-sm.htm">Action de filtrage</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 

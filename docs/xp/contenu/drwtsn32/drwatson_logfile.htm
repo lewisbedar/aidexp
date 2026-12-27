@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utiliser le fichier journal Dr. Watson</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="drwatson_logfile">Utiliser le fichier journal Dr. Watson</a></h1>
+
+
+
+<p>Lorsqu'une erreur de programme se produit, Dr Watson crée un fichier journal (Drwtsn32.log). Ce fichier débute toujours par la ligne suivante&nbsp;:</p>
+
+
+
+<p><pre><code><b>Une exception d'application s'est produite&nbsp;:</b></code></pre></p>
+
+
+
+<p>La section suivante du fichier journal comprend toujours les informations relatives aux erreurs de programme. Le numéro d'erreur répertorié correspond à l'erreur produite par le système.</p>
+
+
+
+<p><img src="../ntart/11a.gif" alt="Erreur d&#x27;exception d&#x27;application"></p>
+
+
+
+<p>La section suivante du fichier journal contient des informations système concernant l'utilisateur et l'ordinateur sur lequel l'erreur de programme a eu lieu.</p>
+
+
+
+<p><img src="../ntart/12a.gif" alt="Informations système"></p>
+
+
+
+<p>La section suivante du fichier journal contient la liste des tâches qui s'exécutaient sur le système au moment où l'erreur de programme s'est produite. </p>
+
+
+
+<p><img src="../ntart/13.gif" alt="Liste des tâches"></p>
+
+
+
+<p>La section suivante du fichier journal contient la liste des modules chargés par le programme. </p>
+
+
+
+<p><img src="../ntart/14.gif" alt="Liste des modules"></p>
+
+
+
+<p>La section suivante du fichier journal contient l'état de vidage correspondant à l'identificateur de thread répertorié. Cet état de vidage est obtenu par vidage des registres, désassemblage du code environnant l'emplacement indiqué par le compteur de programme actuel, parcours arrière et vidage brut de la pile. La première partie de l'état de vidage contient l'identificateur de thread.</p>
+
+
+
+<p><pre><code><b>État de vidage Thread Id 0xbf</b></code></pre></p>
+
+
+
+<p>La partie suivante de l'état de vidage contient le vidage des registres.</p>
+
+
+
+<p><img src="../ntart/15.gif" alt="Informations sur le vidage des registres"></p>
+
+
+
+<p>La partie suivante de l'état de vidage contient le désassemblage des instructions.</p>
+
+
+
+<p><img src="../ntart/16.gif" alt="Informations sur le désassemblage des instructions"></p>
+
+
+
+<p>La partie suivante de l'état de vidage contient le parcours arrière de la pile. </p>
+
+
+
+<p><img src="../ntart/17.gif" alt="Parcours arrière de la pile"></p>
+
+
+
+<p>La dernière partie de l'état de vidage contient le vidage brut de la pile.</p>
+
+
+
+<p><img src="../ntart/18.gif" alt="Vidage brut de la pile"></p>
+
+
+
+<p>À la suite de l'état de vidage, la dernière section du fichier journal contient la table des symboles.</p>
+
+
+
+<p><img src="../ntart/19.gif" alt="Table des symboles"></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="drwatson_setup.htm">Installation de Dr Watson</a></li><li><a href="../evconcepts/event_overview.htm">Observateur d&#x27;événements</a></li><li><a href="drwatson_options.htm">Travailler avec Dr. Watson</a></li><li><a href="drwatson_overview.htm">Vue d&#x27;ensemble de Dr Watson</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

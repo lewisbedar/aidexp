@@ -1,0 +1,622 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Syntaxe formelle des commandes de la ligne de commande WMI</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="Formal_Syntax">Syntaxe formelle des commandes de la ligne de commande WMI</a></h1>
+
+
+
+Syntaxe BNF de la ligne de commande WMI&nbsp;:
+
+
+
+<table width="100%">
+
+<tr>
+
+<td>
+
+&lt;Commande WMI&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ [&lt;liste d'options globales&gt;] &lt;commande&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;liste d'options globales&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;options globales&gt; | &lt;options globales&gt; &lt;liste d'options globales&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;options globales&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ (/NAMESPACE  | /ROLE ) [:&lt;espace de nom&gt;] | <br> /NODE [:&lt;liste d'ID d'ordinateur&gt;] | <br> /IMPLEVEL [:&lt;niveaui&gt;] | <br> /AUTHLEVEL [:&lt;niveaua&gt;] | <br> /LOCALE [:&lt;identificateur de locale&gt;] | <br> /PRIVILEGES [:&lt;propriété&gt;] | <br> /TRACE [:&lt;option&gt;] | <br> /RECORD [:&lt;chemin d'accès du fichier&gt;] | <br> /INTERACTIVE <br> /USER [:&lt;ID de l'utilisateur&gt;] | <br> /PASSWORD [:&lt;ID du mot de passe&gt;] | <br> /? [:&lt;type d'aide&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;liste d'ID d'ordinateur&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;ID d'ordinateur&gt; | &lt;ID d'ordinateur&gt; &lt;liste d'ID d'ordinateur&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;commande &gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ (&lt;alias&gt; [ &lt;objet WMI&gt;] | [&lt;alias&gt;] &lt;chemin d'accès&gt;) [&lt;clause du verbe&gt;] | <br> EXIT | <br> CLASS [&lt;expression du chemin de la classe&gt;] [&lt;clause du verbe&gt;] | <br> RESTORE [ &lt;chemin du fichier de restauration&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;chemin d'accès&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ [PATH  (&lt;expression du chemin&gt; | &lt;expression du chemin de la classe&gt; )][ WHERE &lt;clause where&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;alias&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ !! nom de l'alias. Le nom est unique dans le contexte de l'espace de nom dans lequel l'alias est défini. CLASS, PATH, WHERE, RESTORE  et EXIT ne peuvent pas être utilisés comme noms d'alias lorsqu'ils apparaissent au même endroit dans la syntaxe. 
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;objet WMI&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;parens&gt; &lt;paramètres d'alias&gt; &lt;parens&gt; | &lt;paramètres d'alias&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;expression du chemin&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ !! Expression de chemin WMI comprenant une clause key
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;clause where&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ !! Clause where WQL éventuellement entre parenthèses
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;expression du chemin de la classe&gt;
+
+</td><td>
+
+  
+
+</td><td>
+
+ !! Expression de chemin WMI ne comprenant pas de clause key
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;paramètres d'alias&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ !! un ou plusieurs caractères littéraux de substitution séparés par un espace et utilisés dans la valeur PWhere de l'alias. 
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;clause du verbe&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ (&lt;verbe&gt; [&lt;paramètres du verbe&gt;] | <br> &lt;verbe standard&gt;) [&lt;options du verbe&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+&lt;nom de propriété&gt; | <br> &lt;identificateur&gt; | <br> &lt;nom de méthode&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;options du verbe&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+/INTERACTIVE | <br> /NOINTERACTIVE 
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;paramètre du verbe&gt;
+
+</td><td>
+
+ ::= 
+
+</td><td>
+
+ &lt;paramètre en vigueur&gt; | <br> &lt;paramètre en vigueur&gt; , &lt;paramètre du verbe&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe standard&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+&lt;verbe get&gt; | <br> &lt;verbe list&gt; | <br> &lt;verbe assoc&gt; | <br> &lt;verbe call&gt; | <br> &lt;verbe create-set&gt; | <br> &lt;verbe delete&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;identificateur&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;en-tête d'ID&gt; [&lt;idrest&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ &lt;en-tête d'ID&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;lettre&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;idrest&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;identificateur&gt; [&lt;lettre&gt; | &lt;chiffre&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe get&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ GET [&lt;liste de propriétés&gt;] [&lt;options de get&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;liste de propriétés&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+&lt;nom de propriété&gt; | <br> &lt;nom de propriété&gt; , &lt;liste de propriétés&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe list&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ LIST [&lt;format de list&gt;|&lt;options de list&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe assoc&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ ASSOC [&lt;spécificateur de format&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe call&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ CALL  &lt;nom de méthode&gt; [&lt;liste des paramètres en vigueur&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;liste des paramètres en vigueur&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+&lt;paramètre en vigueur&gt; | <br> &lt;paramètre en vigueur&gt; , &lt;liste des paramètres en vigueur&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe create-set&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ SET &lt;liste d'affectation&gt;| CREATE &lt;liste d'affectation&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;liste d'affectation&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ &lt;nom de propriété&gt; = &lt;valeur de propriété&gt; | <br> &lt;nom de propriété&gt; = &lt;valeur de propriété&gt; &lt;liste d'affectation&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;verbe delete&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ DELETE
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;options de get&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+/VALUE | <br> /ALL | <br> /TRANSLATE :&lt;nom de tableau&gt; | <br> /EVERY :&lt;intervalle&gt; | <br> /FORMAT [:&lt;spécificateur de format&gt;] | <br> /DESCRIPTION [:&lt;page de code&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;intervalle&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ !! Valeur numérique indiquant la fréquence de renvoi des valeurs
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;spécificateur de format&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+ :&lt;nom de fichier xsl&gt; | <br> :TABLE | <br> :MOF
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;format de liste&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+BRIEF | <br> INSTANCE | <br> SYSTEM | <br> STATUS | <br> FULL | <br> &lt;format d'utilisateur&gt;
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;options de liste&gt;
+
+</td><td>
+
+  
+
+</td><td>
+
+/TRANSLATE | <br> /EVERY :&lt;intervalle&gt;| <br> /FORMAT [:&lt;spécificateur de format&gt;]
+
+</td></tr>
+
+<tr><td>
+
+ 
+
+&lt;type d'aide&gt;
+
+</td><td>
+
+ ::=
+
+</td><td>
+
+: BRIEF | <br> : FULL
+
+</td></tr>
+
+
+
+</table>
+
+ 
+
+</body>
+
+</html>
+
+
+

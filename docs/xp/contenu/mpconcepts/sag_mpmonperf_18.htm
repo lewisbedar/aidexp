@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Analyse de l'activité du processeur</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_dtzx">Analyse de l'activité du processeur</a></h1>
+
+<p>
+
+L'analyse des compteurs des objets Processeur et Système fournit des informations précieuses sur l'utilisation de vos processeurs et vous aide à déterminer la présence ou non d'un engorgement. Vous devez inclure les compteurs suivants&nbsp;: </p>
+
+<ul>
+
+<li>Processeur\% Temps processeur pour l'utilisation du processeur
+
+<p>En option, en même temps que le compteur % Temps processeur, vous pouvez aussi analyser les compteurs Processeur\%&nbsp;Temps utilisateur et %&nbsp;Temps Privilégié, pour obtenir des informations plus détaillées.</p></li>
+
+<li>Système\Longueur de la file du processeur pour détecter les engorgements.</li>
+
+</ul>
+
+<h2><a name="H2_106446094">Observation des valeurs d'utilisation du processeur</a></h2>
+
+<p>
+
+Pour mesurer l'activité du processeur, vérifiez le compteur Processeur\% Temps processeur. Ce compteur indique le pourcentage de temps qu'un processeur consacre à exécuter une thread active. </p>
+
+<p>
+
+Lorsque vous étudiez l'utilisation du processeur, prenez en compte le rôle de l'ordinateur et le type de travail effectué. Selon l'activité de l'ordinateur, des valeurs de processeur élevées peuvent indiquer que le système gère efficacement une lourde charge de travail ou qu'il lutte pour y faire face. Par exemple, si vous analysez l'ordinateur d'un utilisateur utilisé pour faire des calculs, le programme de calcul risque d'utiliser facilement&nbsp;100 pour cent du temps du processeur. Même si cela affecte les performances d'autres applications sur cet ordinateur, ce problème peut être résolu en modifiant la charge de travail.</p>
+
+<p>
+
+D'un autre côté, des valeurs avoisinant les&nbsp;100 pour cent sur un ordinateur serveur qui traite de nombreuses requêtes clientes indiquent que les processus sont en attente de temps du processeur et provoquent un engorgement. Un niveau prolongé aussi élevé d'utilisation du processeur est inacceptable pour un serveur.</p>
+
+
+
+<h2><a name="H2_106447224">Étude des engorgements du processeur</a></h2>
+
+<p>
+
+Un engorgement du processeur se développe lorsque les threads d'un processus requièrent davantage de cycles de processeur que ceux effectivement disponibles. Il y a accumulation de longues files d'attente du processeur et la réponse du système est affectée. Les deux principales causes d'engorgement du processeur sont les programmes ou pilotes liés à l'UC et les composants du sous-système (généralement des composants du disque ou des composants réseau), qui génèrent un nombre excessif d'interruptions. 
+
+</p>
+
+<p>
+
+Pour déterminer la présence d'un engorgement du processeur en raison de la gourmandise du temps du processeur, vérifiez la valeur du compteur Système\Longueur de la file du processeur. Une file d'attente d'au moins deux éléments traduit la présence d'un engorgement. Si un certain nombre de processus de programme sont en compétition pour obtenir la plupart du temps du processeur, l'installation d'un processeur plus rapide améliorera le débit. Un processeur supplémentaire peut aider si vous exécutez des processus multithread, mais sachez que l'ajout de nouveaux processeurs ne représente pas un réel avantage. Pour plus d'informations, consultez <a id="specLoc" href="#multiprocessor">Analyse de systèmes multiprocesseurs</a>.</p>
+
+<p>
+
+Par ailleurs, le compteur Files de travail du serveur\Longueur de la file, qui effectue le suivi de la longueur de la file de travail du serveur de l'ordinateur, peut révéler des engorgements du processeur. Une longueur de file d'attente prolongée dont la valeur est supérieure à&nbsp;4 signale une possible surcharge du processeur. Ce compteur est une valeur à une heure précise et non pas une moyenne temporelle.</p>
+
+<p>
+
+Pour déterminer si une activité d'interruption provoque un engorgement, observez les valeurs du compteur Processeur\Interruptions/s, qui mesure le taux de demandes de service de la part des périphériques d'entrées/sorties (E/S). Si la valeur de ce compteur augmente de manière considérable sans qu'une augmentation équivalente se produise dans l'activité système, cela peut indiquer un problème matériel.</p>
+
+
+
+<p>Vous pouvez également analyser le compteur Processeur\% Temps d'interruption pour obtenir un indicateur indirect de l'activité des pilotes de disque, des cartes réseau et d'autres périphériques qui génèrent des interruptions.
+
+</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>
+
+Pour détecter des problèmes matériels risquant d'affecter les performances du processeur, tels que des conflits d'IRQ, observez les valeurs du compteur Système\Octets de contrôle de fichier/s.
+
+</li>
+
+</ul>
+
+
+
+<h2><a name="multiprocessor">Analyse de systèmes multiprocesseurs</a></h2>
+
+<p>
+
+Pour observer l'efficacité d'un ordinateur multiprocesseur, utilisez les compteurs supplémentaires suivants&nbsp;:</p>
+
+<table>
+
+<tr>
+
+<th>Compteur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Processeur\% Temps processeur</td>
+
+<td>Somme des temps processeur sur chaque processeur pour toutes les threads du processus.</td>
+
+</tr>
+
+<tr>
+
+<td>Processeur(_Total)\%&nbsp;Temps Processeur</td>
+
+<td>Mesure de l'activité du processeur pour tous les processeurs présents dans l'ordinateur.<br> Ce compteur fait la somme du temps d'activité moyen de tous les processeurs pendant l'intervalle échantillon et le divise par le nombre de processeurs. <br> Par exemple, si tous les processeurs sont occupés pendant la moitié de l'intervalle échantillon, en moyenne, il affiche&nbsp;50&nbsp;%. Il affiche également&nbsp;50&nbsp;% si la moitié des processeurs sont occupés pendant la totalité de l'intervalle et que les autres sont inactifs.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Thread\%&nbsp;Temps processeur</td>
+
+<td>Quantité de temps processeur pour une thread.</td>
+
+</tr>
+
+</table>
+
+
+
+<h2><a name="H2_106450505">Gestion de l'affinité du processeur sur les systèmes multiprocesseurs</a></h2>
+
+<p>
+
+Si vous voulez affecter un processus ou un programme particulier à un seul processeur pour en améliorer les performances aux dépens d'autres processus, dans Gestionnaire des tâches, cliquez sur <b>Définir l'affinité</b>. Cette option n'est disponible que sur les systèmes multiprocesseurs.</p>
+
+<p>
+
+Le contrôle de l'affinité du processeur peut améliorer les performances en réduisant le nombre de vidages du cache du processeur au fur et à mesure que les threads se déplacent d'un processeur à l'autre. Cette option peut être utile pour les serveurs de fichiers dédiés. Sachez toutefois que le fait de dédier un programme à un processeur particulier risque d'empêcher que les threads d'autres programmes migrent vers le processeur le moins occupé.
+
+</p>
+
+<p>Il se peut que vous vouliez aussi contrôler l'affinité du processeur pour les interruptions générées par le disque ou par les cartes réseau. Un outil situé sur le CD compagnon du <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=257" title="http://www.microsoft.com/" target="_blank" rel="noopener">Microsoft <noloc>Windows</noloc> Resource Kits</a><span class="printOnly">(http://www.microsoft.com/)</span>, vous permet de gérer les interruptions dans ce sens. </p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

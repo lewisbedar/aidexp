@@ -1,0 +1,276 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Evntcmd</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Evntcmd</h1>
+
+
+
+<p>Configure la traduction des événements en interruptions, en destinations d'interruptions, ou les deux, en fonction des informations contenues dans un fichier de configuration.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>evntcmd</b> [<b>/s</b> <i>NomOrdinateur</i>] [<b>/v</b> <i>NiveauDétail</i>] [<b>/n</b>] <i>NomFichier</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/s</b> <i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Spécifie, par nom, l'ordinateur sur lequel vous voulez configurer la traduction des événements en interruptions, en destinations d'interruptions, ou les deux. Si vous ne spécifiez pas d'ordinateur, la configuration se produit sur l'ordinateur local.</dd> 
+
+	
+
+	<dt><b>/v</b> <i>NiveauDétail</i></dt>
+
+
+
+	<dd>Spécifie quels types de messages d'état apparaissent lorsque les interruptions et les destinations d'interruptions sont configurées. Ce paramètre doit être un entier compris entre 0 et 10. Si vous spécifiez <b>10</b>, tous les types de messages apparaissent, y compris les messages de traçage et les avertissements relatifs à la réussite ou non de la configuration des interruptions. Si vous spécifiez <b>0</b>, aucun message n'apparaît.</dd>
+
+
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Spécifie que le service SNMP ne doit pas être redémarré si cet ordinateur reçoit des modifications de configuration des interruptions.</dd>
+
+	
+
+     <dt><i>NomFichier</i></dt>
+
+
+
+	<dd>Spécifie, par nom, le fichier de configuration qui contient les informations à propos de la traduction des événements en interruptions et en destinations des interruptions que vous voulez configurer.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Si vous voulez configurer les interruptions, mais pas les destinations d'interruptions, vous pouvez créer un fichier de configuration valide à l'aide de l'utilitaire graphique Convertisseur d&rsquo;événement en interruption. Si le service SNMP est installé, vous pouvez démarrer le Convertisseur d&rsquo;événement en interruption en tapant <b>evntwin</b> dans une invite de commande. Lorsque vous avez défini les interruptions voulues, cliquez sur <b>Exporter</b> pour créer un fichier approprié pour <b>evntcmd</b>. Vous pouvez utiliser le Convertisseur d&rsquo;événement en interruption pour créer facilement un fichier de configuration que vous pourrez utiliser avec <b>evntcmd</b> à l'invite de commande pour configurer rapidement des interruptions sur plusieurs ordinateurs.</li>
+
+
+
+<li>La syntaxe de configuration d'une interruption est la suivante&nbsp;:
+
+<p><b>#pragma ADD</b> <i>FichierJournalÉvénements SourceÉvénement IDÉvénement</i> [<i>Compte</i> [<i>Période</i>]]</p>
+
+<ul>
+
+<li>Le texte <b>#pragma</b> doit figurer au début de chaque entrée du fichier.</li>
+
+<li>Le paramètre <b>ADD</b> spécifie que vous voulez ajouter une configuration d'événement en interruption.</li>
+
+<li>Les paramètres <i>FichierJournalÉvénements</i>, <i>SourceÉvénement</i> et <i>IDÉvénement</i> sont requis. Le paramètre <i>FichierJournalÉvénements</i> spécifie le fichier dans lequel l'événement est enregistré. Le paramètre <i>SourceÉvénement</i> spécifie l'application qui génère l'événement. Le paramètre <i>IDÉvénement</i> spécifie le numéro unique qui identifie chaque événement. Pour trouver les valeurs qui correspondent aux événements spécifiques, démarrez le Convertisseur d&rsquo;événement en interruption en tapant <b>evntwin</b> à une invite de commande. Cliquez sur <b>Personnalisé</b>, puis sur <b>Modifier</b>. Sous <b>Sources d'événements</b>, parcourez les dossiers jusqu'à ce que vous localisiez l'événement que vous voulez configurer, cliquez dessus, puis cliquez sur <b>Ajouter</b>. Les informations sur la source de l'événement, le fichier journal des événements et l'identificateur d'événement apparaissent respectivement sous <b>Source</b>, <b>Journal</b> et <b>ID spécifique de l'interruption</b>.
+
+</li>
+
+<li>Le paramètre <i>Compte</i> est facultatif, et il spécifie combien de fois l'événement doit se produire avant l'envoi d'un message d'interruption. Si vous n'utilisez pas le paramètre <i>Compte</i>, le message d'interruption est envoyé à la première manifestation de l'événement.</li>
+
+<li>Le paramètre <i>Période</i> est facultatif, mais il exige l'utilisation du paramètre <i>Compte</i>. Le paramètre <i>Période</i> spécifie une durée (en secondes) au cours de laquelle l'événement doit se produire le nombre de fois spécifié par le paramètre <i>Compte</i> avant l'envoi d'un message d'interruption. Si vous n'utilisez pas le paramètre <i>Période</i>, un message d'interruption est envoyé lorsque l'événement s'est produit le nombre de fois spécifié par le paramètre  <i>Compte</i>, quelle que soit la durée sépara	nt deux occurrences.</li>
+
+</ul>
+
+</li>
+
+
+
+<li>La syntaxe de suppression d'une interruption est la suivante&nbsp;:
+
+<p><b>#pragma DELETE</b> <i>FichierJournalÉvénements SourceÉvénement IDÉvénement</i></p>
+
+<ul>
+
+<li>Le texte <b>#pragma</b> doit figurer au début de chaque entrée du fichier.</li>
+
+<li>Le paramètre <b>DELETE</b> spécifie que vous voulez supprimer une configuration d'événement en interruption.</li>
+
+<li>Les paramètres <i>FichierJournalÉvénements</i>, <i>SourceÉvénement</i> et <i>IDÉvénement</i> sont requis. Le paramètre <i>FichierJournalÉvénements</i> spécifie le journal dans lequel l'événement est enregistré. Le paramètre <i>SourceÉvénement</i> spécifie l'application qui génère l'événement. Le paramètre <i>IDÉvénement</i> spécifie le numéro unique qui identifie chaque événement.</li>
+
+</ul>
+
+</li>
+
+
+
+<li>La syntaxe de configuration d'une destination d'interruption est la suivante&nbsp;:
+
+<p><b>#pragma ADD_TRAP_DEST</b> <i>NomCommunauté</i> <i>IDHôte</i></p>
+
+<ul>
+
+<li>Le texte <b>#pragma</b> doit figurer au début de chaque entrée du fichier.</li>
+
+<li>Le paramètre <b>ADD_TRAP_DEST</b> spécifie que vous voulez que des messages d'interruption soient envoyés à un hôte spécifique au sein d'une communauté.</li>
+
+<li>Le paramètre <b>NomCommunauté</b> spécifie, par nom, la communauté dans laquelle les messages d'interruption sont envoyés.</li>
+
+<li>Le paramètre <i>IDHôte</i> spécifie, par nom ou adresse IP, l'hôte auquel vous voulez que des messages d'interruption soient envoyés.</li>
+
+</ul>
+
+</li>
+
+
+
+<li>La syntaxe de suppression d'une destination d'interruption est la suivante&nbsp;:
+
+<p><b>#pragma DELETE_TRAP_DEST</b> <i>NomCommunauté IDHôte</i></p>
+
+<ul>
+
+<li>Le texte <b>#pragma</b> doit figurer au début de chaque entrée du fichier.</li>
+
+<li>Le paramètre <b>DELETE_TRAP_DEST</b> spécifie que vous ne voulez pas que des messages d'interruption soient envoyés à un hôte spécifique au sein d'une communauté.</li>
+
+<li>Le paramètre <i>NomCommunauté</i> spécifie, par nom, la communauté dans laquelle les messages d'interruption sont envoyés.</li>
+
+<li>Le paramètre <i>IDHôte</i> spécifie, par nom ou adresse IP, l'hôte auquel vous ne voulez pas que des messages d'interruption soient envoyés.</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>Les exemples suivants illustrent les entrées dans le fichier de configuration pour la commande <b>evntcmd</b>. Elles ne sont pas destinées à être tapées à une invite de commande.</p> 
+
+
+
+<p>Pour envoyer un message d'interruption si le service Journal des événements est redémarré, tapez&nbsp;:</p>
+
+<p><b>#pragma ADD System &quot;Eventlog&quot; 2147489653</b></p>
+
+
+
+<p>Pour envoyer un message d'interruption si le service Journal des événements est redémarré deux fois en trois minutes, tapez&nbsp;:</p>
+
+<p><b>#pragma ADD System &quot;Eventlog&quot; 2147489653 2 180</b></p>
+
+
+
+<p>Pour cesser d'envoyer un message d'interruption dès que le service Journal des événements est redémarré, tapez&nbsp;:</p>
+
+<p><b>#pragma DELETE System &quot;Eventlog&quot; 2147489653</b></p>
+
+
+
+<p>Pour envoyer des messages d'interruption dans la communauté nommée Public vers l'hôte dont l'adresse IP est 192.168.100.100, tapez&nbsp;:</p>
+
+<p><b>#pragma ADD_TRAP_DEST public 192.168.100.100</b></p>
+
+
+
+<p>Pour envoyer des messages d'interruption dans la communauté nommée Private vers l'hôte nommé Host1, tapez&nbsp;:</p>
+
+<p><b>#pragma ADD_TRAP_DEST private Host1</b></p>
+
+
+
+<p>Pour cesser d'envoyer des messages d'interruption dans la communauté Private à l'ordinateur sur lequel vous configurez les destinations d'interruptions, tapez&nbsp;:</p>
+
+<p><b>#pragma DELETE_TRAP_DEST private localhost</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+

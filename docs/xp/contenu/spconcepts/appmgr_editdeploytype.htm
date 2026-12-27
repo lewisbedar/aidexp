@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Modifier les options d'installation des applications</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">
+<a name="wr_appmgr_editdeploytype">Pour modifier les options d'installation des applications</a></p>
+
+<ol>
+<li>Ouvrez le composant logiciel enfichable Installation de logiciel.</li>
+<li>Dans l'arborescence de la console, cliquez sur <b>Installation de logiciel</b>.</li>
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+<div class="expand">
+<ul class="navTree">
+<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+<li class="branch">Configuration ordinateur (ou Configuration utilisateur)</li> 
+
+<li class="branch">Paramètres du logiciel</li> 
+	
+<li class="branch">Installation de logiciel</li>
+</ul>
+</div>
+
+
+<li>Dans le volet d'informations, cliquez avec le bouton droit sur l'application dont vous souhaitez définir les options d'installation, puis cliquez sur <b>Propriétés</b>.</li>
+
+<li>
+Dans la boîte de dialogue Propriétés de l'application, cliquez sur l'onglet <b>Déploiement</b>.
+</li>
+<li>
+Sous l'onglet <b>Déploiement</b>, sélectionnez l'une des options suivantes sous <b>Type de déploiement</b>.
+
+<p><b>Publié&nbsp;:</b> Les utilisateurs du site, du domaine ou de l'unité d'organisation sélectionné peuvent installer l'application soit avec Ajout/Suppression de programmes du Panneau de configuration, soit par activation d'un fichier.</p>
+
+<p><b>Attribué&nbsp;:</b> Les utilisateurs du site, du domaine ou de l'unité d'organisation sélectionné reçoivent cette application lors de leur prochaine ouverture de session (attribution aux utilisateurs) ou lors du redémarrage de l'ordinateur (attribution aux ordinateurs).</p></li>
+
+<li>
+Sous <b>Options de déploiement</b>, activez les cases à cocher souhaitées situées en regard des options suivantes :
+
+<p><b>Installer automatiquement cette application en activant l'extension de fichier&nbsp;:</b> Sélectionnez cette option si vous souhaitez utiliser la priorité de l'application associée à l'extension du nom de fichier telle qu'elle est déterminée sous l'onglet <b>Extensions de fichier</b> dans la boîte de dialogue <b>Propriétés de Installation de logiciel</b>.</p> Si l'application n'est pas encore installée, sélectionnez cette option pour installer automatiquement l'application lorsque l'utilisateur ouvre un fichier ayant cette association (en double-cliquant dessus, par exemple).
+
+<p><b>Désinstaller cette application lorsqu'elle se trouve en dehors de l'étendue de la gestion&nbsp;:</b> Sélectionnez cette option si vous souhaitez supprimer l'application lors de l'ouverture d'une session (pour les utilisateurs) ou lors du démarrage (pour les ordinateurs) s'ils se déplacent vers un site, un domaine ou une unité d'organisation où l'application n'est pas déployée.</p>
+
+<p><b>Ne pas afficher ce package dans l'application Ajout/Suppression de programmes du Panneau de configuration&nbsp;:</b> Cette option supprime la méthode la plus évidente pour la désinstallation de l'application par les utilisateurs. Ceci peut s'avérer utile de temps en temps pendant le cycle de vie du logiciel.</p>
+
+<p><b>Installer ce package lors de l'ouverture de session&nbsp;:</b> Cette option ne permet pas simplement d'annoncer l'application à l'utilisateur au moyen d'un raccourci. Elle installe l'intégralité de l'application en utilisant les valeurs par défaut du package. Notez que les paramètres par défaut du package peuvent exiger l'installation de toutes les fonctionnalités ou d'une partie uniquement.
+</p>
+
+</li>
+
+<li>Sous <b>Options de l'interface utilisateur de l'installation</b>, sélectionnez l'une des options suivantes&nbsp;:
+
+<p><b>De base&nbsp;:</b> Seules les barres de progression et les erreurs sont affichées.</p>
+<p><b>Toutes&nbsp;:</b> La totalité de l'interface utilisateur prise en charge par le package est affichée.</p>
+</li>
+<li>Si vous souhaitez définir les options avancées suivantes, cliquez sur <b>Options avancées</b>. 
+<p><b>Ignorer la langue lors du déploiement de ce package&nbsp;:</b> Activez cette case à cocher si vous installez une application dont la langue diffère de celle de votre système d'exploitation.</p>
+<p><b>Supprimer les installations existantes de ce produit pour les utilisateurs si le produit n'a pas été installé par l'Installation de logiciel fondée sur les stratégies de groupe&nbsp;:</b> Cette option peut être utile, par exemple, si la stratégie de la société n'autorise pas les utilisateurs à installer des applications à partir de leurs propres disques compact.</p>
+<p><b>Rendre cette application 32&nbsp;bits X86 disponible sur les ordinateurs de type IA64&nbsp;:</b> Spécifie si l'application 32&nbsp;bits doit être attribuée ou publiée sur des ordinateurs 64&nbsp;bits.
+</p>
+<p><b>Inclure les classes OLE et les informations concernant le produit&nbsp;:</b> Spécifie si les informations relatives aux composants&nbsp;COM doivent être déployées avec le package afin que le logiciel puisse les installer depuis Active Directory lorsque le besoin s'en fait sentir, en utilisant une méthode similaire à l'activation d'extension de fichier.
+</p>
+
+
+
+</li>
+
+</ol>
+<p class="note">Remarques</p>
+<ul>
+<li>
+Pour ouvrir le composant logiciel enfichable Installation de logiciel, consultez Rubriques connexes.
+</li>
+<li>La boîte de dialogue <b>Options de déploiement avancées</b>, affichée lorsque vous cliquez sur <b>Options avancées</b> fournit des informations de diagnostic avancées, utiles pour résoudre certains problèmes.
+
+<table>
+<tr>
+<th>Champ</th>
+<th>Données</th>
+</tr>
+<tr>
+<td>Code du produit</td>
+<td>Identificateur unique global (GUID) représentant le produit</td>
+</tr>
+<tr>
+<td>Nombre de déploiements</td>
+<td>Nombre de fois où ce package d'installation a été déployé dans cet objet Stratégie de groupe</td>
+</tr>
+<tr>
+<td>Nom du script</td>
+<td>Chemin réseau complet, GUID inclus, vers le script d'attribution de l'application (fichier .aas)</td>
+</tr>
+</table>
+
+</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="appmgr_start.htm">Ouvrir le composant logiciel enfichable Installation de logiciel.</a></li><li><a href="howtostart.htm">Ouvrir le composant logiciel enfichable Stratégie de groupe</a></li><li><a href="ade.htm">Installation de logiciel</a></li><li><a href="sag_adeconcepts_01.htm">Présentation du composant Installation de logiciel</a></li></ul></p>
+</body>
+</html>
+
+
+
+

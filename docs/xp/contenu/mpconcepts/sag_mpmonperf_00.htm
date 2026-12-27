@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+<title>Architecture des outils de performance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Architecture des outils de performance</h1>
+
+<p>Différents niveaux de l'architecture Windows prennent en charge le fonctionnement du Moniteur système et du service Journaux et alertes de l'Analyseur de performance. Par exemple, les outils de performance obtiennent les données par défaut par l'intermédiaire du Registre. Vous avez aussi la possibilité de collecter les données à l'aide de l'interface
+
+
+
+ <a class="glossaire" role="button" tabindex="0" title="Infrastructure de gestion qui, dans Windows, prend en charge la surveillance et le contrôle des ressources du système par l&#x27;intermédiaire d&#x27;un jeu commun d&#x27;interfaces, et qui fournit un modèle de fonctionnement, de configuration et d&#x27;état de Windows qui se caractérise par sa cohérence et son organisation logique.">Windows Management Instrumentation (WMI)</a> pour les ressources matérielles ou les applications installées dans le système. La DLL d'application d'assistance pour les données de performance fait office d'intermédiaire entre l'interface WMI et les outils de performance. Elle formate les données et effectue les calculs, si nécessaire, pour convertir les données brutes pour l'affichage ou les rapports. Pour obtenir des informations sur la configuration des outils de performance en vue de collecter des données à l'aide de WMI, consultez <a id="specLoc" href="nt_sysmon_usewmi.htm">Collecter les données de performance à l'aide de WMI</a>.</p>
+
+<p>
+
+Les DLL du système d'exploitation fournissent des compteurs permettant d'analyser le comportement des ressources telles que la mémoire, les processeurs, les disques et les cartes et protocoles réseau.   En outre, un grand nombre de services Windows et d'applications BackOffice fournissent leurs propres DLL qui installent des compteurs pour vous permettre d'analyser leur fonctionnement.</p>
+
+
+
+<p>Le Moniteur système et le service Journaux et alertes de l'Analyseur de performance utilisent le processus du service Registre distant qui gère les opérations d'ouverture et de fermeture de session des utilisateurs pour analyser les connexions à distance. Ils utilisent également le service Affichage des messages de Windows pour envoyer des notifications d'alerte aux utilisateurs. (Ce service doit être en cours d'exécution pour que les notifications d'alerte soient reçues.)</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

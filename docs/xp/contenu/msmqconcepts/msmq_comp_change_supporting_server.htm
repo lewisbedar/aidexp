@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Modifier le serveur de prise en charge d'un client d&eacute;pendant</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour modifier le serveur de prise en charge d'un client d&eacute;pendant</p>
+
+<ol>
+<li>Ouvrez la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion de l'ordinateur</a>.
+</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Message Queuing</b>.
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Services et applications</li> 
+			<li class="branch">Message Queuing</li>
+		</ul>
+	</div></ol>
+	</li>
+
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Dans la page <b>Client Message Queuing</b>, tapez le nom du serveur de prise en charge Message&nbsp;Queuing dans la bo&icirc;te de dialogue <b>Propri&eacute;t&eacute;s de Message Queuing</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour ouvrir le composant Gestion de l'ordinateur, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur <b>G&eacute;rer</b>.
+</li>
+<li>Cette t&acirc;che est effectu&eacute;e &agrave; partir du client d&eacute;pendant.</li>
+<li>Un serveur Message&nbsp;Queuing qui fonctionne en mode de domaine et dispose au moins d'une fonctionnalit&eacute; de client ind&eacute;pendant (si possible dans le site local mais aussi dans un site voisin) peut faire office de serveur de prise en charge d'un client d&eacute;pendant.</li>
+
+<li>Pour permettre &agrave; un serveur Message Queuing situ&eacute; sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> d'agir en tant que serveur de prise en charge d'un client d&eacute;pendant, vous devez effectuer la proc&eacute;dure suivante pour modifier la configuration de la s&eacute;curit&eacute; du Coordinateur de transactions distribu&eacute;es <noloc>Microsoft</noloc>&nbsp;:
+<ol>
+<li>Arr&ecirc;tez tous les services Message Queuing.</li>
+<li>Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Services de composants</a>.</li>
+<li>Dans l'arborescence de la console, cliquez sur <b>Services de composants</b>.</li>
+<li>Dans la barre d'outils, cliquez sur le bouton <img src="../msmq/config_msdtc.gif" alt="Configurer mon ordinateur">.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Poste de travail</b>, cliquez sur l'onglet <b>MSDTC</b>.</li>
+<li>Sur la page <b>MSDTC</b>, cliquez sur <b>Arr&ecirc;ter</b> pour arr&ecirc;ter le Coordinateur de transactions distribu&eacute;es <noloc>Microsoft</noloc>, puis cliquez sur <b>Configuration de la s&eacute;curit&eacute;</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Configuration de la s&eacute;curit&eacute;</b>, activez les cases &agrave; cocher <b>Acc&egrave;s r&eacute;seau DTC</b> et <b>Transactions r&eacute;seau</b>, cliquez sur <b>OK</b> pour revenir &agrave; la bo&icirc;te de dialogue <b>Poste de travail</b>, cliquez sur <b>D&eacute;marrer</b> pour red&eacute;marrer le Coordinateur de transactions distribu&eacute;es, puis cliquez sur <b>OK</b>.</li>
+<li>Red&eacute;marrez les services Message&nbsp;Queuing qui ont &eacute;t&eacute; interrompus &agrave; l'&eacute;tape&nbsp;1.</li></ol>
+
+<li>Si vous utilisez une version pr&eacute;c&eacute;dente d'un client d&eacute;pendant ex&eacute;cut&eacute;e sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et que vous souhaitez changer son serveur de prise en charge en serveur Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;2000</noloc>, le Service Pack&nbsp;4 de <noloc>Windows</noloc>&nbsp;NT doit &ecirc;tre install&eacute; sur le client d&eacute;pendant ou la messagerie transactionnelle ne fonctionnera pas.</li>
+<li>Les nouvelles fonctionnalit&eacute;s Message Queuing de <noloc>Windows&nbsp;XP</noloc>, comme le transport&nbsp;HTTP, Déclencheurs Message Queuing et l'envoi de messages &agrave; plusieurs destinataires, ne peuvent pas &ecirc;tre utilis&eacute;es par les clients d&eacute;pendants. Par cons&eacute;quent, les listes de distribution, les noms de formats &agrave; plusieurs &eacute;l&eacute;ments et la messagerie multidiffusion ne sont pas pris en charge pour les clients d&eacute;pendants.</li>
+<li>Les clients d&eacute;pendants ne seront plus g&eacute;r&eacute;s dans les versions ult&eacute;rieures de Message&nbsp;Queuing.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts4_6.htm">Administration des ordinateurs Message Queuing</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>

@@ -1,0 +1,418 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation d'opérateurs de redirection des commandes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Utilisation d'opérateurs de redirection des commandes</h1>
+
+
+
+<p>Les opérateurs de redirection permettent de rediriger les données d'entrée et de sortie des commandes, à partir d'emplacements par défaut vers d'autres emplacements. L'emplacement des données d'entrée ou de sortie est appelé un <a class="glossaire" role="button" tabindex="0" title="Dans l&#x27;interface utilisateur, interface ajoutée à un objet qui facilite le déplacement, le dimensionnement, le changement de forme ou d&#x27;autres fonctions propres à un objet. En programmation, pointeur vers un pointeur, c&#x27;est-à-dire, un élément qui permet à un programme d&#x27;accéder à une ressource identifiée.">descripteur</a>.</p>  
+
+<p>Le tableau suivant contient la liste des opérateurs que vous pouvez utiliser pour rediriger les données d'entrée et de sortie des commandes.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Opérateur de redirection</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>&gt;</b></td>
+
+<td>Permet d'enregistrer les données obtenues en résultat d'une commande dans un fichier ou de les diriger vers un périphérique, tel qu'une imprimante, au lieu de les afficher dans la fenêtre de l'invite de commandes.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&lt;</b></td>
+
+<td>Permet de récupérer l'entrée d'une commande à partir d'un fichier au lieu de la saisir sur le clavier.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&gt;&gt;</b></td>
+
+<td>Permet d'ajouter les données qui résultent d'une commande à la fin d'un fichier sans supprimer les données qui s'y trouvent déjà.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&gt;&amp;</b></td>
+
+<td>Permet de remplacer les données d'entrée d'un handle par les données de sortie d'un autre handle.</td>
+
+</tr>
+
+<tr><td><b>&lt;&amp;</b></td>
+
+<td>Permet de lire les données d'entrée dans un handle et de les écrire en tant que données de sortie dans un autre handle.</td>
+
+</tr>
+
+<tr><td><b>|</b></td>
+
+<td>Permet de lire les données obtenues en sortie d'une commande et de les écrire en tant que données d'entrée dans une autre commande.  Ce symbole est appelé une barre verticale.  </td>
+
+</tr>
+
+</table>
+
+
+
+<p>Par défaut, les données d'entrée d'une commande (handle STDIN) sont transmises via le clavier au programme Cmd.exe, lequel affiche le résultat de la commande (handle STDOUT) à la fenêtre d'invite de commandes.</p>
+
+
+
+<p>Le tableau suivant indique les handles disponibles.</p>
+
+	<table width="100%">
+
+<tr>
+
+<th>Handle</th>
+
+<th>Équivalent numérique du handle</th><th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>STDIN</td>
+
+<td>0</td>
+
+<td>Entrée clavier</td>
+
+</tr>
+
+<tr>
+
+<td>STDOUT</td>
+
+<td>1</td>
+
+<td>Sortie vers la fenêtre d'invite de commandes</td>
+
+</tr>
+
+<tr>
+
+<td>STDERR</td>
+
+<td>2</td><td>Sortie des erreurs sur la fenêtre d'invite de commandes</td>
+
+</tr>
+
+<tr>
+
+<td>UNDEFINED</td>
+
+<td>3-9</td><td>Ces handles sont définis individuellement par l'application et sont particuliers à chaque outil.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Les numéros de zéro à neuf désignent les 10&nbsp;premiers handles. Vous pouvez utiliser l'exécutable Cmd.exe pour lancer un programme et rediriger l'un de ces 10&nbsp;premiers handles définis pour ce programme. Pour spécifier le handle que vous voulez utiliser, tapez son numéro avant l'opérateur de redirection.   Si vous ne définissez aucun handle, l'opérateur de redirection &lt; par défaut en entrée est zéro (0) et l'opérateur de redirection &gt; par défaut en sortie est un (1).  Après avoir tapé l'opérateur &lt; ou &gt;, vous devez spécifier l'emplacement à partir duquel vous voulez lire ou écrire les données.  Vous pouvez spécifier un nom de fichier ou un autre handle existant.</p>  
+
+
+
+<p>Pour demander la redirection vers des handles existants, utilisez le et commercial (&amp;) suivi du numéro du handle vers lequel effectuer la redirection (par exemple, <b>&amp;</b><i>handle#</i>).  Dans l'exemple suivant, la commande permet de rediriger le handle&nbsp;2 (STDERR) vers le handle&nbsp;1 (STDOUT)&nbsp;:</p>
+
+
+
+<p><b>1&lt;&amp;2</b></p>
+
+
+
+<h2>Duplication des handles</h2>
+
+	
+
+<p>L'opérateur de redirection &amp; permet de dupliquer les sorties ou les entrées depuis un handle vers un autre.  Par exemple, pour écrire le résultat de la commande <b>dir</b> dans le fichier Fichier.txt et écrire les erreurs dans le fichier Fichier.txt, tapez&nbsp;:</p>
+
+
+
+<p><b>dir&gt;c:\fichier.txt 2&gt;&amp;1</b></p>
+
+
+
+<p>Lorsque vous dupliquez un handle, vous dupliquez toutes les caractéristiques du handle d'origine.  Par exemple, si un handle est caractérisé par des accès en écriture seule, tous les handles dupliqués à partir de ce handle disposent également d'accès en écriture seule.  Il est impossible de dupliquer un handle disposant d'accès en lecture seule dans un handle disposant d'accès en écriture seule.</p>  
+
+
+
+<h2>Redirection des entrées de commandes (&lt;)</h2>
+
+
+
+<p>Pour rediriger une entrée de commande à partir du clavier vers un fichier ou un périphérique, utilisez l'opérateur &lt;. Par exemple, pour récupérer l'entrée de commande pour la commande <b>sort</b> à partir du fichier Fichier.txt, tapez&nbsp;: </p>
+
+
+
+<p><b>sort&lt;fichier.txt </b></p>
+
+
+
+<p>Le contenu du fichier Fichier.txt s'affiche dans la fenêtre d'invite de commandes sous forme de liste classée par ordre alphabétique.</p>
+
+
+
+<p>L'opérateur &lt; permet d'ouvrir le fichier spécifié avec un accès en lecture seule. Par conséquent, si vous utilisez cet opérateur, vous ne pouvez pas modifier le fichier. Par exemple, si vous lancez un programme avec &lt;&amp;2, tous les essais de lecture du handle&nbsp;0 échouent car le handle&nbsp;2 a été à l'origine ouvert avec un accès en écriture seule.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+     Le numéro zéro est le numéro du handle par défaut utilisé avec l'opérateur de redirection &lt; en entrée.
+
+    </li>
+
+</ul>
+
+
+
+	<h2>Redirection des sorties de commandes (&gt;)</h2>
+
+	<p>
+
+Pratiquement toutes les commandes affichent en sortie des données sur la fenêtre d'invite de commandes. Même les commandes qui transférent ces données vers un lecteur de disque ou vers une imprimante affichent également des messages et des invites sur la fenêtre d'invite de commandes. </p>
+
+<p>
+
+Pour rediriger les données obtenues en sortie d'une commande à partir de la fenêtre d'invite de commandes vers un fichier ou un périphérique, utilisez l'opérateur &gt;. Vous pouvez utiliser cet opérateur avec la plupart des commandes. Par exemple, pour rediriger les résultats de la commande <b>dir</b> vers le fichier ListRép.txt, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir&gt;listrep.txt </b></p>
+
+<p>
+
+Si le fichier ListRép.txt n'existe pas, le programme Cmd.exe le crée. Si ce fichier existe, le programme remplace les données que ce fichier contient déjà par les données résultant de la commande <b>dir</b>. </p>
+
+
+
+<p>Pour lancer la commande <b>netsh routing dump</b> et envoyer le résultat dans le fichier Route.cfg, tapez&nbsp;:</p>
+
+<p><b>netsh routing dump</b>&gt;<b>c:\route.cfg</b></p>
+
+
+
+<p>L'opérateur &gt; permet d'ouvrir le fichier spécifié avec un accès en écriture seule. Par conséquent, si vous utilisez cet opérateur, vous ne pouvez pas lire le fichier.  Par exemple, si vous lancez un programme avec les opérateurs de redirection &gt;&amp;0, tous les essais d'écriture dans le handle&nbsp;1 échouent car le handle&nbsp;0 a été à l'origine ouvert avec un accès en lecture seule.</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+     Le numéro un est le numéro du handle utilisé par défaut avec l'opérateur de redirection &gt; des données en sortie.
+
+    </li>
+
+</ul>
+
+	
+
+	
+
+	<h2>Utilisation de l'opérateur &lt;&amp; pour rediriger les données en entrée et les dupliquer</h2>
+
+	
+
+	<p>Pour utiliser l'opérateur &lt;&amp; de redirection des données en entrée, le fichier que vous spécifiez doit déjà exister.  Si le fichier d'entrées existe, le programme Cmd.exe l'ouvre en lecture seule et transmet les caractères qu'il contient à la commande qui les utilise en tant que données d'entrée tout comme s'ils été avaient saisis à partir du clavier.  Si vous indiquez un handle, le programme Cmd.exe le duplique dans le handle existant dans le système.</p>
+
+
+
+<p>Par exemple, pour ouvrir le fichier Fichier.txt en tant que source à partir de laquelle lire les entrées et les transmettre au handle&nbsp;0 (STDIN), tapez&nbsp;:</p>
+
+<p><b>&lt;</b><b>fichier.txt</b></p>
+
+
+
+<p>Pour ouvrir le Fichier.txt, trier le contenu et afficher le résultat dans la fenêtre d'invite de commandes (STDOUT), tapez&nbsp;:</p>
+
+<p><b>sort&lt;</b><b>fichier.txt</b> </p>
+
+
+
+<p>Pour rechercher le Fichier.txt, puis rediriger le handle&nbsp;1 (STDOUT) et le handle&nbsp;2 (STDERR) vers le fichier Recherche.txt, tapez&nbsp;:</p>
+
+<p><b>findfile fichier.txt&gt;recherche.txt 2&lt;&amp;1</b></p>
+
+
+
+<p>Pour dupliquer le handle&nbsp;3, défini par un utilisateur, en tant que source de lecture des entrées vers le handle&nbsp;0 (STDIN), tapez&nbsp;:</p>
+
+<p><b>&lt;&amp;3</b></p>
+
+
+
+	
+
+	<h2>Utilisation de l'opérateur &gt;&amp; pour rediriger les données en sortie et les dupliquer</h2>
+
+	
+
+	<p>Si vous redirigez les données en sortie vers un fichier et si vous spécifiez un fichier existant, le programme Cmd ouvre ce fichier en écriture seule et remplace le contenu existant.  Si vous indiquez un handle, le programme Cmd.exe duplique le fichier dans le handle existant.</p>
+
+
+
+
+
+<p>Pour dupliquer le handle&nbsp;3 défini par l'utilisateur dans le handle&nbsp;1, tapez&nbsp;:</p>
+
+<p><b>&gt;&amp;3</b></p>
+
+
+
+<p>Pour rediriger toutes les données en sortie, y compris le handle&nbsp;2 (STDERR), à l'aide de la commande <b>ipconfig</b> vers le handle&nbsp;1 (STDOUT), puis les rediriger vers le fichier Sortie.log, tapez&nbsp;:</p>
+
+<p><b>ipconfig.exe&gt;&gt;sortie.log 2&gt;&amp;1</b></p>
+
+	
+
+	
+
+	<h2>Utilisation de l'opérateur de redirection &gt;&gt; pour ajouter des données</h2>
+
+<p>
+
+Pour ajouter les données obtenues en sortie d'une commande à la fin d'un fichier sans perdre les données qui s'y trouvent déjà, utilisez un double signe supérieur à (&gt;&gt;). Dans l'exemple suivant, la liste de répertoires obtenue par la commande <b>dir</b> est ajoutée dans le fichier ListRép.txt&nbsp;: </p>
+
+<p>
+
+<b>dir&gt;&gt;listrep.txt </b></p>
+
+
+
+<p>Pour ajouter les données obtenues par la commande <b>netstat</b> à la fin du fichier Tcpinfo.txt, tapez&nbsp;:</p>
+
+<p><b>netstat&gt;&gt;tcpinfo.txt</b></p>
+
+
+
+
+
+	<h2>Utilisation de la barre verticale (|)</h2>
+
+	
+
+	<p>L'opérateur (|) permet de récupérer les données obtenues en sortie (par défaut, STDOUT) d'une commande et de les rediriger en entrée (par défaut STDIN) d'une autre commande.  La commande suivante permet par exemple, de trier le contenu d'un répertoire&nbsp;:</p>
+
+<p><b>dir | sort</b></p>
+
+<p>Dans cet exemple, les deux commandes sont tout d'abord exécutées simultanément, puis, la commande <b>sort</b> s'interrompt jusqu'à réception des données obtenues en sortie de la commande <b>dir</b>. La commande <b>sort</b> utilise en entrée les données obtenues par la commande <b>dir</b> et transmet ses résultats au handle&nbsp;1 (STDOUT).</p>
+
+
+
+<h2>Combinaison de commandes et d'opérateurs de redirection</h2>
+
+<p>
+
+Vous pouvez créer des commandes personnalisées en combinant des commandes de filtre avec d'autres commandes et d'autres fichiers. Pour stocker les noms de fichiers qui contiennent la chaîne «&nbsp;LOG&nbsp;», utilisez par exemple, la commande suivante&nbsp;: </p>
+
+<p>
+
+<noloc><b>dir /b | find &quot;LOG&quot; &gt; loglist.txt </b></noloc></p>
+
+<p>
+
+
+
+Les résultats de la commande <b>dir</b> sont dirigés via la commande de filtre <b>find</b>.  Les noms de fichier qui contiennent la chaîne «&nbsp;LOG&nbsp;» sont stockés sous forme de liste (par exemple, NetshConfig.log, Logdat.svd et Monlog.bat) dans le fichier ListLog.txt.
+
+ </p>
+
+<p>
+
+Pour utiliser plusieurs filtres dans la même commande, séparez les filtres par le signe |. La commande suivante, par exemple, permet d'effectuer une recherche dans chaque répertoire du lecteur&nbsp;C, de trouver les noms de fichier contenant la chaîne «&nbsp;LOG&nbsp;» et de les afficher à raison d'un écran à la fois.</p>
+
+<p>
+
+<noloc><b>dir c:\ /s /b | find &quot;LOG&quot; | more </b></noloc></p>
+
+<p>
+
+En utilisant le signe |, Cmd.exe transmet les résultats de la commande <b>dir</b> via la commande de filtre <b>find</b>. La commande <b>find</b> permet de sélectionner uniquement les noms de fichier contenant la chaîne «&nbsp;LOG&nbsp;». La commande <b>more</b> affiche ensuite, écran par écran, les noms des fichiers sélectionnés par la commande <b>find</b>.  Pour plus d'informations sur les commandes de filtre, consultez <a id="specLoc" href="filters.htm">Utilisation des filtres</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

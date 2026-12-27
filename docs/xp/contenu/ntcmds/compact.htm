@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Compact</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Compact</h1>
+
+
+
+<p>Affiche et modifie la compression des fichiers ou des répertoires dans les partitions NTFS.  Utilisée sans paramètre, la commande <b>compact</b> affiche l'état de la compression du répertoire en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>compact</b> [{<b>/c</b>|<b>/u</b>}] <wbr>[<b>/s</b>[<b>:</b><i>rép</i>]] <wbr>[<b>/a</b>] <wbr>[<b>/i</b>] <wbr>[<b>/f</b>] <wbr>[<b>/q</b>] <wbr>[<i>NomFichier</i>[...]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>/c</b></dt>
+
+
+
+<dd>Compresse le répertoire ou le fichier indiqué.</dd>
+
+
+
+<dt><b>/u</b></dt>
+
+
+
+<dd>Décompresse le répertoire ou le fichier indiqué.</dd>
+
+	
+
+<dt><b>/s</b>:<i>rép</i></dt>
+
+
+
+<dd>Indique que l'action demandée (compression ou décompression) doit s'appliquer à tous les sous-répertoires du répertoire indiqué ou du répertoire en cours si aucun répertoire n'est spécifié.</dd><br>
+
+	
+
+<dt><b>/a</b></dt>
+
+
+
+<dd>Affiche les fichiers cachés ou les fichiers système.</dd>
+
+	
+
+<dt><b>/i</b></dt>
+
+
+
+<dd>Ne tient pas compte des erreurs.</dd>
+
+	
+
+<dt><b>/f</b></dt>
+
+
+
+<dd>Force la compression ou la décompression du répertoire ou du fichier indiqué. Ce paramètre est utilisé lorsque la compression d'un fichier est interrompue par une panne du système. Pour forcer la compression du fichier dans sa totalité, utilisez les paramètres <b>/c</b> et <b>/f</b> et spécifiez le fichier compressé partiellement.</dd>
+
+
+
+<dt><b>/q</b></dt>
+
+
+
+<dd>Signale uniquement les informations les plus importantes.</dd>
+
+
+
+<dt><i>NomFichier</i></dt>
+
+
+
+<dd>Indique le nom du fichier ou du répertoire. Vous pouvez utiliser plusieurs noms de fichier ainsi que des caractères génériques (* et ?).</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>La commande <b>compact</b>, version de la ligne de commandes propre au dispositif de compression du système de fichiers NTFS, affiche et modifie l'attribut de compression des fichiers et des répertoires placés dans des partitions NTFS. L'état de compression d'un répertoire indique si les fichiers ajoutés à ce répertoire seront automatiquement compressés. Lorsque vous définissez l'état de compression d'un répertoire, vous ne modifiez pas obligatoirement l'état de compression des fichiers qui s'y trouvent déjà.</li>
+
+
+
+<li>Vous ne pouvez pas utiliser <b>compact</b> pour lire, écrire ou monter des volumes déjà compressés par DriveSpace ou DoubleSpace.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour définir l'état de compression du dossier en cours, de ses sous-dossiers et des fichiers correspondants, à partir du dossier en cours, tapez la commande&nbsp;:</p>
+
+<p><b>compact /c /s</b></p>
+
+
+
+<p>Pour définir l'état de compression des fichiers du dossier en cours, de ses sous-dossiers et des fichiers contenus dans tous les sous-dossiers sans modifier l'état de compression du dossier en cours, à partir de celui-ci, tapez la commande&nbsp;:</p>
+
+<p><b>compact /c /s *.*</b></p>
+
+
+
+<p>Pour compresser un volume, à partir du dossier racine du volume, tapez la commande&nbsp;:</p>
+
+<p><b>compact /c /i /s:\</b></p>
+
+
+
+<p>Cet exemple définit l'état de compression du dossier racine et de tous les dossiers du volume et compresse chaque fichier du volume. Grâce au paramètre <b>/i</b>, aucun message d'erreur ne peut interrompre le processus de compression.</p>
+
+
+
+<p>Pour compresser tous les fichiers .bmp présents dans le répertoire \Tmp et dans tous ses sous-répertoires, sans modifier l'attribut de compression de ces répertoires, tapez la commande&nbsp;:</p>
+
+<p><b>compact /c /s:\tmp *.bmp</b></p>
+
+
+
+<p>Pour forcer la compression du fichier Zèbre.bmp qui avait été interrompue par une panne du système, tapez la commande&nbsp;:</p>
+
+<p><b>compact /c /f zebre.bmp</b></p>
+
+
+
+<p>Pour supprimer l'attribut de compression du répertoire C:\Tmp sans modifier l'état de compression des fichiers qui s'y trouvent, tapez la commande&nbsp;:</p>
+
+<p><b>compact /u c:\tmp</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

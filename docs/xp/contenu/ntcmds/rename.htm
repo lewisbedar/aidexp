@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>rename (ren)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>rename (ren)</h1>
+
+
+
+<p>Modifie le nom d'un fichier ou d'un groupe de fichiers.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>rename </b>[<i>Lecteur</i><b>:</b>][<i>Chemin</i></nobr>] <i>NomFichier1</i> <i>NomFichier2</i></p>
+
+
+
+<p><nobr><b>ren </b>[<i>Lecteur</i><b>:</b>][<i>Chemin</i></nobr>] <i>NomFichier1</i> <i>NomFichier2</i></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier1</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier ou du groupe de fichiers à renommer.</dd>
+
+
+
+	<dt><i>NomFichier2</i></dt>
+
+
+
+	<dd>Spécifie le nouveau nom du fichier. Si vous utilisez des caractères génériques (* et ?), <i>NomFichier2</i> désigne les nouveaux noms des fichiers. Il est impossible de désigner un nouveau lecteur ou chemin lorsque vous renommez des fichiers.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+	Modification des noms de fichier
+
+    <p>Vous pouvez renommer tous les fichiers correspondant au nom spécifié. Il est cependant impossible d'utiliser la commande <b>rename</b> pour renommer des fichiers qui se trouvent sur des unités différentes ou pour déplacer des fichiers dans un autre répertoire.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de caractères génériques dans la commande rename
+
+	<p>Il est possible d'utiliser des caractères génériques (* et ?) dans l'un ou l'autre des paramètres NomFichier. Si vous utilisez des caractères génériques dans <i>NomFichier2</i>, les caractères qu'ils représentent seront identiques aux caractères correspondants dans <i>NomFichier1</i>.</p>
+
+    </li>
+
+    <li>
+
+    La commande rename ne fonctionne pas si le paramètre <i>NomFichier2</i> existe déjà.
+
+	<p>
+
+Si, pour <i>NomFichier2</i>, vous spécifiez un nom de fichier qui existe déjà, la commande <b>rename</b> affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Nom de fichier déjà existant ou fichier introuvable </code></p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Supposez que vous souhaitiez modifier les extensions de tous les noms de fichier du répertoire en cours qui portent l'extension .txt en remplaçant par exemple, les extensions .txt par des extensions .doc. Pour cela, tapez&nbsp;: </p>
+
+<p>
+
+<code>ren *.txt *.doc </code></p>
+
+<p>
+
+Pour renommer un fichier ou un répertoire nommé Chap10 en Part10, tapez&nbsp;: </p>
+
+<p>
+
+<code>ren chap10 part10</code> </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="move.htm">Move</a></li><li><a href="copy.htm">Copy</a></li><li><a href="xcopy.htm">Xcopy</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>

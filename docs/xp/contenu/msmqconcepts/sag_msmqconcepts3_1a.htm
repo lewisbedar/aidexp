@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+    <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+        <title>
+Pare-feu Windows et Message&nbsp;Queuing</title>        
+        
+        
+        
+        
+        
+        <link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+            <link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+                
+    </head>
+    <body>
+        <div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+        <h1>Pare-feu Windows et Message&nbsp;Queuing</h1>
+        <p>Le pare-feu Windows est un pare-feu à mémoire d'état qui supprime tout le trafic entrant non&nbsp;sollicité ne correspondant pas soit au trafic envoyé en réponse à une demande de l'ordinateur (trafic sollicité), soit au trafic non&nbsp;sollicité qui a été spécifié comme autorisé (trafic exceptionnellement autorisé). Ce comportement du pare-feu Windows fournit un niveau de protection contre les utilisateurs et les programmes malveillants qui utilisent le trafic entrant non&nbsp;sollicité pour attaquer des ordinateurs.
+        </p>
+        <p>Sous Windows&nbsp;XP et Windows&nbsp;XP Service Pack&nbsp;1 (SP1), le pare-feu Windows est désactivé par défaut pour toutes les connexions, à moins que vous ne l'ayez activé explicitement à l'aide de l'Assistant Installation du réseau ou de l'Assistant Connexion Internet. Sous Windows&nbsp;XP Service Pack&nbsp;2 (SP2), le pare-feu Windows est globalement activé par défaut. Cela signifie que, par défaut, le pare-feu Windows est activé pour toutes les connexions d'un ordinateur exécutant Windows&nbsp;XP SP2, y compris les connexions LAN (câblées et sans fil), d'accès à distance et de réseau privé virtuel (VPN). Il est également activé par défaut pour les nouvelles connexions. Bien que ce comportement fournisse une meilleure protection pour les ordinateurs Windows&nbsp;XP, il peut perturber certains types de communication et affecter certaines applications, par exemple Message&nbsp;Queuing. Pour contourner ce problème, Windows&nbsp;XP SP2 permet aux administrateurs de définir une liste d'applications exceptionnellement autorisées, en spécifiant le chemin d'accès au nom de fichier du programme.</p>
+        <p>Par défaut, lorsque vous installez Message Queuing ou que vous effectuez une mise à niveau de Message Queuing sous Windows&nbsp;XP SP2, le programme d'installation ajoute automatiquement Message Queuing à la liste des applications exceptionnellement autorisées définie pour le pare-feu Windows. Pour les ordinateurs exécutant Windows&nbsp;XP SP2 et qui sont rattachés à un domaine, vous pouvez configurer les paramètres du pare-feu Windows à l'aide de Microsoft Active Directory, et les nouveaux paramètres du pare-feu Windows dans la stratégie de groupe de type configuration de l'ordinateur de Windows&nbsp;2000 ou Windows Server&nbsp;2003. Pour obtenir des informations sur la configuration de la stratégie de groupe pour le pare-feu Windows, consultez l'article technique relatif au déploiement des paramètres du pare-feu Windows pour Microsoft&reg; Windows&reg;&nbsp;XP avec le Service Pack&nbsp;2, disponible à l'adresse <a href="http://go.microsoft.com/fwlink/?LinkId=24283" target="_blank" rel="noopener">http://go.microsoft.com/fwlink/?LinkId=24283</a>. La stratégie de domaine se substituera aux paramètres du pare-feu Windows local.
+        </p>
+        <p>Vous pouvez également utiliser des scripts pour configurer Message&nbsp;Queuing pour le pare-feu Windows. Vous pouvez supprimer Message Queuing de la liste des applications exceptionnellement autorisées définie pour le pare-feu Windows en exécutant la commande suivante&nbsp;:</p>
+        <p><code><strong>netsh firewall delete allowedprogram program=</strong><em>%windir%\system32\mqsvc.exe</em> <strong>profile=</strong><em>all </em></code>
+        </p>
+        <p>Pour ajouter Message Queuing à la liste des applications exceptionnellement autorisées définie pour le pare-feu Windows, exécutez la commande suivante&nbsp;:</p>
+        <p><code><strong> netsh firewall&nbsp;add allowedprogram program=</strong><em>%windir%\system32\mqsvc.exe</em> <strong>name=</strong><em>msmq </em><strong>mode=</strong><em>enable </em><strong>scope=</strong><em>all </em><strong>profile=</strong><em>all</em></code></p>
+        <p></span>Pour afficher la liste des applications exceptionnellement autorisées et des applications désactivées pour le pare-feu Windows, exécutez la commande suivante&nbsp;:</p>
+        <p><code><strong> netsh firewall&nbsp;show allowedprogram mode=</strong><em>all&nbsp;</em></code> &nbsp;
+        <p>Par défaut, le pare-feu Windows bloque tous les appels de procédure distante (RPC) reçus sur le réseau. Si vous voulez utiliser les fonctionnalités Message&nbsp;Queuing via la technologie Distributed COM (DCOM), vous devez configurer le pare-feu Windows pour autoriser les demandes RPC sur l'ordinateur sur lequel vous installez Message&nbsp;Queuing. Pour ce faire, exécutez la commande suivante&nbsp;:</p>
+        <p><code><strong>netsh firewall&nbsp;set service type=</strong><em>rpcanddcom </em><strong>mode=</strong><em>enable</em> <strong>scope=</strong><em>all </em><strong>profile=</strong><em>all</em></code></p>
+        <p>Lors de l'installation de la prise en charge HTTP MSMQ, le programme d'installation installe automatiquement IIS (le service de publication World Wide Web), et crée une extension&nbsp;IIS pour Message Queuing (appelée MSMQ). Pour obtenir des informations sur la configuration de IIS pour le pare-feu Windows, reportez-vous à la documentation&nbsp;IIS.</p>
+    </body>
+</html>

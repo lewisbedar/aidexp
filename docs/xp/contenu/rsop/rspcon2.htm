@@ -1,0 +1,54 @@
+ 
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Jeu de stratégie résultant, Active Directory et priorité des stratégies</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Jeu de stratégie résultant, Active Directory et priorité des stratégies</h1>
+<p>Le service d'annuaire <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Active Directory</a> regroupe les informations sur tous les objets d'un réseau (notamment les utilisateurs, les ordinateurs et les imprimantes) et distribue ces informations via celui-ci. Par exemple, vous pouvez rechercher dans Active Directory une imprimante qui imprime en couleur et qui se trouve proche de votre ordinateur, un groupe d'utilisateurs gérés par une personne particulière ou un dossier partagé auquel un mot clé unique a été affecté.</p>
+
+<p>La <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">stratégie de groupe</a> utilise les <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe (GPO)</a> dans Active Directory pour stocker les paramètres des ordinateurs et utilisateurs, pour lesquels un administrateur peut effectuer les tâches suivantes&nbsp;:</p>
+<ul>
+    <li>Déployer les clés de registre (Modèles d'administration)</li>
+    <li>Déployer les logiciels (Installation de logiciel)</li>
+    <li>Déployer la sécurité&nbsp;: Safer, IPSec (Sécurité)</li>
+	<li>Déployer les scripts&nbsp;: Ouverture de session, Déconnexion, Démarrage, Arrêt (Scripts)</li>
+    <li>Configurer le navigateur (Maintenance de Internet Explorer)  </li>
+</ul>
+<p>Une fois qu'une stratégie a été définie pour un objet, elle est appliquée dès que cet objet ouvre une session sur le domaine. Lorsqu'un objet ouvre une session sur le réseau, les paramètres de la stratégie sont appliqués dans un ordre précis&nbsp;:</p>
+<ul>
+<li>Stratégie de l'unité d'organisation</li>
+<li>Stratégie du contrôleur de domaine (si le contrôleur de domaine demeure dans le conteneur de contrôleurs de domaine)</li> 
+<li>Stratégie de niveau domaine </li>
+<li>Stratégie de niveau site </li>
+<li>Stratégie locale</li> 
+</ul>
+<p>Un objet Stratégie de groupe peut écraser les attributs définis par un objet Stratégie de groupe précédemment appliqué. En outre, un administrateur peut affecter à une stratégie de site ou de domaine un attribut de non écrasement, ce qui permet d'appliquer en dernier un objet Stratégie de groupe particulier sans risque d'écrasement par les autres stratégies.</p>
+<p>Lorsqu'un objet Stratégie de groupe écrase les paramètres d'un objet Stratégie de groupe précédemment appliqué, il est <i>prioritaire</i> sur celui-ci. Lorsqu'un objet Stratégie de groupe est doté d'un attribut de non écrasement, il est prioritaire sur toutes les stratégies appliquées par la suite. Le jeu de stratégie résultant respecte cette procédure d'application des stratégies et suit le niveau de priorité de chaque objet Stratégie de groupe. Ainsi, la priorité des stratégies peut être supervisée et tout résultat anormal peut être traité. </p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="rspoverview.htm">Présentation du jeu de stratégie résultant</a>.</p>
+</body>
+</html>
+ 

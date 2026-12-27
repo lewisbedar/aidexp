@@ -1,0 +1,92 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Routage IPv6</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_IP_v6_imp_routing">Routage IPv6</a></h1>
+
+<p>Le routage est le processus de transfert de paquets entre des segments réseau connectés. Dans le cas d'un réseau IPv6, le routage est la partie du protocole IPv6 qui assure la transmission entre des hôtes appartenant à des segments réseau distincts.</p>
+
+<p>IPv6 est la messagerie où s'opèrent le tri et la livraison des données IPv6. Chaque paquet entrant ou sortant est appelé paquet IPv6. Un paquet IPv6 contient l'adresse source de l'hôte émetteur et l'adresse de destination de l'hôte destinataire. À la différence des adresses de la couche liaison, les adresses IPv6 de l'en-tête IPv6 demeurent généralement les mêmes lorsque le paquet parcourt un réseau IPv6.</p>
+
+<p>Le routage est la fonction principale du protocole IPv6. Les paquets IPv6 sont échangés et traités sur chaque hôte par le biais du protocole IPv6 sur la couche Internet.</p>
+
+<p>Les services de transport de l'hôte source transmettent les données sous la forme de segments TCP ou de messages UDP à la couche IPv6 inférieure. La couche IPv6 crée des paquets IPv6 à partir des informations d'adresses source et de destination permettant de router les données via le réseau. La couche IPv6 transmet ensuite les paquets à la couche liaison inférieure, où les paquets IPv6 sont convertis en trames en vue de leur transmission via un support de réseau physique. Ce processus se déroule en sens inverse sur l'hôte de destination.</p>
+
+<p>Les services de la couche IPv6 de chaque hôte émetteur examinent les adresses de destination de chaque paquet, les comparent au contenu d'une table de routage mise à jour localement puis déterminent la suite à donner à la transmission. Les routeurs IPv6 sont reliés à deux ou plusieurs segments réseau IPv6 configurés pour transmettre les paquets de l'un à l'autre.</p>
+
+<h2>Routeurs IPv6</h2>
+
+<p>Les segments réseau IPv6, également appelés liaisons ou sous-réseaux, sont connectés par des routeurs IPv6, qui assurent la transmission des paquets IPv6 d'un segment réseau à l'autre. Ce processus est appelé routage IPv6 et est illustré dans la figure suivante.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Routage IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s12ag_ip6.gif"></span>
+
+<p>Les routeurs IPv6 fournissent l'essentiel de l'infrastructure permettant de joindre deux ou plusieurs segments réseau IPv6 physiquement séparés. Tous les routeurs IPv6 présentent les caractéristiques suivantes&nbsp;:</p>
+
+<ul>
+<li>Les routeurs IPv6 sont physiquement des hôtes multiples.<p> Un hôte physiquement multiple est un hôte réseau utilisant deux interfaces de connexion réseau ou plus pour se connecter à chaque segment de réseau séparé physiquement.</p></li>
+
+<li>Les routeurs IPv6 transmettent des paquets pour les autres hôtes IPv6. <p>Les routeurs IPv6 sont différents des autres hôtes qui utilisent l'hébergement multiple. Un routeur IPv6 doit pouvoir transmettre la communication IPv6 entre réseaux pour les autres hôtes de réseau IPv6.</p></li>
+</ul>
+
+<p>Vous pouvez implémenter des routeurs IPv6 à l'aide de nombreux matériels et logiciels, notamment un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> et doté du protocole IPv6. Les routeurs qui ont la forme de dispositifs matériels dédiés exécutant des logiciels spécialisés sont courants. Quel que soit le type de routeur IPv6 que vous utilisez, la totalité du routage IPv6 dépend d'une table de routage pour la communication entre les segments réseau.</p>
+
+<h2>Tables de routage</h2>
+
+<p>Les hôtes IPv6 utilisent une table de routage pour gérer les informations sur les autres réseaux et hôtes IPv6. Un préfixe de réseau IPv6 et une longueur de préfixe permettent d'identifier les segments réseau. De plus, les tables de routage fournissent les informations nécessaires à chaque hôte local en indiquant comment communiquer avec les réseaux et hôtes distants.</p>
+
+<p>Il vous est possible, pour chaque ordinateur d'un réseau IPv6, de gérer une table de routage comportant une entrée pour chaque autre ordinateur ou réseau qui communique avec l'ordinateur local. En général, cette solution n'est pas pratique et il est préférable d'utiliser plutôt un routeur par défaut.</p>
+
+<p>Avant d'envoyer un paquet IPv6, un ordinateur intègre dans l'en-tête IPv6 son adresse IPv6 source et l'adresse IPv6 de destination (pour le destinataire). Il examine ensuite l'adresse IPv6 de destination, la compare avec le contenu d'une table de routage IPv6 mise à jour localement et entreprend l'action appropriée. L'ordinateur effectue l'une des trois tâches suivantes&nbsp;:</p>
+
+<ul>
+<li>Il transmet le paquet à une couche de protocole supérieure à IPv6 sur l'hôte local.</li>
+<li>Il transmet le paquet via l'une de ses interfaces réseau associées.</li>
+<li>Il rejette le paquet.</li>
+</ul>
+
+<p>IPv6 recherche dans la table de routage pour l'itinéraire qui correspond le plus à l'adresse IPv6 de destination. Vous trouverez ci-dessous un classement de l'itinéraire du plus spécifique au moins spécifique&nbsp;:</p>
+
+<ol>
+<li>Un itinéraire correspondant à l'adresse IPv6 de destination (itinéraire d'hôte d'une longueur de préfixe de 128&nbsp;bits).</li>
+<li>Un itinéraire correspondant à la destination possédant le préfixe le plus long.</li>
+<li>L'itinéraire par défaut (préfixe de réseau&nbsp;::/0).</li>
+</ol>
+
+<p>Si aucun itinéraire correspondant n'est trouvé, la destination est déterminée comme étant une destination sur liaison.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_routing_table.htm">la table de routage IPv6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+
+</body>
+</html>
+ 
+ 

@@ -1,0 +1,808 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<noloc><title>Logman</title></noloc>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<noloc><h1>Logman</h1></noloc>
+
+
+
+<p>Gère et planifie les collections des journaux de suivi d'événements et de compteur de performances sur les systèmes locaux et distants.</p>
+
+
+
+<h2>Verbes de la syntaxe</h2>
+
+
+
+<p><noloc><nobr><b>Logman</b> [<b>create</b> {<i>counter</i> | <i>trace</i>} <i>collection_name</i> </nobr></noloc> ] [<noloc><b>start</b> <i>collection_name</i>] </noloc> <noloc>[<b>stop</b>  <i>collection_name</i>]</noloc> [<noloc><b>delete</b> <i>collection_name</i>]</noloc> [<noloc><b>query</b> {<i>collection_name</i>|<b>providers</b>}]</noloc> [<noloc><b>update</b> <i>collection_name</i>]</noloc></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+
+
+<noloc><dt><b>create</b> {<i>counter</i> | <i>trace</i>} <i>collection_name</i> </dt></noloc>
+
+
+
+<dd>Crée des interrogations pour les collections de compteurs ou d'événements. Vous pouvez utiliser les options de la ligne de commande pour spécifier les paramètres.</dd>
+
+
+
+<noloc><dt><b>start</b> <i>collection_name</i></dt></noloc>
+
+
+
+<dd>Démarre l'interrogation pour la collection de données <i>nom_collection</i>. Utilisez cette option pour passer des collections planifiées aux collections manuelles. Utilisez le paramètre <b>update</b> de la ligne de commande avec heure de début&nbsp;(-b), heure de fin&nbsp;(-e) ou durée de répétition&nbsp;(-rt) pour replanifier les collections.</dd>
+
+
+
+<dt><b>stop</b> <i>nom_collection</i></dt>
+
+
+
+<dd>Arrête l'interrogation pour la collection de données <i>nom_collection</i>. Utilisez cette option pour passer des collections planifiées aux collections manuelles. Utilisez le paramètre <b>update</b> de la ligne de commande avec heure de début&nbsp;(-b), heure de fin&nbsp;(-e) ou durée de répétition&nbsp;(-rt) pour replanifier les collections.</dd>
+
+
+
+<dt><b>delete</b> <i>nom_collection</i></dt>
+
+
+
+<dd>Supprime l'interrogation pour la collection de données <i>nom_collection</i>. Si le <i>nom_collection</i> n'existe pas, une erreur est renvoyée.</dd>
+
+
+
+<dt><b>query</b> {<i>nom_collection</i>|<b>providers</b>}</dt>
+
+
+
+<dd>Si aucun <i>nom_collection</i> ou <b>fournisseur</b> n'est donné, l'état de toutes les interrogations pour les collections existantes s'affiche. Utilisez <i>nom_collection</i> pour afficher les propriétés d'une collection donnée. Pour afficher les propriétés sur des ordinateurs distants, utilisez l'option&nbsp;<b>-s</b> <i>ordinateur distant</i> dans la ligne de commande. Utilisez <b>fournisseurs</b> comme mot clé à la place de <i>nom_collection</i> pour afficher les fournisseurs enregistrés qui sont installés sur votre système local. Pour répertorier les fournisseurs enregistrés qui sont installés sur le système distant, utilisez l'option <b>-s</b> dans la ligne de commande.</dd>
+
+
+
+<noloc><dt><b>update</b> <i>collection_name</i></dt></noloc>
+
+
+
+<dd>Met à jour les interrogations pour les collections de compteurs et d'événements. Dans le cas des collections pour les compteurs, les modifications apportées à l'interrogation s'arrêteront, puis les collections redémarreront. Dans le cas des collections pour le suivi d'événements, utilisez les paramètres suivants dans la ligne de commande pour effectuer une interrogation sans arrêter la collection&nbsp;: <b>-p</b> <i>fournisseur</i> [<b>(</b><i>indicateurs</i>[<b>,</b><i>indicateurs ...</i>]<b>)</b>] <i>Niveau</i>, <noloc><b>- max</b></noloc> <i>n</i>, <noloc><b>- o</b></noloc> <i>NomChemin</i>, <noloc><b>-ft</b></noloc> <i>mm:ss</i>, ou <noloc><b>-fd</b></noloc>.</dd>
+
+
+
+</dl>
+
+
+
+<h2>Options de syntaxe</h2>
+
+
+
+<p><nobr> [<b>-s</b> <i>nom_ordinateur</i>] [<b>-config</b> <i>NomFichier</i>] [<b>-b</b> <i>M/j/aaaa h:mm:ss</i>[<i>AM</i> | <i>PM</i>]] </nobr> [<b>-e</b> <i>M/j/aaaa h:mm:ss</i>[<i>AM</i> | <i>PM</i>]] [<b>-m</b> [<i>démarrer</i>] [<i>arrêter</i>]] [-[-]<b>r</b>] [<b>-o</b> {<i>Chemin</i> | <i>journal_compteurDNS!</i>}] [<b>-f</b> {<i>bin</i> | <i>bincirc </i> | <i>csv</i> | <i>tsv</i> | <i>SQL</i>}] [-[-]<b>a</b>] [-[-]<b>v</b> [{<i>nnnnn</i> | <i>mmjjhhmm</i>}]] [-[-] <b>rc</b> [<i>NomFichier</i>]] [-[-] {<i>valeur</i> <b>max</b>}] [-[-]<b>cnf</b> <i>[[[hh:]]mm:]ss</i>] [<b>-c</b> {<i>Chemin</i> [<i>chemin ...</i>] | <b>-cf</b> <i>NomFichier</i>}] [<b>-si</b> <i>[[hh:]mm:]ss</i>] [<b>-ln</b> <i>nom_journal</i>] [<b>-ets</b>] [-[-] <b>rt</b>] [<b>-p</b> {<i>GUID</i> | <i>fournisseur</i> [(<i>indicateurs</i> [,<i>indicateurs...</i>]}] <i>Niveau</i> | <b>-pf</b> <i>NomFichier</i>}] [-[-] <b>ul</b>] [<b>-bs</b> <i>valeur</i>] [<b>-ft</b> <i>[[hh:]mm:]ss</i>] [<b>-nb</b> <i>min max</i>] [<b>-fd</b> <i>nom journal</i>] [-[-]<b>u</b> <i>mot de passe utilisateur</i>] [<b>-rf</b> <i>[[hh:]mm:]ss</i>] [<b>-y</b>] [<b>-mode</b> {<i>mode_suivi</i> [<i>mode_suivi ...</i>]}]</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+
+
+<dt><b>-s</b> <i>nom_ordinateur</i></dt>
+
+
+
+<dd>Spécifie que les commandes créer, arrêter, supprimer ou mettre à jour seront exécutées sur le système distant. Par défaut, le système local est utilisé pour les commandes.</dd>
+
+
+
+<dt><b>-config</b> <i>Nom_fichier</i></dt>
+
+
+
+<dd>Spécifie le chemin d'accès du fichier de paramètres contenant les paramètres de la ligne de commande.</dd>
+
+
+
+<dt><b>-b</b> <i>M/j/aaaa h:mm:ss</i>[<i>AM</i> | <i>PM</i>]</dt>
+
+
+
+<dd>Précise l&rsquo;heure de début des collections (format 24&nbsp;heures). Vous pouvez également spécifier l'heure de début des collections au format&nbsp;12 heures en ajoutant AM ou PM dans la ligne de commande. Sauf spécification contraire, le jour et l'heure en cours sont utilisés par défaut. Utilisez l'option de démarrage manuel pour démarrer la collection immédiatement.</dd>
+
+
+
+<dt><b>-e</b> <i>M/j/aaaa h:mm:ss</i>[<i>AM</i> | <i>PM</i>]</dt>
+
+
+
+<dd>Précise l&rsquo;heure de fin des collections (format 24&nbsp;heures). Vous pouvez également spécifier l'heure de fin des collections au format&nbsp;12&nbsp;heures en ajoutant AM ou PM dans la ligne de commande. Sauf spécification contraire, le jour et l'heure en cours sont utilisés par défaut. Utilisez l'arrêt manuel puis répétez l'option pour spécifier une heure d'arrêt avant l'heure actuelle, ou vous recevrez un message d'erreur.</dd>
+
+
+
+<dt><b>-m</b> <b>start</b> <b>stop</b></dt>
+
+
+
+<dd>Spécifie que les collections s'arrêtent et démarrent manuellement en utilisant les paramètres <b>démarrer</b> et <b>arrêter</b> dans la ligne de commande. Vous ne pouvez pas utiliser conjointement les paramètres <b>-m</b> <b>démarrer</b> et <b>-b</b>, ou <b>-m</b> <b>arrêter</b> et <b>-e</b>, ou <b>-rf</b> dans la ligne de commande pour la même interrogation.</dd>
+
+
+
+<dt>-<b>r</b></dt>
+
+
+
+<dd>Répète la collection tous les jours aux périodes spécifiées par les options <b>-b</b> et <b>-rf</b>, ou les options <b>-b</b> et <b>-e</b>. Cette commande est valide uniquement pour les périodes de début et de fin spécifiées le même jour, le même mois et la même année.</dd>
+
+
+
+<dt>--<b>r</b></dt>
+
+
+
+<dd>Désactive l'option de répétition.</dd>
+
+
+
+<dt><b>-o</b> {<i>Chemin</i> | <i>Journal_compteurDSN!</i>}</dt>
+
+
+
+<dd>Spécifie le chemin d'accès au fichier de sortie qui rassemble les données de suivi d'événements et de compteur de performances, ou l'emplacement de la base de données et du groupe de données&nbsp;SQL. Pour spécifier&nbsp;SQL avec le format DSN!journal_compteur, utilisez l'option <b>-f</b> dans la ligne de commande. Par défaut, le nom du fichier journal est composé du nom de la requête de collection, suivi de l'extension&nbsp;.blg pour les compteurs de performances ou&nbsp;.etl pour les données de suivi.</dd>
+
+
+
+<dt><b>-f</b> {<b>bin</b> | <b>bincirc </b> | <b>csv</b> | <b>tsv</b> | <b>SQL</b>}</dt>
+
+
+
+<dd>Spécifie le format de fichier utilisé pour recueillir les données de suivi et de compteur de performances. Vous pouvez utiliser des formats binaires, binaires circulaires, séparés par des virgules et des tabulations, ou des formats de base de données&nbsp;SQL pour les relevés de compteurs de performances. Vous devez utiliser l'option <b>-o</b> dans la ligne de commande avec l'option Journal_CompteurDNS!. Pour les formats de bases de données&nbsp;SQL, le DNS (Database System Name) doit être prédéfini et les autorisations doivent être accordées pour l'écriture dans la base de données. Le <i>journal_compteur</i> est créé dans la base de données et il est spécifié par le&nbsp;DSN. La valeur par défaut est binaire.</dd>
+
+
+
+<dt>-<b>a</b></dt>
+
+
+
+<dd>Utilisez cette option si vous souhaitez ajouter le fichier.</dd>
+
+
+
+<dt>--<b>a</b></dt>
+
+
+
+<dd>Désactive l'option de la commande d'ajout et retourne au mode de remplacement.</dd>
+
+
+
+<dt>-<b>v</b> {<b>nnnnn</b> | <b>mmjjhhmm</b>}</dt>
+
+
+
+<dd>Joint les informations de contrôle de version à la fin du fichier de sortie et du nom du chemin d'accès. Utilisez le format numérique <i>nnnnn</i>, ou le format de date <i>mmjjhhmm</i> (mois, jour, 24 heures, minute) pour le contrôle de version.</dd>
+
+
+
+<dt>--<b>v</b></dt>
+
+
+
+<dd>Désactive l'option de version.</dd>
+
+
+
+<dt>-<b>rc</b> <i>NomFichier</i></dt>
+
+
+
+<dd>Spécifie que cette commande doit être exécutée après la fermeture du fichier, durant la période de collecte ou à la fin de celle-ci. Utilisez l'option <b>-rf</b> avec <b>-cnf</b> pour fermer les fichiers durant les périodes de collecte. Si vous utilisez l'option <b>-stop</b>, cette commande n'est pas désactivée. Les commandes sont toujours exécutées au premier plan.</dd>
+
+
+
+<dt>--<b>rc</b></dt>
+
+
+
+<dd>Désactive l'exécution de cette option de commande.</dd>
+
+
+
+<dt>-<b>max</b> <i>valeur</i></dt>
+
+
+
+<dd>Indique la taille maximale en méga-octets du fichier journal obtenu. Si la taille du journal dépasse la taille maximale autorisée, la collecte s&rsquo;arrête. Pour une base de données&nbsp;SQL, la taille maximale correspond au nombre d&rsquo;enregistrements à écrire.</dd>
+
+
+
+<dt>--<b>max</b></dt>
+
+
+
+<dd>Désactive l'option de taille limite maximale. Il s'agit de l'option par défaut.</dd>
+
+
+
+<dt>-<b>cnf</b> <i>[[hh:]mm:]ss</i></dt>
+
+
+
+<dd>Crée un nouveau fichier lorsque les fichiers de sortie dépassent une taille maximale ou lorsque l'heure spécifiée est écoulée. Vous devez inclure l'option <b>-v</b> lorsque vous exécutez cette commande. Par défaut, un seul fichier journal est créé durant chaque collecte.</dd>
+
+
+
+<dt>--<b>cnf</b></dt>
+
+
+
+<dd>Désactive l'option de création de nouveau fichier.</dd>
+
+
+
+<dt><b>-c</b> {<i>Chemin</i> [<i>chemin ...</i>] | <b>-cf</b> <i>NomChemin</i>}</dt>
+
+
+
+<dd>Spécifie le chemin du compteur de performances vers le journal, ou spécifie le nom du chemin du fichier journal qui répertorie ces compteurs. Pour répertorier plusieurs chemins de compteurs, séparez la ligne de commande par un espace, ou utilisez l'option <b>-cf</b> pour répertorier les chemins de compteurs dans un fichier d'entrée, à raison d'une entrée par ligne. 
+
+
+
+<p>Le format général des chemins de compteur est le suivant&nbsp;: [\\<i>Ordinateur</i>]\<i>objet</i>[parent/<i>instance#index</i>]\<i>compteur</i>] où&nbsp;:</p>
+
+<p>Les composants parent, instance, index et compteur du format peuvent contenir un nom valide ou un caractère générique. Les composants ordinateur, parent, instance et index ne sont pas nécessaires pour tous les compteurs.</p>
+
+<p>Vous déterminez les chemins d'accès des compteurs en fonction du compteur proprement dit. Par exemple, l'objet <i>DisqueLogique</i> a un <i>index</i> d'instance. Vous devez donc spécifier le <i>#index</i> ou un caractère générique. Par conséquent, vous pouvez utiliser le format suivant&nbsp;:</p>
+
+<p>\DisqueLogique(*/*#*)\*</p>
+
+<p>Par comparaison, l'objet <i>Processus</i> ne nécessite pas d'<i>index</i> d'instance. Par conséquent, vous pouvez utiliser le format suivant&nbsp;:</p>
+
+<p>\Processus(*)\Processus ID</p>
+
+<p>La liste ci-dessous présente les formats possibles&nbsp;:</p>
+
+<ul>
+
+<li>\\machine\objet(parent/instance#index)\compteur</li>
+
+<li>\\machine\objet(parent/instance)\compteur</li>
+
+<li>\\machine\objet(instance#index)\compteur</li>
+
+<li>\\machine\objet(instance)\compteur</li>
+
+<li>\\machine\objet\compteur</li>
+
+<li>\objet(parent/instance#index)\compteur</li>
+
+<li>\objet(parent/instance)\compteur</li>
+
+<li>\objet(instance#index)\compteur</li>
+
+<li>\objet(instance)\compteur</li>
+
+<li>\objet\compteur</li>
+
+</ul>
+
+
+
+<p>Si un caractère générique est spécifié dans le nom du parent, toutes les instances de l'objet spécifié correspondant à l'instance spécifiée et aux champs du compteur sont renvoyées.</p>
+
+<p>Si un caractère générique est spécifié dans le nom de l'instance, toutes les instances de l'objet et de l'objet parent spécifiés seront renvoyées si tous les noms d'instance correspondant à l'index spécifié correspondent au caractère générique.</p>
+
+<p>Si un caractère générique est spécifié dans le nom de compteur, tous les compteurs de l'objet spécifié sont renvoyés.</p>
+
+<p>Les chemins de compteur partiels (par exemple, pro*) ne sont pas pris en charge.</p>
+
+</dd>
+
+
+
+<dt><b>-si</b> <i>[[hh:]mm:]ss</i></dt>
+
+
+
+<dd>Spécifie les intervalles d'échantillonnage des compteurs de performances en heures, minutes et secondes. La valeur par défaut  est&nbsp;15&nbsp;secondes.</dd>
+
+
+
+<dt><b>-ln</b> <i>nom_journal</i></dt>
+
+
+
+<dd>Spécifie un nom défini par l'utilisateur pour la session du journal de suivi d'événements. Par défaut, le nom de collection est utilisé comme nom de journal.</dd>
+
+
+
+<dt><b>-ets</b></dt>
+
+
+
+<dd>Crée et démarre une session de suivi d'événements avec les options spécifiées sur la ligne de commande. Vous pouvez utiliser ce paramètre facultatif avec les paramètres <b>create trace</b>, <b>update</b>, <b>query</b> et <b>delete</b>.</dd>
+
+
+
+<dt>-<b>rt</b></dt>
+
+
+
+<dd>Spécifie que la session de suivi d'événements s'exécute en mode temps réel, et n'est pas enregistrée dans un fichier. Par défaut, les données sont enregistrées dans un fichier. </dd>
+
+
+
+<dt>--<b>rt</b></dt>
+
+
+
+<dd> Désactive l'option de journalisation en temps réel. </dd>
+
+
+
+<dt><b>-p</b> {<i>GUID</i> | <i>fournisseur</i> [(<i>indicateurs</i>[<i>,indicateurs ...</i>])] <i>Niveau</i>] | <b>-pf</b>  {<i>NomFichier</i>}</dt>
+
+
+
+<dd>Spécifie les fournisseurs (collecteurs de données de suivi) à utiliser pour effectuer un suivi de la collecte des données. Utilisez les fournisseurs des interrogations logman pour trouver le <i>nomf</i> (fournisseurs nommés) dans la liste des fournisseurs enregistrés. Utilisez l'option <b>-pf</b> pour répertorier plusieurs fournisseurs. L'option <b>-pf</b> identifie le fichier d'entrée contenant le nom des fournisseurs. Les noms des fournisseurs sont insérés entre des guillemets droits&nbsp;(&quot;&quot;), ou dans le cas des GUID, entre des accolades, des masques d'indicateurs et des entiers (activer le niveau). Les indicateurs sont au format hexadécimal&nbsp;(OXFFFF) ou (indicateur, indicateur).</dd>
+
+
+
+<dt>-<b>ul</b></dt>
+
+
+
+<dd>Spécifie que la session de suivi d'événements est exécutée en mode utilisateur. Si vous utilisez l'option <b>-ul</b>, seul un fournisseur peut être activé pour la session de suivi d'événements.</dd>
+
+
+
+<dt>--<b>ul</b></dt>
+
+
+
+<dd>Spécifie que le mode utilisateur est désactivé, et la session de suivi d'événements est exécutée en mode kernel.</dd>
+
+
+
+<dt><b>-bs</b> <i>valeur</i></dt>
+
+
+
+<dd>Indique la taille de la zone tampon en <i>n</i> kilo-octets pour les collections de données de suivi.</dd>
+
+
+
+<dt><b>-ft</b> <i>[[hh:]mm:]ss</i></dt>
+
+
+
+<dd>Spécifie l'intervalle de l'horloge de vidage en minutes et en secondes pour les collections de données de suivi.</dd>
+
+
+
+<dt><b>-nb</b> <i>min max</i></dt>
+
+
+
+<dd>Spécifie le nombre minimal et le nombre maximal de tampons pour la collection des données de suivi.  La valeur minimale par défaut correspond au nombre de processeurs sur le système, plus deux. La valeur maximale par défaut correspond à&nbsp;25.</dd>
+
+
+
+<dt><b>-fd</b> <i>nom_journal</i></dt>
+
+
+
+<dd>Vide tous les tampons actifs d'une session de suivi d'événements existante sur un disque. Utilisez cette commande avec l'option <b>-ln</b>.</dd>
+
+
+
+<dt>-<b>u</b> <i>mot de passe utilisateur</i></dt>
+
+
+
+<dd>Spécifie le mot de passe et le nom de compte que l'interrogation utilise sur les systèmes locaux ou distants. Pour démarrer la collecte des données des interrogations de données, enregistrez les journaux et les alertes de performance sur un système distant. Vous pouvez utilliser <b>*</b> comme mot de passe dans la ligne de commande pour générer une invite pour le mot de passe.</dd>
+
+
+
+<dt>--<b>u</b></dt>
+
+
+
+<dd>Rétablit le nom de compte au compte de service des journaux et alertes de performance.</dd>
+
+
+
+<dt><b>-rf</b> <i>[[hh:]mm:]ss</i></dt>
+
+
+
+<dd>Spécifie que les collections sont exécutées pendant une durée définie.</dd>
+
+
+
+<dt><b>-y</b></dt>
+
+
+
+<dd>Annule les paramètres d'un nom de collection et applique les nouveaux paramètres sans interroger l'utilisateur final.</dd>
+
+
+
+<dt><b>-mode</b> {<i>mode_suivi</i> [<i>mode_suivi ...</i>]}</dt>
+
+
+
+<dd>Spécifie les options avancées pour les sessions de suivi uniquement lorsque <i>mode_suivi</i> peut être <b>globalsequence</b>, <b>localsequence</b> ou <b>pagedmemory</b>. <b>Globalsequence</b> spécifie que le journal d'événements ajoute un numéro de séquence à chaque événement qu'il reçoit, quelle que soit la session de suivi qui a reçu l'événement. <b>Localsequence</b> spécifie que le journal d'événements ajoute un numéro de séquence pour les événements reçus lors d'une session de suivi donnée. Lorsque l'option <b>localsequence</b> est utilisée, des numéros de séquence en double peuvent exister entre toutes les sessions, mais les numéros de séquence sont uniques au sein de chaque session de suivi. <b>Pagedmemory</b> spécifie que le journal d'événements utilise une mémoire paginée et non la mémoire pool par défaut non paginée pour ses affectations de mémoires tampon internes.</dd>
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>
+
+Les options valides pour les verbes de la ligne de commande <b>create</b> <b>update</b>, <b>start</b>, <b>stop</b>, <b>delete</b>, et <b>query</b> sont&nbsp;:
+
+<p><b>-s</b> <i>nom machine distante</i></p>
+
+<p>-[-]<b>u</b> <i>Domaine</i>/<i>mot de passe utilisateur</i></p>
+
+</li>
+
+<li>
+
+Les options valides pour les verbes <b>create</b> et <b>update</b>, et les options pour <i>compteur</i> et <i>suivi</i> sont&nbsp;:
+
+<p><b>-y</b></p>
+
+<p><b>-b</b> <i>M/jaaaa h:mm:ss [AM|PM]</i></p>
+
+<p><b>-e</b> <i>M/j/aaaa h:mm:ss [AM|PM]</i></p>
+
+<p><b>-rf</b> <i>hh:mm:ss</i></p>
+
+<p><b>-m</b> <i>start stop</i></p>
+
+<p><b>-f</b> <i>bin|bincirc</i></p>
+
+<p><b>-[-]r</b></p>
+
+<p><b>-o</b> <i>PathName</i></p>
+
+<p><b>-[-]a</b></p>
+
+<p><b>-[-]v</b> <i>nnnnn|mmddhhmm</i></p>
+
+<p><b>-[-]rc</b> <i>command pathname</i></p>
+
+<p><b>-[-]max</b> <i>n</i></p>
+
+<p><b>-[-]cnf</b> <i>hh:mm:ss</i></p>
+
+</li>
+
+<li>
+
+Common options for <i>counters</i> only are:
+
+<p><b>-f</b> <i>bin|bincirc|csv|tsv|SQL</i></p>
+
+<p><b>-o</b> <i>PathName</i> | <i>DSN!counter_log</i></p>
+
+</li>
+
+<li>
+
+Common options for <b>create</b> <i>counter</i> are:
+
+<p><b>-c</b> <i>counterpath</i> | <b>-cf</b> <i>input file</i></p>
+
+<p><b>-si</b> [[<i>hh:</i>]<i>mm:</i>]<i>ss</i></p>
+
+<p>Ces options mettent à jour le compteur, et elles arrêteront et démarreront les collectes.</p>
+
+</li>
+
+<li>
+
+Les options de la commande <b>update</b> pour la collection pour le suivi sont&nbsp;:
+
+<p><b>- max</b> <i>n</i></p>
+
+<p><b>- o</b> <i>PathName</i></p>
+
+<p><b>-ft</b> <i>mm:ss</i></p>
+
+<p><b>-fd</b></p>
+
+<p>Ces options interrogeront les collections pour le suivi sans arrêter les collections.</p>
+
+</li>
+
+<li>
+
+Valid options with <i>counters</i> only are:
+
+<p><b>-f</b> <i>bin|bincirc|csv|tsv|SQL</i></p>
+
+<p><b>-o</b> <i>PathName</i> | <i>DSN!counter_log</i></p>
+
+</li>
+
+<li>
+
+Valid options with <b>create</b> <i>counter</i> commands are:
+
+<p><i>chemincompteur</i> | <b>-cf</b> <i>fichier entrée</i></p>
+
+<p><b>-si</b> <i>hh:mm:ss</i></p>
+
+</li>
+
+<li>
+
+Les options valides pour les commandes <b>create</b> <i>suivi</i> sont&nbsp;:
+
+<p> <b>-ln</b> <i>nom journal</i></p>
+
+<p><b>-[-]rt</b></p>
+
+<p><b>-p</b> <i>Guid | fournisseur (indicateurs[,indicateurs ...]) niveau</i> | <b>-pf</b> <i>NomFichier</i></p>
+
+<p><b>-[-]ul</b></p>
+
+<p><b>-bs</b> <i>n</i></p>
+
+<p><b>-ft</b> <i>mm:ss</i></p>
+
+<p><b>-nb</b> <i>min max</i></p>
+
+<p><b>-fd</b> <i>nom journal</i></p>
+
+<p><b>-ets</b></p>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-config</b>
+
+<p>Le contenu du fichier de paramètres utilisé avec l'option <b>-config</b> doit avoir le format suivant&nbsp;:</p>
+
+<p>[<i>option_commande</i>]</p>
+
+<p><i>valeur</i></p>
+
+où <i>option_commande</i> est une option de ligne de commande et <i>valeur</i> spécifie sa valeur. Par exemple&nbsp;:
+
+<p>[create]</p>
+
+<p>counter logx</p>
+
+<p>[-s]</p>
+
+<p>mysystem</p>
+
+<p>[-u]</p>
+
+<p>mypassword</p>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-mode</b>
+
+<p>Utilisez cette option uniquement si vous êtes un utilisateur avancé.</p>
+
+</li>
+
+<li>
+
+<p>Gestion de l'analyseur de performances</p>
+
+<p>Vous pouvez utiliser <b>Logman</b> pour gérer les systèmes qui fonctionnent sous Windows&nbsp;2000 ou Windows&nbsp;XP.</p>
+
+</li>
+
+<li>
+
+<p>Pour plus d'informations sur l'incorporation de <b>Logman</b> dans vos scripts <a class="glossaire" role="button" tabindex="0" title="Infrastructure de gestion qui, dans Windows, prend en charge la surveillance et le contrôle des ressources du système par l&#x27;intermédiaire d&#x27;un jeu commun d&#x27;interfaces, et qui fournit un modèle de fonctionnement, de configuration et d&#x27;état de Windows qui se caractérise par sa cohérence et son organisation logique.">Windows Management Instrumentation (WMI)</a>, reportez-vous à l'analyse et aux journaux de scripts à l'adresse <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=257" title="http://www.microsoft.com/" target="_blank" rel="noopener"><noloc>site Web des kits de ressources Microsoft Windows</noloc></a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Les formats de date dans les exemples suivants sont uniquement pour l'heure américaine locale.</p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour les collections de compteurs avec des heures de début et de fin et répéter les collections, les numéros de contrôle de version, les chemins de compteurs et les intervalles d'échantillonnage, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman create counter daily_perf_log -b 7/27/2000 13:00:00 -e 7/27/2000 15:00:00 -r -v mmddhhmm -c &quot;\Processor(_Total)\% Processor Time&quot; &quot;\Memory\Available bytes&quot; -si 00:15 -o &quot;c:\perflogs\daily_log&quot;</b></p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour les collections avec des heures de début et de fin et répéter les collections, les collections de fichiers de sortie, les numéros de contrôle de version, les chemins de compteurs et les intervalles d'échantillonnage, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman create counter daily_perf_log -b 7/27/2000 13:00:00 -e 7/27/2000 15:00:00 -r -o &quot;c:\perflogs\daily_log&quot; -v mmddhhmm -c &quot;\Processor(_Total)\% Processor Time&quot; &quot;\Memory\Available bytes&quot; -si 00:15</b></p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour les collections en utilisant le fichier de configuration à la place du fichier de ligne de commande, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman -config file daily_perf.txt</b></p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour le suivi avec des heures de début et de fin et répéter les collections, les numéros de contrôle de version, les noms des fournisseurs, les collections de fichiers d'entrée et de sortie, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman create trace daily_kernel_trace_log -b 7/27/2000 13:00:00 -e 7/27/2000 15:00:00 -r -v mmddhhmm -p &quot;Windows Kernel Trace&quot; 0xFFFFFFFF -rf 100 -o &quot;c:\perflogs\daily_nt_trace&quot; </b></p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour le suivi avec des heures de début et de fin et répéter les collections, les numéros de contrôle de version, les noms de GUID et de journaux, les collections de fichiers d'entrée et de sortie, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman create trace daily_lsass_trace_log -b 7/27/2000 13:00:00 -e 7/27/2000 15:00:00 -r -v mmddhhmm  -p &quot;Local Security Authority(LSA) &quot; 0x00000001 -rf 30:00 -o &quot; c:\perflogs\daily_lsass_trace&quot;</b></p>
+
+
+
+<p>Pour créer des interrogations quotidiennes pour les compteurs avec des heures de début et de fin et répéter les collections, les numéros de contrôle de version, les chemins de compteurs, les intervalles d'échantillonnage et les formats&nbsp;SQL ainsi que les collections de fichiers de sortie, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman create counter daily_perf_log -b 7/27/2000 13:00:00 -e 7/27/2000 15:00:00 -r -v mmddhhmm -c &quot;\Processor(_Total)\% Processor Time&quot; &quot;\Memory\Available bytes&quot; -si 00:15 -f sql  -o perfdb!daily_log</b></p>
+
+
+
+<p>Pour démarrer les collections quotidiennes avec des intervalles d'échantillonnage, des mots de passe et noms de comptes, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman start daily_perf_log -s \\%computer_name% -u admin &quot;adminpassword&quot;</b></p>
+
+
+
+<p>Pour démarrer les collections de données manuelles, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman start daily_perf_log</b></p>
+
+
+
+<p>Pour arrêter les collections de données, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman stop daily_perf_log</b></p>
+
+
+
+<p>Pour supprimer les collections de données, tapez&nbsp;:</p>
+
+
+
+<p><b>Logman delete daily_perf_log</b></p>
+
+
+
+<p>Pour afficher l'état des interrogations pour les collections, tapez les commandes suivantes&nbsp;:</p>
+
+
+
+<p><b>Logman query</b></p>
+
+
+
+<p><b>Logman query daily_perf_log</b></p>
+
+
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../mpconcepts/nt_smlogcfg_startstoplog.htm">Démarrer ou arrêter un journal de compteur, un journal de suivi ou une alerte manuellement</a></li><li><a href="../mpconcepts/nt_smlogcfg_schedule.htm">Définir les paramètres de démarrage ou d&#x27;arrêt d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="../mpconcepts/sag_mpmonperf_02a.htm">Vue d&#x27;ensemble des journaux et alertes de l&#x27;Analyseur de performances</a></li><li><a href="nt_command_relog.htm">Relog</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

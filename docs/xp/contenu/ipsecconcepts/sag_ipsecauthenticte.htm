@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes d'authentification</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecauthenticte">Méthodes d'authentification</a></h1>
+
+<p>Chaque règle définit une liste de méthodes d'authentification. Chaque méthode d'authentification définit les impératifs en matière de vérification des identités lors des communications auxquelles la règle associée s'applique. Les deux homologues doivent avoir au moins une méthode d'authentification commune, faute de quoi la communication échouera. En créant plusieurs méthodes d'authentification, vous augmentez les chances de trouver une méthode commune à deux ordinateurs. </p>
+
+<p>Quel que soit le nombre de méthodes d'authentification configurées, seule une d'entre elles sera utilisée entre deux ordinateurs. Si plusieurs règles s'appliquent à une même paire d'ordinateurs, vous devez configurer la liste des méthodes d'authentification dans ces règles afin de permettre aux deux ordinateurs d'utiliser la même. Par exemple, si une règle définie entre deux ordinateurs spécifie uniquement le protocole Kerberos pour l'authentification et ne filtre que les données TCP et qu'une autre règle prescrit l'authentification par certificat uniquement et filtre les données UDP uniquement, l'authentification échouera. </p>
+
+<ul>
+<li>Le protocole de sécurité Kerberos&nbsp;V5 est la technologie d'authentification par défaut. Cette méthode peut être utilisée pour n'importe quel client exécutant le protocole Kerberos&nbsp;V5 (qu'il s'agisse d'un client Windows&nbsp;XP Professionnel ou Windows&nbsp;2000) membre du même domaine ou d'un domaine approuvé.</li>
+
+<li>Il est conseillé d'utiliser un certificat de clé publique en cas d'accès à Internet, d'accès distant à des ressources de l'entreprise, de communications avec des partenaires commerciaux externes ou avec des ordinateurs n'exécutant pas le protocole de sécurité Kerberos&nbsp;V5. Dans ce cas, au moins une Autorité de certification de confiance doit avoir été configurée. <noloc>Windows&nbsp;XP</noloc> et Windows&nbsp;2000 prennent en charge les certificats X.509 version&nbsp;3, y compris les certificats générés par des autorités de certification commerciales. </li>
+
+<li>Une clé pré-partagée peut être spécifiée. Il s'agit d'une clé secrète et partagée, sur laquelle deux utilisateurs se sont préalablement accordés. Cette clé est simple d'utilisation et ne requiert pas que le client exécute le protocole Kerberos&nbsp;V5 ou dispose d'un certificat de clé publique. Les deux parties doivent configurer manuellement IPSec de manière à utiliser cette clé pré-partagée. Cette méthode simple permet d'authentifier des ordinateurs qui n'exécutent ni <noloc>Windows&nbsp;XP</noloc>, ni Windows&nbsp;2000, des ordinateurs autonomes ou tout ordinateur qui n'utilise pas le protocole Kerberos&nbsp;V5. Notez que cette clé est destinée exclusivement à la protection par authentification. </li>
+</ul>
+<p>Pour plus d'informations sur la configuration des méthodes d'authentification, consultez <a id="specLoc" href="ipsec_authentication.htm">Pour définir les méthodes d'authentification IPSec</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+La prise en charge de l'authentification au moyen de Kerberos&nbsp;V5 n'est pas assurée sur les ordinateurs Windows&nbsp;XP Édition familiale ou exécutant une autre version de Windows&nbsp;2000 ou de <noloc>Windows&nbsp;XP</noloc> et qui ne sont pas membres d'un domaine Active Directory.
+</li>
+</ul>
+
+</body>
+</html>
+ 

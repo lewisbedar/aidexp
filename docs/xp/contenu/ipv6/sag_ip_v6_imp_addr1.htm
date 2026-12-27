@@ -1,0 +1,110 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Espace d'adressage IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Espace d'adressage IPv6</h1>
+
+<p>Le protocole IPv6 se caractérise essentiellement par le fait qu'il utilise des adresses étendues. La taille d'une adresse dans le protocole IPv6 est 128&nbsp;bits, soit quatre fois celle d'une adresse dans le protocole IPv4. Un espace d'adressage 32&nbsp;bits permet de définir 2<sup>32</sup> (ou 4&nbsp;294&nbsp;967&nbsp;296) adresses. Un espace d'adressage 128&nbsp;bits permet de définir un nombre d'adresses égal à 2<sup>128</sup> (soit 340&nbsp;282&nbsp;366&nbsp;920&nbsp;938&nbsp;463&nbsp;463&nbsp;374&nbsp;607&nbsp;431&nbsp;768&nbsp;211&nbsp;456 ou 3,4&nbsp;×&nbsp;10<sup>38</sup>).</p>
+
+<p>Vers la fin des années 1970, au moment de la conception de l'espace d'adressage IPv4, celui-ci était jugé inépuisable. Cependant, en raison d'évolutions technologiques et d'habitudes d'allocation qui n'anticipaient pas sur l'explosion récente des hôtes Internet, l'espace d'adressage IPv4 fut consommé au point qu'en 1992 son remplacement s'avéra nécessaire.</p>
+
+<p>L'arrivée du protocole IPv6 permet difficilement d'imaginer que l'espace d'adressage correspondant est épuisable. Concrètement, un espace d'adressage 128&nbsp;bits fournit 655&nbsp;570&nbsp;793&nbsp;348&nbsp;866&nbsp;943&nbsp;898&nbsp;599 (6,5&nbsp;×&nbsp;10<sup>23</sup>) adresses par mètre carré de la surface du globe.</p>
+
+<p>La décision d'attribuer une longueur de 128&nbsp;bits à l'adresse IPv6 ne visait certes pas à doter chaque mètre carré du globe de 6,5 x 10<sup>23</sup> adresses. Par contre, la taille relativement importante de l'adresse IPv6 permet sa subdivision en domaines de routage hiérarchiques reflétant la topologie actuelle d'Internet. L'utilisation de 128&nbsp;bits fournit plusieurs niveaux de hiérarchie et une souplesse pour la conception d'un adressage et d'un routage hiérarchiques qui font actuellement défaut à l'infrastructure Internet basée sur IPv4.</p>
+
+<p>L'architecture de l'adressage IPv6 est décrite dans le document RFC&nbsp;2373, «&nbsp;IP Version 6 Addressing Architecture&nbsp;».</p>
+
+<h2>Allocation actuelle</h2>
+
+<p>À l'image de la division de l'espace d'adressage IPv4, celle de l'espace d'adressage IPv6 repose sur la valeur des bits de poids fort dans l'adresse. Ces derniers et leurs valeurs fixes constituent un préfixe de format (Format Prefix, FP).</p>
+
+<p>Le tableau ci-dessous présente l'allocation de l'espace d'adressage IPv6 par les préfixes de format.</p>
+
+<table width="100%">
+<tr>
+<th>Allocation</th>
+<th>Préfixe de format</th>
+<th>Partie de l'espace d'adressage</th>
+</tr>
+<tr>
+<td>Réservé</td>
+<td>0000 0000</td>
+<td>1/256</td>
+</tr>
+<tr>
+<td>Réservé pour l'allocation NSAP</td>
+<td>0000 001</td>
+<td>1/128</td>
+</tr>
+<tr>
+<td>Adresses monodiffusion globales agrégeables</td>
+<td>001</td>
+<td>1/8</td>
+</tr>
+<tr>
+<td>Adresses monodiffusion lien-local</td>
+<td>1111 1110 10</td>
+<td>1/1024</td>
+</tr>
+<tr>
+<td>Adresses monodiffusion site-local</td>
+<td>1111 1110 11</td>
+<td>1/1024</td>
+</tr>
+<tr>
+<td>Adresses multidiffusion</td>
+<td>1111 1111</td>
+<td>1/256</td>
+</tr>
+</table>
+
+<p>Le reste de l'espace d'adressage IPv6 n'est pas affecté.</p>
+
+<p>L'ensemble d'adresses monodiffusion pouvant actuellement être utilisé avec des nœuds IPv6 se compose d'adresses monodiffusion globales agrégeables, d'adresses monodiffusion lien-local et d'adresses monodiffusion site-local. Celles-ci ne représentent que 15&nbsp;% de la totalité de l'espace d'adressage. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr3.htm">Adresses IPv6 monodiffusion</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+    </li>
+</ul>
+
+</body>
+</html>
+

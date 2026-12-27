@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Spécifier un tunnel IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_tunneling">Pour spécifier un tunnel IPSec</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier.</li>
+<li>Double-cliquez sur la règle à modifier.</li>
+<li>Dans l'onglet <b>Paramètres du tunnel</b>, indiquez l'ordinateur qui constituera le point de terminaison du tunnel&nbsp;:</li>
+
+<table>
+<tr>
+<th>Pour</th>
+<th>Procédez comme suit</th>
+</tr>
+<tr>
+<td>Désactiver le tunneling pour cette règle</td>
+<td> Cliquez sur <b>Cette règle ne spécifie aucun tunnel IPSec</b>.</td>
+</tr>
+<tr>
+<td>Utiliser des communications par tunnel jusqu'à un point de terminaison spécifique</td>
+<td>Cliquez sur <b>Le point de terminaison du tunnel est spécifié par cette adresse IP</b> et tapez l'adresse IP du point de terminaison du tunnel.</td>
+</tr>
+</table>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+
+<li>Comme il est impossible de mettre en miroir des filtres pour le trafic par tunnel, vous devez configurer deux règles. L'une d'elles s'applique au trafic sortant et l'autre, au trafic entrant. En ce qui concerne la règle du trafic sortant, le point de terminaison du tunnel est défini par l'adresse IP de l'homologue IPSec situé à l'autre bout du tunnel. Et pour la règle du trafic entrant, ce point de terminaison correspond à l'adresse IP configurée sur l'ordinateur local.</li>
+
+<li>Les tunnels IPSec servent principalement à assurer l'interopérabilité avec d'autres routeurs, passerelles et systèmes de terminaison qui ne prennent pas en charge les connexions L2TP/IPSec ou PPTP. Le mode de tunnel IPSec est pris en charge en tant que fonctionnalité avancée, uniquement dans les scénarios de tunneling de passerelle à passerelle (également appelés tunneling de routeur à routeur) et les configurations «&nbsp;serveur à serveur&nbsp;» ou «&nbsp;serveur à passerelle&nbsp;». Les tunnels IPSec ne sont pas pris en charge dans les scénarios de réseaux privés virtuels (VPN) d'accès distant. En effet, les connexions VPN d'accès distant nécessitent l'emploi de L2TP/IPSec ou de PPTP.</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_sec_pol_create.htm">Ajouter ou modifier des stratégies IPSec</a></li><li><a href="sag_ipsectunnel.htm">Création d&#x27;un réseau privé virtuel avec IPSec</a></li><li><a href="sag_ipsectunnelui.htm">Point de terminaison du tunnel</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="sag_ipsec_und11.htm">Mode de tunnel</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 

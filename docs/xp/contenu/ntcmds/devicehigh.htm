@@ -1,0 +1,197 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Devicehigh</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Devicehigh</h1>
+
+
+
+<p>Charge des pilotes de périphérique dans la zone de mémoire haute. Cela permet de libérer davantage d'octets de mémoire conventionnelle pour d'autres programmes. Utilisez le fichier <i>racine_système</i>\System32\Config.nt ou le fichier de démarrage équivalent spécifié dans le fichier PIF d'un programme afin de charger les pilotes de périphérique pour le sous-système <nobr>MS-DOS</nobr>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>devicehigh=</b>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i> <wbr>[<i>paramètres-pp</i>]</nobr></p>
+
+
+
+<p><nobr><b>devicehigh size=</b><i>taillehexa</i> [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i> [<i>paramètres-pp</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du pilote de périphérique à charger dans la zone de mémoire haute. <i>NomFichier</i> est obligatoire. </dd>
+
+
+
+	<dt><i>paramètres-pp </i></dt>
+
+
+
+	<dd>Représente toutes les informations de ligne de commande éventuellement exigées par le pilote de périphérique.</dd>
+
+	
+
+	<dt><i>taillehexa</i></dt>
+
+	
+
+	<dd>Requis. Indique la mémoire minimum (nombre d'octets exprimés en notation hexadécimale) qui doit être disponible avant que <b>devicehigh</b> n'essaie de charger un pilote de périphérique dans la zone de mémoire haute. Vous devez utiliser à la fois <b>size</b> et <i>taillehexa</i>, comme l'indique la seconde ligne de syntaxe. </dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation de <b>dos=umb</b>
+
+	<p>Pour utiliser <b>devicehigh</b>, vous devez obligatoirement inclure <b>dos=umb</b> dans votre fichier Config.nt ou le fichier de démarrage équivalent. Si vous ne spécifiez pas <b>dos=umb</b>, tous les pilotes de périphérique sont chargés dans la mémoire conventionnelle, comme si vous utilisiez la commande <b>device</b>. Pour plus d'informations sur <b>dos=umb</b>, consultez Rubriques connexes.</p>
+
+    </li>
+
+    <li>
+
+    Installation de Himem.sys
+
+	<p>Avant de pouvoir charger un pilote de périphérique dans la zone de mémoire haute, vous devez utiliser <b>device</b> pour installer le pilote de périphérique Himem.sys. <b>Device</b> doit apparaître devant n'importe quelle commande <b>devicehigh</b> dans votre fichier Config.nt ou votre fichier de démarrage équivalent.</p>
+
+    </li>
+
+	<li>
+
+	Spécification d'une taille limite
+
+	<p>
+
+Si le pilote de périphérique spécifié tente d'allouer plus d'espace tampon qu'il n'en est de disponible dans un bloc de mémoire haute, il se peut que votre système s'interrompe. Utilisez <i>taillehexa</i> pour éviter ce problème. Dans ce paramètre, indiquez, en notation hexadécimale, la quantité de mémoire nécessaire au pilote de périphérique. Pour trouver la valeur requise par un pilote particulier, chargez ce dernier dans la mémoire conventionnelle et exécutez <b>mem /debug</b>. </p>
+
+	</li>
+
+	<li>
+
+	Chargement dans la mémoire conventionnelle
+
+	<p>Si vous ne disposez pas d'une zone de mémoire haute suffisante pour le chargement du pilote de périphérique désigné dans <b>devicehigh</b>, le sous-système <nobr>MS-DOS</nobr> le charge dans la mémoire conventionnelle (comme si vous utilisiez <b>device</b>).</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour charger un pilote de périphérique nommé LectPerso.sys dans la zone de mémoire haute, tapez la commande suivante dans le fichier Config.nt ou dans le fichier de démarrage équivalent&nbsp;:</p>
+
+<p>
+
+<b>device=c:\winnt\system32\himem.sys <br> dos=umb <br> devicehigh=lectperso.sys </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="loadhigh.htm">Loadhigh</a></li><li><a href="device.htm">Device</a></li><li><a href="dos.htm">Dos</a></li><li><a href="mem.htm">Mem</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Modifier les limites de l'espace disque utilisateur et les niveaux d'avertissement </title>
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<a name="nt_quota_modifyuserlimitwarningthreshold"></a><p class="PROCLABEL">Pour modifier les limites de l'espace disque utilisateur et les niveaux d'avertissement</p>
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+<div class="expand">
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Poste de travail</a>.</li>
+
+<li>Cliquez avec le bouton droit sur le volume dont vous souhaitez modifier les valeurs de quota, puis cliquez sur <b>Propriétés</b>.</li>
+
+<li>Dans la boîte de dialogue <b>Propriétés</b>, cliquez sur l'onglet <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Quota</a>.</li>
+
+<li>Dans la page de propriétés <b>Quota</b>, cliquez sur <b>Entrées de quota</b>.</li>
+
+<li>Dans la fenêtre <b>Entrées de quota</b>, cliquez sur les entrées des utilisateurs dont vous souhaitez modifier les options et, dans le menu <b>Quota</b>, cliquez sur <b>Propriétés</b>.</li>
+
+<li>Dans la boîte de dialogue <b>Paramètres de quota</b>, modifiez l'une des options suivantes, puis cliquez sur <b>OK</b>&nbsp;:</li>
+
+<p><b>Ne pas limiter l'espace disque.</b> Cliquez sur cette option pour suivre l'utilisation de l'espace disque sans limiter l'espace disque.</p>
+
+<p><b>Limiter l'espace disque à.</b> Active des champs permettant de limiter l'espace disque et de définir des niveaux d'avertissement. Tapez une valeur numérique dans la zone de texte, puis sélectionnez dans la zone de liste déroulante une <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">unité de limite d'espace disque</a>. Vous pouvez utiliser des valeurs décimales (par exemple 20,5&nbsp;Mo).</p></ol>
+
+<p class="note">Remarques</p>
+<ul>
+
+<li><noloc><span class="smart" id="para14">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="quota1">XOX</span></noloc></li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+<li>Tapez la commande&nbsp;:
+<p><nobr><b>fsutil quota modify</b> [<i>chemin_volume</i>] [<i>seuil</i>] [<i>limite</i>] [<i>domaine\nom_utilisateur</i>]</nobr></p>
+</li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><i>chemin_volume</i></td>
+<td>Lettre de lecteur du volume, par exemple, C:</td>
+</tr>
+<tr>
+<td><i>seuil</i></td>
+<td>Limite, en octets, à laquelle les avertissements sont générés.</td>
+</tr><tr>
+<td><i>limite</i></td>
+<td>Espace disque maximal autorisé, en octets.</td>
+</tr><tr>
+<td><i>domaine\nom_utilisateur</i></td>
+<td>Nom de domaine\utilisateur de l'utilisateur dont vous voulez limiter l'espace disque.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour permettre la définition des limites d'espace disque utilisateur et des niveaux d'avertissement, le volume doit être au format <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>fsutil /?</b></p>
+<p>Pour plus d'informations sur <b>fsutil</b>, consultez Rubriques connexes.</p></li>
+</ul>
+</div>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_quota_addnewuserentries.htm">Ajouter de nouvelles entrées de quota</a></li><li><a href="../ntcmds/fsutil.htm">Fsutil</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 
+ 

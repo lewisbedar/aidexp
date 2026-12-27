@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Setting Administrative Security</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_setting_security"></a>Paramétrage de la sécurité d'administration</h1>
+
+<p>L'application système, située dans le dossier Applications COM+ de l'arborescence de la console de l'outil d'administration Services de composants, gère la configuration et le déploiement au sein des Services de composants. Le niveau d'authentification par défaut que l'application système utilise pour les appels est Confidentialité du paquet, qui correspond au niveau de sécurité le plus élevé.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Pour des raisons de sécurité, il est fortement recommandé de conserver la valeur par défaut Confidentialité du paquet pour le niveau d'authentification de l'application système.</p>
+
+<p>Pour pouvoir apporter des modifications au système, telles que l'installation d'une application COM+ ou l'ajout d'un ordinateur, vous devez configurer la sécurité afin de définir les personnes autorisées à administrer l'environnement. La procédure suivante décrit comment activer la sécurité sur l'application système en définissant les membres qui appartiennent au rôle Administrateur. Seuls les membres du groupe Administrateurs de votre ordinateur peuvent appartenir au rôle Administrateur de l'application système.</p>
+
+<p class="indent"><b>Avertissement&nbsp;&nbsp;&nbsp;</b>Pour activer la sécurité d'administration sur l'application système, vous devez attribuer au moins un utilisateur ou un groupe au rôle Administrateur. Sinon, personne ne peut administrer les Services de composants. </p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Les utilisateurs auxquels le rôle Administrateur a été attribué pour l'application système doivent être membres du groupe local Administrateurs.</p>
+
+<p><b>Pour attribuer un utilisateur au rôle Administrateur de l'application système</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, développez l'icône <b>Applications COM+</b>.<br><br></li>
+
+	<li>Développez l'icône <b>System Application</b>.<br><br></li>
+
+	<li>Développez l'icône <b>Rôles</b>.<br><br></li>
+
+	<li>Développez l'icône <b>Administrator</b>.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Utilisateurs</b> du rôle, pointez sur <b>Nouveau</b>, puis cliquez sur <b>Utilisateur</b>. <br><br></li>
+
+	<li>Dans la fenêtre <b>Sélectionnez Utilisateurs ou Groupes</b>, dans le volet du bas, tapez le nom qualifié complet de l'utilisateur ou du groupe que vous voulez ajouter. Si vous ne connaissez pas son nom, effectuez les opérations suivantes&nbsp;: 
+<ol type="a">
+	<li>Cliquez sur le bouton <b>Emplacements</b> dans la fenêtre <b>Sélectionnez Utilisateurs ou Groupes</b>. <br><br></li>
+
+	<li>Lorsque la fenêtre <b>Emplacements</b> s'affiche, sélectionnez le domaine adéquat, puis cliquez sur <b>OK</b> pour fermer la fenêtre. <br><br></li>
+
+	<li>Dans la fenêtre <b>Sélectionnez Utilisateurs, Ordinateurs ou Groupes</b>, cliquez sur le bouton <b>Avancé</b>.<br><br></li>
+
+	<li> Dans la fenêtre <b>Sélectionnez Utilisateurs, Ordinateurs ou Groupes</b> développée, cliquez sur <b>Rechercher</b> pour afficher la liste des utilisateurs et des groupes dans le domaine sélectionné. <br><br></li>
+
+	<li>Sélectionnez un utilisateur ou un groupe dans la liste <b>Nom (RDN)</b>, puis cliquez sur <b>OK</b>.</li>
+</ol>
+</li>
+
+	<li>Répétez les étapes&nbsp;5 et 6 pour ajouter plusieurs comptes ou groupes d'utilisateurs.<br><br></li>
+
+	<li>Redémarrez l'ordinateur pour que les modifications soient prises en compte.</li>
+</ol>
+
+<p>Si vous devez supprimer un utilisateur ou un groupe du rôle Administrateur de l'application système, consultez <a href="adsecuretasks_2cpx.htm">Suppression d'un compte d'utilisateur ou d'un groupe d'utilisateurs d'un rôle</a>.</p>
+<br>
+</body>
+</html>

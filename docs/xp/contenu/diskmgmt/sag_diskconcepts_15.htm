@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation des volumes fractionnés</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="sag_diskconcepts_jexj"></a>Utilisation des volumes fractionnés</h1>
+
+
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué d&#x27;espace disque réparti sur plusieurs disques physiques. Vous pouvez augmenter la taille d&#x27;un volume fractionné en l&#x27;étendant sur des disques dynamiques supplémentaires. Vous pouvez créer des volumes fractionnés uniquement sur des disques dynamiques. Les volumes fractionnés ne sont pas tolérants aux pannes et ne peuvent pas être mis en miroir.">volumes fractionnés</a> associent les zones d'<a class="glossaire" role="button" tabindex="0" title="Espace disque qui n&#x27;est alloué à aucun volume. Le type de volume que vous pouvez créer sur un espace disque non alloué varie en fonction du type de disque. Sur les disques de base, vous pouvez utiliser l&#x27;espace non alloué pour créer des partitions principales ou étendues. Sur les disques dynamiques, vous pouvez utiliser l&#x27;espace non alloué pour créer des volumes dynamiques.">espace non alloué</a> provenant de plusieurs disques en un volume logique, vous permettant ainsi d'utiliser plus efficacement la totalité de l'espace et des lettres de lecteur sur un système à disques multiples.</p>
+
+
+
+<p>Lorsque vous avez besoin de créer un volume, mais qu'il vous manque de l'espace non alloué pour le volume sur un seul disque, vous pouvez créer un volume de taille suffisante en associant les sections d'espace non alloué provenant de plusieurs disques en un volume fractionné. Les zones d'espace non alloué utilisées pour créer des volumes fractionnés peuvent être de tailles différentes. Les volumes fractionnés sont organisés de telle sorte que l'espace alloué au volume sur un disque est rempli, puis à partir du disque suivant, cet espace est rempli également.</p>
+
+
+
+<p>Les volumes fractionnés vous permettent de stocker plus de données sur un disque sans recourir aux points de montage. En combinant l'espace utilisé par plusieurs disques en un volume fractionné, vous pouvez destiner certaines lettres de lecteur à une autre utilisation et permettre la création d'un volume important utilisable par le système de fichiers.</p>
+
+
+
+<p>L'augmentation de la capacité d'un volume existant s'appelle l'<i>extension</i>. Les volumes fractionnés existants, formatés pour le système de fichiers&nbsp;<a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, peuvent être étendus en fonction de la taille de l'espace non alloué sur l'ensemble des disques. Cependant, une fois un volume fractionné étendu, il n'est plus possible d'en supprimer une partie sans en supprimer la totalité. La Gestion des disques formate la nouvelle zone sans affecter les fichiers présents sur le volume fractionné à l'origine. Vous ne pouvez pas étendre les volumes fractionnés, formatés selon le système de fichiers&nbsp;<a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>.</p>
+
+
+
+<p>Avant de modifier des volumes fractionnés, sauvegardez d'abord toutes les informations contenues sur ces volumes.</p>
+
+
+
+<p>Pour connaître les procédures d'utilisation des volumes fractionnés, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gérer les volumes fractionnés</a>.</p>
+
+
+
+<p class="caution">Attention</p>
+
+
+
+<ul>
+
+<li>Les volumes fractionnés ne peuvent être en miroir ou agrégés par bande et n'offrent pas de tolérance aux pannes. Si un des disques contenant un volume fractionné échoue, l'ensemble du volume échoue et toutes les données qu'il contient sont perdues.</li>
+
+</ul>
+
+
+
+<p>Vous pouvez créer des volumes fractionnés uniquement sur des disques dynamiques. Il faut au moins deux disques dynamiques pour créer un volume fractionné. <noloc><nobr>MS-DOS</nobr></noloc>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc><span class="reuse" id="personal">XOX</span></noloc> et d'autres systèmes d'exploitation ne disposant pas de la capacité de stockage dynamique sont incapables de reconnaître les volumes fractionnés créés par <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Par conséquent, si vous créez un volume fractionné sur un ordinateur à double amorçage, les disques qui composent ce volume deviennent inutilisables par ces systèmes d'exploitation.</p>
+
+
+
+</body>
+
+</html>
+
+ 

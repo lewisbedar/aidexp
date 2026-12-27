@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Authentification pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_758328561">Authentification pour Message Queuing</a></h1>
+
+<p>Les requ&ecirc;tes de s&eacute;curit&eacute; &agrave; Active Directory et d'autres services d'annuaire, dans lesquels le client et le serveur sont en ligne et communiquent ensemble, sont impl&eacute;ment&eacute;es &agrave; l'aide du protocole de s&eacute;curit&eacute; Kerberos&nbsp;V5 (entre ordinateurs <noloc>Windows&nbsp;XP</noloc> et/ou ordinateurs <noloc>Windows&nbsp;2000</noloc>) et de <noloc>Windows</noloc>&nbsp;NTLM (dans un souci de compatibilit&eacute; avec MSMQ&nbsp;1.0 ex&eacute;cut&eacute; sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>). Par cons&eacute;quent, Kerberos&nbsp;V5 et NTLM sont utilis&eacute;s pour l'authentification du serveur, qui v&eacute;rifie un serveur Message Queuing vis-&agrave;-vis d'un client.</p>
+
+<p>L'<i>authentification de messages</i>, qui confirme qu'un message n'a pas &eacute;t&eacute; falsifi&eacute; et qui permet au r&eacute;cepteur d'un message de v&eacute;rifier l'identit&eacute; de l'exp&eacute;diteur, est impl&eacute;ment&eacute;e &agrave; l'aide de <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificats</a>. Les messages sont authentifi&eacute;s de mani&egrave;re asynchrone sans que l'exp&eacute;diteur et le r&eacute;cepteur communiquent l'un avec l'autre.</p>
+
+<p>L'utilisation de l'authentification du message est facultative. Les applications Message Queuing ne sont pas oblig&eacute;es d'utiliser l'authentification lors de l'envoi ou de la r&eacute;ception des messages. Il est &agrave; noter que l'utilisation de l'authentification du message ralentit le transfert des messages. Cependant lorsqu'il est utilis&eacute;, les applications Message Queuing qui envoient ou re&ccedil;oivent les messages authentifi&eacute;s doivent utiliser le fournisseur de services cryptographiques install&eacute; par d&eacute;faut avec <noloc>Windows&nbsp;XP</noloc>, qui est n&eacute;cessaire pour l'authentification et le cryptage. Pour plus d'informations sur le cryptage des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_5.htm">Cryptage pour Message Queuing</a>.</p>
+
+<p>Pour plus d'informations sur l'authentification dans <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez &laquo;&nbsp;Authentification &raquo; dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p>Pour plus d'informations sur les certificats dans <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez &laquo;&nbsp;Vue d'ensemble des certificats &raquo; dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<h2><a name="wr_messageauthentication">Authentification des messages</a></h2>
+
+<p>L'authentification des messages est un processus qui permet de confirmer qu'un message n'a pas &eacute;t&eacute; alt&eacute;r&eacute;, manipul&eacute; ou falsifi&eacute;. De plus, ce processus peut &ecirc;tre utilis&eacute; par le r&eacute;cepteur d'un message pour v&eacute;rifier l'identit&eacute; de l'exp&eacute;diteur.</p>
+
+<p>Un message authentifi&eacute; est envoy&eacute; avec une <i>signature num&eacute;rique</i> et un <i>certificat</i>. Les signatures num&eacute;riques sont cr&eacute;&eacute;es et valid&eacute;es &agrave; l'aide d'un cryptage de cl&eacute; publique (asym&eacute;trique). Dans Message Queuing, l'exp&eacute;diteur utilise la cl&eacute; priv&eacute;e pour cr&eacute;er une signature num&eacute;rique, et le destinataire utilise la cl&eacute; publique dans le certificat joint au message pour valider la signature num&eacute;rique.</p>
+
+<p>Dans la mesure o&ugrave; Message Queuing est un syst&egrave;me de messagerie asynchrone, l'ordinateur source et l'ordinateur de destination n'ont pas besoin d'&ecirc;tre en ligne et connect&eacute;s en m&ecirc;me temps.</p>
+
+<p>L'exp&eacute;diteur d'un message n'est pas toujours authentifiable. Par exemple, avant de pouvoir authentifier l'exp&eacute;diteur d'un message envoy&eacute; entre ordinateurs appartenant &agrave; la m&ecirc;me for&ecirc;t disposant d'un acc&egrave;s &agrave; Active Directory, un certificat d'utilisateur doit &ecirc;tre enregistr&eacute; dans Active Directory. L'enregistrement d'un certificat dans Active Directory associe le certificat &agrave; l'<a class="glossaire" role="button" tabindex="0" title="Structure de données de longueur variable qui identifie les comptes d&#x27;utilisateur, de groupe et d&#x27;ordinateur. Chaque compte du réseau reçoit un SID personnel au moment de sa création. Les processus internes de Windows se réfèrent au SID d&#x27;un compte plutôt qu&#x27;à son nom d&#x27;utilisateur ou de groupe.">ID de s&eacute;curit&eacute; (SID)</a> du propri&eacute;taire. Vous pouvez &eacute;galement utiliser le certificat d'utilisateur interne cr&eacute;&eacute; sur l'ordinateur local au cours de l'installation, qui est automatiquement enregistr&eacute; la premi&egrave;re fois que vous ouvrez une session sur l'ordinateur.</p>
+
+<p>Ensuite, lorsqu'un message authentifi&eacute; est envoy&eacute;, une application Message Queuing sur l'ordinateur source cr&eacute;e une signature num&eacute;rique pour le message, attache la signature num&eacute;rique, le SID et le certificat applicable au message, puis envoie le message. Le service Message Queuing sur l'ordinateur de destination valide la signature num&eacute;rique et interroge le service d'annuaire applicable pour savoir si la paire SID/certificat est enregistr&eacute;e. Si tel est le cas, le message est consid&eacute;r&eacute; comme authentifi&eacute; et plac&eacute; dans la file d'attente de destination.</p>
+
+<p>Plus pr&eacute;cis&eacute;ment, sur l'ordinateur source, l'application Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Calcule une valeur de hachage &agrave; partir d'une portion limit&eacute;e et fixe du message &agrave; l'aide d'un <a class="glossaire" role="button" tabindex="0" title="Algorithme utilisé pour obtenir une valeur de hachage de certains éléments de données, notamment une clé de session ou de message. Un bon algorithme de hachage possède une qualité qui fait que toute modification des données d&#x27;entrée peut entraîner la modification de chaque bit de la valeur de hachage résultante. Pour cette raison, les hachages sont utiles dans la détection des modifications apportées à un grand objet de données, notamment un message. En outre, un bon algorithme de hachage rend impossible la construction, par calculs, de deux entrées indépendantes qui possèdent le même hachage. Les algorithmes de hachage habituels sont MD2, MD4, MD5, et SHA-1. L&#x27;algorithme de hachage est aussi appelé fonction de hachage.">algorithme de hachage</a>.</li>
+<li>Crypte la valeur de hachage &agrave; l'aide de la cl&eacute; de cryptage priv&eacute;e pour l'ordinateur source pour cr&eacute;er une signature num&eacute;rique</li>
+<li>Attache la signature num&eacute;rique, l'ID de s&eacute;curit&eacute; (SID), le nom de l'algorithme de hachage et un certificat num&eacute;rique contenant la cl&eacute; de cryptage publique de l'ordinateur source au message.</li>
+</ol>
+
+<p>Sur l'ordinateur de destination, le service Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Calcule une valeur de hachage &agrave; partir d'une portion limit&eacute;e et fixe du message &agrave; l'aide du m&ecirc;me algorithme de hachage que celui de l'ordinateur source.</li>
+<li>D&eacute;crypte la signature num&eacute;rique attach&eacute;e au message &agrave; l'aide de la cl&eacute; de cryptage publique &agrave; partir du certificat num&eacute;rique pour obtenir une deuxi&egrave;me valeur de hachage.</li>
+<li>Compare les deux valeurs de hachage pour confirmer que le message n'a pas &eacute;t&eacute; falsifi&eacute; au cours de la livraison.</li>
+<li>Si les valeurs correspondent, rep&egrave;re le certificat d'utilisateur dans Active Directory et v&eacute;rifie que l'utilisateur qui a enregistr&eacute; le certificat correspond &agrave; l'exp&eacute;diteur (au SID) r&eacute;pertori&eacute; dans le message.</li>
+</ol>
+
+<p>Dans ce cas, la signature num&eacute;rique identifie de mani&egrave;re unique l'utilisateur qui a envoy&eacute; le message ainsi que le message lui-m&ecirc;me. Dans la mesure o&ugrave; aucun utilisateur ne peut signer num&eacute;riquement un message avec l'identit&eacute; d'un autre utilisateur, aucun utilisateur ne peut nier avoir envoy&eacute; un message s'il contient une signature num&eacute;rique valid&eacute;e pouvant identifier un exp&eacute;diteur sp&eacute;cifique.</p>
+
+<p>&Eacute;tant donn&eacute; que ce type d'authentification n&eacute;cessite d'interroger Active Directory, il ne peut pas &ecirc;tre utilis&eacute; pour authentifier des messages lorsque l'ordinateur r&eacute;cepteur est en mode de groupe de travail ou en mode hors connexion.</p>
+
+<p>Pour plus d'informations sur les cl&eacute;s de cryptage utilis&eacute;es par Message Queuing, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts5_5.htm#wr_renewingcryptographickeys">Cl&eacute;s de cryptage</a>.</p>
+
+<p>Vous pouvez &eacute;galement envoyer des messages authentifi&eacute;s vers des <a class="glossaire" role="button" tabindex="0" title="Ordinateur qui utilise un autre système de mise en file d&#x27;attente des messages mais qui, par l&#x27;intermédiaire de l&#x27;application Connecteur, peut échanger des messages avec des ordinateurs qui exécutent Message Queuing.">ordinateurs &eacute;trangers</a>. Le serveur Message Queuing interm&eacute;diaire (qui ex&eacute;cute l'application de connexion) peut valider les messages authentifi&eacute;s.</p>
+
+<p>Vous pouvez indiquer si la file d'attente accepte uniquement les messages authentifi&eacute;s. Pour plus d'informations, consultez <a id="specLoc" href="msmq_que_set_queue_authen_message.htm">Autoriser uniquement les messages authentifi&eacute;s dans les files d'attente</a>.</p>
+
+<p>Les sections suivantes d&eacute;crivent les certificats d'utilisateurs avec plus de pr&eacute;cision.</p>
+
+<h3><a name="wr_internalcertificates">Certificats de l'utilisateur</a></h3>
+
+<p>Il existe deux types de certificats d'utilisateur, ou certificats de cl&eacute; publique, pouvant &ecirc;tre utilis&eacute;s par Message Queuing&nbsp;: les <i>certificats internes</i> et les <i>certificats externes</i>. Les certificats internes sont automatiquement cr&eacute;&eacute;s au cours du programme d'installation de Message Queuing et peuvent &ecirc;tre utilis&eacute;s par tout le monde. Les certificats d'utilisateur externes contiennent des informations fournies par une <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorit&eacute; de certification (CA)</a>. Sauf indication contraire, les informations de cette section s'appliquent aux deux types de certificats d'utilisateur.</p>
+
+<p>Vous g&eacute;rez les certificats d'utilisateur pour un ordinateur Message Queuing &agrave; l'aide de la bo&icirc;te de dialogue <b>Propri&eacute;t&eacute;s de Message Queuing</b> dans le composant logiciel enfichable Gestion de l'ordinateur. Pour plus d'informations sur l'affichage de tous les certificats de l'utilisateur enregistr&eacute;s dans Active Directory, consultez&nbsp;<a id="specLoc" href="msmq_sec_view_certificate.htm">Afficher des certificats pour Message Queuing</a>. Tous les certificats ont une p&eacute;riode de validit&eacute;. Au terme de cette p&eacute;riode, les informations d'identification contenues dans le certificat ne sont plus consid&eacute;r&eacute;es comme &eacute;tant acceptables ou utilisables. Par ailleurs, si Message Queuing est install&eacute; sur un ordinateur fonctionnant en mode de groupe de travail et que cet ordinateur rejoint un domaine, vous devez renouveler manuellement le certificat interne. Pour plus d'informations sur le renouvellement des certificats d'utilisateur, consultez&nbsp;<a id="specLoc" href="msmq_sec_renew_internal_certificate.htm">Renouveler les certificats pour Message Queuing</a>.</p>
+
+<p>Les certificats d'utilisateur peuvent &ecirc;tre stock&eacute;s dans Active Directory. Si vous r&eacute;installez <noloc>Windows&nbsp;XP</noloc> sur un ordinateur (plut&ocirc;t que de mettre &agrave; jour une installation existante), vous devez supprimer le certificat pr&eacute;c&eacute;dent (obsol&egrave;te) de l'utilisateur. Pour plus d'informations sur la suppression d'un certificat de l'utilisateur, consultez&nbsp;<a id="specLoc" href="msmq_sec_remove_certificate.htm">Supprimer des certificats pour Message Queuing</a>. Ensuite, vous devez enregistrer le nouveau certificat manuellement. Pour plus d'informations sur l'enregistrement d'un certificat d'utilisateur, consultez&nbsp;<a id="specLoc" href="msmq_sec_register_certificate.htm">Enregistrer des certificats pour Message Queuing</a>.</p>
+
+<p class="note">Remarque</p>
+<ul><a name="UL_758330926"></a>
+<li>Si les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> sont utilis&eacute;es pour contr&ocirc;ler l'acc&egrave;s aux files d'attente, les certificats de l'utilisateur doivent &ecirc;tre enregistr&eacute;s dans Active Directory afin que Message Queuing puisse mapper le certificat au SID de l'utilisateur. Bien qu'il soit possible d'envoyer des messages non authentifi&eacute;s aux files d'attente afin de limiter l'acc&egrave;s, cela peut mettre en danger la s&eacute;curit&eacute; car le contenu de ces messages peut &ecirc;tre falsifi&eacute; ou lu lors du routage.</li>
+<li>Dans le cas d'un cluster, un profil d'utilisateur, qui est n&eacute;cessaire pour stocker un certificat d'utilisateur dans le registre, ne sera pas cr&eacute;&eacute; pour un compte d'utilisateur qui n'est utilis&eacute; que pour un service de cluster, tant qu'il n'ouvrira pas au moins une fois une session sur un n&oelig;ud du cluster. Lorsqu'un profil d'utilisateur est cr&eacute;&eacute;, l'utilisateur doit enregistrer manuellement un certificat d'utilisateur pour Message Queuing.</li>
+</ul>
+
+<h3><a name="wr_externalcertificates">Certificats externes</a></h3>
+
+<p>Les certificats d'utilisateur externes contiennent des informations qui sont fournies par une <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorit&eacute; de certification (CA)</a>, plut&ocirc;t que le SID, pour v&eacute;rifier l'identit&eacute; de l'exp&eacute;diteur. Les informations contenues dans un certificat externe sont garanties par l'autorit&eacute; de certification qui cr&eacute;e le certificat. Le service Message Queuing sur l'ordinateur de destination continue &agrave; valider la signature num&eacute;rique lorsqu'un message est re&ccedil;u, mais ne valide pas le certificat externe. Il est de la responsabilit&eacute; de l'application r&eacute;ceptrice de valider un certificat externe avant de traiter le message. Pour plus d'informations sur les autorit&eacute;s de certification, consultez &laquo;&nbsp;Autorit&eacute;s de certification&nbsp;&raquo; dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p>Un certificat externe peut &ecirc;tre enregistr&eacute; dans Active Directory puis utilis&eacute; pour authentifier le SID de l'exp&eacute;diteur lorsque des messages authentifi&eacute;s sont envoy&eacute;s &agrave; d'autres ordinateurs de la m&ecirc;me for&ecirc;t, exactement comme dans le cas d'un certificat interne, mais avec un niveau de s&eacute;curit&eacute; probablement plus &eacute;lev&eacute;.</p>
+
+<p>Si vous enregistrez un certificat externe dans Active Directory associez par l&agrave; m&ecirc;me un SID au certificat, vous pouvez envoyer des messages &agrave; des files d'attente qui limitent l'acc&egrave;s. C'est pourquoi le service Message Queuing v&eacute;rifie le SID de l'&eacute;metteur. L'enregistrement d'un certificat externe permet donc une authentification suppl&eacute;mentaire, quoique facultative, pouvant &ecirc;tre utilis&eacute;e par l'application r&eacute;ceptrice.</p>
+
+<p>Les certificats externes sont requis pour l'envoi de messages authentifi&eacute;s vers des environnements autres que <noloc>Windows&nbsp;2000</noloc>. Vous pouvez &eacute;galement utiliser un certificat externe pour les raisons suivantes&nbsp;:</p>
+<ul>
+<li>Vous voulez contr&ocirc;ler qui peut envoyer des messages authentifi&eacute;s en contr&ocirc;lant l'utilisation des certificats. (Les certificats internes sont cr&eacute;&eacute;s automatiquement au cours de l'installation de Message Queuing et peuvent &ecirc;tre utilis&eacute;s par tout le monde.)</li>
+<li>Vous souhaitez envoyer des messages &agrave; une personne qui n'a pas acc&egrave;s &agrave; Active Directory.</li>
+<li>Vous appartenez &agrave; un groupe de travail, et non &agrave; un domaine.</li>
+</ul>
+
+<p>Dans les situations o&ugrave; des SID ne peuvent pas &ecirc;tre utilis&eacute;s pour authentifier l'exp&eacute;diteur, comme dans le cas de messages envoy&eacute;s entre ordinateur fonctionnant en mode de groupe de travail, un certificat externe peut &ecirc;tre utilis&eacute; pour authentifier les messages. Dans ces situations, lorsqu'un message authentifi&eacute; est envoy&eacute;, une application Message Queuing sur l'ordinateur source cr&eacute;e une signature num&eacute;rique pour le message, attache la signature num&eacute;rique et le certificat externe applicable au message, puis envoie le message. Le service Message Queuing sur l'ordinateur de destination valide la signature num&eacute;rique.</p>
+
+<p>Plus pr&eacute;cis&eacute;ment, sur l'ordinateur source, l'application Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Calcule une valeur de hachage &agrave; partir d'une portion limit&eacute;e et fixe du message &agrave; l'aide d'un algorithme de hachage.</li>
+<li>Crypte la valeur de hachage &agrave; l'aide de la cl&eacute; de cryptage priv&eacute;e de l'exp&eacute;diteur pour cr&eacute;er une signature num&eacute;rique.</li>
+<li>Attache la signature num&eacute;rique, le nom de l'algorithme de hachage et un certificat num&eacute;rique contenant la cl&eacute; de cryptage publique de l'exp&eacute;diteur au message.</li>
+</ol>
+
+<p>Sur l'ordinateur de destination, le service Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Calcule une valeur de hachage &agrave; partir d'une portion limit&eacute;e et fixe du message &agrave; l'aide du m&ecirc;me algorithme de hachage que celui de l'ordinateur source.</li>
+<li>D&eacute;crypte la signature num&eacute;rique attach&eacute;e au message &agrave; l'aide de la cl&eacute; de cryptage publique &agrave; partir du certificat num&eacute;rique pour obtenir une deuxi&egrave;me valeur de hachage.</li>
+<li>Compare les deux valeurs de hachage pour confirmer que le message n'a pas &eacute;t&eacute; falsifi&eacute; au cours de la livraison.</li>
+<li>Si les valeurs correspondent, valide le certificat externe (cette &eacute;tape est facultative).</li>
+</ol>
+
+<p>Une fa&ccedil;on d'obtenir un certificat externe est d'utiliser Internet Explorer&nbsp;5 ou une version ult&eacute;rieure pour demander un certificat &agrave; une autorit&eacute; de certification. Par exemple, vous pouvez contacter l'un des repr&eacute;sentants d'autorit&eacute; de certification suivants&nbsp;:</p>
+<ul><a name="UL_758332300"></a>
+<li>AT&amp;T</li>
+<li>InternetMCI Mail</li>
+<li>Keywitness Canada</li>
+<li>VeriSign Commercial Software Publishers</li>
+</ul>
+
+<p>En r&egrave;gle g&eacute;n&eacute;rale, vous pouvez obtenir diff&eacute;rents niveaux de certificats externes. Certains certificats externes ne prouvent pas votre identit&eacute;. Ils prouvent uniquement que vous &ecirc;tes la m&ecirc;me personne chaque fois que vous envoyez un message. Ce type de certificat est insuffisant pour les applications bas&eacute;es sur un abonnement. D'autres niveaux de certificats externes peuvent prouver qui vous pr&eacute;tendez &ecirc;tre.</p>
+
+<h2><a name="wr_serverauthentication">Authentification du serveur</a></h2>
+
+<p>L'authentification du serveur est utilis&eacute;e par les clients pour authentifier les requ&ecirc;tes envoy&eacute;es aux contr&ocirc;leurs de domaine et aux serveurs Message Queuing. Un client peut v&eacute;rifier que les r&eacute;sultats d'une requ&ecirc;te n'ont pas &eacute;t&eacute; falsifi&eacute;s et qu'ils sont renvoy&eacute;s par le contr&ocirc;leur de domaine ou serveur Message Queuing appropri&eacute;. En environnement de domaine mixte, o&ugrave; un client Message Queuing peut communiquer avec un serveur de contr&ocirc;leurs MSMQ&nbsp;1.0 et un client MSMQ&nbsp;1.0 peut communiquer avec un serveur Message Queuing, la m&eacute;thode employ&eacute;e par un client pour authentifier un serveur d&eacute;pend de la version de Message Queuing (et donc du syst&egrave;me d'exploitation) ex&eacute;cut&eacute;e sur le serveur et sur le client. Le tableau suivant montre la m&eacute;thode utilis&eacute;e dans chaque situation&nbsp;:</p>
+
+<table>
+<tr>
+<th>Client</th>
+<th>Serveur</th>
+<th>M&eacute;thode d'authentification du serveur</th>
+</tr>
+<tr>
+<td>Client Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;XP</noloc></td>
+<td>Contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc></td>
+<td>Kerberos&nbsp;V5</td>
+</tr>
+<tr>
+<td>Client Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;2000</noloc></td>
+<td>Serveur Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;2000</noloc></td>
+<td>Kerberos&nbsp;V5</td>
+</tr>
+<tr>
+<td>Client Message Queuing sur <noloc>Windows&nbsp;XP</noloc> ou <noloc>Windows&nbsp;2000</noloc></td>
+<td>Serveur de contr&ocirc;leurs MSMQ&nbsp;1.0 s'ex&eacute;cutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc></td>
+<td><noloc>Windows</noloc>&nbsp;NTLM (utilisant un certificat de serveur)</td>
+</tr>
+<tr>
+<td>Client MSMQ&nbsp;1.0 s'ex&eacute;cutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc></td>
+<td>Serveur Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;2000</noloc></td>
+<td><noloc>Windows</noloc>&nbsp;NTLM (utilisant un certificat de serveur)</td>
+</tr>
+</table>
+
+<p>Les certificats de serveur sont utilis&eacute;s pour authentifier certains serveurs Message Queuing. Vous devez cr&eacute;er et enregistrer un certificat de serveur uniquement pour les serveurs Message Queuing qui r&eacute;pondent aux requ&ecirc;tes Active Directory de clients MSMQ 1.0 s'ex&eacute;cutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc>. Les clients Message Queuing s'ex&eacute;cutant sur <noloc>Windows&nbsp;XP</noloc> ou <noloc>Windows&nbsp;2000</noloc> utilisent <a class="glossaire" role="button" tabindex="0" title="Mécanisme d&#x27;authentification utilisé pour vérifier l&#x27;identifité d&#x27;un utilisateur ou d&#x27;un hôte. Le protocole d&#x27;authentification Kerberos V5 est le service d&#x27;authentification par défaut de Windows 2000. Les services IPSec (Internet Protocol security) et QoS Admission Control Service utilisent le protocole Kerberos pour l&#x27;authentification.">Kerberos</a>&nbsp;V5 pour authentifier les serveurs <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<p>Si un client Message Queuing (s'ex&eacute;cutant sur <noloc>Windows&nbsp;XP</noloc>) communique avec un contr&ocirc;leur de serveurs MSMQ&nbsp;1.0 (s'ex&eacute;cutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>) et que vous souhaitez authentifier ce serveur, vous devez le faire manuellement. Pour plus d'informations sur la configuration de ce type de client pour authentifier des serveurs de contr&ocirc;leurs MSMQ&nbsp;1.0 &agrave; l'aide de certificats de serveur, consultez&nbsp;<a id="specLoc" href="msmq_sec_secure_server_comm.htm">Authentifier les serveurs de contr&ocirc;leurs MSMQ 1.0</a>.</p>
+
+<p>Les certificats de serveur utilis&eacute;s pour authentifier les serveurs Message Queuing doivent &ecirc;tre install&eacute;s s&eacute;par&eacute;ment des certificats (client) de l'utilisateur qui peuvent &ecirc;tre install&eacute;s pour l'authentification du message. Cependant, s'il est correctement configur&eacute;, le m&ecirc;me certificat peut &ecirc;tre utilis&eacute; par Message Queuing pour authentifier les serveurs et par les Services Internet (IIS) pour la communication Web s&eacute;curis&eacute;e (HTTP-S).</p>
+
+<h2><a name="wr_httpauthentication">Authentification des messages HTTP</a></h2>
+
+<p>Lorsque des messages envoy&eacute;s par transport HTTP sont authentifi&eacute;s, l'exp&eacute;diteur joint une signature num&eacute;rique XML et un certificat utilisateur, qui contiennent le nom de l'utilisateur, la cl&eacute; publique de l'utilisateur et la signature de l'&eacute;metteur. Par opposition aux messages envoy&eacute;s par transport ordinaire, ici le SID de l'&eacute;metteur n'est pas utilis&eacute;e pour l'authentification et le destinataire doit se fier &agrave; d'autres moyens pour valider la signature num&eacute;rique, comme par exemple, des certificats externes d&eacute;livr&eacute;s par une Autorit&eacute; de certification (CA) approuv&eacute;e. Ceci s'applique &agrave; la fois aux messages envoy&eacute;s au sein d'une m&ecirc;me for&ecirc;t qu'aux messages envoy&eacute;s entre for&ecirc;ts diff&eacute;rentes. Lorsque des messages sont envoy&eacute;s par transport HTTPS, des conditions de s&eacute;curit&eacute; suppl&eacute;mentaires doivent &ecirc;tre satisfaites avant qu'une connexion SSL (Secure Sockets Layer) puisse &ecirc;tre &eacute;tablie entre l'exp&eacute;diteur et le destinataire.</p>
+
+<p>Pour plus d'information sur l'obtention de certificats externes &agrave; partir d'Autorit&eacute;s de certification et sur la validation de signatures num&eacute;rique attach&eacute;es aux messages envoy&eacute;s par transport HTTP au sein d'une m&ecirc;me for&ecirc;t ou entre for&ecirc;ts diff&eacute;rentes, consultez <a id="specLoc" href="sag_msmqconcepts_http.htm#wr_msgauthenication">Authentification des messages HTTP/HTTPS</a>.</p>
+
+<p>Pour plus d'informations sur l'envoi de messages lors de sessions SSL par transport HTTPS, consultez <a id="specLoc" href="sag_msmqconcepts_http.htm#wr_httpsmsg">Messages HTTPS</a>.</p>
+
+</body>
+</html>
+
+

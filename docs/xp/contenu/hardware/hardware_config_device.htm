@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Configuration des périphériques</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="hardware_config_device">Configuration des périphériques</a></h1>
+
+<p>Lorsque vous <a class="glossaire" role="button" tabindex="0" title="En matière de logiciel, ajouter des dossiers et des fichiers de programme à votre disque dur et des données connexes à votre Registre afin que votre logiciel s&#x27;exécute correctement. L&#x27;installation se distingue de la mise à jour dans laquelle les fichiers de programme, les dossiers et les entrées de Registre existants sont mis à jour et remplacés par une version plus récente. &lt;p&gt;En matière de matériel, connecter physiquement le périphérique à l&#x27;ordinateur, charger les pilotes de périphériques sur l&#x27;ordinateur, et configurer les paramètres ainsi que les propriétés du périphérique.&lt;/p&gt;">installez</a> un <a class="glossaire" role="button" tabindex="0" title="Tout équipement qui peut être connecté à un réseau ou à un ordinateur ; par exemple, une imprimante, une manette de jeu, une carte modem ou tout autre équipement périphérique. Les périphériques requièrent normalement un pilote de périphérique pour fonctionner avec &lt;noloc&gt;Windows&lt;/noloc&gt;.">périphérique</a> <a class="glossaire" role="button" tabindex="0" title="Ensemble de spécifications développé par Intel qui permet à un ordinateur de détecter et de configurer automatiquement un périphérique, ainsi que d&#x27;installer les pilotes appropriés.">Plug-and-Play</a>, <noloc>Windows</noloc> le configure automatiquement pour qu'il fonctionne convenablement avec les autres périphériques installés sur votre ordinateur. Dans le cadre de ce processus de configuration, <noloc>Windows</noloc> affecte un ensemble de <a class="glossaire" role="button" tabindex="0" title="En général, partie quelconque d&#x27;un ordinateur ou d&#x27;un réseau, notamment un lecteur de disque, une imprimante ou de la mémoire, qui peut être allouée à un processus ou un programme d&#x27;exécution. &lt;p&gt;Pour le Gestionnaire de périphériques, un des quatre composants système qui contrôle la manière dont fonctionnent les périphériques sur un ordinateur. Ces quatre ressources système comprennent les lignes de requête d&#x27;interruption (IRQ), les canaux d&#x27;accès direct à la mémoire (DMA, Direct Memory Access, les ports d&#x27;entrée/sortie et les adresses mémoire. &lt;/p&gt;&lt;p&gt;Pour les clusters serveur, entité physique ou logique qui est susceptible d&#x27;être gérée par un cluster, d&#x27;être connectée et mise hors connexion, et d&#x27;être déplacée entre des noeuds. Une ressource peut être la propriété d&#x27;un seul nœud, à tout moment.&lt;/p&gt;">ressources</a> système unique au périphérique que vous installez. Selon le périphérique, il s'agit d'une ou plusieurs des ressources suivantes&nbsp;:</p>
+
+<ul>
+<li>Numéros de ligne de <a class="glossaire" role="button" tabindex="0" title="Lignes sur lesquelles les périphériques peuvent envoyer des signaux pour attirer l&#x27;attention du processeur lorsque le périphérique est prêt à recevoir ou envoyer des informations. Chaque périphérique doit disposer d&#x27;une ligne IRQ unique.">requête d'interruption (IRQ, <i>Interrupt Request</i>)</a></li>
+<li>Canaux d'<a class="glossaire" role="button" tabindex="0" title="Accès mémoire qui n&#x27;implique pas le microprocesseur. DMA est souvent utilisé pour transférer directement des données entre la mémoire et des périphériques, notamment un lecteur de disque.">accès direct à la mémoire (DMA, <i>Direct Memory Access</i>)</a></li>
+<li>Adresses des <a class="glossaire" role="button" tabindex="0" title="Canal de transfert des données entre un périphérique et le microprocesseur. Le microprocesseur considère le port comme une ou plusieurs adresses mémoire qu&#x27;il peut utiliser pour envoyer ou recevoir des données.">ports d'entrée/de sortie (E/S)</a></li>
+<li>Plages d'<a class="glossaire" role="button" tabindex="0" title="Partie de la mémoire d&#x27;un ordinateur qui peut être allouée à un périphérique ou utilisée par un programme ou le système d&#x27;exploitation. Une plage d&#x27;adresses mémoire est généralement allouée au périphérique.">adresses mémoire</a></li>
+</ul>
+
+<p>Chaque ressource attribuée à votre périphérique doit être unique, faute de quoi le périphérique ne fonctionnera pas correctement. Pour les périphériques Plug-and-Play, <noloc>Windows</noloc> vérifie automatiquement que ces ressources sont configurées convenablement.</p>
+
+<p>Il arrive que deux périphériques requièrent les mêmes ressources, ce qui provoque un <a class="glossaire" role="button" tabindex="0" title="Conflit qui survient lorsque les mêmes ressources système ont été allouées à deux périphériques ou davantage. Les ressources système comprennent les lignes de requête d&#x27;interruption (IRQ), les canaux d&#x27;accès direct à la mémoire (DMA, Direct Memory Access, les ports d&#x27;entrée/sortie et les adresses mémoire.">conflit de périphériques</a>. Si cela se produit, vous pouvez modifier manuellement les paramètres de ressource pour être sûr que chaque ressource n'est attribuée qu'une seule fois. Cependant, il arrive parfois que deux périphériques partagent les mêmes ressources, par exemple les <a class="glossaire" role="button" tabindex="0" title="Demande d&#x27;attention du microprocesseur. Lorsque le microprocesseur a reçu une interruption, il suspend les opérations en cours, enregistre l&#x27;état de son travail et passe la main à une routine spéciale appelée handler de l&#x27;interruption qui contient des instructions requises pour faire face à la situation qui a engendré l&#x27;interruption.">interruptions</a> sur les périphériques <a class="glossaire" role="button" tabindex="0" title="Spécification d&#x27;Intel Corporation définissant un système de bus local permettant jusqu&#x27;à 10 cartes d&#x27;extension PCI d&#x27;être installées dans l&#x27;ordinateur.">PCI</a>, en fonction des pilotes et de l'ordinateur utilisés.</p>
+
+<p>Lorsque vous installez un périphérique <a class="glossaire" role="button" tabindex="0" title="Périphérique (par exemple, une imprimante, un modem ou un contrôleur de jeu) dont les paramètres matériels doivent être configurés manuellement avant utilisation. Les périphériques non Plug-and-Play deviennent une denrée toujours plus rare ; nombre de fabricants abandonnent leur production au profit des périphériques Plug-and-Play. Le modèle non Plug-and-Play concerne traditionnellement les équipements plus anciens.">non Plug-and-Play</a>, ses paramètres de ressource ne sont pas configurés automatiquement. Selon le type de périphérique que vous installez, vous pouvez être amené à configurer ces paramètres manuellement. Les instructions à suivre pour ce faire doivent figurer dans le manuel fourni avec le périphérique.</p>
+
+<p>En général, vous devez éviter de modifier les paramètres de ressource manuellement, car si vous le faites, ces paramètres deviennent fixes, ce qui diminue la marge de manœuvre de <noloc>Windows</noloc> lors de l'allocation de ressources à d'autres périphériques. Si le nombre de ressources fixes devient trop important, il est possible que <noloc>Windows</noloc> ne puisse plus installer de nouveaux périphériques Plug-and-Play.</p>
+
+<p>Vous pouvez configurer des périphériques manuellement à l'aide du <a class="glossaire" role="button" tabindex="0" title="Outil d&#x27;administration qui vous permet de gérer les périphériques de votre ordinateur. Grâce au Gestionnaire de périphériques, vous pouvez afficher et modifier les propriétés des périphériques, mettre à jour les pilotes de périphérique, configurer les paramètres des périphériques et désinstaller ces derniers.">Gestionnaire de périphériques</a>.</p>
+
+<p class="warning">Avertissement</p>
+
+<ul>
+<li>Une modification incorrecte des paramètres de ressource risque de rendre votre matériel inutilisable et d'empêcher votre ordinateur de fonctionner correctement, voire de démarrer. Ne modifiez les paramètres de ressource que si vous êtes sûr que les nouveaux paramètres ne provoquent pas de conflit avec d'autres matériels, ou si le fabricant d'un matériel vous a fourni des paramètres de ressource spécifiques pour un périphérique.</li>
+</ul>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="hardware_overview.htm">Vue d&#x27;ensemble du matériel</a></li><li><a href="../howto/app_start_hardware_wizard.htm">Utilisation de l&#x27;Assistant Ajout de matériel</a></li><li><a href="../howto/snap_dev_mgr.htm">Utilisation du Gestionnaire de périphériques</a></li></ul>
+
+</body>
+</html>

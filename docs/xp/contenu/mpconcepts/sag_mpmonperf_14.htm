@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Observation du mode d'utilisation des ressources système par les programmes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_qlpj"></a>Observation du mode d'utilisation des ressources système par les programmes</h1>
+
+<p>
+
+Dans la mesure où les ressources du processeur et de la mémoire ont une influence aussi considérable sur le fonctionnement de votre ordinateur, il est important de comprendre de quelle manière les programmes les utilisent. Cette rubrique décrit comment l'observation de certains compteurs dans l'affichage de courbe du Moniteur système peut vous aider à obtenir des informations sur l'utilisation du processeur et de la mémoire par les programmes. Commencez par observer les compteurs Processus\% Temps processeur et Processus\Plage de travail :</p>
+
+<ul>
+
+<li>
+
+<b>%&nbsp;Temps processeur.</b> Pourcentage du temps écoulé qu'un processeur a consacré à l'exécution de toutes les threads pour un processus particulier. (Notez que la valeur %&nbsp;Temps processeur est élevée pour le processus Inactivité lorsque le système n'est pas occupé.)</li>
+
+<li>
+
+<b>Plage de travail.</b> Nombre actuel d'octets de mémoire physique utilisés par ou alloués à un processus. Cette valeur peut être supérieure au nombre d'octets minimal dont le processus a réellement besoin. Elle peut refléter les octets physiques partagés par plusieurs processus.</li>
+
+</ul>
+
+<p>
+
+Ces compteurs vous permettent d'afficher une courbe d'un ou de tous les programmes en cours d'exécution sur un ordinateur, comme illustré dans l'exemple suivant, en traçant la courbe de l'utilisation du processeur à l'aide du Moniteur système (affiché en tant que MMC).</p>
+
+
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Courbe de l'utilisation du processeur par les applications</a></span>
+
+
+
+<span class="printonly"><img src="../ntart/s01ag_mpconcepts.gif"></span>
+
+
+
+<p>
+
+Notez que, au démarrage des programmes, les valeurs de Processus\% Temps processeur, s'élèvent brutalement, diminuent, puis se stabilisent pour chaque programme. Il est important de savoir que l'utilisation du processeur monte en flèche lors du démarrage du programme&nbsp;; il est préférable d'omettre les valeurs élevées de démarrage de vos données d'analyse afin d'avoir une vision plus précise de l'utilisation standard du processeur par vos programmes.</p>
+
+<p>
+
+Après le démarrage, la courbe doit indiquer des augmentations de l'activité du processeur au fur et à mesure que les programmes ont une certaine activité (par exemple, lorsque le Moniteur système lit une nouvelle série de valeurs du compteur). Vous pouvez observer ce phénomène en modifiant l'intervalle de mise à jour du Moniteur système. Notez que si le Moniteur système est configuré avec un court intervalle de mise à jour, il lira plus fréquemment les données et génèrera une plus grande activité du processeur. Un intervalle de mise à jour plus long génèrera moins d'activité du processeur. </p>
+
+<p>
+
+L'analyse des valeurs du compteur de la mémoire pour les programmes, fournit une illustration similaire de la manière dont ces derniers font appel aux ressources système et de la réponse des ressources à cette demande. Pour chaque programme s'exécutant sur un ordinateur, le système d'exploitation alloue une partie de la mémoire physique. On appelle cela une plage de travail. Même si le programme ne génère aucune activité, le système d'exploitation alloue de la mémoire pour la plage de travail du programme.</p>
+
+
+
+
+
+<p>La valeur de la plage de travail représente un intérêt particulier lorsque la valeur du compteur Mémoire\Octets disponible tombe en dessous d'un certain seuil. <noloc>Windows&nbsp;XP</noloc> compense alors le besoin en mémoire des programmes en utilisant des octets libres (disponibles). Lorsque la quantité d'octets libres devient insuffisante, le système d'exploitation commence à remédier à cette pénurie en prenant de la mémoire dans les plages de travail de programmes moins actifs. Vous pourrez ainsi constater que les valeurs de la plage de travail d'un programme augmentent, tandis que celles d'autres programmes baissent. S'il n'y a pas suffisamment de mémoire sur le système pour répondre aux besoins de tous les programmes actifs, la pagination a lieu et les performances du système sont affectées. Pour obtenir des informations sur l'analyse de l'activité de pagination, consultez <a id="specLoc" href="sag_mpmonperf_15.htm#excess_page">Vérification d&rsquo;une pagination excessive</a>.</p>
+
+
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Courbe de l'utilisation de la mémoire par les applications</a></span>
+
+
+
+<span class="printonly"><img src="../ntart/s02ag_mpconcepts.gif"></span>
+
+
+
+<p>
+
+Vous pouvez développer des rapports et des courbes d'échantillons pour inclure davantage de programmes et de compteurs. Pour comprendre l'activité du système, observez les valeurs de ces compteurs et d'autres compteurs pendant que vous modifiez les niveaux de l'activité système.</p>
+
+<p>
+
+Pour obtenir des informations sur la manière dont vous pouvez analyser l'activité du processeur ou l'utilisation de la mémoire, consultez les rubriques suivantes&nbsp;:</p>
+
+<ul>
+
+<li><a id="specLoc" href="sag_mpmonperf_15.htm">Contrôle de la mémoire disponible</a></li>
+
+
+
+<li><a id="specLoc" href="sag_mpmonperf_18.htm">Analyse de l'activité du processeur</a></li>
+
+</ul>
+
+</body>
+
+</html>
+
+
+
+
+

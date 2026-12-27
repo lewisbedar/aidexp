@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Library Application Security</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_securing_library_applications"></a>Sécurité de l'application bibliothèque</h2>
+
+<p>Une application bibliothèque COM+ est hébergée par un autre processus, qui peut posséder ses propres paramètres de sécurité&nbsp;; par conséquent, la sécurité des applications bibliothèque requiert la prise en compte de certains éléments. Les contraintes suivantes s'appliquent à la sécurité des applications bibliothèque&nbsp;:
+
+<ul type="disc">
+	<li>Les applications bibliothèque sont exécutées sous le jeton de sécurité du processus hôte plutôt que sous leur propre identité d'utilisateur. Elles disposent uniquement d'autant de privilèges que l'hôte.<br><br></li>
+
+	<li>Les applications bibliothèque ne contrôlent pas la sécurité au niveau du processus. Aucun utilisateur des rôles n'est ajouté au descripteur de sécurité du processus. L'unique moyen pour une application bibliothèque d'effectuer ses propres vérifications d'accès consiste à utiliser la sécurité au niveau du composant.<br><br></li>
+
+	<li>Les applications bibliothèque peuvent être configurées afin de participer ou non à l'authentification du processus hôte, en activant ou en désactivant l'authentification.<br><br></li>
+
+	<li>Les applications bibliothèque ne peuvent pas définir de niveau d'emprunt d'identité&nbsp;; elles utilisent celui du processus hôte.</li>
+</ul>
+
+<p><b>Utilisation d'applications bibliothèque pour limiter le privilège d'application</b></p>
+
+<p>Dans certains cas, vous pouvez configurer spécifiquement une application en tant qu'application bibliothèque, afin qu'elle soit exécutée sous l'identité du processus hôte. Dans ce cas, l'application est fondamentalement limitée afin d'accéder uniquement aux ressources auxquelles son client, le processus hôte, peut accéder. Les threads sur lesquelles sont exécutés les composants de l'application bibliothèque utilisent le jeton de processus par défaut, et, par conséquent, lorsqu'elles effectuent des appels en dehors de l'application ou accèdent à des ressources telles que des fichiers protégés par un descripteur de sécurité, elles apparaissent en tant que client. Pour les applications qui effectuent de tâches sensibles, cela peut s'avérer un moyen aisé pour contrôler l'étendue de leurs actions.</p>
+
+<p><b>Application des vérifications de rôle</b></p>
+
+<p>L'utilisation ou non par l'application bibliothèque de la <a href="adsecureconcepts_9j3t.htm">sécurité basée sur les rôles</a> est un facteur de sécurité qui doit être pris en compte. Si la sécurité basée sur les rôles est utilisée, vous devez employer la sécurité au niveau du composant pour toutes les vérifications d'accès à effectuer. Les rôles attribués à l'application bibliothèque ne sont pas reflétés dans le descripteur de sécurité de processus. L'unique autorisation qui peut être contrôlée par l'application bibliothèque se trouve au niveau du composant.</p>
+
+<p>Pour plus d'informations sur la sécurité au niveau du composant, consultez <a href="adsecureconcepts_4x83.htm">Niveaux de sécurité pour les vérifications d'accès</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la définition de la sécurité au niveau du composant, consultez <a href="adsecuretasks_4kab.htm">Définition d'un niveau de sécurité pour les vérifications d'accès</a>.</p>
+
+<p><b>Activation ou désactivation de l'authentification</b></p>
+
+<p>Une autre décision à prendre concerne les appelants de l'application bibliothèque&nbsp;: doivent-ils être assujettis aux vérifications de sécurité au niveau du processus du processus hôte. En d'autres termes, faut-il activer ou désactiver l'authentification&nbsp;?</p>
+
+<p>Si l'application bibliothèque doit être hébergée par un navigateur, par exemple, il se peut qu'elle doive recevoir des rappels non authentifiés. Pour répondre à ce besoin, vous pouvez désactiver l'authentification afin que le processus hôte n'effectue aucune vérification de sécurité pour les appelants de l'application bibliothèque. Lorsque vous désactivez l'authentification, l'application bibliothèque devient non authentifiée et tous les appels qui lui sont soumis réussissent. Les appelants de l'application bibliothèque ne sont pas assujettis aux vérifications de sécurité du processus hôte. En fait, l'application bibliothèque est marquée comme étant non authentifiée et les vérifications de sécurité sont omises pour les appels à l'application bibliothèque.</p>
+
+<p>Pour avoir une vue d'ensemble de l'authentification dans COM+, consultez <a href="adsecureconcepts_836n.htm">Authentification dans COM+</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur l'activation ou la désactivation de l'authentification dans une application bibliothèque COM+, consultez <a href="adsecuretasks_0xf2.htm">Activation de l'authentification pour une application bibliothèque</a>. </p>
+<br>
+</body>
+</html>

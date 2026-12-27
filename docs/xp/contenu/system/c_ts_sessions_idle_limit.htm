@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Définit le délai d'expiration des sessions Terminal Services ouvertes mais inactives</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Définit le délai d'expiration des sessions Terminal Services ouvertes mais inactives</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Services Terminal Server\Sessions\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie un délai d'expiration pour les sessions des services Terminal Server ouvertes mais inactives. </p><p>Vous pouvez utiliser ce paramètre pour indiquer la durée maximale pendant laquelle une session active peut demeurer inactive (autrement dit, sans saisie de données de la part de l'utilisateur) avant d'être automatiquement déconnectée. Par défaut, les services Terminal Server autorisent les sessions actives à rester inactives pendant une durée illimitée. </p><p>Pour utiliser ce paramètre, activez-le, puis sélectionnez le délai souhaité dans la liste déroulante Limite de session inactive. </p><p>Si vous activez ce paramètre, les sessions ouvertes mais inactives sont automatiquement déconnectées après la durée spécifiée. L'utilisateur reçoit un avertissement deux minutes avant la fin de la session, ce qui lui permet d'appuyer sur une touche ou de déplacer la souris pour garder la session active. </p><p>Si vous désactivez ou ne configurez pas ce paramètre, le délai d'expiration des sessions ouvertes mais inactives n'est pas spécifié au niveau de la stratégie de groupe. Toutefois, un administrateur peut indiquer des délais d'expiration pour des sessions inactives dans l'outil de configuration des services Terminal Server. </p><p>Remarque : ce paramètre s'affiche à la fois dans Configuration de l'ordinateur et Configuration de l'utilisateur. Si les deux paramètres sont configurés, le paramètre Configuration de l'ordinateur est prioritaire. Les délais d'expiration des sessions inactives ne s'appliquent pas à la session de la console. Pour spécifier la fin des sessions utilisateur lors de l'expiration du délai, activez le paramètre Mettre fin à la session quand les délais d'expiration ont été atteints.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

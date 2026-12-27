@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Prise en charge NetWare</title> <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+</head>
+<body>
+
+<h1><a name="hlp_netware_support"></a>Prise en charge NetWare
+</h1>
+
+<p>La prise en charge NetWare assurée par ce programme comprend la possibilité de sauvegarder les attributs du gestionnaire de liens (bindery) des serveurs NetWare&nbsp;3.11-3.12 et les attributs de fichiers et de répertoires NetWare à partir de volumes de serveur NetWare, y compris les informations sur les ayants droit. Utilisez la case à cocher <a href="idh_prop_backup_advanced.htm">Sauvegarder le gestionnaire de liens (bindery) lors de la sauvegarde d'un volume système NetWare</a> pour sauvegarder vos fichiers du gestionnaire de liens (bindery) NetWare.
+</p>
+
+<p>Toutes les informations relatives aux attributs de fichiers NetWare et aux ayants droit sont sauvegardées, à l'exception de l'espace de nom Mac. Lorsque ces fichiers sont restaurés sur un volume NetWare, les informations étendues sont également restaurées. Si les informations sur les ayants droit ne s'appliquent pas à l'emplacement de restauration, elles ne sont pas restaurées. Un message d'erreur est consigné dans le fichier journal lorsque cette situation se produit.
+</p>
+
+<p>Un administrateur réseau utilisant un serveur NetWare&nbsp;3.11-3.12 peut sauvegarder et restaurer le gestionnaire de liens (bindery) du serveur. Le gestionnaire de liens (bindery) est automatiquement sélectionné pour la sauvegarde si un fichier quelconque du volume SYS est sélectionné et si la case à cocher du gestionnaire de liens (bindery) est également activée dans la boîte de dialogue <b>Options de sauvegarde</b>. La restauration se déroule selon le même principe. Si la case à cocher du gestionnaire de liens est activée dans la boîte de dialogue <b>Options de restauration</b> et qu'un fichier quelconque du volume SYS est sélectionné pour la restauration, vous êtes invité à restaurer le gestionnaire de liens (bindery).
+</p>
+
+<p class="note">Remarques</p>
+
+<p>Le volume SYS doit être restauré avant les autres volumes sur un serveur pour éviter toute perte d'informations sur les ayants droit. Veillez à ce que le volume SYS corresponde à une lettre antérieure à celles des autres volumes. Par exemple, si un serveur présente trois volumes mappés E:, F: et G:, vérifiez que le volume SYS correspond au lecteur E:.
+</p>
+
+<p>Pour la sauvegarde ou la restauration des ayants droit, des attributs étendus et du gestionnaire de liens (bindery), il faut que l'utilisateur ait ouvert une session sur le serveur en tant qu'administrateur réseau et que le client Novell NetWare 32&nbsp;bits soit installé.
+</p>
+
+<p>Les Services Annuaire de NetWare peuvent apparaître dans les volets de sélection, mais il n'est pas possible de sauvegarder ni de restaurer la structure de leurs dossiers.
+</p>
+
+
+</body>
+</html>
+

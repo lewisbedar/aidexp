@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: quota</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: quota</h1>
+
+<p>Gère les quotas de disque sur les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> pour pouvoir offrir un contrôle plus précis du stockage réseau. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil quota</b> [<b>disable</b>] <i>NomVolume</i></nobr></p>
+
+<p><nobr><b>fsutil quota</b> [<b>enforce</b>] <i>NomVolume</i></nobr></p>
+
+<p><nobr><b>fsutil quota</b> [<b>modify</b>] <i>NomVolume</i> <i>Seuil</i> <i>Limite</i> [<i>NomUtilisateur</i>]</nobr></p>
+
+<p><nobr><b>fsutil quota</b> [<b>query</b>] <i>NomVolume</i></nobr></p>
+
+<p><nobr><b>fsutil quota</b> [<b>track</b>] <i>NomVolume</i></nobr></p>
+
+<p><nobr><b>fsutil quota</b> [<b>violations</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>désactiver</b></dt>
+
+<dd>Désactive le suivi des quotas et leur application sur le volume spécifié.</dd>
+
+
+
+<dt><b>enforce</b></dt>
+
+<dd>Applique les quotas sur le volume spécifié.</dd>
+
+
+
+<dt><b>modify</b></dt>
+
+<dd>Modifie un quota de disque existant ou crée un quota.</dd>
+
+
+
+<dt><b>query</b></dt>
+
+<dd>Affiche la liste des quotas de disque existants.</dd>
+
+
+
+<dt><b>track</b></dt>
+
+<dd>Effectue le suivi de l'utilisation du disque sur le volume spécifié.</dd>
+
+
+
+<dt><b>violations</b></dt>
+
+<dd>Effectue une recherche dans le journal système et le journal Applications, puis affiche un message indiquant que des violations de quotas ont été détectées, ou qu'un utilisateur a atteint son quota.</dd>
+
+
+
+<dt><i>NomVolume</i></dt>
+
+<dd>Spécifie la lettre de lecteur du volume (suivie du signe des deux-points).</dd>
+
+<dt><i>Seuil</i></dt>
+
+<dd>Limite à partir de laquelle les avertissements sont émis.</dd>
+
+<dt><i>Limite</i></dt>
+
+<dd>Limite d'utilisation maximale autorisée sur le disque.</dd>
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Spécifie le domaine ou le nom d'utilisateur.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Les quotas de disque sont implémentés pour chaque volume et permettent d'établir des limites de stockage aussi bien matérielles que logicielles pour chaque utilisateur.</li>
+
+
+
+<li>Vous pouvez utiliser des scripts d'écriture qui définissent des quotas à l'aide de <b>fsutil quota</b> chaque fois qu'un nouvel utilisateur est ajouté, ou qui effectuent automatiquement le suivi des quotas, les compilent dans un rapport et les envoient à l'administrateur système par courrier électronique.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

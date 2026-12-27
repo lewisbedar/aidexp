@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Low-Memory Activation Gates</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_low_memory_activation_gates"></a>Passerelles d'activation de mémoire faible</h1>
+
+<p>Des problèmes de fiabilité surviennent souvent lorsque les ressources d'un serveur ne peuvent pas réagir efficacement lors de périodes de pics d'utilisation. Lorsqu'un serveur ne dispose pas de ressources physiques suffisantes pour répondre à la demande lors de ces périodes, il peut épuiser la mémoire virtuelle. Cela devient problématique si le code utilisateur ou le code système ne gère pas correctement les échecs d'allocation de mémoire. Le serveur commence par ralentir, et, lorsque la mémoire est épuisée, les allocations de mémoire échouent. Le serveur exécute des chemins d'erreur pour gérer les échecs d'allocation. Si un chemin d'erreur contient un bogue dans le code système ou utilisateur exécuté sur le serveur, il s'avère extrêmement difficile de l'intercepter et de le gérer en toute sécurité.</p>
+
+<p>COM+ tente d'empêcher les situations dans lesquelles ces chemins d'erreur doivent être exécutés sur un serveur. Grâce à la fonctionnalité de passerelles d'activation de mémoire faible, COM+ surveille la charge de mémoire du système de manière proactive et vérifie qu'une quantité de mémoire raisonnable est disponible avant d'exécuter du code utilisateur. Si le pourcentage de mémoire virtuelle disponible pour l'application est inférieur à un seuil déterminé, l'activation échoue avant la création d'une application serveur COM+ ou d'un objet (comme le montre l'illustration ci-dessous). En faisant échouer ces activations qui devraient normalement être exécutées, la fonctionnalité de passerelles d'activation de mémoire faible minimise les problèmes liés aux allocations de mémoire dans le code utilisateur, ce qui améliore considérablement la fiabilité du système.</p>
+
+<p><img src="memorygates.gif" alt="" border="0"></p>
+
+<p>La fonctionnalité de passerelles d'activation de mémoire faible s'applique uniquement à des composants COM configurés installés dans une application COM+.</p>
+
+<p><b>Fonctionnement des passerelles d'activation de mémoire faible</b></p>
+
+<p>La fonctionnalité de passerelles d'activation de mémoire faible utilise un niveau de seuil fixé différent selon le type d'activation. Lors de la création d'une application serveur COM+, COM+ autorise l'activation si plus de 10&nbsp;pour cent de la mémoire virtuelle est disponible. Si le pourcentage de disponibilité est inférieur à 10&nbsp;pour cent, COM+ effectue une allocation test pour déterminer si le fichier d'échange peut être étendu pour s'adapter à la nouvelle charge de mémoire. Si le fichier d'échange s'étend, l'application serveur est créée. Dans le cas contraire, l'activation échoue et la mémoire n'est pas allouée.</p>
+
+<p>Le processus est similaire lors de la création d'un objet. Dans ce cas, COM+ autorise l'activation si plus de 5&nbsp;pour cent de la mémoire virtuelle est disponible. Si le pourcentage de disponibilité est inférieur à 5&nbsp;pour cent, COM+ effectue une allocation test. Encore une fois, si l'allocation test permet d'étendre le fichier d'échange, l'objet est créé. Sinon, l'activation échoue.</p>
+
+<p>À l'heure actuelle, les niveaux de seuil fixés pour les passerelles d'activation de mémoire faible ne peuvent pas être configurés. Aucune procédure n'est pour cette raison associée à cette fonctionnalité dans la section <a href="adpausedisable_87n7.htm">Tâches relatives au fonctionnement d'une application</a>.</p>
+<br>
+</body>
+</html>

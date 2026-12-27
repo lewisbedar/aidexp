@@ -1,0 +1,647 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Dir</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Dir</h1>
+
+
+
+<p>Affiche la liste des fichiers et des sous-répertoires d'un répertoire.  Utilisée sans paramètre, la commande <b>dir</b> affiche le nom et le numéro de série du volume du disque, suivis de la liste des répertoires et des fichiers du disque, y compris leur nom ainsi que la date et l'heure de leur dernière modification. Pour les fichiers, <b>dir </b>affiche l'extension du nom ainsi que la taille en octets. Il affiche également le nombre total des fichiers et des répertoires de la liste, leur taille cumulée et l'espace restant (en octets) sur le disque. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>dir</b> [<i>lecteur</i><b>:</b>][<i>chemin</i>][<i>NomFichier</i>] [...] <wbr>[<b>/p</b>] <wbr>[<b>/q</b>] <wbr>[<b>/w</b>] <wbr>[<b>/d</b>] <wbr>[<b>/a</b>[[<b>:</b>]<i>attributs</i>]]<wbr>[<b>/o</b>[[<b>:</b>]<i>OrdreTri</i>]] <wbr>[<b>/t</b>[[<b>:</b>]<i>ChampHeure</i>]] <wbr>[<b>/s</b>] <wbr>[<b>/b</b>] <wbr>[<b>/l</b>] <wbr>[<b>/n</b>] <wbr>[<b>/x</b>] <wbr>[<b>/c</b>] <wbr>[<b>/4</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[[<i>lecteur</i><b>:</b>][<i>chemin</i>]</dt>
+
+
+
+	<dd>Désigne le lecteur et le répertoire dont vous voulez afficher le contenu.</dd>
+
+
+
+	<dt>[<i>NomFichier</i>]</dt>
+
+
+
+	<dd>Désigne le fichier ou groupe de fichiers particulier dont vous voulez afficher le contenu.</dd>
+
+	
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Affiche un écran de la liste à la fois. Pour faire apparaître l'écran suivant, appuyez sur n'importe quelle touche du clavier.</dd>
+
+
+
+	<dt><b>/q</b></dt>
+
+	
+
+	<dd>Affiche les informations relatives à la propriété du fichier.</dd>
+
+	
+
+	<dt><b>/w</b></dt>
+
+
+
+	<dd>Affiche la liste en largeur, avec jusqu'à cinq noms de fichier ou de répertoire sur chaque ligne.</dd>
+
+	
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Produit le même résultat que <b>/w</b>, sauf que les fichiers sont triés par colonne.</dd>
+
+	
+
+	<dt><b>/a</b> [[<b>:</b>] <i>attributs</i>]</dt>
+
+
+
+	<dd>N'affiche que les noms des répertoires et fichiers dotés des attributs spécifiés. En l'absence de <b>/a</b>, <b>dir</b> affiche les noms de tous les fichiers, à l'exclusion des fichiers cachés et système. Si vous utilisez <b>/a</b> sans spécifier <i>attributs</i>, <b>dir</b> présente les noms de tous les fichiers, fichiers cachés et système compris. La liste ci-dessous décrit chacune des valeurs susceptibles d'être utilisées avec le paramètre <i>attributs</i>. Le signe deux-points (:) est facultatif. Employez n'importe quelle combinaison de ces valeurs sans les séparer par des espaces&nbsp;:</dd>
+
+	<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>H</b></td>
+
+<td>Fichiers cachés</td>
+
+</tr>
+
+<tr>
+
+<td><b>s.</b></td>
+
+<td>Fichiers système</td>
+
+</tr>
+
+<tr>
+
+<td><b>d</b></td>
+
+<td>Répertoires</td>
+
+</tr>
+
+<tr>
+
+<td><b>a</b></td>
+
+<td>Fichiers prêts pour l'archivage</td>
+
+</tr>
+
+<tr>
+
+<td><b>r</b></td>
+
+<td>Fichiers lecture seule</td>
+
+</tr>
+
+<tr>
+
+<td><b>-h</b></td>
+
+<td>Fichiers qui ne sont pas cachés</td>
+
+</tr>
+
+<tr>
+
+<td><b>-s</b></td>
+
+<td>Fichiers autres que les fichiers système</td>
+
+</tr>
+
+<tr>
+
+<td><b>-d</b></td>
+
+<td>Fichiers uniquement (sans répertoires)</td>
+
+</tr>
+
+<tr>
+
+<td><b>-a</b></td>
+
+<td>Fichiers qui n'ont pas été modifiés depuis la dernière sauvegarde</td>
+
+</tr>
+
+<tr>
+
+<td><b>-r</b></td>
+
+<td>Fichiers qui ne sont pas en lecture seule</td>
+
+</tr>
+
+</table>
+
+	<dt><b>/o</b> [[<b>:</b>]<i>OrdreTri</i>]</dt>
+
+	
+
+	<dd>Détermine l'ordre de tri et d'affichage des noms de répertoire et de fichier utilisés par <b>dir</b>. En l'absence de <b>/o</b>, <b>dir</b> affiche les noms dans l'ordre selon lequel ils se présentent dans le répertoire. Si vous utilisez <b>/o</b> sans préciser <i>OrdreTri</i>, <b>dir</b> affiche les noms des répertoires par ordre alphabétique, puis les noms des fichiers, également par ordre alphabétique. Le signe deux-points (:) est facultatif. La liste suivante décrit chacune des valeurs susceptibles d'être assignées au paramètre <i>OrdreTri</i>. Employez n'importe quelle combinaison de ces valeurs sans les séparer par des espaces&nbsp;:</dd>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>n</b></td>
+
+<td>Ordre alphabétique des noms</td>
+
+</tr>
+
+<tr>
+
+<td><b>e</b></td>
+
+<td>Ordre alphabétique des extensions</td>
+
+</tr>
+
+<tr>
+
+<td><b>d</b></td>
+
+<td>Ordre chronologique des dates et des heures, à commencer par la plus ancienne</td>
+
+</tr>
+
+<tr>
+
+<td><b>s.</b></td>
+
+<td>Ordre de taille, à commencer par la plus petite</td>
+
+</tr>
+
+<tr>
+
+<td><b>g</b></td>
+
+<td>Répertoires groupés avant les fichiers</td>
+
+</tr>
+
+<tr>
+
+<td><b>-n</b></td>
+
+<td>Ordre alphabétique inverse des noms (de Z à A)</td>
+
+</tr>
+
+<tr>
+
+<td><b>-e</b></td>
+
+<td>Ordre alphabétique inverse des extensions (de .ZZZ à .AAA)</td>
+
+</tr>
+
+<tr>
+
+<td><b>-d</b></td>
+
+<td>Ordre chronologique des dates et des heures, à commencer par la plus récente</td>
+
+</tr>
+
+<tr>
+
+<td><b>-s</b></td>
+
+<td>Ordre de taille, à commencer par la plus grande</td>
+
+</tr>
+
+<tr>
+
+<td><b>-g</b></td>
+
+<td>Répertoires groupés à la suite des fichiers</td>
+
+</tr>
+
+</table>
+
+	
+
+	<dt><b>/t</b> [[<b>:</b>]<i>ChampHeure</i>]</dt>
+
+	
+
+	<dd>Spécifie le champ d'heure à afficher ou à utiliser pour le tri :  La liste ci-dessous décrit chacune des valeurs susceptibles d'être utilisées avec le paramètre <i>ChampHeure</i>.</dd>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>c</b></td>
+
+<td>Création</td>
+
+</tr>
+
+<tr>
+
+<td><b>a</b></td>
+
+<td>Accès précédent</td>
+
+</tr>
+
+<tr>
+
+<td><b>w</b></td>
+
+<td>Enregistrement précédent</td>
+
+</tr>
+
+</table>
+
+	
+
+	<dt><b>/s</b></dt>
+
+	
+
+	<dd>Affiche toutes les apparitions du nom de fichier spécifié dans le répertoire désigné et tous ses sous-répertoires.</dd>
+
+	
+
+	<dt><b>/b</b></dt>
+
+	
+
+	<dd>Présente chaque nom de répertoire ou de fichier (extension comprise) sur une ligne séparée. <b>/b</b> n'affiche pas d'informations d'en-tête ou de résumé. <b>/b</b> annule <b>/w</b>.
+
+</dd>
+
+	
+
+	<dt><b>/l</b></dt>
+
+	
+
+	<dd>Affiche les noms de répertoire et de fichier en minuscules sans les trier. Le paramètre <b>/l</b> ne convertit cependant pas les caractères étendus en minuscules. </dd>
+
+	
+
+	<dt><b>/n</b> </dt>
+
+	
+
+	<dd>Affiche le format de liste longue où les noms de fichier apparaissent à l'extrême droite de l'écran.</dd>
+
+	
+
+	<dt><b>/x</b></dt>
+
+	
+
+	<dd>Affiche les formes courtes des noms générées pour les fichiers situés sur les volumes FAT et NTFS. L'affichage est semblable à celui généré par le paramètre <b>/n</b>, à ceci près que les formes courtes sont affichées à la suite des formes longues.</dd>
+
+
+
+	<dt><b>/c</b></dt>
+
+	
+
+	<dd>Affiche le séparateur des milliers pour les tailles de fichier.</dd>
+
+	
+
+	<dt><b>/4</b></dt>
+
+	
+
+	<dd>Affiche le format d'année à quatre chiffres.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation de <i>nomsfichier</i> multiples
+
+	<p>Vous pouvez utiliser des <i>nomsfichier</i> multiples. Séparez les noms de fichier par des espaces, des virgules ou des points-virgules. Pour afficher un groupe de fichiers, vous pouvez utiliser les caractères génériques (? et *) avec le paramètre <i>NomFichier</i>.</p>
+
+    </li>
+
+    <li>
+
+    Emploi des caractères génériques
+
+	<p>Vous pouvez utiliser les caractères génériques (? et *) pour afficher un sous-ensemble de fichiers et de sous-répertoires. </p>
+
+    </li>
+
+    <li>
+
+    Spécification des attributs d'affichage des fichiers
+
+	<p>
+
+Si vous utilisez <b>/a</b> avec plusieurs valeurs dans <i>attributs</i>, <b>dir</b> affiche uniquement les noms des fichiers dotés de tous les attributs spécifiés. Si, par exemple, vous utilisez <b>/a</b> avec <b>r</b> et <b>-h</b> pour les attributs (<b>/a:r-h</b> ou <b>/ar-h</b>), <b>dir</b> n'affiche que les noms des fichiers dotés de l'attribut lecture seule qui ne sont pas cachés. </p>
+
+	</li>
+
+	<li>
+
+	Spécification de l'ordre de tri des noms de fichier
+
+	<p>
+
+Si vous spécifiez plusieurs valeurs pour l'<i>OrdreTri</i>, <b>dir</b> trie les noms de fichier selon le premier critère d'abord, puis selon le deuxième, et ainsi de suite. Si, par exemple, vous spécifiez <b>/o</b> avec les valeurs <b>e</b> et <b>-s</b> pour l'<i>OrdreTri</i> (<b>/o:e-s</b> ou <b>/oe-s</b>), <b>dir</b> trie les noms des répertoires et des fichiers selon l'ordre alphabétique des extensions et par ordre de taille, en commençant par le plus grand, et ensuite affiche le résultat final. Le tri selon l'ordre alphabétique des extensions fait apparaître d'abord les noms de fichier sans extensions, puis les noms de répertoire, et enfin les noms de fichier suivis d'extensions. </p>
+
+	</li>
+
+	<li>
+
+	Emploi de symboles de redirection et du signe &ldquo;&nbsp;|&nbsp;&rdquo;
+
+	<p>
+
+Lorsque vous utilisez un symbole de redirection (&gt;) pour envoyer le résultat de la commande <b>dir</b> à un fichier ou une barre verticale (|) pour l'envoyer à une autre commande, servez-vous des paramètres <b>/a:-d</b> et <b>/b</b> pour afficher uniquement la liste des noms de fichier. Vous pouvez utiliser <i>NomFichier</i> avec les paramètres <b>/b</b> et <b>/s</b> pour préciser que <b>dir</b> doit chercher tous les noms de fichier correspondant à ce paramètre dans le répertoire en cours et ses sous-répertoires. <b>Dir</b> présente uniquement la lettre du lecteur, le nom du répertoire, le nom et l'extension de chaque fichier trouvé, en affichant chaque chemin sur une ligne. Avant d'utiliser un signe &ldquo;&nbsp;|&nbsp;&rdquo; en vue de redirection, il est conseillé de définir la variable d'environnement TEMP dans le fichier Autoexec.nt.</p></li>
+
+	<li>
+
+	Prédéfinition des paramètres de la commande <b>dir</b> 
+
+	<p>
+
+Pour prédéfinir les paramètres de <b>dir</b>, vous pouvez inclure <b>set</b> avec la variable d'environnement DIRCMD dans le fichier Autoexec.nt. Il est possible d'utiliser avec la commande <b>set dircmd</b> n'importe quelle combinaison valable de paramètres de <b>dir</b>, emplacement et nom d'un fichier compris. </p>
+
+<p>
+
+Pour utiliser, par exemple, la variable d'environnement DIRCMD afin de spécifier le format en largeur <b>/w</b>) comme format d'affichage par défaut, tapez la commande suivante dans le fichier Autoexec.net&nbsp;: </p>
+
+<p>
+
+<b>set dircmd=/w </b></p>
+
+<p>
+
+Pour une utilisation unique de la commande <b>dir</b>, vous pouvez annuler un paramètre à l'aide de la variable d'environnement DIRCMD. Pour ce faire, tapez le paramètre que vous voulez annuler dans l'invite de commande <b>dir</b>, en précédent le paramètre d'un signe moins. Par exemple&nbsp;: </p>
+
+<p>
+
+<b>dir /-w </b></p>
+
+<p>
+
+Pour changer les paramètres DIRCMD par défaut, tapez&nbsp;: </p>
+
+
+
+<p> <b>set=</b><i>NouveauParamètre</i></p>
+
+
+
+<p>Les nouvelles valeurs par défaut restent en vigueur pour toutes les commandes <b>dir</b> suivantes, jusqu'à ce que vous réutilisiez <b>set dircmd</b> ou que vous redémarriez votre ordinateur. </p>
+
+<p>
+
+Pour effacer tous les paramètres par défaut, tapez&nbsp;: </p>
+
+<p>
+
+<b>set dircmd= </b></p>
+
+<p>
+
+Pour afficher les valeurs actuelles de la variable d'environnement DIRCMD, tapez&nbsp;: </p>
+
+<p>
+
+<b>set </b></p>
+
+<p>
+
+<b>Set</b> affiche la liste des variables d'environnement accompagnées de leurs valeurs. Pour plus d'informations sur la définition des variables d'environnement, consultez Rubriques connexes. </p>
+
+	</li>
+
+   <li>
+
+La commande <b>dir</b>, avec d'autres paramètres, est disponible à partir de la console de récupération.
+
+    </li>
+
+	</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour afficher tous les répertoires, l'un après l'autre, par ordre alphabétique, en format large et écran par écran, tapez la commande suivante après avoir vérifié que le répertoire racine est le répertoire actuel&nbsp;:</p>
+
+<p>
+
+<b>dir /s/w/o/p </b></p>
+
+<p>
+
+<b>Dir</b> affiche le nom du répertoire racine, les noms de ses sous-répertoires et les noms des fichiers contenus dans le répertoire racine (extensions comprises). La commande <b>dir</b> affiche ensuite le nom de tous les sous-répertoires de l'arborescence et de tous les fichiers contenus dans chacun d'entre eux. </p>
+
+<p>
+
+Pour modifier l'exemple précédent de manière à ce que <b>dir</b> affiche les noms de fichier et les extensions mais omette les noms des répertoires, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir /s/w/o/p/a:-d </b></p>
+
+<p>
+
+Pour imprimer la liste des répertoires, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir &gt; prn </b></p>
+
+<p>
+
+Lorsque vous spécifiez <b>prn</b>, la liste des répertoires est envoyée à l'imprimante connectée au port LPT1. Si votre imprimante est connectée à un port différent, remplacez <b>prn</b> par le nom du port en question. </p>
+
+<p>
+
+Vous pouvez aussi rediriger le résultat de la commande <b>dir</b> vers un fichier en remplaçant <b>prn</b> par un nom de fichier. Vous pouvez également taper un chemin d'accès. Par exemple, pour diriger les données de sortie de <b>dir</b> vers le fichier Dir.doc du répertoire Registre, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir &gt; \registre\dir.doc </b></p>
+
+<p>
+
+Si Dir.doc n'existe pas, <b>dir</b> le crée, à moins que le répertoire Registre n'existe pas non plus. Si tel est le cas, le message suivant apparaît&nbsp;: </p>
+
+<p>
+
+<code>Erreur de création de fichier </code></p>
+
+<p>
+
+Pour afficher la liste de tous les noms de fichier suivis de l'extension .txt stockés dans les répertoires du lecteur&nbsp;C, tapez&nbsp;: </p>
+
+<p>
+
+<b>dir c:\*.txt /w/o/s/p </b></p>
+
+<p>
+
+La commande <b>dir</b> affiche, en largeur, une liste alphabétique des noms de fichier correspondants contenus dans chaque répertoire, s'arrête chaque fois que l'écran se remplit et ne continue que si vous appuyez sur une touche. </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="attrib.htm">Attrib</a></li><li><a href="tree.htm">Tree</a></li><li><a href="set.htm">Set</a></li><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li><li><a href="../find/find_c_search_wildcard.htm">Utilisation de caractères génériques</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 

@@ -1,0 +1,221 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Call</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Call</h1>
+
+
+
+<p>Appelle un programme de commandes à partir d'un autre sans arrêter le programme de commandes parent. La commande <b>call</b> accepte des étiquettes comme cible de l'appel. Utilisée hors d'un script ou d'un fichier de commandes, la commande <b>call</b> est sans effet à partir de la ligne de commande. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>call</b> [[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i> [<i>ParamètresCommande</i>]] <wbr>[<b>:</b><i>étiquette</i> [<i>arguments</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du programme de commandes que vous souhaitez appeler. Le paramètre <i>NomFichier</i> doit avoir une extension .bat ou .cmd.</dd>
+
+
+
+	<dt><i>ParamètresCommande</i></dt>
+
+
+
+	<dd>Désigne toutes les informations de ligne de commande requises par le programme de commandes, notamment les options de ligne de commande, les noms de fichier, les paramètres de commande (%0 à %9) ou les variables (par exemple, <i>%baud%</i>).</dd>
+
+	
+
+	<dt><b>:</b><i>étiquette</i></dt>
+
+
+
+	<dd>Spécifie l'étiquette à laquelle le programme de commandes doit passer un contrôle. Lorsque vous utilisez la commande <b>call</b> avec ce paramètre, vous créez un nouveau contexte de fichier de commandes et passez le contrôle à l'instruction qui suit l'étiquette spécifiée. La première fois que la fin du fichier de commandes est atteinte (soit après le passage à l'étiquette), le contrôle est renvoyé à l'instruction qui suit l'instruction <b>call</b>. La deuxième fois que la fin du fichier de commandes est atteinte, l'exécution du script de commande prend fin. Pour plus d'informations sur l'extension <b>goto :eof</b> qui vous permet de revenir à partir d'un script de commande, consultez Rubriques connexes.</dd>
+
+	
+
+	<dt><i>arguments</i></dt>
+
+
+
+	<dd>Désigne toutes les informations de ligne de commande que vous transmettez à la nouvelle instance du programme de commandes commençant à <b>:</b><i>étiquette</i>, notamment les options de ligne de commande, les noms de fichier, les paramètres de commande (<i>%1</i> à <i>%9</i>) ou les variables (par exemple, <i>%baud%</i>).</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Emploi des paramètres de commande
+
+	<p>Les paramètres de commande peuvent contenir toutes les informations que vous pouvez transmettre à un programme de commandes, notamment les options de ligne de commande, les noms de fichier, les paramètres de commande (%0 à %9) et les variables (par exemple, <i>%baud%</i>).  Pour plus d'informations sur les paramètres de commande, consultez Rubriques connexes.</p>
+
+    </li>
+
+    <li>
+
+    Emploi du signe &ldquo;&nbsp;|&nbsp;&rdquo; et de symboles de redirection
+
+	<p>N'utilisez ni le signe «&nbsp;|&nbsp;» ni les symboles de redirection avec la commande <b>call</b>.</p>
+
+    </li>
+
+    <li>
+
+    Appel récursif
+
+	<p>Vous pouvez créer un programme de commandes qui s'appelle lui-même, à condition toutefois de fournir une condition de sortie. Sinon, les programmes de commandes parent et enfant peuvent exécuter indéfiniment une boucle.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation des extensions de commande
+
+	<p>
+
+Lorsque les extensions de commande sont activées (situation par défaut), la commande <b>call</b> accepte une <i>étiquette</i> en guise de cible de l'appel.  La syntaxe correcte est la suivante&nbsp;:</p>
+
+<p>
+
+<b>call</b> <b>:</b><i>ArgumentsÉtiquette</i></p>
+
+<p>Pour plus d'informations sur l'activation et la désactivation des extensions de commande, consultez <b>cmd</b> dans Rubriques connexes.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour exécuter le programme VeriNouv.bat à partir d'un autre programme de commandes, tapez la commande suivante dans le programme parent&nbsp;: </p>
+
+<p>
+
+<b>call verinouv </b></p>
+
+<p>
+
+Si le programme de commandes parent accepte deux paramètres de commande et que vous souhaitez transférer ces paramètres à VeriNouv.bat, utilisez la commande suivante dans le programme de commandes parent&nbsp;: </p>
+
+<p>
+
+<b>call verinouv %1 %2 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="percent.htm">Utilisation des paramètres de commande</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="goto.htm">Goto</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 

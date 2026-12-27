@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Enregistrer les événements de nouvelles tentatives de nettoyage de l'annuaire</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Enregistrer les événements de nouvelles tentatives de nettoyage de l'annuaire</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Imprimantes\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie si les événements sont enregistrés ou non lorsque le service de nettoyage sur un contrôleur de domaine tente de contacter un ordinateur avant de nettoyer les imprimantes de l'ordinateur.</p><p>Le service de nettoyage contacte périodiquement les ordinateurs qui ont publié des imprimantes afin de vérifier que les imprimantes sont toujours disponibles à l'utilisation. Si un ordinateur ne répond pas à la tentative de contact, la tentative est répétée le nombre de fois spécifié, à un intervalle spécifié. Le paramètre Tentative de nettoyage d'Active Directory détermine le nombre de tentatives ; la valeur par défaut est de deux tentatives. Le paramètre Intervalle de nettoyage d'Active Directory détermine la durée de l'intervalle entre deux tentatives ; la valeur par défaut est de huit heures. Si l'ordinateur n'a pas répondu à la dernière tentative de contact, ses imprimantes sont nettoyées à partir de l'annuaire.</p><p>Si le paramètre Enregistrer les événements de nouvelles tentatives de nettoyage de l'annuaire est activé, les événements de contact sont enregistrés dans le journal des événements. Si ce paramètre n'est pas configuré ou est désactivé, les événements de contact ne sont pas enregistrés dans le journal des événements.</p><p>Remarque : ce paramètre n'agit pas sur la journalisation des événements nettoyés ; le vrai nettoyage d'une imprimante est toujours enregistré dans le journal.</p><p>Remarque : ce paramètre n'est utilisé que sur les contrôleurs de domaine.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

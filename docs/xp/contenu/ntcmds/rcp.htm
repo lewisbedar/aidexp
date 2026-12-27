@@ -1,0 +1,346 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rcp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Rcp</h1>
+
+
+
+<p>Permet de copier des fichiers entre un ordinateur fonctionnant sous <noloc>Windows&nbsp;XP</noloc> et un système qui exécute le service <b>rshd</b>, le service du noyau distant (le démon). <noloc>Windows&nbsp;XP</noloc> et Windows&nbsp;2000 ne fournissent pas le service rshd. Utilisée sans paramètres, la commande <b>rcp</b> permet d'afficher l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>rcp</b> <wbr>[{<b>-a</b> | <b>-b</b>}] <wbr>[<b>-h</b>] <wbr>[<b>-r</b>] [<i>Hôte</i>][<b>.</b><i>Utilisateur</i><b>:</b>] [<i>Source</i>] [<i>Hôte</i>][<b>.</b><i>Utilisateur</i><b>:</b>] [<i>Chemin\Destination</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-a</b></dt>
+
+
+
+	<dd>Spécifie le mode de transfert ASCII. Ce mode convertit les caractères de fin de ligne en un retour chariot pour UNIX et en un retour chariot/saut de ligne pour les ordinateurs. Il s'agit du mode de transfert par défaut.</dd>
+
+
+
+	<dt><b>-b</b></dt>
+
+
+
+	<dd>Spécifie le mode de transfert d'images binaires. Aucune conversion retour chariot/saut de ligne n'est effectuée.</dd>
+
+	
+
+	<dt><b>-h</b></dt>
+
+
+
+	<dd>Transfert les fichiers source, qui sont marqués avec l'attribut masqué, vers l'ordinateur <noloc>Windows&nbsp;XP</noloc>. Sinon, les fichiers masqués ne sont pas copiés.</dd>
+
+
+
+	<dt><b>-r</b></dt>
+
+
+
+	<dd>Copie de manière récursive vers la destination le contenu de tous les sous-répertoires de la source.</dd>
+
+
+
+	<dt><i>Hôte</i></dt>
+
+
+
+	<dd>Spécifie l'hôte local ou distant. Si l'<i>Hôte</i> est spécifié en tant qu'adresse IP ou bien, si le nom de l'hôte contient des points (.), vous devez indiquer l'utilisateur.</dd>
+
+
+
+	<dt><i>Utilisateur</i></dt>
+
+
+
+	<dd>Spécifie le nom d'utilisateur. Si le nom de l'utilisateur n'est pas indiqué, c'est le nom de l'utilisateur actuellement connecté qui est utilisé.</dd>
+
+
+
+	<dt><i>Source</i></dt>
+
+
+
+	<dd>Spécifie les fichiers à copier.</dd>
+
+
+
+	<dt><i>Chemin\Destination</i></dt>
+
+
+
+	<dd>Spécifie le chemin d'accès relatif au répertoire de connexion sur l'hôte distant. Utilisez les caractères d'échappement&nbsp;: barre oblique inverse (\), guillemets (&quot;) ou apostrophe (&lsquo;) dans les chemins d'accès distants pour utiliser des caractères génériques sur l'hôte distant. Lorsque plusieurs fichiers sources sont spécifiés, la destination doit être un répertoire.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+	Transferts vers des environnements de tierces parties
+
+    <p>La commande <b>rcp</b>, qui est une commande de connexion, peut également être utilisée pour les transferts vers des ordinateurs fonctionnant sous des environnements de tierces parties. Vous pouvez exécuter la commande <b>rcp</b> depuis un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> pour copier des fichiers entre deux autres ordinateurs qui exécutent le service <b>rshd</b>. Le démon <b>rshd</b> est disponible sur des ordinateurs Unix, et l'ordinateur qui exécute <noloc>Windows&nbsp;XP</noloc> peut prendre part au transfert vers des ordinateurs fonctionnant sous des environnements de tierces parties uniquement en tant que système à partir duquel les commandes sont exécutées.</p>
+
+    </li>
+
+	<li>
+
+    Utilisation du paramètre <b>-r</b>
+
+	<p>Les paramètres <i>Source</i> et <i>Chemin\Destination</i> doivent désigner des répertoires. Vous pouvez toutefois utiliser le paramètre <b>-r</b> sans récursivité si la source n'est pas un répertoire.</p>
+
+    </li>
+
+	<li>
+
+    Utilisation des paramètres <i>Source</i> et <i>Chemin\Destination</i>
+
+	<p>Les noms de fichier qui ne commencent pas par une barre oblique (/) sous Unix ou une barre oblique inverse (\) sous <noloc>Windows&nbsp;XP</noloc> sont recherchés dans le répertoire de travail en cours. Sous <noloc>Windows&nbsp;XP</noloc>, il s'agit du répertoire à partir duquel la commande est exécutée. Sur le système distant, il s'agit du répertoire de connexion de l'utilisateur distant. Un point (.) désigne le répertoire en cours. Vous pouvez utiliser les caractères d'échappement&nbsp;: barre oblique inverse (\), guillemets (&quot;) ou apostrophe (&lsquo;) dans les chemins d'accès distants en tant que caractères génériques sur l'ordinateur distant.</p>
+
+    </li>
+
+	<li>
+
+    Privilèges distants
+
+	<p>
+
+La commande <b>rcp</b> ne permet pas d'afficher une invite pour indiquer des mots de passe. Le nom d'utilisateur courant ou spécifié doit exister sur l'ordinateur distant et autoriser l'exécution des commandes à distance avec la commande <b>rcp</b>.</p>
+
+    </li>
+
+	<li>
+
+	Fichier .rhosts
+
+	<p>
+
+Le fichier .rhosts spécifie les utilisateurs ou les systèmes distants autorisés à accéder à un compte local en utilisant <b>rsh</b> ou <b>rcp</b>. Ce fichier (ou un équivalent Hosts) est nécessaire pour accéder à un système distant en utilisant ces commandes. Les commandes <b>rsh</b> et <b>rcp</b> transmettent toutes deux le nom d'utilisateur local au système distant. Le système distant utilise ce nom et l'adresse IP (généralement convertie en nom d'ordinateur) du système demandeur pour autoriser ou non l'accès. Il n'existe aucun moyen de spécifier un mot de passe pour accéder à un compte en utilisant ces commandes.</p>
+
+<p>
+
+Si l'utilisateur est connecté à un domaine, le contrôleur de domaine principal doit être disponible pour convertir le nom de connexion car celui-ci n'est pas mis en cache sur l'ordinateur local. Le nom d'utilisateur est indispensable dans le protocole <b>rsh</b> et la commande échoue s'il ne peut être obtenu.</p>
+
+<p>
+
+Le fichier .rhosts est un fichier texte dont chaque ligne correspond à une entrée. Une entrée se compose du nom d'ordinateur local, du nom d'utilisateur local et de commentaires éventuels. Chaque entrée est séparée par une tabulation ou un espace et les commentaires commencent par le signe dièse (#), par exemple&nbsp;:</p>
+
+<p>
+
+<code>ordinateur5marie   #Cet ordinateur se trouve dans la salle 31A</code></p>
+
+<p>
+
+Le fichier .rhosts doit se trouver dans le répertoire de base de l'utilisateur sur l'ordinateur distant. Pour plus d'informations sur l'implémentation du fichier .rhosts sur un ordinateur distant, consultez la documentation du système distant.</p>
+
+<p>
+
+Par ailleurs, vous pouvez ajouter le nom de votre ordinateur dans le fichier \Etc\Hosts sur l'ordinateur distant. Ainsi, le système distant peut authentifier les demandes émises à distance pour votre ordinateur lorsque vous utilisez les utilitaires TCP/IP de <noloc>Windows&nbsp;XP</noloc>.</p>
+
+	</li>
+
+	<li>
+
+	Désignation des ordinateurs (hôtes)
+
+	<p>
+
+Utilisez les paramètres <i>Ordinateur<b>.</b>Utilisateur</i> pour utiliser un nom d'utilisateur qui n'est pas le nom d'utilisateur courant. Si <i>Ordinateur<b>.</b>Utilisateur</i> est spécifié avec le paramètre <i>Source</i>, le fichier .rhosts sur l'ordinateur distant doit contenir une entrée pour <i>Utilisateur</i>, comme ci-dessous&nbsp;:</p>
+
+<p>
+
+<code>rcp hôte99.utilisateur7:fichier1 corp7.admin:fichier2</code></p>
+
+<p>
+
+Le fichier .rhosts sur corp7<b> </b>doit avoir une entrée pour l'utilisateur7<b> </b>sur l'hôte99.</p>
+
+<p>
+
+Quand un nom d'ordinateur est spécifié sous la forme d'un nom de domaine complet avec des points, un nom d'utilisateur doit y être ajouté, comme décrit ci-dessus. Cela évite d'interpréter la dernière partie du nom de domaine comme un nom d'utilisateur, comme ci-dessous&nbsp;:</p>
+
+<p>
+
+<code>rcp domaine1.utilisateur:simon  domaine2.utilisateur:louise</code></p>
+
+	</li>
+
+	<li>
+
+	Traitement à distance
+
+	<p>
+
+Sur la plupart des systèmes Unix, les traitements à distance sont effectués via une commande exécutée à partir de l'environnement de connexion de l'utilisateur. Le fichier .profile ou .cshrc de l'utilisateur est exécuté avant l'analyse des noms de fichier. Les variables d'environnement exportées peuvent être utilisées (au moyen de caractères d'échappement ou de guillemets) dans les noms de fichier distants.</p>
+
+	</li>
+
+	<li>
+
+	Copie de fichiers
+
+	<p>
+
+Si vous tentez de copier plusieurs fichiers vers un fichier plutôt que dans un répertoire, seul le dernier est copié. La commande <b>rcp</b> ne permet pas de copier un fichier sur lui-même (les paramètres Source et Chemin/Destination ne peuvent pas être les mêmes.)</p>
+
+<p>
+
+Si vous êtes connecté à un ordinateur Windows&nbsp;XP Professionnel en utilisant un domaine autre que le domaine local et si le contrôleur de domaine principal n'est pas disponible, la commande échoue, car <b>rcp</b> ne peut pas déterminer le nom d'utilisateur local. La même restriction s'applique à <b>rsh</b>.</p>
+
+	</li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour copier un fichier local dans le répertoire de connexion d'un ordinateur distant, tapez&nbsp;:</p>
+
+<p>
+
+<b>rcp nomfichier ordinateurdistant</b></p>
+
+<p>
+
+Pour copier un fichier local dans un répertoire existant et sous un nouveau nom de fichier sur un ordinateur distant, tapez&nbsp;:</p>
+
+<p>
+
+<b>rcp nomfichier ordinateurdistant:/répertoire/nouveaunomfichier</b></p>
+
+<p>
+
+Pour copier plusieurs fichiers locaux dans un sous-répertoire d'un répertoire de connexion distant, tapez&nbsp;:</p>
+
+<p>
+
+<b>rcp fichier1 fichier2 fichier3 ordinateurdistant:sous-répertoire/répertoirefichiers</b></p>
+
+<p>
+
+Pour effectuer une copie à partir d'une source distante vers le répertoire en cours de l'ordinateur local, tapez&nbsp;:</p>
+
+<p>
+
+<b>rcp ordinateurdistant:nomfichier</b></p>
+
+<p>
+
+Pour copier plusieurs fichiers à partir de plusieurs sources distantes vers une destination distante, avec des noms d'utilisateur différents, tapez&nbsp;:</p>
+
+<p>
+
+<b>rcp distant1.utilisateur1:fichier1 distant2.utilisateur2:fichier2 destdistante.utildest:répertoire</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

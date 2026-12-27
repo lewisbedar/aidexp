@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configurer TCP/IP pour utiliser WINS</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_UseWinsConfig">Pour configurer TCP/IP pour utiliser WINS</a></p>
+
+
+
+<ol>
+
+<li>
+
+Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions r&eacute;seau</a>.</li>
+
+<li>Cliquez avec le bouton droit sur la connexion r&eacute;seau &agrave; configurer, puis cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b> (pour une connexion au r&eacute;seau local) ou <b>Gestion de r&eacute;seau</b> (pour toutes les autres connexions), cliquez sur <b>Protocole Internet (TCP/IP)</b>, puis sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Cliquez sur <b>Avanc&eacute;</b> puis sur l'onglet <b>WINS</b> et ensuite sur <b>Ajouter</b>.</li>
+
+<li>Dans la zone <b>Serveur WINS TCP/IP</b>, tapez l'<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a> du serveur WINS, puis cliquez sur <b>Ajouter</b>.</li>
+
+<li>R&eacute;p&eacute;tez les &eacute;tapes&nbsp;4 et 5 pour chaque adresse IP de serveur WINS &agrave; ajouter, puis cliquez sur <b>OK</b>.</li>
+
+<li>Pour permettre l'utilisation du <a class="glossaire" role="button" tabindex="0" title="Fichier texte local qui mappe les noms NetBIOS (fréquemment utilisé pour les noms d&#x27;ordinateurs) en adresses IP pour les hôtes qui ne se trouvent pas sur le sous-réseau local. Dans cette version de Windows, ce fichier est stocké dans le répertoire &lt;i&gt;racinesystème&lt;/i&gt;\System32\Drivers\Etc.">fichier Lmhosts</a> pour r&eacute;soudre des noms <a class="glossaire" role="button" tabindex="0" title="Interface de programmation d&#x27;application (API) qui peut être utilisée par des programmes sur un réseau local. NetBIOS fournit aux programmes un jeu de commandes identique pour les demandes de services de bas niveau nécessaires à la gestion des noms, au déroulement des sessions, et à l&#x27;échange de datagrammes entre les noeuds d&#x27;un réseau.">NetBIOS</a> distants, activez la case &agrave; cocher <b>Activer la recherche LMHOSTS</b>. Cette option est activ&eacute;e par d&eacute;faut.</li>
+
+<li>Pour sp&eacute;cifier l'emplacement du fichier que vous souhaitez importer dans le fichier Lmhosts, cliquez sur <b>Importer LMHOSTS</b> puis sur le fichier en question dans la bo&icirc;te de dialogue <b>Ouvrir</b>.</li>
+
+<li>Pour activer ou d&eacute;sactiver NetBIOS sur TCP/IP, proc&eacute;dez comme suit&nbsp;:</li>
+
+<ul>
+
+<li>
+
+Pour que le serveur DHCP d&eacute;termine si NetBIOS sur TCP/IP est activ&eacute; ou d&eacute;sactiver, cliquez sur <b>Par d&eacute;faut</b>. La valeur de l'option DHCP sp&eacute;cifique au fournisseur Microsoft <b>D&eacute;sactiver NetBIOS avec TCP/IP (NetBT)</b> active (lorsqu'elle est d&eacute;finie sur 1) ou d&eacute;sactive (lorsqu'elle est d&eacute;finie sur 2) NetBIOS sur TCP/IP sur le client DHCP. Si le serveur DHCP n'envoie par l'option DHCP <b>D&eacute;sactiver NetBIOS avec TCP/IP (NetBT)</b> durant la n&eacute;gociation du bail DHCP ou que <nobr>TCP/IP</nobr> est configur&eacute; manuellement, NetBIOS sur TCP/IP est activ&eacute;. Pour plus d'informations sur l'option DHCP <b>D&eacute;sactiver NetBIOS avec TCP/IP (NetBT)</b>, cliquez sur <b>Rubriques connexes</b>.
+
+</li>
+
+<li>
+
+Pour activer l'utilisation de NetBIOS sur TCP/IP, cliquez sur <b>Activer NetBIOS avec TCP/IP</b>.
+
+</li>
+
+<li>
+
+Pour d&eacute;sactiver l'utilisation de NetBIOS sur TCP/IP, cliquez sur <b>D&eacute;sactiver NetBIOS avec TCP/IP</b>.
+
+</li>
+
+</ul>
+
+</ol>
+
+
+
+<p class="caution">Attention</p>
+
+
+
+<ul>
+
+<li>
+
+Une modification incorrecte du Registre peut endommager gravement votre syst&egrave;me. Avant d'apporter des modifications au Registre, sauvegardez toutes les donn&eacute;es de valeur pr&eacute;sentes sur l'ordinateur.
+
+</li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+
+<li>
+
+<noloc><span class="reuse" id="para10">XOX</span></noloc>
+
+</li>
+
+<li>Si vous utilisez un serveur DHCP pour allouer des adresses IP de serveurs WINS, il n'est pas n&eacute;cessaire d'ajouter des adresses de serveurs WINS.</li>
+
+<li>Si vous d&eacute;sactivez NetBIOS sur TCP/IP, vous risquez de ne plus pouvoir vous connecter aux ordinateurs ex&eacute;cutant des syst&egrave;mes d'exploitation diff&eacute;rents de Windows&nbsp;2000 ou de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+
+<li>
+
+Si vous d&eacute;sactiver NetBIOS sur TCP/IP, vous ne pouvez pas utiliser la r&eacute;solution de noms NetBIOS par diffusions pour traduire en adresses IP les noms des ordinateurs situ&eacute;s sur un segment r&eacute;seau (&eacute;galement appel&eacute; sous-r&eacute;seau). Dans les configurations de r&eacute;seau domestique courantes, tous les ordinateurs figurent dans le m&ecirc;me sous-r&eacute;seau. Si NetBIOS sur TCP/IP est d&eacute;sactiv&eacute;, vous devez installer un serveur DNS et ensuite soit proc&eacute;der &agrave; l'inscription de vos ordinateurs dans le syst&egrave;me DNS (ou configurer manuellement des enregistrements DNS), soit configurer une entr&eacute;e propre &agrave; chaque ordinateur dans le fichier Hosts local.
+
+</li>
+
+<li>
+
+    Vous ne pouvez plus configurer l'identificateur d'&eacute;tendue NetBIOS sous l'onglet <b>WINS</b>. Pour configurer l'identificateur d'&eacute;tendue NetBIOS, attribuez &agrave; la cl&eacute; de Registre suivante le nom de l'identificateur d'&eacute;tendue que vous souhaitez utiliser&nbsp;:
+
+<p><b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\NetBT\Parameters\ScopeID</b></p>
+
+    </li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_usednsconfig.htm">Configurer TCP/IP pour utiliser DNS</a></li><li><a href="sag_tcpip_pro_manualconfig.htm">Configurer TCP/IP pour l&#x27;adressage statique</a></li><li><a href="sag_tcpip_pro_disableautoconfiguration.htm">Désactiver la configuration d&#x27;adresse automatique</a></li><li><a href="../regedit/regedit_add_key.htm">Ajouter une clé</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

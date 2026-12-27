@@ -1,0 +1,448 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Définir les paramètres de fichier d'un journal</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour définir les paramètres de fichier d'un journal</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>.</li>
+
+<li>Pour définir les propriétés de fichier d'un journal de compteur, double-cliquez sur <b>Journaux de compteur</b>.
+
+<p>Ou, pour définir les propriétés de fichier d'un journal de suivi, double-cliquez sur <b>Journaux de traçage</b>.</p></li>
+
+<li>Dans le volet d'informations, double-cliquez sur le journal.</li>
+
+<li>Sous l'onglet <b>Fichiers journaux</b>, entrez les informations suivantes&nbsp;:
+
+<ul>
+
+<li><b>Type de fichier journal</b> Sélectionnez dans la liste le format souhaité pour ce fichier journal, sélectionnez les options appropriées, puis cliquez sur le bouton <b>Configurer</b>.
+
+<table>
+
+<tr>
+
+<th>
+
+Format de fichier journal</th>
+
+<th>Description</th>
+
+<th>S'applique à</th>
+
+</tr>
+
+<tr>
+
+<td>Fichier texte (délimité par des virgules)</td>
+
+<td>Cette option définit un fichier journal délimité par des virgules (avec l'extension&nbsp;.csv). Utilisez ce format pour, par exemple, exporter les données du journal vers un tableur.</td>
+
+<td>Journaux de compteur</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier texte (délimité par des tabulations)</td>
+
+<td>Cette option définit un fichier journal délimité par des tabulations (portant l'extension&nbsp;.tsv). Utilisez ce format pour, par exemple, exporter les données du journal vers un tableur.</td>
+
+<td>Journaux de compteur</td>
+
+</tr>
+
+<tr>
+
+<td>Fichier binaire</td>
+
+<td>Cette option définit un fichier journal séquentiel au format binaire (portant l'extension&nbsp;.blg). Utilisez ce format de fichier si vous voulez pouvoir enregistrer les instances de données qui sont intermittentes (c'est-à-dire, qui s'arrêtent et reprennent une fois que le journal a commencé à s'exécuter). Les formats de fichiers non binaires ne peuvent pas prendre en charge les instances qui ne sont pas continues pendant la durée du journal.</td>
+
+<td>Journaux de compteur</td>
+
+</tr>
+
+<tr><td>Fichier circulaire binaire</td>
+
+<td>Cette option définit un fichier journal binaire circulaire (portant l'extension&nbsp;.blg). Utilisez ce format pour enregistrer les données en continu dans le même fichier journal, en remplaçant les enregistrements précédents par les nouvelles données lorsque le fichier atteint sa taille maximale. </td>
+
+<td>Journaux de compteur</td> 
+
+</tr>
+
+<tr><td>Fichier de suivi circulaire</td>
+
+<td>Cette option définit un fichier journal de suivi circulaire (portant l'extension&nbsp;.etl). Utilisez ce format pour enregistrer les données en continu dans le même fichier journal, en remplaçant les enregistrements précédents par les nouvelles données lorsque le fichier atteint sa taille maximale. </td>
+
+<td>Journaux de suivi</td>
+
+</tr>
+
+<tr><td>Fichier de suivi séquentiel</td>
+
+<td>Cette option définit un fichier journal de suivi séquentiel (avec l'extension&nbsp;.etl) qui collecte les données jusqu'à ce qu'il atteigne la limite définie par l'utilisateur, puis qui ferme et démarre un nouveau fichier.</td>
+
+<td>Journaux de suivi</td>
+
+</tr>
+
+<tr><td>Base de données SQL</td>
+
+<td>Cette option définit le nom d'une base de données SQL existante et d'un jeu de journaux au sein de la base de données dans lesquels les données de performance seront lues ou écrites. Utilisez ce format de fichier pour collecter les données de performance au niveau de l'entreprise plutôt que sur chaque serveur.</td>
+
+<td>Journaux de compteur</td>
+
+</tr>
+
+</table>
+
+</li>
+
+<li><b>Finir les noms de fichiers par</b> Sélectionnez cette option et choisissez dans la liste le style de suffixe de votre choix. Utilisez <b>Finir les noms de fichiers par</b> pour distinguer les différents fichiers journaux individuels portant le même nom de fichier journal et se trouvant dans un groupe de journaux qui ont été générés automatiquement.</li>
+
+<li><b>Démarrer la numérotation à partir de</b> Définissez dans cette zone le numéro de début pour la numérotation de fichier automatique, lorsque vous spécifiez <b>nnnnnn</b> dans la zone <b>Finir les noms de fichiers par</b>.</li>
+
+<li><b>Commentaire</b> Le cas échéant, tapez un commentaire ou une description pour le fichier journal.</li>
+
+<li><b>Configurer</b> Sélectionnez les paramètres de configuration à l'aide des options suivantes pour <b>Configurer les fichiers journaux</b> ou pour <b>Configurer les journaux SQL, en fonction du type de fichier journal sélectionné dans le menu déroulant.</b>
+
+<table>
+
+<tr>
+
+<th>
+
+Option</th>
+
+<th>Description</th>
+
+<th>S'applique à</th>
+
+</tr>
+
+<tr>
+
+<td><b>Emplacement</b></td>
+
+<td>Tapez le nom du dossier dans lequel vous voulez créer le fichier journal ou cliquez sur <b>Parcourir</b> pour rechercher le dossier.</td>
+
+<td>Configurer les fichiers journaux</td>
+
+</tr>
+
+<tr>
+
+<td><b>Nom de fichier</b></td>
+
+<td>Tapez une partie du nom ou un nom de base du fichier journal. Vous pouvez utiliser <b>Nom de fichier</b> avec <b>Ajouter aux noms de fichiers le suffixe</b> le cas échéant.</td>
+
+<td>Configurer les fichiers journaux</td>
+
+</tr>
+
+<tr>
+
+<td><b>Nom du dépôt</b></td>
+
+<td>Sélectionnez dans la liste déroulante le <b>DSN système</b> (Data Source Name), puis tapez le <b>Nom de jeu de journal</b>. Le <b>Nom de jeu de journal</b> sera enregistré dans la base de données, au sein du <b>DSN système.</b></td>
+
+<td>Configurer les journaux SQL</td>
+
+</tr>
+
+</table></li>
+
+</ul></li>
+
+<li><b>Taille du fichier journal</b> Les options suivantes permettent d'indiquer si vous souhaitez limiter la taille du fichier journal.</li>
+
+<li>Ou, sous <b>Taille du jeu de journal</b> , vous pouvez indiquer, à l'aide des options suivantes, si vous souhaitez limiter la taille du jeu de journaux.
+
+<ul>
+
+<li><b>Limite maximale</b> Lorsque vous sélectionnez cette option, les données sont collectées de manière continue dans un fichier journal jusqu'à ce qu'elles atteignent les limites définies par des quotas de disque ou par le système d'exploitation. (Car les données des journaux SQL sont collectées dans une base de données jusqu'à ce qu'elles atteignent la limite définie par le nombre d'enregistrements écrits.)  </li>
+
+
+
+<li><b>Limite de</b> Pour définir une limite de taille du fichier journal, spécifiez la taille. Pour les fichiers de compteur et de suivi, spécifiez la taille maximale en méga-octets (Mo). Pour les journaux SQL, spécifiez la taille maximale en nombre d'enregistrements.</li>
+
+
+
+
+
+
+
+</ul></li>
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+
+
+<li>Windows génère un message d'erreur si l'espace disque disponible est inférieur à une valeur minimale spécifiée. Si vous choisissez d'autoriser le fichier à dépasser sa taille maximale, prenez en compte l'espace disponible sur votre disque ainsi que tous les quotas de disque pouvant être en vigueur. Une erreur risque de se produire si vous manquez d'espace disque en raison de la journalisation. L'option <b>Taille du fichier journal</b> fonctionne avec l'option <b>Lorsque le fichier journal est plein</b> sous l'onglet <b>Planification</b>.</li>
+
+
+
+<li>Lorsque vous sélectionnez une taille de fichier journal ou un jeu de journaux, la valeur de l'option de limitation <b>Lorsque le fichier journal est plein</b> reflète la limite de taille entrée dans cette zone.</li>
+
+<li>Le <b>Nom de fichier</b> peut identifier un groupe de fichiers journaux possédant des paramètres similaires.</li>
+
+
+
+<li>Le suffixe <b>Ajouter aux noms de fichiers le suffixe</b> peut être une séquence numérique ou une chaîne de caractères indiquant la date et l'heure auxquelles le journal a été démarré. Par exemple, vous pouvez définir le <b>Nom de fichier</b> &quot;&nbsp;Journal quotidien&nbsp;&quot;, et le service Journaux et alertes de l'Analyseur de performances ajoute alors la date comme suffixe pour chaque fichier, afin d'obtenir une série de fichiers nommés comme suit&nbsp;: JournalQuotidien_19990715, JournalQuotidien_19990716, correspondant aux jours où le journal est exécuté.</li>
+
+<li>
+
+Le texte du commentaire et le nom du fichier s'affichent dans le volet d'informations de la fenêtre de la console Journaux et alertes de l'Analyseur de performances.</li>
+
+<li>
+
+La taille des fichiers journaux de compteur ou de suivi séquentiels peut dépasser la limite définie par l'utilisateur. Ceci peut se produire pour différentes raisons, selon le type de journal configuré. Pour les journaux de compteur, le service de journalisation reporte le contrôle de la taille du fichier après la collection du dernier échantillon de données, car à ce moment-là la taille du fichier a pu dépasser le limite définie.  Pour les journaux de suivi, le service de journalisation écrit des tampons supplémentaires dans le journal lorsque celui-ci s'arrête, de sorte que la taille définitive du fichier journal risque de dépasser légèrement la limite définie.  </li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<ol>
+
+  <li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez la commande appropriée, indiquée ci-dessous :</li>
+
+</ol>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Action</th>
+
+<th>Commande</th>
+
+</tr>
+
+<tr>
+
+<td>Définit le format du fichier journal.</td>
+
+<td><b>logman update</b> <i>nom_collection</i> <b>-f</b>&nbsp;{<i>bin</i>&nbsp;|&nbsp;<i>bincirc</i>&nbsp;|&nbsp;<i>csv</i>&nbsp;|&nbsp;<i>tsv</i>&nbsp;|&nbsp;<i>SQL</i>}</td>
+
+</tr>
+
+<tr>
+
+<td>Spécifie le suffixe du fichier.</td>
+
+<td><b>logman update</b> <i>nom_collection</i> <b>&ndash;v</b> {<i>nnnnn</i> | <i>mmjjhhmm</i>}</td>
+
+</tr>
+
+<tr>
+
+<td>Définissez le numéro de début de la numérotation de fichier automatique.</td>
+
+<td><b>logman update</b> <i>nom_collection</i> <b>&ndash;v</b> <i>nnnnn</i></td>
+
+</tr>
+
+<tr>
+
+<td>Spécifiez l'emplacement du fichier journal.</td>
+
+<td><b>logman update</b> <i>nom_collection</i> <b>&ndash;o</b> <i>chemin</i></td>
+
+</tr>
+
+<tr>
+
+<td>Spécifiez l'emplacement de la base de données SQL et du jeu de journaux dans lesquels seront écrites les données de sortie.</td>
+
+<td><b>logman update</b> <i>nom_collection</i> <b>&ndash;o</b> <i>DSN!journal_compteur</i></td>
+
+</tr>
+
+
+
+</table>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>update</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Met à jour la requête de collection nommée <i>nom_collection</i>. Pour les collections de compteurs, les modifications de la requête génèrent l'arrêt, puis le redémarrage des collections.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>-f</b>&nbsp;<i>bin</i>&nbsp;|&nbsp;<i>bincirc</i>&nbsp;|&nbsp;<i>csv</i>&nbsp;|&nbsp;<i>tsv</i>&nbsp;|&nbsp;<i>SQL</i></td>
+
+<td>Spécifie le format de fichier utilisé pour collecter les compteurs de performance et les données d'analyse. Pour la collection des compteurs de performance, vous pouvez utiliser les formats de fichier suivants : binaire (bin), binaire circulaire (circbin), séparé par une virgule (csv) ou par une tabulation (tsv) ou de base de données SQL (SQL). 
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+      Pour les formats de base de données SQL, vous devez utiliser l'option <b>-o</b> dans la ligne de commande avec l'option DNS!journal_compteur, le DSN système, (System Database System Name) devant être prédéfini, et vous devez bénéficier des droits d'écritures dans la base de données.  Le jeu de journaux <i>journal_compteur</i> est créé dans la base de données et spécifié par le DSN.
+
+    </li>
+
+</ul>Lorsqu'un format de fichier n'est pas spécifié, celui-ci prend par défaut le format binaire.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;v</b> {<i>nnnnn</i> | <i>mmjjhhmm</i>}</td>
+
+<td>Ces informations de contrôle de version sont annexées à la fin du fichier de sortie et du nom de chemin. Pour le contrôle de la version, utilisez un format numérique <i>nnnnn</i> ou un format de date <i>mmjjhhmm</i> (mois, jour, heure, minutes).</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;o</b> <i>chemin</i></td>
+
+<td>Spécifie le nom de chemin du fichier de sortie qui collecte les compteurs de performance ou les données d'analyse. Par défaut, le nom du fichier journal de collection est celui de la requête de collection suivi de l'extension .blg pour les compteurs de performances ou de .etl pour les données d'analyse.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&ndash;o</b> <i>DSN!journal_compteur</i></td>
+
+<td>Spécifie l'emplacement de la base de données et du jeu de journaux SQL.</td>
+
+</tr>
+
+
+
+</table>
+
+Par exemple, pour spécifier que la sortie de la collection de compteurs journal_perf doit être écrite dans un jeu de journaux SQL nommé journal_quotidien de la base de données perfdb, tapez :
+
+
+
+<p class="indent"><b>Logman update journal_perf &ndash;f sql &ndash;o perfdb!journal_quotidien</b></p>
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+</div>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_smlogcfg_addcounter.htm">Ajouter des compteurs à un journal</a></li><li><a href="nt_smlogcfg_tracegenl.htm">Définir les fournisseurs et les événements du journal de suivi</a></li><li><a href="nt_smlogcfg_schedule.htm">Définir les paramètres de démarrage ou d&#x27;arrêt d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_tracebuffer.htm">Définir les tampons du journal de suivi</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

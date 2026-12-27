@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Op&eacute;rateurs bool&eacute;ens</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_64">Op&eacute;rateurs bool&eacute;ens</a></h1>
+<p>Vous pouvez employer les op&eacute;rateurs bool&eacute;ens <b>AND</b>, <b>OR</b> et <b>NOT</b> (signifiant&nbsp;: et, ou, sans) dans les requ&ecirc;tes de contenu et de propri&eacute;t&eacute;. L'op&eacute;rateur bool&eacute;en <b>NEAR</b> (pr&egrave;s) n'est utilisable que dans les requ&ecirc;tes de contenu. Les op&eacute;rateurs bool&eacute;ens peuvent s'utiliser dans les requ&ecirc;tes exprim&eacute;es en forme longue aussi bien qu'en forme courte. Pour plus d'informations concernant les formes longue et courte des requ&ecirc;tes, consultez <a id="specLoc" href="ismain-concepts_34.htm">Formes du langage de requ&ecirc;te</a>.</p>
+<p>Lorsque l'op&eacute;rateur <b>NEAR</b> figure dans la requ&ecirc;te, le document remplit la condition si les termes se trouvent &agrave; moins de 50&nbsp;mots l'un de l'autre. Plus les termes sont proches l'un de l'autre, plus le rang attribu&eacute; au document dans le jeu de r&eacute;sultats est &eacute;lev&eacute;. Si l'&eacute;cart entre les termes d&eacute;passe 50&nbsp;mots, ils ne sont pas consid&eacute;r&eacute;s comme &eacute;tant assez rapproch&eacute;s et un rang de z&eacute;ro est attribu&eacute; au document. L'op&eacute;rateur <b>NEAR</b> ne s'applique qu'aux mots et aux expressions.</p>
+<p>Dans les requ&ecirc;tes de contenu, l'op&eacute;rateur <b>NOT</b> ne doit s'employer qu'apr&egrave;s l'op&eacute;rateur <b>AND</b>. N'utilisez <b>NOT</b> que pour exclure des documents qui correspondent &agrave; une restriction de contenu ant&eacute;rieure. Pour les requ&ecirc;tes de valeurs de propri&eacute;t&eacute;, l'op&eacute;rateur <b>NOT</b> peut &ecirc;tre utilis&eacute; ind&eacute;pendamment de l'op&eacute;rateur <b>AND</b>.</p>
+<p>Le tableau suivant donne une explication des op&eacute;rateurs bool&eacute;ens et des symboles associ&eacute;s.</p>
+<table>
+<tr>
+<th>Op&eacute;rateur</th>
+<th>Forme longue</th>
+<th>Forme courte</th>
+</tr>
+<tr>
+<td><b>ET</b></td>
+<td><b>ET</b></td>
+<td><b>&amp;</b></td>
+</tr>
+<tr>
+<td><b>OU</b></td>
+<td><b>OU</b></td>
+<td><b>|</b></td>
+</tr>
+<tr>
+<td><b>SANS</b></td>
+<td><b>AND NOT</b></td>
+<td><b>&amp;!</b></td>
+</tr>
+<tr>
+<td><b>PR&Egrave;S</b></td>
+<td><b>PR&Egrave;S</b></td>
+<td><b>Near, ~</b></td>
+</tr>
+</table>
+<p>Les op&eacute;rateurs bool&eacute;ens ne sont disponibles qu'en anglais.</p>
+<p>Le tableau suivant fournit quelques exemples de l'emploi des op&eacute;rateurs bool&eacute;ens&nbsp;: </p>
+<table>
+<tr>
+<th>Pour rechercher</th>
+<th>Forme longue</th>
+<th>Forme courte</th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>Deux termes dans le m&ecirc;me document</td>
+<td>chien and rouge</td>
+<td> chien &amp; rouge</td>
+<td>Documents o&ugrave; figurent &agrave; la fois les mots &laquo;&nbsp;chien&nbsp;&raquo; et &laquo;&nbsp;rouge&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>L'un quelconque des deux termes dans un document</td>
+<td>chien or rouge</td>
+<td>chien | rouge</td>
+<td>Documents o&ugrave; figure le mot &laquo;&nbsp;chien&nbsp;&raquo; ou le mot &laquo;&nbsp;rouge&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Un terme sans le deuxi&egrave;me terme</td>
+<td>chien and not rouge </td>
+<td>chien &amp; ! rouge</td>
+<td>Documents o&ugrave; figure le mot &laquo;&nbsp;chien&nbsp;&raquo; mais non pas le mot &laquo;&nbsp;rouge&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Document ne correspondant pas &agrave; une valeur de propri&eacute;t&eacute;</td>
+<td>not {prop name=size} = 100</td>
+<td>! @size = 100</td>
+<td>Documents dont la taille est diff&eacute;rente de 100&nbsp;octets.</td>
+</tr>
+<tr>
+<td>Deux termes proches l'un de l'autre dans le m&ecirc;me document</td>
+<td>chien near rouge </td>
+<td>chien ~ rouge</td>
+<td>Documents o&ugrave; le mot &laquo;&nbsp;chien&nbsp;&raquo; se trouve &agrave; proximit&eacute; du mot &laquo;&nbsp;rouge&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>L'un quelconque des deux termes et non pas deux autres termes s'ils sont proches l'un de l'autre</td>
+<td>chien or rouge and not (chat near noir)</td>
+<td>chien | rouge &amp;! (chat~noir) </td>
+<td>Documents comportant les mots &laquo;&nbsp;chien&nbsp;&raquo; ou &laquo;&nbsp;rouge&nbsp;&raquo; et non pas les mots &laquo;&nbsp;chat&nbsp;&raquo; et &laquo;&nbsp;noir&nbsp;&raquo; s'ils se trouvent &agrave; moins de 50&nbsp;mots l'un de l'autre.</td>
+</tr>
+</table>
+<p class="note">Remarque</p>
+<ul>
+<li> Placez l'expression de la requ&ecirc;te entre guillemets si un des mots qu'elle contient est un op&eacute;rateur bool&eacute;en. Par exemple, les mots anglais "horse and rider" (signifiant &laquo;&nbsp;cheval et cavalier&nbsp;&raquo;) seront consid&eacute;r&eacute;s comme une expression et non pas comme une condition bool&eacute;enne.
+</li>
+</ul>
+<h2><a name="H2_126337302"></a>R&egrave;gles de priorit&eacute;</h2>
+<p>Les op&eacute;rateurs bool&eacute;ens sont trait&eacute;s dans l'ordre suivant&nbsp;:</p>
+<ol>
+<li><b>SANS</b></li>
+<li><b>AND</b> ou <b>NEAR</b></li>
+<li><b>OU</b></li>
+</ol>
+<p>Une fois appliqu&eacute;es ces r&egrave;gles de priorit&eacute;, les op&eacute;rateurs sont trait&eacute;s de gauche &agrave; droite. L'utilisation de parenth&egrave;ses (<b>(&nbsp;)</b>) permet de modifier la priorit&eacute; normale. Par exemple, les trois premi&egrave;res requ&ecirc;tes ci-dessous sont &eacute;quivalentes, mais la quatri&egrave;me &eacute;tablit une condition diff&eacute;rente&nbsp;: </p>
+<p class="indent2"><code> a AND b OR c</code>
+</p>
+<p class="indent2"> <code>c OR a AND b</code>
+</p>
+<p class="indent2"> <code>c OR (a AND b)</code>
+</p>
+<p class="indent2"> <code>(c OR a) AND b</code>
+</p>
+<p>Dans la quatri&egrave;me requ&ecirc;te, l'op&eacute;rateur <b>OR</b> est trait&eacute; en premier lieu du fait que l'expression est plac&eacute;e entre parenth&egrave;ses.</p>
+</body>
+</html>

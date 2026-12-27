@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Ignorer l'échec de délégation</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Ignorer l'échec de délégation</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Appel de procédure distante\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique à l'exécution RPC d'ignorer les échecs de délégation si celle-ci a été demandée.</p><p>La famille Windows 2003 Server comprend un nouveau modèle de délégation, la délégation contrainte. Dans ce modèle, le système de sécurité ne signale pas que la délégation a été activée dans un contexte de sécurité lorsqu'un client se connecte à un serveur. Les appelants de RPC et COM sont encouragés à utiliser l'indicateur RPC_C_QOS_CAPABILITIES_IGNORE_DELEGATE_FAILURE, mais certaines applications écrites pour le modèle de délégation classique peuvent ne pas utiliser cet indicateur et une erreur RPC_S_SEC_PKG_ERROR se produira lors de la connexion à un serveur qui utilise la délégation contrainte.</p><p>Si vous désactivez ce paramètre, ne le configurez pas ou lui affectez la valeur Inactif, l'exécution RPC générera des erreurs RPC_S_SEC_PKG_ERROR pour les applications qui demandent une délégation et se connectent aux serveurs à l'aide de la délégation contrainte. Si vous affectez à ce paramètre la valeur Actif, l'exécution RPC acceptera les contextes de sécurité qui ne prennent pas en charge la délégation ainsi que ceux qui la prennent en charge.</p><p>--  La valeur Inactif indique à l'exécution RPC de générer une erreur RPC_S_SEC_PKG_ERROR si le client demande une délégation, mais que le contexte de sécurité créé ne la prend pas en charge.</p><p>-- La valeur Actif indique à l'exécution RPC d'accepter les contextes de sécurité qui ne prennent pas en charge la délégation, même si celle-ci a été demandée.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

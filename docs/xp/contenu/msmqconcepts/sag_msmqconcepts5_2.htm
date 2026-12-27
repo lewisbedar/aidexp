@@ -1,0 +1,219 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Contrôle d'accès pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758327920">Contrôle d'accès pour Message Queuing</a></h1>
+
+<p>Le contrôle d'accès est utilisé pour limiter l'accès de l'utilisateur aux <a class="glossaire" role="button" tabindex="0" title="Entité, par exemple un fichier, un dossier, un dossier partagé, une imprimante ou un objet Active Directory, identifiée par un jeu nommé et distinct d&#x27;attributs. Les attributs d&#x27;un objet Fichier, par exemple, couvrent son nom, son emplacement et sa taille tandis que les attributs d&#x27;un objet Utilisateur Active Directory peuvent comporter le prénom, le nom et l&#x27;adresse de &lt;nobr&gt;messagerie&lt;/nobr&gt; de l&#x27;utilisateur. &lt;p&gt;Pour OLE et ActiveX, un objet peut aussi être n&#x27;importe quel élément d&#x27;information qui peut être lié (incorporé) à un autre objet.&lt;/p&gt;">objets</a> Message Queuing dans Active Directory et peut être implémenté en affectant des <a class="glossaire" role="button" tabindex="0" title="Structure de données qui contient des informations de sécurité associées à un objet protégé. Les descripteurs de sécurité comprennent des informations sur le propriétaire de l&#x27;objet, les utilisateurs qui peuvent y accéder et de quelle manière ainsi que sur les types d&#x27;accès qui feront l&#x27;objet d&#x27;audits.">descripteurs de sécurité</a> aux objets. Un descripteur de sécurité répertorie les utilisateurs et les groupes auxquels l'accès à un objet est accordé ou refusé et les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> spécifiques affectées à ces utilisateurs et groupes. Cette partie du descripteur de sécurité est connue en tant que liste DACL (discretionary access control list). En définissant les autorisations pour un objet, le <i>propriétaire</i> de l'objet contrôle l'accès autorisé. Les objets Message Queuing comprennent les objets Ordinateur (msmq), File d'attente, Lien de routage et Paramètres MSMQ. Pour plus d'informations sur les objets Message Queuing, leur emplacement de création et leur emplacement dans Active Directory, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a>.</p>
+
+<p>Les autorisations peuvent également être utilisées pour empêcher les utilisateurs d'envoyer des messages, ou de récupérer des messages à partir d'une file d'attente spécifique sur un ordinateur. Bien que les messages ne soient pas des objets dans Active Directory, ils sont protégés par le descripteur de sécurité de l'objet File d'attente.</p>
+
+<p>Dans la mesure où Message Queuing fournit une messagerie asynchrone, les ordinateurs source et de destination n'ont pas besoin d'être connectés en même temps. Dans ce cas, Message Queuing peut implémenter le contrôle d'accès pour les utilisateurs hors connexion à l'aide des <a class="glossaire" role="button" tabindex="0" title="Structure de données de longueur variable qui identifie les comptes d&#x27;utilisateur, de groupe et d&#x27;ordinateur. Chaque compte du réseau reçoit un SID personnel au moment de sa création. Les processus internes de Windows se réfèrent au SID d&#x27;un compte plutôt qu&#x27;à son nom d&#x27;utilisateur ou de groupe.">ID de sécurité (SID)</a> de l'émetteur. Par exemple, dans la mesure où une file d'attente peut limiter l'accès à l'application émettrice, celle-ci doit attacher le SID de l'émetteur sur tous les messages dirigés vers cette file d'attente. Le service Message Queuing de l'ordinateur de destination peut ensuite contrôler le SID pour vérifier que l'émetteur dispose des autorisations appropriées pour accéder à la file d'attente.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+Vous devez également disposer de certaines autorisations pour être en mesure d'installer et de désinstaller Message Queuing. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_Installationpermissions">Autorisations d'installation</a>.
+    </li>
+</ul>
+
+<p>Pour plus d'informations sur le contrôle d'accès sur <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez «&nbsp;Contrôle d'accès&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<h2><a name="wr_creatingadministrativegroups">Utilisation de groupes d'administration</a></h2>
+
+<p>Vous pouvez simplifier l'administration du contrôle d'accès en utilisant un ou plusieurs groupes d'utilisateurs d'administration et en définissant les autorisations appropriées pour chaque groupe. Il vous suffit ensuite d'ajouter des utilisateurs individuels au groupe d'utilisateurs afin de leur accorder ces autorisations. Par exemple, vous pouvez créer un groupe d'utilisateurs Administrateurs de site pour chaque site à l'intérieur de votre forêt <noloc>Windows&nbsp;2000</noloc>. Puis, vous pouvez accorder des autorisations d'administration de domaine au groupe Administrateurs de site pour chaque <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> sur ce site. </p>
+
+<p>Pour plus d'informations sur les groupes d'administration pour <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez «&nbsp;Groupes intégrés et prédéfinis&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<h2><a name="wr_Securitydescriptorsformsmqobjects">Descripteurs de sécurité pour les objets msmq</a></h2>
+
+<p>L'objet msmq est l'objet parent des files d'attente d'un ordinateur spécifique. Pour créer une file d'attente, un utilisateur doit disposer de l'autorisation Créer tous les objets enfants pour l'objet msmq sous lequel la file d'attente sera créée dans Active Directory. Par conséquent, les utilisateurs qui peuvent créer des files d'attente sur un ordinateur sont déterminés par le descripteur de sécurité pour l'objet msmq sur l'ordinateur applicable, qui est lui-même déterminé au cours du programme d'installation de Message Queuing, de la manière suivante.</p>
+
+<p>Lorsque vous installez un client indépendant ou un serveur Message Queuing sans routage (sur un ordinateur n'étant pas un contrôleur de domaine) en mode de groupe de travail ou en mode de domaine dans une forêt <noloc>Windows&nbsp;2000</noloc>, le descripteur de sécurité par défaut pour l'objet msmq permet aux utilisateurs suivants de créer des files d'attente sur les ordinateurs de ce type&nbsp;:</p>
+<ul>
+<li>Les utilisateurs disposant des autorisations d'administration d'entreprise ou de domaine peuvent créer des files d'attente sur l'ordinateur.</li>
+
+<li>L'utilisateur qui a exécuté le programme d'installation de Message Queuing peut créer des files d'attente sur l'ordinateur.</li>
+
+<li>Tous les utilisateurs peuvent créer des files d'attente sur un ordinateur étranger.</li>
+</ul>
+
+<p>Lorsque vous installez un client indépendant ou un serveur Message Queuing sans routage (sur un ordinateur qui n'est pas un contrôleur de domaine) et que vous indiquez le nom d'un serveur de contrôleurs MSMQ&nbsp;1.0 (exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>) au cours du programme d'installation, le descripteur de sécurité par défaut pour l'objet msmq permet à tout le monde de créer des files d'attente sur cet ordinateur.</p>
+
+<p>Lorsque vous installez MSMQ 1.0 sur un ordinateur dans un domaine <noloc>Windows&nbsp;2000</noloc>, le descripteur de sécurité par défaut pour l'objet msmq permet à tout le monde de créer des files d'attente sur l'ordinateur.</p>
+
+<p>Dans une forêt <noloc>Windows&nbsp;2000</noloc>, les applications qui s'exécutent sur un ordinateur <noloc>Windows&nbsp;XP</noloc> peuvent créer des files d'attente sur cet ordinateur à condition que l'ordinateur puisse communiquer avec un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>. Les applications qui s'exécutent sur des ordinateurs pré-<noloc>Windows&nbsp;XP</noloc> peuvent créer des files d'attente uniquement su l'ordinateur peut communiquer avec un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> hébergeant un serveur Message Queuing. Dans une entreprise <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, l'ordinateur client doit être capable de communiquer avec un serveur de contrôleurs MSMQ&nbsp;1.0.</p>
+
+
+<a name="UL_758332271"></a>
+
+<h2><a name="wr_settingpermissionsforacomputer">Définition d'autorisations pour les objets msmq</a></h2>
+
+<p>Dans le <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composant logiciel enfichable</a> Utilisateurs et ordinateurs Active Directory, l'objet msmq est un <a class="glossaire" role="button" tabindex="0" title="Objet qui réside dans un autre objet. Un objet enfant implique une relation. Un fichier, par exemple, est un objet enfant qui réside dans un dossier (objet parent).">objet enfant</a> de l'objet Ordinateur applicable. Par conséquent, un objet msmq peut être créé et supprimé uniquement par les utilisateurs qui disposent respectivement des autorisations Créer tous les objets enfants et Supprimer tous les objets enfants pour l'objet Ordinateur parent. L'objet msmq est également appelé objet Configuration MSMQ, par exemple, dans les noms des autorisations spécifiques à cet objet et dans l'Assistant Délégation de contrôle.</p>
+
+<p>Vous pouvez également changer les autorisations par défaut fournies par Active Directory pour cet objet et vous pouvez également définir des autorisations spécifiques à Message Queuing supplémentaires. Par défaut, le groupe Tout le monde dispose de l'autorisation de lecture générique pour un objet msmq et est donc autorisé à afficher ses propriétés et ses descripteurs de sécurité. Par défaut, le groupe Tout le monde dispose des autorisations génériques Créer tous les objets enfants et Supprimer tous les objets enfants pour un objet msmq, qui sont nécessaires pour créer et supprimer des files d'attente.</p>
+
+<p>Le tableau suivant résume les autorisations spécifiques à Message Queuing que vous pouvez afficher et définir pour un objet msmq. Vous pouvez accorder ces autorisations pour chaque utilisateur ou utiliser l'Assistant Délégation de contrôle pour les accorder à un groupe, par exemple le groupe Utilisateurs authentifiés, dans un domaine.</p>
+
+<table>
+<tr>
+<th>Autorisation Message Queuing</th>
+<th>Permet à un groupe ou à un utilisateur de ...</th>
+</tr>
+<tr>
+<td>Lire le journal de l'ordinateur</td>
+<td>Afficher le contenu du journal de l'ordinateur et lire les messages qu'il contient.</td>
+</tr>
+<tr>
+<td>Lire les lettres mortes</td>
+<td>Afficher le contenu de la file d'attente de lettres mortes de l'ordinateur et lire les messages qu'elle contient.</td>
+</tr>
+<tr>
+<td>Recevoir le journal de l'ordinateur</td>
+<td>Lire (supprimer) les messages du journal à partir du <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke les messages du journal.">journal</a> de l'ordinateur.</td>
+</tr>
+<tr>
+<td>Recevoir les lettres mortes</td>
+<td>Lire (supprimer) les messages de lettres mortes à partir de la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke des messages non transactionnels qui ne peuvent pas être remis ou qui ont expiré. Ces files d&#x27;attente stockent ces messages sur l&#x27;ordinateur sur lequel ils ont expiré. Les messages de ces files d&#x27;attente sont enregistrés sur disque et demeurent donc récupérables.">file d'attente de lettres mortes</a> de l'ordinateur.</td>
+</tr>
+</table>
+
+<p>Lorsque vous accordez l'autorisation Recevoir les lettres mortes ou Recevoir le journal de l'ordinateur à un utilisateur ou à un groupe, l'autorisation Lire le message est automatiquement accordée à cet utilisateur ou à ce groupe. (Les autorisations Recevoir les lettres mortes et Recevoir le journal de l'ordinateur sans l'autorisation Lire le message sont inutiles.)</p>
+
+<p>Pour plus d'informations sur la définition d'autorisations pour un objet msmq, consultez <a id="specLoc" href="msmq_sec_set_access_control.htm">Définir les autorisations pour les objets Ordinateur et File d'attente</a>.</p> 
+
+<p>Pour plus d'informations sur la modification de la propriété pour un objet msmq, consultez <a id="specLoc" href="msmq_sec_take_ownership.htm">Modifier la propriété des objets Ordinateur et File d'attente</a>.</p>
+
+
+<h2><a name="wr_settingpermissionsforaqueue">Définition d'autorisations pour les objets File d'attente</a></h2>
+
+<p>Dans le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory, les objets File d'attente sont des objets enfants de l'objet msmq.</p>
+
+<p>Vous pouvez changer les autorisations par défaut fournies par Active Directory pour les objets Files d'attente et vous pouvez également définir des autorisations spécifiques à Message Queuing supplémentaires pour les files d'attente.</p>
+
+<p>Par défaut, la personne qui créée une file d'attente dispose de l'autorisation générique Contrôle total, et le groupe Tout le monde dispose de l'autorisation générique d'écriture pour un objet File d'attente. Les utilisateurs disposant de l'autorisation d'écriture pour une file d'attente peuvent envoyer des messages à la file d'attente.</p>
+
+<p>Lorsque l'autorisation de lecture générique pour une file d'attente est accordée aux utilisateurs, ils ne peuvent afficher que les propriétés et le descripteur de sécurité des files d'attente.</p>
+
+<p>Le tableau suivant résume les autorisations spécifiques à Message Queuing que vous pouvez définir pour un objet File d'attente. Vous pouvez accorder ces autorisations pour chaque utilisateur ou utiliser l'Assistant Délégation de contrôle pour les accorder à un groupe, par exemple le groupe Utilisateurs authentifiés, dans un domaine.</p>
+
+<table>
+<tr>
+<th>Autorisation Message Queuing</th>
+<th>Permet à un groupe ou à un utilisateur de ...</th>
+</tr>
+<tr>
+<td>Lire le message</td>
+<td>Afficher le contenu de la file d'attente et du journal de la file d'attente et lire les messages qu'ils contiennent.</td>
+</tr>
+<tr>
+<td>Recevoir le journal</td>
+<td>Lire (supprimer) les messages journaux du journal de la file d'attente.</td>
+</tr>
+<tr>
+<td>Recevoir le message</td>
+<td>Lire (supprimer) les messages normaux de la file d'attente.</td>
+</tr>
+</table>
+
+<p>Lorsque vous accordez l'autorisation Recevoir le message ou Recevoir le journal à un utilisateur ou à un groupe, l'autorisation Lire le message est automatiquement accordée à cet utilisateur ou à ce groupe. (Sans l'autorisation Lire le message, les autorisations Recevoir le message et Recevoir le journal sont inutiles.)</p>
+
+<p>Pour plus d'informations sur la définition d'autorisations pour un objet File d'attente, consultez <a id="specLoc" href="msmq_sec_set_access_control.htm">Définir les autorisations pour les objets Ordinateur et File d'attente</a>.</p> 
+
+<p>Pour plus d'informations sur la modification de la propriété pour un objet File d'attente, consultez <a id="specLoc" href="msmq_sec_take_ownership.htm">Modifier la propriété des objets Ordinateur et File d'attente</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+  Les <a class="glossaire" role="button" tabindex="0" title="Relations logiques qui sont établies entre des domaines, permettant une authentification directe au cours de laquelle un domaine autorisé à approuver honore les authentifications d&#x27;ouverture de session d&#x27;un domaine approuvé. Les comptes d&#x27;utilisateurs et les groupes globaux définis sur un domaine approuvé peuvent recevoir des droits et autorisations d&#x27;accès sur un domaine privé à approuver, même si ces comptes ou groupes n&#x27;existent pas dans l&#x27;annuaire du domaine autorisé à approuver.">relations d'approbation</a> entre les domaines sont nécessaires pour l'envoi de messages aux files d'attente qui limitent l'accès. Si un utilisateur envoie un message à une file d'attente qui limite les personnes qui peuvent envoyer des messages à cette file, l'ordinateur qui est propriétaire de cette file d'attente doit être membre du même domaine que l'émetteur ou d'un domaine qui approuve le domaine de l'émetteur. Dans le cas contraire, le message est rejeté et l'accès à la file d'attente est refusé. Pour plus d'informations sur les domaines, consultez «&nbsp;Domaines&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</li>
+</ul>
+
+<h2><a name="wr_settingpermissionsdl">Définitions d'autorisations pour les listes de distribution</a></h2>
+
+<p>Les listes de distribution sont des listes publiques qui sont publiées en tant qu'objets Liste de distribution dans Active Directory. Les membres explicites d'une liste de distribution doivent être des destinations publiées dans Active Directory, c'est-à-dire, des files d'attente publiques, des alias de file d'attente et d'autres listes de distribution.</p>
+
+<p>Chaque liste de distribution est associée à un DACL Message Queuing. Le tableau suivant décrit les autorisations spécifiques associées aux listes de distribution. Vous pouvez accorder ces autorisations pour chaque utilisateur ou utiliser l'Assistant Délégation de contrôle pour les accorder à un groupe ou à des utilisateurs dans un domaine.</p>
+
+<table>
+<tr>
+<th>Autorisation</th>
+<th>Permet à un groupe ou à un utilisateur de ...</th>
+</tr>
+<tr>
+<td>Envoyer vers</td>
+<td>Envoyer des messages à la liste de distribution applicable</td>
+</tr>
+<tr>
+<td>S'ajouter/se supprimer comme membre (pour une file d'attente publique ou un alias de file d'attente)</td>
+<td>Ajouter ou supprimer la file d'attente ou la file d'attente publique applicable en tant que membre d'une liste de distribution.</td>
+</tr>
+<tr>
+<td>S'ajouter/se supprimer comme membre (pour une liste de distribution)</td>
+<td>Ajouter ou supprimer la liste de distribution applicable en tant que membre d'une autre autre liste de distribution.</td>
+</tr>
+</table>
+
+<p>Par défaut, tout le monde dispose des autorisations Envoyer vers et S'ajouter/se supprimer comme membre pour une file d'attente publique ou un alias de file d'attente, mais seul le propriétaire d'une liste de distribution dispose de l'autorisation S'ajouter/se supprimer comme membre. De plus, par défaut tous les utilisateurs peuvent créer des listes de distribution.</p>
+
+<p>Les messages ne peuvent pas être lus directement dans les listes de distribution. Par conséquent, l'accès en lecture est contrôlé aux files d'attente cible ultimes.</p>
+
+<h2><a name="wr_settingpermissionsforroutinglink">Définition des autorisations pour les objets Lien de routage</a></h2>
+
+<p>Dans le composant logiciel enfichable Sites et services Active Directory, chaque objet Lien de routage est un objet enfant de l'objet MsmqServices. Par conséquent, définir des autorisations pour un objet Lien de routage signifie accorder des autorisations de création ou de suppression d'objets enfants (les autorisations Créer tous les objets enfants et Supprimer tous les objets enfants) à des utilisateurs pour l'objet MsmqServices parent.</p>
+
+<p>Par défaut, seuls les utilisateurs disposant des autorisations d'administration d'entreprise (les utilisateurs appartenant au groupe Administrateurs de l'entreprise) disposent de ces deux autorisations et peuvent créer, modifier ou supprimer des liens de routage s'il existe plusieurs domaines dans votre société. Afin que les utilisateurs du groupe Administrateur de domaine puissent modifier ou supprimer des liens de routage, ils doivent disposer d'une autorisation Supprimer tous les objets enfants pour l'objet MsmqServices.</p>
+
+<p>Vous pouvez changer uniquement les autorisations par défaut fournies par Active Directory pour cet objet. Il n'existe pas d'autorisation spécifique à Message Queuing pour cet objet.</p>
+
+<p>Pour plus d'informations sur la définition d'autorisations pour les objets Lien de routage, consultez <a id="specLoc" href="msmq_sec_access_control_links.htm">Définir les autorisations pour les objets Lien de routage</a>.</p>
+
+<h2><a name="wr_settingpermissionsforMSMQsettings">Définition d'autorisations pour les objets Paramètres MSMQ</a></h2>
+
+<p>La définition d'autorisations pour un objet Paramètres MSMQ signifie accorder des autorisations pour créer ou supprimer des objets enfants pour l'objet Serveur parent. Dans le composant logiciel enfichable Sites et services Active Directory, l'objet Paramètres MSMQ est un objet enfant de l'objet Serveur. </p>
+
+<p>Vous pouvez changer uniquement les autorisations par défaut fournies par Active Directory pour cet objet. Il n'existe pas d'autorisation spécifique à Message Queuing pour cet objet.</p>
+
+<p>Pour plus d'informations sur la définition d'autorisations pour les objets Paramètres MSMQ, consultez <a id="specLoc" href="msmq_sec_access_control_server.htm">Définir les autorisations pour les objets Paramètres Message Queuing</a>.</p>
+
+
+<h2><a name="wr_securingmsmqfilesandfolders">Définition d'autorisations pour les fichiers de messages</a></h2>
+
+<p>Par défaut, seuls les membres du groupe local Administrateurs pour un ordinateur disposent d'un accès complet aux fichiers de messages, aux fichiers journaux et aux fichiers LQS (local queue storage) stockés localement. Aucun autre utilisateur n'y a accès.</p>
+
+<p>Par défaut, l'accès au niveau du fichier est défini dans les dossiers Storage et Lqs. Chaque fois qu'un nouveau fichier est stocké dans l'un de ces dossiers, le fichier hérite des paramètres de sécurité de ce dossier. Cependant, si vous déplacez le fichier de messages dans un dossier différent à l'aide du composant logiciel enfichable <b>Gestion de l'ordinateur</b>, les paramètres de sécurité du dossier d'origine ne sont pas copiés dans le nouveau dossier. Les fichiers déplacés des dossiers par défaut vers de nouveaux dossiers sont déplacés uniquement avec leurs paramètres de sécurité par défaut (et non ceux des dossiers Storage ou Lqs).</p>
+
+<p>Pour plus d'informations sur la définition d'autorisations pour les fichiers de messages et journaux stockés localement, consultez&nbsp;<a id="specLoc" href="msmq_sec_set_default_security.htm">Définir les autorisations pour les fichiers Message Queuing</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+L'accès au niveau d'un dossier et au niveau d'un fichier est disponible uniquement sur les lecteurs NTFS. L'accès au niveau d'un dossier uniquement est disponible sur les lecteurs FAT.
+</li>
+</ul>
+
+</body>
+</html>

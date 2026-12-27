@@ -1,0 +1,22 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body>
+
+
+
+<h1><a name="translator"></a>Boîte de dialogue Sélectionner le convertisseur</h1>
+
+<p>La boîte de dialogue <b>Sélectionner le convertisseur</b> répertorie les DLL de conversion installées et vous permet d'en sélectionner une, ce qui permet au pilote de convertir les données d'un jeu de caractères à un autre. L'application et la source de données utilisent souvent des jeux de caractères différents pour stocker les données. ODBC offre un mécanisme générique qui permet au pilote de convertir les données d'un jeu de caractères à un autre. </p>
+
+<p>Après que vous avez spécifié une DLL de conversion, le pilote la charge et l'appelle pour convertir toutes les données échangées entre l'application et la source de données. Cela concerne toutes les instructions SQL et les paramètres de caractères envoyés à la source de données, ainsi que tous les résultats de caractères, les métadonnées de caractères telles que les noms de colonnes, ainsi que les messages d'erreur qui sont extraits de la source de données. Les données de connexion ne sont pas converties, car la DLL de conversion n'est pas chargée tant que l'application n'a pas établi de connexion avec la source de données.</p>
+
+<p>La DLL de conversion qui implémente les fonctions de conversion <b>SQLDriverToDataSource</b> et <b>SQLDataSourceToDriver</b>, appelées par le pilote, peut être écrite par le développeur de l'application, celui du pilote ou par un tiers.</p>
+
+<p>Pour plus d'informations sur les DLL de conversion, consultez <i>ODBC Programmer's Reference</i>.</p>
+
+</body>
+</html>

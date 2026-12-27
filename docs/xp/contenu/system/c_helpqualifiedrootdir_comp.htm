@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Restreindre des fonctions d'aide HTML potentiellement non sécurisées à des dossiers spécifiés</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Restreindre des fonctions d'aide HTML potentiellement non sécurisées à des dossiers spécifiés</h1>
+<h2>Configuration requise : Au minimum Internet Explorer 6 Service Pack 1</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Cette stratégie vous permet de limiter le fonctionnement de certaines commandes de l'aide HTML aux fichiers de l'aide HTML (.chm) dans les dossiers indiqués et leurs sous-dossiers. Vous pouvez également désactiver ces commandes sur l'intégralité du système. Il est vivement conseillé d'ajouter uniquement les dossiers nécessitant des privilèges d'administration à cette stratégie.</p><p>La commande Raccourci permet d'ajouter un lien à une rubrique d'Aide et d'exécuter des exécutables externes au fichier d'Aide. La commande WinHelp permet d'ajouter un lien à une rubrique d'Aide et d'exécuter un fichier d'Aide WinHLP32.exe (.hlp).</p><p>Lorsque cette stratégie est désactivée, ou non configurée, ces commandes fonctionnent pour tous les fichiers d'Aide.</p><p>Lorsque cette stratégie est activée, les commandes ne fonctionnent que pour les fichiers .chm files dans les dossiers spécifiés et leur sous-dossiers.</p><p>Pour limiter les commandes à un ou plusieurs dossiers, activez la stratégie et entrez les dossiers souhaités dans la zone de texte figurant sous l'onglet Configuration de la boîte de dialogue Propriétés de la stratégie. Séparez les dossiers par un point-virgule. Par exemple, pour restreindre les commandes aux seuls fichiers.chm dans le dossier %windir%\help et D:\dossier, ajoutez la chaîne suivante à la zone d'édition : %windir%\help;D:\dossier.</p><p>Pour interdire les commandes Raccourci et WinHelp sur l'intégralité du système local, activez la stratégie et laissez la zone de texte figurant sous l'onglet Configuration de la boîte de dialogue Propriétés de la stratégie vide.</p><p>Remarque : une variable d'environnement peut être utilisée (par exemple, %windir%), à condition qu'elle soit définie dans le système. Par exemple, %programfiles% n'est pas définie dans certaines versions anciennes de Windows.</p><p>Remarque : seuls les dossiers sur l'ordinateur local peuvent être spécifiés dans cette stratégie. Vous ne pouvez pas utiliser cette stratégie pour activer les commandes Raccourci et WinHelp lorsque les fichiers .chm sont stockés sur des lecteurs mappés ou accessibles par des chemins d'accès UNC.</p><p>Pour obtenir des options supplémentaires, consultez la stratégie Restreindre l'exécution de ces programmes à partir de l'Aide.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

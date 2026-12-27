@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Ordre des événements lors du démarrage et de l'ouverture de session</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Ordre des événements lors du démarrage et de l'ouverture de session</h1>
+<p>Vous trouverez ci-dessous l'ordre dans lequel sont appliquées les <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégies</a> ordinateur et utilisateur au démarrage d'un ordinateur et lorsqu'un utilisateur ouvre une session&nbsp;:</p>
+<ol>
+<li>
+Le réseau démarre. Le service système RPC (RPCSS, Remote Procedure Call System Service) et le MUP (Multiple Universal Naming Convention Provider) démarrent.  </li>
+<li>
+Une liste classée des <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe</a> est obtenue pour l'ordinateur. Les facteurs suivants peuvent avoir une incidence sur la composition de la liste&nbsp;:
+<ul>
+<li>L'ordinateur appartient-il à un domaine ? Dans ce cas, il est sujet à la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> via <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>.</li>
+<li>L'emplacement de l'ordinateur dans Active Directory.</li>
+<li>La liste des objets Stratégie de groupe a-t-elle été modifiée ? Si ce n'est pas le cas, aucun traitement n'a lieu. Vous pouvez utiliser un paramètre de stratégie pour modifier ce comportement.</li>
+
+</ul>
+
+</li>
+
+<li>La stratégie ordinateur est appliquée. Ces paramètres se trouvent sous Configuration ordinateur dans la liste obtenue. Ceci se produit de manière synchronisée par défaut, et dans l'ordre suivant&nbsp;: local, <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">site</a>, <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a>, <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a>, unité d'organisation enfant, etc. Aucune interface utilisateur n'apparaît lors du traitement des stratégies ordinateur.
+
+<p>Pour obtenir des informations détaillées sur l'ordre dans lequel les paramètres sont traités lors de l'application d'une stratégie utilisateur ou ordinateur, consultez <a id="specloc" href="orderuser.htm">Ordre de traitement des paramètres</a>.</p>
+
+</li>
+<li>Les scripts de démarrage s'exécutent. Ceci est masqué et synchrone par défaut ; chaque script doit se terminer ou son délai d'exécution doit être écoulé pour que le suivant puisse démarrer. Le délai d'attente par défaut est de 600 secondes. Vous pouvez utiliser plusieurs paramètres de stratégie pour modifier ce comportement.</li>
+<li>L'utilisateur appuie sur CTRL+ALT+SUPPR pour ouvrir une session.</li>
+<li>Après validation de l'utilisateur, le <a class="glossaire" role="button" tabindex="0" title="Fichier qui contient des informations de configuration (comme les paramètres du Bureau, les connexions réseau permanentes et les paramètres des applications) pour un utilisateur spécifique. Les préférences de chaque utilisateur sont enregistrées dans un profil d&#x27;utilisateur que Windows utilise pour configurer le Bureau chaque fois qu&#x27;un utilisateur ouvre une session.">profil utilisateur</a> est chargé selon les paramètres de stratégie en vigueur.</li>
+<li>
+Une liste classée des objets Stratégie de groupe est obtenue pour l'utilisateur. Les facteurs suivants peuvent avoir une incidence sur la composition de la liste&nbsp;:
+</li>
+<ul>
+<li>L'utilisateur appartient-il à un domaine ? Dans ce cas, il est sujet à la Stratégie de groupe via Active Directory.</li>
+<li>Le bouclage est-il activé&nbsp;? Quel est l'état du paramètre de stratégie de bouclage (<b>Fusionner</b> ou <b>Remplacer</b>) ?</li>
+<li>L'emplacement de l'utilisateur dans Active Directory.</li>
+<li>La liste des objets Stratégie de groupe a-t-elle été modifiée ? Si ce n'est pas le cas, aucun traitement n'a lieu. Vous pouvez utiliser un paramètre de stratégie pour modifier ce comportement.</li>
+</ul>
+<li>La stratégie utilisateur est appliquée. Ces paramètres se trouvent sous Configuration utilisateur dans la liste obtenue. Ceci se produit de manière synchronisée par défaut, et dans l'ordre suivant&nbsp;: local, domaine, unité d'organisation, unité d'organisation enfant, etc. Aucune interface utilisateur n'apparaît lors du traitement des stratégies utilisateur.
+<p>Pour plus de détails sur l'ordre dans lequel les paramètres sont traités lors de l'application d'une stratégie utilisateur ou ordinateur, consultez <a id="specloc" href="orderuser.htm">Ordre de traitement des paramètres</a>.</p>
+</li>
+<li>Les <a class="glossaire" role="button" tabindex="0" title="Fichiers qui peuvent être assignés à des comptes d&#x27;utilisateurs. Il s&#x27;agit généralement d&#x27;un fichier de commandes qui s&#x27;exécute automatiquement à chaque fois que l&#x27;utilisateur ouvre une session. Le script peut être utilisé pour configurer l&#x27;environnement de travail de l&#x27;utilisateur à chaque ouverture de session. Il permet à un administrateur d&#x27;influencer un environnement utilisateur sans avoir à en gérer tous les aspects. Un script d&#x27;ouverture de session peut être assigné à un ou plusieurs comptes d&#x27;utilisateurs.">scripts d'ouverture de session</a> s'exécutent. À la différence des scripts Windows&nbsp;NT&nbsp;4.0, les scripts d'ouverture de session liés à une Stratégie de groupe sont masqués lors de leur exécution qui est asynchrone par défaut. Le script objet utilisateur (qui, comme dans Windows&nbsp;NT&nbsp;4.0, est exécuté dans une fenêtre normale) s'exécute en dernier.</li>
+<li>L'interface utilisateur du système d'exploitation prescrite par la Stratégie de groupe s'affiche.</li>
+
+</ol>
+<p class="important">Important</p>
+<ul>
+<li>Trois cas spéciaux méritent votre attention pendant la migration&nbsp;:</li>
+
+<ul>
+    <li>
+    Si l'objet compte d'ordinateur est dans un domaine Windows&nbsp;NT 4.0 et l'objet compte d'utilisateur dans Active Directory, seule la stratégie système de l'ordinateur est traitée (et non celle de l'utilisateur) lorsque l'utilisateur ouvre une session. Ensuite, la Stratégie de groupe de l'utilisateur est traitée (et non celle de l'ordinateur).
+    </li>
+	<li>Si l'objet compte d'ordinateur est dans Active Directory et l'objet compte d'utilisateur est dans un domaine Windows&nbsp;NT 4.0, la Stratégie de groupe de l'ordinateur (et non celle de l'utilisateur) est traitée au démarrage de l'ordinateur. Lorsque l'utilisateur ouvre une session, c'est la stratégie système de l'utilisateur (et non celle de l'ordinateur) qui est traitée.</li>
+<li>Si les comptes d'ordinateurs et d'utilisateurs de l'ordinateur Windows&nbsp;XP appartiennent à un domaine Windows&nbsp;NT&nbsp;4.0, seule la stratégie système (et non la Stratégie de groupe) de l'ordinateur et de l'utilisateur est appliquée lorsque l'utilisateur ouvre une session.</li>
+</ul>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Plusieurs de ces événements peuvent être modifiés. Vous pouvez demander que les stratégies&nbsp;:
+</li>
+<ul>
+    <li>
+    Inversent les paramètres de synchronisation appliqués par défaut lors de l'exécution des scripts et de l'application d'une stratégie.
+    </li>
+    <li>
+   Spécifient le délai d'attente des scripts. Par défaut, ce délai est de 600 secondes.
+    </li>
+    <li>
+    Décident de la manière d'exécuter les scripts&nbsp;: exécution masquée, dans une fenêtre réduite ou dans une fenêtre normale.
+    </li>
+
+</ul>
+</ul>
+</body>
+</html>
+
+
+

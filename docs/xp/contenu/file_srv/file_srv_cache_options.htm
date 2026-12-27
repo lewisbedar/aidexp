@@ -1,0 +1,157 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir des options de mise en cache pour une ressource partagée</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="ProcLabel">Pour définir des options de mise en cache pour une ressource partagée</p>
+
+<p><a class="deplier" href="#">Utilisation de Dossiers partagés</a></p>
+
+<div class="expand">	
+<ol>
+	<li><noloc><span class="reuse" id="para13">XOX</span></noloc></li>
+	<li>Dans l'arborescence de la console, cliquez sur <b>Partages</b>.</li>
+	<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Outils système</li> 
+			<li class="branch">Dossiers partagés</li> 
+			<li class="branch">Partages</li>
+		</ul>
+	</div>
+	<li>Cliquez avec le bouton droit sur la ressource partagée pour laquelle vous voulez définir des options de mise en cache, puis cliquez sur <b>Propriétés</b>.</li>
+	<li>Sous l'onglet <b>Général</b>, cliquez sur <b>Mise en cache</b>. Pour désactiver la mise en cache, désactivez la case à cocher <b>Autoriser la mise en cache des fichiers dans ce dossier partagé</b>, puis cliquez sur <b>OK</b>. Si vous voulez autoriser la mise en cache, laissez cette case à cocher activée.</li>
+	<li>Si la case à cocher est activée, dans la zone <b>Paramètre</b>, cliquez sur l'une des options suivantes, puis cliquez sur <b>OK</b>&nbsp;:</li>
+		<ul>
+		     <li>Cliquez sur <b>Mise en cache automatique des documents</b> pour rendre accessible hors connexion tout fichier qu'un utilisateur ouvre.</li>
+			<li>Cliquez sur <b>Mise en cache automatique des programmes et des documents</b> pour permettre l'accès hors connexion aux ressources partagées qui contiennent des fichiers en lecture seule ou des applications exécutées depuis le réseau.</li>
+			<li>Cliquez sur <b>Mise en cache manuelle des documents</b> pour demander aux utilisateurs de spécifier les fichiers auxquels ils veulent avoir accès hors connexion.</li>		    
+		</ul>
+</ol>
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+	<li>Vous devez être un membre du groupe Administrateurs ou Utilisateurs avec pouvoir pour utiliser Dossiers partagés.</li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">Utilisation de l'Explorateur Windows</a></p>
+
+<div class="expand">	
+<ol>
+	<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>, puis recherchez le dossier partagé ou le lecteur partagé sur lequel vous souhaitez définir des options de mise en cache. (Il se peut que vous deviez partager la ressource avant de continuer.)</li>
+	<li>Cliquez avec le bouton droit sur le dossier ou le lecteur partagé, puis cliquez sur <b>Partage et sécurité</b>. </li>
+	<li>Sous l'onglet <b>Partage</b>, cliquez sur <b>Mise en cache</b>. Pour désactiver la mise en cache, désactivez la case à cocher <b>Autoriser la mise en cache des fichiers dans ce dossier partagé</b>, puis cliquez sur <b>OK</b>. Si vous voulez autoriser la mise en cache, laissez cette case à cocher activée.</li>
+	<li>Si la case à cocher est activée, dans la zone <b>Paramètre</b>, cliquez sur l'une des options suivantes, puis cliquez sur <b>OK</b>&nbsp;:</li>
+		<ul>
+		    <li>Cliquez sur <b>Mise en cache automatique des documents</b> pour rendre accessible hors connexion tout fichier qu'un utilisateur ouvre.</li>
+			<li>Cliquez sur <b>Mise en cache automatique des programmes et des documents</b> pour permettre l'accès hors connexion aux ressources partagées qui contiennent des fichiers en lecture seule ou des applications exécutées depuis le réseau.</li>
+			<li>Cliquez sur <b>Mise en cache manuelle des documents</b> pour demander aux utilisateurs de spécifier les fichiers auxquels ils veulent avoir accès hors connexion.</li>		
+		</ul>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="para15">XOX</span></noloc></li>
+	<li>Vous ne pouvez pas utiliser l'Explorateur Windows pour effectuer cette tâche sur les ordinateurs qui exécutent Windows&nbsp;XP Édition Familiale ou sur les ordinateurs qui exécutent Windows&nbsp;XP Professionnel et qui ne font pas partie d'un domaine.</li>
+</ul>
+</div>
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez la commande&nbsp;:
+	<p><b>net share</b> <i>nom_partage</i> <b>/cache:manual</b></p>
+	<p>ou</p>
+	<p><b>net share</b> <i>nom_partage</i> <b>/cache:documents</b></p>
+	<p>ou</p>
+	<p><b>net share</b> <i>nom_partage</i> <b>/cache:programs</b></p>
+	<p>ou</p>
+	<p><b>net share</b> <i>nom_partage</i> <b>/cache:none</b></p>
+	</li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>net share</b></td>
+<td>Gère les ressources partagées.</td>
+</tr>
+<tr>
+<td><i>nom_partage</i></td>
+<td>Nom réseau de la ressource partagée au format <i>lecteur:chemin</i>. Tapez <b>net share</b> avec un nom de partage pour afficher des informations sur ce partage uniquement.</td>
+</tr>
+<tr>
+<td><b>/cache:manual</b></td>
+<td>Permet la mise en cache manuelle des documents et des programmes à partir de la ressource partagée spécifiée.</td>
+</tr>
+<tr>
+<td><b>/cache:documents</b></td>
+<td>Permet la mise en cache automatique des documents à partir de la ressource partagée spécifiée.</td>
+</tr>
+<tr>
+<td><b>/cache:programs</b></td>
+<td>Permet la mise en cache automatique des documents et des programmes à partir de la ressource partagée spécifiée.</td>
+</tr>
+<tr>
+<td><b>/cache:none</b></td>
+<td>Désactive la mise en cache à partir de la ressource partagée spécifiée.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, tapez à l'invite de commandes&nbsp;:<br>
+<p><b>net help share</b></p>
+</li>
+</ul>
+
+</div>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Vous devez disposer des autorisations appropriées pour effectuer cette procédure.</li>
+	<li>Lorsque vous créez une ressource partagée, la mise en cache est autorisée par défaut.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="file_srv_overview.htm">Vue d&#x27;ensemble de Dossiers partagés</a></li><li><a href="../mmc/mmc_topnode.htm">Microsoft Management Console</a></li><li><a href="../ntcmds/net_share.htm">Net share</a></li><li><a href="../sendcmsg/cmsg_send_message_fsm.htm">Envoyer un message de console à tous les ordinateurs connectés</a></li><li><a href="../sendcmsg/cmsg_send_message_compmgmt.htm">Envoyer un message de console à un ordinateur que vous gérez</a></li></ul></p>
+
+
+</body>
+</html>
+ 

@@ -1,0 +1,118 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Établissement d'un plan de sécurité IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_IPSecsecplan">Établissement d'un plan de sécurité IPSec</a></h1>
+
+<p>Qu'elle s'applique à un large domaine ou à un petit groupe de travail, l'implémentation de la sécurité du protocole Internet (IPSec) revient à trouver un équilibre entre un accès aisé aux informations pour le plus grand nombre d'utilisateurs et la protection des données sensibles contre tout accès non autorisé. </p>
+
+<p>La recherche de cet équilibre implique les éléments suivants&nbsp;:</p>
+<ul>
+<li>Évaluation du risque et détermination du niveau de sécurité approprié à votre organisation.</li>
+<li>Identification des informations de valeur. </li>
+<li>Définition des stratégies de sécurité qui utilisent des critères de gestion des risques et protègent les informations identifiées. </li>
+<li>Détermination du meilleur mode d'implémentation des stratégies au sein de l'organisation existante. </li>
+<li>Vérification que les conditions requises en matière de gestion et de technologie sont en place. </li>
+<li>Accès efficace et sécurisé de l'ensemble des utilisateurs aux ressources appropriées, selon leurs besoins. </li>
+</ul>
+
+<p>Les éléments à prendre en compte en matière de sécurité dépendent également de l'usage qui sera fait de l'ordinateur. Par exemple, la sécurité requise peut varier selon que l'ordinateur est un contrôleur de domaine, un serveur Web, un serveur d'accès distant, un serveur de fichiers ou de bases de données ou encore un client distant ou intranet. La structure de sécurité de Windows&nbsp;2000 et de <noloc>Windows&nbsp;XP</noloc> est conçue pour répondre aux exigences les plus strictes en matière de sécurité. Toutefois, sans une planification et une évaluation précises, des instructions, une mise en œuvre et un audit efficaces, ainsi qu'une conception et une attribution pertinentes des stratégies de sécurité, le logiciel seul peut être insuffisant. </p>
+<p>Il n'existe aucune définition précise des mesures qui constituent une sécurité standard. Celles-ci peuvent être extrêmement variées, selon les stratégies et les infrastructures d'une organisation. Les niveaux de sécurité suivants peuvent servir de point de référence général pour la planification de votre déploiement de la sécurité du protocole Internet (IPSec)&nbsp;:</p>
+<ul>
+<li>Sécurité minimale </li>
+<p>Les ordinateurs n'échangent pas de données sensibles. La stratégie IPSec n'est pas active par défaut. Aucune intervention administrative visant à désactiver IPSec n'est requise.</p>
+
+<li>Sécurité standard</li>
+<p>Les ordinateurs, notamment les serveurs de fichiers, servent à stocker des données de valeur. En termes de sécurité, il est capital de trouver le juste équilibre, car des mesures trop strictes risquent de faire obstacle aux utilisateurs qui tentent simplement d'effectuer leur travail. <noloc>Windows&nbsp;XP</noloc> comprend des stratégies IPSec par défaut qui sécurisent les données sans toutefois exiger nécessairement le niveau de sécurité maximal&nbsp;: <b>Client (en réponse seule)</b> et <b>Serveur (demandez la sécurité)</b>. Ces stratégies, de même que des stratégies personnalisées similaires, vous permettront d'optimiser les performances du système sans compromettre la sécurité.</p>
+
+<li>Sécurité supérieure</li>
+<p>Les ordinateurs qui abritent des données hautement sensibles sont exposés à diverses agressions, comme le vol de données, une interruption accidentelle ou malveillante du système (en particulier dans les scénarios de connexion à distance) ou toute communication de réseau public. <b>Sécuriser le serveur (nécessite la sécurité)</b>, une stratégie par défaut, exige la protection IPSec pour tout le trafic envoyé ou reçu (à l'exception de la communication entrante initiale). Elle implique des méthodes de sécurité renforcée. Une communication non sécurisée avec un ordinateur n'utilisant pas IPSec n'est pas autorisée.</p>
+</ul>
+
+<h2>De la planification à la configuration de stratégies</h2>
+
+<p>Après avoir identifié les types de trafic devant être sécurisés et le niveau de sécurité requis, vous pouvez entamer la procédure de configuration des stratégies. La configuration des stratégies IPSec <noloc>Windows&nbsp;XP</noloc> consiste à traduire vos besoins en termes de sécurité en une ou plusieurs stratégies IPSec, dont une seule peut être attribuée au niveau du domaine, du site, de l'unité d'organisation ou local. Chaque stratégie IPSec se compose d'une ou de plusieurs règles IPSec. Chaque règle IPSec est constituée des éléments suivants&nbsp;:</p>
+
+<ul>
+<li>
+une liste de filtres sélectionnée&nbsp;;
+</li>
+<li>
+une action de filtrage sélectionnée&nbsp;;
+</li>
+<li>
+des méthodes d'authentification sélectionnées&nbsp;;
+</li>
+<li>
+un type de connexion sélectionné&nbsp;;
+</li>
+<li>
+des paramètres de tunnel sélectionnés.
+</li>
+</ul>
+
+<p>Vous pouvez configurer une stratégie IPSec de plusieurs manières&nbsp;:</p>
+
+<ul>
+<li>
+Création d'une stratégie et définition de l'ensemble des règles qui la composent, par l'ajout des listes de filtres et des actions de filtrage requises
+</li>
+<p>
+Cette méthode consiste à créer tout d'abord une stratégie IPSec, puis à y ajouter des règles et à les configurer. Au moment de la création des règles, des listes de filtres (qui déterminent les types de trafic) et des actions de filtrage (qui définissent la manière dont le trafic est géré) y sont ajoutées.
+</p>
+<p>
+Pour plus d'informations, consultez <a id="specLoc" href="ipsec_sec_pol_create.htm">Pour ajouter ou modifier des stratégies IPSec</a> et <a id="specLoc" href="ipsec_rule_create.htm">Pour ajouter ou modifier des règles</a>.
+</p>
+<li>
+Création de l'ensemble de listes de filtres et d'actions de filtrage, puis création des stratégies et ajout des règles qui combinent ces listes de filtres aux actions de filtrage
+</li>
+<p>
+Cette méthode consiste à configurer en premier lieu les listes de filtres et les actions de filtrage. Ensuite, les stratégies IPSec sont créées et des règles associant les listes de filtres appropriées à l'action de filtrage voulue sont ajoutées. Ensuite, des méthodes d'authentification, des types de connexion et des paramètres de tunnel sont définis.
+</p>
+
+<p>Pour plus d'informations sur la configuration individuelle de listes de filtres et d'actions de filtrage&nbsp;IP, consultez <a id="specLoc" href="ipsec_ipfilter_manage.htm">Pour gérer plusieurs listes de filtres IP</a> et <a id="specLoc" href="ipsec_negpol_manage.htm">Pour gérer plusieurs actions de filtrage</a>.</p>
+
+</ul>
+
+<p>Quelle que soit la méthode de configuration, les stratégies IPSec créées doivent ensuite être attribuées. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecpolassign.htm">Attribution d'une stratégie IPSec</a>.</p>
+
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+    Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.
+    </li>
+	<li>
+L'intégration de stratégies IPSec à Active Directory qui est décrite ici ne s'applique pas aux ordinateurs Windows&nbsp;XP Édition familiale. 
+</li>
+
+<li>Vous ne pouvez pas administrer une stratégie IPSec basée sur Active Directory à partir d'un ordinateur Windows&nbsp;XP Édition familiale.</li>
+</ul>
+
+</body>
+</html>
+
+ 

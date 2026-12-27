@@ -1,0 +1,245 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Shutdown</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Shutdown</h1>
+
+
+
+<p>Cette commande permet d'arrêter ou de redémarrer un ordinateur local ou distant. Utilisée sans paramètres, la commande <b>shutdown</b> permet de déconnecter l'utilisateur courant. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>shutdown</b> [{<b>-l</b>|<b>-s</b>|<b>-r</b>|<b>-a</b>}] [<b>-f</b>] [<b>-m</b> [<b>\\</b><i>NomOrdinateur</i>]] [<b>-t</b> <i>xx</i>] [<b>-c</b> <b>&quot;</b><i>message</i><b>&quot;</b>] [<b>-d</b>[<b>u</b>][<b>p</b>]<b>:</b><i>xx</i><b>:</b><i>yy</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-l</b></dt>
+
+	<dd>Déconnecte l'utilisateur courant. Il s'agit du paramètre par défaut. -m <i>NomOrdinateur</i> a la priorité.</dd>
+
+
+
+	<dt><b>-s </b></dt>
+
+	<dd>Arrête l'ordinateur local.</dd>
+
+	
+
+	<dt><b>-r</b></dt>
+
+	<dd>Réinitialise l'ordinateur après son arrêt.</dd>
+
+
+
+	<dt><b>-a</b></dt>
+
+	<dd>Annule l'arrêt. Ignore les autres paramètres, à l'exception de <b>-l</b> et de <i>NomOrdinateur</i>. Vous pouvez utiliser uniquement <b>-a</b> durant le délai de temporisation.</dd>
+
+
+
+	<dt><b>-f</b></dt>
+
+	<dd>Force la fermeture des applications en cours.</dd>
+
+	
+
+	<dt><b>-m </b>[<b>\\</b><i>NomOrdinateur</i>]</dt>
+
+	<dd>Spécifie l'ordinateur que vous souhaitez arrêter.</dd>
+
+	
+
+		
+
+	<dt><b>-t</b> <i>xx</i></dt>
+
+	<dd>Fixe à <i>xx</i> secondes le délai avant l'arrêt du système.  La valeur par défaut est 20 secondes.</dd>
+
+	
+
+	<dt><b>-c</b> <b>&quot;</b><i>message</i><b>&quot;</b></dt>
+
+	<dd>Indique le message qui sera affiché dans la zone Message de la fenêtre Arrêt du système. Vous disposez de 127&nbsp;caractères au plus. Le message doit être encadré de guillemets.</dd>
+
+
+
+	<dt><b>-d</b> [<b>u</b>][<b>p</b>]<b>:</b><i>xx</i><b>:</b><i>yy</i></dt>
+
+	<dd>Indique le code correspondant au motif de l'arrêt. Le tableau suivant indique les différentes valeurs.
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td> <b>u</b></td>
+
+<td>Indique un code utilisateur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>p</b></td>
+
+<td>Indique un code d'arrêt planifié.</td>
+
+</tr>
+
+<tr>
+
+<td><i>xx</i></td>
+
+<td>Précise le code de motif principal (0-255).</td>
+
+</tr>
+
+<tr>
+
+<td><i>yy</i></td>
+
+<td>Précise le code de motif secondaire (0-65536).</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Si vous indiquez un code de motif principal et un code de motif secondaire, vous devez commencer par définir ces codes sur chaque ordinateur pour lequel vous envisagez d'utiliser ce motif.  Si les codes de motif ne sont pas définis sur l'ordinateur cible, l'Observateur d'événements ne peut pas enregistrer le texte du code de motif approprié. 
+
+    </li>
+
+    
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour arrêter \\MonServeur en 60&nbsp;secondes, forcez l'arrêt des applications en cours, redémarrez l'ordinateur après l'arrêt, indiquez un code utilisateur, précisez que l'arrêt est planifié, enregistrez le code de motif principal&nbsp;125, enregistrez le code de motif secondaire&nbsp;1, puis tapez&nbsp;:</p>
+
+
+
+<p><b>shutdown -r -f -m \\MonServeur -t 60 -d up:125:1 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../rrc/rrctopnode.htm">Moniteur d&#x27;événement de mise hors tension</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Délai d'attente maximal pour les scripts de stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Délai d'attente maximal pour les scripts de stratégie de groupe</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Scripts\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine combien de temps le système attend l'exécution du script appliqué par la stratégie de groupe.</p><p>Ce paramètre limite la durée totale permise pour tous les scripts de connexion, démarrage, et fermeture appliqués par la stratégie de groupe pour terminer l'exécution. Si les scripts n'ont pas fini de s'exécuter à la fin de la durée spécifiée, le système arrête le traitement du script et enregistre un événement d'erreur.</p><p>Par défaut, le système laisse le jeu de scripts combinés fonctionner pendant 600 secondes (10 minutes), mais vous pouvez utiliser ce paramètre pour régler cet intervalle.</p><p>Pour utiliser ce paramètre, dans la deuxième boîte de dialogue, entrez un nombre compris entre 1 et 32000, nombre de secondes pendant lequel vous voulez que le système attende la fin du jeu de scripts. Pour que le système attende la fin du script quel que soit le temps que cela prend, entrez 0.</p><p>Cet intervalle est particulièrement important quand d'autres tâches système doivent attendre la fin des scripts. Par défaut, chaque script de démarrage doit se terminer avant que le prochain ne s'exécute. Vous pouvez également utiliser le paramètre Exécuter les scripts d'ouverture de session simultanément pour obliger le système à attendre la fin des scripts de connexion avant de charger le Bureau.</p><p>Un intervalle trop long peut retarder le système et incommoder les utilisateurs. Cependant, si l'intervalle est trop court, des tâches requises peuvent ne pas être effectuées, et le système peut sembler être prêt de façon prématurée.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Stockage de messages</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758327221"></a>Stockage de messages</h1>
+
+<p>Les limites de taille de stockage des messages, ou quotas, indiquent la taille cumulée maximum de tous les messages contenus dans une file d'attente spécifique ou sur un ordinateur. De même, les limites de taille de stockage des journaux, ou quotas, indiquent la taille cumulée maximum de tous les messages de journaux contenus dans une file d'attente spécifique ou sur un ordinateur.</p>
+
+<p>En comprenant la façon dont les messages sont stockés localement, vous pouvez déterminer l'espace disque utilisé pour stocker les messages et vous pouvez inspecter les propriétés des files d'attente locales.</p>
+
+<p>Les sections suivantes décrivent ces concepts.</p>
+
+<h2><a name="wr_queueandcomputerquotas">Quotas pour les messages</a></h2>
+
+<p>Les quotas pour les messages peuvent être décomposés en quotas de l'ordinateur et quotas de la file d'attente. Ces quotas indiquent la taille cumulée de tous les messages (y compris les messages journal) contenus dans une file d'attente spécifique ou sur un ordinateur. Les quotas de la file d'attente et le quota de l'ordinateur peuvent être définis indépendamment. Lorsque le quota d'une file d'attente est atteint, les messages ne peuvent plus être envoyés à la file d'attente tant qu'un ou plusieurs messages n'ont pas été récupérés (supprimés de la file d'attente par une application Message Queuing). Les quotas de la file d'attente peuvent être définis pour toutes les files d'attente. Les quotas de l'ordinateur ne s'appliquent pas aux <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke divers types de messages d&#x27;administration. Message Queuing utilise jusqu&#x27;à cinq files d&#x27;attente système, toutes privées. Les files d&#x27;attente système ne peuvent pas être supprimées.">files d'attente privées internes</a>.</p>
+
+<p>Le quota de l'ordinateur est tout d'abord appliqué quels que soient les quotas de file d'attente cumulés. Par exemple, si vous indiquez un quota de 10&nbsp;Mo pour chacune des six files d'attente d'un ordinateur et un quota de 50&nbsp;Mo pour l'ordinateur, Message Queuing applique le quota de l'ordinateur de 50&nbsp;Mo avant que le quota de chaque file d'attente soit atteint. Cependant, le quota de chaque file d'attente empêche le stockage par les files d'attente de plus de 10&nbsp;Mo de messages.
+</p>
+
+<p>Les quotas de la file d'attente et de l'ordinateur peuvent être définis uniquement sur des serveurs Message Queuing et des clients indépendants. Les quotas de la file d'attente et les quotas de l'ordinateur définis sur des serveurs Message Queuing qui prennent en charge des clients dépendants, s'appliquent à ce serveur et à tous ses clients dépendants. Par exemple, si le quota de l'ordinateur pour le serveur est égal à 50&nbsp;Mo et qu'un client dépendant crée 50&nbsp;Mo de messages, le serveur et les autres clients dépendants pris en charge par ce serveur ne peuvent pas envoyer des messages tant que la taille totale de stockage des messages ne redescend pas au-dessous de ce quota.</p>
+
+<p>Les serveurs Message Queuing et les clients indépendants peuvent uniquement stocker les messages à hauteur d'un nombre maximum limité sur chaque ordinateur, ce nombre variant en fonction de plusieurs facteurs. Pour les serveurs Message Queuing qui prennent en charge plusieurs clients dépendants, cette limite s'applique au serveur car les clients dépendants ne stockent pas les messages localement. Par conséquent, un serveur Message Queuing prenant en charge plusieurs clients dépendants ne peut contenir plus que son nombre maximum de messages divisé par le nombre de clients dépendants.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>La capacité de stockage de messages théorique d'un ordinateur est limitée par la quantité de mémoire vive (RAM), la capacité de stockage globale du disque, le nombre de messages déjà stockés dans l'ordinateur et la version de Message Queuing exécutée sur l'ordinateur. En termes de nombre de messages stockés, la limite d'un ordinateur exécutant la version actuelle de Message Queuing et disposant de plus de 512&nbsp;Mo de RAM est d'environ 5&nbsp;millions. Par ailleurs, la quantité d'espace disque maximum allouée à un seul message est de 4&nbsp;Mo. Multiplier le nombre maximum de messages stockés par la taille de stockage maximale d'un message prouve que le nombre d'octets théorique maximum pouvant être stocké sur un seul ordinateur peut dépasser 1&nbsp;téra-octets.
+</li>
+</ul>
+
+<p>Pour plus d'informations sur la définition des quotas, consultez <a id="specLoc" href="sag_msmqconcepts4_6.htm#wr_Settingcomputerquotasformessages">Définition des quotas de l'ordinateur pour les messages</a> et <a id="specLoc" href="sag_msmqconcepts4_7.htm#wr_Settingqueuequotasformessages">Définition des quotas des files d'attente pour les messages</a>.</p>
+
+<h2><a name="wr_messagestoragedetails">Stockage de message local</a></h2>
+
+<p>Les fichiers utilisés pour stocker les messages sont situés dans les dossiers Msmq\Storage et Msmq\Storage\Lqs (par défaut, sous \Windows\System32).</p>
+
+<p>Les messages sont stockés dans les fichiers mappés en mémoire (fichiers .mq) sur le disque dur de l'ordinateur source, de l'ordinateur de destination ou du serveur Message Queuing intermédiaire avec les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, service d&#x27;un serveur Message Queuing qui offre des services de routage de messages. Avec une telle configuration, cette fonctionnalité peut être employée sur un serveur Message Queuing pour : &lt;ul&gt; &lt;li&gt;permettre la communication entre des ordinateurs qui utilisent des protocoles réseau différents ;&lt;/li&gt; &lt;li&gt;réduire le nombre de sessions en jouant le rôle de passerelle pour tous les messages entrants ou sortants des clients indépendants ;&lt;/li&gt; &lt;li&gt;router les messages entre les sites sur un lien de routage.&lt;/li&gt; &lt;/ul&gt;">services de routage</a> activées. L'espace disque est alloué pour les messages rapides et les messages récupérables en incréments de 4&nbsp;Mo, selon les besoins. Pour chaque message récupérable, le fichier du message mappé en mémoire est écrit sur le disque, ce qui permet d'assurer la récupération du message. Pour les messages rapides, les fichiers mappés en mémoire sont écrits sur le disque uniquement lorsque l'ordinateur ne dispose pas de suffisamment de ressources pour conserver les messages en mémoire.</p>
+
+<p>L'ordinateur qui envoie le message crée les fichiers mappés en mémoire. Les serveurs Message Queuing utilisés pour router les messages stockent également les messages dans les fichiers mappés en mémoire. Si la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, processus de stockage d&#x27;une copie d&#x27;un message sortant. La journalisation source est configurée sur base des messages et est définie par l&#x27;application émettrice. Lorsque la journalisation source est activée, une copie du message est placée dans la file d&#x27;attente du journal source de l&#x27;ordinateur source au moment où le message parvient à la file d&#x27;attente de destination (cible).">journalisation source</a> est utilisée, les fichiers mappés en mémoire sont situés sur l'ordinateur source. Si la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, processus de stockage d&#x27;une copie des messages entrants. La journalisation cible est configurée pour chaque file d&#x27;attente. Lorsque la journalisation cible est activée, une copie de chaque message entrant est placée dans la file d&#x27;attente du journal cible au moment où le message est récupéré (lu) dans la file d&#x27;attente de destination.">journalisation cible</a> est utilisée, les fichiers mappés en mémoire sont situés sur les ordinateurs de destination. Les serveurs Message Queuing stockent tous les fichiers de messages pour les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">clients dépendants</a> qu'ils prennent en charge.</p>
+
+<p>Pour aider à protéger votre système contre les intrusions, toute suppression, modification ou tout ajout de fichier sous le dossier Msmq\Storage génère une entrée d'audit dans le journal de sécurité.</p>
+
+<p>Les fichiers mappés en mémoire peuvent être stockés à l'aide de n'importe quel système pris en charge par <noloc>Windows&nbsp;XP</noloc>. Toutefois, dans la mesure où le système de fichiers NTFS pour <noloc>Windows&nbsp;XP</noloc> assure une récupération des fichiers plus fiable après une panne de courant ou une défaillance du système, il est fortement recommandé de l'utiliser pour les serveurs Message Queuing. De plus, il est préférable de sauvegarder les dossiers dans lesquels les fichiers de stockage de messages sont conservés pour la tolérance de panne. Si le disque dur qui contient les fichiers de messages tombe en panne et si les données ne peuvent pas être récupérées à l'aide d'un programme de sauvegarde ou l'utilitaire de sauvegarde/restauration des messages fourni avec Message Queuing, les messages seront perdus. Pour plus d'informations sur l'utilitaire de sauvegarde et de restauration des messages, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_messagebackupandrestoreutility">Sauvegarde et restauration de messages</a>.</p>
+
+<h3><a name="wr_msmqstorage">Fichiers contenus dans le dossier Msmq\Storage</a></h3>
+ 
+<p>Les fichiers avec l'extension .mq représentent les fichiers mappés en mémoire dans lesquels les messages sont stockés. L'extension de nom de fichier .mq est précédée par une lettre représentant le type de message stocké, par exemple&nbsp;:</p>
+<ul>
+<li><b>r</b> &mdash; Messages rapides (En règle générale, les messages rapides sont stockés dans la RAM et non sur le disque. Ce fichier est utilisé lorsqu'il n'y a plus de RAM disponible).</li>
+
+<li><b>p</b> &mdash; Messages récupérables</li>
+
+<li><b>j</b> &mdash; Messages Journal</li>
+
+<li><b>l</b> &mdash; Fichier d'enregistrement de messages pour l'interprétation des fichiers de messages récupérables et journaux</li>
+</ul>
+
+<p>Un fichier .mq ne représente pas une file d'attente spécifique. Les messages de plusieurs files d'attente peuvent être stockés dans un fichier .mq et les messages d'une seule file d'attente peuvent être stockés dans plusieurs fichiers .mq. Cependant, un seul message ne peut pas s'étendre sur plusieurs fichiers. C'est la raison de la limite de 4 Mo à la taille des messages individuels.</p>
+
+<p>Le fichier QMLog est un historique de tous les traitements transactionnels. Lorsque ce fichier journal est plein, les données les plus anciennes sont remplacées lorsque de nouvelles entrées sont créées. Pour permettre ce type d'écriture cyclique continue dans ce fichier QMLog, la séquence des messages et l'état de toutes les transactions actives sont périodiquement enregistrés dans les fichiers suivants, respectivement&nbsp;:</p>
+
+<ul>
+<li>MQInSeqs.lg1</li>
+<li>MQInSeqs.lg2</li>
+<li>MQTrans.lg1</li>
+<li>MQTrans.lg2</li>
+</ul>
+
+<p>Les fichiers MQInSeqs.* sont référencés comme fichiers d'enregistrement de messages et les fichiers MQTrans.* sont référencés comme fichiers d'enregistrement des transactions.</p>
+
+<p>Les fichiers *.lg1 et *.lg2 sont basés sur une redondance d'information, pour s'assurer qu'un fichier de chaque paire de fichiers est récupérable si l'autre est endommagé au cours d'une opération d'écriture.</p>
+
+<h3><a name="wr_msmqstoragelqs">Fichiers contenus dans le dossier Msmq\Storage\Lqs</a></h3>
+ 
+<p>Les fichiers situés dans le dossier Lqs (local queue storage) sont des fichiers texte qui décrivent les propriétés des files d'attente locales.</p>
+
+<p>Les noms de fichier au format <i>nnnnnnnn.hhhhhhhh</i> représentent des files d'attente privées. La portion <i>nnnnnnnn</i> correspond au numéro de la file d'attente (qui est compris dans le nom de format direct de la file d'attente). L'extension <i>hhhhhhhh</i> est un hachage du chemin d'accès de la file d'attente qui sert aux consultations rapides.</p>
+
+<p>Les noms de fichier au format <i>aaaaaaaabbbbccccddddeeeeeeeeeeee.hhhhhhhh</i> représentent les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui est publiée dans Active Directory et répliquée à travers une entreprise Windows. Les files d&#x27;attente publiques peuvent ainsi se trouver sur n&#x27;importe quel ordinateur exécutant Message Queuing au sein de l&#x27;entreprise.">files d'attente publiques</a> locales. La portion de 32&nbsp;caractères à gauche du nom de fichier correspond à l'identificateur global unique (GUID) de la file d'attente. L'extension <i>hhhhhhhh</i> est un hachage du chemin d'accès de la file d'attente.</p>
+
+<p class="warning">Événement d'avertissement</p>
+<ul>
+<li>Si vous supprimez les fichiers du dossier Lqs, vous détruisez les files d'attente privées internes dans lesquelles les messages nécessaires aux opérations Message Queuing internes sont stockés et sans lesquels le service Message Queuing ne peut démarrer. Vous pouvez vous renseigner sur les événements Message Queuing dans l'Observateur d'événements. Les symptômes les plus communs liés à la perte de ces files d'attente sont les événements dont les identificateurs sont compris entre 2020 et 2052. 
+</li>
+</ul>
+
+</body>
+</html>
+

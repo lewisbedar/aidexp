@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Query user (Interroger l'utilisateur)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Query user (Interroger l'utilisateur)</h1>
+
+
+
+<p>Affiche des informations sur des sessions utilisateur ouvertes sur un serveur Terminal Server.</p> 
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>query user</b> <wbr>[{<i>NomUtilisateur</i>|<i>NomSession</i>|<i>IDSession</i>}] <wbr>[<b>/server:</b><i>NomServeur</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Indique le nom d'ouverture de session de l'utilisateur à interroger.</dd>
+
+
+
+<dt><i>NomSession</i></dt>
+
+<dd>Indique le nom de la session à interroger.</dd>
+
+
+
+<dt><i>IDSession</i></dt>
+
+<dd>Indique l'identificateur de la session à interroger.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Indique le serveur Terminal Server à interroger. À défaut, c'est le serveur Terminal Server en cours qui est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+	Vous pouvez utiliser cette commande pour savoir si un utilisateur en particulier est connecté à un serveur Terminal Server déterminé. La commande <b>query user</b> renvoie les informations suivantes&nbsp;:
+
+<ul>
+
+<li>Nom de l'utilisateur</li>
+
+<li>Nom de la session ouverte sur le serveur Terminal Server</li>
+
+<li>ID de la session</li>
+
+<li>État de la session (active ou déconnectée)</li>
+
+<li>Durée d'inactivité (nombre de minutes écoulées depuis qu'une touche a été frappée ou qu'un mouvement de souris a été enregistré pour la dernière fois au cours de la session)</li>
+
+<li>Date et heure à laquelle l'utilisateur a ouvert la session</li>
+
+	</ul>
+
+	</li>
+
+	<li>
+
+    Pour utiliser la commande <b>query user</b>, vous devez posséder l'autorisation Contrôle total ou être autorisé à accéder à Query Information.
+
+    </li>
+
+    <li>
+
+    Si vous utilisez la commande  <b>query user</b> sans indiquer de nom d'utilisateur, de nom de session ou d'ID de session, vous obtenez la liste de tous les utilisateurs ayant ouvert une session sur le serveur. Vous pouvez également utiliser <b>query session</b> pour afficher la liste de toutes les sessions ouvertes sur un serveur.
+
+    </li>
+
+	<li>
+
+    Lorsque la commande <b>query user</b> renvoie des informations, le symbole supérieur à (&gt;) s'affiche devant la session en cours.
+
+    </li>
+
+	<li>
+
+    Le paramètre <b>/server</b> est obligatoire uniquement si vous exécutez la commande <b>query user</b> à partir d'un serveur distant.
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher des informations sur tous les utilisateurs ayant ouvert une session sur le système, tapez&nbsp;:</p>
+
+<p><b>query user</b></p>
+
+<p>Pour afficher des informations sur l'utilisateur UTILISATEUR1 connecté au serveur SERVEUR1, tapez&nbsp;:</p>
+
+<p><b>query user UTILISATEUR1 /server:SERVEUR1</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmd_querysession.htm">Query session (Interroger la session)</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

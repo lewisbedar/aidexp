@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Disques et volumes de base</title>
+
+
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Disques et volumes de base</h1>
+
+
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> est un disque physique qui contient des <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez créer sur les disques de base. Une partition principale est une partie de l&#x27;espace disque physique qui fonctionne comme un disque physiquement indépendant. Sur les disques MBR (Master Boot Record) de base, vous pouvez créer jusqu&#x27;à quatre partitions principales ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Sur les disques GPT de base, vous pouvez créer jusqu&#x27;à 128 partitions principales. Les partitions principales sont également appelées volumes.">partitions principales</a>, des <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez uniquement créer sur les disques d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) de base. Utilisez une partition étendue si vous souhaitez disposer de plus de quatre volumes sur votre disque MBR de base. Contrairement aux partitions principales, vous ne formatez pas une partition étendue avec un système de fichiers en lui attribuant ensuite une lettre de lecteur. Il faut à la place créer un ou plusieurs lecteurs logiques au sein de la partition étendue. Après avoir créé un lecteur logique, vous le formatez et lui assignez une lettre de lecteur. Les disques MBR de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques.">partitions étendues</a> ou des <a class="glossaire" role="button" tabindex="0" title="Volume que vous créez au sein d&#x27;une partition étendue sur un disque MBR (Master Boot Record) de base. Les lecteurs logiques sont identiques aux partitions principales, à ceci près que vous êtes limité à quatre partitions principales par disque, tandis que vous vous créer autant de lecteurs logiques que vous voulez par disque. Un lecteur logique peut être formaté et une lettre de lecteur peut lui être assignée.">lecteurs logiques</a>. En utilisant des disques de base, vous êtes limités à la création de quatre partitions principales par disque, ou de trois partitions principales et d'une partition étendue pouvant contenir un nombre illimité de lecteurs logiques. Les partitions et les lecteurs logiques sur les disques de base sont appelés <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">volumes de base</a>.</p>
+
+
+
+<p>Les volumes de base comprennent les partitions et les lecteurs logiques au sein de partitions étendues sur un disque de base. Vous pouvez créer des volumes de base uniquement sur des disques de base.</p>
+
+
+
+<p>Le nombre de partitions que vous pouvez créer sur un disque de base dépend du style de partition du disque&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Sur des disques <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>, vous pouvez créer jusqu'à quatre partitions principales, ou créer jusqu'à trois partitions principales et une partition étendue. À l'intérieur de la partition étendue, vous pouvez créer un nombre illimité de lecteurs logiques.</li>
+
+<li>Sur des disques <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT( GUID partition table)</a>, vous pouvez créer jusqu'à 128 partitions principales. Étant donné que les disques GPT ne vous limitent pas à quatre partitions, vous n'avez pas besoin de créer des partitions étendues ou des lecteurs logiques.</li>
+
+</ul>
+
+
+
+<p>Vous pouvez ajouter plus d'espace aux partitions principales existantes et aux lecteurs logiques en les étendant dans un espace non alloué contigu et adjacent sur le même disque. Pour étendre un volume de base, il doit être au format de système de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. Vous pouvez étendre un lecteur logique au sein d'un espace libre contigu dans la partition étendue qui le contient. Si vous étendez un lecteur logique au-delà de l'espace libre disponible dans la partition étendue, la partition étendue croît de manière à contenir le lecteur logique tant que la partition étendue est suivie d'un espace non alloué contigu. Pour plus d'informations sur la procédure d'extension d'un volume de base, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour étendre un volume de base</a>.</p>
+
+
+
+<p>Utilisez toujours des volumes de base, au lieu de volumes dynamiques, sur les ordinateurs exécutant <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, <noloc>Windows&nbsp;NT 4.0</noloc> ou <noloc><span class="reuse" id="personal">XOX</span></noloc> qui sont configurés en double amorçage avec <noloc><span class="reuse" id="pro">XOX</span></noloc>. Ces systèmes d'exploitation ne peuvent accéder aux données stockées sur des volumes dynamiques.</p>
+
+
+
+<p><noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> ne prennent plus en charge les volumes de base multi-disques créés à l'aide de <noloc>Windows&nbsp;NT 4.0</noloc> ou de versions antérieures, tels que les jeux de volumes, les jeux de disques en miroir, les agrégats ou les agrégats avec parité. Ces volumes de base multi-disques doivent être sauvegardés et supprimés avant l'installation de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> ou le déplacement des disques sur un ordinateur exécutant ces systèmes d'exploitation. Dans <noloc>Windows&nbsp;2000</noloc>, vous pouvez restaurer les données sur un disque de base, convertir le disque de base en disque dynamique, puis utiliser le stockage dynamique pour créer de nouveaux volumes fractionnés, agrégés, en miroir ou RAID-5.</p>
+
+
+
+<p>Pour plus d'informations sur l'utilisation des volumes de base multi-disques <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation du stockage multi-disques de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc></a>.</p>
+
+
+
+<p>Pour plus d'informations sur les volumes dynamiques, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Disques et volumes dynamiques</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+					  
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Rediriger Mes documents vers le répertoire de base</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="procLabel">Pour rediriger Mes documents vers le répertoire de base</p>
+<ol>
+<li>
+   Ouvrez un objet Stratégie de groupe lié au site, au domaine ou à l'unité d'organisation contenant les utilisateurs dont vous souhaitez rediriger les dossiers Mes documents.
+    </li>
+
+<li>Dans l'arborescence de la console, double-cliquez sur <b>Redirection de dossiers</b> pour afficher Mes documents.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Stratégie <i>nom de la stratégie</i></li>
+
+			<li class="branch">Configuration utilisateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Redirection de dossiers</li>
+	
+			<li class="branch">Mes documents</li>
+		</ul>
+	</div>
+    </li>
+    <li>
+    Cliquez avec le bouton droit sur <b>Mes documents</b>, puis cliquez sur <b>Propriétés</b>.
+    </li>
+		<li>
+	Dans la zone <b>Paramètre</b>, sous l'onglet <b>Cible</b>, cliquez sur <br><b>De base - Rediriger les dossiers de tout le monde vers le même emplacement</b>.
+</li>
+
+	<li>
+Sous <b>Emplacement du dossier cible</b>, cliquez sur <b>Rediriger vers le répertoire d'accueil de l'utilisateur</b>, puis sur <b>OK</b>.
+</li>
+
+
+
+</ol>
+<p class="note">Remarques</p>
+
+<ul>
+    <li>
+Cette option s'adresse uniquement aux organisations qui ont déjà déployé des répertoires de base et souhaitent conserver la compatibilité avec l'environnement de répertoire de base existant.
+</li>
+    <li>
+Si vous redirigez Mes documents vers le répertoire de base, les administrateurs du domaine bénéficient du contrôle total sur le dossier Mes documents de l'utilisateur, et ce même si vous activez la case à cocher <b>Accorder à l'utilisateur des droits exclusifs sur Mes documents</b> sous l'onglet <b>Paramètres</b> de la boîte de dialogue <b>Propriétés de Mes documents</b>.
+</li>
+    <li>
+Toute redirection vers le répertoire de base requiert un client Windows&nbsp;XP Professionnel. Elle ne fonctionne pas pour les clients Windows&nbsp;2000, Windows&nbsp;NT ou Windows&nbsp;XP Édition Familiale.
+</li>
+
+<li>Lors de la redirection du répertoire de base, aucune vérification de la sécurité n'intervient, aucune modification n'est apportée aux autorisations. La Redirection de dossiers suppose que l'administrateur a correctement défini la sécurité du répertoire. Cette sécurité relâchée explique pourquoi la redirection vers le répertoire de base n'est conseillée que pour des besoins de compatibilité antérieure.</li>
+<li>En outre, lors de la redirection du répertoire de base, aucune vérification de la propriété n'est effectuée. Normalement, la redirection d'un dossier échoue si l'utilisateur n'est pas le propriétaire du dossier vers lequel il est redirigé. La redirection vers le répertoire de base est réservée à un usage dans un environnement hérité ; c'est pourquoi le système ignore naturellement cette vérification.</li>
+<li>Les propriétés du répertoire de base des utilisateurs doivent être correctement définies sur l'objet utilisateur situé dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. L'ordinateur client utilise l'objet utilisateur d'Active Directory pour rechercher le chemin d'accès au répertoire de base de l'utilisateur lors de l'ouverture d'une session. Les utilisateurs affectés par la stratégie Redirection de dossiers doivent s'assurer que le chemin est correctement défini, sinon la redirection risque d'échouer.
+</li>
+    <li>
+Ne redirigez pas le dossier Mes documents vers un emplacement de répertoire de base susceptible d'être crypté par le <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">Système de fichiers EFS (Encrypting File System)</a>, car seuls vous ou un administrateur du domaine pourrez le décrypter. L'utilisateur dont le dossier Mes documents est redirigé vers un tel emplacement ne sera pas en mesure de le décrypter.
+</li>
+
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="gpx_same.htm">Rediriger des dossiers spéciaux vers le même emplacement pour tous les utilisateurs</a></li><li><a href="gpx_different.htm">Rediriger des dossiers spéciaux vers des emplacements différents selon l&#x27;appartenance au groupe de sécurité</a></li><li><a href="folder.htm">Redirection de dossiers</a></li></ul></p>
+</body>
+</html>
+

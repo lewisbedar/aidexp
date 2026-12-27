@@ -1,0 +1,282 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation des paramètres de commande</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Utilisation des paramètres de commande</h1>
+
+
+
+<p>
+
+Vous pouvez utiliser les paramètres de commande où vous le souhaitez au sein d'un fichier de commandes pour extraire des informations sur vos paramètres d'environnement.</p>
+
+<p>
+
+Cmd.exe fournit les variables d'extension des paramètres de commande %0 à&nbsp;%9. Lorsque vous utilisez des paramètres de commande dans un fichier de commandes, %0 est remplacé par un nom de fichier de commandes, et %1 à %9 sont remplacées par les arguments correspondants que vous tapez au niveau de la ligne de commande.  Pour accéder aux arguments au-delà de&nbsp;%9, vous devez utiliser la commande <b>shift</b>. Pour plus d'informations sur la commande <b>shift</b>, consultez <a id="specLoc" href="shift.htm">Shift</a>. Le paramètre de commande <i>%*</i> est une référence générique à tous les arguments qui sont transmis au fichier de commandes (sauf&nbsp;%0).</p>
+
+<p>
+
+Par exemple, pour copier le contenu de Dossier1 dans Dossier2, où %1 est remplacé par la valeur Dossier1 et %2 est remplacé par la valeur Dossier2, tapez la commande suivante dans un fichier de commandes appelé MonFichierCommandes.bat&nbsp;:</p>
+
+<p>
+
+<b>xcopy %1\*.* %2</b></p>
+
+<p>
+
+Pour exécuter le fichier, tapez&nbsp;:</p>
+
+<p>
+
+<b>MonFichierCommandes.bat C:\dossier1 D:\dossier2</b></p>
+
+<p>
+
+Cela équivaut à taper la commande suivante dans le fichier de commandes&nbsp;:</p>
+
+<p>
+
+<b>xcopy C:\dossier1 \*.* D:\dossier2</b>
+
+</p>
+
+<p>Vous pouvez également utiliser des modificateurs avec les paramètres de commande.  Les modificateurs utilisent les informations de répertoire et de lecteur en cours pour étendre le paramètre de commande en nom de répertoire ou de fichier partiel ou complet.  Pour utiliser un modificateur, tapez le caractère pourcentage&nbsp;(%) suivi d'un caractère tilde&nbsp;(~), puis tapez le modificateur approprié (<nobr>c'est-à-dire</nobr> <i>modificateur</i> <b>%~</b>).</p>
+
+<p>
+
+Le tableau suivant répertorie les modificateurs que vous pouvez utiliser dans l'extension.</p>
+
+<table>
+
+<tr>
+
+<th>Modificateur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr> <b>%~1</b></nobr></td>
+
+<td>Étend %1 et supprime tous les guillemets (&quot;&quot;).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~f1</b></nobr></td>
+
+<td>Étend %1 en nom de chemin d'accès complet.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~d1</b></nobr></td>
+
+<td>Étend %1 en lettre de lecteur.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~p1</b></nobr></td>
+
+<td>Étend %1 en chemin d'accès.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~n1</b></nobr></td>
+
+<td>Étend %1 en nom de fichier.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~x1</b></nobr></td>
+
+<td>Étend %1 en extension de fichier.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~s1</b></nobr></td>
+
+<td>Chemin étendu contenant des noms courts uniquement.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~a1</b></nobr></td>
+
+<td>Étend %1 en attributs de fichier.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~t1</b></nobr></td>
+
+<td>Étend %1 en date et heure de fichier.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~z1</b></nobr></td>
+
+<td>Étend %1 en taille de fichier.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~$PATH:1</b></nobr></td>
+
+<td>Parcourt les répertoires figurant dans la variable d'environnement PATH et étend&nbsp;%1 en nom de fichier complet du premier nom trouvé. Si le nom de la variable d'environnement n'est pas défini ou si le fichier ne peut pas être trouvé, ce modificateur est étendu à la chaîne vide.</td>
+
+</tr>
+
+</table>
+
+<p>
+
+Le tableau suivant répertorie les combinaisons de modificateurs et d'identificateurs que vous pouvez utiliser pour obtenir des résultats composés.</p>
+
+<table>
+
+<tr>
+
+<th>Modificateur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~dp1</b></nobr></td>
+
+<td>Étend %1 en lettre et chemin de lecteur.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b> %~nx1</b></nobr></td>
+
+<td>Étend %1 en nom et extension de fichier.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>%~dp$PATH:1</b></nobr></td>
+
+<td>Parcourt les répertoires figurant dans la variable d'environnement PATH à la recherche de&nbsp;%1 et l'étend en chemin et lettre de lecteur du premier trouvé.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr> <b>%~ftza1</b></nobr></td>
+
+<td>Étend %1 en ligne de sortie de type <b>dir</b>.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+     Dans les exemples précédents, vous pouvez remplacer <b>%1</b> et <b>PATH</b> par d'autres valeurs de paramètres de commande.
+
+    </li>
+
+</ul>
+
+
+
+<p>Le modificateur&nbsp;%* est un modificateur unique qui représente tous les arguments transmis dans un fichier de commandes. Vous ne pouvez pas utiliser ce modificateur avec le modificateur  %~.  La syntaxe&nbsp;de %~ doit se terminer par une valeur d'argument valide.</p>
+
+<p>
+
+Vous ne pouvez pas manipuler les paramètres de commande de la même manière que les variables d'environnement.  Vous ne pouvez pas rechercher et remplacer des valeurs ni examiner des sous-chaînes. Vous pouvez toutefois affecter le paramètre à une variable d'environnement puis manipuler la variable d'environnement.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

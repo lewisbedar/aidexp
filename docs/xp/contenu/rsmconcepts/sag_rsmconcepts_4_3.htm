@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Gestion des demandes d'opérateurs et du travail en attente</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wr_respondingtooperatorrequests">Gestion des demandes d'opérateurs et du travail en attente</a></h1>
+
+
+
+<p>La file d'attente de travail répertorie toutes les demandes aux <a class="glossaire" role="button" tabindex="0" title="Système de stockage des données, habituellement gérées par le Stockage amovible. Une bibliothèque est constituée d&#x27;un support amovible (notamment des bandes ou des disques) et d&#x27;un périphérique matériel capable de lire et d&#x27;écrire sur ce support. Il existe deux types principaux de bibliothèques : les lecteurs de bibliothèque sur bande automatisés (périphériques automatisés à plusieurs lecteurs acceptant plusieurs supports) et des bibliothèques de lecteurs autonomes (périphériques non automatisés à un seul lecteur). Les lecteurs de bibliothèques sur bande automatisés sont également appelés jukebox ou changeurs.">bibliothèques</a>, ou éléments de travail, initiées par une application ou par le stockage amovible. Par exemple, une demande de montage d'une bande dans une bibliothèque crée un élément de travail de montage répertorié dans la file d'attente de travail.</p>
+
+
+
+<p>Le tableau suivant décrit les états d'un élément de travail&nbsp;:</p>
+
+
+
+<table>
+
+<tr>
+
+<th>État du travail</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Terminé</td>
+
+<td>L'élément de travail a été terminé avec succès.</td>
+
+</tr>
+
+<tr>
+
+<td>Échec</td>
+
+<td>Le stockage amovible n'a pas pu terminer l'élément de travail.</td>
+
+</tr>
+
+<tr>
+
+<td>En cours</td>
+
+<td>Le stockage amovible est en train d'exécuter l'élément de travail.</td>
+
+</tr>
+
+<tr>
+
+<td>Mis en attente</td>
+
+<td>L'élément de travail est prêt à être traité, mais le Stockage amovible ne l'a pas encore fait.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Attente</td>
+
+<td>Une ou plusieurs ressources nécessaires au traitement de la demande sont actuellement occupées.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Une demande d'opérateur est un message qui vous demande d'effectuer une tâche spécifique. Les demandes d'opérateurs peuvent être émises par le stockage amovible ou par un programme reconnaissant le stockage amovible, par exemple l'utilitaire de sauvegarde de Windows&nbsp;2000. Le stockage amovible peut générer une demande d'opérateur lorsque l'un des événements suivants se produit&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Une application lance une demande de montage d'une bande ou d'un disque hors connexion. </li>
+
+<li>Aucun <a class="glossaire" role="button" tabindex="0" title="Tout objet fixe ou amovible qui stocke des données de l&#x27;ordinateur. Il s&#x27;agit, par exemple, des disques durs, des disquettes, des bandes et des disques compacts.">média</a> disponible n'est en ligne. Cela signifie qu'un programme requiert des médias, mais aucun de ceux-ci n'existe dans le pool de médias application approprié ou dans un pool de médias libres.</li>
+
+<li>Une bibliothèque est en panne et doit être réparée.</li>
+
+<li>Un lecteur doit être nettoyé et aucune cartouche de nettoyage n'est disponible dans la bibliothèque.</li>
+
+</ul>
+
+
+
+<p>Vous pouvez répondre à des demandes d'opérateurs en les exécutant ou en les refusant. Lorsque vous refusez une demande d'opérateur, le stockage amovible en avertit l'application qui a généré cette demande. Par défaut, le stockage amovible stocke une demande d'opérateur dans la file d'attente de travail pendant une heure dès que vous avez répondu à cette demande. Pour plus d'informations sur les réponses à une demande d'opérateur, consultez <a id="specLoc" href="rsm_operator_request.htm">Pour répondre à une demande d'opérateur</a>.
+
+</p>
+
+
+
+<p>Le tableau suivant décrit les états d'une demande d'opérateur&nbsp;:</p>
+
+
+
+<table>
+
+<tr>
+
+<th>État des demandes d'opérateurs</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Terminé</td>
+
+<td>Vous avez indiqué, ou le stockage amovible a détecté que la demande d'opérateur a été terminée.</td>
+
+</tr>
+
+<tr>
+
+<td>Refusé</td>
+
+<td>Vous avez indiqué que la demande d'opérateur ne sera pas réalisée.</td>
+
+</tr>
+
+<tr>
+
+<td>Soumis</td>
+
+<td>Le stockage amovible ou une application a soumis une demande d'opération.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Vous pouvez modifier l'affichage des demandes d'opérateurs sur votre ordinateur, supprimer des demandes d'opérateurs, annuler une opération en cours répertoriée dans la file d'attente de travail, et modifier l'ordre des demandes de montage dans la file d'attente de travail. Pour plus d'informations sur la réalisation d'une tâche spécifique, cliquez sur&nbsp;:</p>
+
+
+
+<ul>
+
+<li><a id="specLoc" href="rsm_display_operator_requests.htm">Pour changer l'affichage des demandes d'opérateurs</a>
+
+</li>
+
+<li><a id="specLoc" href="rsm_clean_work_queue.htm">Pour supprimer des demandes d'opérateurs</a>
+
+</li>
+
+<li><a id="specLoc" href="rsm_cancel_work_request.htm">Pour annuler des opérations en cours dans la file d'attente de travail</a>
+
+</li>
+
+<li><a id="specLoc" href="rsm_change_mount_order.htm">Pour changer l'ordre de montage dans la file d'attente de travail</a>
+
+</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+

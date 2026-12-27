@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Jeu de stratégie résultant et questions liées à la sécurité</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Jeu de stratégie résultant et questions liées à la sécurité</h1>
+
+<p>Il existe trois domaines dans lesquels le jeu de stratégie résultant (RSoP, <i>Resultant Set of Policy</i>) facilite le traitement des questions liées à la sécurité&nbsp;: </p>
+<ul>
+	<li>Modèles de sécurité</li>
+  	<li>Filtrage des <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">stratégies de groupe</a></li>
+  	<li>Paramètres de sécurité particuliers</li></ul>
+<h2>Modèles de sécurité</h2>
+<p>L'outil Modèles de sécurité permet de créer et d'affecter des modèles de sécurité pour un ou plusieurs ordinateurs. Un modèle de sécurité est une représentation sous forme de fichier d'une configuration de sécurité. Il peut être appliqué à un ordinateur local ou importé dans un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe (GPO)</a> dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Lorsque vous importez un modèle de sécurité dans un objet Stratégie de groupe, la stratégie de groupe traite le modèle de sécurité et apporte les modifications correspondantes aux membres de cet objet Stratégie de groupe, qui peuvent être des utilisateurs ou des ordinateurs.</p>
+
+<p>Le jeu de stratégie résultant vérifie ces modifications. En interrogeant le système et en affichant la stratégie résultante, le jeu de stratégie résultant indique la présence d'un paramètre de stratégie mal appliqué ou écrasé et la priorité de la stratégie, et vous permet de résoudre une violation de sécurité.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="../spconcepts/adm.htm">Modèles d'administration</a>.</p>
+
+<h2>Filtrage des stratégies de groupe</h2>
+
+<p>Les administrateurs peuvent utiliser les groupes de sécurité pour déterminer précisément les ordinateurs et utilisateurs liés à un objet Stratégie de groupe particulier. Ils peuvent filtrer tout objet Stratégie de groupe sur des ordinateurs membres de groupes de sécurité spécifiés. Étant donné que le jeu de stratégie résultant prend en considération les groupes de sécurité, son rapport les reflète.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="../spconcepts/gpe_default.htm">Utilisation des groupes de sécurité pour filtrer la stratégie de groupe</a>.</p>
+
+<h2>Paramètres de sécurité particuliers</h2>
+
+<p>Les administrateurs peuvent définir une stratégie de sécurité dans Active Directory contenant des paramètres de sécurité spécifiques pour tout ou partie des domaines de sécurité. Ils peuvent également établir une stratégie de sécurité sur un ordinateur local. En cas de conflits, les paramètres de sécurité définis dans Active Directory sont systématiquement prioritaires sur les paramètres de sécurité définis localement. Vous pouvez utiliser le jeu de stratégie résultant pour afficher la stratégie résultante associée à un utilisateur ou ordinateur quelconque.</p>
+
+<h2>Jeu de stratégie résultant et Pare-feu Windows</h2>
+<p>Dans Microsoft Windows&nbsp;XP Service Pack&nbsp;2, la fonctionnalité de Pare-feu Windows est activée par défaut. Les demandes entrantes sur les ports non ouverts sont bloquées par le pare-feu Windows. Ce blocage a une incidence sur l'utilisation du jeu de stratégie résultant sur le réseau. Les demandes qui proviennent de l'ordinateur local ne sont pas affectées. Pour obtenir des informations relatives à l'ouverture de ports via le pare-feu, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkID=24842" title="http://www.microsoft.com/" target="_blank" rel="noopener">Changes to Functionality in Microsoft Windows&nbsp;XP Service Pack&nbsp;2</a><span class="printOnly"> (http://www.microsoft.com/)</span>.
+</p>
+<p>Pour plus d'informations, consultez&nbsp;: </p>
+<ul>
+<li><a id="specLoc" href="../spolsconcepts/615.htm">Descriptions des paramètres de sécurité</a> </li>
+<li><a id="specLoc" href="rspoverview.htm">Présentation du jeu de stratégie résultant</a></li>
+</ul>
+
+</body>
+</html>

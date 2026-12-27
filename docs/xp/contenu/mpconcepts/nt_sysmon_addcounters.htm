@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ajouter des compteurs au Moniteur système</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="PROCLABEL"><a name="nt_sysmon_addcounters">Pour ajouter des compteurs au Moniteur système</a></p>
+
+
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Cliquez avec le bouton droit sur le volet d'informations du Moniteur système et cliquez sur <b>Ajouter des compteurs</b>.
+
+<p>Ou, cliquez sur le bouton <img src="../ntart/s10ag_mpconcepts.gif" alt="Ajouter"> dans la barre d'outils.</p></li>
+
+<li>Pour analyser tout ordinateur sur lequel est exécutée la console d'analyse, cliquez sur <b>Utiliser les compteurs locaux de l'ordinateur</b>.
+
+<p> Ou, pour analyser un ordinateur spécifique, quel que soit l'endroit où est exécutée la console d'analyse, cliquez sur <b>Choisir les compteurs sur</b> et spécifiez un nom d'ordinateur (le nom de l'ordinateur local est sélectionné par défaut).</p></li>
+
+
+
+<li> Dans <b>Objet de performance</b>, cliquez sur un objet à analyser. L'objet Processeur est sélectionné par défaut.</li>
+
+
+
+<li> Pour surveiller tous les compteurs, cliquez sur <b>Tous les compteurs</b>.
+
+<p>Ou, pour analyser seulement les compteurs sélectionnés, cliquez sur <b>Sélectionner les compteurs dans la liste</b> et sélectionnez les compteurs à analyser. Le compteur %&nbsp;Temps processeur est sélectionné par défaut.</p></li>
+
+<li>Pour analyser toutes les instances des compteurs sélectionnés, cliquez sur <b>Toutes les instances</b>.  
+
+<p>Ou, pour analyser seulement les instances sélectionnées, cliquez sur <b>Choisir les instances</b> et sélectionnez les instances à analyser. L'instance&nbsp;_Total est sélectionnée par défaut. </p></li>
+
+<li>Cliquez sur <b>Ajouter</b>.</li>
+
+
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Les trois compteurs suivants sont affichés par défaut dans le Moniteur système : Mémoire\Pages/s, Disque physique(_Total)\Moy. Longueur de file d'attente du disque et Processeur (_Total)\%Temps processeur.</li>
+
+<li>Si vous sélectionnez un objet situé sur un ordinateur distant, le Moniteur système peut prendre quelques instants pour réactualiser la liste en fonction des objets présents sur cet ordinateur.  </li>
+
+ <li>
+
+Lors de la création d'une console d'analyse pour l'exportation, veillez à sélectionner <b>Utiliser les compteurs locaux de l'ordinateur</b>. Sinon, le Moniteur système obtiendra les données de l'ordinateur nommé dans la zone de texte, quel que soit l'endroit où est installé le fichier de la console.</li>
+
+<li>
+
+Pour obtenir la description d'un compteur particulier, cliquez sur le nom du compteur dans la zone <b>Ajouter des compteurs</b>, puis cliquez sur <b>Expliquer</b>.</li>
+
+<li>
+
+Pour analyser la somme des valeurs de toutes les instances d'un compteur particulier, sélectionnez l'instance&nbsp;_Total.</li>
+
+<li>
+
+À moins de configurer les données provenant d'un journal, vous ne pouvez sélectionner que les instances actives de la zone de liste. </li>
+
+
+
+<li>Par défaut, les compteurs sont affichés à la fois avec le nom de l'instance et avec un index d'instance. Pour désactiver cette fonctionnalité, cliquez avec le bouton droit sur le volet d'informations, cliquez sur <b>Propriétés</b>, puis sur l'onglet <b>Général</b> et désactivez la case à cocher <b>Autoriser les instances de compteurs dupliquées</b>.</li>
+
+
+
+<li>
+
+Certains types d'objets possèdent plusieurs instances. Par exemple, si un système dispose de plusieurs processeurs, le type d'objet Processeur aura plusieurs instances. Le type d'objet Disque physique possède deux instances si un système possède deux disques. Certains types d'objets, tels que Mémoire et Serveur, ne possèdent qu'une seule instance. Si un type d'objet possède plusieurs instances, vous pouvez ajouter des compteurs en vue d'effectuer le suivi des statistiques pour chacune des instances, ou dans la plupart des cas, pour toutes les instances à la fois.</li>
+
+
+
+<li>Lorsque vous sélectionnez deux index d'instance d'un même compteur, par exemple, si vous analysez plusieurs threads d'un processus, vous remarquerez que le numéro d'index d'instance attribuée à ces instances, telle qu'une thread, peut changer lors du démarrage et de l'arrêt de ces dernières. Vous ne pouvez pas partir du principe que le numéro d'index correspond à la même thread pendant toute la vie du processus.</li>
+
+<li>Par défaut, les instances de processus et de thread sont annexées d'un #<i>n</i> (où <i>n</i> est un nombre entier). Pour ajouter de préférence l'identification (ID) du processus, créez une valeur DWORD appelée ProcessNameFormat sous la sous-clé  <b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance</b> et définissez sa valeur sur 2. De même, pour ajouter de préférence l'ID de la thread, créez une valeur DWORD appelée ThreadNameFormat sous la sous-clé <b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance</b> et définissez sa valeur sur 2.
+
+
+
+Pour désactiver l'une ou l'autre de ces options et retourner à la configuration par défaut, définissez la valeur DWORD appropriée sur 1.</li>
+
+<li>
+
+Vous pouvez modifier les caractéristiques d'affichage par défaut attribuées à un compteur, telles que la couleur, le style et la largeur de la ligne, ainsi que l'échelle de la courbe à l'aide de l'onglet <b>Données</b> dans la boîte de dialogue <b>Propriétés du Moniteur système</b>. Pour accéder à l'onglet <b>Données</b>, cliquez avec le bouton droit sur le volet d'informations, et cliquez sur <b>Propriétés</b>.</li>
+
+</ul>
+
+
+
+ <span class="connexes">Rubriques connexes</span><ul><li><a href="nt_sysmon_monitorcountersonremotecomputer.htm">Analyser un autre ordinateur</a></li><li><a href="nt_sysmon_delete_counters.htm">Supprimer des compteurs du Moniteur système</a></li><li><a href="nt_sysmon_change_props.htm">Aide-mémoire sur les paramètres du Moniteur système</a></li><li><a href="sag_mpchecklist.htm">Aide-mémoire : Analyse des performances</a></li></ul> 
+
+
+
+</body>
+
+</html>
+
+
+

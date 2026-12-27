@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Gestion de la sécurité WMI</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wmi_managing_security">Gestion de la sécurité WMI</a></h1>
+
+
+
+<p>L'Infrastructure de gestion Windows (WMI, <i>Windows Management Instrumentation</i>) gère un type de sécurité restreinte dans laquelle chaque utilisateur est validé avant d'être autorisé à se connecter au service WMI sur l'<a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem."> ordinateur local</a> ou un <a class="glossaire" role="button" tabindex="0" title="L&#x27;ordinateur auquel vous ne pouvez accéder qu&#x27;au moyen d&#x27;une ligne ou d&#x27;un périphérique de communication, par exemple une carte réseau ou un modem.">ordinateur distant</a>. Cette sécurité constitue la couche supérieure de la sécurité du système d'exploitation. Le composant WMI ne prend la priorité sur aucun des paramètres de sécurité fournis par le système d'exploitation et n'interfère pas sur leur fonctionnement.</p>
+
+
+
+<p>Par défaut, tous les membres du groupe Administrateurs possèdent le contrôle total des services WMI sur l'ordinateur géré. Les autres utilisateurs ne reçoivent les autorisations de lecture/écriture/exécution que sur leur ordinateur local.</p>
+
+
+
+<p>Vous pouvez modifier les autorisations soit en ajoutant un utilisateur au groupe Administrateurs de l'ordinateur géré, soit en autorisant des utilisateurs ou des groupes dans le service WMI et en définissant leur niveau d'autorisation. L'accès dépend des <a class="glossaire" role="button" tabindex="0" title="Ensemble de noms uniques de ressources ou d&#x27;éléments utilisés dans un environnement informatique partagé. &lt;p&gt;Dans le cas de la console MMC (Microsoft Management Console), l&#x27;espace de noms est représenté par l&#x27;arborescence de la console qui affiche l&#x27;ensemble des composants logiciels enfichables et des ressources accessibles à une console.&lt;/p&gt; &lt;p&gt;Dans le cas de DNS (Domain Name System), l&#x27;espace de noms est constitué par la structure verticale ou hiérarchique de l&#x27;arborescence des noms de domaine. Par exemple, chaque étiquette de domaine, notamment &lt;i&gt;host1&lt;/i&gt; ou &lt;i&gt;exemple&lt;/i&gt;, utilisée dans un nom de domaine complet, par exemple &lt;i&gt;host1.exemple.microsoft.com&lt;/i&gt;, indique une branche de l&#x27;arborescence de l&#x27;espace de noms de domaine.&lt;/p&gt;">espaces de noms</a> WMI.</p>
+
+
+
+<p>Sur les ordinateurs exécutant Windows&nbsp;95, Windows&nbsp;98 ou Windows&nbsp;Millennium&nbsp;Edition, tous les utilisateurs possèdent le contrôle total au niveau local. Il est cependant possible d'établir des autorisations pour les utilisateurs chargés de la gestion à distance d'un ordinateur Windows&nbsp;95, Windows&nbsp;98 ou Windows&nbsp;Millennium&nbsp;Edition.</p>
+
+
+
+<p>Le contrôle de sécurité n'a lieu que lorsque l'utilisateur se connecte au service de gestion Windows. Les modifications apportées aux autorisations d'un utilisateur alors qu'il est connecté ne deviennent donc effectives que lorsqu'il démarre de nouveau un service WMI. Si, par exemple, l'autorisation d'accès de l'utilisateur est révoquée, cette modification n'entrera en vigueur que lorsque l'utilisateur aura quitté le service WMI et tentera de se reconnecter à ce service.</p>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../sysprop/sysprop_wbem_web_based_enterprise_management.htm">Présentation de l&#x27;infrastructure de gestion Windows</a></li><li><a href="wmi_control_overview.htm">Vue d&#x27;ensemble du contrôle WMI</a></li><li><a href="wmi_add_user_or_group.htm">Autoriser des utilisateurs WMI et définir des autorisations</a></li><li><a href="wmi_modify_permissions.htm">Modifier les autorisations ou supprimer les utilisateurs autorisés</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

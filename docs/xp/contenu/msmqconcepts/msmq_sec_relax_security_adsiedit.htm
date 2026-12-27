@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Assouplir la sécurité à l'aide de ADSI Edit</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+<p class="proclabel">
+Pour assouplir la sécurité à l'aide de ADSI Edit</p>
+
+<ol>
+<li>Cliquez sur <b>Démarrer</b>, pointez sur <b>Tous les programmes</b>, puis sur <b>Outils de support de Windows&nbsp;XP</b>. Pointez sur <b>Outils</b>, puis cliquez sur <b>ADSI Edit</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>CN=MsmqServices</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Conteneur de configuration</li>
+
+			<li class="branch">CN=Configuration,...</li> 
+
+			<li class="branch">CN=Services</li> 
+				<li class="branch">CN=MsmqServices</li>
+	</ul>
+	</div></ol>
+	
+<li>Cliquez sur <b>Propriétés</b>.</li>
+<li>Dans la page <b>Attributs</b>, dans <b>Sélectionner une propriété à afficher</b>, cliquez sur la flèche qui ouvre la liste, puis sélectionnez <b>MSMQNameStyle</b>.</li>
+<li>Dans <b>Modifier un attribute</b>, tapez <b>TRUE</b> pour assouplir la sécurité, ou <b>FALSE</b> pour renforcer la sécurité.</li>
+<li>Cliquez sur <b>Définir</b>, puis sur <b>OK</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+Le composant Outils de support <noloc>Windows&nbsp;XP</noloc>, qui est inclus sur le CD-ROM de <noloc>Windows&nbsp;XP</noloc>, doit être installé pour permettre l'utilisation de ADSI&nbsp;Edit. Pour installer ces outils, reportez-vous aux étapes suivantes&nbsp;:
+<ol>
+<li>Insérez le CD <noloc>Windows&nbsp;XP</noloc> dans votre lecteur de CD-ROM.</li>
+<li>Ouvrez le dossier Support, puis le dossier Outils.</li>
+<li>Double-cliquez sur <b>Installation</b>.</li>
+<li>Suivez les instructions qui s'affichent dans l'Assistant Installation des outils de support <noloc>Windows&nbsp;XP</noloc>.</li>
+</ol>
+</li>
+	
+<li>Cette procédure est utilisée pour assouplir la sécurité Active&nbsp;Directory afin de prendre en charge les utilisateurs MSMQ&nbsp;1.0, les clients Message&nbsp;Queuing&nbsp;2.0 connectés avec des comptes d'utilisateurs locaux, ainsi que certaines configurations de fonctionnement.</li>
+
+<li>Les clients dépendants ne peuvent pas s'exécuter sous un compte d'utilisateur local. De plus, un ordinateur qui envoie des requêtes sur des objets Message&nbsp;Queuing à Active&nbsp;Directory directement sur un contrôleur de domaine (et non par le biais du service d'annuaire Message&nbsp;Queuing) ne sera pas en mesure d'accéder à Active&nbsp;Directory lorsqu'il ouvre une session avec un compte d'utilisateur local, même si la sécurité assouplie est activée pour Active&nbsp;Directory.</li>
+
+<li>Une fois cette procédure effectuée, vous devez redémarrer tous les serveurs Message Queuing qui s'exécutent sur des contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc> afin que les modifications prennent effet.</li>
+</ul>
+
+<p>
+<a href="sag_msmqconcepts5_1.htm">Rubriques connexes</a>
+</p>
+
+</body>
+</html>
+

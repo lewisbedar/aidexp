@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="ltr">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p>
+<h1><a name="odbcjetset_advanced_options"></a>Boîte de dialogue Initialisation des options avancées</h1>
+<p>
+Pour utiliser la boîte de dialogue <b>Initialisation des options avancées</b>, vous devez d'abord entrer le nom d'utilisateur et le mot de passe de ce pilote. </p>
+<p>
+En fonction des spécifications de sécurité de votre système, le pilote peut vous demander de saisir votre nom et votre mot de passe si la source de données utilise une base de données système (groupe de travail). Le nom par défaut est Admin et le mot de passe Microsoft Access par défaut de l'utilisateur Admin est une chaîne vide.</p>
+<p>
+Le pilote utilise les options suivantes, disponibles dans la boîte de dialogue <b>Initialisation des options avancées</b> lors de l'accès à toute base de données Access.</p>
+<table border="1" cellpadding="5" frame="below" rules="rows">
+<tr valign="top">
+<td width="26%"><b>DefaultDir</b></td>
+<td width="74%">Identifie le répertoire par défaut du pilote Access.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>Driver</b></td>
+<td width="74%">Permet d'entrer un nom personnalisé pour le pilote Access.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>FIL</b></td>
+<td width="74%">Type de fichier. «&nbsp;MS Access&nbsp;» pour Microsoft Access.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>ExtendedAnsiSQL</b></td>
+<td width="74%">Attribut de chaîne de connexion. S'il a la valeur «&nbsp;1&nbsp;», les fonctionnalités Jet&nbsp;4.0 telles que la création et la suppression des affichages et procédures, la détection de la troncature des données, les nouveaux types de données et l'utilisation de la liste de mots réservés SQL-92 sont activées. La valeur par défaut est «&nbsp;0&nbsp;», ce qui implique qu'aucune des fonctionnalités n'est activée.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>ImplicitCommitSync</b></td>
+<td width="74%">Spécifie comment les modifications apportées en dehors d'une transaction sont écrites dans la base de données. Cette valeur est initialement définie sur «&nbsp;Yes&nbsp;», ce qui signifie que le pilote Microsoft Access attendra les validations dans une transaction interne/implicite.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>MaxBufferSize</b></td>
+<td width="74%">La taille de la mémoire tampon interne, en kilo-octets, utilisée par Microsoft Access pour échanger des données avec le disque. La taille par défaut de la mémoire tampon est de 2&nbsp;048&nbsp;Ko (s'affiche sous la forme «&nbsp;2&nbsp;048&nbsp;»). Toute valeur entière divisible par 256 peut être utilisée. Cette option définit la même option que <b>Taille de la mémoire tampon</b> dans la boîte de dialogue Installation.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>MaxScanRows</b></td>
+<td width="74%">Le nombre de lignes à analyser lors de la définition du type de données d'une colonne en fonction des données existantes.<p>
+Ce nombre peut être compris entre 1 et 16. La valeur par défaut est de&nbsp;8&nbsp;; si elle est définie sur&nbsp;0, toutes les lignes sont analysées. (Un nombre se trouvant en dehors de cette plage renvoie une erreur.) </p>
+</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>PageTimeout</b></td>
+<td width="74%">La durée, en dixièmes de secondes, pendant laquelle une page non utilisée reste en mémoire tampon. Pour le pilote Microsoft Access, la valeur par défaut est de 0,5&nbsp;secondes et doit être supérieure à 0. Cette option s'applique à toutes les sources de données qui utilisent le pilote Microsoft Access.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>ReadOnly</b></td>
+<td width="74%">Désigne la base de données comme étant en lecture seule afin d'empêcher toute mise à jour.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>SafeTransactions</b></td>
+<td width="74%">La valeur&nbsp;0, qui est la valeur par défaut, implique que toutes les transactions sont validées immédiatement. La valeur&nbsp;1 implique que toutes les transactions sont enregistrées sur le disque uniquement lors d'une opération de validation, mais les performances s'en trouvent alors légèrement affectées.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>Threads</b></td>
+<td width="74%">Le nombre de threads d'arrière-plan devant être utilisées par le moteur. La valeur par défaut est de&nbsp;3. L'utilisateur peut augmenter le nombre de threads si la base de données présente une forte activité.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>UserCommitSync</b></td>
+<td width="74%">Spécifie si le pilote Microsoft Access effectue des transactions asynchrones explicites définies par l'utilisateur. La valeur par défaut est «&nbsp;Yes&nbsp;», ce qui signifie que le pilote Microsoft Access attendra les validations dans une transaction définie par l'utilisateur.<p>
+La valeur «&nbsp;No&nbsp;» peut avoir des conséquences imprévisibles en matière de transactions dans un environnement multi-utilisateur. </p>
+</td>
+</tr>
+</table><br>
+</body>
+</html>

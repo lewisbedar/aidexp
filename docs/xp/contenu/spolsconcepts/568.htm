@@ -1,0 +1,65 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Client réseau Microsoft&nbsp;: Signer numériquement les communications (toujours)</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Client réseau Microsoft&nbsp;: Signer numériquement les communications (toujours)</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+<p>Détermine si l'ordinateur signe toujours numériquement les communications clientes.</p>
+
+<p>Le protocole d'authentification SMB (Server Message Block) de Windows&nbsp;2000 Server, Windows&nbsp;2000 Professionnel et <noloc>Windows&nbsp;XP Professionnel</noloc> prend en charge l'authentification mutuelle, qui empêche les attaques « intermédiaire » (man-in-the-middle) et prend en charge l'authentification de messages, ce qui empêche les attaques par messages actifs. La signature SMB permet cette authentification en plaçant une signature numérique dans chaque SMB, qui est ensuite vérifiée à la fois par le client et par le serveur.</p>
+
+<p>Pour utiliser la signature SMB, vous devez l'activer ou la demander tant sur le client SMB que sur le serveur SMB. Si la signature SMB est activée sur un serveur, les clients pour lesquels la signature SMB est également activée utilisent le protocole de signature des paquets lors de toutes les sessions suivantes. Si la signature SMB est requise sur un serveur, un client ne peut pas établir de session, sauf si la signature SMB est au moins activée sur celui-ci.</p>
+
+<p>Si cette stratégie est activée, elle requiert du client SMB de signer les paquets. Si cette stratégie est désactivée, elle ne requiert pas du client SMB de signer les paquets.</p>
+
+<p><p class="important">Important</p>
+
+<ul>
+
+    <li>
+
+La modification de ce paramètre peut avoir une incidence sur la compatibilité des clients, services et applications. Pour obtenir des informations de compatibilité sur ce paramètre, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=24274" title="http://www.microsoft.com/" target="_blank" rel="noopener">Client réseau Microsoft&nbsp;: Signer numériquement les communications (toujours)</a> <span class="printOnly">(http://go.microsoft.com/fwlink/?LinkId=24274)</span> sur le site Web de Microsoft.
+
+      </li>
+
+</ul></p>
+
+<p><b>Valeur par défaut&nbsp;:</b> Désactivé.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>La signature SMB entraîne une diminution des performances de votre système. Bien qu'elle ne consomme pas davantage de bande passante sur le réseau, elle utilise davantage de cycles du processeur, tant du côté client que du côté serveur.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

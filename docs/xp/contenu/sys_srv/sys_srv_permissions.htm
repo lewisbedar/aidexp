@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Autorisations des services</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Autorisations des services</h1>
+
+<p>Chaque service est doté d'autorisations spéciales qu'il est possible d'accorder ou de refuser à chaque utilisateur ou groupe. Les Modèles de sécurité vous permettent de définir les autorisations de services individuels. Pour plus d'informations sur la procédure à suivre, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Modèles de sécurité</a>.</p>
+
+<p>Les services doivent utiliser un compte d'ouverture de session pour pouvoir accéder aux ressources et aux objets du système d'exploitation. Certains sont, par défaut, configurés de façon à utiliser le compte système local pour les ouvertures de session&nbsp;: ce compte puissant bénéficie de l'accès total au système. Si un service ouvre une session au moyen du compte système local sur un contrôleur de domaine, il a accès à la totalité du domaine. D'autres services sont configurés de sorte à ouvrir une session avec les comptes service local ou service réseau, qui constituent des comptes intégrés spéciaux similaires à des comptes d'utilisateurs authentifiés. Ces comptes bénéficient du même niveau d'accès aux ressources et aux objets que les membres du groupe Utilisateurs. Cet accès limité constitue une mesure de sécurité pour le système, au cas où le fonctionnement de services ou processus individuels serait compromis.</p>
+
+<p>Les services qui s'exécutent au moyen du compte service local accèdent aux ressources réseau dans le cadre d'une session nulle, sans informations d'identification. Les services qui emploient le compte service réseau y accèdent à l'aide des informations d'identification du compte de l'ordinateur.</p>
+
+<p>Pour plus d'informations sur la configuration d'un service, consultez <a id="specLoc" href="sys_srv_configure_startup.htm">Pour configurer le démarrage d'un service</a>.</p>
+
+<p class="warning">Avertissement</p>
+<ul>
+    <li>La modification du compte d'exécution d'un service peut empêcher le bon fonctionnement du service.</li>
+</ul>
+
+<p>Le tableau ci-dessous répertorie les autorisations qu'il est possible d'appliquer à un service spécifique.</p>
+
+<table>
+<tr>
+<th>Autorisation</th>
+<th>Permet d'effectuer les actions suivantes&nbsp;:</th>
+</tr>
+<tr>
+<td>Écriture complète</td>
+<td>Exécuter toutes les fonctions. Cette autorisation accorde automatiquement toutes les autorisations de service à l'utilisateur.</td>
+</tr>
+<tr>
+<td>Modèle de requête</td>
+<td>Déterminer les paramètres de configuration associés à un objet service.</td>
+</tr>
+<tr>
+<td>Modifier le modèle</td>
+<td>Modifier la configuration d'un service.</td>
+</tr>
+<tr>
+<td>État de la requête</td>
+<td>Afficher des informations sur l'état du service.</td>
+</tr>
+<tr>
+<td>Énumération des éléments dépendants</td>
+<td>Déterminer tous les services qui dépendent du service spécifié.</td>
+</tr>
+<tr>
+<td>Démarrer</td>
+<td>Démarrer un service.</td>
+</tr>
+<tr>
+<td>Arrêter</td>
+<td>Arrêter un service.</td>
+</tr>
+<tr>
+<td>Pause et reprise</td>
+<td>Suspendre l'exécution du service et la reprendre.</td>
+</tr>
+<tr>
+<td>Interrogation</td>
+<td>Afficher des informations sur l'état actuel du service.</td>
+</tr>
+<tr>
+<td>Contrôle défini par l'utilisateur</td>
+<td>Envoyer au service une demande de contrôle défini par l'utilisateur ou une demande propre au service.
+</td>
+</tr>
+<tr>
+<td>Supprimer</td>
+<td>Supprimer un service.</td>
+</tr>
+<tr>
+<td>Autorisations de lecture</td>
+<td>Lire les autorisations de sécurité attribuées au service.</td>
+</tr>
+<tr>
+<td>Modifier les autorisations</td>
+<td>Modifier les autorisations de sécurité attribuées au service.</td>
+</tr>
+<tr>
+<td>Appropriation</td>
+<td>Modifier une clé de sécurité ou une autorisation sur un service dont l'utilisateur n'est pas le propriétaire.
+</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

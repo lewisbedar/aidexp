@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;fragmenter un volume</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="defrag_defrag">Pour d&eacute;fragmenter un volume</a></p>
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+<div class="expand">
+<ol>
+<li>Ouvrez le <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">D&eacute;fragmenteur de disque</a>.</li>
+<li>Cliquez sur le volume que vous souhaitez d&eacute;fragmenter, puis sur <b>D&eacute;fragmenter</b>.</li>
+<p>Une fois la d&eacute;fragmentation termin&eacute;e, le D&eacute;fragmenteur de disque affiche les r&eacute;sultats dans l'Affichage de la d&eacute;fragmentation.</p>
+<li>Cliquez sur <b>Afficher le rapport</b> pour consulter le rapport de d&eacute;fragmentation, qui fournit des informations d&eacute;taill&eacute;es sur le volume d&eacute;fragment&eacute;.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="defrag">XOX</span></noloc></li>
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+<li>Vous devez analyser les volumes avant de les <a class="glossaire" role="button" tabindex="0" title="Processus de réécriture de parties d&#x27;un fichier dans des secteurs contigus d&#x27;un disque dur en vue d&#x27;augmenter la vitesse d&#x27;accès et de récupération des données. Lorsque des fichiers sont mis à jour, l&#x27;ordinateur a tendance à les enregistrer sur le plus grand espace continu du disque dur, qui se trouve souvent sur un secteur différent de celui sur lequel sont enregistrées les autres parties du fichier. Lorsque des fichiers sont ainsi fragmentés, l&#x27;ordinateur doit examiner le disque dur chaque fois qu&#x27;il ouvre le fichier afin d&#x27;en rechercher les différentes parties, ce qui réduit son temps de réponse.">d&eacute;fragmenter</a>. Cette m&eacute;thode vous permet de savoir si le temps que vous allez consacrer &agrave; la d&eacute;fragmentation est justifi&eacute;.</li>
+<li>Un volume doit poss&eacute;der au moins 15&nbsp;% d'espace libre pour que le D&eacute;fragmenteur de disque puisse le d&eacute;fragmenter compl&egrave;tement et correctement. Le D&eacute;fragmenteur de disque utilise cet espace en guise de zone de tri pour les fragments de fichiers. Si un volume poss&egrave;de moins de 15&nbsp;% d'espace libre, le D&eacute;fragmenteur de disque ne le d&eacute;fragmentera que partiellement. Pour augmenter l'espace libre dans un volume, supprimez les fichiers dont vous n'avez pas besoin ou d&eacute;placez-les sur un autre disque.</li>
+<li>Vous ne pouvez pas d&eacute;fragmenter des volumes d&eacute;sign&eacute;s comme impropres par le syst&egrave;me de fichiers, ce qui indique une corruption possible. Avant de pouvoir d&eacute;fragmenter un volume impropre, vous devez ex&eacute;cuter la commande <b>chkdsk</b>. Vous pouvez d&eacute;terminer si un volume est impropre en utilisant la commande <b>fsutil dirty query</b>. Pour plus d'informations sur <b>chkdsk</b> et <b>fsutil dirty</b>, consultez Voir aussi.</li>
+<li>La dur&eacute;e de la d&eacute;fragmentation d'un volume d&eacute;pend de plusieurs facteurs, notamment de la taille du volume, du nombre et de la taille des fichiers qu'il contient, de son degr&eacute; de fragmentation et des ressources syst&egrave;me disponibles.</li>
+<li>Vous pouvez d&eacute;fragmenter uniquement les volumes du syst&egrave;me de fichiers local, et vous ne pouvez ex&eacute;cuter qu'une seule instance du D&eacute;fragmenteur de disque &agrave; la fois.</li>
+<li>Pour interrompre ou suspendre temporairement la d&eacute;fragmentation d'un volume, cliquez respectivement sur <b>Arr&ecirc;ter</b> ou <b>Suspendre</b>.</li>
+<li>Si vous d&eacute;marrez le D&eacute;fragmenteur de disque sans effectuer de sauvegarde, le D&eacute;fragmenteur de disque s'arr&ecirc;te.</li>
+</ul> </div>
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p> <div class="expand">
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez <b>defrag</b> <i>volume</i> [<b>/v</b>]</li>
+<table>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><i>volume</i></td>
+<td>Lettre de lecteur ou point de montage du volume &agrave; d&eacute;fragmenter.</td>
+</tr>
+<tr>
+<td><b>/v</b></td>
+<td>Affiche les rapports complets d'analyse et de d&eacute;fragmentation.</td>
+</tr>
+</table>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe compl&egrave;te de cette commande, tapez <b>defrag /?</b></li>
+<li>Un volume doit poss&eacute;der au moins 15&nbsp;% d'espace libre pour que la commande <b>defrag</b> puisse le d&eacute;fragmenter compl&egrave;tement et correctement. La commande <b>defrag</b> utilise cet espace en guise de zone de tri pour les fragments de fichiers. Si un volume poss&egrave;de moins de 15&nbsp;% d'espace libre, la commande <b>defrag</b> ne le d&eacute;fragmentera que partiellement. Pour augmenter l'espace libre dans un volume, supprimez les fichiers dont vous n'avez pas besoin ou d&eacute;placez-les sur un autre disque.</li>
+<li>Vous ne pouvez pas d&eacute;fragmenter des volumes d&eacute;sign&eacute;s comme impropres par le syst&egrave;me de fichiers, ce qui indique une corruption possible. Avant de pouvoir d&eacute;fragmenter un volume impropre, vous devez ex&eacute;cuter la commande <b>chkdsk</b>. Vous pouvez d&eacute;terminer si un volume est impropre en utilisant la commande <b>fsutil dirty query</b>. Pour plus d'informations sur <b>chkdsk</b> et <b>fsutil dirty</b>, consultez Voir aussi.</li>
+<li>Pendant que la commande <b>defrag</b> analyse et d&eacute;fragmente un volume, un curseur clignotant appara&icirc;t. Lorsque la commande <b>defrag</b> a termin&eacute; l'analyse et la d&eacute;fragmentation du volume, elle affiche le rapport d'analyse, le rapport de d&eacute;fragmentation, ou les deux, puis affiche l'invite de commandes.</li>
+<li>Par d&eacute;faut, la commande <b>defrag</b> affiche un r&eacute;sum&eacute; des rapports d'analyse et de d&eacute;fragmentation si vous ne sp&eacute;cifiez pas les param&egrave;tres <b>/a</b> et <b>/v</b>.</li>
+<li>Vous pouvez envoyer le contenu des rapports vers un fichier texte en tapant &gt;<i>nom_fichier.txt</i>, o&ugrave; <i>nom_fichier.txt</i> est le nom du fichier sp&eacute;cifi&eacute;. Exemple&nbsp;:</li>
+<p><b>defrag</b> <i>volume</i> <b>/v</b> &gt;<i>nom_fichier.txt</i></p>
+<li>Pour interrompre le processus de d&eacute;fragmentation, &agrave; l'invite de commandes, appuyez sur CTRL+C.</li>
+<li>Vous ne pouvez pas utiliser &agrave; la fois la commande <b>defrag</b> et le D&eacute;fragmenteur de disque. Si vous utilisez le D&eacute;fragmenteur de disque pour d&eacute;fragmenter un volume et que vous ex&eacute;cutez la commande <b>defrag</b> &agrave; l'invite de commandes, la commande <b>defrag</b> &eacute;choue. Inversement, si vous ex&eacute;cutez la commande <b>defrag</b>, et que vous ouvrez le D&eacute;fragmenteur de disque, les options de d&eacute;fragmentation du D&eacute;fragmenteur de disque ne sont pas disponibles.</li>
+</ul> </div>
+<p><span class="connexes">Voir aussi</span><ul><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="defrag_analyze.htm">Analyser un volume</a></li><li><a href="../howto/app_misc_pr_load_snapin.htm">Utilisation des outils d&#x27;administration de Microsoft Management Console</a></li><li><a href="../howto/snap_start_mmc.htm">Utilisation de Microsoft Management Console</a></li><li><a href="sag_graphic_text_disagree.htm">Affichages et rapports d&#x27;analyse et de défragmentation</a></li><li><a href="../ntcmds/defrag.htm">Defrag</a></li><li><a href="../ntcmds/chkdsk.htm">Chkdsk</a></li><li><a href="../ntcmds/fsutil.htm">Fsutil</a></li><li><a href="../ntcmds/fsutil_dirty.htm">Fsutil: dirty</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 

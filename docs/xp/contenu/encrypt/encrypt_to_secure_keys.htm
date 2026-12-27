@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Sauvegarder les clés de récupération par défaut sur une disquette</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="encrypt_to_secure_keys">Pour sauvegarder les clés de récupération par défaut sur une disquette</a></p>
+
+<ol>
+
+
+
+<li>Cliquez sur <b>Démarrer</b>, sur <b>Exécuter</b>, tapez <b>mmc</b>, puis cliquez sur <b>OK</b>.</li>
+
+
+
+<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Ajouter/Supprimer un composant logiciel enfichable</b>, puis sur <b>Ajouter</b>.</li>
+
+
+
+<li>Sous <b>Ajout d'un composant logiciel enfichable autonome</b>, cliquez sur <b>Certificats</b>, puis sur <b>Ajouter</b>.</li>
+
+
+
+<li>Cliquez sur <b>Mon compte d'utilisateur</b>, puis cliquez sur <b>Terminer</b>.</li>
+
+
+
+<li>Cliquez sur <b>Fermer</b>, puis sur <b>OK</b>.</li>
+
+
+
+<li>Double-cliquez sur <b>Certificats - Utilisateur actuel</b>, double-cliquez sur <b>Personnel</b>, puis sur <b>Certificats</b>.</li>
+
+
+
+<li>Cliquez sur le certificat pour lequel les mots <b>Récupération de fichier</b> sont affichés dans la colonne <b>Rôles prévus</b>.</li>
+
+
+
+<li>Cliquez avec le bouton droit sur le certificat, pointez sur <b>Toutes les tâches</b>, puis cliquez sur <b>Exporter</b>.</li>
+
+
+
+<li>Suivez les instructions de l'Assistant Exportation de certificat pour exporter le certificat et la clé privée associée au format de fichier .pfx. </li>
+
+
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>Cette opération doit être réalisée par le compte d'agent de récupération dont le magasin privé contient le certificat de récupération et la clé privée.</li>
+
+
+
+<li>Avant d'apporter des modifications à la stratégie de récupération par défaut, veillez à sécuriser la clé privée de récupération par défaut. Dans un domaine, les clés de récupération par défaut sont stockées sur le premier contrôleur de domaine pour ce domaine. L'administrateur du domaine est l'agent de récupération par défaut.</li>
+
+
+
+<li>Pour plus d'informations sur l'utilisation des Certificats dans MMC, consultez Rubriques connexes.</li>
+
+
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="encrypt_recovery_overview.htm">Restauration des données</a></li><li><a href="../howto/snap_certmanager.htm">Utilisation des Certificats</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

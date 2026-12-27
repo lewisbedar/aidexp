@@ -1,0 +1,176 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les utilisateurs obtiennent le message d'erreur «&nbsp;Windows ne peut pas ouvrir ce programme car il en a été empêché par une stratégie de restriction logicielle Pour plus d'informations, ouvrez le journal d'évènements ou contactez votre administrateur système&nbsp;».</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;stratégies de restriction logicielle</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;vérifiez le journal des événements et interrogez votre administrateur.</p>
+
+	<p>Vous pouvez rechercher dans le journal des événements ceux qui se sont produits en relation avec les stratégies de restriction logicielle à compter d'une certaine date. Pour ce faire, tapez la syntaxe suivante ?à une invite de commande&nbsp;:</p>
+
+<p><nobr><b>eventquery -l <wbr>system -fi <wbr>&quot;id ge 865&quot; <wbr>-fi &quot;id le 868&quot; <wbr>-fi &quot;datetime ge</b> <i>mm</i><b>/</b><i>jj</i><b>/</b><i>aa</i><b>,12:00:00am&quot; -v -fo list</b></nobr></p>
+
+<p>Dans cette commande <i>mm</i> représente le mois, <i>jj</i> le jour et <i>aa</i> l'année de la date de départ.</p>
+
+
+
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="safer_topnode.htm">Stratégies de restriction logicielle</a></p>	
+
+
+
+</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">les modifications apportées aux stratégies de restriction logicielle ne produisent pas les effets escomptés</a>.</p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;les stratégies de restriction logicielle n'ont pas été actualisées.</p> 
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;actualisez les stratégies en vous déconnectant du réseau puis en vous y connectant de nouveau.
+
+</p>
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;les stratégies de restriction logicielle ne sont pas appliquées.</p> 
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;créez et vérifiez le fichier journal.</p>
+
+<p>Vous pouvez créer un fichier journal pour examiner les stratégies de restriction logicielle en modifiant la clé de registre suivante&nbsp;:</p>
+
+<p class="indent"><nobr>HKEY_LOCAL_MACHINE<wbr>\SOFTWARE<wbr>\Policies<wbr>\Microsoft<wbr>\Windows<wbr>\Safer<wbr>\CodeIdentifiers</nobr></p>
+
+<p>Ajoutez la nouvelle valeur de chaîne <b>LogFileName</b> ainsi que le chemin d'accès et le nom du fichier journal sous la forme suivante&nbsp;:</p>
+
+<p class="indent"><i>volume</i><b>:\</b><i>chemin</i><b>\</b><i>nom_fichier</i><b>.</b><i>extension</i></p>
+
+<p>Par exemple, vous pouvez indiquer <nobr>C:\Windows\Safer.log</nobr>.</p>
+
+<p>Pour plus d'informations sur l'ajout de valeurs aux clés de registre, consultez <a id="specLoc" href="../regedit/regedit_add_value.htm">Pour ajouter une valeur</a>.</p>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>
+
+	Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, sauvegardez toutes les données importantes de votre ordinateur.
+
+	</li>
+
+</ul>
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+
+
+</table>
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="safer_topnode.htm">Stratégies de restriction logicielle</a>.
+
+</p>
+
+</body>
+
+</html>
+
+ 
+

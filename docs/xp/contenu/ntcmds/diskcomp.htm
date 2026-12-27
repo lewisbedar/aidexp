@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Diskcomp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Diskcomp</h1>
+
+
+
+<p>Compare les contenus de deux disquettes. Sans paramètres, la commande <b>diskcomp</b> utilise le lecteur actuel pour les deux disques que vous voulez comparer.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>diskcomp</b> [<i>lecteur1</i><b>:</b> [<i>lecteur2</i><b>:</b>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>lecteur1</i></dt>
+
+
+
+<dd>Désigne le lecteur qui contient l'une des disquettes.</dd>
+
+
+
+<dt><i>lecteur2</i></dt>
+
+
+
+<dd>Désigne le lecteur qui contient l'autre disquette.</dd>
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation des disques
+
+
+
+<p>La commande <b>diskcomp</b> fonctionne uniquement avec des disquettes. Il est impossible de l'utiliser sur un disque dur. Si vous spécifiez un lecteur de disque dur comme paramètre <i>lecteur1</i> ou <i>lecteur2</i>, <b>diskcomp</b> affiche le message d'erreur suivant&nbsp;:</p>
+
+
+
+<p><code>Spécification de lecteur non valide <br> Le lecteur spécifié n'existe pas <br> ou n'est pas amovible </code></p>
+
+</li>
+
+
+
+<li>Comparaison des disques
+
+<p>Si toutes les pistes des deux disquettes comparées sont identiques, <b>diskcomp</b> affiche le message suivant&nbsp;:</p>
+
+<p><code>Comparaison OK</code></p>
+
+<p>Si les pistes ne sont pas identiques, <b>diskcomp</b> affiche un message semblable à ce qui suit&nbsp;:</p>
+
+<p><code>Erreur de comparaison <br> face 1, piste 2 </code></p>
+
+<p>Une fois la comparaison achevée, <b>diskcomp</b> affiche le message suivant&nbsp;:</p>
+
+<p><code>Autres disquettes à comparer (O/N)? </code></p>
+
+<p>Si vous appuyez sur O, <b>diskcomp</b> vous demande d'insérer les disquettes faisant l'objet de la comparaison suivante. Si vous appuyez sur N, <b>diskcomp</b> arrête la comparaison.</p>
+
+<p>Lorsque <b>diskcomp</b> fait une comparaison, il ne tient pas compte du numéro de volume du disque.</p></li>
+
+<li>Omission des paramètres lecteur
+
+<p>Si vous omettez le paramètre <i>lecteur2</i>, <b>diskcomp</b> utilise le lecteur en cours comme <i>lecteur2</i>. Si vous omettez les deux paramètres lecteur, <b>diskcomp</b> utilise le lecteur en cours pour les deux. Si <i>lecteur1</i> est le lecteur en cours, <b>diskcomp</b> vous demande d'insérer chaque disquette au fur et à mesure selon les besoins.</p>
+
+</li>
+
+<li>Utilisation d'un lecteur
+
+<p>Si vous désignez le même lecteur de disquette pour <i>lecteur1</i> et <i>lecteur2</i>, <b>diskcomp</b> effectue la comparaison en utilisant un seul lecteur et vous demande d'insérer chaque disquette au fur et à mesure selon les besoins. Il vous faudra peut-être échanger les disquettes plusieurs fois, selon leur capacité et la quantité de mémoire disponible.</p>
+
+</li>
+
+<li>Comparaison de disquettes de types différents
+
+<p><b>Diskcomp</b> est incapable de comparer une disquette simple face à une disquette double face, ou une disquette haute densité à une disquette double densité. Si les disquettes placées dans <i>lecteur1</i> et <i>lecteur2</i> ne sont pas du même type, <b>diskcomp</b> affiche le message suivant&nbsp;:</p>
+
+<p><code>Types de lecteurs ou de disquettes non compatibles </code></p>
+
+</li>
+
+<li>Utilisation de <b>diskcomp</b> avec des réseaux et des lecteurs redirigés 
+
+<p>La commande <b>diskcomp </b> n'est pas opérationnelle sur les lecteurs réseau ou créés par la commande <b>subst </b>. Si vous tentez d'utiliser <b>diskcomp</b> avec un de ces types de lecteur, <b>diskcomp</b> affiche le message d'erreur suivant&nbsp;:</p>
+
+
+
+<p><code>Spécification de lecteur non valide</code></p>
+
+</li>
+
+<li>Comparaison d'une disquette originale et de sa copie
+
+<p>Lorsque vous utilisez la commande <b>diskcomp</b> avec une disquette que vous avez créée à l'aide de la commande <b>copy</b>, <b>diskcomp</b> peut afficher un message semblable au suivant&nbsp;:</p>
+
+<p><code>Erreur de comparaison <br> face 0, piste 0 </code></p>
+
+<p>Ce type d'erreur peut apparaître même si les fichiers enregistrés sur les disquettes sont identiques. En effet, <b>copy</b> reproduit les informations, mais ne les place pas nécessairement au même endroit sur la disquette destination. Pour plus d'informations sur la comparaison de fichiers individuels sur deux disques à l'aide de <b>Fc</b>, consultez Rubrique connexes.</p>
+
+</li>
+
+<li>Description des codes de sortie de <b>diskcomp</b>
+
+<p>Le tableau suivant énumère chaque code de sortie accompagné d'une brève description.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>Les disques sont identiques</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Différences détectées</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>Une erreur matérielle s'est produite</td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>Une erreur d'initialisation s'est produite</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Pour traiter les codes de sortie renvoyés par <b>diskcomp</b>, vous pouvez utiliser <i>niveau_d'erreur</i> dans la ligne de commande <b>if</b> d'un programme de traitement par lots.</p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour comparer deux disquettes alors que l'ordinateur ne dispose que d'un seul lecteur de disquette (le lecteur&nbsp;A, par exemple), tapez :</p>
+
+
+
+<p><b>diskcomp a: a: </b></p>
+
+<p>La commande <b>diskcomp</b> vous invite à insérer chaque disquette au moment approprié. </p>
+
+<p>L'exemple suivant décrit comment traiter un code de sortie <b>diskcomp</b> dans un programme de traitement par lots qui utilise le paramètre <i>niveau_d'erreur</i> dans la ligne de commande <b>if</b>&nbsp;: </p>
+
+<p><code>rem Controle.bat compare les disquettes des lecteurs&nbsp;A et B <br> echo off <br> diskcomp a: b: <br> if errorlevel 4 goto erreur_ini <br> if errorlevel 3 goto erreur_perm <br> if errorlevel 1 goto non_comparaison <br> if errorlevel 0 goto comparaison_ok <br> :ini_error <br> echo ERREUR: Mémoire insuffisante ou commande incorrecte <br> goto fin <br> :err_perm <br> echo ERREUR: Erreur irréparable <br> goto fin <br> :arrêt <br> echo &quot;Vous venez d'appuyer sur CTRL+C&quot; pour arrêter la comparaison <br> goto fin <br> :non_comparaison <br> echo Disquettes différentes <br> goto fin <br> :comparaison_ok <br> echo Comparaison satisfaisante; les disquettes sont identiques <br> goto fin <br> :fin </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="comp.htm">Comp</a></li><li><a href="if.htm">If</a></li><li><a href="subst.htm">Subst</a></li><li><a href="fc.htm">Fc</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

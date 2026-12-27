@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes de performance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_yjkj">Résolution des problèmes de performance</a></h1>
+
+<p>
+
+L'observation de vos données d'analyse peut révéler des problèmes, telle qu'une sollicitation excessive de certaines ressources, aboutissant à un ralentissement. Cette section étudie les causes les plus courantes de ralentissement et propose une stratégie recommandée de réglage et de test.</p>
+
+
+
+<h2><a name="H2_106446347">Causes de ralentissement</a></h2>
+
+<p>
+
+Les ressources systèmes peuvent être sollicitées au point de provoquer leur ralentissement pour les raisons suivantes :</p>
+
+<ul>
+
+<li>
+
+Les ressources sont insuffisantes et des composants supplémentaires ou mis à niveau sont nécessaires.</li>
+
+<li>
+
+Les ressources ne partagent pas équitablement les charges de travail et doivent être équilibrées.</li>
+
+<li>
+
+Une ressource fonctionne mal et doit être remplacée.</li>
+
+<li>
+
+Un programme monopolise une ressource particulière ; il peut être nécessaire de le remplacer par un autre programme, de demander à un développeur de le réécrire, d'ajouter ou de mettre à niveau des ressources ou d'exécuter ce programme en périodes de faible sollicitation.</li>
+
+<li>
+
+Une ressource n'est pas correctement configurée ; il est nécessaire de modifier les paramètres de configuration.</li>
+
+</ul>
+
+
+
+<h2><a name="H2_106447069">Stratégie de réglage et de test</a></h2>
+
+<p>
+
+Le tableau de valeurs seuil présenté dans la section <a id="specLoc" href="sag_mpmonperf_13a.htm">Détermination de valeurs acceptables pour les compteurs</a>, vous aide à isoler le problème de performance par ressource. Recherchez la discussion sur le réglage et la mise à niveau liée à votre problème spécifique dans l'une des rubriques suivantes&nbsp;:</p>
+
+<ul>
+
+<li><a id="specLoc" href="sag_mpmonperf_memtop.htm">Analyse et réglage de l'utilisation de la mémoire</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_18.htm">Analyse de l'activité du processeur</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_19.htm">Analyse de l'activité du disque</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_21.htm">Analyse de l'activité réseau</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_ntsvctop.htm">Analyse des services <noloc>Windows&nbsp;XP</noloc></a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_25.htm">Analyse des programmes hérités</a></li>
+
+</ul>
+
+<p>
+
+Le manque de mémoire est de loin la cause la plus courante de sérieux problèmes de performance dans les systèmes informatiques. Si vous suspectez la présence d'autres problèmes, contrôlez les compteurs de la mémoire afin d'éliminer un manque de mémoire. Un temps de réponse médiocre sur une station de travail résulte probablement de problèmes de mémoire et de processeur, les serveurs étant plus sujets aux problèmes de disque et de réseau.</p>
+
+
+
+<p>
+
+Avant de commencer le réglage, prenez en compte les recommandations suivantes&nbsp;:</p>
+
+<ul>
+
+<li>Effectuez une modification à la fois. Dans certains cas, un problème qui semble lié à un seul composant peut en fait provenir d'un ralentissement impliquant plusieurs composants. Il est donc important d'aborder les problèmes individuellement. 
+
+<p>
+
+En effectuant plusieurs modifications en même temps, il devient impossible d'évaluer l'impact de chaque modification.</p></li>
+
+
+
+<li>Recommencez l'analyse après chaque modification. Cette étape est importante pour comprendre l'effet de la modification et pour déterminer si d'autres modifications sont nécessaires. Procédez méthodiquement, en effectuant une modification à la fois sur la ressource identifiée, puis en testant les effets des modifications apportées sur les performances. Dans la mesure ou les changements de réglage peuvent affecter d'autres ressources, il est important d'enregistrer les modifications effectuées et de recommencer l'analyse après chaque modification.</li>
+
+
+
+<li>
+
+Outre l'analyse, consultez les journaux des événements car certains problèmes de performance génèrent une sortie que vous pouvez afficher dans l'Observateur d'événements. Pour plus d'informations sur l'utilisation de l'Observateur d'événements, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a>.</li>
+
+
+
+<li>Pour voir si les composants réseau interviennent dans les problèmes de performance, comparez les performances de programmes qui s'exécutent sur le réseau à ceux qui s'exécutent localement.</li>
+
+</ul>
+
+
+
+<h2><a name="TUNING_TIPS">Conseils de réglage et de mise à niveau par composant</a></h2>
+
+<p>
+
+Cette section répertorie des conseils de réglage pour les ressources que vous analysez&nbsp;:</p>
+
+<ul>
+
+<li>Mémoire&nbsp;:</li>
+
+<ul>
+
+<li>Augmentez la mémoire physique au-delà du minimum requis.</li>
+
+<li>Créez plusieurs fichiers d'échange lorsque vous utilisez plusieurs disques.</li>
+
+<li>Déterminez la taille correcte des fichiers d'échange. La taille recommandée du fichier d'échange équivaut à 1 fois et demi la quantité de mémoire vive (RAM) disponible sur votre système.</li>
+
+<li>Veillez à ce que les paramètres de la mémoire soient correctement configurés, comme cela est expliqué dans la rubrique
+
+
+
+<a id="specLoc" href="sag_mpmonperf_15.htm">Contrôle de la mémoire disponible</a>.</li>
+
+<li>Exécutez les programmes gourmands en mémoire sur vos ordinateurs les plus performants ou lorsque la charge de travail du système est faible.</li>
+
+</ul>
+
+<li>Disque&nbsp;:</li>
+
+<ul>
+
+<li>Effectuez une mise à niveau vers un disque plus rapide, ou ajoutez des disques. Ce faisant, mettez à niveau le contrôleur de disque et le bus.</li>
+
+<li>Sur les serveurs, utilisez le Gestionnaire de disques pour créer des volumes agrégés par bande sur plusieurs disques physiques. Cette solution augmente la capacité de traitement, car plusieurs commandes d'E/S peuvent être émises simultanément.</li>
+
+
+
+<li>Distribuez les programmes parmi les différents serveurs. Pour équilibrer la charge de travail, vous pouvez utiliser le Système de fichiers distribués (DFS).</li>
+
+<li>Isolez les tâches qui utilisent intensément l'E/S disque sur des disques physiques ou des contrôleurs de disque séparés.</li>
+
+<li>Utilisez l'outil de défra	gmentation du disque pour consolider les fichiers, de sorte à optimiser l'accès aux données et l'espace disque. </li>
+
+<li>Si vous voulez améliorer l'efficacité de l'accès au disque, envisagez l'installation du logiciel de pilote le plus récent pour vos adaptateurs hôtes. Contactez votre fabricant d'adaptateur pour plus d'informations.</li>
+
+</ul>
+
+<li>Processeur&nbsp;:</li>
+
+<ul>
+
+<li>Ajoutez un processeur (en particulier pour les programmes multithread) ou effectuez une mise à niveau vers un processeur plus rapide.</li>
+
+<li>Sur les ordinateurs multiprocesseurs, gérez l'affinité du processeur en fonction des threads et des interruptions de processus.</li>
+
+</ul>
+
+<li>Réseau&nbsp;:</li>
+
+<ul>
+
+<li>Configurez votre réseau de telle sorte que les systèmes partagés par le même groupe de personnes se trouvent sur le même sous-réseau.</li>
+
+<li>
+
+Rompez les liaisons des cartes réseau utilisées de manière peu fréquente. Pour plus d'informations, consultez <a id="specLoc" href="../netcfg/howto_mod_bindings_order.htm">Pour modifier l'ordre des liens de protocole</a>.</li>
+
+<li>Si vous utilisez plusieurs protocoles, vous pouvez définir l'ordre dans lequel la station de travail et le logiciel NetBIOS établissent des liaisons avec chaque protocole. Pour plus d'informations, consultez le programme d'aide de Connexions réseau et accès à distance.  Parmi les raisons de la modification de l'ordre de la liste, citons notamment&nbsp;:
+
+<ul>
+
+<li>
+
+Si le protocole que vous utilisez le plus souvent est le premier élément de la liste des liaisons, le temps moyen de connexion diminue.</li>
+
+<li>
+
+Certains protocoles sont plus rapides que d'autres pour certaines topologies réseau. Si vous optimisez un ordinateur client, le fait de placer en premier le protocole le plus rapide dans la liste des liaisons améliore les performances. Dans la mesure où le serveur accepte les connexions entrantes en utilisant le protocole choisi par l'ordinateur client, il n'y a aucune raison de réorganiser les liaisons de l'ordinateur serveur.</li></ul></li>
+
+<li>Installez une carte réseau hautes performances sur le serveur. Si votre serveur utilise un adaptateur&nbsp;16&nbsp;bits, vous pouvez augmenter considérablement les performances en le remplaçant par un adaptateur&nbsp;32&nbsp;bits hautes performances.</li>
+
+<li>
+
+Utilisez plusieurs cartes réseau. <noloc>Windows&nbsp;XP</noloc> prend en charge plusieurs cartes pour un protocole donné et plusieurs protocoles pour une carte donnée. Bien que cette configuration puisse créer des réseaux distincts incapables de communiquer les uns avec les autres, elle constitue un moyen d'augmenter le débit de partage des fichiers.</li>
+
+</ul>
+
+</ul>
+
+<p>La résolution des problèmes de performance passe par les étapes suivantes&nbsp;:</p>
+
+<ul>
+
+<li><a id="specLoc" href="sag_mpmonperf_memtop.htm">Analyse et réglage de l'utilisation de la mémoire</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_18.htm">Analyse de l'activité du processeur</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_19.htm">Analyse de l'activité du disque</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_21.htm">Analyse de l'activité réseau</a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_ntsvctop.htm">Analyse des services <noloc>Windows&nbsp;XP</noloc></a></li>
+
+<li><a id="specLoc" href="sag_mpmonperf_25.htm">Analyse des programmes hérités</a></li>
+
+</ul>
+
+</body>
+
+</html>
+
+
+
+
+

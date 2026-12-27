@@ -1,0 +1,360 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble des règles de numérotation</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wr_sag_TAPIconcepts_002">Vue d'ensemble des règles de numérotation</a></h1>
+
+
+
+<p>
+
+L'API de téléphonie (TAPI) permet de configurer des règles de numérotation pour toutes les programmes de téléphonie. Si vous exécutez un programme prenant en charge TAPI (comme le Numéroteur téléphonique) avant de configurer la numérotation, le programme vous invite à entrer le minimum de détails nécessaires. Pour configurer complètement les règles de numérotation d'un ordinateur, utilisez <b>Options de modems et téléphonie</b> dans le Panneau de configuration, comme le décrit cette rubrique.</p>
+
+
+
+<h2><a name="wr_Locations">Emplacements de numérotation</a></h2>
+
+
+
+<p>
+
+Un <a class="glossaire" role="button" tabindex="0" title="Code de pays, indicatif régional et autres exigences de numérotation du lieu à partir duquel vous appelez. Dès que vous avez créé un emplacement de numérotation, vous pouvez décider d&#x27;appliquer les exigences de numérotation à tous vos appels. Pour changer d&#x27;emplacement d&#x27;appel, sélectionnez-en un autre ou créez-le.">emplacement de numérotation</a> est un ensemble de paramètres utilisés pour analyser les numéros de téléphone et déterminer la séquence exacte des numéros à composer. Vous pouvez créer autant d'emplacements de numérotation que nécessaire selon vos différents besoins en matière de numérotation.
+
+</p>
+
+
+
+<p>Un emplacement de numérotation peut correspondre au lieu géographique actuel, comme un bureau ou une chambre d'hôtel, où vous devez ajouter des indicatifs pour accéder à une ligne extérieure à la société ou au bâtiment. Si vos activités vous amènent à traverser différentes villes, régions ou pays, vous pouvez créer un emplacement de numérotation pour chaque indicatif de région, de ville ou de pays.</p>
+
+
+
+<p>Un emplacement de numérotation peut également être créé pour des règles de numérotation qui ne sont pas forcément associées à un lieu géographique. Par exemple, vous pouvez créer différentes règles de numérotation pour les différents comptes de sociétés, cartes d'appel ou services longue distanc.</p>
+
+
+
+<p>Les informations sur l'emplacement de numérotation sont les suivantes&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Nom</li>
+
+<li>Pays ou région</li>
+
+<li>Code de région (ou ville)</li>
+
+<li>Règles de numérotation</li>
+
+<li>Règles pour l'indicatif régional</li>
+
+<li>Informations sur la carte d'appel</li>
+
+</ul>
+
+
+
+<h2><a name="wr_NamingLocations">Affectation de noms aux emplacements de numérotation et utilisation</a></h2>
+
+
+
+<p>N'importe quel nom facile à mémoriser peut être donné à un emplacement de numérotation. L'emplacement de numérotation par défaut correspond au lieu sélectionné dans la boîte de dialogue <b>Options de modems et téléphonie</b>. De nombreux programmes de téléphonie, tels que le Numéroteur téléphonique ou Télécopieur, vous permettent de choisir un emplacement de numérotation différent avant d'effectuer l'appel. Lorsqu'un programme de téléphonie compose un numéro longue distance, il utilise les informations de numérotation fournies par l'emplacement de numérotation sélectionné pour réaliser la connexion.</p>
+
+
+
+<p>Les emplacements de numérotation disponibles sont répertoriés sous l'onglet <b>Règles de numérotation</b> dans <b>Options de modems et téléphonie</b> du Panneau de configuration. Sous cet onglet, vous pouvez sélectionner l'emplacement de numérotation par défaut, créer un nouvel emplacement, ou modifier un emplacement existant. Pour créer un nouvel emplacement de numérotation, consultez <a id="specLoc" href="tapi_dial_new_location.htm">Pour créer un nouvel emplacement</a>. Pour modifier un emplacement de numérotation existant, consultez <a id="specLoc" href="tapi_dial_modify_location.htm">Pour modifier les propriétés de numérotation d'un emplacement</a>.</p>
+
+ 
+
+
+
+<h2><a name="wr_GeneralLocationRules">Règles générales pour l'emplacement de numérotation</a></h2>
+
+
+
+<p>Les règles générales pour l'emplacement de numérotation indiquent le nom d'un emplacement, le pays ou la région, et l'indicatif régional. Elles vous permettent également d'accéder aux lignes extérieures à partir d'un <a class="glossaire" role="button" tabindex="0" title="Commutateur téléphonique automatique qui permet aux utilisateurs d&#x27;une organisation de s&#x27;appeler sans passer par le réseau téléphonique public. Les utilisateurs peuvent aussi appeler des numéros extérieurs.">PBX</a> pour les appels locaux et longue distance, de désactiver l'attente d'appel (afin que les connexions ne soient pas interrompues par des appels entrants), et de spécifier une numérotation vocale ou par impulsions.</p>
+
+
+
+<p>Les règles par défaut pour les appels locaux, longue distance et internationaux sont déterminées par le pays ou la région que vous avez sélectionnée. Les règles de numérotation indiquent le numéro de l'<a class="glossaire" role="button" tabindex="0" title="Chiffres composés avant l&#x27;indicatif régional en vue d&#x27;accéder à un service téléphonique longue distance. Aux Etats-Unis d&#x27;Amérique, par exemple, vous composez le 1 avant l&#x27;indicatif régional : &lt;nobr&gt;(1) (206) 000-0000.&lt;/nobr&gt; Les chiffres réels dépendent du pays, de la région ou du service téléphonique. Les indicatifs régionaux et les opérateurs longue distance ne sont pas utilisés dans tous les pays ou régions.">opérateur longue distance</a> ainsi que le <a class="glossaire" role="button" tabindex="0" title="Chiffres composés avant le code de pays en vue d&#x27;accéder au service téléphonique international. Les chiffres effectivement composés dépendent du pays ou de la région d&#x27;où vous appelez un numéro international. Aux Etats-Unis d&#x27;Amérique, par exemple, le préfixe pour les appels internationaux est le 011. Ainsi, si à partir des Etats-Unis d&#x27;Amérique vous appelez le Honduras, dont le code de pays est le 504, vous composez le numéro suivant : &lt;nobr&gt;(011) (504) (000) 000-0000&lt;/nobr&gt;">préfixe international</a> à composer au préalable, lors d'appels longue distance nationaux ou internationaux.</p>
+
+
+
+<h2><a name="wr_AreaCodeRules">Règles pour l'indicatif régional</a></h2>
+
+
+
+<p>Les règles pour l'indicatif régional vous permettent de modifier les modèles de numérotation associés aux appels vers des numéros situés dans le même pays ou la même région, comme le décrit la rubrique <a id="specLoc" href="tapi_dial_area_code_rules.htm">Pour spécifier les règles pour l'indicatif régional</a>. Pour appeler les numéros comportant un indicatif régional différent, la règle d'indicatif régional par défaut oblige parfois le programme à composer le numéro de l'opérateur longue distance, l'indicatif régional, puis le numéro de téléphone. Pour les numéros possédant le même indicatif régional, le programme ne compose que le numéro de l'abonné. Les règles par défaut sont affichées dans le tableau suivant.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Format et exemple</th>
+
+<th>Pour</th>
+
+</tr>
+
+<tr>
+
+<td><i>OpérateurLongueDistance</i> (<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i><br> 1 (425) 555-0101</td>
+
+<td>Numéros n'utilisant pas le même indicatif régional</td>
+
+</tr>
+
+<tr>
+
+<td><i>Préfixe</i>-<i>NuméroAbonné</i><br> 555-0101</td>
+
+<td>Numéros utilisant le même indicatif régional</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Les numéros de chaque catégorie peuvent varier selon les pays, régions ou emplacements.</p>
+
+
+
+<p>Utilisez les règles d'indicatif régional pour spécifier les exceptions aux règles par défaut&nbsp;:</p>
+
+ 
+
+<table>
+
+<tr>
+
+<th>Format et exemple</th>
+
+<th>Pour</th>
+
+</tr>
+
+<tr>
+
+<tr>
+
+<td>(<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i><br> (425) 555-0101</td>
+
+<td>Numéros n'utilisant pas le même indicatif régional</td>
+
+</tr>
+
+<tr>
+
+<td>(<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i><br> (425) 555-0101</td>
+
+<td>Numéros utilisant le même indicatif régional</td>
+
+</tr>
+
+<tr>
+
+<td><i>OpérateurLongueDistance</i> <i>Préfixe</i>-<i>NuméroAbonné</i><br> 1 555-0101</td>
+
+<td>Numéros utilisant le même indicatif régional</td>
+
+</tr>
+
+<td><i>OpérateurLongueDistance</i> (<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i><br> 1 (425) 555-0101</td>
+
+<td>Numéros utilisant le même indicatif régional</td>
+
+</tr>
+
+<tr>
+
+<td><i>OpérateurLongueDistance</i> (<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i><br> 01 (425) 555-0101</td>
+
+<td>Numéros n'utilisant pas le même indicatif régional, mais dont l'opérateur longue distance n'est pas la valeur par défaut pour le pays ou la région.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Si vous utilisez un opérateur longue distance différent de la valeur par défaut du pays ou de la région pour tous les indicatifs, il est plus simple d'utiliser une carte d'appel pour l'emplacement de numérotation que de créer une règle d'indicatif régional pour tous les indicatifs régionaux utilisés. Pour plus d'informations, consultez <a id="specLoc" href="#wr_CallingCards">Cartes d'appel</a>.</p>
+
+
+
+
+
+<h3><a name="wr_MultipleAreaCodeRules">Spécification de plusieurs règles pour un indicatif régional</a></h3>
+
+
+
+<p>Lorsque différents préfixes d'un indicatif régional ne sont pas numérotés de la même manière, vous pouvez spécifier plusieurs règles pour l'indicatif régional. Ces règles sont appliquées dans l'ordre décroissant de la liste. Si deux règles s'appliquent à un préfixe particulier pour un indicatif régional, la dernière règle de la liste détermine le modèle de numérotation de ce préfixe.</p>
+
+
+
+<p>Lorsque vous créez une nouvelle règle pour l'indicatif régional, elle est ajoutée au bas de la liste. Pour appliquer correctement plusieurs règles, créez les règles d'indicatif régional dans l'ordre suivant&nbsp;:</p>
+
+
+
+<ol>
+
+<li>
+
+Toutes les règles par défaut s'appliquant à tous les préfixes non spécifiés. (Dans ce cas, activez l'option <b>Inclure tous les préfixes dans cet indicatif régional</b>). Cette règle doit apparaître en tête de liste.
+
+</li>
+
+<li>
+
+Les règles d'indicatif régional comportant des préfixes spécifiques. (Cliquez sur l'option <b>N'inclure que les préfixes dans la liste ci-dessous</b>).
+
+</li>
+
+</ol>
+
+
+
+<p>La plupart des préfixes d'un indicatif régional respectent les modèles de numérotation par défaut indiqués ci-dessous&nbsp;:</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Composez</th>
+
+<th>Pour</th>
+
+</tr>
+
+<tr>
+
+<td><i>33</i> (<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i></td>
+
+<td>Numéros n'utilisant pas le même indicatif régional</td>
+
+</tr>
+
+<tr>
+
+<td><i>Préfixe</i>-<i>NuméroAbonné</i></td>
+
+<td>Numéros utilisant le même indicatif régional</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Lorsque la plupart des préfixes d'un indicatif régional ne respectent pas les modèles de numérotation par défaut, créez une règle pour indiquer le nouveau modèle de numérotation par défaut de l'indicatif régional, et créez une autre règle pour indiquer les quelques exceptions. Cette méthode est plus simple que de créer une seule règle d'indicatif régional répertoriant l'ensemble des préfixes d'un indicatif régional.</p>
+
+
+
+<p>Par exemple, supposons que vous numérotiez la plupart des numéros d'un indicatif régional dans le format suivant&nbsp;:</p>
+
+
+
+<p class="indent">
+
+(<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i>,
+
+</p>
+
+
+
+<p>mais que trois préfixes soient numérotés dans ce format&nbsp;:</p>
+
+
+
+<p class="indent">
+
+1 (<i>IndicatifRégional</i>) <i>Préfixe</i>-<i>NuméroAbonné</i>.
+
+</p>
+
+
+
+<p>En premier lieu, créez une règle d'indicatif régional s'appliquant à tous les préfixes de l'indicatif régional et, pour cette règle, sous <b>Règles</b>, activez uniquement la case à cocher <b>Inclure l'indicatif régional</b>. Ainsi, la règle par défaut de l'indicatif régional est créée. Elle s'applique à tous les préfixes qui ne sont pas spécifiés par la deuxième règle de la liste.</p>
+
+
+
+<p>Ensuite, créez une règle d'indicatif régional qui répertorie les trois préfixes respectant le second modèle de numérotation. Pour cette règle, sous <b>Règles</b>, activez les cases à cocher <b>Numéroter</b> (en vérifiant que la zone de texte située en regard indique <i>33</i>) et <b>Inclure l'indicatif régional</b>. Cela vous permet ainsi de créer une règle s'appliquant uniquement aux trois préfixes, en deuxième position dans la liste.</p>
+
+
+
+<h2><a name="wr_CallingCards">Cartes d'appel</a></h2>
+
+
+
+<p>Un emplacement de numérotation peut utiliser une carte d'appel afin de spécifier la séquence de numéros à composer pour une carte d'appel ou un service longue distance spécifique. Vous pouvez également utiliser une carte d'appel pour définir un <a class="glossaire" role="button" tabindex="0" title="Chiffres composés avant l&#x27;indicatif régional en vue d&#x27;accéder à un service téléphonique longue distance. Aux Etats-Unis d&#x27;Amérique, par exemple, vous composez le 1 avant l&#x27;indicatif régional : &lt;nobr&gt;(1) (206) 000-0000.&lt;/nobr&gt; Les chiffres réels dépendent du pays, de la région ou du service téléphonique. Les indicatifs régionaux et les opérateurs longue distance ne sont pas utilisés dans tous les pays ou régions.">opérateur longue distance</a> différent de l'opérateur par défaut associé à un pays ou une région.</p>
+
+
+
+<p>Une carte d'appel mémorise le numéro de carte d'appel ainsi que le code confidentiel personnel (PIN). Elle définit les numéros d'accès et les étapes de numérotation des appels locaux, longue distance et internationaux. Une fois que vous avez créé une carte d'appel, vous pouvez l'utiliser avec n'importe quel emplacement de numérotation. Pour créer ou utiliser une carte d'appel, consultez <a id="specLoc" href="tapi_new_calling_card.htm">Pour créer une nouvelle carte d'appel</a> ou <a id="specLoc" href="tapi_dial_calling_card.htm">Pour utiliser une carte d'appel lors d'un appel longue distance</a>.</p>
+
+
+
+<p>Si vous utilisez plus de deux services longue distance avec des numéros d'accès différents, vous pouvez créer une carte d'appel pour chaque service et un emplacement de numérotation différent utilisable pour chaque carte d'appel. Les programmes de téléphonie, tels que le Numéroteur téléphonique ou Télécopieur, permettent généralement de modifier un emplacement de numérotation avant de composer un numéro. Au moment de composer le numéro, sélectionnez l'emplacement de numérotation correspondant au service longue distance que vous souhaitez utiliser.</p>
+
+
+
+<h3><a name="wr_specify_long_distance_carrier">Spécifier un opérateur longue distance</a></h3>
+
+
+
+<p>Le numéro de l'<a class="glossaire" role="button" tabindex="0" title="Chiffres composés avant l&#x27;indicatif régional en vue d&#x27;accéder à un service téléphonique longue distance. Aux Etats-Unis d&#x27;Amérique, par exemple, vous composez le 1 avant l&#x27;indicatif régional : &lt;nobr&gt;(1) (206) 000-0000.&lt;/nobr&gt; Les chiffres réels dépendent du pays, de la région ou du service téléphonique. Les indicatifs régionaux et les opérateurs longue distance ne sont pas utilisés dans tous les pays ou régions.">opérateur longue distance</a> est composé avant l'indicatif régional ou international pour effectuer des appels nationaux ou internationaux. La sélection d'un pays ou d'une région pour un emplacement de numérotation, permet généralement aux programmes de composer correctement les numéros d'opérateurs longue distance lors de communications nationales ou internationales. Si votre opérateur longue distance n'est pas accessible à l'aide des numéros par défaut pour le pays ou la région sélectionnée, consultez <a id="specLoc" href="tapi_longdistance_operator_calling_card.htm">Pour spécifier un opérateur longue distance</a>.
+
+</p>
+
+</body>
+
+</html>
+
+
+
+
+

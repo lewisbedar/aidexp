@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Creating XML Web Services</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_creating_xml_web_services"></a>Création de services Web XML</h1>
+
+<p>N'importe quelle application COM+ peut être affichée en tant que service Web XML. Les méthodes contenues dans les interfaces par défaut des composants configurés de l'application (composants dans le catalogue COM+ du serveur) peuvent alors être appelées à distance. Vous pouvez utiliser l'outil d'administration Services de composants pour créer un répertoire de racine virtuelle IIS à partir duquel les méthodes de composants peuvent être appelées à l'aide de SOAP. </p>
+
+<p><b>Pour afficher une application COM+ en tant que service Web XML</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, sous <b>Services de composants</b>, ouvrez le dossier <b>Applications COM+</b> associé à l'ordinateur que vous voulez gérer.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur l'application que vous voulez afficher en tant que service Web XML, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>Activation</b> dans la boîte de dialogue des propriétés.<br><br></li>
+
+	<li>Activez la case à cocher <b>Utilise SOAP</b>.<br><br></li>
+
+	<li>Dans la zone de texte <b>VRoot SOAP</b>, spécifiez le nom du répertoire de racine virtuelle IIS à partir duquel les méthodes des composants configurés de l'application sont accessibles à distance.</li>
+</ol>
+
+<p>Si vous spécifiez le répertoire de racine virtuelle IIS <i>racinev</i> et si le nom de domaine qualifié complet de votre serveur est <i>nomserveur</i>, l'URL où votre composant est affiché en tant que service Web XML est http://<i>nomserveur</i>/<i>racinev</i>/. Le répertoire correspondant dans votre fichier système est \windows\system32\com\SoapVRoots\<i>racinev</i>\.</p>
+<br>
+</body>
+</html>

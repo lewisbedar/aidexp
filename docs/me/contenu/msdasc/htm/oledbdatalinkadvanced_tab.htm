@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="ltr">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Onglet Avancé</title>
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+
+<h1><a name="oledbdatalinkadvanced_tab"></a>Onglet Avancé</h1>
+<p>
+Utilisez l'onglet <b>Avancé</b> pour afficher et définir d'autres propriétés d'initialisation pour vos données.</p>
+<p>
+L'onglet <b>Avancé</b> de la boîte de dialogue <b>Propriétés des liaisons de données</b> est spécifique au fournisseur et n'affiche que les propriétés d'initialisation nécessaires au fournisseur OLE DB sélectionné. Pour plus d'informations sur les propriétés d'initialisation avancées, consultez la documentation jointe à votre fournisseur OLE DB.</p>
+<p>
+Le tableau suivant décrit les principales options d'initialisation.</p>
+
+<table border="1" cellpadding="5" frame="below" rules="rows">
+
+<tr valign="top">
+<td class="label" width="50%"><b>Option</b></td>
+<td class="label" width="50%"><b>Description</b></td>
+</tr>
+<tr valign="top">
+<td width="50%"><b>Niveau d'emprunt d'identité</b> </td>
+<td width="50%">Le niveau d'emprunt d'identité que le serveur est autorisé à utiliser lorsqu'il emprunte l'identité du client. Cette propriété ne s'applique qu'aux connexions réseau autres que les connexions de type Appels de procédure à distance (RPC, <i>Remote Procedure Call</i>)&nbsp;; ces niveaux d'emprunt d'identité sont similaires à ceux fournis par les RPC. Les valeurs de cette propriété correspondent directement aux niveaux d'emprunt d'identité qu'il est possible de spécifier pour les connexions RPC authentifiées, mais peuvent cependant être appliquées à des connexions autres que les RPC authentifiés. Voici les différents niveaux proposés&nbsp;:<ul>
+<li>
+<b>Anonymous</b>—Le client est anonyme vis-à-vis du serveur. Le processus serveur ne peut ni obtenir des informations d'identification à propos du client, ni emprunter l'identité du client.<br><br></li>
+<li>
+<b>Delegate</b>—Le processus peut emprunter l'identité du contexte de sécurité du client tout en agissant pour le compte du client. Le processus serveur peut également adresser des appels sortants à d'autres serveurs tout en agissant pour le compte du client.<br><br></li>
+<li>
+<b>Identify</b>—Le serveur peut obtenir l'identité du client. Le serveur a la possibilité d'emprunter l'identité du client pour une vérification de l'ACL (<i>Access Control List</i>) mais ne peut pas accéder aux objets système en tant que client.<br><br></li>
+<li>
+<b>Impersonate</b>—Le processus client peut emprunter l'identité du contexte de sécurité du client tout en agissant pour le compte du client. Ces informations sont obtenues lors de l'établissement de la connexion et non à chaque appel.</li>
+</ul>
+</td>
+</tr>
+<tr valign="top">
+<td width="50%"><b>Niveau de protection</b> </td>
+<td width="50%">Le niveau de protection des données échangées entre le client et le serveur. Cette propriété ne s'applique qu'aux connexions réseau autres que les connexions de type Appels de procédure à distance (RPC, <i>Remote Procedure Call</i>)&nbsp;; ces niveaux de protection sont similaires à ceux fournis par les RPC. Les valeurs de cette propriété correspondent directement aux niveaux d'emprunt d'identité qu'il est possible de spécifier pour les connexions RPC authentifiées, mais peuvent cependant être appliquées à des connexions autres que les RPC authentifiés. Voici les différents niveaux proposés&nbsp;:<ul>
+<li>
+<b>Call</b>—Authentifie la source de données au début de chaque requête adressée par le client au serveur.<br><br></li>
+<li>
+<b>Connect</b>—Authentifie uniquement lorsque le client établit une connexion avec le serveur.<br><br></li>
+<li>
+<b>None</b>—N'effectue aucune authentification des données envoyées au serveur.<br><br></li>
+<li>
+<b>Pkt</b>—Authentifie que toutes les données reçues proviennent du client.<br><br></li>
+<li>
+<b>Pkt Integrity</b>—Authentifie que toutes les données reçues proviennent du client et qu'elles n'ont subi aucune modification lors du transfert.<br><br></li>
+<li>
+<b>Pkt Privacy</b>—Authentifie que toutes les données reçues proviennent du client, qu'elles n'ont subi aucune modification lors du transfert et protège la confidentialité de ces données en les cryptant.</li>
+</ul>
+</td>
+</tr>
+<tr valign="top">
+<td width="50%"><b>Délai d'attente de connexion</b> </td>
+<td width="50%">Spécifie le délai d'initialisation (en secondes) accordé par le fournisseur OLE DB. Si l'initialisation n'est pas terminée dans les limites du délai défini, une erreur est générée et la connexion n'est pas établie.</td>
+</tr>
+<tr valign="top">
+<td width="50%"><b>Autorisations d'accès</b> </td>
+<td width="50%">Sélectionnez au moins l'une des autorisations suivantes&nbsp;:<ul>
+<li>
+<b>Read</b>—Lecture seule.<br><br></li>
+<li>
+<b>ReadWrite</b>—Lecture et écriture.<br><br></li>
+<li>
+<b>Share Deny None</b>—Ni l'accès en lecture, ni celui en écriture ne peut être refusé à d'autres utilisateurs.<br><br></li>
+<li>
+<b>Share Deny Read</b>—Empêche d'autres utilisateurs d'ouvrir en mode lecture.<br><br></li>
+<li>
+<b>Share Deny Write</b>—Empêche d'autres utilisateurs d'ouvrir en mode écriture.<br><br></li>
+<li>
+<b>Share Exclusive</b>—Empêche d'autres utilisateurs d'ouvrir en mode lecture/écriture. <br><br></li>
+<li>
+<b>Write</b>—Écriture seule.</li>
+</ul>
+</td>
+</tr>
+</table><br>
+<p class="indent">
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Pour plus d'informations sur l'initialisation de liaisons de données, consultez la <a href="oledbdatalinkdata_link_api_reference.htm">Référence des API de liaison de données</a>.</p>
+</body>
+</html>

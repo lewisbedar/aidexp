@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>What's New in Component Services</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_whatsnew_com_plus"></a>Nouveautés des Services de composants</h1>
+
+<p>Dans cette version, l'outil d'administration Services de composants propose de nouvelles fonctionnalités et des modifications ont été apportées à celles existantes, dans le but d'améliorer l'évolutivité, la disponibilité, la sécurité et la gestion générales des applications COM+ pour les développeurs et les administrateurs système. Pour faciliter la configuration et le déploiement de ces nouvelles fonctionnalités, les rubriques d'aide ont été mises à jour dans l'outil d'administration Services de composants et une documentation enrichie ainsi que de nouvelles rubriques de référence ont été ajoutées à la documentation du Kit de développement de plate-forme (Platform SDK). </p>
+
+<h1>Nouveau système de sécurité (D)COM</h1>
+
+<p>Windows&nbsp;XP SP2 comprend un nouveau système de sécurité pour les applications (D)COM. Ce système de sécurité permet de réduire facilement l'accessibilité des applications COM par des utilisateurs non&nbsp;autorisés.</p>
+
+<p>Outre les autorisations d'accès et d'exécution précédentes pour les applications&nbsp;COM, le nouveau système inclut une autorisation d'activation distincte. Les utilisateurs disposant d'une autorisation d'activation, mais pas d'une autorisation d'exécution, pour une application COM ne peuvent créer un proxy client pour l'application que si l'application est déjà en cours d'exécution sur le serveur. L'autorisation d'accès est toujours requise pour utiliser le proxy, de sorte que tous les utilisateurs disposant d'une autorisation d'activation doivent également bénéficier d'une autorisation d'accès.</p>
+
+<p>Les autorisations d'accès, d'exécution et d'activation sont maintenant réparties entre des autorisations locales et à distance distinctes. Les utilisateurs disposant d'une autorisation locale pour une application COM peuvent effectuer l'action autorisée uniquement sur l'ordinateur local (ordinateur sur lequel l'application est exécutée). Pour effectuer l'action à partir d'un autre ordinateur sur un réseau, les utilisateurs doivent bénéficier d'une autorisation à distance.</p>
+
+<p>Le nouveau système de sécurité comprend également une nouvelle stratégie de restriction à l'échelle de l'ordinateur. Cette stratégie limite les autorisations qui peuvent être accordées de quelque manière que ce soit (y compris en utilisant l'API <b>CoInitializeSecurity</b>). Vous pouvez, par exemple, rejeter l'accès distant à toute application COM en refusant les autorisations d'accès, d'exécution et d'activation à tous les utilisateurs auxquels s'applique la stratégie de restriction à l'échelle de l'ordinateur.</p>
+
+<p>Le tableau suivant résume la stratégie de restriction à l'échelle de l'ordinateur par défaut.</p>
+<table>
+
+<tr valign="top">
+<td class="label" width="25%"><b>Autorisation</b></td>
+<td class="label" width="25%"><b>Administrateurs</b></td>
+<td class="label" width="25%"><b>Tout le monde</b></td>
+<td class="label" width="25%"><b>Anonyme</b></td>
+</tr>
+
+<tr valign="top">
+<td width="25%">Accès</td>
+<td width="25%">Local, à distance</td>
+<td width="25%">Local, à distance</td>
+<td width="25%">Local</td>
+</tr>
+
+<tr valign="top">
+<td width="25%">Activation</td>
+<td width="25%">Locale, à distance</td>
+<td width="25%">Locale</td>
+<td width="25%">Aucune autorisation</td>
+</tr>
+
+<tr valign="top">
+<td width="25%">Exécution</td>
+<td width="25%">Locale, à distance</td>
+<td width="25%">Locale</td>
+<td width="25%">Aucune autorisation</td>
+</tr>
+</table>
+
+<p>Notez que l'utilisateur anonyme ne dispose d'aucune autorisation à distance, et que les utilisateurs autres que les administrateurs ne bénéficient pas d'autorisations d'exécution ou d'activation. Ces paramètres par défaut peuvent provoquer l'échec de scénarios existants. Pour obtenir des informations supplémentaires, consultez <a href="http://go.microsoft.com/fwlink/?LinkID=21280" target="_blank" rel="noopener">DCOM</a> sur MSDN.</p>
+
+<p>Pour plus d'informations sur le nouveau système de sécurité COM, notamment des instructions spécifiques sur la façon de définir des autorisations, consultez <a href="adcom_14ab.htm">Autorisations d'accès</a> et <a href="adcom_2p6b.htm">Autorisations d'exécution et d'activation</a>.</p>
+
+<h1>Modifications apportées aux fonctionnalités par rapport aux versions précédentes</h1>
+
+<p>Les sections suivantes décrivent brièvement les améliorations de fonctionnalités apportées à l'outil d'administration Services de composants, proposées dans de précédentes versions.</p>
+
+<p><b>Pool d'application</b></p>
+
+<p>Le nouveau service Pool d'application COM+ permet la mise à l'échelle des processus à thread unique et s'intègre au nouveau service Recyclage d'application COM+. Pour plus d'informations, consultez <a href="adapppooling_3s6f.htm">Administration du pool d'application</a>.</p>
+
+<p><b>Recyclage d'application</b></p>
+
+<p>Les performances d'une application peuvent se détériorer avec le temps en raison de problèmes tels que les fuites de mémoire, l'utilisation de ressources non évolutives et les défaillances de processus. Le service Recyclage d'application COM+ vous permet d'arrêter une application automatiquement et de la redémarrer, ce qui réinitialise un processus défectueux et réalloue la mémoire qu'il utilise. Pour avoir une explication détaillée des concepts et obtenir une procédure pas à pas pour configurer le recyclage des applications COM+, consultez <a href="adprocessrecycling_8spz.htm">Administration du recyclage d'application</a>.</p>
+
+<p><b>Partitions COM+</b></p>
+
+<p>Dans cette version, COM+ propose la prise en charge des partitions&nbsp;; il s'agit d'une fonctionnalité qui permet l'exécution simultanée de plusieurs configurations d'applications COM+ sur le même ordinateur. Cette fonctionnalité vous permet d'économiser du temps et de l'argent en évitant d'utiliser plusieurs serveurs pour gérer différentes configurations d'une application. Vous pouvez par exemple créer une configuration de «&nbsp;test&nbsp;» et une configuration de «&nbsp;développement&nbsp;» d'une application COM+. Pour avoir une explication détaillée des concepts et obtenir des procédures pas à pas pour créer et gérer des partitions COM+, consultez <a href="adpartitions_3v1v.htm">Administration des partitions COM+</a>. </p>
+
+<p><b>Service SOAP COM+</b></p>
+
+<p>Le nouveau service SOAP COM+ permet aux clients d'accéder à des composants COM configurés sur un serveur réseau à l'aide de XML et du protocole SOAP (Simple Object Access Protocol). Le service SOAP COM+ vous permet de déployer facilement vos applications COM+ sur un réseau en tant que services Web XML, tout en exerçant un contrôle centralisé. Pour plus d'informations, consultez <a href="adsoap_7qr7.htm">Administration du service SOAP COM+</a>.</p>
+
+<p><b>Passerelles d'activation de mémoire faible</b></p>
+
+<p>Dans cette version, les Services de composants vérifient automatiquement la mémoire avant de créer un serveur ou un objet COM+. Si le pourcentage de mémoire virtuelle disponible pour l'application chute au-dessous d'un seuil fixé, l'activation échoue avant la création de l'objet. En faisant échouer ces activations qui devraient normalement être exécutées, la fonctionnalité de passerelles d'activation de mémoire faible améliore considérablement la fiabilité du système. Pour plus d'informations sur cette fonctionnalité, consultez <a href="adpausedisable_7far.htm">Passerelles d'activation de mémoire faible</a>.</p>
+
+<p><b>Suspension et désactivation d'applications</b></p>
+
+<p>Les applications COM+ sont à présent plus faciles à gérer. Un administrateur peut suspendre et reprendre des applications serveur COM+ ou désactiver et activer des applications serveur ou bibliothèque COM+, ou même des composants configurés individuels. Les fonctionnalités de suspension et de désactivation empêchent les activations futures sans affecter les instances de composant existantes. Pour plus d'informations, consultez <a href="adpausedisable_6nar.htm">Administration du fonctionnement d'applications COM+</a>.</p>
+
+<p><b>Vidage du processus</b></p>
+
+<p>Le dépannage d'applications dans un environnement de production n'est pas aisé. Comment rassembler des informations sur un problème sans gêner les processus en cours d'exécution&nbsp;? COM+ fournit à présent une solution par l'intermédiaire de sa nouvelle fonctionnalité de vidage du processus. Celle-ci permet à l'administrateur système de vider la globalité de l'état d'un processus sans l'arrêter. Pour plus d'informations, consultez <a href="adprocessdump_6uer.htm">Administration de l'outil de vidage du processus</a>. </p>
+<br>
+</body>
+</html>

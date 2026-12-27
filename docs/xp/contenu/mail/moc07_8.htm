@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Surveillance de la capacit&eacute; du syst&egrave;me</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo7_monitoringsystemcapacity"></a>Surveillance de la capacit&eacute; du syst&egrave;me</h3>
+<p>
+Vous pouvez comparer l'utilisation actuelle des ressources &agrave; celle des ressources disponibles pour d&eacute;terminer si un &eacute;tat d'insuffisance des ressources est imminent. Pour surveiller les capacit&eacute;s du service SMTP, analysez &agrave; la fois les ressources physiques et les capacit&eacute;s du service SMTP. Une ressource physique atteint le maximum de ses capacit&eacute;s lorsqu'elle est occup&eacute;e &agrave; 100 pour cent du temps. Un service atteint le maximum de ses capacit&eacute;s lorsque les r&eacute;ponses aux appels du service commencent &agrave; accuser des retards.</p>
+<p>
+<b>Remarque&nbsp;&nbsp;&nbsp;</b> Pour surveiller les capacit&eacute;s physiques, la fonction <b>diskperf</b> doit &ecirc;tre activ&eacute;e. Ex&eacute;cutez la commande <b>diskperf&nbsp;-y</b> sur le serveur &agrave; surveiller et red&eacute;marrez l'ordinateur.</p>
+<p>
+Les objets &agrave; surveiller et les compteurs &agrave; utiliser sont d&eacute;crits dans le tableau suivant.</p>
+<p><table>
+<tr>
+<th valign="bottom">Objet</th>
+<th valign="bottom">Compteur</th>
+<th valign="bottom">Valeurs normales</th>
+<th valign="bottom">Description</th>
+</tr>
+<tr>
+<td>
+Disque logique</td>
+<td>
+%Temps du disque</td>
+<td>
+&lt;70%</td>
+<td>
+Pourcentage du temps &eacute;coul&eacute; pendant lequel l'unit&eacute; de disque s&eacute;lectionn&eacute;e est occup&eacute;e &agrave; r&eacute;pondre aux demandes de lecture ou d'&eacute;criture. Si les valeurs sont continuellement sup&eacute;rieures &agrave;&nbsp;70%, vous devez penser &agrave; ajouter un autre serveur&nbsp;SMTP.</td>
+</tr>
+<tr>
+<td>
+Syst&egrave;me</td>
+<td>
+% Temps processeur (Instance Total)</td>
+<td>
+&lt;70%</td>
+<td>
+Pourcentage de temps moyen pendant lequel les processeurs du syst&egrave;me sont occup&eacute;s &agrave; ex&eacute;cuter des threads actifs. Pour un syst&egrave;me multiprocesseur dans lequel tous les processeurs sont constamment occup&eacute;s, cette valeur est &eacute;gale &agrave;&nbsp;100%. S'ils sont occup&eacute;s &agrave;&nbsp;50%, cette valeur est &eacute;gale &agrave;&nbsp;50%. Si un quart seulement des processeurs sont occup&eacute;s &agrave; 100%, elle est &eacute;gale &agrave;&nbsp;25%. Cette valeur correspond &agrave; la fraction du temps d'occupation utile. &Agrave; chaque processeur est attribu&eacute; un thread inactif dans le processus inactif qui consomme les cycles non productifs du processeur qui ne sont pas utilis&eacute;s par les autres threads.</td>
+</tr>
+<tr>
+<td>
+M&eacute;moire</td>
+<td>
+Octets disponibles</td>
+<td>
+&gt;10% de la taille totale de la m&eacute;moire</td>
+<td>
+Affiche la taille de la m&eacute;moire virtuelle actuellement r&eacute;pertori&eacute;e dans les listes Zeroed, Free et Standby. La m&eacute;moire Zeroed et Free est pr&ecirc;te &agrave; &ecirc;tre utilis&eacute;e, avec la m&eacute;moire Zeroed remise &agrave; z&eacute;ro. La m&eacute;moire en attente est la m&eacute;moire supprim&eacute;e de l'espace de travail d'un processus, mais qui est encore disponible. Notez qu'il s'agit d'un comptage &agrave; un instant donn&eacute; et non pas d'une moyenne sur un intervalle de temps.</td>
+</tr>
+</table></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

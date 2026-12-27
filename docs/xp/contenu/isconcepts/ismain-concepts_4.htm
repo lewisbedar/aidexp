@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+                      "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Catalogues</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ISMain-concepts_4">Catalogues</a></h1>
+<p> Le service d'indexation stocke toutes les informations d'indexation dans des catalogues. Un catalogue comprend les informations d'indexation et les propri&eacute;t&eacute;s stock&eacute;es appartenant &agrave; un groupe sp&eacute;cifique de r&eacute;pertoires de syst&egrave;mes de fichiers. Lorsque le service d'indexation est install&eacute; avec Windows&nbsp;XP, il g&eacute;n&egrave;re automatiquement un catalogue, d&eacute;nomm&eacute; le catalogue System, qui r&eacute;pertorie le contenu de tous les lecteurs de disque connect&eacute;s en permanence. Le catalogue System contient un index de tous les documents, &agrave; l'exception de certains fichiers syst&egrave;me et temporaires. Si Services Internet (IIS) est install&eacute;, le service d'indexation cr&eacute;e &eacute;galement un catalogue Web contenant un index de IIS, le serveur virtuel par d&eacute;faut du Web.</p>
+<p>L'&eacute;tendue d'un catalogue est d&eacute;finie comme &eacute;tant l'ensemble des r&eacute;pertoires qui sont compris dans le catalogue ou qui en sont exclus. Vous pouvez d&eacute;finir les r&eacute;pertoires &agrave; inclure ou &agrave; exclure d'un catalogue. L'inclusion ou exclusion d'un r&eacute;pertoire se r&eacute;percute sur les sous-r&eacute;pertoires qui d&eacute;pendent de celui-ci. Pour plus d'informations sur la marche &agrave; suivre pour ajouter ou exclure des r&eacute;pertoires d'un catalogue, consultez <a id="specLoc" href="ismain-procedures_6a.htm">Pour inclure ou exclure un r&eacute;pertoire d'un catalogue</a>. Pour plus d'informations sur la cr&eacute;ation de catalogues, consultez <a id="specLoc" href="ismain-concepts_20.htm">Cr&eacute;ation de catalogues</a>.</p>
+<h2><a name="H2_126334178"></a>Contenu d'un document</h2>
+<p> L'index porte sur le contenu de chaque document, mis &agrave; part les mots de la liste des exceptions (articles, pr&eacute;positions, pronoms et autres). Pour afficher la liste des exceptions, consultez <a id="specLoc" href="ismain-concepts_82.htm">Liste des mots exclus</a>.
+Le contenu d'un document se compose&nbsp;:</p>
+<ul>
+<li>du texte, dans un document HTML,</li>
+<li>du corps du message, dans un article de groupe de discussion ou un message &eacute;lectronique,</li>
+<li>du corps principal, dans un document obtenu &agrave; l'aide d'un traitement de texte ou dans tout autre document.</li>
+</ul>
+<p> La taille de l'index, qui occupe la plus grande part d'un catalogue, repr&eacute;sente environ 15 &agrave; 30 pour cent de la taille totale des documents index&eacute;s.</p>
+<h3><a name="H3_126334917"></a>Propri&eacute;t&eacute;s d'un document</h3>
+<p> Les propri&eacute;t&eacute;s du document repr&eacute;sentent les caract&eacute;ristiques de celui-ci, par exemple, la date de cr&eacute;ation, le nom de l'auteur et la taille. Les valeurs de propri&eacute;t&eacute; constituent les donn&eacute;es sp&eacute;cifiques d'un document. Certaines valeurs de propri&eacute;t&eacute; sont &eacute;tablies automatiquement par le programme gr&acirc;ce auquel le document est cr&eacute;&eacute;&nbsp;; d'autres sont entr&eacute;es par l'utilisateur. Certains documents, comme ceux que g&eacute;n&egrave;re Microsoft Office, permettent aux utilisateurs de cr&eacute;er des propri&eacute;t&eacute;s personnalis&eacute;es. Les auteurs de documents HTML ont la possibilit&eacute; d'&eacute;laborer ce type de propri&eacute;t&eacute; dans les balises Meta.</p>
+<p> Toutes les propri&eacute;t&eacute;s et valeurs de propri&eacute;t&eacute; sont index&eacute;es en m&ecirc;me temps que le contenu du document et peuvent faire l'objet de recherches. La plupart des propri&eacute;t&eacute;s peuvent &eacute;galement &ecirc;tre affich&eacute;es dans la liste des r&eacute;sultats de la recherche. Certaines d'entre elles toutefois, telles que celles qui sont d&eacute;finies dans les balises Meta des documents HTML, doivent &ecirc;tre enregistr&eacute;es dans le cache de propri&eacute;t&eacute;s lors de l'indexation du document. Si cette condition n'est pas remplie, le service d'indexation ne pourra pas les r&eacute;cup&eacute;rer et les afficher dans les r&eacute;sultats de recherche. Si la s&eacute;lection par d&eacute;faut ne correspond pas &agrave; vos besoins, vous pouvez pr&eacute;ciser les propri&eacute;t&eacute;s qui doivent &ecirc;tre enregistr&eacute;es dans le cache de propri&eacute;t&eacute;s.</p>
+<p>Pour afficher les propri&eacute;t&eacute;s &agrave; enregistrer dans le cache de propri&eacute;t&eacute;s, consultez <a id="specLoc" href="ismain-procedures_7.htm">Pour afficher les propri&eacute;t&eacute;s mises en cache pour un catalogue</a>.</p>
+<p>Pour ajouter des propri&eacute;t&eacute;s au cache de propri&eacute;t&eacute;s, consultez <a id="specLoc" href="ismain-procedures_10.htm">Pour ajouter une propri&eacute;t&eacute; au cache de propri&eacute;t&eacute;s</a>.</p>
+<ul>
+<li><a id="specLoc" href="ismain-concepts_6a.htm">Colonnes du volet des d&eacute;tails des r&eacute;pertoires</a></li>
+<li><a id="specLoc" href="ismain-concepts_7b.htm">Colonnes du volet des d&eacute;tails des propri&eacute;t&eacute;s</a></li>
+</ul>
+</body>
+</html>

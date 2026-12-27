@@ -1,0 +1,62 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Effectuer une opération de récupération en cas d'arrêt du système d'exploitation</title>
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel"><a name="nt_recovingingnthalts_how_ev">Pour effectuer une opération de récupération en cas d'arrêt du système d'exploitation</a></p>
+
+<ol>
+<li>Redémarrez l'ordinateur et ouvrez une session en utilisant un compte du groupe Administrateurs.</li>
+<li>Ouvrez l'<b>Observateur d'événements</b>, archivez les événements de sécurité actuellement inscrits au journal (si vous le souhaitez), puis effacez tous les événements du journal de sécurité.</li>
+<li>Ouvrez l'Éditeur du Registre et recherchez la clé suivante&nbsp;:</li>
+<p>HKEY_LOCAL_MACHINE<wbr>\SYSTEM\CurrentControlSet\Control\Lsa </p>
+<li>Supprimez et remplacez la valeur CrashOnAuditFail en utilisant le type de données REG_DWORD et une valeur de&nbsp;1.</li>
+<li>Quittez l'Éditeur du Registre et redémarrez l'ordinateur.</li>
+</ol>
+
+<p class="caution">Attention</p>
+<ul>
+<li>Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, il est conseillé de sauvegarder les données importantes stockées dans l'ordinateur.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Si le Registre a été configuré précédemment avec la valeur CrashOnAuditFail = 1 et que le journal de sécurité est plein, <noloc>Windows&nbsp;XP</noloc> cessera de répondre et affichera le message «&nbsp;L'audit a échoué&nbsp;». Dans ce cas, appliquez la procédure précédente.</li>
+<li>Pour démarrer l'Éditeur du Registre, cliquez sur <b>Démarrer</b>, <b>Exécuter</b>, tapez <b>regedit</b>, puis cliquez sur <b>OK</b>. Pour plus d'informations sur l'Éditeur du Registre, dans le menu <b>?</b> de l'Éditeur du Registre, cliquez sur <b>Rubriques d'aide</b>.</li>
+<li>Pour que les modifications du Registre soient incorporées dans vos procédures de sauvegarde, veillez à inclure les données sur l'état du système dans le jeu de sauvegarde lorsque vous exécutez l'utilitaire de sauvegarde. </li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="nt_archivelog_how_ev.htm">Archiver un journal des événements</a></li><li><a href="els_halt_computer_howto.htm">Arrêter l&#x27;ordinateur lorsque le journal de sécurité est plein</a></li><li><a href="sag_evmonevents_15.htm">Surveillance des événements de sécurité de Windows XP</a></li></ul></p>
+
+</body>
+</html>
+
+
+ 
+ 
+ 
+ 

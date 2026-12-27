@@ -1,0 +1,230 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Pbadmin</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Pbadmin</h1>
+
+
+
+<p>Administre les annuaires téléphoniques. Utilisée sans paramètre, la commande <b>pbadmin</b> démarre l'Administrateur des annuaires téléphoniques.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>pbadmin.exe /N</b> <i>NomAnnuaireTéléphonique</i><wbr> [<b>/R</b> <i>CheminFichierRégions</i><b>\</b><i>NomFichierRégions</i>]<wbr> [<b>/P</b> <i>CheminFichierDonnées</i><b>\</b><i>NomFichierDonnées</i>] </nobr></p>
+
+<p><nobr><b>pbadmin.exe /I</b> <i>NomAnnuaireTéléphonique</i> [<b>/R</b> <i>CheminFichierRégions</i><b>\</b><i>NomFichierRégions</i> </nobr></p>
+
+<p><nobr><b>pbadmin.exe /I</b> <i>NomAnnuaireTéléphonique</i> <b>/P</b> <i>CheminFichierDonnées</i><b>\</b><i>NomFichierDonnées</i> </nobr></p>
+
+<p><nobr><b>pbadmin.exe /O</b> <i>NomAnnuaireTéléphonique NomServeur Mot de passe Utilisateur</i></nobr></p>
+
+<p><nobr><b>pbadmin.exe /B</b> <i>NomAnnuaireTéléphonique</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+
+
+	<dt><b>/N</b> <i>NomAnnuaireTéléphonique</i></dt>
+
+	<dd>Crée un annuaire téléphonique (.mdb). Le paramètre <i>NomAnnuaireTéléphonique</i> spécifie le nom du fichier à créer.</dd>
+
+
+
+
+
+
+
+	<dt><b>/</b> <i>NomAnnuaireTéléphonique</i></dt>
+
+	<dd>Importe des données dans un annuaire (.mdb) à partir d'un fichier de régions (.txt) ou d'un fichier d'annuaire téléphonique&nbsp;(.pbk ou .txt). Le paramètre <i>NomAnnuaireTéléphonique</i> spécifie l'annuaire téléphonique dans lequel vous voulez importer les données. Vous devez utiliser le paramètre <b>/R</b> ou <b>/P</b> avec le paramètre <b>/I</b>.</dd>
+
+
+
+	<dt><b>/R</b> <i>CheminFichierRégions</i><b>\</b><i>NomFichierRégions</i></dt> 
+
+	<dd>Spécifie l'emplacement et le nom du fichier de régions que vous voulez importer dans un annuaire téléphonique.</dd>
+
+
+
+	<dt><b>/P</b> <i>CheminFichierDonnées</i><b>\</b><i>NomFichierDonnées</i></dt> 	<dd>Spécifie l'emplacement et le nom du fichier d'annuaire téléphonique&nbsp;(.pbk or .txt) que vous voulez importer dans un annuaire téléphonique.</dd>
+
+
+
+	<dt><b>/O</b> <i>NomAnnuaireTéléphonique NomServeur Mot de passe Utilisateur</i></dt>
+
+	<dd>Configure les options d'un annuaire téléphonique. Le paramètre <i>NomAnnuaireTéléphonique</i> spécifie le nom de l'annuaire téléphonique pour lequel vous voulez définir des options. Le paramètre <i>NomServeur</i> spécifie le nom du serveur sur lequel l'annuaire téléphonique est publié. Le paramètre <i>NomUtilisateur</i> spécifie un compte utilisateur avec des autorisations&nbsp;FTP sur le serveur&nbsp;PBS (Phone Book Service). Le paramètre <i>Mot de passe</i> spécifie le mot de passe du compte utilisateur sur le serveur&nbsp;PBS.</dd>
+
+
+
+	<dt><b>/B</b> <i>NomAnnuaireTéléphonique</i></dt>
+
+	<dd>Publie un annuaire téléphonique. Le paramètre <i>NomAnnuaireTéléphonique</i> spécifie le nom de l'annuaire téléphonique à publier. Avant d'utiliser le paramètre <b>/B</b>, vous devez configurer l'annuaire téléphonique avec le paramètre <b>/O</b>.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Pour créer un annuaire téléphonique (.mdb), utilisez la syntaxe&nbsp;suivante&nbsp;:</li>
+
+<p><nobr><b>pbadmin.exe /N</b> <i>NomAnnuaireTéléphonique</i><wbr> [<b>/R</b> <i>CheminFichierRégions</i><b>\</b><i>NomFichierRégions</i>]<wbr> [<b>/P</b> <i>CheminFichierDonnées</i><b>\</b><i>NomFichierDonnées</i>] </nobr></p>
+
+
+
+<li>Pour importer des données dans un annuaire téléphonique à partir d'un fichier de régions, utilisez la syntaxe suivante&nbsp;:</li>
+
+<p><nobr><b>pbadmin.exe /I</b> <i>NomAnnuaireTéléphonique</i> [<b>/R</b> <i>CheminFichierRégions</i><b>\</b><i>NomFichierRégions</i> </nobr></p>
+
+
+
+<li>Pour importer des données dans un annuaire téléphonique à partir d'un fichier d'annuaire téléphonique&nbsp;(.pbk) ou d'un fichier texte&nbsp;(.txt) au format approprié, utilisez la syntaxe suivante&nbsp;:</li>
+
+<p><nobr><b>pbadmin.exe /I</b> <i>NomAnnuaireTéléphonique</i> <b>/P</b> <i>CheminFichierDonnées</i><b>\</b><i>NomFichierDonnées</i> </nobr></p>
+
+
+
+<li>Pour configurer les options de publication d'un annuaire téléphonique, utilisez la syntaxe&nbsp;suivante&nbsp;:</li>
+
+<p><nobr><b>pbadmin.exe /O</b> <i>NomAnnuaireTéléphonique NomServeur Mot de passe Utilisateur</i></nobr></p>
+
+
+
+<li>Pour publier un annuaire téléphonique, utilisez la syntaxe&nbsp;suivante&nbsp;:</li>
+
+<p><nobr><b>pbadmin.exe /B</b> <i>NomAnnuaireTéléphonique</i></nobr></p>
+
+
+
+<li>Pour <b>pbadmin</b>, le terme «&nbsp;annuaire&nbsp;» fait référence à un annuaire téléphonique&nbsp;(.mdb), et le terme «&nbsp;fichier annuaire&nbsp;» fait référence à un fichier d'annuaire téléphonique&nbsp;(.pbk).</li>
+
+
+
+<li>Les paramètres de la ligne de commande respectent la casse. </li>
+
+
+
+<li>Un annuaire téléphonique doit comporter au maximum huit caractères et ne doit pas comporter uniquement des chiffres. Il ne doit contenir aucun espace ni les symboles suivants&nbsp;: <b>! , ; * = / \ : ? ' &quot; &lt; &gt; | . &amp; % {} [] @ ( )  &acute; ` ~ </b></li>
+
+
+
+<li>Si vous spécifiez un chemin d'accès, vous devez spécifier le chemin complet. Vous ne pouvez pas utiliser d'espaces dans le chemin d'accès à l'annuaire téléphonique, à un fichier d'annuaire téléphonique ou à un fichier de régions.</li>
+
+
+
+<li>Pour utiliser la commande <b>pbadmin</b>, vous devez installer l'Administrateur des annuaires téléphoniques puis taper la commande à partir de l'annuaire&nbsp;PBA. Pour installer l'Administrateur des annuaires téléphoniques, insérez le CD d'installation de Windows&nbsp;XP&nbsp;Professionnel ou de <noloc>Windows&nbsp;2000</noloc> dans votre lecteur de <nobr>CD-ROM</nobr>, puis cliquez sur <b>Parcourir ce CD</b>. Ouvrez le dossier <b>VALUEADD</b>, ouvrez le dossier <b>MSFT</b>, ouvrez le dossier <b>MGMT</b>, puis ouvrez le dossier&nbsp;<b>PBA</b>. Double-cliquez sur <b>PBAINST</b>, puis suivez les instructions qui s'affichent à l'écran.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>Dans les exemples suivants, des données fictives sont utilisées.</p>
+
+<p>Pour créer un annuaire nommé Références, tapez&nbsp;:</p>
+
+<p><b>pbadmin.exe /N Références</b></p>
+
+<p>Pour importer des données dans un annuaire téléphonique nommé Références à partir d'un fichier de régions nommé Région1.txt qui est situé dans le répertoire C:\Temp, tapez&nbsp;:</p>
+
+<p><b>pbadmin.exe /I Références /R C:\Temp\Région1.txt</b></p>
+
+<p>Pour configurer un annuaire téléphonique avec le nom Références, le nom de serveur Rainier, le nom d'utilisateur PaulB et le mot de passe MonMotdePasse, tapez&nbsp;:</p>
+
+<p><b>pbadmin.exe /O Références Rainier PaulB MonMotdePasse</b></p>
+
+<p>Pour publier un annuaire nommé Références, tapez&nbsp;:</p>
+
+<p><b>pbadmin.exe /B Références</b></p>
+
+
+
+<p><a href="ntcmds_shelloverview.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+					  
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Nouvelles façons d'effectuer des tâches courantes</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Nouvelles façons d'effectuer des tâches courantes</h1>
+
+<p>
+L'Éditeur de stratégie système a fait son apparition dans Windows&nbsp;NT&nbsp;4.0, où il pouvait être utilisé pour créer une <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégie</a> système contrôlant l'environnement de travail et les actions de l'utilisateur, et pour faire appliquer les paramètres relatifs à la configuration système sur tous les ordinateurs équipés de Windows&nbsp;NT 4.0. Les stratégies définissent les divers composants de l'environnement du Bureau, notamment les applications disponibles aux utilisateurs, les applications visibles sur leur Bureau et les options qui s'affichent dans le menu <b>Démarrer</b>. </p>
+
+<p>Si vous effectuez une mise à niveau de Windows&nbsp;NT&nbsp;4.0 vers Windows&nbsp;XP, vous constaterez que <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> et ses extensions remplacent un grand nombre d'outils que vous connaissez. Le tableau suivant liste les différences entre Windows&nbsp;NT&nbsp;4.0 et Windows&nbsp;XP en ce qui concerne la création d'une stratégie système. </p>
+
+<table>
+<tr>
+<th>Pour</th>
+<th>Dans Windows&nbsp;NT&nbsp;4.0, utilisez</th>
+<th>Dans Windows&nbsp;XP, utilisez</th>
+</tr>
+
+<tr>
+<td>Définir des stratégies pour les utilisateurs et les ordinateurs d'un <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">site</a></td><td>Non applicable</td><td>Stratégie de groupe, accessible via <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sites et services Active Directory</a></td>
+</tr>
+<tr>
+<td>Définir des stratégies pour les utilisateurs et les ordinateurs d'un <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a></td>
+<td>Éditeur de stratégie système (Poledit.exe)</td>
+<td>Stratégie de groupe, accessible via <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a></td>
+
+</tr>
+<tr>
+<td>Définir des stratégies pour les utilisateurs et les ordinateurs d'une <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a></td>
+<td>Non applicable</td>
+<td>Stratégie de groupe, accessible via <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a></td>
+
+</tr>
+
+<tr>
+<td>Utiliser des groupes de sécurité pour filtrer l'étendue de la stratégie</td>
+<td>Non applicable</td>
+<td>Modifiez l'option d'autorisation pour <b>Appliquer la stratégie de groupe</b> sous l'onglet <b>Sécurité</b> de la boîte de dialogue des propriétés de l'objet Stratégie de groupe. </td>
+</tr>
+
+<tr>
+<td>Gérer des logiciels</td>
+<td>Pour un administrateur, Systems Management Server. Pour un utilisateur, Ajout/Suppression de programmes du Panneau de configuration.</td>
+<td>Systems Management Server et les trois outils d'installation de logiciels et de maintenance&nbsp;:
+<ul>
+<li><a id="specLoc" href="ade.htm">Installation de logiciel</a>, une extension du composant logiciel enfichable Stratégie de groupe</li>
+<li>Windows Installer</li>
+<li><a id="specloc" href="sag_adeconcepts_08.htm">Fonction Ajout/Suppression de programmes du Panneau de configuration</a></li>
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+<td>Créer une interface pour que l'utilisateur puisse modifier le Registre en toute sécurité</td>
+<td>Modèles d'administration de style Windows&nbsp;NT&nbsp;4.0 pour l'Éditeur de stratégie système</td>
+<td>Modèles d'administration de style Windows&nbsp;XP pour Stratégie de groupe
+<p>
+Consultez <a id="specloc" href="adminad.htm">Rôle des modèles d'administration</a> pour savoir comment l'utilisation des fichiers .adm a changé dans Windows&nbsp;XP.</p>
+
+</td>
+
+</tr>
+
+<tr>
+<td>Effectuer des tâches d'administration générales</td>
+<td>Assistants d'administration, Gestionnaire des utilisateurs et Gestionnaire de serveur</td>
+<td>Composants logiciels enfichables <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">Microsoft Management Console (MMC)</a>, en particulier <br><a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">Utilisateurs et ordinateurs Active Directory</a>, <br><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sites et services Active Directory</a> <br>et <a id="specloc" href="howtostart.htm">Stratégie de groupe</a> et ses extensions.
+</td>
+
+</tr>
+</table>
+
+<p>Si vous effectuez une mise à niveau de Windows&nbsp;2000 vers Windows&nbsp;XP, vous constaterez que l'utilisation de la Redirection de dossiers a été simplifiée, comme décrit dans le tableau suivant.</p>
+
+<table>
+<tr>
+	<th>Pour</th>
+	<th>Dans Windows&nbsp;2000, utilisez</th>
+	<th>Dans Windows&nbsp;XP, utilisez</th>
+</tr>
+<tr>
+	<td>Rediriger un dossier spécial vers un partage à l'aide d'un chemin UNC personnalisé pour l'utilisateur</td>
+	<td>Un chemin UNC contenant %nom_utilisateur%, par exemple, \\serveur\partage\%nom_utilisateur%\Mes documents</td>
+	<td>Boîte de dialogue Propriétés du dossier spécial (consultez <a id="specloc" href="gpx_redirectroot.htm">Pour rediriger des dossiers spéciaux vers le répertoire racine</a>)</td>
+</tr>
+</table>
+
+
+
+
+</body>
+</html>
+
+
+

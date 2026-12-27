@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Autoriser des utilisateurs WMI et d&eacute;finir des autorisations</title> <link rel="stylesheet" media="screen" type="text/css" href="coua.css"> <link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+</head>
+<body>
+<p class="proclabel"><a name="wmi_add_user_or_group">Pour autoriser des utilisateurs WMI et d&eacute;finir des autorisations</a></p>
+<ol>
+	<li>Cliquez sur l'onglet <b>S&eacute;curit&eacute;</b>.</li>
+	<li>S&eacute;lectionnez l'espace de noms pour lequel vous souhaitez accorder un acc&egrave;s utilisateur ou groupe, puis cliquez sur <b>S&eacute;curit&eacute;</b>.</li>
+	<li>Dans la bo&icirc;te de dialogue <b>S&eacute;curit&eacute;</b>, cliquez sur <b>Ajouter</b>.</li>
+	<li>Ex&eacute;cutez une des &eacute;tapes suivantes&nbsp;:</li>
+<ul>
+	<li>Si vous d&eacute;finissez des autorisations sur un ordinateur local, dans la bo&icirc;te de dialogue <b>S&eacute;lectionnez Utilisateurs, Ordinateurs ou Groupes</b>, dans la zone <b>Chercher dans</b>, s&eacute;lectionnez le domaine qui contient l'utilisateur ou le groupe que vous souhaitez ajouter. Ensuite, dans la liste <b>Nom</b>, double-cliquez sur le nom de l'utilisateur ou du groupe &agrave; ajouter, ou tapez le nom dans la zone inf&eacute;rieure, et cliquez sur <b>OK</b>.</li>
+	<li>Si vous d&eacute;finissez des autorisations sur un ordinateur distant, dans la bo&icirc;te de dialogue <b>Ajouter un utilisateur</b>, tapez le nom de l'utilisateur ou du groupe que vous souhaitez ajouter, puis cliquez sur <b>OK</b>.</li>
+</ul>
+	<li>Dans la bo&icirc;te de dialogue <b>S&eacute;curit&eacute;</b>, dans le groupe <b>Autorisations</b>, s&eacute;lectionnez les autorisations &agrave; octroyer ou &agrave; refuser au nouvel utilisateur ou au nouveau groupe.</li>
+<table>
+<tr>
+<th>Niveau</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Activer</td>
+<td>Autorise l'acc&egrave;s en lecture aux objets appartenant &agrave; l'espace de noms.</td>
+</tr>
+<tr>
+<td>M&eacute;thodes d'ex&eacute;cution</td>
+<td>Autorise l'ex&eacute;cution des m&eacute;thodes d'objets export&eacute;es &agrave; partir du Gestionnaire d'objets CIM.</td>
+</tr>
+<tr>
+<td>&Eacute;criture compl&egrave;te</td>
+<td>Autorise l'acc&egrave;s complet en lecture/&eacute;criture/suppression &agrave; tous les objets, classes et instances CIM.</td>
+</tr>
+<tr>
+<td>&Eacute;criture partielle</td>
+<td>Autorise l'acc&egrave;s en &eacute;criture aux objets statiques du r&eacute;pertoire de stockage.</td>
+</tr>
+<tr>
+<td>&Eacute;criture fournisseur</td>
+<td>Autorise l'acc&egrave;s en &eacute;criture aux objets propos&eacute;s par le fournisseur.</td>
+</tr>
+<tr>
+<td>S&eacute;curit&eacute; de lecture</td>
+<td>Autorise l'acc&egrave;s en lecture seule aux informations de s&eacute;curit&eacute; WMI.</td>
+</tr>
+<tr>
+<td>Modifier la s&eacute;curit&eacute;</td>
+<td>Autorise l'acc&egrave;s en lecture/&eacute;criture aux informations de s&eacute;curit&eacute; WMI.</td>
+</tr>
+<tr>
+<td>Acc&egrave;s distant</td>
+<td>Accorde &agrave; un ordinateur distant les m&ecirc;mes droits que ceux qui sont octroy&eacute;s lors de la connexion &agrave; partir d'un ordinateur local.</td>
+</tr>
+</table>
+</ol>
+<p class="note">Remarques</p>
+<ul>
+	<li>Vous pouvez d&eacute;finir des autorisations sur un ordinateur distant aussi bien que sur un ordinateur local. 
+Pour acc&eacute;der &agrave; un ordinateur distant, cliquez sur l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>Modifier</b>, sur <b>Un autre ordinateur</b>, puis tapez le nom de l'ordinateur auquel vous souhaitez vous connecter.
+</li>
+<li>Sur les ordinateurs ex&eacute;cutant Windows&nbsp;95 ou Windows&nbsp;98, tous les utilisateurs poss&egrave;dent le contr&ocirc;le total au niveau local. Les param&egrave;tres de s&eacute;curit&eacute; ne sont applicables qu'aux connexions &agrave; distance &agrave; un ordinateur ex&eacute;cutant Windows&nbsp;95 ou Windows&nbsp;98.</li>
+<li>Windows&nbsp;95 et Windows&nbsp;98 ne reconnaissent pas les groupes, si bien que les autorisations doivent &ecirc;tre d&eacute;finies pour chaque utilisateur individuel.</li>
+<li>Pour supprimer l'autorisation d'acc&egrave;s aux services WMI accord&eacute;e &agrave; un utilisateur ou &agrave; un groupe, s&eacute;lectionnez cet utilisateur ou ce groupe, puis cliquez sur <b>Supprimer</b>.</li>
+<li>Sur les ordinateurs ex&eacute;cutant Windows&nbsp;NT 4.0, vous pouvez cliquer sur <b>Options avanc&eacute;es</b> dans la bo&icirc;te de dialogue <b>S&eacute;curit&eacute;</b> pour d&eacute;finir des autorisations sp&eacute;ciales.</li>
+<li>Pour ajouter des utilisateurs &agrave; un groupe, utilisez le composant Utilisateurs et groupes locaux de Windows&nbsp;2000.</li>
+</ul>
+</body>
+</html>

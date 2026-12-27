@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Installer les services TCP/IP simples</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_SimpTcpInstall">Pour installer les Services TCP/IP simples</a></p>
+
+
+
+<ol>
+
+<li>
+
+Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Ajout/Suppression de programmes</a> dans le Panneau de configuration.</li>
+
+<li>Cliquez sur <b>Ajouter/Supprimer des composants Windows</b>.</li>
+
+<li>Dans la liste <b>Composants</b>, cliquez sur <b>Services de mise en r&eacute;seau</b>, puis sur <b>D&eacute;tails</b>.</li>
+
+<li>Dans la zone <b>Sous-composants de Services de mise en r&eacute;seau</b>, cliquez sur <b>Services TCP/IP simples</b>, puis sur <b>OK</b>.</li>
+
+<li>Cliquez sur <b>Suivant</b>.</li>
+
+<li>Si vous y &ecirc;tes invit&eacute;, tapez le chemin d'acc&egrave;s des fichiers de distribution de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, puis cliquez sur <b>OK</b>.</li>
+
+<li>Cliquez sur <b>Terminer</b>, puis sur <b>Fermer</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="addremprog">XOX</span></noloc>
+
+</li>
+
+<li>
+
+<noloc><span class="reuse" id="para10">XOX</span></noloc>
+
+</li>
+
+<li>
+
+Les services <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> simples de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> permettent la prise en charge des services <nobr>TCP/IP</nobr> optionnels r&eacute;pertori&eacute;s dans le tableau ci-dessous.
+
+</li>
+
+<table>
+
+<tr>
+
+<th>
+
+Protocole</th>
+
+<th>Description&nbsp;:</th>
+
+<th>RFC</th>
+
+</tr>
+
+<tr>
+
+<td>CHARGEN (Character Generator)</td>
+
+<td>Envoie des donn&eacute;es compos&eacute;es &agrave; partir du jeu de 95&nbsp;caract&egrave;res ASCII imprimables. Constitue un outil de d&eacute;bogage utile pour tester ou d&eacute;panner une imprimante en ligne.</td>
+
+<td>864</td>
+
+</tr>
+
+<tr>
+
+<td>Daytime</td>
+
+<td>Renvoie des messages contenant des informations sur le jour de la semaine, le mois, le jour, l'heure actuelle (au format <i>hh:mm:ss</i>) et le fuseau horaire. Certains programmes utilisent la sortie de ce service pour d&eacute;boguer ou surveiller les variations de l'horloge syst&egrave;me ou de celle d'un autre h&ocirc;te.</td>
+
+<td>867</td>
+
+</tr>
+
+<tr>
+
+<td>Discard</td>
+
+<td>Ignore tous les messages re&ccedil;us sur ce port, sans envoyer de r&eacute;ponse ni d'accus&eacute; de r&eacute;ception. Peut servir de port nul pour la r&eacute;ception et le routage de messages de test <nobr>TCP/IP</nobr> au cours de l'installation et de la configuration du r&eacute;seau. Peut &eacute;galement, dans certains cas, &ecirc;tre utilis&eacute; par certains programmes comme fonction de suppression de messages.</td>
+
+<td>863</td>
+
+</tr>
+
+<tr>
+
+<td>Echo</td>
+
+<td>Renvoie en &eacute;cho les donn&eacute;es provenant des messages re&ccedil;us sur le port de ce serveur. Peut s'av&eacute;rer utile comme outil de d&eacute;bogage et de surveillance du r&eacute;seau.</td>
+
+<td>862</td>
+
+</tr>
+
+<tr>
+
+<td>QUOTE (Quote of the Day)</td>
+
+<td>Renvoie une citation sous la forme d'un message comportant une ou plusieurs lignes de texte. Les citations sont prises au hasard dans le fichier&nbsp;: <i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">racine_syst&egrave;me</a></i>\System32\Drivers\Etc\Quotes. Un exemple de fichier de citations est install&eacute; en m&ecirc;me temps que les Services TCP/IP simples. Si ce fichier n'existe pas, le service de citations ne fonctionne pas.</td>
+
+<td>865</td>
+
+</tr>
+
+</table>
+
+<li>Tous ces services de protocoles sont reconnus comme des normes utilisables sur Internet&nbsp;; la d&eacute;finition et la description de chacun d'entre eux figurent dans le document RFC (<i>Request for Comments</i>) sp&eacute;cifi&eacute; dans le tableau. Pour plus d'informations sur ces services de protocoles, consultez les RFC.</li>
+
+<li>Installez les services TCP/IP simples uniquement si vous avez besoin d'utiliser votre ordinateur tout sp&eacute;cialement pour g&eacute;rer les communications avec d'autres syst&egrave;mes utilisant ces services de protocoles.</li>
+
+<li>Une fois ces services install&eacute;s, vous ne pourrez pas les activer ou les d&eacute;sactiver individuellement.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_add_standards.htm">RFC TCP/IP</a></li><li><a href="../addremov/win_addprog_install_windows_component.htm">Ajouter ou supprimer un composant Windows</a></li><li><a href="../addremov/win_addprog_window_component.htm">Vue d&#x27;ensemble de l&#x27;application Ajout/Suppression de programmes</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Planification des enregistrements de protocole</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo7_tranlogplanning"></a>Planification des enregistrements de protocole</h3>
+<p>
+Consultez les informations suivantes pour d&eacute;terminer comment utiliser la fonction de consignation pour le service SMTP de Microsoft avec les autres services&nbsp;IIS (Internet Information Services).</p>
+<h3>Utilisation des param&egrave;tres par d&eacute;faut</h3>
+<p>
+Si vous utilisez les param&egrave;tres par d&eacute;faut pour tous les services&nbsp;IIS, les journaux de transactions sont g&eacute;n&eacute;r&eacute;s tous les jours pour l'ensemble des services. Le format des fichiers diff&egrave;re cependant. Le format de fichier par d&eacute;faut pour les services Web et FTP est le format de fichier journal &eacute;tendu&nbsp;W3C (World Wide Web Consortium). Les transactions de ces services sont combin&eacute;es dans un fichier avec les options par d&eacute;faut uniquement pour ce format. Le format de fichier journal du service SMTP de Microsoft est identique &agrave; celui du fichier journal de Microsoft IIS. Les transactions sont enregistr&eacute;es dans un fichier distinct.</p>
+<h3>Choix du format &agrave; utiliser</h3>
+<p>
+Les formats de fichier journal par d&eacute;faut pour les services IIS diff&egrave;rent. Pour fusionner les enregistrements de tous les services dans un seul fichier, choisissez un format identique pour l'ensemble des services. Lorsque vous choisissez un format, vous devez aussi d&eacute;terminer la fa&ccedil;on dont vous souhaitez consulter les donn&eacute;es. Parmi les quatre formats disponibles, trois consignent les enregistrements dans des fichiers texte au format&nbsp;ASCII, en utilisant soit l'espace, soit la virgule comme s&eacute;parateur. Une de ces options permet de consigner les enregistrements dans une base de donn&eacute;es conforme au standard ODBC.</p>
+<h3>Choix de configuration du fichier journal</h3>
+<p>
+Pour configurer les fichiers journaux des transactions, vous devez tenir compte de trois &eacute;l&eacute;ments.</p>
+<p><table>
+<tr>
+<th valign="bottom">&Eacute;l&eacute;ment</th>
+<th valign="bottom">Description</th>
+</tr>
+<tr>
+<td>
+Fr&eacute;quence d'enregistrement</td>
+<td>
+Choisissez de consigner les &eacute;v&eacute;nements dans un fichier journal quotidiennement, hebdomadairement ou mensuellement.</td>
+</tr>
+<tr>
+<td>
+Contenu du fichier journal</td>
+<td>
+D&eacute;terminez le contenu &agrave; enregistrer dans un fichier journal. Si vous utilisez les noms de fichiers par d&eacute;faut pour tous les services&nbsp;IIS et un format identique, les enregistrements des transactions peuvent &ecirc;tre fusionn&eacute;s dans un m&ecirc;me fichier journal. Si vous utilisez un format identique pour tous les services mais que vous souhaitez utiliser un fichier distinct pour le service SMTP, vous devez indiquer un fichier distinct comme fichier journal des transactions.</td>
+</tr>
+<tr>
+<td>
+Taille du fichier journal</td>
+<td>
+D&eacute;terminez si la taille du fichier doit &ecirc;tre illimit&eacute;e ou limit&eacute;e &agrave; un volume particulier.</td>
+</tr>
+</table></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

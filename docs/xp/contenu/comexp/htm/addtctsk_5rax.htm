@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring DTC Security</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_configuring_ms_dtc_security"></a>Configuration de la sécurité DTC</h2>
+
+<p>Les deux principales tâches pour la configuration de la sécurité DTC sont les suivantes&nbsp;:
+
+<ul type="disc">
+	<li>modification des paramètres de sécurité par défaut&nbsp;;<br><br></li>
+
+	<li>spécification du compte de connexion DTC.</li>
+</ul>
+
+<p><b>Pour modifier les paramètres de sécurité par défaut de DTC</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, dans le dossier <b>Ordinateurs</b>, cliquez avec le bouton droit sur l'ordinateur local, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Cliquez sur le bouton <b>Configuration de la sécurité</b>.<br><br></li>
+
+	<li>Dans la page <b>Configuration de la sécurité</b>, sous <b>Paramètres de sécurité</b>, activez les cases à cocher situées en regard des types d'accès que vous voulez autoriser.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b> pour revenir à la boîte de dialogue des propriétés de l'ordinateur.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p><b>Pour modifier le compte d'utilisateur par défaut</b></p>
+
+<p class="indent"><b><b>Attention</b></b>&nbsp;&nbsp;&nbsp;Ne modifiez pas le compte d'utilisateur par défaut à l'aide de la page <b>Propriétés de Distributed Transaction Coordinator</b> dans l'outil d'administration Services locaux. La modification du compte d'utilisateur par défaut par l'intermédiaire de la page <b>Propriétés de Distributed Transaction Coordinator</b> peut entraîner un échec du démarrage de DTC, car des modifications nécessaires n'ont pas été apportées au catalogue COM+. Un risque en termes de sécurité se pose également, car DTC peut alors s'exécuter sous un compte non valide.
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, dans le dossier <b>Ordinateurs</b>, cliquez avec le bouton droit sur l'ordinateur local, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Cliquez sur le bouton <b>Configuration de la sécurité</b>.<br><br></li>
+
+	<li>Dans la page <b>Configuration de la sécurité</b>, sous <b>Compte de connexion DTC</b>, entrez le nom d'utilisateur, le mot de passe et la confirmation du mot de passe. Si vous ne connaissez pas le nom qualifié complet de l'utilisateur, cliquez sur <b>Parcourir</b> pour le rechercher.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b> pour revenir à la fenêtre des propriétés de l'ordinateur.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

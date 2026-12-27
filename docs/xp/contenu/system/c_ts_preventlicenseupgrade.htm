@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Empêcher la mise à jour de licence</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Empêcher la mise à jour de licence</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Services Terminal Server\Licence\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique la façon dont un serveur de licences distribue les mises à niveau de licences aux serveurs Terminal Server exécutant Windows 2000. </p><p>Un serveur de licences tente de fournir la licence d'accès client la plus appropriée à une connexion. Par exemple, il fournit un jeton de licence d'accès client Windows 2000 Terminal Server aux clients qui se connectent à un serveur Terminal Server exécutant le système d'exploitation Windows 2000 et un jeton de licence d'accès client de la famille Windows Server 2003 pour une connexion à un serveur Terminal Server exécutant Windows Server 2003. </p><p>Par défaut, ce paramètre propre à chaque ordinateur permet à un serveur de licences de fournir un jeton de licence d'accès client de la famille Windows Server 2003, si disponible, à un serveur Terminal Server exécutant le système d'exploitation Windows 2000 si aucun jeton de licence d'accès client Windows 2000 Server n'est disponible. </p><p>Si vous activez ce paramètre, lorsqu'un serveur Terminal Server exécutant Windows 2000 Server demande une licence, mais qu'aucun jeton de licence d'accès client Windows 2000 Server n'est disponible, une licence d'accès client temporaire est délivrée si le client n'en a reçu aucune. Dans le cas contraire, aucune licence d'accès client n'est délivrée et la connexion du client est refusée, sauf si le serveur Terminal Server est dans sa période de grâce. </p><p>Si vous désactivez ce paramètre, le comportement par défaut est appliqué. </p><p>Si vous ne configurez pas ce paramètre, le comportement du serveur de licences est celui par défaut.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Prise en compte des délais de deux secondes et des longs blocs de texte dans Switch.inf</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_how_gtlb"></a>Prise en compte des délais de deux secondes et des longs blocs de texte dans Switch.inf</h1>
+
+<p>
+Si l'ordinateur auquel vous vous connectez provoque un délai de deux secondes dans le flux de données de réponse envoyé à votre ordinateur, le <a class="glossaire" role="button" tabindex="0" title="Ordinateur Windows exécutant le service de routage et d&#x27;accès distant et configuré pour fournir un accès à distance.">serveur d'accès à distance</a> considère que ce délai signifie la fin de la réponse. Ces délais, qui peuvent être placés n'importe où (même entre des mots), sont détectés par les diagnostics du modem. Pour plus d'informations, consultez <a id="specLoc" href="../mode/mode_log_commands.htm">Pour enregistrer l'historique et afficher les commandes du modem</a>. </p>
+
+<p>
+Si le script que vous avez écrit échoue sans raison apparente, utilisez les diagnostics du modem et recherchez dans <i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a></i>\ModemLog_<i>modèle</i>.txt si une réponse se termine au milieu d'un mot. <i>Modèle</i> est le nom du modem tel qu'il apparaît dans la liste des modems installés au niveau de la boîte de dialogue <b>Propriétés du modem</b>. Si une réponse se termine au milieu d'un mot, votre script doit tenir compte du délai de deux secondes. La manière la plus simple est d'inclure la commande suivante&nbsp;:</p>
+
+<pre><code>COMMAND=&lt;cr&gt;
+</code></pre>
+
+<p>
+Vous pouvez accéder à la fin des longs blocs de texte qui contiennent plusieurs délais à l'aide du mot clé LOOP= et en faisant correspondre le texte à la fin d'un bloc. Exemple&nbsp;:</p>
+
+<pre><code>COMMAND=&lt;cr&gt;<p>
+OK=&lt;match&gt;"Enter the service to start:"</p><p>
+LOOP=&lt;ignore&gt;</p>
+
+</code></pre>
+
+<p>Dans cet exemple, la connexion réseau envoie une commande nulle (délai de deux secondes). La connexion réseau attend que le message «&nbsp;Entrez le service à démarrer&nbsp;:&nbsp;» s'affiche. S'il s'agit d'un long bloc de texte, la connexion ne trouve pas la chaîne. Elle accède alors à la commande <b>LOOP</b>. La commande <b>LOOP</b> force Connexions réseau à revenir à la ligne du dessus et fait en sorte que la connexion attende l'apparition du message «&nbsp;Entrez le service à démarrer&nbsp;:&nbsp;» dans la seconde réponse. De cette façon, vous pouvez contourner les longs blocs de texte jusqu'à ce que vous atteigniez le texte de l'invite désirée.</p>
+
+<p>Pour plus d'informations sur l'activation d'un script Switch.inf, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>. Pour plus d'informations sur les scripts Switch.inf, consultez <a id="specLoc" href="ras_how_arluss.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Switch.inf</a>.</p>
+
+</body>
+</html>

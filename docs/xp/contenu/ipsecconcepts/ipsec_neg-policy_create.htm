@@ -1,0 +1,88 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Ajouter ou modifier des actions de filtrage</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<p class="proclabel"><a name="a_ipsec_neg-policy_create">Pour ajouter ou modifier des actions de filtrage</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier. </li>
+<li>Double-cliquez sur la règle à modifier, puis cliquez sur l'onglet <b>Action de filtrage</b>.</li>
+
+<li>Indiquez si vous souhaitez utiliser l'Assistant Action de filtrage&nbsp;:
+<ul>
+<li>
+Pour utiliser l'Assistant Action de filtrage, qui vous guidera tout au long du processus, assurez-vous que la case à cocher <b>Utiliser l'Assistant Ajout</b> est activée, puis suivez les instructions affichées à l'écran.
+</li>
+<li>
+Pour ajouter manuellement une action de filtrage, assurez-vous que la case à cocher <b>Utiliser l'Assistant Ajout</b> est désactivée, puis cliquez sur <b>Ajouter</b>.
+</li>
+</ul>
+<li>
+Pour modifier une action de filtrage, double-cliquez sur celle-ci.
+</li>
+</li>
+<li>Choisissez un type d'action de filtrage&nbsp;:</li>
+<ul>
+<li>Cliquez sur <b>Autoriser</b> pour permettre la réception ou l'envoi de paquets en texte brut. Aucune sécurité ne sera exigée pour ces paquets.</li>
+
+<li>Cliquez sur <b>Refuser</b> pour bloquer des paquets. Aucune sécurité ne sera exigée pour ces paquets.</li>
+
+<li>Cliquez sur <b>Négocier la sécurité</b> afin d'utiliser la liste des méthodes de sécurité par <b>Ordre de préférence des méthodes de sécurité</b> pour sécuriser les paquets. Les exigences en matière de sécurité seront acceptées pour ces paquets.</li>
+</ul>
+
+<li>Si vous avez choisi <b>Négocier la sécurité</b>, ajoutez de nouvelles méthodes de sécurité ou modifiez celles qui existent déjà pour l'action de filtrage.</li>
+
+<li>Si vous ne souhaitez pas bloquer les communications entrantes non sécurisées, mais voulez vous assurer que toutes les communications sortantes et toutes les communications bidirectionnelles suivantes seront sécurisées, activez la case à cocher <b>Accepter les communications non sécurisées, mais toujours répondre en utilisant IPSec</b>.</li>
+
+<li>Si vous souhaitez autoriser la communication avec d'autres ordinateurs ne prenant pas en charge IPSec et vous assurer qu'elle se poursuivra en l'absence de réponse à une demande de négociation IPSec, activez la case à cocher <b>Autoriser une communication non sécurisée avec un ordinateur qui n'utilise pas IPSec</b>. Après l'échec de la négociation IPSec initiale, une nouvelle tentative de négociation IPSec a lieu toutes les cinq minutes.</li>
+
+<li>Si vous voulez empêcher toute réutilisation d'un support de gestion de clés principales ou d'une clé principale pour générer la clé de session, activez la case à cocher <b>Session de clé principale PFS (Perfect Forward Secrecy)</b>. </li>
+
+<li>Sous l'onglet <b>Général</b>, tapez un nom unique dans la zone <b>Nom</b>.</li>
+
+<li>Dans la zone <b>Description</b>, tapez une description. Par exemple, vous pouvez entrer les niveaux de sécurité que cette action de filtrage représente.</li>
+
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+
+<li>Les types d'actions de filtrage <b>Autoriser</b> et <b>Refuser</b> de même que les options <b>Autoriser une communication non sécurisée avec un ordinateur qui n'utilise pas IPSec</b> et <b>Accepter les communications non sécurisées, mais toujours répondre en utilisant IPSec</b> ne sont pas disponibles avec la règle de réponse par défaut.</li>
+
+<li>L'option Session de clé principale PFS (Perfect Forward Secrecy) renégocie un nouveau support de gestion de clés principales durant chaque génération de nouvelle clé de session. Il s'agit du paramètre de sécurité le plus élevé. Cependant, son emploi entraîne une forte sollicitation des ressources et accroît par conséquent le temps nécessaire à la génération d'une nouvelle clé. L'initiateur et le répondeur doivent être configurés avec le même paramètre pour permettre la réussite de la négociation.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_negpol_select.htm">Sélectionner l&#x27;action de filtrage d&#x27;une règle</a></li><li><a href="ipsec_sm_create.htm">Ajouter ou modifier des méthodes de sécurité IPSec</a></li><li><a href="sag_ipsecnegpol-sm.htm">Action de filtrage</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 

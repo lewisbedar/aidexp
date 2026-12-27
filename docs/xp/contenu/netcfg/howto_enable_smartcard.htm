@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Activer la carte à puce ou une autre authentification de certificats</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="PROCLABEL">
+<a name="HOWTO_ENABLE_SMARTCARD">Pour activer la carte à puce ou une autre authentification de certificats</a></p>
+
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.</li>
+<li>Cliquez sur la connexion d'accès à distance, VPN ou entrante sur laquelle vous souhaitez utiliser la carte à puce ou une autre authentification de certificats puis, sous <b>Gestion du réseau</b>, cliquez sur <b>Modifier les paramètres de cette connexion</b>.</li>
+<li>Si vous utilisez les paramètres habituels de votre carte à puce, sous l'onglet <b>Sécurité</b>, cliquez sur <b>Standard (paramètres recommandés)</b>, et dans la zone <b>Valider mon identité comme suit</b>, cliquez sur <b>Utiliser une carte à puce</b>.</li>
+<li>Si vous activez, configurez et désactivez individuellement les méthodes d'authentification et les critères de cryptage, sous l'onglet <b>Sécurité</b>, cliquez sur <b>Avancés (paramètres personnalisés)</b>, cliquez sur <b>Paramètres</b>, puis effectuez l'action suivante&nbsp;:</li>
+<ul><li>Sous <b>Sécurité à l'ouverture de session</b>, cliquez sur <b>Utiliser le protocole EAP (Extensible Authentication Protocol)</b>, cliquez sur <b>Certificat Smartcard ou autre (cryptage activé)</b>, cliquez sur <b>Propriétés</b>, puis effectuez l'action suivante&nbsp;:</li>
+<ol><li>Si vous souhaitez utiliser le certificat qui réside sur votre carte à puce, cliquez sur <b>Utiliser ma carte à puce</b>.</li>
+<li>Si vous souhaitez utiliser le certificat qui réside dans le magasin de certificats de votre ordinateur, cliquez sur <b>Utiliser un certificat sur cet ordinateur</b>.</li>
+<li>Si vous souhaitez vérifier que le certificat de serveur présenté à votre ordinateur n'est pas arrivé à échéance, qu'il possède la signature correcte et que vous pouvez faire confiance à l'Autorité de certification racine, activez la case à cocher <b>Valider le certificat du serveur</b>.</li>
+<li>Si vous souhaitez seulement vous connecter aux serveurs d'un domaine déterminé, activez la case à cocher <b>Établir la connexion seulement si le nom du serveur se termine par</b>, puis tapez le nom du domaine.</li>
+<li>Pour spécifier que l'Autorité de certification racine de votre certificat de serveur doit appartenir à une Autorité de certification racine déterminée, dans la zone <b>Autorité de certification de racine de confiance</b>, cliquez sur l'Autorité de certification appropriée.</li>
+<li>Pour utiliser un nom d'utilisateur différent lorsque le nom d'utilisateur contenu dans la carte à puce ou le certificat n'est pas le même que le nom d'utilisateur du domaine sous lequel vous ouvrez une session, activez la case à cocher <b>Utiliser un nom d'utilisateur différent pour la connexion</b>.</li>
+</ol>
+</ul>
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>
+<noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+<li>Si, par exemple, vous souhaitez seulement vous connecter aux serveurs qui résident sur Microsoft.com, tapez <b>Microsoft.com</b> dans la zone <b>Établir la connexion seulement si le nom du serveur se termine par</b>.</li>
+<li>Si, par exemple, vous travaillez pour un cabinet-conseil et si vous devez ouvrir une session sur le domaine de la société à laquelle vous êtes affecté, mais que votre carte à puce contient un nom d'utilisateur propre à la société qui vous emploie, activez la case à cocher <b>Utiliser un nom d'utilisateur différent pour la connexion</b>.</li>
+<li>Si vous activez la case à cocher <b>Utiliser un nom d'utilisateur différent pour la connexion</b>, votre certificat est exporté sans clés privées et est soumis à votre administrateur système en vue d'être mappé de manière explicite vers un compte d'utilisateur de domaine. <noloc><span class="reuse" id="para4">XOX</span></noloc>
+</li>
+<li>Si vous activez la case à cocher <b>Établir la connexion seulement si le nom du serveur se termine par</b>, et ne tapez pas de nom de domaine, vous êtes invité à utiliser le nom de domaine de certificat du serveur au moment où vous vous connectez.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="smartcard.htm">Carte à puce et autre authentification de certificats</a></li><li><a href="using_certs_bootstrap.htm">Utilisateurs itinérants et certificats</a></li></ul></p>
+
+</body>
+</html>

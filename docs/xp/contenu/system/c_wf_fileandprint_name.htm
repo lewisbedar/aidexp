@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Pare-feu Windows : autoriser l'exception de partage de fichiers et d'imprimantes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Pare-feu Windows : autoriser l'exception de partage de fichiers et d'imprimantes</h1>
+<h2>Configuration requise : Microsoft Windows XP Professionnel avec SP2 ou une version postérieure</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Réseau\Connexions réseau\Pare-feu Windows\Profil standard\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Autorise le partage de fichiers et d'imprimantes. Dans ce but, le Pare-feu Windows ouvre les ports UDP 137 et 138, et les ports TCP 139 et 445.</p><p>Si vous activez ce paramètre de stratégie, le Pare-feu Windows ouvre ces ports pour que cet ordinateur puisse recevoir des tâches d'impression et des demandes d'accès aux fichiers partagés. Vous devez spécifier les adresses IP ou les sous-réseaux depuis lesquels les messages entrants sont autorisés. Dans le composant Pare-feu Windows du Panneau de configuration, l'option Partage de fichiers et d'imprimantes est sélectionnée et l'administrateur ne peut pas la désélectionner.</p><p>Si vous désactivez ce paramètre de stratégie, le Pare-feu Windows bloque ces ports, ce qui empêche cet ordinateur de partager les fichiers et les imprimantes. Si un administrateur tente d'ouvrir l'un de ces ports en l'ajoutant à une liste d'exceptions de ports locaux, le Pare-feu Windows n'ouvre pas le port. Dans le composant Pare-feu Windows du Panneau de configuration, l'option Partage de fichiers et d'imprimantes est désélectionnée et l'administrateur ne peut pas la sélectionner.</p><p>Si vous ne configurez pas ce paramètre de stratégie, le Pare-feu Windows n'ouvre pas ces ports. L'ordinateur ne peut donc pas partager de fichiers ou d'imprimantes, sauf si un administrateur utilise d'autres paramètres de stratégie pour ouvrir les ports requis. Dans le composant Pare-feu Windows du Panneau de configuration, l'option Partage de fichiers et d'imprimantes est désélectionnée. Les administrateurs peuvent modifier cette case à cocher.</p><p>Remarque : Remarque : si un paramètre de stratégie ouvre le port TCP 445, le Pare-feu Windows autorise les requêtes d'écho ICMP entrants (les messages envoyés par l'utilitaire Ping), même si le paramètre de stratégie Pare-feu Windows : Autoriser les exceptions ICMP les bloque. Les paramètres de stratégie qui peuvent ouvrir le port TCP 445 incluent notamment Pare-feu Windows : Autoriser l'exception de partage de fichiers et d'imprimantes, Pare-feu Windows : Autoriser l'exception d'administration à distance et Pare-feu Windows : Définir les exceptions de ports.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

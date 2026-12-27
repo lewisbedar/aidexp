@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Partitionnement du disque dur</title> <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+
+</head>
+<body>
+
+<h1>Partitionnement du disque dur</h1>
+
+<p>Durée : de 30 à 60 minutes
+</p>
+
+<p>Le fractionnement ou le partitionnement d’un disque dur physique signifie la création de partitions et de lecteurs logiques. Il existe deux types de partitions : les partitions principales et les partitions étendues. Les ordinateurs courants équipés d’un seul disque dur ont toute la capacité du disque configuré sur le lecteur C. Cela signifie que la partition principale contient l’intégralité de la capacité du disque dur.
+</p>
+
+<p>Mais vous pouvez configurer ce disque dur en lui affectant plusieurs lecteurs. Pour ce faire, vous devez effacer l’ancienne partition principale et en créer une nouvelle qui n’occupera qu’une partie de la capacité totale du disque dur, par exemple 60 %. Le système lui affecte la lettre C. Ensuite, vous devez créer une partition étendue. Ensuite, sur la partition étendue, configurez une ou plusieurs unités logiques, en fractionnant les 40 % de la capacité restante en fonction de vos besoins, par exemple 20 % pour une unité logique à laquelle le système affecte la lettre D et 20 % pour une autre unité logique qui sera désignée par la lettre E. Le système affecte automatiquement une lettre d’unité à chaque unité logique que vous créez, dans l’ordre alphabétique.
+</p>
+
+<p class="note">Remarques</p>
+<ul>
+	<li>Une lettre de lecteur est attribuée à chaque partition principale et lecteur logique. Il n’affecte jamais de lettre à une partition étendue.</li>
+
+	<li>Soyez toujours très attentifs aux messages affichés par Fdisk. Ils vous indiquent comment utiliser les menus. Pour plus d’informations sur Fdisk, reportez-vous à la section suivante.</li>
+
+	<li>Lorsque vous supprimez une partition existante ou que vous en créez une, toutes les données stockées sur le disque dur sont détruites. Assurez-vous d’avoir sauvegardé toutes les informations que vous souhaitez conserver avant d’effectuer cette procédure.</li>
+
+	<li>La procédure décrite ci-après peut avoir plusieurs variantes, en fonction du système et de vos préférences. Par exemple, il est possible que certaines étapes soient différentes si votre ordinateur est équipé de plusieurs disques durs physiques et si la deuxième unité contient des applications déjà installées et vous voulez installer Windows Me sur l’unité D plutôt que sur l’unité C.</li>
+
+	<li>Si votre ordinateur est équipé de plusieurs disques durs, le premier doit comporter une partition principale et, si vous le souhaitez, une partition étendue comportant une ou plusieurs unités logiques. Les autres disques durs peuvent contenir soit une seule partition principale, soit une partition principale et une partition étendue (celle-ci étant fractionnée en une ou plusieurs unités logiques), soit une partition étendue contenant une ou plusieurs unités logiques.</li>
+</ul>
+
+<h2>Utilisation de Fdisk pour partitionner un disque dur</h2>
+
+<p>Lorsque vous partitionnez un disque dur, vous utilisez l’utilitaire Fdisk (abréviation de<i>fixed disk</i>, disque fixe, synonyme de disque dur interne) situé sur la disquette de démarrage Windows déjà créée. Cette disquette est également appelée disquette d’amorçage.
+</p>
+
+<p class="proclabel">Pour partitionner le disque dur
+</p>
+
+<ol>
+	<li>Arrêtez l’ordinateur et mettez-le hors tension, puis insérez la disquette de démarrage Windows dans le lecteur A. Rallumez l’ordinateur.</li>
+
+	<li>Dans le menu Démarrage de Microsoft Windows, vous pouvez choisir de démarrer l’ordinateur avec ou sans prise en charge du lecteur de CDROM. Appuyez sur la touche correspondant à votre choix.
+		<p class="note">Remarque</p>
+			<ul>
+				<li>Au bout de 30 secondes, la disquette de démarrage Windows démarre l’ordinateur avec la prise en charge du lecteur de CD-ROM et affiche, dans certains cas, un fichier d’aide. Vous pouvez fermer ce fichier en appuyant sur ALT+F pour ouvrir le menu <b>Fichier</b> de l’Éditeur MS-DOS, puis en appuyant sur Q.
+				</li>
+			</ul>
+	</li>
+
+	<li>Si le disque dur comporte un système d’exploitation (et qu’il est donc partitionné), vous devez supprimer la ou les partitions. Pour effectuer cette opération à l’aide de Fdisk, vous devez fournir le nom de volume de chaque lecteur en possédant un. Pour afficher les noms de volume, tapez la commande suivante à l’invite, puis appuyez sur ENTRÉE :</li>
+		<p><b>vol</b> <i>x</i><b>:</b>
+		</p>
+
+		<p>où <i>x</i> correspond à la lettre d’un lecteur du disque dur, notamment C ou D. N’oubliez pas d’inclure le signe des deux-points (:) à la suite de la lettre de lecteur. Notez le nom de volume. Répétez cette opération pour chaque lecteur du disque dur. Si un lecteur n’est pas doté d’un nom de volume, cela n’est pas grave. Ces noms ne sont pas nécessaires pour les lecteurs de disquette et de CD-ROM.
+		</p>
+
+	<li>Pour démarrer Fdisk, tapez <b>fdisk</b> à l’invite, puis appuyez sur ENTRÉE.</li>
+
+	<li>Si un message vous demandant si vous souhaitez activer la prise en charge des disques de grande capacité s’affiche, appuyez sur O ou N en tenant compte des critères suivants, puis appuyez sur ENTRÉE. Le menu principal de Fdisk apparaît.</li>
+		<ul>
+			<li>Si vous appuyez sur O, les partitions sont configurées de manière à utiliser le format de fichier FAT32 (table d’allocation des fichiers). Utilisez cette option si vous souhaitez créer des partitions supérieures à 2 Go (giga-octets) ou si les systèmes d’exploitation supplémentaires que vous prévoyez d’installer prennent en charge le format FAT32.</li>
+
+			<li>Si vous appuyez sur N, les partitions sont configurées de manière à utiliser l’ancien format de fichiers FAT16. Sélectionnez cette option si vous ne souhaitez pas de partitions supérieures à 2 Go ou si les systèmes d’exploitation supplémentaires que vous prévoyez d’installer prennent uniquement en charge le format FAT16, tels que Windows NT version 4.0 ou antérieure, ou les versions de Windows antérieures à Windows 95.</li>
+		</ul>
+		<p><img src="fdisk.gif" alt="Programme d’installation Fdisk">
+		</p>
+
+	<li>Vérifiez si le lecteur comporte déjà des partitions. Pour ce faire, appuyez sur la touche 4, puis sur ENTRÉE. Si le disque ne comporte aucune partition, vous pouvez en configurer de nouvelles ; passez à l’étape 8. Si le disque comporte des partitions, vous devez d’abord les supprimer ; passez à l’étape 7.
+	</li>
+
+	<li>Vous êtes maintenant prêt à supprimer les lecteurs logiques et les partitions. Si nécessaire, appuyez sur ECHAP pour fermer l’écran Afficher les informations sur la partition et revenir à l’écran Options de Fdisk. Pour supprimer les partitions, appuyez sur 3 dans l’écran principal de Fdisk, puis appuyez sur ENTRÉE. Suivez les instructions à l’écran afin de supprimer en premier lieu les lecteurs logiques, puis la partition étendue et enfin la partition principale. Après chaque suppression, il est possible que vous deviez appuyer une ou deux fois sur ECHAP afin de revenir à l’écran Options de Fdisk.</li>
+		<p class="note">Remarques</p>
+		<ul>
+			<li>Lorsque vous choisissez une partition ou un lecteur logique à supprimer, Fdisk vous demande de fournir le nom de volume du lecteur. Si le lecteur n’est pas doté d’un nom de volume, laissez ce champ vide.</li>
+
+			<li>Si le partitionnement créé ne vous convient pas, vous pouvez supprimer les lecteurs logiques et les partitions, puis en créer de nouveaux.</li>
+		</ul>
+
+	<li>Pour créer une partition principale, dans l’écran Options de Fdisk, appuyez sur 1, sur ENTRÉE, sur 1 de nouveau, puis sur ENTRÉE.</li>
+		<p>Lorsque le programme vous demande si vous souhaitez utiliser l’espace maximal (la totalité du disque), choisissez l’une des options suivantes, puis appuyez sur ENTRÉE:
+		</p>
+		<ul>
+			<li>O pour Oui. Choisissez cette option si vous <i>ne souhaitez pas</i> configurer de lecteurs supplémentaires sur le disque dur. Cette option utilise la totalité du disque pour une partition FAT32 ou jusqu’à 2 Go pour une partition FAT16. Une fois que vous avez choisi cette option et appuyé sur ENTRÉE, Fdisk crée la partition et vous demande ensuite de redémarrer l’ordinateur après avoir appuyé sur ECHAP pour fermer Fdisk. Le partitionnement est terminé et vous pouvez passer à l’étape suivante, <a href="qs_installingwindows_format.htm">Formatage des lecteurs</a>, qui est décrite à la section suivante.
+			</li>
+
+			<li>N pour Non. Choisissez cette option si vous <i>souhaitez</i> configurer d’autres lecteurs sur le disque dur. Vous pouvez spécifier la taille de la partition : soit en pourcentage de la capacité totale du disque dur, soit en mégaoctets. Après avoir tapé une valeur, appuyez sur ENTRÉE. Fdisk affiche les informations relatives à la nouvelle partition principale. Pour revenir à l’écran Options de Fdisk, appuyez sur ECHAP.</li>
+		</ul>
+
+	<li>Pour créer une partition étendue, dans l’écran Options de Fdisk, appuyez sur 1, sur ENTRÉE, sur 2, puis sur ENTRÉE.</li>
+		<p>Fdisk affiche la taille maximale que peut avoir la partition étendue. Nous vous recommandons d’utiliser cette valeur maximale dans la mesure où vous ne pouvez créer qu’une seule partition étendue. L’espace disque que vous n’affectez pas à la partition étendue ne peut pas être utilisé par un disque dur et, par conséquent, par Windows Me.
+		</p>
+
+	<li>Une fois que vous avez indiqué la taille de la partition étendue et appuyé sur ENTRÉE, Fdisk affiche soit l’écran dans lequel vous créez des lecteurs logiques dans la partition étendue, soit des informations sur les partitions étendue et principale. Dans le deuxième cas, appuyez sur Échap pour vous rendre dans l’écran de création des lecteurs logiques. L’espace disponible maximal de la partition étendue s’affiche à la fois en pourcentage (100 %) et en mégaoctets. Suivez les instructions affichées afin de fractionner l’espace en un ou plusieurs lecteurs logiques, puis appuyez sur ENTRÉE après avoir indiqué un pourcentage ou une quantité en mégaoctets. Continuez de créer des unités logiques jusqu’à ce que vous ayez utilisé la totalité de l’espace de la partition étendue. Pour revenir à l’écran Options de Fdisk, appuyez sur Échap.
+	</li>
+
+	<li>Si le disque dur que vous êtes en train de partitionner est le seul ou le premier disque dur et si vous créez une partition étendue, vous devez configurer la partition principale comme étant active, indiquant ainsi que l’ordinateur démarrera à partir de cette partition. Pour configurer la partition principale comme étant active, appuyez sur 2, appuyez sur ENTRÉE, tapez le chiffre qui représente la partition principale et appuyez sur ENTRÉE. Pour revenir à l’écran Options de Fdisk, appuyez sur Échap.
+	</li>
+
+	<li>Une fois les partitions et les lecteurs logiques créés, appuyez sur Échap dans l’écran Options de Fdisk. Pour quitter Fdisk et revenir à l’invite, appuyez de nouveau sur Échap. Une fois que vous êtes à l’invite, vous devez éteindre l’ordinateur pour que le partitionnement soit pris en compte.
+	</li>
+
+	<li>Les lecteurs que vous avez créés sont prêts à être formatés.
+	</li>
+</ol>
+
+
+</body>
+</html>
+
+
+

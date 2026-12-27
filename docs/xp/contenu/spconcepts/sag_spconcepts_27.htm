@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Systèmes d'exploitation clients</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="wr_sag_SPconcepts_27"></a>Systèmes d'exploitation clients</h1>
+
+<p>Cette section aborde plusieurs sujets relatifs à la <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégie</a> utilisée selon les systèmes d'exploitation et les clients utilisés.</p>
+
+<h2><a name="H2_52300041"></a>Windows&nbsp;2000 Server</h2>
+<p>Les ordinateurs équipés de Windows&nbsp;2000 Server peuvent être soit des serveurs ordinaires, membres d'<a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>, soit des contrôleurs de domaine. La <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> prend pleinement en charge ces deux types d'ordinateurs.</p>
+
+<h2><a name="H2_52300389"></a>Windows&nbsp;XP Professionnel et Windows&nbsp;2000 Professionnel</h2>
+<p>La Stratégie de groupe prend pleinement en charge les ordinateurs clients fonctionnant sous Windows&nbsp;XP Professionnel et Windows&nbsp;2000 Professionnel.</p>
+
+<h2><a name="H2_52300542"></a>Windows&nbsp;NT&nbsp;4.0 Workstation et Windows&nbsp;NT&nbsp;4.0 Server</h2>
+<p>Ces clients continuent d'être pris en charge par la <a class="glossaire" role="button" tabindex="0" title="Une stratégie de type Windows NT 4.0 fondée sur des paramètres du Registre défini au moyen de l&#x27;Éditeur de stratégie système, Poledit.exe.">stratégie système</a> Windows&nbsp;NT&nbsp;4.0, pour laquelle l'Éditeur de stratégie système (Poledit.exe) est fourni. L'administrateur peut utiliser Poledit.exe pour écrire des fichiers .adm de style Windows&nbsp;NT&nbsp;4.0.</p>
+<p>Windows&nbsp;NT&nbsp;4.0 n'utilise pas Active Directory. Les ordinateurs équipés de Windows&nbsp;NT&nbsp;4.0 ne disposant pas d'objets Stratégie de groupe locaux, la Stratégie de groupe ne s'y applique pas. Pour plus d'informations, consultez <a id="specLoc" href="sag_spconcepts_26.htm">Stratégie de groupe locale</a>.</p>
+
+<h2><a name="H2_52301094"></a>Windows&nbsp;95, Windows&nbsp;98 et Windows&nbsp;ME</h2>
+<p>
+Il est recommandé que les clients Windows&nbsp;95, Windows&nbsp;98 et Windows&nbsp;ME exécutent l'Éditeur de stratégie système (Poledit.exe) sur l'ordinateur local. Cette précaution garantit que le fichier Config.pol créé est compatible avec ces systèmes d'exploitation. Copiez le fichier Config.pol dans le dossier SysVol du contrôleur de domaine.
+</p><p>La Stratégie de groupe ne s'applique pas.</p>
+
+<h2><a name="H2_52301514"></a>Windows&nbsp;XP Édition Familiale, Windows&nbsp;NT&nbsp;3.51, Windows&nbsp;3.1 et <nobr>MS-DOS</nobr></h2>
+<p>La Stratégie de groupe ne s'applique pas à ces systèmes d'exploitation.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Il existe exactement un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> local sur chaque ordinateur exécutant Windows&nbsp;XP Professionnel ou Windows&nbsp;2000. Les paramètres de Configuration utilisateur qu'il contient sont identiques pour chaque utilisateur de cet ordinateur. Pour gérer plusieurs configurations utilisateur à l'aide d'une stratégie sur un ordinateur doté de l'un de ces systèmes d'exploitation, c'est-à-dire un ordinateur soumis à un seul objet Stratégie de groupe car il n'appartient pas à un domaine (un ordinateur autonome, par exemple), l'administrateur peut utiliser la Stratégie système via l'Éditeur de stratégie système (Poledit.exe). Poledit.exe est exécuté sur l'ordinateur local pour créer un fichier .pol correctement formaté. Les profils utilisateur fournissent des Bureaux configurés individuellement pour chaque utilisateur si ni la Stratégie système, ni la Stratégie de groupe ne sont utilisées.
+</li>
+</ul>
+<p>Pour plus d'informations, consultez&nbsp;: 
+<ul>
+<li><a id="specLoc" href="adminad.htm">Rôle des modèles d'administration</a></li>
+<li><a id="specLoc" href="poleditad.htm">Rôle de l'Éditeur de stratégie système</a></li>
+<li><a id="specloc" href="tattooing.htm">Stratégies système de Windows&nbsp;NT&nbsp;4.0</a></li>
+</ul>
+
+
+
+</p>
+</body>
+</html>
+
+
+

@@ -1,0 +1,225 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ftype</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Ftype</h1>
+
+
+
+<p>Affiche ou modifie les types des fichiers employés dans les associations d'extensions de fichiers.  Utilisé sans paramètres, <b>ftype</b> affiche les types de fichiers possédant des chaînes de commandes d'ouverture définies.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>Ftype</b> [<i>TypeFichier</i>[<b>=</b>[<i>ChaîneCommandeOuverture</i>]]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>TypeFichier</i></dt>
+
+
+
+	<dd>Spécifie le type de fichier que vous voulez afficher ou modifier.</dd>
+
+
+
+	<dt><i>ChaîneCommandeOuverture</i></dt>
+
+
+
+	<dd>Spécifie la commande d'ouverture à utiliser pour ouvrir les fichiers de ce type.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+Dans <i>ChaîneCommandeOuverture</i>, <b>ftype</b> substitue les variables suivantes&nbsp;:
+
+<ul>
+
+<li>
+
+<i>%0</i> ou <i>%1</i> sont remplacées par le nom du fichier à ouvrir.
+
+</li>
+
+<li>
+
+<i>%*</i> est remplacée par tous les paramètres.
+
+</li>
+
+<li>
+
+<i>%~</i><i>n</i> est remplacée par tous les paramètres restants, en commençant par le paramètre <i>n</i>ième, où <i>n</i> correspond à n'importe quel nombre compris entre 2 et 9.
+
+</li>
+
+<li>
+
+<i>%2</i> est remplacée par le premier paramètre, <i>%3</i> par le deuxième, etc.
+
+</li>
+
+</ul>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Pour afficher les types de fichiers actuels possédant des chaînes de commandes d'ouverture définies, tapez&nbsp;:</p>
+
+<p>
+
+<b>ftype</b></p>
+
+<p>
+
+Pour afficher la chaîne de commande d'ouverture en cours pour un type de fichier spécifique, tapez&nbsp;:</p>
+
+<p>
+
+<b>ftype</b> <i>TypeFichier</i></p>
+
+<p>
+
+Pour supprimer la chaîne de commande d'ouverture d'un type de fichier spécifique, tapez&nbsp;:</p>
+
+<p>
+
+<b>ftype</b> <i>TypeFichier</i><b>=</b></p>
+
+<p>
+
+Type&nbsp;:</p>
+
+<b>    ASSOC .pl=PerlScript FTYPE PerlScript=perl.exe %1 %*</b>
+
+<p>
+
+Pour appeler le script Perl, tapez&nbsp;:</p>
+
+<p>
+
+<b>    script.pl 1 2 3</b>
+
+</p>
+
+<p>
+
+Pour ne plus avoir à taper les extensions, tapez&nbsp;:</p>
+
+<b>    set PATHEXT=.pl;%PATHEXT%</b>
+
+<p>
+
+Pour appeler le script Perl, tapez&nbsp;:</p>
+
+<b>    script 1 2 3</b>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="assoc.htm">Assoc</a></li><li><a href="start.htm">Start</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

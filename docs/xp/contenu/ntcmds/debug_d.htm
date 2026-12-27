@@ -1,0 +1,193 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: d (dump)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: d (dump)</h1>
+
+
+
+<p>Affiche le contenu d'une plage d'adresses mémoire. Utilisée sans paramètre, la sous-commande <b>d</b> affiche le contenu de 128&nbsp;octets, qui commence à partir de la fin de la plage d'adresses spécifiée dans la sous-commande <b>d</b> précédente.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>d </b>[<i>plage</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>plage</i></dt>
+
+
+
+	<dd>Indique les adresses de début et de fin, ou l'adresse de début et la taille de la zone mémoire dont vous souhaitez afficher le contenu.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées de <i>plage</i> valides
+
+	<p>Utilisez <i>plage</i> avec une sous-commande <b>debug</b> pour spécifier une plage de mémoire. Vous pouvez choisir l'un des formats de <i>plage</i> suivants&nbsp;: une adresse de début et une adresse de fin ou une adresse de début et la longueur (représentée par <b>l</b>) de la plage. Les syntaxes suivantes, par exemple, spécifient toutes deux une plage de 16 octets commençant à l'adresse CS:100&nbsp;: </p>
+
+<b><p>
+
+cs:100 10f</p>
+
+<p>
+
+cs:100 l 10</p></b>
+
+	</li>
+
+    <li>
+
+    Lorsque vous utilisez la sous-commande <b>d</b>, Debug.exe affiche le contenu de la mémoire en deux parties&nbsp;: une partie hexadécimale (chaque valeur d'octet étant représentée au format hexadécimal) et une partie ASCII (qui représente chaque valeur d'octet sous la forme d'un caractère ASCII). Dans la section ASCII de l'affichage, chaque caractère non imprimable est représenté par un point (.). Chaque ligne d'affichage indique le contenu de 16 octets, un trait d'union apparaissant entre le huitième et le neuvième octets. Chaque ligne d'affichage commence sur la ligne de démarcation d'une tranche de 16 octets.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'affichage du contenu des registres à l'aide de la sous-commande <b>r</b> (register), consultez Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Tapez&nbsp;: </p>
+
+<p>
+
+<b>dcs:100 10f </b></p>
+
+<p>
+
+Debug.exe affiche le contenu de cette plage sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>04BA:0100 54 4F 4D 00 53 41 57 59-45 52 00 00 00 00 00 00..... </code></p>
+
+<p>
+
+Si vous tapez la sous-commande <b>d</b> sans paramètre, Debug.exe affiche le résultat sous la même forme que dans l'exemple précédent. Chaque ligne de la fenêtre Invite de commandes commence par une adresse supérieure de 16&nbsp;octets à celle de la ligne précédente (ou 8&nbsp;octets si vous utilisez un écran de 40&nbsp;colonnes). Pour chaque sous-commande <b>d</b> suivante que vous tapez sans paramètre, Debug.exe affiche les octets immédiatement après ceux affichés précédemment. </p>
+
+<p>
+
+Pour afficher le contenu de 20h octets à partir de CS:100, tapez&nbsp;: </p>
+
+<p>
+
+<b>dcs:100 l 20 </b></p>
+
+<p>
+
+Pour afficher le contenu de tous les octets de la plage des lignes 100h à 115h du segment CS, tapez&nbsp;: </p>
+
+<p>
+
+<b>dcs:100&nbsp;115  </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug_n.htm">Debug : n (name)</a></li><li><a href="debug_r.htm">Debug : r (register)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Formes du langage de requ&ecirc;te</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_34">Formes du langage de requ&ecirc;te</a></h1>
+<p>Le service d'indexation prend en charge les requ&ecirc;tes exprim&eacute;es sous forme longue ou courte. Les requ&ecirc;tes en forme longue utilisent des <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, un ou plusieurs termes qui identifient un élément dans une requête, par exemple un poids, une expression, une propriété ou une expression régulière. Par exemple, la balise {prop name=créé} spécifie la propriété &lt;b&gt;Créé&lt;/b&gt; dans une requête.">balises</a> de d&eacute;but et de fin indiqu&eacute;es par des accolades ({&nbsp;}). Ces balises permettent d'ouvrir et de fermer les clauses des requ&ecirc;tes. Elles peuvent &eacute;galement d&eacute;limiter des attributs ou des param&egrave;tres qui permettent de pr&eacute;ciser davantage les clauses.</p>
+<h2><a name="H2_126333100"></a>Formes longue et courte des requ&ecirc;tes</h2>
+<p>La plupart des op&eacute;rateurs du langage de requ&ecirc;te existent sous forme longue et sous la forme courte correspondante. Par exemple, @docauthor est la forme courte de la propri&eacute;t&eacute; <b>Author</b>, la forme longue &eacute;tant {prop name=DocAuthor}.</p>
+<p>Sous sa forme courte, l'expression est compatible avec les versions ant&eacute;rieures du langage de requ&ecirc;te, si bien que vous devrez utiliser les expressions courtes pour que les requ&ecirc;tes soient reconnues par toutes les versions du langage. Les expressions sous forme longue g&egrave;rent la totalit&eacute; des fonctionnalit&eacute;s du langage de requ&ecirc;te. Elles constitueront la base des versions ult&eacute;rieures de ce langage.</p>
+<h2><a name="H2_126333713"></a>Symboles de mode dans les requ&ecirc;tes en forme courte</h2>
+<p>Dans les requ&ecirc;tes en forme courte, le mode est indiqu&eacute; par les symboles suivants&nbsp;:</p>
+<table>
+<tr>
+<th>Symbole</th>
+<th>Mode</th>
+</tr>
+<tr>
+<td><b>@</b></td>
+<td><a id="specLoc" href="ismain-concepts_40.htm">Requ&ecirc;tes en texte libre et requ&ecirc;tes d'expressions</a> (&eacute;quivaut &agrave; <b>{phrase}</b>)</td>
+</tr>
+<tr>
+<td><b>#</b></td>
+<td><a id="specLoc" href="ismain-concepts_47.htm">Expressions r&eacute;guli&egrave;res</a> (&eacute;quivaut &agrave; <b>{regex}</b>)</td>
+</tr>
+<tr>
+<td><b>$</b></td>
+<td><a id="specLoc" href="ismain-concepts_40.htm">Requ&ecirc;tes en texte libre et requ&ecirc;tes d'expressions</a> (&eacute;quivaut &agrave; <b>{freetext}</b>)</td>
+</tr>
+</table>
+<h2><a name="H2_126334414"></a>Compatibilit&eacute; avec les versions pr&eacute;c&eacute;dentes du langage de requ&ecirc;te</h2>
+<p>Les diff&eacute;rences entre les versions 1 et 2 (la pr&eacute;sente) du langage de requ&ecirc;te apparaissent dans le tableau ci-dessous&nbsp;:
+</p>
+<table>
+<tr>
+<th>Fonctionnalit&eacute;</th>
+<th>Version 1</th>
+<th>Version 2</th>
+<th>Remarques</th>
+</tr>
+<tr>
+<td>Valeurs des vecteurs</td>
+<td>Le vecteur de trois &eacute;l&eacute;ments a, b et c s'exprime sous la forme <b>{a,b,c}</b></td>
+<td>S'exprime sous la forme <b>(a;b;c)</b></td>
+<td>Les accolades (<b>{&nbsp;}</b>) sont remplac&eacute;es par des parenth&egrave;ses (<b>(&nbsp;)</b>) et les virgules (<b>,</b>) par des points-virgules (<b>;</b>).</td>
+</tr>
+<tr>
+<td>D&eacute;finition du poids</td>
+<td>Les poids sont compris entre 0 et 1&nbsp;000</td>
+<td>Les poids sont compris entre 0,0 et 1,0</td>
+<td>La version 2 autorise une r&eacute;solution infinie dans l'intervalle.</td>
+</tr>
+<tr>
+<td></td>
+<td>Un poids de 100 peut &ecirc;tre attach&eacute; au terme T sous la forme  <b>T&nbsp;[100]</b></td>
+<td>Un poids de 0,1 peut &ecirc;tre attach&eacute; au terme T sous la forme  <b>{weight value&nbsp;=&nbsp;0.1}&nbsp;T</b></td>
+<td></td>
+</tr>
+<tr>
+<td>Mode par d&eacute;faut</td>
+<td>Expression</td>
+<td>Freetext</td>
+<td>Une requ&ecirc;te de type <i>Chat noir</i> est consid&eacute;r&eacute;e comme une expression dans la version&nbsp;1 et une requ&ecirc;te en texte libre dans la version&nbsp;2.</td>
+</tr>
+</table>
+<p>Pour plus d'informations concernant les vecteurs, consultez <a id="specLoc" href="ismain-concepts_52.htm">Requ&ecirc;tes d'espace vectoriel</a>.</p>
+<p>Pour plus d'informations concernant la pond&eacute;ration, consultez <a id="specLoc" href="ismain-concepts_56.htm">Pond&eacute;ration des termes</a>.</p>
+<p>Cette section contient, de plus, des informations sur les points suivants&nbsp;:</p>
+<ul><li><a id="specLoc" href="ismain-concepts_36.htm">D&eacute;finition des noms de propri&eacute;t&eacute;</a></li>
+<li><a id="specLoc" href="ismain-concepts_38.htm">Propri&eacute;t&eacute;s d'un document</a></li></ul>
+</body>
+</html>

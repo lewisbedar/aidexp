@@ -1,0 +1,90 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+ 
+<title>Configurer des méthodes de sécurité IPSec avancées</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_sm_custom">Pour configurer des méthodes de sécurité IPSec avancées</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier. </li>
+<li>Double-cliquez sur la règle à modifier.</li>
+<li>Sous l'onglet <b>Action de filtrage</b>, double-cliquez sur l'action de filtrage à modifier.</li>
+<li>Spécifiez si vous souhaitez ajouter une nouvelle méthode de sécurité ou en modifier une existante.
+</li>
+<li>
+Pour ajouter une nouvelle méthode de sécurité, cliquez sur <b>Ajouter</b> dans l'onglet <b>Méthodes de sécurité</b>.
+</li>
+<li>
+Si vous voulez reconfigurer une méthode de sécurité existante, double-cliquez sur celle-ci.
+</li>
+
+<li>Cliquez sur <b>Personnalisée</b>, puis sur <b>Paramètres</b>.</li>
+
+<li>Pour assurer l'intégrité des informations d'adressage (en-tête IP) et des données du paquet, cliquez sur <b>Intégrité des adresses et des données sans cryptage (AH)</b>. </li>
+
+<li>Si vous avez choisi <b>AH</b>, cliquez sur l'algorithme que vous souhaitez utiliser pour l'intégrité des données. Vous pouvez cliquer sur l'une des options suivantes&nbsp;:</li>
+<ul>
+<li><b>MD5</b>, pour sélectionner l'algorithme d'intégrité Message Digest&nbsp;5, lequel utilise une clé&nbsp;128&nbsp;bits. </li>
+<li><b>SHA1</b>, pour sélectionner l'algorithme d'intégrité Secure Hash Algorithm&nbsp;1, lequel utilise une clé&nbsp;160&nbsp;bits.</li>
+</ul>
+<li>Pour assurer l'intégrité et le cryptage (confidentialité) des données, cliquez sur <b>Cryptage et intégrité des données (ESP)</b>. </li>
+
+<li>Si vous avez choisi <b>ESP</b>, cliquez sur l'algorithme que vous souhaitez utiliser pour l'intégrité des données. Vous pouvez cliquer sur l'une des options suivantes&nbsp;:</li>
+
+<ul>
+<li><b>&lt;Aucun&gt;</b>, pour ne pas utiliser de méthode de vérification de l'intégrité des données.</li>
+<p>Si vous avez activé le protocole <b>AH</b>, vous pouvez cliquer sur <b>Aucun</b> pour rendre l'algorithme d'intégrité&nbsp;ESP plus performant.</p>
+<li><b>MD5</b>, pour sélectionner l'algorithme d'intégrité Message Digest&nbsp;5, lequel utilise une clé&nbsp;128&nbsp;bits. </li>
+<li><b>SHA1</b>, pour sélectionner l'algorithme d'intégrité Message Digest&nbsp;5, lequel utilise une clé&nbsp;160&nbsp;bits.</li>
+</ul>
+
+
+<li>Si vous avez choisi <b>ESP</b>, cliquez sur l'algorithme que vous souhaitez utiliser pour assurer la confidentialité des données. Vous pouvez cliquer sur l'une des options suivantes&nbsp;:</li>
+
+<ul>
+<li><b>&lt;Aucun&gt;</b>, pour ne pas utiliser de cryptage. </li>
+<li><b>DES</b>, pour utiliser l'algorithme Data Encryption Standard, avec une clé&nbsp;56&nbsp;bits. </li>
+<li><b>3DES</b>, pour utiliser l'algorithme Triple DES et trois clés&nbsp;56&nbsp;bits.</li>
+</ul>
+
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+<li>Vous ne pouvez pas choisir <b>&lt;Aucun&gt;</b> à la fois pour les algorithmes de cryptage et les algorithmes d'intégrité ESP.</li>
+<li>Pour plus d'informations sur les paramètres cryptographiques, consultez Rubriques connexes.</li>
+<li>Soyez prudents lorsque vous définissez des durées de vie. Les durées de vie internes par défaut doivent fonctionner dans la plupart des environnements et offrir une interaction avec les autres produits. Si vos paramètres de sécurité exigent des durées de vie plus courtes, vous pouvez définir explicitement les valeurs de durée de vie appropriées pour chaque méthode de sécurité. En règle générale, les valeurs les plus faibles définies explicitement pour l'initiateur et le répondeur sont utilisées.
+</li>
+
+<li>L'utilisation de durées de vie plus courtes n'accroît pas le niveau de sécurité des données. Les durées de vie de clés courtes réduisent simplement le volume de données révélées si un intrus découvre une clé de cryptage. Au lieu d'abaisser les valeurs de durée de vie, songez plutôt à utiliser un algorithme de cryptage plus puissant pour protéger les données, comme l'algorithme 3DES.</li>
+
+<li>Avant de modifier les durées de vie par défaut, il est important de comprendre parfaitement le fonctionnement des durées de vie et de la génération de nouvelles clés. Pour plus d'informations, consultez Rubriques connexes.</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_sm_create.htm">Ajouter ou modifier des méthodes de sécurité IPSec</a></li><li><a href="sag_ipsecnegpol-sm.htm">Action de filtrage</a></li><li><a href="sag_ipsec_und9.htm">Types de protocoles IPSec</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="sag_ipsec_und15.htm">Protection par clés</a></li><li><a href="sag_ipsec_und6.htm">Intégrité des données à l&#x27;aide de fonctions de hachage</a></li><li><a href="sag_ipsec_und7.htm">Confidentialité des données par le cryptage</a></li></ul></p>
+</body>
+</html>
+ 

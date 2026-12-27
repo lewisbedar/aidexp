@@ -1,0 +1,36 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Limitation du nombre de messages par connexion</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_limitingmessagesperconnection"></a>Limitation du nombre de messages par connexion</h3>
+<p>
+Vous pouvez limiter le nombre de messages envoy&eacute;s au cours d'une connexion unique. Cette limitation permet &eacute;galement d'am&eacute;liorer les performances du syst&egrave;me en autorisant l'&eacute;tablissement de plusieurs connexions pour la remise des messages &agrave; un domaine distant. Une fois la limite d&eacute;finie atteinte, une nouvelle connexion est automatiquement &eacute;tablie et la transmission se poursuit jusqu'&agrave; ce que tous les messages aient &eacute;t&eacute; remis. </p>
+<p>
+Par exemple, si vous envoyez habituellement un grand nombre de messages &agrave; certains domaines distants, vous pouvez sp&eacute;cifier une valeur relativement r&eacute;duite (20 par exemple) dans <b>Limiter le nombre de messages par connexion &agrave;</b>. Ainsi, lorsque vous envoyez 100&nbsp;messages au cours d'une session, le service SMTP Microsoft &eacute;tablit imm&eacute;diatement une nouvelle connexion d&egrave;s que les 20&nbsp;premiers messages ont &eacute;t&eacute; envoy&eacute;s, puis une autre apr&egrave;s l'envoi des 20&nbsp;suivants, et ainsi de suite. Dans ce cas, le nombre de connexions simultan&eacute;es pour l'envoi des messages en file d'attente &agrave; une seule destination peut atteindre cinq. La remise des messages s'effectue plus rapidement car le nombre de messages remis en m&ecirc;me temps au cours d'une connexion unique est moins important que lors d'un envoi en masse.</p>
+<p>
+Pour d&eacute;terminer une valeur limite correcte, v&eacute;rifiez l'objet <b>Serveur SMTP</b> du compteur de performance <b>Messages envoy&eacute;s/s</b> dans l'Analyseur de performances. La valeur sp&eacute;cifi&eacute;e dans <b>Limiter le nombre de messages par connexion &agrave;</b> doit &ecirc;tre inf&eacute;rieure &agrave; celle indiqu&eacute;e par le compteur de performance. Si le compteur indique 30 et si vous d&eacute;finissez 50 connexions au maximum, aucune connexion simultan&eacute;e ne sera possible car le serveur ne d&eacute;passerait pas la limite de 30 messages par seconde. Ce serait comme si les messages &eacute;taient envoy&eacute;s en masse au cours d'une seule connexion. Ce param&egrave;tre influe uniquement sur les messages sortants. Vous pouvez l'utiliser pour augmenter la vitesse de transmission du serveur, mais il n'affecte pas la vitesse de traitement des messages entrants par d'autres serveurs.</p>
+
+<h3>Pour limiter le nombre de messages envoy&eacute;s &agrave; chaque connexion</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP (Simple Mail Transfer Protocol), puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Messages</b>, cliquez sur <b>Limiter le nombre de messages par connexion &agrave;</b>, puis tapez une valeur dans la zone. La valeur minimale est 20, et la valeur maximale est 2&nbsp;000&nbsp;000&nbsp;000.</li>
+</ol>
+
+</body>
+</html>
+ 

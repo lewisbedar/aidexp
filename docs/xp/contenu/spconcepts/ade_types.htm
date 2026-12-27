@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Types de fichiers rencontrés dans Installation de logiciel</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Types de fichiers rencontrés dans Installation de logiciel</h1>
+
+<p>Outre les fichiers exécutables tels que Setup.exe et Install.exe, les administrateurs qui utilisent Installation de logiciel peuvent utiliser les types de fichiers répertoriés dans le tableau ci-dessous.</p>
+
+<table>
+<tr>
+<th>Type de fichier</th>
+<th>Extension de nom de fichier</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Packages Windows Installer</td>
+<td>.msi</td>
+<td>Votre distributeur de logiciels fournit généralement ces fichiers en vue de faciliter l'installation d'une application précise. Conservez-les ainsi que tout autre fichier qui vous est nécessaire dans le point de distribution de logiciels où se situe l'application que vous gérez.</td>
+</tr>
+<tr>
+<td>Transformations</td>
+<td>.mst</td>
+<td>Appelés aussi «&nbsp;modifications&nbsp;», ces fichiers personnalisent l'installation d'un package Windows Installer au moment de l'attribution ou de la publication. Par exemple, ils peuvent spécifier un sous-ensemble d'une suite d'applications.</td>
+</tr>
+<tr>
+<td>Correctifs</td>
+<td>.msp</td>
+<td>Les résolutions de bogues, les Service Packs et les fichiers similaires peuvent être distribués sous cette forme. <p>Les correctifs ne doivent pas être utilisés pour les modifications importantes et leurs effets sont limités de plusieurs manières différentes :
+<ul>
+<li>Ils ne peuvent pas supprimer des composants ou des fonctions.</li>
+<li>Ils ne peuvent pas modifier les codes des produits.</li>
+<li>Ils ne peuvent ni supprimer ni modifier les noms des raccourcis, des fichiers ou des clés du Registre.</li>
+</ul>
+
+</p></td>
+</tr>
+<tr>
+<td>Fichiers .zap</td>
+<td>.zap</td>
+<td>Ces fichiers sont créés à l'aide d'un éditeur de texte tel que le Bloc-notes. Ils peuvent également être publiés (et non attribués) et définissent un programme d'installation exécutable qui, dans le cas d'utilisateurs disposant de droits d'administration sur l'ordinateur local, apparaît dans l'application Ajout/Suppression de programmes du Panneau de configuration.
+<p class="note">Remarque</p>
+
+<p>L'utilisation correcte des guillemets dans la syntaxe d'un fichier .zap n'est pas toujours simple. Les règles suivantes s'appliquent&nbsp;: 
+
+<ul><li>Le chemin et le nom de l'exécutable d'installation doivent toujours être entre guillemets.</li> 
+<li>S'il n'y a pas d'arguments de ligne de commande, ils doivent être placés entre deux paires de guillemets.</li> 
+</ul>
+</p>
+
+<p>Exemple de syntaxe utilisant un chemin d'accès absolu :<br> SetupCommand=&quot;&quot;\\server\share\folder\setup.exe&quot;&quot;<br> SetupCommand=&quot;\\server\share\folder\setup.exe&quot; <b><i>/argument</i></b></p>
+
+<p>Exemple de syntaxe utilisant un chemin d'accès relatif :<br> SetupCommand=&quot;&quot;setup.exe&quot;&quot;<br> SetupCommand=&quot;setup.exe&quot; <b><i>/argument</i></b></p></td>
+</tr>
+
+<tr>
+<td>Scripts d'attribution des applications</td>
+<td>.aas</td>
+<td>Ces fichiers contiennent des instructions associées à l'attribution ou à la publication d'un package d'installation.</td>
+</tr>
+</table>
+<p>Pour obtenir des procédures spécifiques pour Installation de logiciel, consultez <a id="specloc" href="softwareinstallationhowto.htm">Utiliser le composant logiciel enfichable Installation de logiciel</a>. Pour des informations générales sur Installation de logiciel, consultez <a id="specLoc" href="sag_adeconcepts_01.htm">Présentation de Installation de logiciel</a>.</p> 
+</body>
+</html>
+

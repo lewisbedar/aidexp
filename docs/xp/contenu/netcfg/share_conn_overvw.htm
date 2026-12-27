@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble du partage de connexion Internet</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="share_conn_overvw">Vue d'ensemble du partage de connexion Internet</a></h1>
+
+<p>Le partage de connexion Internet (ICS, <i>Internet Connection Sharing</i>) vous permet de connecter les ordinateurs de votre réseau domestique ou de petite entreprise à Internet par le biais d'une seule connexion. Supposons qu'un de vos ordinateurs soit relié à Internet par l'intermédiaire d'une connexion d'accès à distance. Lorsque le partage de connexion Internet est activé sur cet ordinateur, appelé hôte ICS, les autres ordinateurs du réseau se connectent à Internet par le biais de cette connexion d'accès à distance. </p>
+
+<p>Lorsque vous configurez un réseau domestique ou de petite entreprise, il est recommandé d'utiliser l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Assistant Configuration du réseau</a> de <noloc><span class="reuse" id="Pro">XOX</span></noloc> pour activer le partage de connexion Internet. L'Assistant Configuration du réseau fournit automatiquement tous les paramètres réseau dont vous avez besoin pour partager une connexion Internet avec tous les ordinateurs de votre réseau.</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+    <li><noloc><span class="smart" id="homenet">XOX</span></noloc></li>
+
+</ul>
+
+<p>Une fois le partage d'une connexion Internet activé, et que vous avez vérifié que tous vos ordinateurs peuvent communiquer entre eux et qu'ils disposent d'un accès à Internet, vous pouvez utiliser des programmes tels que Internet Explorer et Outlook Express comme s'ils étaient directement connectés au fournisseur de services Internet. Lorsqu'une requête est effectuée vers Internet, l'ordinateur hôte ICS se connecte au fournisseur de services Internet et crée la connexion, afin que d'autres ordinateurs puissent atteindre une adresse Web spécifique ou télécharger des messages électroniques. Pour tester le bon fonctionnement de votre réseau et de votre connexion Internet, vérifiez que les ordinateurs peuvent partager les fichiers et que chaque ordinateur peut obtenir une adresse Web.
+</p>
+
+<p>
+Le partage de connexion Internet s'adresse aux réseaux dans lesquels l'ordinateur hôte ICS gère la communication réseau entre les ordinateurs et Internet. Par principe, dans un réseau domestique ou de petite entreprise, l'ordinateur hôte ICS possède l'unique connexion Internet. Bien que les autres ordinateurs du réseau puissent être équipés de modems pour accéder à Internet, leur connexion principale s'effectue à travers l'ordinateur hôte ICS.
+</p>
+
+<p>
+Vous devrez éventuellement configurer l'ordinateur de partage de connexion Internet afin d'assurer un fonctionnement correct sur Internet. Les services fournis doivent être configurés de manière à ce que les utilisateurs Internet puissent y accéder. Par exemple, si vous voulez que les utilisateurs Internet puissent se connecter au serveur Web situé sur votre réseau domestique ou de petite entreprise, vous devez configurer le service du serveur Web sur l'ordinateur hôte ICS. Pour plus d'informations, consultez <a id="specLoc" href="hnw_services_overview.htm">Ouverture de ports du pare-feu Windows</a>.
+</p>
+<p>Vous devez activer ICS sur la connexion publique de votre réseau domestique ou de petite entreprise. Si vous disposez de plus d'une carte réseau installée sur votre ordinateur, vous devez choisir la connexion au réseau local qui communique avec le reste des ordinateurs de votre réseau domestique ou de petite entreprise. Ceci est également appelé connexion au réseau privé. S'il existe deux (ou plus) connexions au réseau local, lors de l'activation d'ICS, vous devez effectuer l'une des actions suivantes&nbsp;:</p> 
+<ul> 
+<li>Sélectionnez une connexion pour vous connecter au reste des ordinateurs de votre réseau. Pour plus d'informations sur le choix d'une connexion privée, consultez <a id="specLoc" href="../network/hnw_private_public_interface.htm">Connexions réseau publiques et privées</a>.</li> 
+<li>Si vous avez deux (ou plus) connexions au réseau local, et que toutes se connectent au reste des ordinateurs de votre réseau, vous devez créer des ponts de connexions au réseau local avant de pouvoir sélectionner la connexion à votre réseau domestique ou de petite entreprise. Si vous choisissez de créer un pont réseau qui inclut toutes les connexions au réseau local de votre réseau, le pont est automatiquement sélectionné quand vous activez ICS. Si vous créez un pont réseau qui n'inclut pas toutes les connexions au réseau local de votre réseau, vous pouvez encore sélectionner le pont en tant que connexion privée. Pour plus d'informations sur l'activation de ICS, consultez <a id="specLoc" href="howto_share_conn.htm">Activer le partage de connexion Internet sur une connexion réseau</a>. Pour plus d'informations sur la façon de créer des ponts de réseaux, consultez <a id="specLoc" href="hnw_bridge_install.htm">Relier les connexions</a>.</li> 
+</ul>
+
+<p>Pour plus d'informations sur les protocoles, les services, les interfaces et les itinéraires configurés par l'activation du partage de connexion Internet, consultez <a id="specLoc" href="share_conn_settings.htm">Paramètres du partage de connexion Internet</a>.</p>
+
+<p class="important">Important</p>
+
+<ul>
+<li>Vous ne devez pas utiliser cette fonctionnalité sur un réseau constitué de contrôleurs de domaine Windows&nbsp;2000 Server, de serveurs DNS, de passerelles, de serveurs DHCP ou de systèmes configurés pour des adresses IP statiques.</li>
+<li>L'ordinateur hôte ICS requiert deux connexions réseau. La connexion au réseau local, automatiquement créée par l'installation d'une carte réseau, se connecte aux ordinateurs du réseau domestique ou de petite entreprise. L'autre connexion, à l'aide d'un modem 56k, RNIS, DSL, ou d'un modem câble, connecte le réseau domestique ou de petite entreprise à Internet. Vous devez vous assurer que le partage de connexion Internet est activé sur la connexion reliée à Internet. Ainsi, la connexion partagée peut connecter votre réseau domestique ou de petite entreprise à Internet, et les utilisateurs situés en dehors de votre réseau ne risquent pas de recevoir des adresses inappropriées depuis celui-ci. </li>
+<li>Lorsque vous activez le partage de connexion Internet, la connexion de type réseau local établie avec le réseau domestique ou de petite entreprise reçoit une nouvelle configuration et une nouvelle adresse IP statique. Par conséquent, les connexions TCP/IP établies au moment de l'activation du partage de connexion Internet entre un ordinateur du réseau domestique ou de petite entreprise et l'ordinateur hôte ICS sont perdues et doivent être rétablies.</li>
+</ul>
+
+<p class="note">Remarque</p>
+
+<ul>
+<li>Si une connexion VPN est créée sur l'ordinateur hôte de partage de connexion Internet, et que ce partage est activé pour cette connexion, l'ensemble du trafic Internet est routé vers le réseau d'entreprise et tous les ordinateurs de votre réseau domestique ou de petite entreprise peuvent accéder à ce réseau. Si le partage de connexion Internet n'est pas activé sur la connexion VPN, d'autres ordinateurs n'auront pas accès à Internet ou au réseau d'entreprise tant qu'une connexion VPN est active sur l'ordinateur hôte de partage de connexion Internet. Pour plus d'informations sur la création d'une connexion VPN, consultez <a id="specLoc" href="howto_conn_vpn.htm">Pour établir une connexion VPN (Virtual Private Network)</a>.
+</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../network/hnw_overview.htm">Vue d&#x27;ensemble des réseaux domestiques et de petite entreprise</a></li><li><a href="../network/hnw_host_computer.htm">Choix de l&#x27;ordinateur hôte du partage de connexion Internet</a></li><li><a href="../network/hnw_wizard_overvieww.htm">Vue d&#x27;ensemble de l&#x27;Assistant Configuration du réseau</a></li><li><a href="hnw_firewall_settings.htm">À quoi servent les paramètres du pare-feu Windows ?</a></li></ul></p>
+
+</body>
+</html>

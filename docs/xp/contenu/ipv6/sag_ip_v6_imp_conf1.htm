@@ -1,0 +1,174 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Sous-réseau unique avec adresses lien-local</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Sous-réseau unique avec adresses lien-local</h1>
+
+<p>
+Cette configuration requiert uniquement l'installation du protocole IPv6 sur au moins deux nœuds d'un même segment réseau (également appelé liaison ou sous-réseau), sans routeur intermédiaire.
+</p>
+
+<p>
+L'illustration suivante montre la configuration de deux nœuds sur un sous-réseau unique utilisant des adresses lien-local.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Deux noeuds sur un sous-réseau unique utilisant des adresses lien-local</a></span>
+
+<span class="printonly"><img src="../ntart/s15ag_ip6.gif"></span>
+
+
+<p>
+Par défaut, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> configure les adresses lien-local de chaque interface correspondant aux cartes réseau Ethernet installées. Les adresses lien-local possèdent le préfixe FE80::/64. Les 64&nbsp;derniers bits de l'adresse IPv6 correspondent à l'identificateur d'interface. Celui-ci est dérivé de l'adresse MAC 48&nbsp;bits de la carte réseau. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr7.htm">Identificateurs d'interface IPv6</a>.
+</p>
+
+<p>Pour créer l'identificateur d'interface IPv6 à partir de l'adresse MAC Ethernet 48&nbsp;bits (6&nbsp;octets)&nbsp;:</p>
+
+<ul>
+<li>
+Les chiffres hexadécimaux 0xFF-FE sont insérés entre les troisième et quatrième octets de l'adresse MAC.
+</li>
+<li>
+Le bit Universelle/Locale (deuxième bit de poids faible du premier octet de l'adresse MAC) subit une complémentation. Il prend la valeur 0 (ou 1) s'il a pour valeur 1 (ou 0).
+</li>
+</ul>
+
+<p>Par exemple, pour l'adresse MAC 00-60-08-52-F9-D8&nbsp;:</p>
+
+<ul>
+<li>
+Les chiffres hexadécimaux 0xFF-FE sont insérés entre 0x08 (troisième octet) et 0x52 (quatrième octet) dans l'adresse MAC afin de former l'adresse 64&nbsp;bits 00-60-08-FF-FE-52-F9-D8.
+</li>
+<li>
+Le bit Universelle/Locale, deuxième bit de poids faible 0x00 (premier octet) de l'adresse MAC, subit une complémentation. Le deuxième bit de poids faible 0x00 ayant pour valeur 0, il prend la valeur 1 lorsqu'il subit une complémentation. Ainsi, le premier octet, 0x00, prend la valeur 0x02.
+</li>
+</ul>
+
+<p>Par conséquent, l'identificateur d'interface IPv6 correspondant à l'adresse MAC Ethernet 00-60-08-52-F9-D8 est 02-60-08-FF-FE-52-F9-D8.</p>
+
+<p>L'adresse lien-local d'un nœud combine en notation hexadécimale à deux-points le préfixe FE80::/64 et l'identificateur d'interface 64&nbsp;bits. Par conséquent, l'adresse lien-local de ce nœud exemple, possédant le préfixe FE80::/64 et l'identificateur d'interface 02-60-08-FF-FE-52-F9-D8, est FE80::260:8FF:FE52:F9D8.</p>
+
+<p>Vous pouvez afficher l'adresse lien-local au moyen de la syntaxe <b>ipv6 if</b>, comme le montre l'exemple suivant&nbsp;:</p>
+
+<pre><code>
+Interface 4: Ethernet: Local Area Connection
+&nbsp;&nbsp;uses Neighbor Discovery
+&nbsp;&nbsp;link-layer address: 00-b0-d0-23-47-33
+&nbsp;&nbsp;&nbsp;&nbsp;preferred link-local fe80::2b0:d0ff:fe23:4733, life infinite
+&nbsp;&nbsp;&nbsp;&nbsp;multicast interface-local ff01::1, 1 refs, not reportable
+&nbsp;&nbsp;&nbsp;&nbsp;multicast link-local ff02::1, 1 refs, not reportable
+&nbsp;&nbsp;&nbsp;&nbsp;multicast link-local ff02::1:ff23:4733, 1 refs, last reporter, 6 seconds until report
+&nbsp;&nbsp;link MTU 1500 (true link MTU 1500)
+&nbsp;&nbsp;current hop limit 128
+&nbsp;&nbsp;reachable time 36500ms (base 30000ms)
+&nbsp;&nbsp;retransmission interval 1000ms
+&nbsp;&nbsp;DAD transmits 1
+Interface 3: 6to4 Tunneling Pseudo-Interface
+&nbsp;&nbsp;does not use Neighbor Discovery
+&nbsp;&nbsp;&nbsp;&nbsp;preferred global 2002:9d3c:89d9::9d3c:89d9, life infinite
+&nbsp;&nbsp;link MTU 1280 (true link MTU 65515)
+&nbsp;&nbsp;current hop limit 128
+&nbsp;&nbsp;reachable time 0ms (base 0ms)
+&nbsp;&nbsp;retransmission interval 0ms
+&nbsp;&nbsp;DAD transmits 0
+Interface 2: Automatic Tunneling Pseudo-Interface
+&nbsp;&nbsp;does not use Neighbor Discovery
+&nbsp;&nbsp;&nbsp;&nbsp;preferred link-local fe80::200:5efe:157.60.137.217, life infinite
+&nbsp;&nbsp;&nbsp;&nbsp;preferred global ::157.60.137.217, life infinite
+&nbsp;&nbsp;link MTU 1280 (true link MTU 65515)
+&nbsp;&nbsp;current hop limit 128
+&nbsp;&nbsp;reachable time 0ms (base 0ms)
+&nbsp;&nbsp;retransmission interval 0ms
+&nbsp;&nbsp;DAD transmits 0
+Interface 1: Loopback Pseudo-Interface
+&nbsp;&nbsp;does not use Neighbor Discovery
+&nbsp;&nbsp;link-layer address:
+&nbsp;&nbsp;&nbsp;&nbsp;preferred link-local ::1, life infinite
+&nbsp;&nbsp;&nbsp;&nbsp;preferred link-local fe80::1, life infinite
+&nbsp;&nbsp;link MTU 1500 (true link MTU 1500)
+&nbsp;&nbsp;current hop limit 128
+&nbsp;&nbsp;reachable time 40500ms (base 30000ms)
+&nbsp;&nbsp;retransmission interval 1000ms
+&nbsp;&nbsp;DAD transmits 1
+</code></pre>
+
+<p>L'interface 4 est une interface qui correspond à une carte Ethernet installée portant l'adresse lien-local FE80::2B0:D0FF:FE23:4733.</p>
+
+<h2>Test de la connectivité entre deux hôtes lien-local</h2>
+
+<p>Vous pouvez exécuter une commande ping simple (échange de messages de requête et de réponse d'écho ICMPv6) avec IPv6 entre deux hôtes lien-local en effectuant la procédure suivante&nbsp;:</p>
+
+<ol>
+<li>
+Exécutez la commande <b>ipv6 install</b> à l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a> pour installer le protocole IPv6 sur deux ordinateurs hôtes (hôte A et hôte B) exécutant <noloc>Windows&nbsp;XP</noloc> et appartenant à la même liaison (sous-réseau).
+</li>
+<li>
+Exécutez la commande <b>ipv6 if</b> sur l'hôte A pour obtenir l'adresse lien-local et l'ID de l'interface Ethernet. 
+</li>
+<p>Par exemple, l'adresse lien-local de l'hôte A est FE80::210:5AFF:FEAA:20A2 et l'ID de l'interface Ethernet est 4.</p>
+<li>
+Exécutez la commande <b>ipv6 if</b> sur l'hôte B pour obtenir l'adresse lien-local et l'ID de l'interface Ethernet.
+</li>
+<p>Par exemple, l'adresse lien-local de l'hôte B est FE80::260:97FF:FE02:6EA5 et l'ID de l'interface Ethernet est 3.</p>
+<li>
+À partir de l'hôte A, utilisez Ping6.exe pour adresser une commande ping à l'hôte B.
+</li>
+<p>Par exemple, <b>ping6 FE80::260:97FF:FE02:6EA5%4</b></p>
+</ol>
+
+<p>
+Lorsque vous spécifiez une adresse de destination lien-local ou site-local, vous devez indiquer l'ID d'étendue pour délimiter l'étendue (zone du réseau) du trafic.
+</p>
+
+<ul>
+<li>
+Par exemple, sur un ordinateur équipé de plusieurs cartes Ethernet connectées à différentes liaisons, une adresse lien-local est affectée à chaque carte. Dans cette configuration, les adresses de destination lien-local sont ambiguës car une adresse spécifique lien-local peut être affectée à plusieurs nœuds situés sur les liaisons accessibles à partir de toutes les cartes Ethernet installées. Pour définir la zone de destination du réseau, vous pouvez à l'aide de l'ID d'étendue indiquer la carte Ethernet via laquelle le trafic est envoyé et reçu. Dans le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>, l'ID d'étendue est l'identificateur d'interface issu de la commande <b>ipv6 if</b>. L'identificateur d'interface est défini localement sur chaque hôte IPv6. Par conséquent, l'identificateur d'interface utilisé par l'hôte A pour atteindre l'hôte B peut différer de l'identificateur d'interface utilisé par l'hôte B pour atteindre l'hôte A.
+</li>
+<li>
+Lorsque vous utilisez des adresses site-local, vous pouvez vous connecter à plusieurs sites. Dans ce cas, un identificateur de site est affecté à chaque site. Pour définir la zone de destination du réseau, vous pouvez à l'aide de l'ID d'étendue indiquer l'identificateur de site. Dans le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>, l'ID d'étendue est l'identificateur d'interface issu de la commande <b>ipv6 if</b>. Si vous êtes connecté à un seul site, l'identificateur de site par défaut a pour valeur 1 et vous n'avez pas besoin de spécifier l'ID d'étendue.  L'identificateur de site est défini localement sur chaque hôte IPv6. Par conséquent, l'identificateur de site utilisé par l'hôte A pour atteindre l'hôte B peut différer de l'identificateur de site utilisé par l'hôte B pour atteindre l'hôte A.
+</li>
+</ul>
+
+<p>La notation utilisée pour spécifier l'ID d'étendue associée à une adresse est <i>Adresse</i><b>%</b><i>IDÉtendue</i>.</p>
+
+<p>Pour plus d'informations sur les configurations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf_node.htm">Configurations IPv6</a>.</p>
+
+<p>Pour plus d'informations sur l'utilisation du protocole IPv6 dans un atelier de test, consultez <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a>.</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>

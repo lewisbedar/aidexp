@@ -1,0 +1,173 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title> Règles supplémentaires et niveaux de sécurité</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsofot Windows"></span></div>
+
+
+
+<h1>Règles supplémentaires et niveaux de sécurité</h1>
+
+
+
+Quand vous appliquez des stratégies de restriction logicielles, vous identifiez les logiciels grâce aux règles suivantes&nbsp;:
+
+
+
+<h2>Règle de certificat</h2>
+
+<p>Les stratégies de restriction logicielles peuvent identifier un fichier par son <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> de signature. Les règles de certificats ne s'appliquent pas aux fichiers avec les extensions .exe ou .dll. Elles peuvent être appliquées aux scripts et aux packages Windows installer.  Vous pouvez créer une règle de certificat qui identifie le logiciel puis, en fonction du niveau de sécurité, l'autoriser ou non à être exécuté. Par exemple, un administrateur peut utiliser des règles de certificats pour approuver automatiquement les logiciels émanant d'une source approuvée au sein d'un domaine sans même interroger l'utilisateur. Vous pouvez également utiliser des règles de certificats pour exécuter des fichiers situés dans des zones non autorisés de votre système d'exploitation.
+
+</p>
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="srp_certificate.htm">Pour créer une règle de certificat</a>.
+
+</p>
+
+
+
+<h2>Règle de chemin d'accès</h2>
+
+<p>Une règle de chemin d'accès identifie les programmes par le chemin d'accès à leurs fichiers. Par exemple, si votre ordinateur dispose d'une stratégie Non autorisé par défaut, vous pouvez néanmoins accorder un accès illimité à un dossier spécifique pour chaque utilisateur. Certains chemins d'accès usuels pour ce type de règle sont <nobr>%userprofile%</nobr>, <nobr>%windir%</nobr>, <nobr>%appdata%</nobr>, <nobr>%programfiles%</nobr> et <nobr>%temp%</nobr>.</p>
+
+
+
+<p>Comme ces règles sont spécifiées par un chemin d'accès, si un programme est déplacé, la règle de chemin d'accès ne s'applique plus.</p>
+
+
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="srp_path.htm">Pour identifier des fichiers par une règle de chemin d'accès</a>.
+
+</p>
+
+
+
+<h2>Règle de hachage</h2>
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="A fixed-size result obtained by applying a one-way mathematical function (sometimes called a hash algorithm) to an arbitrary amount of data. Given a change in the input data, the resulting value of the message digest will change. Message digest is also called a hash.">hachage</a> est une série d'octets de longueur fixe qui identifie de façon unique un programme ou un fichier. Le hachage est calculé par un <a class="glossaire" role="button" tabindex="0" title="Algorithme utilisé pour obtenir une valeur de hachage de certains éléments de données, notamment une clé de session ou de message. Un bon algorithme de hachage possède une qualité qui fait que toute modification des données d&#x27;entrée peut entraîner la modification de chaque bit de la valeur de hachage résultante. Pour cette raison, les hachages sont utiles dans la détection des modifications apportées à un grand objet de données, notamment un message. En outre, un bon algorithme de hachage rend impossible la construction, par calculs, de deux entrées indépendantes qui possèdent le même hachage. Les algorithmes de hachage habituels sont MD2, MD4, MD5, et SHA-1. L&#x27;algorithme de hachage est aussi appelé fonction de hachage.">algorithme de hachage</a>. Les stratégies de restriction logicielles peuvent identifier des fichiers par leur hachage, en utilisant à la fois les algorithmes SHA-1 (Secure Hash Algorithm) et MD5. </p>
+
+<p>
+
+
+
+Par exemple, vous pouvez créer une règle de hachage et définir le niveau de sécurité à Non autorisé pour empêcher les utilisateurs d'exécuter un certain fichier. Un fichier, même s'il est renommé ou déplacé vers un autre dossier, aura toujours le même hachage. Cependant, toute altération du fichier entraînera la modification de son hachage et permettra de passer outre les restrictions.
+
+</p>
+
+<p>
+
+Les stratégies de restriction logicielles reconnaîtront seulement les hachages qui ont été calculés en utilisant des stratégies de restriction logicielles.
+
+</p>
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="srp_hash.htm">Pour créer une règle de hachage</a>.
+
+</p>
+
+
+
+<h2>Règle de zone Internet</h2>
+
+<p>Les règles de <a class="glossaire" role="button" tabindex="0" title="Dans l&#x27;environnement Macintosh, groupement logique qui simplifie le processus de recherche des ressources sur le réseau, telles que des serveurs et des imprimantes. &lt;p&gt;Dans une base de données DNS, unité gérable de la base de données DNS qui est administrée par un serveur DNS. Une zone stocke les noms de domaines et les données du domaine sous un nom correspondant, à l&#x27;exception des noms de domaines stockés dans les sous-domaines délégués.&lt;/p&gt;">zone</a> ne s'appliquent qu'aux packages Windows Installer. (Pour plus d'informations, consultez <a id="specLoc" href="../wininstl/sag_wininstall_overview.htm">Vue d'ensemble de Windows Installer</a>.)
+
+</p>
+
+
+
+<p>
+
+Une règle de zone peut identifier les logiciels émanant de la zone spécifiée dans Internet Explorer. Ces zones sont Internet, Ordinateur local, Intranet local, Sites restreints et Sites approuvés.
+
+</p>
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="srp_zone.htm">Pour créer une règle de zone Internet</a>.
+
+</p>
+
+
+
+<h2>Niveau de sécurité</h2>
+
+
+
+<p>Pour les stratégies de restriction logicielles, les niveaux de sécurité sont&nbsp;:</p>
+
+<ul>
+
+<li>
+
+<b>Illimité</b>, qui autorise les logiciels à être exécutés avec tous les droits de l'utilisateur qui a ouvert la session considérée.
+
+</li>
+
+<li>
+
+<b>Non autorisé</b>, qui ne permet pas aux logiciels d'être exécutés.
+
+</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+ 

@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Securing XML Web Services</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_securing_xml_web_services"></a>Sécurisation des services Web XML</h1>
+
+<p>Si vous utilisez&nbsp;.NET Framework version&nbsp;1.1, le service Web XML que vous avez créé à l'aide du service SOAP COM+ applique tous les paramètres de sécurité basée sur les rôles de l'application COM+ correspondante. Si vous voulez autoriser les clients anonymes à accéder à votre service Web XML, vous devez désactiver l'authentification de paquets et la sécurité basée sur les rôles pour l'application COM+ correspondante. Pour plus d'informations, consultez <a href="adsoap_0yk9.htm">Questions de sécurité relatives au service SOAP COM+</a>.</p>
+
+<p><b>Pour vérifier si votre application COM+ utilisant SOAP implémente la sécurité basée sur les rôles</b>
+
+<ol>
+	<li class="tl">Dans l'arborescence de la console de l'outil d'administration Services de composants, sous <b>Services de composants</b>, ouvrez le dossier <b>Applications COM+</b> associé à l'ordinateur que vous voulez gérer.</p>
+	<li class="tl">Cliquez avec le bouton droit sur l'application utilisant SOAP que vous voulez vérifier, puis cliquez sur <b>Propriétés</b>.</p>
+	<li class="tl">Cliquez sur l'onglet <b>Activation</b> dans la boîte de dialogue des propriétés.</p>
+	<li class="tl">Si le paramètre <b>Sécurité SOAP</b> a pour valeur <b>Implémenter une sécurité COM+ totale</b>, votre application COM+ utilisant SOAP applique la sécurité basée sur les rôles. Si le paramètre Sécurité SOAP a pour valeur Afficher les méthodes de composant pour tout appelant, votre application utilisant SOAP se base sur les paramètres de sécurité IIS pour le contrôle d'accès.</p>
+	<li class="tl">Cliquez sur <b>OK</b>.</p></ol>
+
+<p>Si vous utilisez&nbsp;.NET Framework version&nbsp;1.1, le paramètre <b>Sécurité SOAP</b> a la valeur <b>Implémenter une sécurité COM+ totale</b>, sauf si vous avez défini la valeur <b>Aucun</b> pour <b>Niveau d'authentification pour les appels</b> (sous l'onglet <b>Sécurité</b> de la page de propriétés de votre application COM+) et que vous avez désactivé les vérifications d'accès pour votre application. Dans ce cas, le paramètre <b>Sécurité SOAP</b> a la valeur <b>Afficher les méthodes de composant pour tout appelant</b>. Pour obtenir des instructions pas à pas sur la définition de niveaux d'authentification, consultez <a href="adsecuretasks_8f5a.htm">Paramétrage d'un niveau d'authentification pour une application serveur</a>.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Pour modifier les paramètres de sécurité basée sur les rôles pour une application utilisant SOAP, vous devez désactiver l'accès SOAP avant d'apporter les modifications, puis activer de nouveau l'accès SOAP par après. COM+ ne prend pas en charge les modifications de paramètres de sécurité d'une application lorsque SOAP est activé.</p>
+
+<p>Pour plus d'informations sur les paramètres de sécurité basée sur les rôles COM+, consultez <a href="adsecureconcepts_27eh.htm">Administration de la sécurité de l'application</a>.</p>
+<br>
+</body>
+</html>

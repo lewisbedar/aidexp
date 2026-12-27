@@ -1,0 +1,262 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Options</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="WMIC_Switches">Options</a></h1>
+
+
+
+<p>Les options globales permettent de définir les valeurs par défaut de l'environnement de la ligne de commande WMI. Vous pouvez afficher la valeur en cours des conditions définies par les options globales en entrant la commande <b>CONTEXT</b>.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Option</th>
+
+<th>Condition</th>
+
+<th>Valeurs possibles</th>
+
+<th>Par défaut</th>
+
+<th>Exemple</th>
+
+</tr>
+
+<tr>
+
+<td>/NAMESPACE</td>
+
+<td>Espace de nom contenant des classes auxquelles les alias font référence.</td>
+
+<td>Tout espace de nom.</td>
+
+<td>root\cimv2</td>
+
+<td>/NAMESPACE:\\root ou /NAMESPACE:SMS</td>
+
+</tr>
+
+<tr>
+
+<td>/ROLE</td>
+
+<td>Espace de nom contenant des alias. Lorsque le rôle change, l'invite de commande interactive de la ligne de commande WMI change en conséquence. La ligne de commande WMI ne possédant qu'un rôle par défaut (\\root\cli), vous ne devez changer de rôle que si votre dispositif de gestion a défini d'autres rôles ou si d'autres rôles ont été créés au sein de votre entreprise.</td>
+
+<td>Tout espace de nom contenant des alias.</td>
+
+<td>root\cli</td>
+
+<td>/ROLE:\\root</td>
+
+</tr>
+
+<tr>
+
+<td>/NODE</td>
+
+<td>Noms d'ordinateurs, séparés par des virgules.</td>
+
+<td>Tout nom d'ordinateur.</td>
+
+<td>Nom d'ordinateur local.</td>
+
+<td>/NODE:TESTSERVER1,TESTSERVER2</td>
+
+</tr>
+
+<tr>
+
+<td>/IMPLEVEL</td>
+
+<td>Niveau d'emprunt d'identité</td>
+
+<td>Anonyme, Identifier, Emprunter l'identité, Déléguer</td>
+
+<td>Emprunter l'identité</td>
+
+<td>/IMPLEVEL:Anonyme</td>
+
+</tr>
+
+<tr>
+
+<td>/AUTHLEVEL</td>
+
+<td>Niveau d'authentification</td>
+
+<td>Par défaut, Aucun, Connexion, Appeler, Pkt, Pktintegrity, Pktprivacy</td>
+
+<td>Par défaut</td>
+
+<td>/AUTHLEVEL:Pkt</td>
+
+</tr>
+
+<tr>
+
+<td>/LOCALE</td>
+
+<td>Paramètres régionaux</td>
+
+<td>MS_409 (anglais), MS_411 (japonais), MS_40B (finnois), etc.</td>
+
+<td>Langue utilisée par défaut sur l'ordinateur au moment de l'installation de la ligne de commande WMI.</td>
+
+<td>/LOCALE:MS_411</td>
+
+</tr>
+
+<tr>
+
+<td>/PRIVILEGES</td>
+
+<td>Active tous les privilèges</td>
+
+<td>ENABLE ou DISABLE</td>
+
+<td>Désactivé</td>
+
+<td>/PRIVILEGES:ENABLE</td>
+
+</tr>
+
+<tr>
+
+<td>/TRACE</td>
+
+<td>Affiche la réussite ou l'échec de toutes les fonctions utilisées pour exécuter des commandes avec la ligne de commande WMI.</td>
+
+<td>ON ou OFF</td>
+
+<td>Off</td>
+
+<td>/TRACE:ON</td>
+
+</tr>
+
+<tr>
+
+<td>/RECORD</td>
+
+<td>Enregistre tout le résultat dans un fichier.</td>
+
+<td>Nom de fichier</td>
+
+<td>Paramètre non défini et absence de nom de fichier par défaut.</td>
+
+<td>/RECORD:output.txt</td>
+
+</tr>
+
+<tr>
+
+<td>/INTERACTIVE</td>
+
+<td>Confirmation ou non des commandes de suppression</td>
+
+<td>ON ou OFF</td>
+
+<td>Off</td>
+
+<td>/INTERACTIVE:ON</td>
+
+</tr>
+
+<tr>
+
+<td>/USER</td>
+
+<td>Nom d'utilisateur permettant à la ligne de commande WMI d'accéder aux ordinateurs /NODE ou à ceux spécifiés dans les alias. Vous serez invité à indiquer le mot de passe. Un nom d'utilisateur ne peut pas être utilisé avec l'ordinateur local.</td>
+
+<td>Tout nom d'utilisateur.</td>
+
+<td>Non défini.</td>
+
+<td>/USER:JSMITH ou /USER:&quot;&quot; (pour réinitialiser le nom d'utilisateur ou supprimer le mot de passe)</td>
+
+</tr>
+
+<tr>
+
+<td>/PASSWORD</td>
+
+<td>Mot de passe permettant à la ligne de commande WMI d'accéder aux ordinateurs /NODE (dont éventuellement l'ordinateur local). Le mot de passe est visible sur la ligne de commande.</td>
+
+<td>Tout mot de passe.</td>
+
+<td>Non défini.</td>
+
+<td>/PASSWORD:PASSWORD</td>
+
+</tr>
+
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+    Pour rechercher les espaces de nom ROLE et NAMESPACE éventuels, utilisez la commande <code>CLASS __NAMESPACE</code>. Pour connaître les espaces de nom contenus dans d'autres espaces de nom, utilisez l'option <b>/NAMESPACE</b> pour changer d'espaces de nom. Par exemple, utilisez la syntaxe <code>/NAMESPACE:\\root</code>.
+
+    </li>
+
+    <li>
+
+	Les verbes <b>GET</b> et <b>LIST</b> possèdent des <a id="specLoc" href="wmic_commands.htm">options de verbe</a>.
+
+    </li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+

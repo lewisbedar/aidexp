@@ -1,0 +1,1475 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Schtasks</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Schtasks</h1>
+
+<p>Planifie l'exécution périodique ou à heure spécifique des commandes et des programmes. Permet d'ajouter et de supprimer des tâches de la planification, de démarrer et d'interrompre des tâches à la demande et enfin, d'afficher et de modifier des tâches planifiées.</p>
+
+
+
+<p>Pour afficher la syntaxe de cette commande, sélectionnez-la&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">schtasks create</a></p>
+
+<div class="expand">
+
+
+
+<p>Permet de créer une nouvelle tâche planifiée.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc</b> <i>planification</i></nobr> <nobr>[<b>/mo</b> <i>modificateur</i>]</nobr> <nobr>[<b>/d</b> <i>jour</i>]</nobr> <nobr>[<b>/m</b> <i>mois</i>[<b>,</b><i>mois</i>...]</nobr> <nobr>[<b>/i</b> <i>DuréeInactivité</i>]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr> <nobr><b>/?</b></nobr>
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/tn</b> <i>NomTâche</i></dt>
+
+<dd>Spécifie le nom de la tâche.</dd>
+
+
+
+<dt><b>/tr</b> <i>ÉlémentExécutéParTâche</i></dt>
+
+<dd>Spécifie le programme ou la commande que la tâche exécute. Tapez le chemin d'accès complet et le nom du fichier exécutable, du fichier de script ou de commandes. Si vous n'indiquez pas de chemin d'accès, SchTasks.exe suppose que le fichier se trouve dans le répertoire <i>RacineSystème</i>\System32.</dd>
+
+
+
+<dt><b>/sc</b> <i>planification</i></dt>
+
+<dd>Spécifie le type de planification. Les valeurs autorisées sont&nbsp;: MINUTE, HOURLY (Heure), DAILY (Jour), WEEKLY (Semaine), MONTHLY (Mois), ONCE (Une fois), ONSTART (Au démarrage), ONLOGON (À la connexion), ONIDLE (Pendant le temps d'inactivité).</dd>
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr><td><b>MINUTE, HOURLY, DAILY, WEEKLY, MONTHLY</b></td><td>Spécifie l'unité de temps de la planification.</td></tr>
+
+<tr><td><b>ONCE</b></td><td>Permet d'exécuter la tâche une fois, à une date et une heure précise.</td></tr>
+
+<tr><td><b>ONSTART</b></td><td>Permet d'exécuter la tâche à chaque démarrage du système. Il est possible de spécifier une date de démarrage ou d'exécuter la tâche au prochain démarrage du système.</td></tr>
+
+<tr><td><b>ONLOGON</b></td><td>Permet d'exécuter la tâche lorsqu'un utilisateur se connecte. Il est possible de spécifier une date ou d'exécuter la tâche lors de la prochaine connexion de l'utilisateur.</td></tr>
+
+<tr><td><b>ONIDLE</b></td><td>Permet d'exécuter la tâche lorsque le système est inactif pendant une durée précise. Il est possible de spécifier une date ou d'exécuter la tâche dès que le système est inactif.</td></tr>
+
+</table>
+
+
+
+
+
+<dt><b>/mo</b> <i>modificateur</i></dt>
+
+<dd>Permet de spécifier la fréquence à laquelle la tâche est exécutée dans le cadre de ce type de planification.  Ce paramètre est requis pour les planifications mensuelles (de type MONTHLY). Il est accepté mais facultatif pour les planifications de type MINUTE, HOURLY, DAILY ou WEEKLY. Sa valeur par défaut est&nbsp;1.</dd>
+
+<table>
+
+<tr><th>Type de planification</th><th>Modificateur</th><th>Description</th></tr>
+
+<tr><td>MINUTE</td><td><b>1</b> - <b>1439</b></td><td>La tâche est exécutée toutes les <i>n</i> minutes.</td></tr>
+
+<tr><td>HOURLY</td><td><b>1</b> - <b>23</b></td><td>La tâche est exécutée toutes les <i>n</i> heures.</td></tr>
+
+<tr><td>DAILY</td><td><b>1</b> - <b>365</b></td><td>La tâche est exécutée tous les <i>n</i> jours.</td></tr>
+
+<tr><td>WEEKLY</td><td><b>1</b> - <b>52</b></td><td>La tâche est exécutée toutes les <i>n</i> semaines.</td></tr>
+
+<tr><td rowspan="3">MONTHLY</td><td><b>1</b> - <b>12</b></td><td>La tâche est exécutée tous les <i>n</i> mois.</td></tr>
+
+<tr><td><b>LASTDAY</b></td><td>La tâche est exécutée le dernier jour du mois.</td></tr>
+
+<tr><td><b>FIRST</b>, <b>SECOND</b>, <b>THIRD</b>, <b>FOURTH</b>, <b>LAST</b></td><td>Utilisez le paramètre <nobr><b>/d</b> <i>jour</i></nobr> pour exécuter une tâche une semaine et un jour précis. Par exemple, le troisième mercredi du mois.</td></tr>
+
+</table>
+
+
+
+<dt><b>/d</b> <i>jour</i></dt>
+
+<dd>Spécifie un jour de la semaine ou un jour du mois. Paramètre accepté uniquement avec les types de planification WEEKLY ou MONTHLY.</dd>
+
+<table>
+
+<tr><th>Type de planification</th><th>Valeurs acceptées pour le paramètre Jour</th></tr>
+
+<tr><td>WEEKLY</td><td>Facultatif. Les valeurs autorisées sont MON - SUN (Dimanche à Lundi) et * (tous les jours). MON (Lundi) est la valeur par défaut.</td></tr>
+
+<tr><td>MONTHLY</td><td>Une valeur comprise entre MON (Lundi) et SUN (Dimanche) est requise lorsque le modificateur (<b>/mo</b>) FIRST, SECOND, THIRD, FOURTH ou LAST est utilisé. Les valeurs comprises entre&nbsp;1 et 31&nbsp;sont facultatives et autorisées uniquement sans modificateur ou avec un modificateur d'un type compris entre <nobr>1 et 12</nobr>. La valeur par défaut est&nbsp;: jour&nbsp;1 (le premier jour du mois).</td></tr>
+
+</table>
+
+
+
+<dt><b>/m</b> <i>mois</i>[<b>,</b><i>mois</i>...]</dt>
+
+<dd>Spécifie un mois de l'année. Les valeurs autorisées sont JAN - DEC et * (tous les mois). Le paramètre <b>/m</b> est autorisé uniquement pour une planification mensuelle. Il est obligatoire lorsque le modificateur LASTDAY (dernier jour) est utilisé. Dans le cas contraire, il est facultatif et la valeur par défaut est * (tous les mois).</dd>
+
+
+
+
+
+<dt><b>/i</b> <i>DuréeInactivité</i></dt>
+
+<dd>Spécifie le nombre de minutes pendant lequel l'ordinateur doit être inactif avant que la tâche ne soit exécutée. Tapez un nombre entier compris entre <nobr>1 et 999</nobr>. Ce paramètre est valide uniquement avec une planification du type ONIDLE. et dans ce cas, il est obligatoire.</dd>
+
+
+
+<dt><b>/st</b> <i>HeureDébut</i></dt>
+
+<dd>Spécifie l'heure du jour à laquelle la tâche doit démarrer. L'heure est exprimée au format 24&nbsp;heures <nobr>HH:MM:SS</nobr>. La valeur par défaut correspond à l'heure locale courante qui est celle à laquelle l'exécution de la commande prend fin. Le paramètre <nobr><b>/st</b></nobr> est valide avec les planifications du type MINUTE, HOURLY, DAILY, WEEKLY, MONTHLY et ONCE. Il est obligatoire avec les planifications du type ONCE.</dd>
+
+
+
+<dt><b>/sd</b> <i>DateDébut</i></dt>
+
+<dd>Spécifie la date à laquelle la tâche doit être lancée au format<nobr><i>MM</i>/<i>JJ</i>/<i>AAAA</i></nobr>. La valeur par défaut correspond à la date courante. Le paramètre <nobr><b>/sd</b></nobr> est valide avec toutes les planifications et il est obligatoire pour les planifications du type ONCE.</dd>
+
+
+
+
+
+<dt><b>/ed</b> <i>DateFin</i></dt>
+
+<dd>Spécifie la date à laquelle est planifiée la dernière exécution de la tâche. Ce paramètre est facultatif. Il n'est pas autorisé avec les planifications du type ONCE, ONSTART, ONLOGON ou ONIDLE. Par défaut, aucune date de fin n'est indiquée pour les planifications.</dd>
+
+
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+
+
+<dt><b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>}</dt>
+
+<dd>Permet d'exécuter les tâches avec les autorisations du compte d'utilisateur spécifié. Par défaut, la tâche est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+<table>
+
+<tr><th>Valeur</th><th>Description</th><tr></tr><td>[<i>Domaine</i>\]<i>Utilisateur</i></td><td>Permet de spécifier un compte d'utilisateur.</td></tr>
+
+<tr><td><b>&quot;System&quot;</b> ou <b>&quot;&quot;</b></td><td>Spécifie le compte d'autorité&nbsp;NT ou système qui est utilisé par le système d'exploitation.</td></tr>
+
+</table>
+
+
+
+<dt><b>/rp</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/ru</b></nobr>. Si vous n'indiquez pas ce paramètre lorsque vous spécifiez un compte d'utilisateur, SchTasks.exe affiche un message vous demandant de saisir un mot de passe (les caractères saisis ne s'affichent pas à l'écran). Les tâches exécutées avec les autorisations du compte d'autorité&nbsp;NT ou système ne requièrent pas la saisie d'un mot de passe et SchTasks n'en demande pas.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>SchTasks.exe ne vérifie pas les emplacements des fichiers programme ou des mots de passe des comptes d'utilisateur. Si vous indiquez un emplacement de fichier incorrect ou un mot de passe incorrect pour le compte d'utilisateur, la tâche est créée mais elle n'est pas exécutée. De plus, si le mot de passe d'un compte change ou arrive à expiration et que vous ne le changez pas pour la tâche, celle-ci n'est alors pas exécutée.</li>
+
+<li>Le compte d'autorité&nbsp;NT ou système ne dispose pas de droits de connexion interactifs. Les utilisateurs ne voient pas et ne peuvent pas interagir avec les programmes lancés avec les autorisations système.</li>
+
+<li>Chaque tâche exécute un seul programme uniquement. Toutefois, vous pouvez créer un fichier de commandes pour lancer plusieurs tâches, puis planifier une tâche pour l'exécution de ce fichier de commandes.</li>
+
+<li>Il vous est possible de tester une tâche dès sa création. Utilisez la commande <b>run</b> pour tester la tâche et contrôler le fichier SchedLgU.txt (<i>RacineSystème</i>\SchedLgU.txt) pour vérifier la présence d'erreurs.</li>
+
+</ul>
+
+
+
+
+
+
+
+<h2>Syntaxe et exemples pour chaque type de planification</h2>
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">schtasks create minute</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc minute</b></nobr> <nobr>[<b>/mo</b> {1 - 1439}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche toutes les 20&nbsp;minutes</h4>	
+
+<p>La commande suivante permet de planifier le script de sécurité, Sec.vbs, pour qu'il soit exécuté toutes les 20&nbsp;minutes. Cette commande ne contient pas de date ou d'heure de début. Par conséquent, la tâche démarre 20&nbsp;minutes après la fin de l'exécution de la commande et s'exécute par la suite toutes les 20&nbsp;minutes, chaque fois que le système est lancé. Notez que le fichier source de script de sécurité est situé sur un ordinateur distant mais que la tâche est planifiée et exécutée sur un ordinateur local.</p>
+
+
+
+<p><nobr><b>schtasks /create /sc minute /mo 20 /tn &quot;Security Script&quot; /tr \\central\data\scripts\sec.vbs</b></nobr></p>
+
+
+
+<p>En réponse à la commande, SchTasks.exe affiche un message expliquant que la tâche sera exécutée avec les autorisations de l'utilisateur courant et demande le mot de passe de cet utilisateur. Lorsque vous saisissez le mot de passe, SchTasks.exe n'affiche pas les caractères à l'écran.</p>
+
+
+
+<pre><code>
+
+La tâche sera créée sous le nom de l'utilisateur actuellement connecté.
+
+Veuillez entrer votre mot de passe
+
+************
+
+</code></pre>
+
+
+
+<p>SchTasks.exe affiche ensuite un message indiquant que la tâche est planifiée&nbsp;:</p>
+
+
+
+<code>RÉUSSITE&nbsp;: La tâche planifiée &quot;Script de sécurité&quot; a été correctement créée.</code>
+
+
+
+<p>Une requête montre la tâche que la commande a planifiée&nbsp;:</p>
+
+
+
+<pre><code>
+
+Nom de tâche                  Heure de la prochaine exécution            État
+
+========================= ======================== ==============
+
+Script de sécurité           10:50:00 AM , 4/4/2001   
+
+
+
+</code></pre>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create hourly</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc hourly</b></nobr> <nobr>[<b>/mo</b> {1 - 365}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une commande toutes les heures, à l'heure pile passée de cinq minutes</h4>
+
+<p>La commande suivante permet de planifier le programme MonApp pour qu'il s'exécute toutes les heures en commençant à minuit cinq. Étant donné que le paramètre <nobr><b>/mo</b></nobr> est omis, la commande utilise la valeur par défaut pour la planification horaire, qui a lieu toutes les (1) heures. Si cette commande est lancée après 12h05, le programme ne s'exécute pas avant le lendemain.</p>
+
+<p><nobr><b>schtasks /create /sc hourly /st 00:05:00 /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe</b></nobr></p>
+
+
+
+<h4>Pour planifier l'exécution d'une commande toutes les cinq heures</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté toutes les cinq heures en commençant le premier jour du mois de mars&nbsp;2001. Le paramètre <nobr><b>/mo</b></nobr> est utilisé pour spécifier un intervalle et le paramètre <nobr><b>/sd</b></nobr>, pour spécifier la date de début. La commande ne spécifie pas d'heure de début. Par conséquent, c'est l'heure courante qui est utilisée comme heure de début.</p>
+
+<p><b>schtasks /create /sc hourly /mo 5 /sd 03/01/2001 /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create daily</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc daily</b></nobr> <nobr>[<b>/mo</b> {1 - 365}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche tous les jours</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté une fois par jour, tous les jours, à huit heures du matin, jusqu'au 31&nbsp;décembre&nbsp;2001. Le paramètre <nobr><b>/mo</b></nobr> est omis et l'intervalle&nbsp;1 par défaut est donc utilisé pour exécuter la commande chaque jour.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc daily /st 08:00:00 /ed 12/31/2001</b></nobr></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche tous les autres jours</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté tous les autres jours à une heure de l'après-midi en commençant le 31&nbsp;décembre&nbsp;2001. La commande utilise la paramètre <nobr><b>/mo</b></nobr> pour spécifier un intervalle de deux&nbsp;(2)&nbsp;jours.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc daily /mo 2 /st 13:00:00 /sd 12/31/2001</b></nobr></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">schtasks create daily</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc weekly</b></nobr> <nobr>[<b>/d</b> {<i>MON - SUN</i> | *}]</nobr> <nobr>[<b>/mo</b> {1 - 52}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche toutes les six semaines</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté sur un ordinateur distant toutes les six semaines. La commande utilise le paramètre <nobr><b>/mo</b></nobr> pour spécifier un intervalle. Elle utilise également le paramètre <nobr><b>/s</b></nobr> pour spécifier l'ordinateur distant et le paramètre <nobr><b>/ru</b></nobr> pour planifier la tâche à exécuter avec les autorisations attribuées au compte d'utilisateur Administrateur. Étant donné que le paramètre <nobr><b>/rp</b></nobr> est omis, SchTasks.exe affiche un message demandant à l'utilisateur d'indiquer le mot de passe du compte Administrateur.</p>
+
+<p>Par ailleurs, comme la commande est exécutée à distance, tous les chemins d'accès qui y sont indiqués, y compris le chemin d'accès au fichier MonApp.exe, sont relatifs à l'ordinateur distant.</p>
+
+
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc weekly /mo 6 /s Server16 /ru Admin01</b></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche toutes les autres semaines, le vendredi</h4>
+
+<p>La commande suivante permet de planifier l'exécution d'une tâche tous les autres vendredis. Elle utilise le paramètre <nobr><b>/mo</b></nobr> pour spécifier l'intervalle de deux semaines et le paramètre <nobr><b>/d</b></nobr> pour spécifier le jour de la semaine. Pour planifier l'exécution d'une tâche tous les vendredis, n'indiquez pas le paramètre <nobr><b>/mo</b></nobr> ou attribuez-lui la valeur&nbsp;1.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc weekly /mo 2 /d FRI</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create monthly</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+
+
+<dl>
+
+<dt>Syntaxe de planification mensuelle générale</dt>
+
+<dd><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc monthly</b></nobr> <nobr>[<b>/mo</b> {<b>FIRST</b> | <b>SECOND</b> | <b>THIRD</b> | <b>FOURTH</b> | <b>LAST</b> | <b>LASTDAY</b>]</nobr> <nobr>[<b>/d</b> {<b>MON</b> - <b>SUN</b> | <b>1</b> - <b>31</b>}</nobr>] <nobr>[<b>/m</b> {<b>JAN</b> - <b>DEC</b>[<b>,</b><b>JAN</b> - <b>DEC</b>...] | <b>*</b>}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</dd>
+
+
+
+<dt>Syntaxe spécifique pour une exécution à une semaine précise</dt>
+
+<dd><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc monthly</b></nobr> <nobr><b>/mo</b> {<b>FIRST</b> | <b>SECOND</b> | <b>THIRD</b> | <b>FOURTH</b> | <b>LAST</b>}</nobr> <nobr><b>/d</b> {<b>MON</b> - <b>SUN</b>}</nobr> <nobr>[<b>/m</b> {<b>JAN</b> - <b>DEC</b>[<b>,</b><b>JAN</b> - <b>DEC</b>...] | <b>*</b>}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</dd>
+
+
+
+<dt>Syntaxe pour une exécution le dernier jour</dt>
+
+<dd><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc monthly</b></nobr> <nobr><b>/mo LASTDAY</b></nobr> <nobr><b>/m</b> {<b>JAN</b> - <b>DEC</b>[<b>,</b><b>JAN</b> - <b>DEC</b>...] | <b>*</b>}</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</dd>
+
+
+
+<dt>Syntaxe spécifique pour une exécution à un jour précis</dt>
+
+<dd><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc monthly</b></nobr> <nobr><b>/d</b> {<b>1</b> - <b>31</b>}</nobr> <nobr>[<b>/m</b> {<b>JAN</b> - <b>DEC</b>[<b>,</b><b>JAN</b> - <b>DEC</b>...] | *}]</nobr> <nobr>[<b>/st</b> <i>HeureDébut</i>]</nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/ed</b> <i>DateFin</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<h4>Pour planifier l'exécution d'une tâche le premier jour de chaque mois</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté le premier jour de chaque mois. Aucun modificateur n'est utilisé. Par conséquent, le jour par défaut est le jour&nbsp;1 et le mois par défaut, tous les mois&nbsp;; aucun paramètre supplémentaire n'est nécessaire pour cette commande.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly</b></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche le dernier jour de chaque mois</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté le dernier jour de chaque mois. Le paramètre <b>/mo</b> est utilisé pour spécifier le dernier jour du mois et le paramètre <b>/m</b> associé au caractère générique (*), pour indiquer que le programme doit être exécuté le dernier jour de chaque mois.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly /mo lastday /m *</b></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche tous les trois mois</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté tous les trois mois. La commande utilise le paramètre <b>/mo</b> pour spécifier un intervalle.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly /mo 3</b></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche le deuxième dimanche de chaque mois</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté le deuxième dimanche de chaque mois. La commande utilise le paramètre <nobr><b>/mo</b></nobr> pour spécifier la deuxième semaine du mois et le paramètre <nobr><b>/d</b></nobr> pour spécifier le jour de la semaine.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly /mo SECOND /d SUN</b></nobr></p>
+
+
+
+<h4>Pour planifier l'exécution d'une tâche le quinzième jour du mois de mai et du mois de juin</h4>
+
+<p>La commande suivante permet de planifier l'exécution du programme MonApp le 15&nbsp;mai et le 15&nbsp;juin à 15&nbsp;heures de l'après-midi. Cette commande utilise le paramètre <nobr><b>/d</b></nobr> pour spécifier la date et le paramètre <nobr><b>/m</b></nobr> pour spécifier les mois. Elle utilise également le paramètre <b>/st</b> pour spécifier l'heure de début.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly /d 15 /m MAY,JUN /st 15:00:00</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create once</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc once</b></nobr> <nobr><b>/st</b> <i>HeureDébut</i></nobr> <nobr><b>/sd</b> <i>DateDébut</i></nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche une fois</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté à minuit le 1er&nbsp;janvier&nbsp;2001. Le paramètre <nobr><b>/ru</b></nobr> permet d'exécuter la tâche avec les autorisations du compte d'utilisateur Administrateur et le paramètre <nobr><b>/rp</b></nobr> de fournir le mot de passe du compte Administrateur.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc once /st 00:00:00 /sd 01/01/2002 /ru Admin23 /rp motdep@sseD1</b></nobr></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create onstart</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc onstart</b></nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche à chaque démarrage du système</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté à chaque fois que le système démarre, en commençant le 15&nbsp;mars&nbsp;2001.</p>
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc onstart /sd 03/15/2001</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create onlogon</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc onlogon</b></nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche à chaque connexion de l'utilisateur sur un ordinateur distant</h4>
+
+<p>La commande suivante permet de planifier l'exécution d'un fichier de commandes à chaque fois qu'un utilisateur (n'importe quel utilisateur) se connecte à l'ordinateur distant. La commande utilise le paramètre <nobr><b>/s</b></nobr> pour spécifier l'ordinateur distant. Étant donné que la commande est exécutée à distance, tous les chemins d'accès qui y sont indiqués, y compris le chemin d'accès au fichier de commandes, sont relatifs à l'ordinateur distant.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Start Web Site&quot; /tr c:\moniis\webstart.bat /sc onlogon /s Server23</b></nobr></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks create onidle</a></p>
+
+<div class="expand">
+
+<h3>Syntaxe</h3>	
+
+<p><b>schtasks</b> <nobr><b>/create</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr><b>/tr</b> <i>ÉlémentExécutéParTâche</i></nobr> <nobr><b>/sc onidle</b></nobr> <nobr><b>/i</b><i>DuréeInactivité</i></nobr> <nobr>[<b>/sd</b> <i>DateDébut</i>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/ru</b> {[<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>} [<b>/rp</b> <i>Mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h3>Exemple</h3>
+
+<h4>Pour planifier l'exécution d'une tâche à chaque fois que l'ordinateur est inactif</h4>
+
+<p>Dans l'exemple suivant, le programme MonApp est planifié pour être exécuté dès que l'ordinateur enregistre un temps d'inactivité. La commande utilise le paramètre <nobr><b>/i</b></nobr> pour spécifier que l'ordinateur doit rester inactif pendant dix minutes avant que la tâche ne soit lancée.</p>
+
+<p><nobr><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc onidle /i 10</b></nobr></p>
+
+</div>
+
+
+
+<h2>Exemples supplémentaires</h2>
+
+<p>Pour afficher l'exemple, cliquez sur son nom&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">Pour créer une tâche qui s'exécute avec les autorisations système</a></p>
+
+<div class="expand">
+
+<p>La commande suivante permet de planifier l'exécution du programme MonApp avec les autorisations du compte d'autorité ou système. Dans cet exemple, la tâche est planifiée pour être exécutée le premier jour de chaque mois mais vous pouvez utiliser n'importe quel type de planification avec les tâches qui sont exécutées avec les autorisations système.</p>
+
+<p>La commande utilise le paramètre <b>/ru &quot;System&quot;</b> pour spécifier le contexte de sécurité du système. Les tâches système ne requièrent pas l'utilisation d'un mot de passe. Le paramètre <b>/rp</b> est donc omis.</p>
+
+
+
+<p><b>schtasks /create /tn &quot;Mon App&quot; /tr c:\apps\monapp.exe /sc monthly /d 1 /ru &quot;System&quot;</b></p>
+
+
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe affiche un message d'information et un message indiquant le succès de l'opération. Il ne demande pas la saisie d'un mot de passe.</p>
+
+
+
+<pre><code>
+
+INFO: La tâche sera créée sous le nom d'utilisateur (&quot;NT AUTHORITY\SYSTEM&quot;).
+
+SUCCÈS&nbsp;: La tâche planifiée &quot;Mon App&quot; a été correctement créée.
+
+</code></pre>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour créer une tâche qui exécute plusieurs programmes</a></p>
+
+<div class="expand">	
+
+<p>Chaque tâche exécute un seul programme uniquement. Toutefois, vous pouvez créer un fichier de commandes pour exécuter plusieurs programmes, puis planifier une tâche pour l'exécution de ce fichier de commandes. La procédure suivante illustre cette méthode&nbsp;:</p>
+
+<ol>
+
+<li>Créez un fichier de commandes qui permet de démarrer les programmes que vous voulez exécuter.
+
+<p>Dans cet exemple, vous devez créer un fichier de commandes qui permet de lancer l'Observateur d'événements (Eventvwr.exe) et le Moniteur système (Perfmon.exe).</p></li>
+
+<ul>
+
+<li>Ouvrez un éditeur de texte tel que le Bloc-notes.</li>
+
+<li>Tapez le nom et le chemin d'accès complet au fichier exécutable de chaque programme. Dans ce cas, le fichier doit comprendre les éléments suivants&nbsp;:
+
+<p><b>C:\Windows\System32\Eventvwr.exe</b><br><b>C:\Windows\System32\Perfmon.exe</b></p></li>
+
+<li>Enregistrez le fichier sous le nom MonApp.bat.</li>
+
+</ul>
+
+<li>Utilisez SchTasks.exe pour créer une tâche permettant de lancer le fichier MonApp.bat.
+
+<p>La commande suivante permet de créer la tâche Moniteur, qui s'exécute dès qu'un utilisateur se connecte. Cette commande utilise le paramètre <b>/tn</b> pour nommer la tâche, et le paramètre <b>/tr</b> pour lancer le fichier MonApp.bat. Elle utilise le paramètre <b>/sc</b> pour indiquer le type de planification OnLogon, et le paramètre <b>/ru</b> pour spécifier le compte Administrateur.</p>
+
+<p><b>schtasks /create /tn Monitor /tr C:\MonApp.bat /sc onlogon /ru Reskit\Administrator</b></p>
+
+<p>L'exécution de cette commande entraîne le lancement à la fois de l'Observateur d'événements et du Moniteur système dès qu'un utilisateur se connecte à l'ordinateur.</p></li>
+
+</ol>
+
+</div>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks change</a></p>
+
+<div class="expand">
+
+<a name="change"></a>
+
+
+
+<p>Permet de modifier l'une ou toutes les propriétés suivantes d'une tâche.</p>
+
+<ul>
+
+<li>Le programme que la tâche exécute (<b>/tr</b>).</li>
+
+<li>Le compte d'utilisateur sous lequel la tâche est exécutée (<b>/ru</b>).</li>
+
+<li>Le mot de passe du compte d'utilisateur (<b>/rp</b>).</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>schtasks</b> <nobr><b>/change</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/tr</b> <i>ÉlémentExécutéParTâche</i>]</nobr> <nobr>[<b>/ru</b> [<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b>]</nobr> <nobr>[<b>/rp</b> <i>Mot_de_passe</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/tn</b> <i>NomTâche</i></dt>
+
+<dd>Identifie la tâche à modifier. Tapez le nom de la tâche.</dd>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+<dt><b>/tr</b> <i>ÉlémentExécutéParTâche</i></dt>
+
+<dd>Permet de changer le programme que la tâche exécute. Tapez le chemin d'accès complet et le nom du fichier exécutable, du fichier de script ou de commandes. Si vous n'indiquez pas de chemin d'accès, SchTasks.exe suppose que le fichier se trouve dans le répertoire <i>RacineSystème</i>\System32. Le programme indiqué remplace le programme d'origine exécuté par la tâche. </dd>
+
+<dt><b>/ru</b> [<i>Domaine</i>\]<i>Utilisateur</i> | <b>&quot;System&quot;</b></dt>
+
+<dd>Permet de changer le compte d'utilisateur sous lequel la tâche est lancée.
+
+<table>
+
+<tr><th>Valeur</th><th>Description</th></tr>
+
+<tr><td>[<i>Domaine</i>\]<i>Utilisateur</i></td><td>Permet de spécifier un compte d'utilisateur.</td></tr>
+
+<tr><td><b>&quot;System&quot;</b> ou <b>&quot;&quot;</b></td><td>Spécifie le compte d'autorité&nbsp;NT ou système qui est utilisé par le système d'exploitation.</td></tr>
+
+</table>
+
+<p>Lorsque vous changez le compte d'utilisateur, vous devez également modifier le mot de passe de l'utilisateur. Si la commande contient le paramètre <b>/ru</b> et non le paramètre <b>/rp</b>, SchTasks.exe invite l'utilisateur à indiquer un nouveau mot de passe. Les caractères saisis ne sont pas affichés à l'écran.</p>
+
+<p>Les tâches exécutées avec les autorisations du compte d'autorité&nbsp;NT ou système ne requièrent pas la saisie d'un mot de passe et SchTasks n'en demande pas.</p></dd>
+
+<dt><b>/rp</b> <i>MotDePasse</i></dt>
+
+<dd>Permet de changer le mot de passe du compte sous lequel la tâche est lancée. Tapez le nouveau mot de passe</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>Les paramètres <b>/tn</b> et <b>/s</b> identifient la tâche. Les paramètres <b>/tr</b>, <b>/ru</b> et <b>/rp</b> spécifient les propriétés de la tâche qui peuvent être modifiées.</li>
+
+<li>Si la commande contient l'option <b>change</b>, au moins une propriété doit être changée.</li>
+
+<li>Le compte d'autorité&nbsp;NT ou système ne dispose pas de droits de connexion interactifs. Les utilisateurs ne voient pas et ne peuvent pas interagir avec les programmes lancés avec les autorisations système.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<h3>Pour modifier le programme exécuté par une tâche</h3>
+
+<p>La commande suivante permet de changer le programme que la tâche Virus Check exécute à partir de l'exécutable VirusCheck.exe en remplaçant cet exécutable par l'exécutable VirusCheck2.exe. Cette commande utilise le paramètre <b>/tn</b> pour identifier la tâche, et le paramètre <b>/tr</b> pour spécifier le nouveau programme de la tâche. (Vous ne pouvez pas changer le nom de la tâche.)</p>
+
+
+
+<p><nobr><b>schtasks /change /tn &quot;Virus Check&quot; /tr C:\VirusCheck2.exe</b></nobr></p>
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: Le paramètre de la tâche planifiée &quot;Virus Check&quot; a été modifié.</code></pre>
+
+<p>Lorsque cette commande est exécutée, la tâche Virus Check lance l'exécutable VirusCheck2.exe.</p>
+
+
+
+<h3>Pour modifier le mot de passe d'une tâche distante</h3>
+
+<p>La commande suivante permet de modifier le mot de passe du compte d'utilisateur de la tâche RemindMe sur l'ordinateur distant, Svr01. Cette commande utilise le paramètre <b>/tn</b> pour identifier la tâche, et le paramètre <b>/s</b> pour spécifier l'ordinateur distant. Elle utilise le paramètre <b>/rp</b> pour spécifier le nouveau mot de passe, MotDeP@sse3.</p>
+
+<p>Cette procédure est obligatoire lorsque le mot de passe d'un utilisateur arrive à expiration ou change. Si le mot de passe indiqué dans une tâche n'est plus valide, la tâche ne s'exécute pas.</p>
+
+<p><nobr><b>schtasks /change /tn RemindMe /s Svr01 /rp MotDeP@sse3</b></nobr></p>
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: Le paramètre de la tâche planifiée &quot;RemindMe&quot; a été modifié.</code></pre>
+
+<p>Lorsque cette commande est exécutée, la tâche RemindMe se lance sous le compte d'utilisateur d'origine, mais avec un nouveau mot de passe.</p>
+
+
+
+<h3>Pour changer le programme et le compte d'utilisateur d'une tâche</h3>
+
+<p>La commande suivante permet de changer le programme qu'une tâche exécute et de modifier le compte d'utilisateur sous lequel se lance cette tâche. Cela consiste essentiellement à utiliser une ancienne planification pour une nouvelle tâche. Cette commande permet de modifier la tâche Bloc-notes, qui lance le Bloc-notes tous les matins à 9&nbsp;heures pour qu'elle lance Internet Explorer à la place. </p>
+
+<p>Cette commande utilise le paramètre <b>/tn</b> pour identifier la tâche. Elle utilise le paramètre <b>/tr</b> pour changer le programme que la tâche exécute, et le paramètre <b>/ru</b> pour modifier le compte d'utilisateur sous lequel la tâche s'exécute.</p>
+
+<p>Le paramètre <b>/rp</b>, qui indique le mot de passe du compte d'utilisateur, est omis. Vous devez fournir un mot de passe pour le compte, mais vous pouvez utiliser le paramètre <b>/rp</b> et taper le mot de passe en texte clair ou bien, attendre que SchTasks.exe vous invite à saisir un mot de passe, puis le taper en texte caché.</p>
+
+<p><nobr><b>schtasks /change /tn Bloc-notes /tr &quot;c:\program files\Internet Explorer\iexplore.exe&quot; /ru DomainX\Admin01</b></nobr></p>
+
+<p>Lorsque cette commande est exécutée, SchTasks.exe demande la saisie du mot de passe du compte d'utilisateur. Les caractères saisis ne sont pas affichés et le mot de passe n'est donc pas visible.</p>
+
+<pre><code><nobr>Tapez le mot de passe du compte DomaineX\Admin01: <b>*********</b></nobr></code></pre>
+
+
+
+<p>Cette commande utilise le paramètre <b>/tn</b> pour identifier la tâche, et les paramètres <b>/tr</b> et <b>/ru</b> pour changer les propriétés de la tâche. Vous ne pouvez pas utiliser un autre paramètre pour identifier la tâche et vous ne pouvez pas non plus changer le nom de la tâche.</p>
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: Le paramètre de la tâche planifiée &quot;Bloc-Notes&quot; a été modifié.</code></pre>
+
+<p>Lorsque cette commande est exécutée, la tâche RemindMe se lance sous le compte d'utilisateur d'origine, mais avec un nouveau mot de passe.</p>
+
+
+
+<h3>Pour changer un programme lancé sous un compte système</h3>
+
+<p>La commande suivante permet de modifier la tâche ScriptDeSécurité de façon à ce qu'elle soit exécutée avec les autorisations du compte d'autorité ou système. La commande utilise le paramètre <b>/ru &quot;&quot;</b> pour indiquer le compte système.</p>
+
+<p><b>schtasks /change /tn ScriptDeSécurité /ru &quot;&quot;</b></p>
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: Le paramètre de la tâche planifiée &quot;Script De Sécurité&quot; a été modifié.</code></pre>
+
+<p>Étant donné que les tâches exécutées avec les autorisations du compte système ne requièrent pas la saisie d'un mot de passe, SchTasks.exe n'en demande pas.</p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks run</a></p>
+
+<div class="expand">
+
+<a name="run"></a>
+
+<p>Permet d'exécuter une tâche immédiatement. L'option <b>run</b> ignore la planification mais utilise l'emplacement du fichier du programme, le compte d'utilisateur et le mot de passe indiqués dans la tâche pour exécuter la tâche immédiatement.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>schtasks</b> <nobr><b>/run</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr><b>/?</b></nobr>
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/tn</b> <i>NomTâche</i></dt>
+
+<dd>Identifie la tâche. Ce paramètre est obligatoire.</dd>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>Suivez la procédure suivante pour tester vos tâches. Si une tâche ne s'exécute pas, contrôlez le journal des transactions  (SchedLgU.txt) du service du Planificateur de tâches, qui se trouve dans le répertoire <i>RacineSystème</i>\ pour prendre connaissance des erreurs.</li>
+
+<li>L'exécution d'une tâche n'affecte pas sa planification et ne change pas l'exécution suivante planifiée pour la tâche.</li>
+
+<li>Une tâche qui doit être exécutée à distance, doit être planifiée sur l'ordinateur distant. Lorsque vous exécutez ce type de tâche, elle n'est exécutée que sur l'ordinateur distant. Pour vous assurer que la tâche est exécutée uniquement sur un ordinateur distant, consultez le journal des transactions (SchedLgU.txt) du Gestionnaire de tâches ou du Planificateur de tâches, qui se trouve dans le répertoire <i>RacineSystème</i>\.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<h3>Pour exécuter une tâche sur un ordinateur local</h3>
+
+<p>La commande suivante permet de lancer la tâche «&nbsp;Script de sécurité&nbsp;».</p>
+
+<p><b>schtasks /run /tn &quot;Script de sécurité&quot;</b></p>
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe lance le script associé à la tâche et affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: La tâche planifiée &quot;Script de sécurité&quot; est en cours d'exécution......</code></pre>
+
+<h3>Pour exécuter une tâche sur un ordinateur distant</h3>
+
+<p>La commande suivante permet de lancer la tâche de mise à jour (Update) sur l'ordinateur distant, Svr01&nbsp;:</p>
+
+<p><b>schtasks /run /tn Update /s Svr01</b></p>
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message d'erreur suivant&nbsp;:</p>
+
+<pre><code>Erreur&nbsp;: Impossible d'exécuter la tâche planifiée &quot;Update&quot;.</code></pre>
+
+<p>Pour déterminer l'origine de l'erreur, consultez le journal des transactions (SchedLgU.txt) du Planificateur de tâches, qui se trouve dans le répertoire C:\Windows\ sur l'ordinateur Svr01. Dans ce cas, l'entrée suivante figure dans le journal&nbsp;:</p>
+
+<pre><code>
+
+&quot;Update.job&quot; (update.exe) 3/26/2001 1:15:46 PM ** ERROR **
+
+La tentative de connexion au compte associé à cette tâche a échoué. La tâche n'a donc pas démarré.
+
+	L'erreur spécifique est&nbsp;:
+
+	0x8007052e: Échec d'ouverture de session&nbsp;: nom d&rsquo;utilisateur inconnu ou mot de passe incorrect.
+
+	Vérifiez que le champ &quot;Exécuter en tant que&quot; de la tâche et le mot de passe sont valides, puis réessayez.
+
+</code></pre>
+
+
+
+<p>Apparemment, le nom de l'utilisateur ou le mot de passe indiqué dans la tâche n'est pas valide pour ce système. La commande <b>schtasks /change</b> suivante permet de mettre à jour le nom de l'utilisateur et son mot de passe pour la tâche de mise à jour sur l'ordinateur Svr01&nbsp;:</p>
+
+<p><b>schtasks /change /tn Update /s Svr01 /ru Administrator /rp M@tDePasse3</b></p>
+
+
+
+<p>Une fois la commande <b>change</b> exécutée, la commande <b>run</b> est relancée. Cette fois, le programme Update.exe est lancé et SchTasks.exe affiche le message suivant&nbsp;:</p>
+
+
+
+<pre><code>RÉUSSITE&nbsp;: La tâche planifiée &quot;Update&quot; est en cours d'exécution......</code></pre>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">schtasks end</a></p>
+
+<div class="expand">
+
+<a name="end"></a>
+
+<p>Permet d'interrompre un programme lancé par une tâche.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>schtasks</b> <nobr><b>/end</b></nobr> <nobr><b>/tn</b> <i>NomTâche</i></nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr><b>/?</b></nobr>
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/tn</b> <i>NomTâche</i></dt>
+
+<dd>Identifie la tâche qui a démarré le programme. Ce paramètre est obligatoire.</dd>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>SchTasks.exe permet uniquement de mettre fin aux instances d'un programme qui a été lancé par une tâche planifiée. Pour mettre fin à d'autres processus, utilisez l'outil TaskKill, fourni avec Windows&nbsp;XP Professionnel. Pour plus d'informations sur l'utilitaire TaskKill, consultez <a id="specLoc" href="taskkill.htm">Taskkill</a></li>.
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<h3>Pour mettre fin à une tâche sur un ordinateur local</h3>
+
+<p>La commande suivante permet d'arrêter l'exécution de l'instance du Bloc-notes lancé par la tâche Mon Bloc-notes&nbsp;:</p>
+
+<p><b>schtasks /end /tn &quot;Mon Bloc-notes&quot;</b></p>
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe met fin à l'exécution de l'instance du Bloc-notes et affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;:  La tâche planifiée&quot;Mon Bloc-notes&quot; s'est terminée correctement.</code></pre>
+
+
+
+<h3>Pour mettre fin à une tâche sur un ordinateur distant</h3>
+
+<p>La commande suivante permet de mettre fin à l'exécution de l'instance de Internet Explorer qui a été lancée par la tâche InternetOn sur l'ordinateur distant, Svr01.</p>
+
+<p><b>schtasks /end /tn InternetOn /s Svr01</b></p>
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe met fin à l'exécution de l'instance de Internet Explorer que la tâche a lancée et affiche le message suivant&nbsp;:</p>
+
+<pre><code>RÉUSSITE&nbsp;: La tâche planifiée &quot;InternetOn&quot; s'est terminée correctement.</code></pre>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">schtasks delete</a></p>
+
+<div class="expand">
+
+<p>Permet de supprimer une tâche planifiée.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><b>schtasks</b> <nobr><b>/delete</b></nobr> <nobr><b>/tn</b> {<i>NomTâche</i> | *}</nobr> <nobr>[<b>/f</b>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr> <nobr>[<b>/?</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/tn</b> {<i>NomTâche</i> | *}</dt>
+
+<dd>Identifie la tâche à supprimer. Ce paramètre est obligatoire.</dd>
+
+<table>
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr><td><i>NomTâche</i></td><td>Permet de supprimer la tâche indiquée.</td></tr>
+
+<tr><td><i>*</i></td><td>Supprime toutes les tâches planifiées sur l'ordinateur.</td></tr>
+
+</table>
+
+
+
+<dt><b>/f</b></dt>
+
+<dd>Supprime le message de confirmation. La tâche est supprimée sans avertissement préalable.</dd>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>La commande <b>delete</b> permet de supprimer la tâche de la planification. Elle ne permet pas de supprimer le programme que la tâche exécute ou d'interrompre un programme en cours d'exécution.</li>
+
+<li>La commande <b>delete *</b> permet, quant à elle, de supprimer toutes les tâches planifiées pour l'ordinateur, et pas uniquement celles qui ont été planifiées par l'utilisateur courant.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<h3>Pour supprimer une tâche planifiée pour un ordinateur distant</h3>
+
+<p>La commande suivante permet de supprimer la tâche «&nbsp;Démarrer messagerie&nbsp;» de la planification pour un ordinateur distant. La commande utilise le paramètre <nobr><b>/s</b></nobr> pour spécifier l'ordinateur distant.</p>
+
+
+
+<p><nobr><b>schtasks /delete /tn &quot;Démarrer messagerie&quot; /s Svr16</b></nobr></p>
+
+
+
+<p>En réponse à cette commande, SchTasks.exe affiche le message&nbsp;: Pour supprimer la tâche, tapez <b>o</b>. Pour annuler la commande, tapez <b>n</b>:</p>
+
+
+
+<pre><code>AVERTISSEMENT&nbsp;: Voulez-vous vraiment supprimer la tâche &quot;Démarrer messagerie&quot; (O/N )? <b>O</b>
+
+SUCCÈS&nbsp;: La tâche planifiée &quot;Démarrer messagerie&quot; a été correctement supprimée.</code></pre>
+
+
+
+<h3>Pour supprimer toutes les tâches planifiées pour l'ordinateur local</h3>
+
+<p>La commande suivante permet de supprimer toutes les tâches de la planification de l'ordinateur local, y compris les tâches planifiées par d'autres utilisateurs. Cette commande utilise le paramètre <nobr><b>/tn *</b></nobr> pour désigner toutes les tâches sur l'ordinateur, et le paramètre <nobr><b>/f</b></nobr> pour supprimer l'affichage du message de confirmation.</p>
+
+
+
+<p><nobr><b>schtasks /delete /tn * /f</b></nobr></p>
+
+
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe affiche les messages suivants, indiquant que seule la tâche planifiée, Script de sécurité, est supprimée.</p>
+
+<code>RÉUSSITE&nbsp;: La tâche planifiée &quot;Script de sécurité&quot; a été correctement supprimée.</code>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">schtasks query</a></p>
+
+<div class="expand">
+
+<p>Permet d'afficher toutes les tâches planifiées pour être exécutées sur l'ordinateur, y compris celles qui ont été planifiées par d'autres utilisateurs.</p>
+
+<h2>Syntaxe</h2>
+
+<p><b>schtasks</b> <nobr>[<b>/query</b>]</nobr> <nobr>[<b>/fo</b> {<b>TABLE</b> | <b>LIST</b> | <b>CSV</b>}]</nobr> <nobr>[<b>/nh</b>]</nobr> <nobr>[<b>/v</b>]</nobr> <nobr>[<b>/s</b> <i>ordinateur</i> [<b>/u</b> [<i>domaine</i>\]<i>utilisateur</i> <b>/p</b> <i>mot_de_passe</i>]]</nobr>
+
+</p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt>[<b>/query</b>]</dt>
+
+<dd>Le nom de la tâche est facultatif. La commande <b>schtasks</b> utilisée sans paramètres lance une recherche.</dd>
+
+<dt><b>/fo</b> {<b>TABLE</b>|<b>LIST</b>|<b>CSV</b>}</dt>
+
+<dd>Spécifie le format en sortie. Le format <b>TABLE</b> est utilisé par défaut.</dd>
+
+<dt><b>/nh</b></dt>
+
+<dd>Permet de ne pas indiquer les en-têtes de colonne de la table qui est affichée. Ce paramètre est valide avec les formats de sortie <b>TABLE</b> et <b>CSV</b>.</dd>
+
+<dt><b>/v</b></dt>
+
+<dd>Permet d'ajouter les propriétés avancées de la tâche à l'affichage.</dd>
+
+<p>Les recherches pour lesquelles le paramètre <nobr><b>/v</b></nobr> est utilisé, doivent avoir le format <b>LIST</b> ou <b>CSV</b>.</p>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant (avec ou sans barres obliques inverses). Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> [<i>domaine</i>\]<i>utilisateur</i></dt>
+
+<dd>Permet d'exécuter la commande avec les autorisations du compte d'utilisateur spécifié. Par défaut, la commande est lancée avec les autorisations de l'utilisateur connecté à l'ordinateur sur lequel la commande SchTasks est exécutée.</dd>
+
+
+
+<dt><b>/p</b> <i>mot de passe</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <b>/u</b>. Ce paramètre est requis quand le paramètre <b>/u</b> est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<noloc><span class="reuse" id="s_u_p_remark">XOX</span></noloc>
+
+
+
+<li>La commande <b>query</b> permet de répertorier toutes les tâches planifiées pour l'ordinateur, et pas uniquement celles qui ont été planifiées par l'utilisateur courant.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<h3>Pour afficher toutes les tâches planifiées sur l'ordinateur local</h3>
+
+<p>Les commandes suivantes permettent d'afficher toutes les tâches planifiées pour l'ordinateur local. Ces commandes produisent un résultat identique et sont interchangeables.</p>
+
+
+
+<p><nobr><b>schtasks</b></nobr></p>
+
+<p><nobr><b>schtasks /query</b></nobr></p>
+
+
+
+<p>En réponse à leur exécution, SchTasks.exe affiche par défaut les tâches dans un format de tableau simple, tel que l'illustre l'exemple suivant&nbsp;:</p>
+
+<pre><code>
+
+Nom de tâche                  Heure de la prochaine exécution            État
+
+========================= ======================== ==============
+
+Microsoft Outlook         À l'ouverture de session            
+
+Script de sécurité              14:42:00 PM , 2/4/2001   
+
+</code></pre>
+
+
+
+<h3>Pour afficher les propriétés avancées des tâches planifiées</h3>
+
+<p>La commande suivante demande l'affichage détaillé des tâches sur l'ordinateur local. Elle utilise le paramètre <nobr><b>/v</b></nobr> pour demander l'affichage détaillé (documenté), et le paramètre <nobr><b>/fo LIST</b></nobr> pour présenter l'affichage sous forme de liste facilement lisible. Vous pouvez utiliser cette commande pour vous assurer que la tâche que vous avez créée l'a été en respectant le modèle approprié aux répétitions.</p>
+
+
+
+<p><nobr><b>schtasks /query /fo LIST /v</b></nobr></p>
+
+
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe affiche la liste détaillée des propriétés de toutes les tâches. Dans l'exemple suivant, l'affichage présente, sous forme de liste, les données relatives à une tâche planifiée pour être exécutée à 4&nbsp;heures du matin, le dernier vendredi de chaque mois.</p>
+
+
+
+<pre><code>
+
+NomHôte :                                  RESKIT01
+
+NomTâche :                                  Script de sécurité
+
+Heure de la prochaine exécution :                             4:00:00 AM , 30/3/2001
+
+État&nbsp;:                                    N'est pas encore exécuté
+
+Heure de la dernière exécution :                             Jamais
+
+Dernier résultat :                               0
+
+Créateur :                                   util01
+
+Planification&nbsp;:                                  À 4:00 AM le dernier vendredi de chaque mois, à partir du 24/3/2001
+
+Tâche à exécuter :                               C:\WINDOWS\system32\notepad.exe
+
+Commencer dans :                                  notepad.exe
+
+Commentaire :                                   Non applicable
+
+Statut de la tâche planifiée :                      Activé
+
+Type planifié :                            Mensuel
+
+Modificateur :                                  Dernier vendredi
+
+Heure de début :                                4:00:00 AM
+
+Date de début :                                3/24/2001
+
+Date de fin :                                  Non applicable
+
+Jours :                                      VENDREDI
+
+Mois :                                    JAN,FEV,MAR,AVR,MAI,JUN,JUL,AOU,SEP,OCT,NOV,DEC
+
+Exécuter en tant qu'utilisateur :                               RESKIT\util01
+
+Supprimer la tâche si elle n'est pas replanifiée :            Activé
+
+Arrêter la tâche après X Heures et X Minutes :      72:0
+
+Répétition&nbsp;: Jusqu'à l'heure indiquée :                        Désactivé
+
+Répétition&nbsp;: Durée :                          Désactivé
+
+Répétition&nbsp;: Arrêter si l'exécution est toujours en cours :             Désactivé
+
+Inactivité&nbsp;: Démarrer l'heure (pour le type d'IDLE programmé) : Désactivé
+
+Inactivité&nbsp;: Ne démarrer que si inactif depuis X Minutes :    Désactivé
+
+Inactivité&nbsp;: Si l'ordinateur n'est pas inactif essayer à nouveau pendant X Minutes :     Désactivé
+
+Inactivité&nbsp;: Arrêter la tâche si l'inactivité est terminée :         Désactivé
+
+Gestion de l'alimentation&nbsp;: Pas de démarrage sur batteries :         Désactivé
+
+Gestion de l'alimentation&nbsp;: Arrêt sur mode batteries :          Désactivé
+
+</code></pre>
+
+
+
+<h3>Pour consigner dans un journal les tâches planifiées pour un ordinateur distant</h3>
+
+<p>La commande suivante permet d'obtenir la liste des tâches planifiées pour un ordinateur distant et d'ajouter ces tâches dans un fichier journal (les entrées sont séparées par des virgules) situé sur l'ordinateur local. Vous pouvez utiliser le format de cette commande pour collecter et suivre les tâches qui sont planifiées pour plusieurs ordinateurs.</p>
+
+<p>Cette commande utilise le paramètre <nobr><b>/s</b></nobr> pour identifier l'ordinateur distant, Reskit16, le paramètre <b>/fo</b> pour spécifier le format, et le paramètre <nobr><b>/nh</b></nobr> pour supprimer les en-têtes des colonnes. Le symbole <b>&gt;&gt;</b> permet de rediriger les résultats de la commande vers le fichier journal des tâches, p0102.csv, sur l'ordinateur local, Svr01. Étant donné que la commande est exécutée sur l'ordinateur distant, le chemin d'accès à l'ordinateur local doit être complet.</p>
+
+
+
+<p><nobr><b>schtasks /query /s Reskit16 /fo csv /nh &gt;&gt; \\svr01\data\tasklogs\p0102.csv</b></nobr></p>
+
+
+
+<p>En réponse à l'exécution de cette commande, SchTasks.exe ajoute les tâches planifiées pour l'ordinateur Reskit16 dans le fichier p0102.csv sur l'ordinateur local, Svr01.</p>
+
+</div>	
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>SchTasks.exe permet d'effectuer des opérations qui sont similaires à celles qui peuvent l'être en utilisant l'outil Tâches planifiées accessible par le Panneau de configuration. Vous pouvez utiliser l'un ou l'autre outil pour créer, supprimer, configurer ou afficher les tâches planifiées.</li>
+
+<li>La commande <b>schtasks</b> utilisée sans paramètres lance une recherche.</li>
+
+<li>L'utilisateur doit être membre du groupe Administrateurs sur l'ordinateur concerné par la commande.</li>
+
+<li>Pour vous assurer qu'une tâche planifiée s'est bien exécutée ou pour déterminer pourquoi elle ne s'est pas exécutée, consultez le journal des transactions du Planificateur de tâches (SchedLgU.txt), qui se trouve dans le répertoire <i>RacineSystème</i>\. Ce journal consigne toutes les tentatives d'exécution initiées par tous les outils utilisés par le service, y compris par les outils Tâches planifiées et SchTasks.exe.</li>
+
+<li>En de rares occasions, les fichiers de tâche finissent pas être corrompus. Il est impossible d'exécuter des tâches corrompues. Si vous tentez d'effectuer une opération sur des tâches corrompues, SchTasks.exe affiche le message d'erreur suivant&nbsp;:
+
+<pre><code>Erreur&nbsp;: Données non valides.</code></pre>
+
+<p>Il est impossible de récupérer des tâches corrompues. Pour restaurer les fonctions de planification de tâche du système, utilisez les outils SchTasks.exe ou Tâches planifiées pour supprimer du système les tâches et les replanifier.</p></li>
+
+<li>L'outil SchTasks.exe remplace l'outil At.exe, un outil qui était fourni avec les versions précédentes de Windows.</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="taskkill.htm">Taskkill</a></li></ul></p>
+
+
+
+</body>
+
+</html>

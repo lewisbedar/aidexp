@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Ajouter le groupe de sécurité administrateurs aux profils itinérants utilisateurs</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Ajouter le groupe de sécurité administrateurs aux profils itinérants utilisateurs</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Profils utilisateur\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Ce paramètre ajoute le groupe de sécurité Administrateurs à la ressource partagée des profils d'utilisateurs itinérants.</p><p>Une fois qu'un administrateur a configuré le profil itinérant d'un utilisateur, le profil est effectivement créé au moment de la prochaine ouverture de session par l'utilisateur. Il est créé à l'emplacement spécifié par l'administrateur.</p><p>Pour les systèmes d'exploitation Windows 2000 Professionnel et Windows XP Professionnel, les autorisations de fichiers par défaut pour le nouveau profil sont le contrôle total, ou l'accès en lecture et en écriture pour l'utilisateur et aucun droit d'accès aux fichiers pour le groupe Administrateurs.</p><p>En configurant ce paramètre, vous pouvez modifier ce comportement.</p><p>Si vous activez ce paramètre, le groupe Administrateurs se voir également attribuer le contrôle total du dossier des profils de l'utilisateur.</p><p>Si vous le désactivez ou ne le configurez pas, seul l'utilisateur a le contrôle total sur ses profils d'utilisateur, et le groupe Administrateurs n'a aucun accès à ce dossier.</p><p>Remarque : si le paramètre est activé après la création du profil, il reste sans effet.</p><p>Remarque : pour être pris en compte, le paramètre doit être configuré sur l'ordinateur client et non pas sur le serveur, car c'est le client qui définit les autorisations de partage de fichiers pour le profil itinérant au moment de sa création.</p><p>Remarque : par défaut, les administrateurs n'ont aucune autorisation d'accès au profil de l'utilisateur, mais peuvent s'attribuer la propriété de ce dossier et se donner des autorisations d'accès aux fichiers.</p><p>Remarque : lorsque ce paramètre est activé, le comportement est totalement identique au comportement sur Windows NT 4.0.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Implémentation locale et distante des quotas de disque</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Implémentation locale et distante des quotas de disque</h1>
+
+<p>Vous pouvez activer des quotas de disque sur des <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volumes</a> <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> résidant soit sur des <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateurs locaux</a> soit sur des <a class="glossaire" role="button" tabindex="0" title="L&#x27;ordinateur auquel vous ne pouvez accéder qu&#x27;au moyen d&#x27;une ligne ou d&#x27;un périphérique de communication, par exemple une carte réseau ou un modem.">ordinateurs distants</a>. Sur un ordinateur local, vous pouvez utiliser les quotas pour limiter l'espace dont disposent sur le volume les différents utilisateurs qui ouvrent une session sur l'ordinateur. Sur les ordinateurs distants, vous pouvez utiliser les quotas pour limiter l'utilisation du volume par des utilisateurs distants.</p>
+
+<p>Vous pouvez utiliser les quotas pour empêcher que&nbsp;:</p>
+<ul>
+<li>plusieurs utilisateurs qui ouvrent une session sur le même ordinateur ne perturbent le travail des autres utilisateurs&nbsp;;</li>
+
+<li>l'espace disque sur les serveurs publics ne soit monopolisé par un ou plusieurs utilisateurs&nbsp;;</li>
+
+<li>des utilisateurs n'occupent un espace disque trop important sur un dossier partagé de votre ordinateur personnel.</li>
+</ul>
+
+<p>Vous ne pouvez activer les quotas sur des volumes d'ordinateur distant que si ces volumes sont formatés avec la version de <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> utilisée dans <noloc>Windows&nbsp;2000</noloc> ou dans <noloc>Windows&nbsp;XP</noloc> et partagés à partir de leur répertoire racine.  En outre, vous devez être membre du groupe <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">Administrateurs</a> sur l'ordinateur distant pour activer et gérer les quotas.</p>
+
+<p>Le système de quotas impute les fichiers système Windows lors de l'installation de Windows sur l'ordinateur local. En mettant en œuvre les quotas de disque sur un volume local, vous devez donc tenir compte de l'espace disque occupé par les fichiers Windows. Selon l'espace libre disponible sur le volume, vous pouvez choisir soit de fixer une limite de quota plus élevée, soit de ne pas définir de limite du tout pour l'utilisateur qui a installé Windows. Si Windows a été installé par un <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateur</a>, cette opération n'est pas nécessaire car les administrateurs et les membres du groupe Administrateurs n'ont pas de limite de quota.</p>
+<p>Pour obtenir des instructions à ce sujet, consultez <a id="specLoc" href="nt_quota_enable.htm">Pour activer les quotas de disque</a>.</p>
+</body>
+</html>
+
+
+
+ 
+ 

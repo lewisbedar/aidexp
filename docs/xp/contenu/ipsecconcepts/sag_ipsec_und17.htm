@@ -1,0 +1,89 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Processus IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Processus IPSec</h1>
+
+<p>Cette rubrique décrit le fonctionnement d'IPSec en analysant le comportement des composants IPSec sur deux ordinateurs d'un intranet, comme le montre l'illustration suivante.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Processus IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s05ag_ipsecconcepts.gif"></span>
+	 
+<p>Par souci de simplicité, cet exemple illustre un intranet dont un ordinateur dispose d'une stratégie IPSec active. </p>
+
+<ol>
+<li>
+Alice utilise une application de données sur l'ordinateur&nbsp;A pour envoyer un message à Robert sur l'ordinateur&nbsp;B.
+</li>
+<li>
+Le pilote IPSec de l'ordinateur&nbsp;A contrôle ses listes de filtres IP pour déterminer si les paquets doivent être sécurisés.
+</li>
+<li>
+Le pilote IPSec prescrit à IKE d'entamer les négociations.
+</li>
+<li>
+Le service IKE de l'ordinateur&nbsp;B reçoit un message de demande de négociation de la sécurité.
+</li>
+<li>
+Les deux ordinateurs établissent une association de sécurité de mode principale et une clé principale partagée.
+</li>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Si une association de sécurité de mode principal est toujours présente sur les ordinateurs&nbsp;A et B à la suite d'une communication antérieure (sans que la clé principale PFS [Perfect Forward Secrecy] ne soit activée, ni que les durées de vie des clés n'aient expiré), les deux ordinateurs peuvent entamer la négociation de l'association de sécurité de mode rapide.
+</li>
+</ul>
+<li>
+Une paire d'associations de sécurité de mode rapide est négociée. L'une d'elles traite le trafic entrant et l'autre, le trafic sortant. Les associations de sécurité comportent l'index SPI et les clés utilisées pour sécuriser les informations.
+</li>
+<li>
+Le pilote IPSec de l'ordinateur&nbsp;A utilise l'association de sécurité sortante pour signer et, au besoin, crypter les paquets.
+</li>
+<li>
+Le pilote transmet les paquets à la couche IP, qui à son tour les transmet à l'ordinateur&nbsp;B.
+</li>
+<li>
+Le pilote de la carte réseau de l'ordinateur&nbsp;B reçoit les paquets cryptés et les transmet au pilote IPSec.
+</li>
+<li>
+Le pilote IPSec de l'ordinateur&nbsp;B utilise l'association de sécurité entrante pour valider l'authentification et l'intégrité des paquets et, au besoin, les décrypter.
+</li>
+<li>
+Le pilote transfère les paquets validés et décryptés vers le pilote TCP/IP qui, à son tour, les transfère vers l'application réceptrice de l'ordinateur&nbsp;B.
+</li>
+</ol>
+
+
+<p>Les éventuels routeurs ou commutateurs présents sur le chemin de données défini entre les ordinateurs qui communiquent se contentent de transmettre les paquets IP cryptés vers leur destination. Si toutefois ce chemin comprend un pare-feu, un routeur de sécurité ou un serveur proxy, le trafic propre à IPSec et à IKE risque de ne pas être transmis. </p> 
+<p>Les négociations de sécurité ne peuvent pas passer par un traducteur d'adresses réseau (NAT, <i>Network Address Translator</i>). Les messages de négociation IKE contiennent des adresses IP dans leur partie cryptée ou signée. Ces adresses ne peuvent pas être converties par un traducteur d'adresses réseau car ce dernier n'est pas en possession de la clé secrète partagée qui lui aurait permis de modifier soit l'adresse cryptée incluse dans le message, soit l'adresse non cryptée, sans invalider la valeur de contrôle d'intégrité (ICV, <i>Integrity Check Value</i>).</p>
+
+</body>
+</html>
+
+ 

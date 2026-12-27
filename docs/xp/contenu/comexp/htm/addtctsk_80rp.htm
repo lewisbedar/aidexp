@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Resetting the DTC Log File</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_resetting_the_ms_dtc_log_file"></a>Réinitialisation du fichier journal de DTC</h2>
+
+<p>Vous devez réinitialiser le fichier journal de DTC lorsque vous voulez le relocaliser sur une autre unité ou modifier sa taille. Avant de réinitialiser le fichier journal de DTC, assurez-vous qu'aucune transaction ne présente l'état <b>Incertaine</b>, <b>Impossible de notifier l'annulation</b> ou <b>Impossible de notifier la validation</b>.</p>
+
+<p class="indent"><b>Remarque</b>&nbsp;&nbsp;&nbsp;Vous ne pouvez pas réinitialiser le fichier journal de DTC sur un système distant. Étant donné que l'outil d'administration Services de composants met à jour le fichier journal de DTC directement, il doit s'exécuter sur l'ordinateur où se trouve le fichier journal.</p>
+
+<p><b>Pour réinitialiser le fichier journal de DTC</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur Propriétés.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Propriétés de Poste de travail</b>, cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Sous <b>État de contrôle du service pour MSDTC</b>, cliquez sur le bouton <b>Arrêter</b> afin d'arrêter DTC.<br><br></li>
+
+	<li>Sous <b>Informations du journal</b>, cliquez sur <b>Réinitialiser le journal</b> pour réinitialiser le fichier journal. 
+<p class="atl"><b>Remarque</b>&nbsp;&nbsp;&nbsp;S'il existe déjà un fichier journal à l'emplacement spécifié par le lecteur et le répertoire, le fait de cliquer sur Réinitialiser le journal entraîne la suppression du fichier journal en cours. Avant de supprimer un fichier journal existant, assurez-vous qu'aucune transaction ne présente l'état <b>Incertaine</b>, <b>Impossible de notifier l'annulation</b> ou <b>Impossible de notifier la validation</b>. Vous pouvez confirmer l'état actuel de la transaction à l'aide de la <b>Liste de transactions</b> de l'outil d'administration Services de composants. Pour plus d'informations, consultez <a href="addtctsk_6vce.htm">Affichage des informations sur les transactions</a>.</p></li>
+
+	<li>Sous <b>État de contrôle du service pour MSDTC</b>, cliquez sur le bouton <b>Démarrer</b> pour redémarrer DTC.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

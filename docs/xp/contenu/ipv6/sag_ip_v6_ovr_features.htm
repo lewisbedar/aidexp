@@ -1,0 +1,124 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fonctionnalités du protocole IPv6 pour Windows&nbsp;XP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Fonctionnalités du protocole IPv6 pour Windows&nbsp;XP</h1>
+
+<p>Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> comprend les fonctionnalités suivantes&nbsp;:</p>
+<ul>
+<li>
+Tunneling 6to4
+</li>
+<li>
+Protocole ISATAP
+</li>
+<li>
+Tunneling 6over4
+</li>
+<li>
+Adresses anonymes
+</li>
+<li>
+Préfixes de site dans les annonces de routeur
+</li>
+<li>
+Prise en charge de DNS
+</li>
+<li>
+Prise en charge d'IPSec
+</li>
+<li>
+Prise en charge des applications
+</li>
+<li>
+Prise en charge des fonctions RPC
+</li>
+<li>
+Prise en charge des routeurs statiques
+</li>
+</ul>
+<p>Les sections suivantes décrivent chacune de ces fonctionnalités.</p>
+
+<h2>Tunneling 6to4</h2>
+<p>
+6to4 est une technique de tunneling décrite dans le document RFC&nbsp;3056. Les hôtes 6to4 ne requièrent aucune configuration manuelle et créent les adresses 6to4 par le biais d'une configuration automatique standard. 6to4 utilise le préfixe d'adresse global 2002:WWXX:YYZZ::/48, où WWXX:YYZZ représente la forme hexadécimale à deux-points d'une adresse IPv4 publique (w.x.y.z) affectée à un site ou hôte. WWXX:YYZZ représente la partie NLA (Next Level Aggregator) d'une adresse 6to4.
+</p>
+<p>
+6to4 permet aux sites et hôtes compatibles IPv6 de communiquer au moyen du protocole IPv6 via une infrastructure IPv4 (par exemple, Internet). Les sites et hôtes IPv6 peuvent utiliser leur préfixe d'adresse 6to4 et Internet pour communiquer sans obtenir de préfixe d'adresse global IPv6 auprès d'un fournisseur de services Internet ni se connecter à 6bone (portion IPv6 d'Internet).
+</p>
+<p>
+Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf2.htm">Trafic IPv6 entre nœuds dans des sites différents par Internet&nbsp;(6to4)</a>.
+</p>
+<h2>Protocole ISATAP</h2>
+<p>ISATAP (Intrasite Automatic Tunnel Addressing Protocol) est un mécanisme d'affectation d'adresses et de tunneling utilisable pour la communication entre nœuds IPv6/IPv4 au sein d'un réseau IPv4. Il est décrit dans le document d'assistance en ligne «&nbsp;Intra-Site Automatic Tunnel Addressing Protocol (ISATAP)&nbsp;» (draft-ietf-ngtrans-isatap-<i>00</i>.txt). Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf6.htm">Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv4</a>.</p>
+<h2>Tunneling 6over4</h2>
+<p>
+6over4, également appelé tunneling multidiffusion IPv4, est une technique de tunneling décrite dans le document RFC&nbsp;2529. 6over4 permet aux nœuds IPv6 et IPv4 de communiquer au moyen du protocole IPv6 via une infrastructure IPv4. 6over4 utilise l'infrastructure IPv4 comme liaison compatible avec la multidiffusion. Pour que 6over4 fonctionne correctement, l'infrastructure IPv4 doit être en mesure de prendre en charge la multidiffusion IPv4.
+</p>
+<p>
+Pour plus d'informations sur la configuration d'une interface 6over4, consultez <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>.
+</p>
+<h2>Adresses anonymes</h2>
+<p>Pour que l'accès aux ressources Internet bénéficie d'un certain degré d'anonymat, l'identificateur d'interface 64&nbsp;bits d'une adresse IPv6 globale est dérivé à partir de nombres aléatoires afin de créer une adresse globale anonyme.</p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr7.htm">Identificateurs d'interface IPv6</a>.</p>
+<h2>Préfixes de site dans les annonces de routeur</h2>
+<p>
+Les préfixes sur liaison publiés peuvent être configurés avec une longueur de préfixe de site, comme le décrit le document d'assistance en ligne «&nbsp;Site prefixes in Neighbor Discovery&nbsp;» (draft-ietf-ipngwg-site-prefixes-0<i>x</i>.txt). Vous pouvez utiliser la commande <b>ipv6 rtu</b> pour associer une longueur de préfixe de site au préfixe d'adresse. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>.
+</p>
+<p>
+Lorsqu'une option d'informations de préfixe spécifiant un préfixe de site est reçue, une entrée est créée dans la table de préfixes de site. Vous pouvez afficher cette table à l'aide de la commande <b>ipv6 spt</b>. La table de préfixes de site permet de supprimer les adresses site-local inappropriées parmi celles renvoyées par la fonction Windows Sockets <b>getaddrinfo()</b>.
+</p>
+<h2>Prise en charge de DNS</h2>
+<p>Le traitement des enregistrements d'hôtes IPv6 DNS (Domain Name System), appelés enregistrements de ressources AAAA ou quadruple A, tel que défini dans le document RFC&nbsp;1886, «&nbsp;DNS Extensions to support IP version 6&nbsp;», est pris en charge par la résolution DNS (client) dans <noloc>Windows&nbsp;XP</noloc> et dans le service Serveur DNS dans Windows&nbsp;2000. Tout le trafic DNS est envoyé via IPv4.</p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nr.htm">Résolution de noms</a>.</p>
+<h2>Prise en charge d'IPSec</h2>
+<p>Le traitement de l'en-tête d'authentification (AH, <i>Authentication Header</i>) à l'aide du hachage MD5 (Message Digest&nbsp;5), et d'ESP (Encapsulating Security Payload) à l'aide de l'en-tête NULL ESP et du hachage MD5, est pris en charge. Le cryptage de données ESP n'est pas pris en charge.</p>
+<p>Pour un exemple de configuration, consultez <a id="specLoc" href="sag_ip_v6_imp_conf5.htm">Utilisation de IPSec entre deux hôtes locaux de liaison</a>.</p>
+<h2>Prise en charge des applications</h2>
+<p>Les applications prenant en charge l'utilisation du protocole IPv6, qui sont fournies avec <noloc>Windows&nbsp;XP</noloc>, comprennent Internet Explorer, le client Telnet (Telnet.exe) et le client FTP (Ftp.exe).</p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_ie.htm">Applications IPv6</a>.</p>
+<h2>Prise en charge des fonctions RPC</h2>
+<p>Les fonctions RPC (Remote Procedure Call), qui permettent de transmettre par le réseau des appels de fonction d'application à un système distant, peuvent être utilisées via IPv6. L'administration à distance recourt couramment aux fonctions RPC.</p>
+
+<h2>Prise en charge des routeurs statiques</h2>
+<p>Un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> peut faire office de routeur IPv6 statique qui transmet les paquets IPv6 entre les interfaces en fonction du contenu de la table de routage IPv6. Vous pouvez configurer des itinéraires statiques à l'aide de la commande <b>ipv6 rtu</b>. Les protocoles de routage IPv6 ne sont actuellement pas pris en charge.</p>
+<p>Un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> peut envoyer des annonces de routeur. Le contenu des annonces de routeur est automatiquement dérivé des itinéraires publiés dans la table de routage. Les itinéraires non publiés sont utilisés pour le routage mais ne sont pas envoyés dans les annonces de routeur. Les annonces de routeur contiennent toujours une option d'adresse source de couche liaison et une option d'unité de transmission maximale. La valeur de l'option d'unité de transmission maximale est tirée de l'unité de transmission maximale de liaison en cours de l'interface émettrice. Vous pouvez modifier cette valeur à l'aide de la commande <b>ipv6 ifc mtu</b>. Si un itinéraire par défaut est configuré pour être publié, un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> n'annonce que lui-même comme routeur par défaut (par le biais d'une annonce de routeur avec une durée de vie de routeur différente de zéro).</p>
+<p>Pour des exemples, consultez <a id="specLoc" href="sag_ip_v6_imp_conf3.htm">Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv6</a> et <a id="specLoc" href="sag_ip_v6_imp_lab_tasks.htm">Tâches de l'atelier de test IPv6</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+ 

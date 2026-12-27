@@ -1,0 +1,57 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution de noms</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Résolution de noms</h1>
+
+<p>Tandis que le protocole IPv6 est conçu pour fonctionner avec les adresses IPv6 128&nbsp;bits des hôtes de source et de destination, les utilisateurs d'ordinateurs sont susceptibles d'éprouver des difficultés dans l'utilisation et dans la mémorisation des adresses IPv6 des ordinateurs avec lesquels ils souhaitent communiquer. Il est préférable d'utiliser des noms uniques, qui sont plus faciles à mémoriser.</p>
+
+<p>Si un nom est utilisé comme un alias pour une adresse IPv6, vous devez vous assurer que le nom est unique et qu'il se résout en adresse IPv6 correcte. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> peut utiliser des noms d'hôtes pour résoudre un nom en une adresse IPv6. Les noms d'hôtes sont utilisés par des programmes qui utilisent Windows Sockets.</p>
+
+<p>La résolution de noms d'hôtes signifie un mappage réussi d'un nom d'hôte en adresse IPv6. Un nom d'hôte est un alias affecté à un nœud IPv6, identifié alors comme hôte IPv6. Le nom d'hôte doit être de 255&nbsp;caractères maximum et peut contenir des caractères alphabétiques et numériques, des tirets et des virgules. Vous pouvez affecter plusieurs noms d'hôtes au même hôte.</p>
+
+<p>Les programmes Windows Sockets (Winsock) peuvent utiliser l'une de ces deux valeurs pour la destination à laquelle vous souhaitez vous connecter&nbsp;: adresse IPv6 ou un nom d'hôte. Lorsque l'adresse IPv6 est spécifiée, la résolution de noms n'est pas obligatoire. Lorsqu'un nom d'hôte est spécifié, le nom d'hôte doit être résolu en adresse IPv6 avant la communication IPv6 avec une ressource.</p>
+
+<p>Les noms d'hôtes peuvent prendre différentes formes. Les deux formats les plus courants sont un surnom et un nom de domaine. Un surnom est un alias pour une adresse IPv6 que chaque personne peut affecter et utiliser. Un nom de domaine est un nom structuré d'un espace de noms hiérarchique appelé DNS (Domain Name System). Exemple de nom de domaine&nbsp;: www.microsoft.com.</p>
+
+<p>Les surnoms ou noms de domaines sont résolus à l'aide d'entrées dans le fichier Hosts qui est stocké dans le dossier <i>racinesystème</i>\System32\Drivers\Etc. Pour les entrées IPv6 nom–adresse, l'adresse IPv6 adopte le format hexadécimal à deux-points standard. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr2.htm">Expression d'adresses IPv6</a> et <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Fichiers de base de données TCP/IP</a>.</p>
+
+<p>Les noms de domaine sont résolus en envoyant des requêtes de nom DNS vers un serveur DNS configuré (ordinateur qui stocke des enregistrements de mappage nom de domaine–adresse IPv6 ou les enregistrements d'autres serveurs DNS). Le serveur DNS résout le nom de domaine demandé en adresse IPv6 et renvoie les résultats. Le client DNS de <noloc>Windows&nbsp;XP</noloc> prend en charge le traitement des enregistrements de ressources AAAA (quadruple A). Toutes les requêtes et réponses DNS sont envoyées à l'aide d'IPv4.  Par conséquent, le protocole <b>Internet Protocol (TCP/IP)</b> doit être configuré avec l'adresse IPv4 d'un serveur DNS. La résolution de noms DNS pour les noms de domaines complets est également prise en charge. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Configuration des paramètres du client</a>.
+</p>
+
+<p>Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Définition de DNS</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+
+ 
+ 

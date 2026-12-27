@@ -1,0 +1,47 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes d'échange de clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSeckeyexchgsm">Méthodes d'échange de clés</a></h1>
+
+<p>Outre les propriétés des clés, vous pouvez configurer les méthodes de sécurité pour la négociation IKE de mode principal. Il est généralement recommandé que les valeurs par défaut de l'ensemble des paramètres IKE (clé principale PFS et durée de vie des clés, par exemple) et des méthodes de sécurité soient conservées, afin d'éviter toute surcharge administrative inutile. Ces paramètres offrent un niveau de sécurité standard (moyen). Si votre plan de sécurité exige un niveau de sécurité élevé, envisagez de modifier les méthodes de sécurité par défaut.</p>
+
+<p>Vous pouvez spécifier les algorithmes à utiliser pour l'intégrité et la confidentialité. Les algorithmes proposés ici sont les mêmes que ceux des méthodes de sécurité de mode rapide&nbsp;: MD5 et SHA pour l'intégrité&nbsp;; DES et 3DES pour la confidentialité.</p>
+
+<h2>Groupes Diffie-Hellman</h2>
+
+<p>Les groupes Diffie-Hellman permettent de déterminer la longueur des nombres premiers de base utilisés durant l'échange de clés. La puissance de n'importe quelle clé générée dépend, en partie, de la celle du groupe Diffie-Hellman sur lequel sont basés les nombres premiers. </p>
+<p>Le groupe 2 (moyen) est plus puissant que le groupe 1 (faible). Le groupe&nbsp;1 offre 768&nbsp;bits de support de gestion de clés, tandis que le groupe&nbsp;2 en fournit 1&nbsp;024&nbsp;bits. Si des groupes non concordants sont spécifiés sur les homologues, la négociation échoue. Vous ne pouvez pas changer de groupe en cours de négociation.</p>
+
+<p>Plus le niveau du groupe est élevé, plus le support de gestion des clés utilisé est volumineux. Par conséquent, une clé issue d'un échange avec un groupe Diffie-Hellman de niveau élevé est plus fiable.</p>
+
+<p>Le paramétrage du groupe Diffie-Hellman s'effectue dans le cadre de la définition des paramètres d'échange de clés du mode principal. Les nouvelles clés de session générées en mode rapide sont issues du support de gestion des clés principales du mode principal Diffie-Hellman, à moins que l'option Clé principale PFS (Perfect Forward Secrecy) ou Session de clé principale PFS (Perfect Forward Secrecy) ne soit activée. En effet, si l'une de ces deux options est activée, un nouvel échange Diffie-Hellman est réalisé afin d'obtenir un nouveau support de gestion des clés principales pour chaque nouvelle clé de session requise. La différence entre les deux options est que la clé principale PFS  nécessite une réauthentification de l'association de sécurité de mode principal en plus de l'échange Diffie-Hellman.</p>
+
+<p>Pour plus d'informations sur la configuration des méthodes et des paramètres d'échange de clés, consultez <a id="specLoc" href="ipsec_key_exchange.htm">Pour configurer l'échange de clés</a> et <a id="specLoc" href="ipsec_key_exchange_sm.htm">Pour créer des méthodes de sécurité pour l'échange de clés</a>.</p>
+</body>
+</html>
+ 

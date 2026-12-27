@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Exécution pas à pas du script Switch.inf exemple</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_how_stes">Exécution pas à pas du script Switch.inf exemple</a></h1>
+
+<p>
+Cette section décrit chaque partie du script générique contenu dans le fichier Switch.inf. </p>
+
+<p>
+Chaque script doit commencer par une commande envoyée à l'ordinateur distant, suivie d'une ou de plusieurs lignes de réponses. La commande initiale peut simplement être une demande d'attente afin que l'ordinateur distant s'initialise et envoie sa bannière d'ouverture de session. La commande initiale par défaut spécifie un délai d'attente de deux secondes pour la bannière d'ouverture de session. Elle apparaît dans le fichier Switch.inf sous la forme suivante&nbsp;:</p>
+
+<pre><code>COMMAND=</code></pre>
+
+<p>
+Si la réponse (la page d'accueil d'ouverture de session de l'ordinateur distant) est la suivante&nbsp;:</p>
+
+<pre><code>Bienvenue dans SOCTI Électroniques. Net. Entrez votre nom d'utilisateur&nbsp;:
+</code></pre>
+
+<p>
+la ligne de réponse correspondante du fichier Switch.inf doit être&nbsp;:</p>
+
+<pre><code>OK=&lt;match&gt;"Entrez votre nom d'utilisateur :"</code></pre>
+
+<p>
+Si l'ordinateur distant envoie la chaîne "Entrez votre nom d'utilisateur&nbsp;:" cela signifie que tout est correct. Vous répondez à celle-ci en envoyant une commande contenant les caractères qui composent votre nom d'utilisateur ainsi qu'un retour chariot.</p>
+
+<pre><code>COMMAND=Martha&lt;cr&gt;</code></pre>
+
+<p>
+Si la réponse de l'ordinateur distant est la suivante&nbsp;:</p>
+
+<pre><code>Entrez votre mot de passe&nbsp;:
+</code></pre>
+
+<p>
+la ligne de réponse correspondante du fichier Switch.inf doit être&nbsp;:</p>
+
+<pre><code>OK=&lt;match&gt;"Entrez votre mot de passe :"</code></pre>
+
+<p>
+Pour envoyer votre mot de passe, envoyez la commande suivante&nbsp;:</p>
+
+<pre><code>COMMAND=mUs3naB&lt;cr&gt;</code></pre>
+
+<p>
+Sur de nombreux ordinateurs <a class="glossaire" role="button" tabindex="0" title="Suite de protocoles standard de l&#x27;industrie régissant l&#x27;utilisation de liaisons point-par-point pour le transport de datagrammes multi-protocoles. PPP est documenté dans le RFC 1661.">PPP</a>, ce script vous permet de vous connecter automatiquement. </p>
+
+<p>Pour plus d'informations sur l'activation d'un script Switch.inf, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>. Pour plus d'informations sur les scripts Switch.inf, consultez <a id="specLoc" href="ras_how_arluss.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Switch.inf</a>.</p>
+
+</body>
+</html>

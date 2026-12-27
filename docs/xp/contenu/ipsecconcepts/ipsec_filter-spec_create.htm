@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+ 
+<title>Ajouter ou modifier des filtres IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_filter-spec_create">Pour ajouter ou modifier des filtres IPSec</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier. </li>
+<li>Double-cliquez sur la règle qui contient la liste de filtres IP à modifier.</li>
+<li>Effectuez l'une des actions suivantes&nbsp;:
+<ul>
+<li>Si vous ajoutez une liste de filtres IPSec, cliquez sur <b>Ajouter</b> sous l'onglet <b>Liste de filtres&nbsp;IP</b>.</li>
+<li>Si vous reconfigurez une liste de filtres&nbsp;IP existante, double-cliquez sur la liste de filtres&nbsp;IP.</li>
+</ul>
+</li>
+<li>Dans <b>Liste de filtres&nbsp;IP</b>, effectuez l'une des actions suivantes&nbsp;:
+
+<table>
+<tr>
+<th>Pour</th>
+<th>Procédez comme suit</th>
+</tr>
+<tr>
+<td>Créer un filtre à l'aide de l'Assistant Filtre IP</td>
+<td>Vérifiez que la case à cocher <b>Utiliser l'Assistant Ajout</b> est activée, puis cliquez sur <b>Ajouter</b>.</td>
+</tr>
+<tr>
+<td>Créer un filtre manuellement</td>
+<td>Désactivez la case à cocher <b>Utiliser l'Assistant Ajout</b>, puis cliquez sur <b>Ajouter</b>.</td>
+</tr>
+<tr>
+<td>Reconfigurer un filtre existant</td>
+<td>Double-cliquez sur le filtre.</td>
+</tr>
+</table>
+</li>
+<li>Dans l'onglet <b>Adressage</b>, sélectionnez l'<b>adresse source</b>&nbsp;:
+
+<table>
+<tr>
+<th>Sélectionnez</th>
+<th>Pour sécuriser les paquets provenant de</th>
+</tr>
+<tr>
+<td><b>Mon adresse&nbsp;IP</b></td>
+<td>Toutes les adresses&nbsp;IP sur l'ordinateur pour lequel vous configurez ce filtre.</td>
+</tr>
+<tr>
+<td><b>Toute adresse&nbsp;IP</b></td>
+<td>N'importe quel ordinateur.</td>
+</tr>
+<tr>
+<td><b>Un nom DNS spécifique</b></td>
+<td>Le nom DNS (Domain Name System) que vous spécifiez dans <b>Nom de l'hôte</b>. Le nom DNS est traduit en adresses&nbsp;IP correspondantes, et des filtres sont créés automatiquement pour les adresses&nbsp;IP résolues. Cette option n'est disponible que lors de la création de nouveaux filtres.</td>
+</tr>
+<tr>
+<td><b>Une adresse&nbsp;IP spécifique</b></td>
+<td>L'adresse IP indiquée dans la zone <b>Adresse&nbsp;IP</b>.</td>
+</tr>
+<tr>
+<td><b>Un sous-réseau&nbsp;IP spécifique</b></td>
+<td>L'adresse IP que vous spécifiez dans la zone <b>Adresse&nbsp;IP</b> et le masque de sous-réseau que vous indiquez dans <b>Masque de sous-réseau</b>.</td>
+</tr>
+</table>
+</li>
+
+ 
+<li>Cliquez sur <b>Adresse de destination</b> et répétez l'étape&nbsp;5 pour l'adresse de destination.</li>
+
+<li>Sous <b>Image miroir</b>, sélectionnez le paramètre approprié&nbsp;:
+
+<table>
+<tr>
+<th>Pour</th>
+<th>Procédez comme suit</th>
+</tr>
+<tr>
+<td>Créer automatiquement deux filtres sur la base des paramètres de filtre, l'un pour le trafic vers la destination et l'autre pour le trafic à partir de la destination</td>
+<td>Activez la case à cocher <b>En miroir</b>.</td>
+</tr>
+<tr>
+<td>Créer un filtre unique d'après les paramètres de filtre</td>
+<td>Désactivez la case à cocher <b>En miroir</b>.</td>
+</tr>
+<tr>
+<td>Créer un filtre pour un tunnel IPSec</td>
+<td>Désactivez la case à cocher <b>En miroir</b>. Dans les tunnels IPSec, vous devez créer deux listes de filtres&nbsp;: l'une de ces listes décrit le trafic qui va sortir par le tunnel (trafic sortant) et l'autre, le trafic qui va entrer par le tunnel (trafic entrant). Ensuite, créez deux règles utilisant les listes de filtres de trafic entrant et sortant de votre stratégie.</td>
+</tr>
+</table>
+
+</li>
+
+<li>Sous l'onglet <b>Description</b>, tapez la description de ce filtre dans <b>Description</b> (en indiquant par exemple les ordinateurs et les types de trafic auxquels il s'applique).</li>
+
+<li>Si vous avez besoin de filtres IP supplémentaires reposant sur un protocole ou un numéro de port spécifique, configurez des paramètres de filtres avancés sous l'onglet <b>Protocole</b>. </li>
+</ol>
+<p class="caution">Attention</p>
+<ul>
+<li>Les filtres représentent la part la plus importante de la stratégie IPSec pour un ordinateur protégé par IPSec. Si vous ne spécifiez pas les filtres appropriés pour les stratégies du client ou du serveur, ou si les adresses&nbsp;IP changent avant que les filtres de la stratégie ne soient mis à jour, la sécurité n'est plus garantie.</li>
+<ul>
+<li>N'utilisez jamais d'adresses&nbsp;IP attribuées par DHCP dans un filtre IPSec. Utilisez <b>Mon adresse&nbsp;IP</b> comme source ou destination dans la stratégie utilisée par un ordinateur possédant une adresse DHCP. Les modifications d'adresses&nbsp;IP mettent automatiquement à jour un filtre <b>Mon adresse&nbsp;IP</b>.</li>
+<li>Dans la stratégie d'un ordinateur exigeant une protection IPSec pour son trafic, assurez-vous que l'adresse de destination du filtre est une adresse&nbsp;IP statique pour l'ordinateur de destination. Toutes les adresses&nbsp;IP de destination doivent être incluses dans la liste de filtres.</li>
+<li>Lorsque vous ajoutez une nouvelle adresse&nbsp;IP statique à un ordinateur protégé&nbsp;:</li>
+<ul>
+<li>Modifiez les filtres de stratégie IPSec sur tous les clients et serveurs qui exigent la sécurité auprès de l'ordinateur protégé. Assurez-vous que la stratégie de ces clients a été mise à jour avant d'ajouter la nouvelle adresse.</li>
+<li>Contrôlez la stratégie utilisée sur l'ordinateur protégé. Si les filtres spécifient des adresses&nbsp;IP statiques pour des connexions locales, après avoir ajouté la nouvelle adresse&nbsp;IP à l'interface, modifiez et enregistrez la nouvelle liste de filtres pour y inclure la nouvelle adresse IP statique. Les filtres <b>Mon adresse&nbsp;IP</b> sont mis à jour automatiquement lorsque la nouvelle adresse IP statique est ajoutée.</li>
+</ul>
+
+<li>Si l'ordinateur protégé est un serveur Web et que vos clients utilisent un serveur proxy, assurez-vous que les communications passant par tous les chemins d'accès réseau sont sécurisées par IPSec&nbsp;:</li>
+<ul>
+<li>entre le serveur Web et tous les clients possédant une connexion directe&nbsp;;</li>
+<li>entre le serveur Web et le serveur proxy&nbsp;;</li>
+<li>entre le serveur proxy et tous ses clients.</li>
+</ul>
+<li>
+Les filtres suivants sont définis de façon interne pour autoriser (sans sécuriser) ce type de trafic&nbsp;:</li>
+<ul>
+<li>IKE (Internet Key Exchange)&nbsp;: Adresse source&nbsp;=&nbsp;N'importe laquelle, Adresse de destination&nbsp;=&nbsp;N'importe laquelle, Protocole&nbsp;=&nbsp;UDP, Port source&nbsp;=&nbsp;500, Port de destination&nbsp;=&nbsp;500</li>
+<li>Trafic de multidiffusion&nbsp;IP</li>
+<li>Trafic de diffusion&nbsp;IP</li>
+<li>Kerberos&nbsp;V5&nbsp;: Adresse source&nbsp;=&nbsp;N'importe laquelle, Adresse de destination&nbsp;=&nbsp;N'importe laquelle, Protocole&nbsp;=&nbsp;UDP ou TCP, Port source&nbsp;=&nbsp;88, Port de destination&nbsp;=&nbsp;88</li>
+<li>RSVP (Resource Reservation Protocol)&nbsp;: Adresse source&nbsp;= N'importe laquelle, Adresse de destination&nbsp;= N'importe laquelle, Protocole&nbsp;=&nbsp;46</li>
+</ul>
+
+<p>Par défaut, tout le trafic Kerberos et RSVP est autorisé. Vous pouvez néanmoins sécuriser ces deux types de trafic en modifiant la clé de Registre suivante&nbsp;: <b>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\IPSEC<wbr></b>. Ajoutez une nouvelle valeur appelée <b>NoDefaultExempt</b> et affectez-lui la valeur&nbsp;1. Pour plus d'informations sur l'ajout de valeurs aux clés de Registre, consultez <a id="specLoc" href="../regedit/regedit_add_value.htm">Pour ajouter une valeur</a>.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, sauvegardez toutes les données importantes de votre ordinateur.</li>
+</ul>
+
+</ul>
+</ul>
+
+
+
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+
+<li>Pour configurer les paramètres de protocole IP, de port TCP ou de port UDP d'un filtre, consultez Rubriques connexes.</li>
+
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+
+<li>En ce qui concerne les règles de tunnel IPSec, seuls les filtres à base d'adresses sont pris en charge. Les filtres spécifiques au protocole ou au port ne sont pas pris en charge. Les filtres de tunnel ne doivent pas être en miroir.</li>
+<li>Les filtres sont appliqués dans l'ordre du plus spécifique au moins spécifique. Les filtres ne sont pas appliqués dans l'ordre où ils apparaissent dans la liste.</li>
+<li>Si un paquet sortant ne correspond à aucun filtre, il est envoyé sans être sécurisé.</li>
+<li>Si un paquet entrant ne correspond à aucun filtre, il est autorisé à entrer.</li>
+<li>Si une requête de sécurité IKE est reçue, l'adresse IP source de la requête est utilisée pour trouver un filtre correspondant. Le paramètre d'action de sécurité et de tunnel associé à ce filtre détermine la réponse IKE.</li>
+<li>L'option <b>Un nom DNS spécifique</b> est utilisée lors de la création de filtres, pour générer des filtres basés sur les adresses IP issues de la résolution d'un nom DNS. Un nom d'ordinateur s'utilise pour la résolution ponctuelle de noms DNS en adresses IP lors de la création du filtre. Le nom d'ordinateur n'est pas utilisé une fois les filtres créés.</li>
+<li>Tous les filtres utilisés dans les règles de tunnel sont d'abord comparés, puis les filtres de transport de bout en bout sont également comparés.</li>
+
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_filter-spec_create2.htm">Configurer des paramètres de filtres IPSec avancés</a></li><li><a href="sag_ipsecfilter-fspec.htm">Liste de filtres</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="sag_ipsectunnel.htm">Création d&#x27;un réseau privé virtuel avec IPSec</a></li><li><a href="sag_ipsectunnelui.htm">Point de terminaison du tunnel</a></li><li><a href="sag_ipsec_und11.htm">Mode de tunnel</a></li></ul></p>
+</body>
+</html>
+ 

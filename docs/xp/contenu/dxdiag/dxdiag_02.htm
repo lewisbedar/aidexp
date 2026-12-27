@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Utilisation de l'outil de diagnostic DirectX pour diagnostiquer les problèmes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">  
+</head>
+
+<body>
+
+<h1>Utilisation de l'outil de diagnostic DirectX pour diagnostiquer les problèmes</h1>
+
+<p>Si vous rencontrez des problèmes lors de l'exécution d'applications Microsoft&nbsp;DirectX, l'outil de diagnostic DirectX peut vous aider à rechercher la source du problème. Voici certains éléments que vous devez rechercher&nbsp;:</p>
+
+<ul>
+<li><b>Versions incorrectes de composants DirectX.</b> Dans la section Notes de la page Fichiers DirectX, recherchez les avertissements concernant les fichiers bêta et de débogage. Les fichiers bêta proviennent d'anciennes versions de test et ne doivent pas être installés avec des programmes commerciaux. Les versions de débogage, utilisées dans le développement des programmes, ne doivent pas être installées avec le produit final. Les versions de débogage des composants peuvent provoquer une exécution des programmes plus beaucoup lente qu'avec les versions commerciales.</li>
+
+<li><b>Accélération de matériel insuffisante.</b> Certains programmes s'exécutent très lentement ou pas du tout, à moins que l'accélération de matériel Microsoft DirectDraw ou Direct3D ne soit disponible. Sur la page Affichage, sous Fonctionnalités DirectX, recherchez si l'accélération DirectDraw, Direct3D ou AGP Texture est indiquée comme étant «&nbsp;Non disponible&nbsp;». Dans ce cas, vous devez songer à mettre votre matériel à niveau. Si vous utilisez un produit de la famille <noloc>Windows Server&nbsp;2003</noloc>, il se peut que vous deviez activer l'accélération graphique. Pour ce faire, ouvrez <b>Affichage</b> dans le Panneau de configuration, sélectionnez l'onglet <b>Paramètres</b>, puis cliquez sur <b>Avancé</b>.  Sélectionnez l'onglet <b>Dépannage</b>, puis déplacez le curseur <b>Accélération matérielle</b> sur <b>Complète</b>.</li>
+
+<li><b>Périphérique non connecté.</b> Si un joystick ou un autre périphérique d'entrée ne répond pas, il n'est peut-être pas correctement configuré. Vérifiez que le périphérique est pris en compte dans la page Entrée de l'outil de diagnostic DirectX. Si tel n'est pas le cas, ajoutez-le via le Panneau de configuration.</li>
+
+<li><b>Pilotes non signés.</b> Microsoft n'a pas testé la compatibilité des pilotes non signés avec la dernière version de DirectX. Nous vous recommandons d'utiliser des pilotes signés numériquement par Microsoft&nbsp;WHQL (Windows Hardware Quality Labs).</li>
+</ul>
+
+<p class="note"><img src="note.gif" width="10" height="10" border="0" alt="*">&nbsp;Remarque</p>
+<ul>
+<li>Si vous utilisez les services Terminal Server afin de travailler sur un système distant qui prend en charge l'accélération matérielle, l'outil de diagnostic DirectX peut indiquer une prise en charge de l'accélération matérielle. Cependant, les services Terminal Server ne pouvant pas utiliser l'accélération matérielle, la prise en charge n'est pas disponible.</li>
+</ul>
+
+<br>
+<p><b>Rubriques connexes</b></p>
+
+<p><a href="dxdiag_05.htm">	Enregistrement d'informations</a></p>
+<p><a href="dxdiag_06.htm">Vérification des signatures numériques WHQL</a></p>
+
+</body>
+</html>

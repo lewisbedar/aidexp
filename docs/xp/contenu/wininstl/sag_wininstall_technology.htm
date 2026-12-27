@@ -1,0 +1,207 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Technologies de Windows Installer</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Technologies de Windows Installer</h1>
+
+
+
+<p>Les technologies de Windows Installer s'articulent autour de deux axes, qui fonctionnent conjointement&nbsp;: un service d'installation du côté client (Msiexec.exe) et un fichier de lot (fichier .msi). Pour installer l'application, Windows Installer utilise les informations contenues dans un fichier de lot.</p>
+
+
+
+<dl>
+
+<dt><b>Service d'installation</b></dt>
+
+<dd>Windows Installer est un service du système d'exploitation qui permet à ce dernier de gérer l'installation.</dd>
+
+
+
+<dt><b>Programme d'installation</b></dt>
+
+<dd>Le programme Msiexec.exe est un composant de Windows Installer. Ce programme utilise une bibliothèque de liaison dynamique, Msi.dll, pour lire les fichiers de package (.msi), appliquer les transformations (.mst) et insérer des options de ligne de commande. L'installateur effectue toutes les tâches liées à l'installation&nbsp;: copie de fichiers sur le disque dur, exécution des modifications du Registre, création de raccourcis sur le Bureau et affichage des boîtes de dialogue pour demander les préférences d'installation de l'utilisateur le cas échéant.
+
+
+
+<p>Lorsque Windows Installer est installé sur un ordinateur, les fonctions d'association de fichiers du système d'exploitation sont modifiées pour reconnaître le type de fichier .msi.  Lorsque vous double-cliquez sur un fichier présentant l'extension .msi, le système d'exploitation associe le fichier .msi à Windows Installer et exécute l'application Msiexec.exe.</p>
+
+</dd>
+
+
+
+<dt><b>Fichier de lot d'installation</b></dt>
+
+<dd>Chaque fichier de lot (.msi) contient une base de données de type relationnel qui stocke toutes les instructions et données requises pour installer (et désinstaller) le programme selon plusieurs scénarios d'installation. Par exemple, un fichier de lot peut contenir les instructions d'installation d'une application dont une version antérieure est déjà installée. Ce fichier peut également contenir les instructions d'installation d'un logiciel sur un ordinateur où l'application n'a jamais été installée.
+
+
+
+<p>La base de données étant de type relationnel, les modifications apportées à une table sont automatiquement répercutées dans l'ensemble de la base de données. Cette fonction assure la cohérence des modifications effectuées durant l'installation, ce qui simplifie la personnalisation d'une application volumineuse ou d'un groupe d'applications. Les tables de base de données de Windows Installer reflètent la configuration générale de l'intégralité du groupe des applications, notamment&nbsp;:
+
+</p>
+
+<ul>
+
+<li>Fonctionnalités disponibles</li>
+
+<li>Composants</li>
+
+<li>Relations entre les fonctionnalités et les composants</li>
+
+<li>Paramètres de Registre nécessaires</li>
+
+</ul>
+
+<p>La base de données de Windows Installer (fichier .msi) consiste en plusieurs tables liées les unes aux autres,  quoi constituent ensemble une base de données relationnelle contenant les informations nécessaires à l'installation d'un groupe de fonctionnalités.  Le tableau suivant décrit les groupes de tables liées&nbsp;:</p> 
+
+
+
+<table>
+
+<tr>
+
+<th>Groupe</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Groupe de tables principal</td>
+
+<td>Décrit les fonctionnalités et les composants fondamentaux de l'application et du package d'installation.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe de tables de fichiers</td>
+
+<td>Contient les fichiers associés au package d'installation.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe de tables du Registre</td>
+
+<td>Contient les entrées du Registre.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe de tables système</td>
+
+<td>Conserve la trace des tables et colonnes de la base de données d'installation.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe de tables du service de recherche</td>
+
+<td>Permet de rechercher la signature unique d'un fichier dans le Registre, les données de configuration de l'installateur, l'arborescence des répertoires ou les fichiers .ini.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe d'installation du programme</td>
+
+<td>Conserve les propriétés, bitmaps, raccourcis et autres éléments nécessaires à l'installation de l'application.</td>
+
+</tr>
+
+<tr>
+
+<td>Groupe des procédures d'installation</td>
+
+<td>Gère les tâches exécutées lors de l'installation par des actions standard et personnalisées.</td>
+
+</tr>
+
+</table>
+
+
+
+</dd>
+
+
+
+<dt><b>Transformations</b></dt>
+
+<dd>Le processus d'installation peut être manipulé en appliquant des transformations (.mst) à la base de données d'installation. Une transformation apporte des modifications aux éléments de la base de données. Par exemple, Windows Installer peut utiliser un fichier de transformation pour modifier la langue de l'interface utilisateur d'une application.  Ce type de fichier modifie le fichier du lot d'installation lors de l'installation et, par conséquent, peut affecter le comportement de l'installation de manière dynamique. 
+
+
+
+<p>Les transformations de personnalisation, à l'instar des correctifs logiciels, sont mises en cache sur l'ordinateur. Elles sont appliquées au fichier de lot de base à chaque fois que Windows Installer doit modifier la configuration du package d'installation.  Elles sont appliquées à une installation initiale et ne peuvent pas être appliquées à une application déjà installée.</p>
+
+</dd>
+
+
+
+</dl>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+
+ 

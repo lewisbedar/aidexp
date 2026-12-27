@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Cryptage des données</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="data_encryption">Cryptage des données</a></h1>
+
+<p>Le cryptage équivaut à verrouiller un élément de valeur dans un coffre-fort fermé avec une clé. Les données sensibles sont cryptées à l'aide d'un algorithme de clé dont la clé est indispensable pour lire les données. C'est au moment de la connexion que les clés de cryptage des données sont déterminées entre une connexion et l'ordinateur distant. L'utilisation du cryptage des données peut être déterminée par votre ordinateur ou le serveur auquel vous vous connectez.</p>
+
+<p>Le composant Connexions réseau prend en charge deux types de cryptage&nbsp;: Microsoft <a class="glossaire" role="button" tabindex="0" title="Algorithme de cryptage à clé de 128 bits ou de 40 bits utilisant RSA RC4. MPPE assure la confidentialité des paquets entre le client d&#x27;accès distant et le serveur tunnel ou d&#x27;accès distant. Il est utile lorsque la sécurité IP (IPSec) n&#x27;est pas disponible. Les clés 40 bits de MPPE sont utilisées pour répondre aux restrictions actuelles en matière d&#x27;exportation à partir de l&#x27;Amérique du Nord. MPPE est compatible avec la traduction d&#x27;adresses réseau.">MPPE</a>, qui utilise le cryptage RSA RC4, et une version de la sécurité IP (IPSec) qui utilise les algorithmes de cryptage DES (Data Encryption Standard) et Triple DES. MPPE et IPSec prennent en charge plusieurs niveaux de cryptage, comme indiqué dans le tableau ci-dessous.</p>
+
+<table>
+<tr>
+<th>Implémentation du cryptage</th>
+</tr>
+<tr>
+<td>MPPE standard (40 bits, 56&nbsp;bits)</td>
+</tr>
+<tr>
+<td>MPPE maximal (128 bits)</td>
+</tr>
+<tr>
+<td>IPSec DES (56 bits)</td>
+</tr>
+<tr>
+<td>IPSec Triple DES (3DES, 168&nbsp;bits)</td>
+</tr>
+</table>
+
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>
+Les contrôles du serveur sont souples et peuvent être définis pour interdire l'utilisation du cryptage, exiger une méthode de cryptage particulière ou permettre à votre ordinateur de sélectionner une méthode de cryptage. Par défaut, la plupart des serveurs autorisent le cryptage et permettent aux clients de sélectionner leurs méthodes de cryptage. Cela s'applique à la plupart des ordinateurs. Un administrateur système définit les paramètres de cryptage. Pour déterminer vos options de cryptage, contactez votre administrateur système.
+</li>
+<li>
+Pour activer le cryptage des données à l'aide de MPPE pour les connexions d'accès à distance ou VPN, vous devez sélectionner la méthode d'authentification <nobr>MS-CHAP</nobr>, <nobr>MS-CHAP&nbsp;v2</nobr> ou <a class="glossaire" role="button" tabindex="0" title="Extension du protocle PPP (Point-to-Point) qui permet l&#x27;utilisation de mécanismes d&#x27;authentification arbitraires pour la validation des connexions PPP.">EAP</a>-TLS. Ces méthodes d'authentification génèrent les clés utilisées au cours du processus de cryptage.</li>
+<li>Les réseaux privés virtuels utilisent le cryptage en fonction du type de serveur auquel ils se connectent. Si la connexion VPN est configurée pour se connecter à un serveur PPTP, le cryptage MPPE est utilisé. Si la connexion VPN est configurée pour se connecter à un serveur L2TP, ce sont les méthodes de cryptage IPSec qui sont choisies. Si la connexion VPN est configurée pour un type de serveur Automatique (sélection par défaut), L2TP et le cryptage IPSec qui lui est associé sont utilisés en premier, si l'ordinateur possède un certificat de machine, éventuellement suivis de PPTP et du cryptage MPPE qui lui est associé.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="mppe.htm">Cryptage MPPE (Microsoft Point-to-Point Encryption)</a></li><li><a href="ipsec.htm">Vue d&#x27;ensemble de la sécurité du protocole Internet (IPSec)</a></li></ul></p>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Se connecter à une ressource NetWare</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour se connecter à une ressource NetWare</p>
+
+
+
+<p><a class="deplier" href="#">Utiliser l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Favoris réseau</a>.</li>
+
+<li>Effectuez l'une des actions suivantes&nbsp;:
+
+	<ul>
+
+	<li>Double-cliquez sur <b>Réseau NetWare ou compatible</b>.</li>
+
+	<li>Double-cliquez sur <b>Tout le réseau</b>, puis sur <b>Réseau NetWare ou compatible</b>.</li>
+
+	</ul>
+
+<p>L'Explorateur Windows affiche les arborescences <a class="glossaire" role="button" tabindex="0" title="Sur les réseaux exécutant Novell NetWare 4.0, base de données distribuée qui tient à jour des informations sur chacune des ressources du réseau et qui permet l&#x27;accès à ces ressources.">Novell Directory Services (NDS)</a> avec une arborescence d'icônes et chaque ordinateur NetWare associé à une icône.</p></li>
+
+<li> Double-cliquez sur une arborescence ou un volume pour afficher son contenu. Vous pouvez alors double-cliquer sur ces contenus pour afficher d'autres ordinateurs ou volumes.</li>
+
+<li>Effectuez l'une des actions suivantes&nbsp;:
+
+	<ul>
+
+	<li>Lorsque vous avez trouvé le volume ou le dossier auquel vous voulez accéder, double-cliquez dessus pour le développer.</li>
+
+	<li>Pour mapper une unité locale au volume ou au dossier, sélectionnez-le et dans le menu <b>Outils</b>, choisissez l'option <b>Connecter un lecteur réseau</b>. Suivez les instructions qui s'affichent dans l'Assistant Connecter un lecteur réseau.</li>
+
+	</ul>
+
+</li>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="para19">XOX</span></noloc></li>
+
+<li>Lorsque vous mappez un lecteur réseau, vous êtes connecté par défaut sous le nom d'utilisateur et le mot de passe que vous avez utilisés pour ouvrir la session. Pour vous connecter sous un nom d'utilisateur différent, suivez les instructions qui s'affichent dans l'Assistant Connecter un lecteur réseau.</li>
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utiliser une ligne de commandes</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li> Effectuez l'une des actions suivantes&nbsp;:</li>
+
+<p><a class="deplier" href="#">Pour établir une connexion à un volume NetWare spécifique</a></p>
+
+<div class="expand">	
+
+
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net use</b> <i>lecteur</i><b>:</b> {<i>nomUNC</i>|<i>NomNetWare</i>}</p>
+
+
+
+<p>Par exemple, pour utiliser la syntaxe des chemins réseau et mapper le lecteur&nbsp;G sur le répertoire \Données\Mesdonnées du volume Thor sur un serveur appelé Nw4, tapez&nbsp;:</p>
+
+
+
+<p><b>net use G: \\nw4\thor\donnees\mesdonn</b></p>
+
+
+
+<p>Le message suivant indique que votre nom d'utilisateur et votre mot de passe ne peuvent pas être authentifiés&nbsp;:</p>
+
+
+
+<p><code>Le mot de passe n'est pas valide pour \\nom_serveur\nom_volume [\répertoire...]</code></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour établir une connexion sous un nom d'utilisateur et un mot de passe valides</a></p>
+
+<div class="expand">	
+
+ <ul>
+
+
+
+<li>À l'invite de commandes, ajoutez vos nom d'utilisateur et mot de passe dans la ligne de commandes en tapant ce qui suit&nbsp;:
+
+<p><b>/user:</b> <i>Mot_de_passe_utilisateur</i></p>
+
+
+
+<p>Par exemple, pour utiliser le lecteur G afin de vous connecter sous le nom Annie et le mot de passe Guimauve au répertoire \donnees\mesdonn du volume Thor qui se trouve sur un serveur appelé Nw4, tapez ce qui suit&nbsp;:</p>
+
+
+
+<p><b>net use G: \\nw4\thor\donnees\mesdonn /user:annie guimauve</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour se connecter à une arborescence NDS (Novell Directory Services) NetWare</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net use</b> <i>lecteur</i><b>: \\</b><i>Nom_arborescence</i><b>\</b><i>volume</i><b>.</b><i>NomOrg</i><b>.</b><i>NomOrg</i> [<b>/u:</b><i>Nom_utilisateur</i><b>.</b><i>NomOrg</i><b>.</b><i>NomOrg</i>[<i>mot_de_passe</i>]]</p>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><i>Nom_arborescence</i></td>
+
+<td>Nom du <i>volume</i> de l'arborescence.</td>
+
+</tr>
+
+<tr>
+
+<td><i>NomOrg</i></td>
+
+<td>Emplacement de l'arborescence à laquelle vous voulez vous connecter.</td>
+
+</tr>
+
+<tr>
+
+<td><i>Nom_utilisateur.NomOrg.NomOrg</i></td>
+
+<td>Nom de l'utilisateur et contexte pour cette arborescence (excepté s'il s'agit de votre arborescence par défaut).</td>
+
+</tr>
+
+</table>
+
+</li>
+
+</ul>
+
+</div>
+
+</ol>
+
+
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+
+
+<li>Lorsque vous vous connectez à des serveurs de fichiers NetWare, la commande <b>net use</b> <b> </b>correspond à la commande NetWare <b>map</b> saisie sur les postes de travail NetWare fonctionnant sous <nobr>MS-DOS</nobr>. </li>
+
+
+
+<li>Vous pouvez vous connecter aux arborescences <a class="glossaire" role="button" tabindex="0" title="Sur les réseaux exécutant Novell NetWare 4.0, base de données distribuée qui tient à jour des informations sur chacune des ressources du réseau et qui permet l&#x27;accès à ces ressources.">Novell Directory Services (NDS)</a> et à des volumes NetWare spécifiques qui utilisent la sécurité de lien. Les volumes de serveurs NetWare, les répertoires et les files d'attente d'impression sont représentés pas le <a class="glossaire" role="button" tabindex="0" title="Nom complet d&#x27;une ressource sur un réseau. Ce nom est conforme à la syntaxe &lt;i&gt;\\nomserveur\nompartage&lt;/i&gt;, où &lt;i&gt;nomserveur&lt;/i&gt; est le nom du serveur et &lt;i&gt;nompartage&lt;/i&gt; est le nom de la ressource partagée. Les noms UNC des répertoires ou des fichiers peuvent également inclure le chemin du répertoire sous le nom de partage, avec la syntaxe suivante : &lt;br&gt;&lt;/br&gt;\\servername\sharename\répertoire\nomfichier">Universal Naming Convention (UNC) names</a> et utilisent la même syntaxe de commande que les réseaux Windows.</li>
+
+
+
+<li>Vous pouvez taper le chemin d'accès à une ressource&nbsp;NDS avec ou sans noms (soit, <b>cn=</b>, <b>ou=</b> et <b>o=</b>).</li>
+
+
+
+<li>Lorsque vous vous connectez à des ressources fichiers NetWare en utilisant une invite de commandes, vous pouvez utiliser la lettre disponible suivante à affecter au lecteur&nbsp;; pour ce faire, remplacez la lettre désignant le lecteur par un astérisque (*) dans la syntaxe. Exemple&nbsp;:
+
+<p><b>net use *: </b><i>nom_UNC ou nom_NetWare</i></p></li>
+
+
+
+<li>Si vous souhaitez qu'un message vous demande de spécifier un mot de passe, vous pouvez remplacer le mot de passe dans la ligne de commande par un astérisque (*). Lorsque vous tapez votre mot de passe à l'invite, il ne s'affiche pas.</li>
+
+
+
+<li>Si vous exécutez le Service client pour NetWare et utilisez une invite de commandes, vous devez utiliser la version 32&nbsp;bits (Cmd.exe), disponible à partir du menu <b>Programmes</b>, et non pas la version 16&nbsp;bits (Command.com).</li>
+
+</ul>
+
+
+
+<ul>
+
+<li>Pour afficher la syntaxe complète de la commande <b>net use</b>, à l'invite de commandes, tapez&nbsp;:<br>
+
+<p><b>net use /?</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="install_nwlink.htm">Installer le protocole de transport compatible NWLink IPX/SPX/NetBIOS</a></li><li><a href="install_csnw.htm">Installer le Service client pour NetWare</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

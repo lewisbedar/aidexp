@@ -1,0 +1,303 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Chdir</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Chdir (Cd)</h1>
+
+
+
+<p>Affiche le nom du répertoire en cours ou modifie le dossier en cours. Utilisée seulement avec une lettre de lecteur (notamment, <b>chdir</b> C:), <b>chdir</b> affiche les noms du lecteur et du dossier en cours.  Utilisée sans paramètres, la commande <b>chdir</b> affiche le lecteur et le répertoire en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>chdir</b> [[/<b>d</b>] [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] [<b>..</b>]] <wbr>[[/<b>d</b>] [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] [<b>..</b>]]</nobr></p>
+
+
+
+<p><nobr><b>cd</b> [[/<b>d</b>] [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] [<b>..</b>]] <wbr>[[/<b>d</b>] [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] [<b>..</b>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Change le lecteur en cours ou le répertoire en cours d'un lecteur.</dd>
+
+
+
+	<dt>[<i>Lecteur<b>:</b></i>][<i>Chemin</i>]</dt>
+
+	
+
+	<dd>Désigne le lecteur (si ce n'est pas le lecteur en cours) et le répertoire auxquels vous voulez passer.</dd>
+
+
+
+	<dt>[<b>..</b>]</dt>
+
+	
+
+	<dd>Indique que vous voulez passer au dossier parent.</dd>
+
+		
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>	
+
+	<li>Utilisation des extensions de commande
+
+	<p>Lorsque les extensions de commande sont activées (situation par défaut), le chemin du répertoire en cours correspond exactement, casse comprise, aux noms de dossiers tels qu'ils sont libellés sur le disque dur.  Par exemple, si le dossier du disque dur est C:\Temp, la commande <b>CD C:\TEMP</b> définit le répertoire en cours comme étant C:\Temp, respectant ainsi la casse du dossier du disque dur.</p>
+
+<p>
+
+Pour désactiver les extensions de commande dans le cadre d'un processus particulier, tapez&nbsp;:</p>
+
+<p>
+
+<b>cmd e:off</b></p>
+
+<p>Lorsque vous désactivez les extensions de commande, la commande <b>chdir</b> ne traite pas les espaces comme des délimiteurs. Par conséquent, vous pouvez indiquer un nom de sous-répertoire contenant un espace sans placer la variable [<i>Chemin</i>] entre guillemets. Par exemple, le chemin suivant permet de passer au sous-répertoire \Start menu&nbsp;:</p>
+
+<p>
+
+<b>cd \winnt\profils\nomutilisateur\programmes\menu démarrer</b></p>
+
+<p>Pour plus d'informations sur l'activation et la désactivation des extensions de commande, consultez <b>cmd</b> dans Rubriques connexes.</p>
+
+	</li>
+
+	<li>
+
+	Passage au répertoire racine
+
+	<p>Le répertoire racine est placé au sommet de la hiérarchie des répertoires d'un lecteur. Pour revenir au répertoire racine, tapez&nbsp;: </p>
+
+<p>
+
+<b>cd\</b></p>
+
+	</li>
+
+    <li>
+
+    Changement du répertoire par défaut sur un lecteur à partir d'un autre lecteur
+
+	<p>Pour changer le répertoire par défaut sur un lecteur autre que le lecteur en cours, tapez l'une des commandes suivantes&nbsp;:</p>
+
+	<p><b>chdir</b> [<i>Lecteur</i><b>:\</b>[<i>répertoire</i>]]</p>
+
+	<p><b>cd</b> [<i>Lecteur</i><b>:\</b>[<i>répertoire</i>]]</p>
+
+	<p>Pour vérifier le changement de répertoire, tapez l'une des commandes suivantes&nbsp;:</p>
+
+	<p><b>chdir</b> [<i>Lecteur</i><b>:</b>]</p>
+
+	<p><b>cd</b> [<i>Lecteur</i><b>:</b>]</p>
+
+	</li>
+
+    <li>
+
+La commande <b>chdir</b> est disponible dans la console de récupération avec d'autres paramètres.
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Lorsque vous l'utilisez avec un nom de lecteur, la commande <b>chdir</b> affiche le répertoire en cours du lecteur.  Par exemple, si vous tapez <b>cd c:</b> à l'invite du répertoire C:\Temp, le texte suivant s'affiche&nbsp;:</p>
+
+<p>
+
+<code>C:\Temp</code></p>
+
+<p>
+
+Pour adopter comme répertoire en cours un répertoire nommé Rapports, tapez l'une des commandes suivantes&nbsp;: </p>
+
+<p>
+
+<b>chdir \rapports</b></p>
+
+<p>
+
+<b>cd \rapports </b></p>
+
+<p>
+
+Pour adopter comme répertoire en cours un sous-répertoire nommé \Spécial\Sponsors, tapez&nbsp;: </p>
+
+<p>
+
+<b>cd \special\sponsors</b></p>
+
+<p>
+
+Si \Spécial est votre répertoire en cours, tapez la commande suivante pour passer au sous-répertoire \Spécial\Sponsors&nbsp;: </p>
+
+<p>
+
+<b>cd sponsors</b></p>
+
+<p>
+
+Pour passer d'un sous-répertoire à son répertoire parent, tapez&nbsp;: </p>
+
+<p>
+
+<b>cd ..</b></p>
+
+<p>
+
+Pour afficher le nom du répertoire en cours, vous pouvez taper <b>chdir</b> ou <b>cd</b> sans paramètre. Si, par exemple, \Public\Jeanson est le répertoire en cours sur le lecteur B, l'emploi de <b>chdir</b> génère le résultat suivant&nbsp;: </p>
+
+<p>
+
+<code>B:\Public\Jeanson </code></p>
+
+<p>
+
+Si vous travaillez sur le lecteur&nbsp;D et si vous voulez copier tous les fichiers des répertoires \Public\Jeanson et \Public\Louis du lecteur&nbsp;C dans le répertoire racine du lecteur&nbsp;D, tapez&nbsp;: </p>
+
+<p>
+
+<b>chdir c:\public\jeanson </b></p>
+
+<p>
+
+<b>copy c:*.* d:\ </b></p>
+
+<p>
+
+<b>chdir c:\public\louis </b></p>
+
+<p>
+
+<b>copy c:*.* d:\ </b></p>
+
+<p>
+
+Si vous souhaitez copier tous les fichiers des répertoires \Public\Jeanson et \Public\Louis dans le répertoire en cours du lecteur&nbsp;D, tapez&nbsp;: </p>
+
+<p>
+
+<b>chdir c:\public\jeanson </b></p>
+
+<p>
+
+<b>copy c:*.* d: </b></p>
+
+<p>
+
+<b>chdir c:\public\louis </b></p>
+
+<p>
+
+<b>copy c:*.* d: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="mkdir.htm">Mkdir</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,212 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tracert</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Tracert</h1>
+
+
+
+<p>Détermine l'itinéraire menant vers une destination par la transmission de messages ICMP (messages Requête d'écho Internet Control Message Protocol) en augmentant de façon incrémentielle les valeurs des champs&nbsp;TTL (Time to Live, Durée de vie). L'itinéraire affiché correspond à la série d'interfaces de routeurs les plus proches des routeurs sur l'itinéraire situé entre un hôte source et une destination. L'interface la plus proche est celle du routeur qui est la plus proche de l'hôte émetteur sur l'itinéraire. Utilisée sans paramètres, la commande <b>tracert</b> permet d'afficher l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tracert </b><wbr>[<b>-d</b>] <wbr>[<b>-h </b><i>TronçonsMaximaux</i>] <wbr>[<b>-j </b><i>ListeHôtes</i>] <wbr>[<b>-w </b><i>Temporisation</i>]<b> </b>[<i>NomCible</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-d</b></dt>
+
+
+
+	<dd>Empêche la commande <b>tracert</b> de convertir en noms les adresses&nbsp;IP des routeurs intermédiaires. Ceci a pour but d'accélérer l'affichage des résultats de la commande <b>tracert</b>.</dd>
+
+
+
+	<dt><b>-h</b> <i>TronçonsMaximaux</i></dt>
+
+
+
+	<dd>Spécifie le nombre maximal de tronçons de l'itinéraire pour rechercher la cible (destination). La valeur par défaut est 30&nbsp;tronçons.</dd>
+
+	
+
+	<dt><b>-j</b> <i>ListeHôtes</i></dt>
+
+
+
+	<dd>Spécifie que les messages Requête d'écho utilisent l'option Itinéraire source libre de l'en-tête&nbsp;IP avec l'ensemble des destinations intermédiaires spécifiées dans le paramètre <i>ListeHôtes</i>. Avec le routage de source souple, les destinations intermédiaires successives peuvent être séparées par un ou plusieurs routeurs. Le nombre maximal d'adresses ou de noms de la liste d'hôtes est&nbsp;9. Le paramètre <i>ListeHôtes</i> correspond à une série d'adresses&nbsp;IP (en notation décimale à point) séparées par des espaces.</dd>
+
+
+
+	<dt><b>-w</b> <i>Temporisation</i></dt>
+
+
+
+	<dd>Spécifie la durée exprimée en milisecondes pendant laquelle il est nécessaire d'attendre un message de temps ICMP dépassé ou un message Réponse d'écho en réponse à un message Requête d'écho donné, en attente de réception. Si aucun message n'est reçu durant ce délai, un astérisque (*) est affiché. La valeur par défaut de ce paramètre est&nbsp;4&nbsp;000 (4&nbsp;secondes).</dd>
+
+	
+
+	<dt><i>NomCible</i></dt>
+
+
+
+	<dd>Spécifie la destination, identifiée par une adresse&nbsp;IP ou par un nom d'hôte.</dd>
+
+<dt><b>-?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	
+
+    <li>
+
+    Cet outil de diagnostic détermine l'itinéraire emprunté vers une destination par l'envoi, vers la destination, de messages Requête d'écho ICMP (Internet Control Message Protocol) avec des valeurs&nbsp;TTL variables. Chaque routeur situé sur l'itinéraire décrémente d'au moins&nbsp;1 la valeur&nbsp;TTL dans un paquet&nbsp;IP avant de le retransmettre. En fait, les valeurs&nbsp;TTL permettent de compter les liens maximums. Lorsque la valeur TTL d'un paquet atteint&nbsp;0, le routeur est supposé renvoyer un message ICMP de temps dépassé à l'ordinateur source. Tracert détermine l'itinéraire en envoyant le premier message Requête d'écho dont la valeur TTL est&nbsp;1 et en l'augmentant de&nbsp;1 à chaque transmission ultérieure jusqu'à ce que la cible réponde ou que le nombre maximal de tronçons soit atteint. Par défaut, le nombre maximal de tronçons est&nbsp;30. Il peut être spécifié au moyen du paramètre <b>-h</b>. L'itinéraire est déterminé par l'analyse des messages de temps ICMP dépassé renvoyés par les routeurs intermédiaires et du message Réponse d'écho renvoyé par la destination. Toutefois, certains routeurs ne renvoient pas de messages de temps dépassé pour les paquets dont les valeurs&nbsp;TTL ont expiré et sont invisibles pour la commande tracert. Dans ce cas, une ligne d'astérisques (*) s'affiche pour le tronçon concerné.
+
+    </li>
+
+    <li>
+
+    Pour tracer un itinéraire et permettre la latence réseau et la perte de paquets pour chaque routeur et chaque lien de l'itinéraire, utilisez la commande <b>pathping</b>.  
+
+    </li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+   </ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Pour tracer l'itinéraire vers l'hôte nommé corp7.microsoft.com, tapez&nbsp;:</p>
+
+<p>
+
+<b>tracert corp7.microsoft.com</b></p>
+
+
+
+<p>
+
+Pour tracer l'itinéraire vers l'hôte nommé corp7.microsoft.com et empêcher la conversion de chaque adresse&nbsp;IP en nom, tapez&nbsp;:</p>
+
+<p>
+
+<b>tracert -d corp7.microsoft.com</b></p>
+
+
+
+<p>
+
+Pour tracer l'itinéraire vers l'hôte nommé corp7.microsoft.com et utiliser le routage de source libre 10.12.0.1-10.29.3.1-10.1.44.1, tapez&nbsp;:</p>
+
+<p>
+
+<b>tracert -j 10.12.0.1 10.29.3.1 10.1.44.1 corp7.microsoft.com</b></p>
+
+
+
+   
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="pathping.htm">Pathping</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

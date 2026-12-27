@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="ltr">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p>
+<h1><a name="odbcjetselect_indexes"></a>Boîte de dialogue Sélectionner les index</h1>
+<p>
+La boîte de dialogue <b>Sélectionner les index</b> contient entre autres les commandes suivantes&nbsp;:</p>
+<table border="1" cellpadding="5" frame="below" rules="rows">
+<tr valign="top">
+<td width="26%"><b>Tables</b></td>
+<td width="74%">Répertorie tous les fichiers de la source de données actuellement sélectionnée.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>Index</b></td>
+<td width="74%">Répertorie les index affectés au fichier actuellement sélectionné dans la liste <b>Tables</b>.</td>
+</tr>
+<tr valign="top">
+<td width="26%"><b>Types de fichiers</b></td>
+<td width="74%">Spécifie les types de fichiers à afficher dans la liste <b>Index</b>.</td>
+</tr>
+</table><br>
+<p>
+Le pilote ODBC dBASE ouvre et met automatiquement à jour les fichiers d'index dBASE IV. Vous devez utiliser la boîte de dialogue <b>Sélectionner les index</b> pour associer les fichiers .ndx dBASE III aux fichiers dBASE.</p>
+<p>
+Les limitations suivantes s'appliquent lors de la création d'index dBASE&nbsp;:
+<ul>
+<li>
+Tous les noms de colonnes doivent être valides.<br><br></li>
+<li>
+Toutes les colonnes doivent être classées dans le même ordre croissant ou décroissant.<br><br></li>
+<li>
+La longueur d'une même colonne de texte doit être inférieure à 100&nbsp;octets.<br><br></li>
+<li>
+S'il y a plusieurs colonnes, elles doivent toutes être des colonnes de texte et la somme des tailles des colonnes doit être inférieure à 100&nbsp;octets.<br><br></li>
+<li>
+Les champs mémo ne peuvent pas être indexés.<br><br></li>
+<li>
+Un index ne peut avoir déjà été spécifié pour l'ensemble de champs concerné. (Autrement dit, les index doubles ne sont pas autorisés.)<br><br></li>
+<li>
+Le nom de l'index doit suivre la convention de dénomination dBASE. dBASE III nécessite que chaque index se trouve dans un fichier séparé et dispose d'une extension .ndx. Dans dBASE IV, les index sont créés sous forme de noms de balises qui sont stockés dans un fichier .mdx unique portant le même nom que le fichier de base de données. (Par exemple, Emp.mdx est le fichier d'index de la base de données Emp.dbf.)</li>
+</ul>
+<p>
+<b>Pour associer un index à une table</b>
+<ol>
+<li>
+Dans la liste <b>Tables</b>, sélectionnez un fichier.<br><br></li>
+<li>
+Dans la liste <b>Index</b>, sélectionnez un index.<br><br></li>
+<li>
+Cliquez sur <b>OK</b> pour enregistrer les associations table/index.</li>
+</ol>
+
+<p class="indent">
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Pour que le pilote les reconnaisse, les index dBASE III doivent être affectés à l'aide de cette boîte de dialogue. 
+
+</body>
+</html>

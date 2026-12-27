@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Mises à jour des entrées de quota</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Mises à jour des entrées de quota</h1>
+
+<p>Dans le <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">système de fichiers NTFS</a>, les informations sur l'utilisation d'un <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volume</a> sont stockées par <a class="glossaire" role="button" tabindex="0" title="Structure de données de longueur variable qui identifie les comptes d&#x27;utilisateur, de groupe et d&#x27;ordinateur. Chaque compte du réseau reçoit un SID personnel au moment de sa création. Les processus internes de Windows se réfèrent au SID d&#x27;un compte plutôt qu&#x27;à son nom d&#x27;utilisateur ou de groupe.">identificateur de sécurité (SID)</a> d'utilisateur, et non par nom de <a class="glossaire" role="button" tabindex="0" title="Enregistrement de toutes les informations définissant un utilisateur pour Windows. Parmi ces informations, citons le nom d&#x27;utilisateur et le mot de passe fourni par l&#x27;utilisateur pour se connecter au réseau, les groupes auxquels appartient l&#x27;utilisateur, et les droits et autorisations dont jouit l&#x27;utilisateur pour utiliser l&#x27;ordinateur et le réseau ou accéder à leurs ressources. Pour Windows XP Professionnel et les serveurs membres, les comptes d&#x27;utilisateurs sont gérés avec Utilisateurs et groupes locaux. Dans le cas des contrôleurs de domaine Windows Server, les comptes d&#x27;utilisateurs sont gérés par le composant Utilisateurs et ordinateurs Active Directory de Microsoft.">compte d'utilisateur</a>. Lors de la première ouverture de la fenêtre Entrées de quota, le système de quotas de disque doit se procurer les noms de compte d'utilisateur auprès du <a class="glossaire" role="button" tabindex="0" title="Dans un environnement de domaine Windows, ordinateur qui exécute Active Directory et gère l&#x27;accès des utilisateurs au réseau, ce qui comprend l&#x27;ouverture de session, l&#x27;authentification et l&#x27;accès à l&#x27;annuaire et aux ressources partagées.">contrôleur de domaine</a> réseau ou du composant Utilisateurs et groupes locaux, les faire correspondre aux ID de sécurité des utilisateurs en cours du volume et remplir les entrées de la colonne <b>Nom</b> avec des noms d'utilisateur. Ces noms apparaissent dans ce champ dès qu'ils sont fournis par le contrôleur de domaine ou le composant Utilisateurs et groupes locaux. Ce processus commence immédiatement la première fois que vous affichez des entrées de quota.</p>
+
+<p>Une fois obtenus, les noms sont enregistrés dans un fichier sur le volume, si bien qu'ils seront disponibles immédiatement à la prochaine ouverture de la fenêtre Entrées de quota. Toutefois, comme plusieurs jours peuvent s'écouler sans que ce fichier ne soit mis à jour par Windows, la fenêtre Entrées de quota risque de ne pas refléter les modifications que vous avez apportées à la liste des comptes d'utilisateurs du domaine depuis votre dernière consultation des entrées de quota.</p>
+
+<p>Pour obtenir les noms des utilisateurs actuels, appuyez sur F5. En réponse, Windows actualise les noms de tous les utilisateurs à partir des informations fournies par le contrôleur de domaine réseau ou le composant Utilisateurs et groupes locaux. Selon le nombre d'utilisateurs du volume et la vitesse du réseau, ce processus peut prendre quelques minutes. Durant ce processus, si vous voulez faire apparaître plus rapidement le nom d'un utilisateur particulier, vous pouvez sélectionner l'entrée qui vous intéresse et la faire passer au début de la liste.</p>
+
+<p>Pour obtenir des instructions à ce sujet, consultez <a id="specLoc" href="nt_quota_viewquotainformation.htm">Pour afficher les informations relatives au quota de disque pour les utilisateurs du volume</a>.</p>
+</body>
+</html>
+
+
+
+ 
+ 

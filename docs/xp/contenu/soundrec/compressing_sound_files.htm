@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+
+
+<title>Compression de fichiers son</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1>
+
+<a name="compressing_sound_files">Compression de fichiers son</a>
+
+</h1>
+
+
+
+<p>Les fichiers son de qualité CD non compressés requièrent environ 150&nbsp;kilo-octets (Ko) d'espace disque dur pour chaque seconde de son. La taille d'un fichier son dépend du taux d'échantillonnage (fréquence), du nombre de bits par échantillonnage (qualité ou richesse du son) et du type de son&nbsp;: s'il est mono ou stéréo. Par exemple, un échantillonnage de musique mono de 16&nbsp;bits de 22&nbsp;kilohertz (kHz) requiert un débit de données de 2,65&nbsp;méga-octets (Mo) par minute pour une lecture identique à celle de son enregistrement initial. Compresser un fichier son à l'aide d'un <a class="glossaire" role="button" tabindex="0" title="Matériel capable de convertir des signaux audio ou vidéo entre leurs formes analogique et numérique (codeur/décodeur) ; matériel ou logiciel capable de compresser ou de décompresser des données audio ou vidéo (compression/décompression) ; ou combinaison de codeur/décodeur et de compression/décompression. Généralement, un codec compresse les données audio numériques non compressées pour économiser de la mémoire.">codec audio</a> constitue le meilleur moyen de stocker des fichiers audio sur le disque dur de votre ordinateur ou de lire les fichiers audio via un réseau avec une bande passante limitée.</p>
+
+
+
+<p>Les codecs audio sont destinés à différents usages audio. Certains codecs audio sont optimisés pour la voix, alors que d'autres sont plus adaptés à des échantillonnages de musique et des sons à vitesse de transmission croissante. Les codecs audio orientés voix, comme DSP Group TrueSpeech ou <noloc>Microsoft</noloc> Groupe Sp&eacute;cial Mobile (GSM) 6.10, permettent d'effectuer une compression de données vocales performante. Les codecs audio orientés musique, comme Fraunhofer Institut Integrierte Schaltungen IIS (FhG) MPEG Layer-3 ou Voxware MetaSound, permettent d'avoir un son proche de la qualité CD compressé à environ un quart de sa taille initiale.</p>
+
+
+
+<p>Grâce au magnétophone, vous pouvez sélectionner un codec audio orienté voix ou orienté musique pour compresser et décompresser les fichiers .wav. Si vous compressez le fichier .wav dans un des formats pris en charge par <noloc>Windows</noloc>, vous pouvez lire le son directement sans le décompresser manuellement. <noloc>Windows</noloc> utilise ses codecs pour décompresser les données pour la lecture.</p>
+
+
+
+<p><a class="deplier" href="#">Codecs audio classiques pris en charge par <noloc>Windows</noloc></a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>
+
+<table>
+
+<tr>
+
+<th>Codec audio</th>
+
+<th>Description</th>
+
+<th>Fréquence/Taux d'échantillonnage</th>
+
+</tr>
+
+<tr>
+
+<td>CCITT A-Law</td>
+
+<td>Le codec <noloc>Microsoft</noloc> ITU (International Telecommunications Union) CCITT A-Law propose une compatibilité avec les normes de l'interface TAPI (Telephony Application Programming Interface) pour l'Europe. Également appelé G.711, ce codec est pris en charge par de nombreuses configurations matérielles et propose un taux de compression de 2:1 (de 16&nbsp;bits à 8&nbsp;bits par échantillonnage).</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;7&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;15&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;10&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;21&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;21&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;43&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;43&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;86&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>CCITT u-Law</td>
+
+<td>Identique au codec CCITT A-Law, mais propose une compatibilité avec les normes de l'interface TAPI utilisées en Amérique du nord.</td>
+
+<td>Identique au codec CCITT A-Law.</td>
+
+</tr>
+
+<tr>
+
+<td>DSP Group TrueSpeech</td>
+
+<td>Le codec DSP Group TrueSpeech propose une bonne compression pour le son orienté voix et est conçu, pour le son orienté voix, avec une vitesse de transmission allant d'un niveau faible à un niveau intermédiaire. TrueSpeech propose un meilleur débit de données que le GSM 6.10, l'autre codec audio orienté voix de <noloc>Windows</noloc>. TrueSpeech est un bon choix lorsque vous souhaitez enregistrer des notes dans des documents ou des tableurs ou enregistrer une messagerie vocale sur votre ordinateur, mais il n'est pas conçu pour un son autre que la voix. TrueSpeech ne propose pas des taux de compression en temps réel, mais des taux de décompression en temps réel, ce qui fait de ce codec une bonne alternative pour une utilisation avec des modems et des réseaux.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>1&nbsp;bit</nobr>,&nbsp;Mono,&nbsp;1&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>GSM 6.10</td>
+
+<td>Le codec <noloc>Microsoft</noloc> Groupe Sp&eacute;cial Mobile (GSM) est conçu pour la compression performante de la parole et est plus adapté au son orienté voix d'une vitesse de transmission allant d'un niveau intermédiaire à élevé. GSM propose une compression 2:1 en temps réel (à condition que votre matériel soit assez rapide pour le prendre en charge), ce qui fait de ce codec une bonne option d'enregistrement de la voix avec un magnétophone. Le fait d'utiliser GSM pour compresser la musique peut entraîner un appauvrissement de la qualité audio. GSM est conforme à la norme 6.10 de l'Institut Européen des Standards de Télécommunication.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;Mono,&nbsp;4&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;Mono,&nbsp;8&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>IMA ADPCM</td>
+
+<td>Le codec <noloc>Microsoft</noloc> IMA (Interactive Multimedia Association) ADPCM est conçu pour plusieurs plates-formes matérielles et propose une compression de grande qualité en temps réel avec une vitesse de transmission élevée. IMA ADPCM est identique à <noloc>Microsoft</noloc> ADPCM, mais propose une compression 4:1 plus rapide.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;3&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;7&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;5&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;10&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;10&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;21&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;21&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;43&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Lernout &amp; Hauspie CELP<br>4,8 kbps</td>
+
+<td>Le codec Lernout &amp; Hauspie CELP est conçu pour une utilisation avec la parole et est plus adapté au son orienté voix à faible vitesse de transmission. Le fait d'utiliser Lernout &amp; Hauspie CELP pour compresser la musique peut entraîner un appauvrissement de la qualité audio. Ce codec ne possède qu'un paramètre qui compresse tout jusqu'à 4,8&nbsp;kbps. L'audio compressé ne possède pas la richesse de la qualité CD&nbsp;; en revanche, l'audio vocal, tel que le discours d'une personne, sera de bonne qualité car Lernout &amp; Hauspie CELP est conçu pour un excellent fonctionnement avec des sources audio moins dynamiques. Lernout &amp; Hauspie CELP est utile lorsque vous souhaitez avoir une large bande passante de réserve pour l'envoi d'autres types d'informations à travers le réseau comme les vidéos, les images ou les commandes script.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bit</nobr>,&nbsp;Mono,&nbsp;0&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Lernout &amp; Hauspie SBC<br>8 kbps</td>
+
+<td>Identique au codec Lernout &amp; Hauspie CELP 4,8&nbsp;kbps.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bit</nobr>,&nbsp;Mono,&nbsp;1&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Lernout &amp; Hauspie SBC<br>12 kbps</td>
+
+<td>Identique au codec Lernout &amp; Hauspie CELP 4,8&nbsp;kbps.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bit</nobr>,&nbsp;Mono,&nbsp;2&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Lernout &amp; Hauspie SBC<br>16 kbps</td>
+
+<td>Identique au codec Lernout &amp; Hauspie CELP 4,8&nbsp;kbps.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bit</nobr>,&nbsp;Mono,&nbsp;2&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td><noloc>Microsoft</noloc> ADPCM</td>
+
+<td>Le codec <noloc>Microsoft</noloc> ADPCM (Adaptive Delta Pulse Code Modulation) propose une compression 4:1 de grande qualité, en temps réel ou non et est également adapté aux flux audio associés à la vidéo à vitesse de transmission élevée.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;4&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;8&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;5&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;11&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;10&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;4&nbsp;bits,&nbsp;Stéréo,&nbsp;21&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;21&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>4&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;43&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td><noloc>Microsoft</noloc> G.723.1</td>
+
+<td>Le codec <noloc>Microsoft</noloc> G.723.1 est conçu pour créer des fichiers de format de flux actif (.asf) ou de flux audio ASF pour une utilisation sur Internet ou avec le Lecteur <noloc>Windows</noloc> Media. La norme G.723.1 spécifie le format et l'algorithme d'envoi et de réception de voix via des connexions réseau de bande passante étroite. Les fichiers compressés à l'aide de <noloc>Microsoft</noloc> G.723.1 peuvent contenir plusieurs types de données en plus du type audio uniquement et prendre en charge de nombreux modèles de compression. <noloc>Microsoft</noloc> G.723.1 fonctionne extrêmement bien sur les connexions réseau à faible vitesse de transmission, comme 14,4 ou 28,8&nbsp;kbps.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;Mono,&nbsp;6400&nbsp;bit/s&nbsp;0&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;Mono,&nbsp;5333&nbsp;bit/s&nbsp;0&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>MPEG Layer-3</td>
+
+<td>Le codec Fraunhofer Institut Integrierte Schaltungen IIS (FhG) MPEG Layer-3 est conçu pour créer des fichiers de musique de qualité CD à vitesse de transmission allant d'un niveau faible à intermédiaire pour une utilisation sur intranet ou Internet. Le codec MPEG Layer-3 propose une excellente compression haute fidélité pour de nombreux types d'audio et constitue un bon choix lorsque vous avez besoin d'une vitesse de transmission élevée et d'une faible activité de l'unité centrale.</td>
+
+<td>8&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>16&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>8&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>16&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>18&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>24&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Mono,&nbsp;3&nbsp;kbps<br>8&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>16&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>18&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>16&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>18&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>24&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Mono,&nbsp;3&nbsp;kbps<br>24&nbsp;kbps,&nbsp;22,050&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;22,050&nbsp;kHz,&nbsp;Mono,&nbsp;3&nbsp;kbps<br>24&nbsp;kbps,&nbsp;24,000&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;24,000&nbsp;kHz,&nbsp;Mono,&nbsp;3&nbsp;kbps<br>18&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>24&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;8,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;3&nbsp;kbps<br>18&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>24&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;11,025&nbsp;kHz,&nbsp;Stéréo,&nbsp;3&nbsp;kbps<br>18&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>20&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>24&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;2&nbsp;kbps<br>32&nbsp;kbps,&nbsp;12,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;3&nbsp;kbps<br>32&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;3&nbsp;kbps<br>48&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;5&nbsp;kbps<br>56&nbsp;kbps,&nbsp;16,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;6&nbsp;kbps<br>48&nbsp;kbps,&nbsp;22,050&nbsp;kHz,&nbsp;Stéréo,&nbsp;5&nbsp;kbps<br>56&nbsp;kbps,&nbsp;22,050&nbsp;kHz,&nbsp;Stéréo,&nbsp;6&nbsp;kbps<br>48&nbsp;kbps,&nbsp;24,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;5&nbsp;kbps<br>56&nbsp;kbps,&nbsp;24,000&nbsp;kHz,&nbsp;Stéréo,&nbsp;6&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>PCM</td>
+
+<td>Le convertisseur <noloc>Microsoft</noloc> PCM (Pulse-Code Modulation) permet d'obtenir un fichier audio non compressé pour une vitesse de transmission supérieure. Grâce à PCM, vous pouvez lire un échantillonnage audio à un taux d'un kilohertz sur une carte audio prenant en charge un autre taux. Par exemple, les cartes 8&nbsp;bits peuvent lire des échantillonnages de 16&nbsp;bits en réduisant la qualité du fichier audio pour correspondre aux capacités de la carte audio.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;7&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;15&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;15&nbsp;kbps<br>8,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;31&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;10&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;21&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;21&nbsp;kbps<br>11,025&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;43&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;21&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;43&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;43&nbsp;kbps<br>22,050&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;86&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;43&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;86&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;86&nbsp;kbps<br>44,100&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;172&nbsp;kbps<br>48,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;46&nbsp;kbps<br>48,000&nbsp;kHz,&nbsp;<nobr>8&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;93&nbsp;kbps<br>48,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Mono,&nbsp;93&nbsp;kbps<br>48,000&nbsp;kHz,&nbsp;<nobr>16&nbsp;bits</nobr>,&nbsp;Stéréo,&nbsp;187&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>VivoActive G.723.1</td>
+
+<td>Le codec VivoActive G.723.1 est adapté à la création de fichiers audio à faible vitesse de transmission d'utilisation générale, de fichiers de format de flux actif (.asf) ou de flux audio ASF pour une utilisation sur intranet. La norme G.723.1 spécifie le format et l'algorithme d'envoi et de réception de voix via des connexions réseau de bande passante étroite.</td>
+
+<td>8,000&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>VivoActive Siren</td>
+
+<td>Le codec VivoActive Siren est adapté à la création de fichiers audio à faible vitesse de transmission d'utilisation générale.</td>
+
+<td>16&nbsp;000&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Voxware MetaSound</td>
+
+<td>Le codec Voxware MetaSound est conçu pour créer des fichiers de musique à vitesse de transmission d'un niveau faible à intermédiaire, compris dans une plage stéréo haute fidélité allant de 6&nbsp;kbps Mono à 96&nbsp;kbps. Ce codec propose une excellente compression haute fidélité pour différents types d'audio. Cependant, MPEG Layer-3 est une bonne solution si vous avez besoin d'une vitesse de transmission élevée et d'une faible activité de l'unité centrale.</td>
+
+<td>Fichier&nbsp;AC8,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>Fichier&nbsp;AC10,&nbsp;11&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>Fichier&nbsp;AC16,&nbsp;16&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>Fichier&nbsp;AC24,&nbsp;22&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps<br>Bitstream&nbsp;AC8,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>Bitstream&nbsp;AC10,&nbsp;11&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>Bitstream&nbsp;AC16,&nbsp;16&nbsp;kHz,&nbsp;Mono,&nbsp;1&nbsp;kbps<br>Bitstream&nbsp;AC24,&nbsp;22&nbsp;kHz,&nbsp;Mono,&nbsp;2&nbsp;kbps</td>
+
+</tr>
+
+<tr>
+
+<td>Voxware MetaVoice</td>
+
+<td>Le codec Voxware MetaVoice présente une bonne performance pour les pistes audio de voix uniquement à vitesse de transmission extrêmement faible. Si vous utilisez le paramètre RT24 à 2,4&nbsp;kbps, le codec MetaVoice compresse plus le fichier audio que tous les autres codecs installés avec le Lecteur <noloc>Windows</noloc> Media.</td>
+
+<td>Fichier&nbsp;RT24,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>Fichier&nbsp;RT29HQ,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>Bitstream&nbsp;RT24,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps<br>Bitstream&nbsp;RT29HQ,&nbsp;8&nbsp;kHz,&nbsp;Mono,&nbsp;0&nbsp;kbps</td>
+
+</tr>
+
+</table>
+
+</p>
+
+</div>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>Le fait de compresser un fichier .wav ou d'augmenter le taux de compression n'augmente généralement pas la qualité du son.</li>
+
+<li>Le fait de modifier les attributs d'un fichier .wav peut augmenter ou diminuer la taille du fichier, mais n'augmente pas généralement la qualité du son.</li>
+
+<li>Vous pouvez avoir d'autres codecs audio sur votre ordinateur suite à l'installation du logiciel fourni par d'autres compagnies de logiciels.</li>
+
+</ul>
+
+<p><span class="connexes">Voir aussi</span><ul><li><a href="../howto/app_soundrecorder.htm">Utilisation du Magnétophone</a></li><li><a href="../sounds/soundscpl_sound_overview.htm">Vue d&#x27;ensemble de Sons et périphériques audio</a></li></ul></p>
+
+</body>
+
+</html>
+

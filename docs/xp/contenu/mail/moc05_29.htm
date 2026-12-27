@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Cr&eacute;ation de serveurs virtuels SMTP suppl&eacute;mentaires</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<h2><a name="no_creating_virtual_server"></a>Cr&eacute;ation de serveurs virtuels SMTP suppl&eacute;mentaires</h2>
+<p>
+Dans la plupart des cas, un seul serveur virtuel SMTP (Simple Mail Transfer Protocol) est suffisant. Vous pouvez cependant cr&eacute;er plusieurs serveurs SMTP si, par exemple, vous h&eacute;bergez plusieurs domaines et souhaitez disposer de plusieurs domaines par d&eacute;faut. Pour un utilisateur final, chaque serveur virtuel SMTP appara&icirc;t comme un serveur distinct dot&eacute; d'une combinaison adresse IP/port TCP unique.</p>
+<p>
+Lorsque vous cr&eacute;ez un serveur virtuel SMTP, vous &ecirc;tes invit&eacute; &agrave; entrer le chemin d'acc&egrave;s &agrave; votre r&eacute;pertoire de base. Ce r&eacute;pertoire doit &ecirc;tre local, sur l'ordinateur sur lequel le service SMTP est en cours d'ex&eacute;cution.</p>
+
+<h5><a name="H5_80687108"></a>Pour cr&eacute;er un nouveau serveur virtuel SMTP &agrave; l'aide de Microsoft Management Console</h5>
+<ol>
+<li>
+Si le serveur virtuel SMTP doit utiliser une nouvelle adresse IP, configurez une adresse IP en s&eacute;lectionnant <b>Param&egrave;tres</b> dans le menu <b>D&eacute;marrer</b> puis en cliquant sur <b>Connexions r&eacute;seau et acc&egrave;s &agrave; distance</b>. Pour plus d'informations sur les connexions r&eacute;seau et acc&egrave;s &agrave; distance, voir la documentation de Windows&nbsp;2000.<br></li>
+<li>
+D&egrave;s que l'adresse IP est configur&eacute;e, s&eacute;lectionnez un serveur virtuel SMTP existant dans <a href="moc10_3.htm">Microsoft Management Console</a>. Puis, dans le menu <b>Action</b>, pointez sur <b>Nouveau</b> et cliquez sur <b>Serveur virtuel</b>.<br></li>
+<li>
+Suivez les instructions de l'Assistant Nouveau serveur virtuel SMTP. Veillez &agrave; s&eacute;lectionner une combinaison adresse IP/port TCP qui n'est pas en cours d'utilisation par un autre serveur virtuel SMTP. Il est recommand&eacute; d'utiliser le port&nbsp;25, qui est le port TCP standard SMTP. Plusieurs serveurs virtuels peuvent utiliser le m&ecirc;me port TCP &agrave; condition qu'ils soient configur&eacute;s avec des adresses IP diff&eacute;rentes.<br></li>
+<li>
+Le nouveau serveur virtuel SMTP d&eacute;marre automatiquement dans la mesure o&ugrave; le param&egrave;tre de d&eacute;marrage par d&eacute;faut du service SMTP Microsoft est d&eacute;fini sur Automatique. S'il ne d&eacute;marre pas, cette situation est due au fait que vous avez s&eacute;lectionn&eacute; une combinaison adresse IP/port TCP qui est d&eacute;j&agrave; en cours d'utilisation. </li>
+<li>
+<a href="moc04_9.htm">Configurez</a> le nouveau serveur virtuel SMTP.</li>
+</ol>
+
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

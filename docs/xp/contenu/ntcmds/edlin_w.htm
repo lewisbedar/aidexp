@@ -1,0 +1,192 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: w (write)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: w (write)</h1>
+
+
+
+<p>Enregistre sur un disque la première partie du fichier édité de la mémoire. Utilisé sans paramètres, <b>w</b> écrit des lignes du fichier édité en mémoire sur un disque jusqu'à ce que la mémoire soit pleine à 25%. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>n</i>]<b>w</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>n</i> </dt>
+
+
+
+	<dd>Spécifie le nombre de lignes que vous voulez écrire sur disque, en commençant par la première ligne du fichier édité en mémoire.</dd>
+
+
+
+	<dt><b>?</b></dt>
+
+
+
+	<dd>Affiche la liste des sous-commandes de <b>edlin</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    Au démarrage, Edlin.exe lit autant de lignes que possible à partir du fichier disque en mémoire. Si la taille du fichier dépasse celle de la mémoire disponible, vous devez éditer le fichier par étapes. Pour cela, vous modifiez une partie du fichier, vous enregistrez celle-ci sur votre disque à l'aide de la sous-commande <b>w</b>, puis vous chargez la partie suivante à partir du disque avec la sous-commande <b>a</b> (append).
+
+    </li>
+
+    <li>
+
+Lorsque vous ouvrez un fichier, Edlin.exe lit les lignes du disque jusqu'à ce que la mémoire soit pleine à plus de 75 %. Edlin.exe réserve les 25 % restants aux modifications que vous apportez au texte. Si le fichier complet entre en mémoire, Edlin.exe affiche le message suivant&nbsp;: 
+
+<p>
+
+<code>Fin du fichier d'entrée </code></p>
+
+<p>
+
+Si ce message apparaît, vous ne devez pas utiliser les sous-commandes <b>w</b> et <b>a</b> (append). </p>
+
+<p>
+
+Si Edlin.exe n'affiche pas ce message lorsque vous ouvrez un fichier, la taille du fichier dépasse la mémoire disponible. Vous devez éditer votre fichier par étapes, en utilisant les commandes <b>w</b> et <b>a</b> pour enregistrer et lire des parties de fichier. </p>
+
+<p>
+
+La sous-commande <b>w</b> n'enregistre pas sur disque les modifications apportées, à moins que l'utilisation de cette sous-commande ne s'impose. Ainsi, si vous utilisez <b>w</b> alors que le fichier complet entre dans la mémoire et si vous utilisez ensuite <b>q</b> (quit) pour quitter <b>edlin</b>, aucune des modifications apportées au fichier n'est enregistrée. </p>
+
+    </li>
+
+	<li>
+
+	Renumérotation des lignes
+
+	<p>
+
+Lorsque <b>edlin</b> a écrit sur disque de la première partie du fichier édité, utilisez la sous-commande <b>l</b> (list) à l'invite * pour visualiser les lignes restantes correctement renumérotées, en commençant par la ligne 1.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans cet exemple, les 100 dernières lignes de votre fichier disque n'entrent pas dans la mémoire. Pour libérer suffisamment d'espace afin de charger le reste de votre disque en mémoire et continuer à éditer, tapez&nbsp;: </p>
+
+<p>
+
+<b>125w  </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="edlin_a.htm">Edlin : a (append)</a></li><li><a href="edlin_q.htm">Edlin : q (quit)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+

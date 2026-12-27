@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Supprimer un disque dynamique manquant</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_remove_disk">Pour supprimer un disque dynamique manquant</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur chaque volume du disque dynamique marqué comme <b>Manquant</b>, puis cliquez sur <b>Supprimer le volume</b> pour supprimer tous les volumes du disque <b>Manquant</b>.</li>
+
+<li>Cliquez avec le bouton droit sur le disque dynamique marqué <b>Manquant</b>, puis cliquez sur <b>Supprimer le disque</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Un disque dynamique peut être <b>Manquant</b> s'il est corrompu, éteint ou déconnecté.</li>
+
+<li>Si votre ordinateur contient plusieurs disques dynamiques, supprimez tous les volumes du disque <b>Manquant</b> avant de supprimer le disque. Sans cel	a, les autres disques dynamiques <b>En ligne</b> conservent les informations sur le disque <b>Manquant</b> et sur ses volumes dans la base de données des disques dynamiques et le disque et ses volumes continuent d'apparaître dans Gestion des disques.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque que vous voulez supprimer de la liste des disques.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select disk</b> <i>n</i></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>delete disk</b></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select disk</b> <i>n</i></nobr></td>
+
+<td>Sélectionne le disque spécifié, où <i>n</i> indique le numéro du disque, et lui transfère le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>delete disk</b></nobr></td>
+
+<td>Supprime un disque dynamique manquant de la liste des disques.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Un disque dynamique peut être <b>Manquant</b> s'il est corrompu, éteint ou déconnecté.</li>
+
+<li>Si votre ordinateur contient plusieurs disques dynamiques, supprimez tous les volumes du disque <b>Manquant</b> avant de supprimer le disque. Sans cel	a, les autres disques dynamiques <b>En ligne</b> conservent les informations sur le disque <b>Manquant</b> et sur ses volumes dans la base de données des disques dynamiques et le disque et ses volumes continuent d'apparaître dans Gestion des disques.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_add_disk.htm">Déplacer des disques vers un autre ordinateur</a></li><li><a href="dm_status_disk.htm">Descriptions de l&#x27;état des disques</a></li><li><a href="sag_disktrouble.htm">Résolution des problèmes</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

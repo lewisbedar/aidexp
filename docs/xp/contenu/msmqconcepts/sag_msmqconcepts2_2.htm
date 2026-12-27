@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Sélection du matériel du serveur Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758324721"></a>Sélection du matériel du serveur Message Queuing</h1>
+
+<p>Les décisions relatives au matériel de votre serveur affectent les performances de votre réseau. Lorsque vous sélectionnez le matériel pour les serveurs, il est important de prendre en compte les besoins futurs de votre société et de choisir des ordinateurs qui peuvent être facilement mis à niveau ou étendus. C'est pourquoi, au fur et à mesure que les nombres d'utilisateurs à l'intérieur de votre société augmentent, il se peut vous deviez reconfigurer le matériel existant plutôt que d'ajouter des ordinateurs supplémentaires. Il existe plusieurs façons de tirer le meilleur parti du matériel serveur existant pour Message Queuing, notamment les suivantes&nbsp;:</p>
+
+<ul><a name="UL_758335972"></a>
+<li>Augmentez la quantité de mémoire système pour chaque serveur.</li>
+<li>Mettez à niveau le processeur ou ajoutez des processeurs supplémentaires.</li>
+<li>Augmentez le nombre, la vitesse ou la taille des disques.</li>
+<li>Remplacez les lecteurs de disque et les jeux de volumes agrégés par bande.</li>
+<li>Limitez le nombre de services s'exécutant sur l'ordinateur en déplaçant les logiciels non essentiels sur d'autres ordinateurs. Un serveur qui exécute des services supplémentaires a besoin de davantage de ressources matérielles. Sans ces ressources supplémentaires, par exemple un disque plus important et davantage de ressources mémoires, le serveur prend en charge moins de <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">clients dépendants</a>.
+</li>
+</ul>
+<p>En planifiant à l'avance, vous pouvez choisir un matériel qui peut être facilement mis à niveau. Si vous identifiez un goulot d'étranglement au niveau des performances après le déploiement, vous pouvez être en mesure de mettre à jour votre matériel existant plutôt que de racheter de nouveaux ordinateurs ou de changer la configuration du site.</p>
+
+<h2><a name="wr_disksubsystemrequirements">Considérations relatives au disque</a></h2>
+
+<p>Vous devez vous occuper des problèmes suivants relatifs aux sous-systèmes de disque serveur pour le nombre de disques, la taille et les types de disques.</p>
+
+<h3><a name="wr_numberofdisks">Nombre de disques</a></h3>
+
+<p>Dans la mesure où <noloc>Windows&nbsp;2000</noloc> et Message Queuing peuvent effectuer de nombreuses opérations sur le disque en parallèle, l'utilisation de disques physiques séparés (par rapport à des disques uniques avec plusieurs partitions) améliorera les performances pour la plupart des applications Message Queuing. Les applications qui utilisent des messages récupérables ou transactionnels bénéficieront des améliorations les plus importantes car ces messages sont en permanence écrits et récupérés à partir du disque.</p>
+
+<p>Les serveurs Message Queuing ainsi que les <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel Message Queuing est installé et capable d&#x27;héberger des files d&#x27;attente et de stocker localement des messages. Les clients independants ne nécessitent pas d&#x27;accès synchrone à un serveur Message Queuing pour envoyer et recevoir des messages, mais ils peuvent utiliser des serveurs Message Queuing avec routage activé pour plus d&#x27;efficacité dans le routage des messages.">clients indépendants</a> peuvent améliorer les performances de messagerie en stockant les différents fichiers utilisés pour implémenter la messagerie sur plusieurs disques physiques. Trois disques au maximum peuvent être utilisés pour stocker ces fichiers. Pour des performances de messagerie accrues sur les serveurs Message Queuing, placez les fichiers de messagerie (*.mq), les fichiers journaux de messages et les fichiers journaux des transactions sur des disques physiques séparés. Pour plus d'informations sur le stockage des messages et des fichiers journaux, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_8.htm#wr_messagestoragedetails">Stockage de message local</a>.</p>
+
+<p>Des performances maximales seront obtenues lorsque cinq disques physiques séparés sont utilisés pour les fichiers de messages et de journaux, comme suit&nbsp;:</p>
+<ul>
+
+<li>Fichiers de messages</li>
+<li>Fichiers journaux de messages</li>
+<li>Fichiers journaux des transactions</li>
+<li>Fichiers d'échange <noloc>Windows</noloc></li>
+<li>Fichiers de données d'application</li>
+</ul>
+
+<p>Dans les situations où il n'est pas pratique d'avoir cinq disques installés sur un ordinateur, trois disques suffisent pour obtenir les gains de performances les plus importants. Par exemple, les performances obtenues avec une configuration à trois disques, seront deux à trois fois meilleures que celles d'une configuration à un disque. En règle générale, une configuration à cinq disques sera 50&nbsp;% plus rapide qu'une configuration à trois disques. Si vous n'avez que deux disques, placez les fichiers de messages sur un disque et les fichiers journaux de messages ainsi que les fichiers journaux des transactions sur l'autre disque.</p>
+
+<p>Pour des performances transactionnelles accrues, placez les données et les fichiers journaux de l'application utilisée pour implémenter la messagerie transactionnelle sur deux ou plusieurs disques différents. Si vous disposez d'un disque supplémentaire, placez le fichier journal du gestionnaire de transactions <noloc>Microsoft</noloc> DTC (Distributed Transaction Coordinator) sur un disque séparé.</p>
+
+<p>L'ajout de lecteurs de disque permet de vous assurer que l'accès au disque a un impact minimal sur les performances de la messagerie. Cependant, si l'utilisation de votre processeur (CPU) avoisine les 100&nbsp;pour cent, l'ajout de lecteurs de disque n'améliore pas les performances de messagerie. Pour déterminer si vos ordinateurs sont limités par l'accès au disque ou par la gestion de l'alimentation, utilisez le Moniteur système pour contrôler le compteur <b>% Temps processeur</b> (situé dans l'objet Processeur) et le compteur <b>Long. moy. de file d'attente du disque</b> (situé dans l'objet DiskLength). Si la valeur maintenue de <b>% Temps processeur</b> est supérieure à 75&nbsp;pour cent pendant l'envoi des messages, l'ajout de processeurs peut améliorer les performances de messagerie. Si la valeur <b> Long. moy. de file d'attente du disque</b> pour un lecteur est supérieure à 0,6 lorsque les messages sont envoyés, des disques supplémentaires peuvent améliorer les performances de messagerie. Pour plus d'informations sur la surveillance des performances de Message Queuing, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts4_4.htm#wr_monitoringmsmqperformance">Analyse des performances</a>.</p>
+
+<h3><a name="wr_disksize">Taille du disque</a></h3>
+
+<p>Pour déterminer la taille minimale du disque pour vos serveurs, tenez compte des éléments suivants&nbsp;:</p>
+<ul><a name="UL_758328163"></a>
+<li>Le nombre total de messages qui peuvent s'accumuler sur le serveur à un moment donné et la taille totale de ces messages.</li>
+<li>L'espace disque utilisé pour stocker les fichiers utilisés pour implémenter la messagerie ainsi que les fichiers du programme Message Queuing.</li>
+</ul>
+
+<p>Dans la mesure où les messages peuvent être stockés sur un ordinateur de destination, un ordinateur source et n'importe quel serveur Message Queuing situé entre les deux, il peut être difficile d'anticiper les exigences de stockage des messages. Cependant, si vous utilisez les serveurs Message Queuing pour la concentration de session au sein d'un site (serveurs de routage d'entrée et de sortie) ou dans les liens de routage (portails de site), vous devez prévoir de l'espace de stockage supplémentaire pour les messages sur ces serveurs. De même, les serveurs qui prennent en charge les clients dépendants nécessitent souvent de l'espace disque supplémentaire.</p>
+
+<p>La quantité d'espace disque utilisée pour les messages dépend du type de remise des messages (récupérable/transactionnel ou rapide), de la taille des messages et du volume de messagerie. Message Queuing alloue un maximum de 4&nbsp;Mo d'espace disque pour un message.</p>
+
+<p>Les messages récupérables et transactionnels sont écrits sur le disque dans des blocs de 512&nbsp;octets. Ces messages utilisent environ 150&nbsp;octets pour l'en-tête du message (en fonction des propriétés du message envoyées).</p>
+
+<p>Dans la mesure où les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, message qui utilise moins de ressources et qui s&#x27;avère plus rapide qu&#x27;un message récupérable. Toutefois, comme les messages rapides sont mappés en mémoire, ils sont perdus en cas d&#x27;échec du stockage sur l&#x27;ordinateur.">messages rapides</a> sont également écrits sur le disque lorsque la mémoire disponible pour les stocker n'est pas suffisante, vous devez prendre en considération l'espace disque alloué à chacun. Les messages rapides sont stockés sur des blocs de 64&nbsp;octets, afin que l'espace disque puisse être utilisé de manière plus efficace si le message est de petite taille.</p>
+
+<p>Dans la mesure où les messages journal sont stockés jusqu'à ce que vous les supprimiez ou qu'une application Message Queuing lise le <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke les messages du journal.">journal</a>, vous devez également prévoir de l'espace disque supplémentaire lors du stockage des messages journal.</p>
+
+<p>Cependant, en règle générale, vous devez baser le choix de la remise des messages sur vos besoins et non sur les exigences d'espace disque. Pour plus d'informations sur les types de remises des messages, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_expressandrecoverabledelivery">Remise du message</a>.</p>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_758330638"></a>
+<li>
+Lorsqu'un serveur Message Queuing (ou un client indépendant) s'exécute quand l'espace disque est insuffisant, il ne peut plus envoyer ou recevoir des messages et les files d'attente ne peuvent pas être créés.
+</li>
+</ul>
+
+<h3><a name="wr_disktype">Type de disque</a></h3>
+
+<p>Tous les disques durs n'ont pas des performances équivalentes. En particulier, il existe des disques haute performance qui utilisent l'agrégation matérielle et des contrôleurs de disque de double-écriture protégés par batterie qui retardent les opérations d'écriture jusqu'à ce qu'ils puissent les effectuer efficacement. Ces disques amélioreront considérablement les performances de messagerie, particulièrement lors de l'envoi et de la réception de messages récupérables et transactionnels. Bien que les performances des différents disques varient en fonction du fabricant et d'autres facteurs, un disque agrégé par bande tridimensionnel avec un contrôleur protégé par batterie de 2&nbsp;Mo, peut multiplier par dix le débit des messages, par rapport à un disque standard SCSI Class II.</p>
+
+<p>Dans la mesure où le système de fichiers NTFS pour <noloc>Windows&nbsp;XP</noloc> fournit une récupération de fichier plus fiable après une panne de courant ou une défaillance du système, il est recommandé de l'utiliser pour les serveurs Message Queuing. L'utilisation d'au minimum trois disques formatés NTFS vous permet d'utiliser la prise en charge RAID (Redundant Array of Independent Disks) fournie avec <noloc>Windows&nbsp;2000</noloc> Server pour la tolérance de panne.</p>
+
+<h2><a name="wr_memoryrequirements">Considérations relatives à la mémoire</a></h2>
+
+<p>Pour des performances optimales, vos serveurs Message Queuing doivent disposer de suffisamment de RAM physique pour éviter de trop utiliser le <a class="glossaire" role="button" tabindex="0" title="Fichier caché sur le disque dur dans lequel Windows conserve des parties de programme et des fichiers de données qui ne trouvent pas place en mémoire. Le fichier d&#x27;échange et la mémoire physique (MEV) comprennent la mémoire virtuelle. Windows déplace les données du fichier d&#x27;échange vers la mémoire en fonction de ses besoins et déplace des données de la mémoire vers le fichier d&#x27;échange lorsqu&#x27;il doit libérer de la place pour de nouvelles données. Un fichier d&#x27;échange est également appelé fichier de page.">fichier d'échange</a> de <noloc>Windows</noloc>. Dans la mesure où l'accès au fichier d'échange est plus lent que l'accès à la mémoire physique, l'augmentation de la quantité de mémoire physique peut grandement améliorer les performances de messagerie. Cependant, d'autres ressources matérielles, telles que les sous-systèmes CPU et d'E/S, peuvent limiter les performances générales.</p>
+
+<p>Pour maximiser les performances de messagerie, un ordinateur donné doit disposer de suffisamment de mémoire pour contenir tous les messages qui peuvent s'accumuler sur ses files d'attente dans des conditions normales. Les messages peuvent s'accumuler sur l'ordinateur source (si l'ordinateur de destination n'est pas joignable), sur l'ordinateur de destination (si l'application de réception n'est pas en cours d'exécution ou n'est pas en mesure de gérer la vitesse d'arrivée des messages) ou sur un serveur Message Queuing intermédiaire.</p>
+ 
+<p>Afin de comprendre le calcul de la quantité de RAM nécessaire pour conserver tous les messages, il est nécessaire de comprendre la composition d'un message. La taille d'un message est la somme de la taille du corps du message et de la taille des données conservées dans l'en-tête du message. En règle générale, les en-têtes de message contiennent environ 150&nbsp;octets de données, bien que la taille d'un en-tête donné dépende du nombre de propriétés utilisées par l'application Message Queuing. C'est pourquoi, lors de l'envoi de 20&nbsp;000 messages d'un octet chacun avec une taille d'en-tête standard, 23&nbsp;Mo (20&nbsp;000 x 1&nbsp;Ko + 20&nbsp;000 x 150) de RAM sont nécessaires au-delà des exigences normales du système.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Cette recommandation s'applique uniquement dans les cas où tous les messages sont accumulés sur un ordinateur. Si les messages sont récupérés (supprimés des files d'attente) aussi rapidement qu'ils sont remis, une quantité de RAM inférieure est nécessaire.</li>
+	</ul> 
+	
+<p>De plus, les quotas indiquent la limite cumulée de tous les messages (y compris les messages journal) situés sur un ordinateur ou dans une file d'attente individuelle. Les quotas de l'ordinateur ou de la file d'attente sont basés sur une taille et peuvent être définis indépendamment l'un de l'autre. La capacité de stockage de messages théorique des serveurs Message Queuing et des clients indépendants est limitée par la quantité de mémoire vive (RAM), la capacité de stockage totale du disque, le nombre de messages accumulés déjà stockés dans l'ordinateur et la version de Message Queuing exécutée sur l'ordinateur. En termes de nombre de messages stockés, la limite d'un ordinateur exécutant la version actuelle de Message Queuing et disposant de plus de 512&nbsp;Mo de RAM est d'environ 5&nbsp;millions. Par ailleurs, la quantité d'espace disque allouée à un seul message ne peut pas dépasser 4&nbsp;Mo. Multiplier le nombre maximum de messages stockés par la taille de stockage maximale d'un message prouve que le nombre d'octets théorique maximum pouvant être stocké sur un seul ordinateur peut dépasser 1&nbsp;téra-octets. Pour plus d'informations sur les quotas, consultez <a id="specLoc" href="sag_msmqconcepts1_8.htm#wr_queueandcomputerquotas">Quotas pour les messages</a>.</p>
+
+<h2><a name="wr_processorrequirements">Considérations relatives au processeur</a></h2>
+
+<p>Si le sous-système d'entrée/sortie de votre serveur est rapide et n'est pas le seul facteur qui freine les performances et si vous disposez de suffisamment de RAM pour gérer la messagerie sans utilisation excessive du fichier d'échange de <noloc>Windows</noloc>, un processeur plus rapide peut améliorer les performances de messagerie. Pour les serveurs Message Queuing, vous pouvez utiliser plusieurs processeurs. Seuls les ordinateurs Intel sont pris en charge.</p>
+
+<h2><a name="wr_networkadapters">Considérations relatives à la carte réseau</a></h2>
+
+<p>Des cartes réseau et des pilotes réseau à grande vitesse permettent d'optimiser les performances de la messagerie car ils permettent des débits élevés avec une utilisation CPU faible.</p>
+
+<p>Dans la mesure où plusieurs clients peuvent accéder en même temps à un serveur Message Queuing, il est conseillé d'installer des cartes réseau haute performance, basées sur un bus à grande vitesse tel que PCI ou EISA. L'installation de plusieurs cartes sur un ordinateur à plusieurs processeurs signifie qu'un ordinateur peut répondre à davantage de demandes du client, lorsque chaque carte pourvoit aux besoins d'un segment du réseau ou d'un protocole réseau.</p>
+
+<h2><a name="wr_distributingservers">Considérations relatives à la quantité</a></h2>
+
+<p>Les serveurs Message Queuing peuvent utiliser des ordinateurs Pentium à processeur unique ou des configurations plus puissantes qui utilisent plusieurs processeurs prises en charge par <noloc>Windows&nbsp;2000</noloc> Advanced Server et Datacenter Server. Par conséquent, vous pouvez avoir une organisation de 10&nbsp;000&nbsp;clients, avec 100&nbsp;utilisateurs pour chacun des 100&nbsp;serveurs ou 500&nbsp;clients pour chacun des 20&nbsp;serveurs. Cette décision dépend de la configuration requise et du budget de votre société.</p>
+
+<p>Le tableau suivant répertorie les avantages et les inconvénients liés à l'utilisation d'ordinateurs moins puissants et plus nombreux.</p>
+
+<table>
+<tr>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+<tr>
+<td>Moins onéreux d'augmenter la capacité</td>
+<td>Plus de matériel à gérer</td>
+</tr>
+<tr>
+<td>Choix du matériel plus important</td>
+<td>Des augmentations mineures du nombre d'utilisateurs ou de la charge nécessitent davantage de matériels</td>
+</tr>
+<tr>
+<td>Proximité des utilisateurs, réduction du trafic réseau pour les interactions client-serveur</td>
+<td></td>
+</tr>
+</table>
+
+<p>Le tableau suivant répertorie les avantages et les inconvénients liés à l'utilisation d'ordinateurs plus puissants et moins nombreux.</p>
+
+<table>
+<tr>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+<tr>
+<td>Le système est mieux conçu pour la mise à niveau</td>
+<td>Les cartes réseau doivent être en mesure de gérer davantage de trafic sur chaque serveur</td>
+</tr>
+<tr>
+<td>Les exigences de stockage sont moins élevées</td>
+<td></td>
+</tr>
+<tr>
+<td>Les réplications de données nécessaires sont moindres</td>
+<td></td>
+</tr>
+</table>
+
+</body>
+</html>

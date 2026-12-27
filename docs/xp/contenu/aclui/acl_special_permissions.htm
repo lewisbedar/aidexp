@@ -1,0 +1,324 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Autorisations spéciales pour les fichiers et les dossiers</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1><a name="acl_special_permissions">Autorisations de fichiers et de dossiers</a></h1>
+
+
+
+
+
+<p>Les autorisations de dossiers sont les suivantes&nbsp;: <a id="specLoc" href="acl_folder_permissions.htm">Contrôle total</a>, <a id="specLoc" href="acl_folder_permissions.htm">Modifier</a>, <a id="specLoc" href="acl_folder_permissions.htm">Lecture &amp; exécution</a>, <a id="specLoc" href="acl_folder_permissions.htm">Afficher le contenu du dossier</a>, <a id="specLoc" href="acl_folder_permissions.htm">Lecture</a> et <a id="specLoc" href="acl_folder_permissions.htm">Écriture</a>. Chacune de ces autorisations est constituée d'un groupe logique d'autorisations spéciales, qui sont mentionnées et définies ci-dessous.</p>
+
+
+
+
+
+
+
+<table>
+
+<tr>
+
+<th>Autorisation</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>Parcourir le dossier / Exécuter le fichier</b></td>
+
+<td><b>Pour les dossiers&nbsp;:</b> L'autorisation Parcourir le dossier permet à l'utilisateur de se déplacer dans les dossiers pour atteindre d'autres dossiers ou fichiers, même s'il n'est pas muni des autorisations correspondant aux dossiers ainsi parcourus (cette autorisation s'applique uniquement aux dossiers). Elle n'est effective que lorsque le groupe ou l'utilisateur n'a pas reçu le droit <b>Outrepasser le contrôle de parcours</b> dans le composant logiciel enfichable Stratégie de groupe (par défaut, ce droit est octroyé au groupe Tout le monde).
+
+
+
+<p><b>Pour les fichiers&nbsp;:</b> L'autorisation Exécuter le fichier permet ou interdit l'exécution de fichiers programmes (cette autorisation s'applique uniquement à des fichiers).</p>
+
+<p>L'établissement de l'autorisation Parcourir le dossier sur un dossier n'entraîne pas automatiquement l'établissement de l'autorisation Exécuter le fichier sur tous les fichiers contenus dans le dossier.</p>
+
+</td>
+
+</tr>
+
+<tr><td><b>Liste du dossier / Lecture de données</b></td>
+
+
+
+<td>
+
+
+
+L'autorisation Liste du dossier permet ou interdit l'affichage des noms des fichiers et des sous-dossiers contenus dans le dossier.  Cette autorisation affecte uniquement le contenu de ce dossier et n'a aucune influence sur l'affichage ou non du dossier pour lequel vous définissez l'autorisation. Cette autorisation s'applique uniquement aux dossiers.
+
+<p>L'autorisation Lecture de données permet ou interdit l'affichage des données des fichiers (cette autorisation s'applique uniquement aux fichiers).
+
+</p>
+
+</td></tr>
+
+
+
+<tr><td><b>Attributs de lecture</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit l'affichage des attributs d'un fichier ou d'un dossier, tels que les attributs Lecture seule ou Masqué. Les attributs sont définis par le système de fichiers NTFS.
+
+
+
+</td>
+
+</tr>
+
+<tr><td><b>Lire les attributs étendus</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit l'affichage des attributs étendus d'un fichier ou d'un dossier. Les attributs étendus sont définis par des programmes et peuvent varier selon le programme utilisé.
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Création de fichiers / Écriture de données</b></td>
+
+
+
+<td>
+
+
+
+L'autorisation Création de fichiers permet ou interdit de créer des fichiers au sein du dossier (cette autorisation ne s'applique qu'aux dossiers).
+
+
+
+<p>L'autorisation Écriture de données permet ou interdit de modifier le fichier et d'en remplacer le contenu actuel (cette autorisation ne s'applique qu'aux fichiers).
+
+</p>
+
+</td></tr>
+
+
+
+<tr><td><b>Création de dossiers / Ajout de données</b></td>
+
+
+
+<td>
+
+
+
+L'autorisation Création de dossiers permet ou interdit de créer des dossiers au sein du dossier (cette autorisation ne s'applique qu'aux dossiers).
+
+
+
+<p>L'autorisation Ajout de données permet ou interdit de modifier la fin du fichier mais pas de modifier, de supprimer ou de remplacer les données existantes (cette autorisation ne s'applique qu'aux fichiers).
+
+</p>
+
+</td></tr>
+
+
+
+<tr><td><b>Attributs d'écriture</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit de modifier les attributs d'un fichier ou d'un dossier tels que les attributs Lecture seule ou Masqué. Les attributs sont définis par le système de fichiers NTFS.
+
+<p>
+
+L'autorisation Attributs d'écriture n'implique pas la création ou la suppression de fichiers ou de dossiers&nbsp;; elle inclut uniquement l'autorisation de modifier les attributs d'un fichier ou d'un dossier.  Pour autoriser (ou refuser) les opérations de création ou de suppression, consultez <b>Création de fichiers / Écriture de données</b>, <b>Création de dossiers / Ajout de données</b>, <b>Suppression de sous-dossiers et de fichiers</b> et <b>Supprimer</b>.
+
+    </p>
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Écriture d'attributs étendus</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit la modification des attributs étendus d'un fichier ou d'un dossier. Les attributs étendus sont définis par des programmes et peuvent varier selon le programme utilisé.
+
+<p>
+
+L'autorisation Écriture d'attributs étendus n'implique pas la création ou la suppression de fichiers ou de dossiers&nbsp;; elle inclut uniquement l'autorisation de modifier les attributs d'un fichier ou d'un dossier.  Pour autoriser (ou refuser) les opérations de création ou de suppression, consultez <b>Création de fichiers / Écriture de données</b>, <b>Création de dossiers / Ajout de données</b>, <b>Suppression de sous-dossiers et de fichiers</b> et <b>Supprimer</b>.
+
+    </p>
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Suppression de sous-dossiers et de fichiers</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit de supprimer des sous-dossiers et des fichiers même si l'autorisation Supprimer n'a pas été octroyée pour le sous-dossier ou le fichier concerné (cette autorisation s'applique à des dossiers).
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Supprimer</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit de supprimer le fichier ou le dossier. Vous pouvez supprimer un fichier ou un dossier sur lequel vous ne possédez pas l'autorisation Supprimer si vous disposez de l'autorisation Suppression de sous-dossiers et de fichiers relative au dossier parent.
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Autorisations de lecture</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit les autorisations de lecture du fichier ou du dossier, telles que Contrôle total, Lecture et Écriture.
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Modifier les autorisations</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit de modifier les autorisations du fichier ou du dossier, telles que Contrôle total, Lecture et Écriture.
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Appropriation</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit de prendre possession du fichier ou du dossier. Le propriétaire d'un fichier ou d'un dossier peut en modifier les autorisations à tout moment, indépendamment des autorisations existantes.
+
+
+
+</td></tr>
+
+
+
+<tr><td><b>Synchroniser</b></td>
+
+
+
+<td>
+
+
+
+Permet ou interdit que des threads différentes attendent le handle du fichier ou du dossier et se synchronisent à une autre thread qui l'a signalé. Cette autorisation s'applique uniquement aux programmes multi-thread et multitraitement.
+
+
+
+</td></tr>
+
+</table>
+
+<p><a href="acl_set_special_permissions.htm">Rubriques connexes</a></p>
+
+</body>
+
+</html>
+
+
+

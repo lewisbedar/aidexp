@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Chkntfs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Chkntfs</h1>
+
+
+
+<p>Affiche ou indique si la vérification automatique du système est programmée pour être exécutée sur un volume <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>, <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a> ou <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> au démarrage de l'ordinateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>chkntfs</b> <i>volume</i><b>:</b> [...]</nobr></p>
+
+<p><nobr><b>chkntfs</b> [<b>/d</b>]</nobr></p>
+
+<p><nobr><b>chkntfs</b> [<b>/t</b>[<b>:</b><i>durée</i>]]</nobr></p>
+
+<p><nobr><b>chkntfs</b> [<b>/x</b> <i>volume</i><b>:</b> [...]]</nobr></p>
+
+<p><nobr><b>chkntfs</b> [<b>/c</b> <i>volume</i><b>:</b> [...]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>volume<b>:</b></i> [...]</dt>
+
+
+
+<dd>Requis. Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume. Affiche un message identifiant le système de fichiers du volume spécifié. Si la vérification automatique des fichiers est programmée, ce paramètre indique si le volume a été altéré, auquel cas vous devez exécuter <b>chkdsk</b>.</dd>
+
+
+
+<dt><b>/d</b></dt>
+
+
+
+<dd>Rétablit tous les paramètres par défaut de <b>chkntfs</b>, à l'exception du compte à rebours de la vérification automatique des fichiers. Par défaut, tous les volumes sont vérifiés au démarrage de l'ordinateur.</dd>
+
+
+
+<dt><b>/t</b>[<b>:</b><i>durée</i>]</dt>
+
+
+
+<dd>Attribue au compte à rebours du démarrage d'Autochk.exe la durée spécifiée en secondes.  Si vous ne spécifiez pas le paramètre <b>:</b><i>durée</i>, <b>/t</b> affiche le compte à rebours en cours.</dd>
+
+	
+
+<dt><b>/x</b> <i>volume</i><b>:</b> [...]</dt>
+
+
+
+<dd>Exclut le volume spécifié de la vérification au démarrage de l'ordinateur, même si celui-ci est désigné comme nécessitant une exécution de <b>chkdsk</b>.</dd>
+
+	
+
+<dt><b>/c</b> <i>volume</i><b>:</b> [...]</dt>
+
+
+
+<dd>Programme la vérification du volume spécifié au démarrage de l'ordinateur.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Pour exécuter la commande <b>chkntfs</b>, vous devez être membre du groupe Administrateurs.</li>
+
+    
+
+<li>Bien que vous puissiez attribuer la valeur zéro au compte à rebours du démarrage d'Autochk.exe, vous ne pouvez pas annuler de la sorte une vérification automatique de fichiers susceptible de durer longtemps.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher le compte à rebours du démarrage d'Autochk.exe, tapez&nbsp;:</p>
+
+
+
+<p><b>chkntfs /t</b></p>
+
+
+
+<p>Lorsque vous modifiez le compte à rebours du démarrage d'Autochk.exe, exprimez la durée en secondes. Par exemple, pour attribuer au compte à rebours la valeur 30&nbsp;secondes, tapez&nbsp;:</p>
+
+
+
+<p><b>chkntfs /t:30</b></p>
+
+
+
+<p>L'option de ligne de commande <b>/x</b> ne peut pas être cumulée. Si vous la tapez plusieurs fois, l'entrée la plus récente remplace l'entrée précédente. Pour exclure plusieurs volumes, spécifiez-les tous dans une seule commande. Par exemple, pour exclure les volumes E: et F:, tapez&nbsp;:</p>
+
+<p><b>chkntfs /x e: f:</b></p>
+
+
+
+<p>Pour exclure uniquement le volume F:, tapez&nbsp;:</p>
+
+<p><b>chkntfs /x e:</b></p>
+
+<p><b>chkntfs /x f:</b></p>
+
+
+
+<p>L'option de ligne de commande <b>/c</b> peut être cumulée. Si vous souhaitez ne vérifier que le volume spécifié, rétablissez les paramètres par défaut pour annuler toutes les commandes précédentes, excluez tous les volumes de la vérification, puis programmez la vérification automatique des fichiers du volume désiré.</p>
+
+
+
+<p>Par exemple, pour programmer seulement la vérification automatique des fichiers du volume D:, tapez&nbsp;:</p>
+
+
+
+<p><b>chkntfs /d </b></p>
+
+
+
+<p><b>chkntfs /x c: d: e: </b></p>
+
+
+
+<p><b>chkntfs /c d: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="chkdsk.htm">Chkdsk</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 

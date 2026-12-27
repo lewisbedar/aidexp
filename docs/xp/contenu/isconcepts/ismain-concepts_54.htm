@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Exemples de requ&ecirc;tes</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_54">Exemples de requ&ecirc;tes</a></h1>
+<p>Le tableau ci-dessous propose quelques exemples de requ&ecirc;tes destin&eacute;es &agrave; divers usages.</p>
+<table>
+<tr>
+<th>Pour rechercher</th>
+<th>Forme longue</th>
+<th>Forme courte </th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>Une valeur sp&eacute;cifique</td>
+<td>{prop name=DocAuthor}= Dalal Ketan{/prop}</td>
+<td>@DocAuthor = Dalal Ketan</td>
+<td>Documents dont l'auteur est Dalal Ketan.</td>
+</tr>
+<tr>
+<td>Des valeurs commen&ccedil;ant par un pr&eacute;fixe</td>
+<td>{prop name=DocAuthor} {regex}Georges*{/regex}{/prop}</td>
+<td>#DocAuthor Georges*</td>
+<td>Documents dont la propri&eacute;t&eacute; <b>Author</b> commence par &laquo;&nbsp;Georges&nbsp;&raquo;.</td>
+</tr>
+<tr>
+<td>Des documents comportant l'une des extensions d'un jeu d'extensions</td>
+<td>{prop name=filename} {regex}*.|(exe|,dll|,sys|){/regex}{/prop}</td>
+<td>#filename *.|(exe|,dll|,sys|)</td>
+<td>Fichiers dot&eacute;s des extensions .exe, .dll ou .sys.</td>
+</tr>
+<tr>
+<td>Des documents modifi&eacute;s post&eacute;rieurement &agrave; une date et une heure donn&eacute;es</td>
+<td>{prop name=write}&gt;96/2/14 13:00:00{/prop}</td>
+<td>@write &gt; 96/2/14 13:00:00</td>
+<td>Documents modifi&eacute;s apr&egrave;s le 14 f&eacute;vrier 1996 &agrave; 13 heures UTC (temps universel coordonn&eacute;).</td>
+</tr>
+<tr>
+<td>Les documents modifi&eacute;s apr&egrave;s une date relative.</td>
+<td>{prop name=write}&gt; -1d2h{/prop}</td>
+<td>@write &gt; -1d2h</td>
+<td>Documents modifi&eacute;s au cours des derni&egrave;res 26&nbsp;heures.</td>
+</tr>
+<tr>
+<td>Les vecteurs correspondant &agrave; un vecteur</td>
+<td>{prop name=vectorprop}={&nbsp;10, 15, 20&nbsp;}{/prop}</td>
+<td>@vectorprop={&nbsp;10, 15, 20&nbsp;}</td>
+<td>Documents ActiveX avec une valeur de <i>vectorprop</i> de {&nbsp;10, 15, 20&nbsp;}.</td>
+</tr>
+<tr>
+<td>Les vecteurs dont chaque valeur satisfait &agrave; un crit&egrave;re</td>
+<td>{prop name=vectorprop}&gt;^a 15{/prop}</td>
+<td>@vectorprop &gt;^a 15</td>
+<td>Documents ActiveX comportant une valeur de <i>vectorprop</i> o&ugrave; toutes les valeurs du vecteur sont sup&eacute;rieures &agrave; 15.</td>
+</tr>
+<tr>
+<td>Les vecteurs dont au moins une valeur r&eacute;pond &agrave; un crit&egrave;re</td>
+<td>{prop name=vectorprop}=^s 15{/prop}</td>
+<td>@vectorprop =^s 15</td>
+<td>Documents ActiveX dont la valeur <i>vectorprop</i> comporte au moins une valeur &eacute;gale &agrave; 15.</td>
+</tr>
+</table>
+</body>
+</html>

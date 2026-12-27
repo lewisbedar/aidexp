@@ -1,0 +1,181 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net send</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net send</h1>
+
+
+
+<p>Envoie des messages &agrave; d'autres utilisateurs, ordinateurs ou noms de messagerie sur le r&eacute;seau.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net send</b> <wbr>{<i>nom</i> | <b>*</b> | <b>/domain</b>[<b>:</b><i>nom</i>] | <b>/users</b>} <i>message</i> </nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>nom</i></dt>
+
+	<dd>Sp&eacute;cifie le nom d'utilisateur, le nom d'ordinateur ou le nom de messagerie auquel le message doit &ecirc;tre envoy&eacute;. Si l'information que vous fournissez contient des espaces, entourez le texte de guillemets (comme dans <b>&quot;</b><i>nom&nbsp;ordinateur</i><b>&quot;</b>). Les noms d'utilisateur longs peuvent &ecirc;tre &agrave; l'origine de probl&egrave;mes si vous les utilisez comme des noms NetBIOS. Les noms NetBIOS sont en effet limit&eacute;s &agrave; 16&nbsp;caract&egrave;res, le seizi&egrave;me caract&egrave;re &eacute;tant r&eacute;serv&eacute; par le syst&egrave;me.</dd>
+
+
+
+	<dt><b>*</b></dt>
+
+	<dd>Envoie le message &agrave; tous les noms de votre domaine ou votre groupe de travail.</dd>
+
+	
+
+	<dt><b>/domain</b><b>:</b><i>nom</i></dt>
+
+	<dd>Envoie le message &agrave; tous les noms du domaine de l'ordinateur. Vous pour sp&eacute;cifier un <i>nom</i> pour envoyer le message &agrave; tous les noms du domaine ou groupe de travail indiqu&eacute;.</dd>
+
+
+
+	<dt><b>/users</b></dt>
+
+	<dd>Envoie le message &agrave; tous les utilisateurs connect&eacute;s au serveur.</dd>
+
+	
+
+	<dt><i>message</i></dt>
+
+	<dd>Obligatoire. Indique le texte du message.</dd>
+
+	
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+	<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e.</dd>
+
+  
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Vous ne pouvez envoyer un message qu'&agrave; un nom qui est actif sur le r&eacute;seau. Si le message est envoy&eacute; &agrave; un nom d'utilisateur, ce dernier doit avoir ouvert une session et avoir lanc&eacute; le service Affichage des messages pour pouvoir recevoir le message.</li>
+
+    <li>Vous pouvez diffuser un message &agrave; tous les noms du domaine de votre ordinateur (en utilisant <b>*</b> ou <b>/domain</b>) ou d'un autre domaine (<b>/domain:</b><i>nom_domaine</i>). Les messages de diffusion peuvent contenir jusqu'&agrave; 128&nbsp;caract&egrave;res. Soyez prudent lorsque vous envoyez des messages &agrave; plusieurs utilisateurs.</li>
+
+	<li>Le param&egrave;tre <b>/users</b> vous permet d'envoyer un message &agrave; tous les utilisateurs qui ont &eacute;tabli une session avec le serveur. Soyez prudent lorsque vous envoyez des messages &agrave; plusieurs utilisateurs.</li>
+
+    <li>Pour recevoir des messages, le service Affichage des messages doit &ecirc;tre en cours d'ex&eacute;cution. Pour plus d'informations sur le d&eacute;marrage d'un service, consultez Rubriques connexes.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour envoyer le message &laquo;&nbsp;R&eacute;union report&eacute;e &agrave; 15:00 au m&ecirc;me endroit&nbsp;&raquo; &agrave; l'utilisateur robertf, tapez&nbsp;:</p>
+
+<p><b>net send robertf R&eacute;union report&eacute;e &agrave; 15:00 au m&ecirc;me endroit.</b></p>
+
+
+
+<p>Pour envoyer un message &agrave; tous les utilisateurs connect&eacute;s au serveur, tapez&nbsp;:</p>
+
+<p><b>net send /users Ce serveur va s'arr&ecirc;ter dans 5 minutes.</b></p>
+
+
+
+<p>Pour envoyer un message incluant une barre oblique inverse (/), tapez&nbsp;: </p>
+
+<p><b>net send robertf &quot;Formatez votre disque avec FORMAT /4&quot;</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="net_name.htm">Net name</a></li><li><a href="../sys_srv/sys_srv_start_service.htm">Démarrer, arrêter, suspendre, reprendre ou redémarrer un service</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Autoriser la stratégie utilisateur et les profils itinérants entre les forêts</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Autoriser la stratégie utilisateur et les profils itinérants entre les forêts</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Stratégie de groupe\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Autorise le traitement de la stratégie utilisateur, les profils itinérants et les scripts d'ouverture de session de l'objet Utilisateur pour les ouvertures de sessions interactives entre forêts.</p><p>Ce paramètre affecte tous les comptes d'utilisateur qui ouvrent une session de manière interactive sur un ordinateur d'une forêt différente lorsqu'une approbation de forêt bidirectionnelle ou entre forêts existe.</p><p>Lorsque vous ne configurez pas ce paramètre :\n- Aucun paramètre de stratégie utilisateur ne s'applique à partir de la forêt de l'utilisateur\n- L'utilisateur ne reçoit pas son profil itinérant, mais un profil local sur l'ordinateur à partir de la forêt locale. Un message d'avertissement s'affiche à l'intention de l'utilisateur et un message du journal des événements (1529) est publié.\n- Le traitement de la stratégie de groupe par boucle de rappel est appliqué, en utilisant les objets Stratégie de groupe étendus à l'ordinateur.\n- Un message du journal des événements (1109) est publié, indiquant que le bouclage a été appelé en mode de remplacement.</p><p>Lorsque vous activez ce paramètre, le comportement est exactement le même que sous la famille Windows 2000 Server, la stratégie utilisateur est appliquée et un profil itinérant est autorisé à partir de la forêt approuvée.</p><p>Lorsque vous désactivez ce paramètre, le comportement est le même que lorsqu'il n'est pas configuré.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

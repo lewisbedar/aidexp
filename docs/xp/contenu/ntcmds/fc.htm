@@ -1,0 +1,393 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fc</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fc</h1>
+
+
+
+<p>Compare deux fichiers et affiche leurs différences.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fc </b>[<b>/a</b>] [<b>/b</b>] [<b>/c</b>] [<b>/l</b>] [<b>/lb</b><i>n</i></nobr>] [<b>/n</b>] [<b>/t</b>] [/<b>u</b>] [<b>/w</b>] [<b>/</b><i>nnnn</i>] [<i>lecteur1</i><b>:</b>][<i>chemin1</i>]<i>nom_fichier1</i> [<i>lecteur2</i><b>:</b>][<i>chemin2</i>]<i>nom_fichier2</i></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Abrège le résultat d'une comparaison ASCII. Au lieu d'afficher toutes les lignes différentes, <b>fc</b> n'affiche que la première et la dernière ligne de chaque jeu de différences.</dd>
+
+
+
+	<dt><b>/b</b></dt>
+
+
+
+	<dd>Compare les fichiers en mode binaire. <b>Fc</b> compare les deux fichiers octet par octet et ne tente pas de resynchroniser le fichier après la découverte d'une discordance. C'est le mode de comparaison par défaut des fichiers qui possèdent les extensions de fichier suivantes&nbsp;: .exe, .com, .sys, .obj, .lib ou .bin.</dd>
+
+	
+
+	<dt><b>/c</b></dt>
+
+
+
+	<dd>Ne distingue pas la casse.</dd>
+
+
+
+	<dt><b>/l</b></dt>
+
+
+
+	<dd>Compare les fichiers en mode ASCII. <b>Fc</b> compare les deux fichiers ligne par ligne et tente de resynchroniser les fichiers après la découverte d'une discordance. C'est le mode de comparaison par défaut des fichiers, à l'exception de ceux qui possèdent les extensions de fichier suivantes&nbsp;: .exe, .com, .sys, .obj, .lib ou .bin.</dd>
+
+	
+
+	<dt><b>/lb</b><i>n</i></dt>
+
+
+
+	<dd>Spécifie le nombre <i>n</i> de lignes de la zone tampon de lignes interne. Le nombre de lignes par défaut de cette zone s'élève à 100. Si le nombre de lignes consécutives différentes des fichiers que vous comparez est supérieur à ce nombre, <b>fc</b> annule la comparaison.</dd>
+
+
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Affiche les numéros des lignes au cours d'une comparaison ASCII.</dd>
+
+	
+
+	<dt><b>/t</b></dt>
+
+
+
+	<dd>Empêche <b>fc</b> de convertir les tabulations en espaces. Le comportement par défaut consiste à traiter les tabulations comme s'il s'agissait d'espaces, avec des taquets tous les huit caractères.</dd>
+
+
+
+	<dt><b>/u</b></dt>
+
+
+
+	<dd>Compare les fichiers comme s'il s'agissait de fichiers texte Unicode.</dd>
+
+	
+
+	<dt><b>/w</b></dt>
+
+
+
+	<dd>Compresse les espaces blancs (c'est-à-dire, les tabulations et les espaces) au cours de la comparaison. Si une ligne contient un grand nombre de tabulations ou d'espaces consécutifs, <b>/w</b> traite ces caractères comme un seul espace. Utilisée avec l'option de ligne de commande <b>/w</b>, <b>fc</b> ne tient pas compte (et n'effectue pas de comparaison) des espaces blancs au début et à la fin d'une ligne.</dd>
+
+
+
+	<dt><b>/</b><i>nnnn</i></dt>
+
+
+
+	<dd>Indique le nombre de lignes consécutives qui doivent correspondre l'une à l'autre pour que <b>fc</b> considère que les fichiers doivent être resynchronisés. Si le nombre de lignes correspondantes des fichiers est inférieur à <i>nnnn</i>, <b>fc</b> affiche ces lignes en tant que différences. La valeur par défaut est&nbsp;2.</dd>
+
+	
+
+	<dt>[<i>lecteur1</i><b>:</b>][<i>chemin1</i>]<i>nom_fichier1</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du premier fichier à comparer. <i>NomFichier1</i> est requis.</dd>
+
+
+
+	<dt>[<i>lecteur2</i><b>:</b>][<i>chemin2</i>]<i>nom_fichier2</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du second fichier à comparer. <i>NomFichier2</i> est requis.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Signalement des différences entre les fichiers lors d'une comparaison ASCII
+
+	<p>
+
+Lorsque vous utilisez <b>fc</b> pour une comparaison ASCII, <b>fc</b> affiche les différences entre deux fichiers dans l'ordre suivant&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Nom du premier fichier</li>
+
+<li>Lignes de <i>nomfichier1</i> qui diffèrent entre les fichiers</li>
+
+<li>Première ligne identiques dans les deux fichiers</li>
+
+<li>Nom du deuxième fichier</li>
+
+<li>Lignes de <i>nomfichier2</i> qui diffèrent</li>
+
+<li>Première ligne identique</li></ul>
+
+    </li>
+
+    <li>
+
+    Emploi de <b>/b</b> pour les comparaisons binaires
+
+	<p>
+
+<b>/b</b> affiche les différences trouvées au cours d'une comparaison binaire comme suit&nbsp;:</p>
+
+    
+
+<p><i>xxxxxxxx: yy zz</i></p>
+
+
+
+	<p>
+
+La valeur de <i>xxxxxxxx</i> représente l'adresse hexadécimale relative de la paire d'octets, telle qu'elle est mesurée à partir du début du fichier. Les adresses partent de 00000000. Les valeurs hexadécimales de <i>yy</i> et <i>zz</i> représentent respectivement les octets qui ne correspondent pas de <i>nom_fichier1</i> et <i>nom_fichier2</i>.</p>
+
+    </li>
+
+	<li>
+
+	Emploi des caractères génériques
+
+	<p>
+
+Vous pouvez utiliser des caractères génériques (c'est-à-dire, * et ?) dans <i>nomfichier1</i> et <i>nomfichier2</i>. Si vous utilisez un caractère générique dans <i>nomfichier1</i>, <b>fc</b> compare tous les fichiers spécifiés au fichier désigné par <i>NomFichier</i>. Si vous incluez un caractère générique dans <i>nom_fichier2</i>, <b>fc</b> utilise la valeur correspondante dans <i>nom_fichier1</i>.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de la mémoire
+
+	<p>
+
+Pour comparer des fichiers ASCII, <b>fc</b> utilise une zone tampon interne (assez grande pour contenir 100 lignes) comme espace de stockage. Si les fichiers sont plus grands que cette zone, <b>fc</b> compare ce qu'il peut charger dans la zone tampon. Si aucune correspondance n'est trouvée dans les portions chargées des fichiers, <b>fc</b> s'arrête et affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Échec de resynchronisation. Les fichiers sont trop différents. </code></p>
+
+<p>
+
+Lors de la comparaison de fichiers binaires plus grands que la mémoire disponible, <b>fc</b> compare complètement les deux fichiers, en superposant sur les portions en mémoire les portions suivantes du disque. Les données de sortie sont identiques à celles obtenues dans le cas de fichiers qui tiennent entièrement dans la mémoire.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour effectuer une comparaison ASCII de deux fichiers de texte nommés Mensuel.rpt et Ventes.rpt et afficher les résultats en format abrégé, tapez&nbsp;:</p>
+
+<p><b>fc /a mensuel.rpt ventes.rpt</b></p>
+
+<p>
+
+Pour effectuer une comparaison binaire de deux fichiers de commandes nommés Profits.bat et Benefice.bat, tapez&nbsp;:</p>
+
+<p><b>fc /b profits.bat benefice.bat</b></p>
+
+<p>
+
+Des résultats semblables aux suivants apparaîtront&nbsp;:&nbsp; </p>
+
+<pre><code>00000002: 72 43
+
+00000004: 65 3A
+
+0000000E: 56 92
+
+00000012: 6D 5C
+
+00000013: 0D 7C
+
+00000014: 0D 0A
+
+00000015: 0A 0D
+
+0000001E: 43 7A
+
+0000001F: 09 0A
+
+00000022: 72 44
+
+...
+
+...
+
+...
+
+000005E0: 00 61
+
+000005E1: 00 73
+
+000005E2: 00 73
+
+000005E3: 00 69
+
+000005E4: 00 67
+
+000005E5: 00 6E
+
+000005E6: 00 6D
+
+000005E7: 00 65
+
+000005E8: 00 6E
+
+FC: Benefice.bat plus long que Profits.bat</code></pre>
+
+<p>
+
+Si les fichiers Profits.bat et Benefice.bat sont identiques, <b>fc</b> affiche le message suivant&nbsp;:</p>
+
+<p>
+
+<code>FC: aucune différence détectée</code></p>
+
+<p>
+
+Pour comparer chaque fichier .bat du répertoire en cours au fichier Nouv.bat, tapez&nbsp;:</p>
+
+<p>
+
+<b>fc *.bat nouv.bat</b></p>
+
+<p>
+
+Pour comparer le fichier Nouv.bat du lecteur&nbsp;C au fichier Nouv.bat du lecteur&nbsp;D, tapez&nbsp;:</p>
+
+<p>
+
+<b>fc c:nouv.bat d:*.bat</b></p>
+
+<p>
+
+Pour comparer chaque fichier de commandes du répertoire racine du lecteur&nbsp;C au fichier du même nom du répertoire racine du lecteur&nbsp;D, tapez&nbsp;:</p>
+
+<p>
+
+<b>fc c:*.bat d:*.bat</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 

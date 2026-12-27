@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Tsprof</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Tsprof</h1>
+
+
+
+<p>Copie, d'un utilisateur à un autre, les informations de configuration utilisateur, qui sont affichées dans les extensions des services Terminal Server pour les Utilisateurs et groupes locaux et dans le composant Utilisateurs et ordinateurs Active Directory. La commande <b>Tsprof</b> permet également de définir le chemin d'accès au profil d'un utilisateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tsprof</b> <b>/update</b> <wbr>{<b>/domain:</b><i>NomDomaine</i> | <b>/local</b>} <wbr><b>/profile:</b><i>CheminProfil</i> <wbr><i>NomUtilisateur</i></nobr></p>
+
+
+
+<p><nobr><b>tsprof</b> <b>/copy</b> <wbr>{<b>/domain:</b><i>NomDomaine</i> | <b>/local</b>}<wbr>[<b>/profile:</b><i>Chemin</i>]<wbr> <i>UtilisateurSource</i> <wbr><i>UtilisateurDestination</i></nobr></p>
+
+
+
+<p><nobr><b>tsprof</b> <b>/q</b> <wbr>{<b>/domain:</b><i>NomDomaine</i> | <b>/local</b>} <wbr><i>NomUtilisateur</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur dont vous souhaitez mettre à jour ou interroger le chemin d'accès au profil sur le serveur.</dd>
+
+
+
+<dt><i>UtilisateurSource</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur dont vous souhaitez copier les informations de configuration utilisateur.</dd>
+
+
+
+<dt><i>UtilisateurDestination</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur pour lequel vous souhaitez copier les informations de configuration utilisateur.</dd>
+
+
+
+<dt><b>/domain:</b><i>NomDomaine</i></dt>
+
+<dd>Spécifie le nom du domaine dans lequel l'opération est appliquée.</dd>
+
+
+
+<dt><b>/local</b></dt>
+
+<dd>Applique uniquement l'opération aux comptes d'utilisateurs locaux.</dd>
+
+
+
+<dt><b>/profile:</b><i>CheminProfil</i></dt>
+
+<dd>Spécifie le chemin d'accès au profil tel qu'il est affiché dans les extensions des services Terminal Server pour les Utilisateurs et groupes locaux et le composant Utilisateurs et ordinateurs Active Directory.</dd>
+
+
+
+<dt><b>/update</b></dt>
+
+<dd>Met à jour les informations du chemin d'accès au profil de l'utilisateur <i>NomUtilisateur</i> du domaine <i>NomDomaine</i> vers le <i>CheminProfil</i>.</dd>
+
+
+
+<dt><b>/copy</b></dt>
+
+<dd>Copie les informations de configuration utilisateur à partir de l'<i>UtilisateurSource</i> vers l'<i>UtilisateurDestination</i>, et met à jour les informations du chemin d'accès au profil de l'<i>UtilisateurDestination</i> dans le <i>CheminProfil</i>. L'utilisateur source et l'utilisateur de destination doivent tous les deux être des utilisateurs locaux ou être situés dans le domaine <i>NomDomaine</i>.</dd>
+
+
+
+<dt><b>/q</b></dt>
+
+<dd>Affiche le chemin d'accès au profil en cours de l'utilisateur dont vous souhaitez interroger le chemin du profil sur le serveur.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Seuls les administrateurs peuvent exécuter la commande <b>tsprof</b>.</li>
+
+</ul>
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+

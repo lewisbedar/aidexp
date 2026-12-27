@@ -1,0 +1,508 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Atmadm</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Atmadm</h1>
+
+
+
+<p>Surveille les connexions et adresses enregistrées par le Gestionnaire d'appels ATM sur un réseau en mode de transfert asynchrone (ATM, <i>Asynchronous Transfer Mode</i>). Vous pouvez utiliser la commande <b>atmadm</b> pour afficher des statistiques sur les appels entrants et sortants de cartes ATM.  Utilisée sans paramètres, la commande <b>atmadm</b> affiche des statistiques de surveillance de l'état des connexions ATM actives.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>atmadm</b> [<b>/c</b>]<wbr>[<b>/a</b>] <wbr>[<b>/s</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/c</b></dt>
+
+
+
+	<dd>Affiche des informations d'appel pour toutes les connexions en cours à la carte réseau ATM installée sur cet ordinateur.</dd>
+
+
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Affiche l'adresse du point d'accès au service du réseau (NSAP, <i>Network Service Access Point</i>) ATM pour chaque carte installée sur cet ordinateur.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Affiche des statistiques de surveillance de l'état des connexions ATM actives.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<h3>Pour afficher des informations d'appel</h3>
+
+<p>
+
+Pour afficher des informations d'appel pour toutes les connexions en cours à la carte réseau ATM installée sur cet ordinateur, tapez&nbsp;:</p>
+
+<p><b>atmadm /c</b></p>
+
+
+
+<p>Le résultat de la commande <b>atmadm /c</b> s'apparente au code suivant&nbsp;:</p>
+
+<pre><code>
+
+Statistiques du Gestionnaire d'appels ATM Windows
+
+
+
+Connexions ATM sur l'interface&nbsp;: [009] Carte Olicom ATM PCI 155
+
+
+
+   Connexion   VPI/VCI   Adresse distante/
+
+                          Paramètres du média (fréquences en octets/s)
+
+   In  PMP SVC    0/193   47000580FFE1000000F21A2E180020481A2E180B
+
+                          Tx:UBR,Peak 0,Avg 0,MaxSdu 1516
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+   Out P-P SVC    0/192   47000580FFE1000000F21A2E180020481A2E180B
+
+                          Tx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+   In  PMP SVC    0/191   47000580FFE1000000F21A2E180020481A2E180B
+
+                          Tx:UBR,Peak 0,Avg 0,MaxSdu 1516
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+   Out P-P SVC    0/190   47000580FFE1000000F21A2E180020481A2E180B
+
+                          Tx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 1516
+
+   In  P-P SVC    0/475   47000580FFE1000000F21A2E180000C110081501
+
+                          Tx:UBR,Peak 16953984,Avg 16953984,MaxSdu 9188
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 9188
+
+   Out PMP SVC    0/194   47000580FFE1000000F21A2E180000C110081501 (0)
+
+                          Tx:UBR,Peak 16953984,Avg 16953984,MaxSdu 9180
+
+                          Rx:UBR,Peak 0,Avg 0,MaxSdu 0
+
+   Out P-P SVC    0/474   4700918100000000613E5BFE010000C110081500
+
+                          Tx:UBR,Peak 16953984,Avg 16953984,MaxSdu 9188
+
+                          Rx:UBR,Peak 16953984,Avg 16953984,MaxSdu 9188
+
+   In  PMP SVC    0/195   47000580FFE1000000F21A2E180000C110081500
+
+                          Tx:UBR,Peak 0,Avg 0,MaxSdu 0
+
+                          Rx:UBR,Peak 16953936,Avg 16953936,MaxSdu 9180
+
+</code></pre>
+
+
+
+<p>Le tableau ci-après décrit chaque élément du résultat de l'exemple de commande <b>atmadm /c</b>.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Type de données</th>
+
+<th>Affichage à l'écran</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Informations de connexion</td>
+
+<td>Ent/Sor</td>
+
+<td>Direction de l'appel. L'entrée (<b>In</b>) s'effectue vers la carte réseau ATM depuis un autre périphérique. 	La sortie (<b>Out</b>) s'effectue de la carte réseau ATM vers un autre périphérique.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td>PMP</td>
+
+<td>Appel point à points multiples.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td>P-P</td>
+
+<td>Appel point à point.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td>SVC</td>
+
+<td>La connexion est établie sur un circuit virtuel commuté.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td>PVC</td>
+
+<td>La connexion est établie sur un circuit virtuel permanent.</td>
+
+</tr>
+
+<tr>
+
+<td>Informations VPI/VCI</td>
+
+<td>VPI/VCI</td>
+
+<td>Chemin virtuel et canal virtuel de l'appel entrant ou sortant.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>Paramètres de l'adresse distante/</nobr><nobr>média</nobr></td>
+
+<td>47000580FFE1000000F21A2E180000C110081500</td>
+
+<td>Adresse NSAP du périphérique ATM appelant <b>(In)</b> ou appelé <b>(Out)</b>.</td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td><i>Tx</i></td>
+
+<td>Le paramètre <i>Tx</i> inclut les trois éléments suivants&nbsp;:
+
+<ul>
+
+<li>Type de fréquence en bits par défaut ou spécifiée (UBR, CBR, VBR ou ABR)</li>
+
+<li>Vitesse de ligne par défaut ou spécifiée</li>
+
+<li>Taille de l'unité de données de service (SDU, <i>Service Data Unit</i>) spécifiée</li>
+
+</ul></td>
+
+</tr>
+
+<tr>
+
+<td></td>
+
+<td><i>Rx</i></td>
+
+<td>Le paramètre <i>Rx</i> inclut les trois éléments suivants&nbsp;:
+
+<ul>
+
+<li>Type de fréquence en bits par défaut ou spécifiée (UBR, CBR, VBR ou ABR)</li>
+
+<li>Vitesse de ligne par défaut ou spécifiée</li>
+
+<li>Taille de la SDU spécifiée</li>
+
+</ul></td>
+
+</tr>
+
+</table>
+
+
+
+<h3>Pour obtenir la liste de toutes les adresses enregistrées</h3>
+
+<p>Pour afficher l'adresse du point d'accès au service du réseau (NSAP, <i>Network Service Access Point</i>) ATM pour chaque carte installée sur cet ordinateur, tapez&nbsp;:</p>
+
+<p><b>atmadm /a</b></p>
+
+
+
+<p>Le résultat de la commande <b>atmadm /a</b> s'apparente au code suivant&nbsp;:</p>
+
+
+
+<pre><code>
+
+Statistiques du Gestionnaire d'appels ATM Windows
+
+
+
+Adresses ATM de l'interface&nbsp;: [009] Olicom ATM PCI 155 Adapter
+
+
+
+47000580FFE1000000F21A2E180000C110081500
+
+</code></pre>
+
+
+
+<h3>Pour afficher des statistiques</h3>
+
+<p>Pour afficher des statistiques de surveillance de l'état des connexions ATM actives, tapez&nbsp;:</p>
+
+<p>
+
+<b>atmadm /s</b>
+
+</p>
+
+<p>Le résultat de la commande <b>atmadm /s</b> s'apparente au code suivant&nbsp;:</p>
+
+
+
+<pre><code>
+
+Statistiques du Gestionnaire d'appels ATM Windows
+
+
+
+Statistiques du Gestionnaire d'appels ATM pour l'interface&nbsp;: [009] Olicom ATM PCI 155 Adapter
+
+
+
+	Appels actifs en cours                        = 4
+
+	Nombre total d'appels entrants réussis             = 1332
+
+	Nombre total d'appels sortants réussis             = 1297
+
+	Appels entrants ayant échoué                 = 1
+
+	Appels sortants ayant échoué                 = 1
+
+	Appels fermés à distance                      = 1302
+
+	Appels fermés localement                        = 1323
+
+	Paquets de signalisation et paquets ILMI envoyés            = 33655
+
+	Paquets de signalisation et paquets ILMI reçus            = 34989
+
+</code></pre>
+
+
+
+<p>Le tableau ci-après décrit chaque élément du résultat de l'exemple de commande <b>atmadm /s</b>.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Statistique du Gestionnaire d'appels</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Appels actifs en cours</td>
+
+<td>Appels actuellement actifs sur la carte ATM installée sur cet ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td>Nombre total d'appels entrants réussis</td>
+
+<td>Appels des autres périphériques reçus avec succès sur cette carte ATM.</td>
+
+</tr>
+
+<tr>
+
+<td>Nombre total d'appels sortants réussis</td>
+
+<td>Appels à d'autres périphériques ATM de ce réseau passés avec succès à partir de cet ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td>Appels entrants ayant échoué</td>
+
+<td>Appels entrants n'ayant pas réussi à se connecter à cet ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td>Appels sortants ayant échoué</td>
+
+<td>Appels sortants qui n'ont pas réussi à se connecter à un autre périphérique du réseau.</td>
+
+</tr>
+
+<tr>
+
+<td>Appels fermés à distance</td>
+
+<td>Appels fermés par un périphérique distant du réseau.</td>
+
+</tr>
+
+<tr>
+
+<td>Appels fermés localement</td>
+
+<td>Appels fermés par cet ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td>Paquets de signalisation et paquets ILMI envoyés</td>
+
+<td>Nombre de paquets de l'interface de gestion locale intégrée (ILMI, <i>Integrated Local Management Interface</i>) envoyés au commutateur auquel cet ordinateur tente de se connecter.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>Paquets de signalisation et paquets ILMI reçus</nobr></td>
+
+<td>Nombre de paquets ILMI reçus du commutateur ATM.</td>
+
+</tr>
+
+</table>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds_shelloverview.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

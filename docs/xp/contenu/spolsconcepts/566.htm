@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Sécurité réseau&nbsp;: Forcer la fermeture de session quand les horaires de connexion expirent</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Sécurité réseau&nbsp;: Forcer la fermeture de session quand les horaires de connexion expirent</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+
+<p>Détermine s'il faut déconnecter les utilisateurs qui sont connectés à l'ordinateur local en dehors des heures d'ouverture de session valides du compte de l'utilisateur. Ce paramètre affecte le composant SMB (Server Message Block).</p>
+
+<p>Quand cette stratégie est activée, les sessions clientes du serveur SMB sont déconnectées d'office quand les horaires de connexion du client expirent.</p>
+
+<p>Si cette stratégie est désactivée, une session cliente en cours est autorisée à être maintenue après l'expiration des horaires de connexion du client.</p>
+
+<p><b>Valeur par défaut&nbsp;:</b> Activé.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>Pour les comptes de domaine, il peut y avoir seulement une stratégie de compte.  La stratégie de compte doit être définie dans la stratégie du domaine par défaut et elle est appliquée par les contrôleurs de domaine qui constituent le domaine. Un contrôleur de domaine obtient la stratégie de compte de l'objet de stratégie de groupe (GPO, <i>Group Policy Object</i>) de la stratégie du domaine par défaut, même si une stratégie de compte différente est appliquée à l'unité d'organisation qui contient le contrôleur de domaine. Par défaut, les stations de travail et les serveurs qui sont liés au domaine (c'est-à-dire les ordinateurs membres) reçoivent également la même stratégie de compte pour leurs comptes locaux. Cependant, les stratégies de compte local pour les ordinateurs membres peuvent être différentes de la stratégie de compte du domaine en ce qu'elles définissent une stratégie de compte pour l'unité d'organisation qui contient les ordinateurs membres. Les paramètres Kerberos ne sont pas appliqués aux ordinateurs membres.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p>
+<ul>
+<li><a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Définir les heures de connexion</a></li>
+<li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li>
+</ul>
+</body>
+</html>
+
+

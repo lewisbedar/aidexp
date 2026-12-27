@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Installation de Dr Watson</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="drwatson_setup">Installation de Dr Watson</a></h1>
+
+
+
+<p> Dr. Watson (Drwtsn32.exe) s'installe dans le dossier système en même temps que <noloc>Windows</noloc>. Les options par défaut sont définies lors de la première exécution de Dr. Watson, autrement dit dès qu'une erreur de programme survient ou lorsque vous exécutez vous-même Dr. Watson.</p>
+
+
+
+<p>Lorsqu'une erreur de programme se produit dans <noloc>Windows</noloc>, le système recherche un gestionnaire d'erreurs de programme. Ce type de gestionnaire assure le traitement des erreurs à mesure qu'elles se produisent pendant l'exécution du programme. Si aucun gestionnaire d'erreurs de programme n'est trouvé, le système vérifie que le programme n'est pas en cours de débogage et considère cette erreur comme non prise en charge. Le système procède alors au traitement des erreurs non prises en charge et cherche à cet effet un <a class="glossaire" role="button" tabindex="0" title="Programme conçu pour faciliter la détection, la recherche et la correction des erreurs dans un autre programme en permettant au programmeur d&#x27;exécuter le programme pas à pas, d&#x27;examiner les données et d&#x27;analyser certaines conditions, notamment les valeurs des variables.">débogueur</a> de programmes dans l'Éditeur du Registre.</p>
+
+
+
+<p>Le système recherche dans l'Éditeur du Registre des entrées intitulées Debugger et Auto sous la clé <nobr><b>HKEY_LOCAL_MACHINE<wbr>\Software<wbr>\<noloc>Microsoft</noloc><wbr>\<noloc>Windows</noloc>&nbsp;NT<wbr>\CurrentVersion<wbr>\AeDebug</b></nobr>. La valeur de l'entrée Debugger définit la commande pour le débogueur qui sera utilisé pour analyser les erreurs de programme. Si une valeur est spécifiée dans l'entrée Debugger, le système vérifie si la valeur de l'entrée Auto est égale à zéro ou à un.</p>
+
+
+
+<ul>
+
+<li>Si la valeur de l'entrée Auto est égale à zéro, le système crée une boîte de message indiquant qu'il s'est produit une erreur de programme. Si la valeur qui figure dans l'entrée Debugger correspond à un débogueur valide, deux boutons s'affichent dans la boîte de message&nbsp;: <b>OK</b> et <b>Annuler</b>. Si vous cliquez sur <b>OK</b>, le programme est interrompu. Si vous cliquez sur <b>Annuler</b>, le débogueur indiqué démarre. Si l'entrée Debugger est vide, seul le bouton <b>OK</b> s'affiche dans la boîte de message et aucun débogueur ne démarre. </li>
+
+
+
+<li>Si la valeur de l'entrée Auto est égale à un et que la valeur de l'entrée Debugger désigne la commande d'un débogueur valide, le système lance automatiquement le débogueur sans créer de boîte de message.</li>
+
+</ul>
+
+
+
+<p>Lors de l'installation de <noloc>Windows</noloc> sur votre système, la valeur par défaut de l'entrée Auto est fixée à un et la valeur de l'entrée Debugger désigne la commande de démarrage de Dr Watson. En d'autres termes, en cas d'erreur de programme, Dr Watson pour <noloc>Windows</noloc> analyse l'erreur automatiquement et enregistre les informations appropriées. </p>
+
+
+
+<p>Si votre débogueur par défaut n'est pas Dr Watson et que vous souhaitez le remplacer par ce dernier, tapez la commande <b>drwtsn32 -i</b> dans l'invite de commande pour lancer Dr Watson. La terminaison <b>-i</b> crée les modifications requises au niveau du Registre.</p>
+
+
+
+<p> Les informations de débogage créées par Dr Watson seront plus complètes si vous installez les symboles appropriés et définissez le chemin de recherche de ces symboles. Pour ce faire, vous devez en premier lieu copier les symboles à partir du <nobr>CD-ROM</nobr> <noloc>Windows</noloc> pour les placer dans un nouveau dossier sur votre ordinateur. Ensuite, vous devez créer une nouvelle variable d'environnement système. Tout d'abord, placez-vous dans le dossier <a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a> de votre ordinateur et créez le dossier Symbols. Ensuite, dans le CD-ROM, placez-vous dans le dossier \\Support\Debug\i386 et copiez les symboles dans le dossier Symbols que vous venez de créer. Une fois que les symboles sont copiés, créez une nouvelle <a class="glossaire" role="button" tabindex="0" title="Chaîne comportant des informations sur l&#x27;environnement, telles qu&#x27;un lecteur, un chemin ou un nom de fichier, associées à un nom symbolique pouvant être utilisé par Windows. Vous définissez des variables d&#x27;environnement à l&#x27;aide de l&#x27;option Système du Panneau de configuration ou à l&#x27;aide de la commande &lt;b&gt;Set&lt;/b&gt; dans l&#x27;invite de commandes.">variable d'environnement</a> système. Lors de la création de cette variable d'environnement système, tapez <b>_NT_SYMBOL_PATH</b> comme nom de variable et <b><nobr>%systemroot%</nobr>\Symbol</b> comme valeur de la variable. Vous pouvez installer plusieurs symboles dans des emplacements différents séparés par des points-virgules et pointer vers chacun de ces emplacements à l'aide de la même variable d'environnement. N'oubliez pas d'inclure des <a class="glossaire" role="button" tabindex="0" title="En programmation, emplacement de stockage nommé qui peut contenir un type de données déterminé, susceptible d&#x27;être modifié pendant l&#x27;exécution du programme. &lt;p&gt;Les variables d&#x27;environnement système sont définies par Windows 2000 Server et sont les mêmes, indépendamment de l&#x27;utilisateur qui a ouvert une session sur l&#x27;ordinateur. Les membres du groupe Administrateurs peuvent néanmoins ajouter de nouvelles variables ou modifier des valeurs.&lt;/p&gt; &lt;p&gt;Les variables d&#x27;environnement utilisateur peuvent être différentes pour chaque utilisateur d&#x27;un ordinateur particulier. Elles comprennent toutes les variables d&#x27;environnement que vous souhaitez définir ou les variables définies par vos applications, telles que le chemin d&#x27;accès de vos fichiers d&#x27;application.&lt;/p&gt;">variables</a> correspondant aux services packs ajoutés. Par exemple&nbsp;: _NT_SYMBOL_PATH=<nobr>%systemroot%</nobr>\symbol;<nobr>%systemroot%</nobr>\hotfixes;<nobr>%systemroot%</nobr>\symbolsNt4Sp3.</p>
+
+<p><noloc><span class="reuse" id="para4">XOX</span></noloc></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="drwatson_options.htm">Travailler avec Dr. Watson</a></li><li><a href="../misc/regedit_o.htm">Registre Windows</a></li><li><a href="../sysdm/sysdm_advancd_environmnt_addchange_variable.htm">Ajouter ou modifier les valeurs des variables d&#x27;environnement</a></li></ul></p>
+
+</body>
+
+</html>
+

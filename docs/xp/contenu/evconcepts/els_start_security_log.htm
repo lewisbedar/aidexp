@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+<title>Activer l'enregistrement de la sécurité</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+ 
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="procLabel"><a name="els_start_security_log"></a>Pour activer l'enregistrement de la sécurité</p>
+<ol>
+<li>Cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b>, tapez <b>mmc /a</b> (remarquez l'espace entre <b>mmc</b> et <b>/a</b>), puis cliquez sur <b>OK</b>.</li>
+<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Ajouter/Supprimer un composant logiciel enfichable</b>, puis sur <b>Ajouter</b>.</li>
+<li>Sous <b>Composant logiciel enfichable</b>, cliquez sur <b>Stratégie de groupe</b>, puis sur <b>Ajouter</b>.</li>
+<li>Dans <b>Sélection d'un objet de stratégie de groupe</b>, sélectionnez <b>Ordinateur local</b>, cliquez sur <b>Terminer</b>, puis sur <b>Fermer</b>, et enfin sur <b>OK</b>.</li>
+<li>Dans <b>Racine de la console</b>, sélectionnez <b>Stratégie Ordinateur local</b>, puis cliquez sur <b>Stratégie d'audit</b>.
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+<div class="expand">
+<ul class="navTree">
+<li class="branch">Stratégie Ordinateur local</li>
+<li class="branch">Configuration ordinateur</li> 
+<li class="branch">Paramètres Windows</li> 
+<li class="branch">Paramètres de sécurité</li>
+<li class="branch">Stratégies locales</li> 
+<li class="branch">Stratégie d'audit</li>
+</ul></div></li> 
+<li>Dans le volet d'informations, cliquez avec le bouton droit sur l'attribut ou l'événement que vous souhaitez auditer.</li>
+<li>Sous <b>Propriétés</b>, sélectionnez les options souhaitées, puis cliquez sur <b>OK</b>.</li>
+<li>Répétez les étapes&nbsp;6 et 7 pour les autres événements que vous souhaitez auditer.</li></ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Vous devez être connecté en tant qu'administrateur ou membre du groupe Administrateurs pour activer l'enregistrement de la sécurité. La stratégie de groupe n'est disponible qu'aux administrateurs.</li>
+<li>Si vous avez enregistré précédemment une console à l'aide de Stratégie de groupe, vous pouvez ouvrir la console enregistrée et passer à l'étape&nbsp;5.</li>
+<li>Si votre ordinateur est connecté à un réseau, il est possible que la stratégie réseau impose des restrictions ou une interdiction à l'enregistrement de la sécurité.</li>
+<li>Le journal de sécurité étant de taille limitée, sélectionnez avec soin les événements à auditer et réfléchissez à la quantité d'espace disque que vous allez réserver au journal de sécurité. Pour plus d'informations sur la modification de la taille du journal, consultez Rubriques connexes. </li>
+<li>Cette procédure s'applique aux ordinateurs exécutant Windows&nbsp;XP Professionnel et Windows&nbsp;XP Édition 64 bits ainsi qu'à ceux qui exécutent Windows&nbsp;2000 en tant que serveurs autonomes ou serveurs membres. Pour plus d'informations sur le mode d'activation de l'enregistrement de la sécurité pour un contrôleur de domaine, consultez Rubriques connexes.</li>
+<li>Si l'audit de sécurité a été activé sur un ordinateur distant, vous pouvez afficher à distance les journaux des événements à l'aide de l'Observateur d'événements. Ouvrez la console MMC en mode auteur et ajoutez l'Observateur d'événements à la console. Lorsqu'un message vous demande quel ordinateur doit être géré par le composant logiciel enfichable, cliquez sur <b>Un autre ordinateur</b> et entrez le nom de l'ordinateur distant.</li>
+<li>Seuls les administrateurs de domaine sont habilités à activer à distance l'audit de sécurité pour des stations de travail, des serveurs membres et des contrôleurs de domaine. Pour cela, consultez la remarque finale dans <a id="specLoc" href="els_start_security_log_dc.htm#els_start_security_log_dc">Activer l'enregistrement de la sécurité pour un contrôleur de domaine</a>.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../howto/snap_gpe.htm">Utilisation de la Stratégie de groupe</a></li><li><a href="../mmc/mmc_install_local.htm">Ajouter un élément à une nouvelle console MMC pour un ordinateur local</a></li><li><a href="event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="els_halt_computer_howto.htm">Arrêter l&#x27;ordinateur lorsque le journal de sécurité est plein</a></li><li><a href="els_specify_filefolder_audit.htm">Spécifier les fichiers et dossiers à auditer</a></li><li><a href="els_start_filefolder_audit.htm">Configurer l&#x27;audit des fichiers et des dossiers</a></li><li><a href="els_start_security_log_dc.htm">Activer l&#x27;enregistrement de la sécurité pour un contrôleur de domaine</a></li><li><a href="sag_evmonevents_15.htm">Surveillance des événements de sécurité de Windows XP</a></li><li><a href="hc_shrink_log_size_warning.htm">Modifier la taille du journal des événements</a></li><li><a href="nt_viewevtlogs_how_nt.htm">Sélectionner un autre ordinateur</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 
+ 
+ 
+ 
+ 

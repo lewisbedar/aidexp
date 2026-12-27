@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring the DTC Log File</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_configuring_the_ms_dtc_log_file"></a>Configuration du fichier journal de DTC</h2>
+
+<p>Vous pouvez configurer l'emplacement et la taille du fichier journal de DTC. </p>
+
+<p class="indent"><b>Attention</b>&nbsp;&nbsp;&nbsp;Si vous modifiez la taille du fichier journal, le fichier journal en cours est détruit et un nouveau fichier journal est créé. Avant de modifier le fichier journal de DTC, assurez-vous que le fichier journal existant peut être supprimé sans risque en vérifiant qu'aucune transaction ne présente l'état Incertaine, Impossible de notifier l'annulation ou Impossible de notifier la validation. Pour plus d'informations, consultez <a href="addtctsk_4ak3.htm">Résolution manuelle des transactions</a>.</p>
+
+<p><b>Pour modifier la taille ou l'emplacement du fichier journal</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'ordinateur contenant le fichier journal de DTC, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'ordinateur, cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Sous <b>État de contrôle du service pour MSDTC</b>, cliquez sur le bouton <b>Arrêter</b> afin d'arrêter DTC. 
+<p class="atl"><b>Remarque</b>&nbsp;&nbsp;&nbsp;Si vous n'arrêtez pas DTC, votre tentative de réinitialiser le fichier journal génère un message de la console DTC indiquant que le service DTC doit être arrêté puis redémarré pour exécuter l'action demandée.</p></li>
+
+	<li>Pour modifier l'emplacement du fichier journal, sous <b>Informations du journal</b>, dans la zone de texte <b>Emplacement</b>, entrez les nouveaux lecteur et chemin d'accès du fichier journal. Si vous ne connaissez pas le chemin d'accès complet, cliquez sur le bouton <b>Parcourir</b> pour sélectionner un emplacement de fichier journal.<br><br></li>
+
+	<li>Pour modifier la taille du fichier journal, sous <b>Informations du journal</b>, dans la zone de texte <b>Capacité</b>, entrez la nouvelle taille du fichier journal, en mégaoctets. <br><br></li>
+
+	<li>Cliquez sur le bouton <b>Réinitialiser le journal</b> pour modifier l'emplacement et la taille du journal de DTC. <br><br></li>
+
+	<li>Sous <b>État de contrôle du service pour MSDTC</b>, cliquez sur le bouton <b>Démarrer</b> pour démarrer DTC.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

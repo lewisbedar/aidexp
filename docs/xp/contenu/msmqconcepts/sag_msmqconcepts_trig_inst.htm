@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Installation et exécution de Déclencheurs Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="installingrunnningtriggers"></a>Installation et exécution de Déclencheurs Message Queuing</h1>
+
+<p>Déclencheurs Message Queuing fait partie intégrante de Message Queuing et peut être installé en sélectionnant le sous-composant Déclencheurs au cours de l'installation de Message Queuing. Les déclencheurs et les règles sont définies et gérées par le composant logiciel enfichable Gestion de l'ordinateur. Les données de diagnostic générées par le service Déclencheurs Message Queuing sont enregistrées dans le Journal d'application et peuvent être affichées dans l'Observateur d'événements.</p>
+
+<h2><a name="installtriggers"></a>Installation</h2>
+
+<p>Le support de Déclencheurs Message Queuing peut être installé par le programme d'installation de Message Queuing au cours de l'installation d'un client indépendant sur les ordinateurs exécutant <noloc>Windows&nbsp;XP Professionnel</noloc>. Déclencheurs Message Queuing ne peut pas être installé sur un client dépendant.</p>
+
+<p>Pour installer Déclencheurs Message Queuing, sélectionnez le sous-composant Déclencheurs de Message Queuing au cours de l'installation d'un serveur Message Queuing ou d'un client indépendant. Si la case à cocher de ce sous-composant est activée, le service Déclencheurs est installé automatiquement et démarré. Si cette case à cocher est désactivée, le service Déclencheurs peut être installé ultérieurement en exécutant <b>Ajouter ou supprimer des programmes</b> et en activant la case à cocher <b>Déclencheurs</b> dans l'Assistant Composants de <noloc>Windows</noloc>.</p>
+
+<p>Un fichier de réponse d'installation sans assistance peut contenir une entrée <b>msmq_TriggersService = ON</b>, qui équivaut à activer la case à cocher <b>Déclencheurs</b> dans la page <b>Message Queuing</b> de l'Assistant Composants de <noloc>Windows</noloc>.</p>
+
+<p>Le programme d'installation nécessite la présence des cinq fichiers suivants pour le service Déclencheurs dans le dossier \Windows\System32&nbsp;: mqtrig.dll, mqtrig.tlb, mqtgsvc.exe, mqgentr.dll et mqtgclus.dll.</p>
+
+<p>Par défaut, le service Déclencheurs Message Queuing s'exécute sous le compte LocalSystem. Il peut également s'exécuter sous un compte administratif de domaine. Le service lit et écrit les paramètres de registre et, par défaut, tous les utilisateurs de domaine possèdent les droits applicables. Le compte de l'utilisateur doit être en mesure d'accéder aux files d'attente auxquelles des déclencheurs sont associés. Précisément, le compte doit être doté des autorisations Ouvrir une session en tant que service et Lire le message pour toutes les files appropriées. Si le type de traitement des messages Lecture ou Récupération transactionnelle a été défini pour un déclencheur, l'utilisateur doit posséder l'autorisation Recevoir un message pour cette file. Si vous modifiez les paramètres de sécurité d'une file d'attente afin qu'elle soit analysée par un déclencheur, vous devez arrêter et démarrer Déclencheurs pour mettre à jour la configuration du service et permettre au déclencheur de fonctionner. Pour plus d'informations sur la définition d'autorisations pour les objets Message Queuing, consultez <a id="specLoc" href="msmq_sec_set_access_control.htm">Pour définir les autorisations pour les objets Ordinateur et File d'attente</a>.</p>
+
+<p>Déclencheurs Message Queuing s'installe avec un ensemble de valeurs de configuration par défaut qui sont stockées dans le registre. Ces valeurs peuvent être modifiées ultérieurement à l'aide du composant logiciel enfichable Gestion de l'ordinateur. Pour plus d'informations sur les procédures de modification des paramètres de configuration par défaut, consultez <a href="msmq_trig_inst_config.htm">Modification des valeurs de configuration par défaut des déclencheurs</a>.</p> 
+
+<h2><a name="creatingtriggers"></a>Création des déclencheurs</h2>
+
+<p>Les déclencheurs sont créés sur l'ordinateur local dans Déclencheurs sous le dossier Déclencheurs Message Queuing de l'arborescence de la console du composant logiciel enfichable Gestion de l'ordinateur ou dans Déclencheurs sous n'importe quelle file d'attente qui analyse un déclencheur en cliquant avec le bouton droit sur <b>Déclencheurs</b>, en pointant sur <b>New</b> et en cliquant sur <b>Trigger</b>. Dans ce dernier cas, la file automatiquement sélectionnée devient la <i>file analysée</i>. Dans la première page de la boîte de dialogue <b>New Trigger</b>, vous devez taper un nom pour le nouveau déclencheur dans <b>Trigger name</b>. La <i>file analysée</i> peut être une file définie par l'utilisateur, et enregistrée dans Active Directory, dont vous devez spécifier le chemin d'accès dans <b>Queue path name</b>, ou une des files créées automatiquement sur l'ordinateur local, qui est sélectionnée en cliquant sur le bouton approprié. Quel que soit l'endroit où sont créés les déclencheurs, chaque déclencheur créé sur l'ordinateur local est affiché dans le composant logiciel enfichable Gestion de l'ordinateur sous <b>Déclencheurs</b> et sous la file d'attente analysée applicable. Sélectionnez ensuite le <i>type de traitement des messages</i> et indiquez si le déclencheur est <i>activé</i> ou non et <i>sérialisé</i> ou non. Pour plus d'informations sur les types de traitement des messages, les déclencheurs activés et les déclencheurs sérialisés, consultez <a id="specLoc" href="sag_msmqconcepts_trig.htm">Déclencheurs Message Queuing</a>.</p> 
+
+<p>Pour associer une règle existante à un nouveau déclencheur, cliquez sur <b>Existing rules</b> dans la deuxième page de la boîte de dialogue <b>New Trigger</b>. Sélectionnez ensuite une ou plusieurs règles existantes à associer au déclencheur dans la liste <b>Rule list</b> de la boîte de dialogue <b>Existing Rules</b>, puis associez-les au déclencheur en cliquant sur <b>Attach</b>. L'ordre dans lequel les règles sont testées (leur priorité) peut être modifié à l'aide des boutons <b>Haut</b> et <b>Bas</b>. Pour plus d'informations sur la création des déclencheurs, consultez <a id="specLoc" href="msmq_trig_add.htm">Création de déclencheurs</a>.</p>
+
+<p>Avant de créer un déclencheur, vérifiez que le compte sous lequel le service Déclencheurs Message Queuing est exécuté dispose de l'autorisation Lire le message pour toutes les files existantes qui seront associées à des déclencheurs. Pour plus d'informations, consultez <a href="msmq_sec_set_access_control.htm">Pour définir les autorisations pour les objets Ordinateur et File d'attente</a>.</p>
+
+<h2><a name="managingrulestriggers"></a>Gestion des règles pour les déclencheurs</h2>
+
+<p>Toutes les règles créées sur l'ordinateur local sont affichées dans le composant logiciel enfichable Gestion de l'ordinateur. Vous pouvez associer plusieurs règles à un déclencheur. Si tel est le cas, les règles sont exécutées dans l'ordre dans lequel elles sont affichées sous <b>Attached rules</b> dans la deuxième page de la boîte de dialogue <b>New Trigger</b> ou dans la page <b>Attached Rules</b> de la boîte de dialogue <b><i>VotreDéclencheur</i> Properties</b>. Vous pouvez changer la priorité (ordre d'exécution) des règles en vigueur dans cette liste en sélectionnant une règle et en cliquant sur le bouton approprié. Les règles affichées dans la boîte de dialogue <b>Existing Rules</b> sont désactivées par défaut. Pour activer l'utilisation d'une règle avec un déclencheur, vous devez associer la règle au déclencheur approprié. Pour plus d'informations, consultez <a href="msmq_trig_rule_prop.htm">Affichage ou modification des propriétés des déclencheurs et les règles des déclencheurs</a>.</p>
+
+<p>Une règle est composée d'une ou plusieurs conditions et d'une action qui est exécutée si ces conditions se vérifient. Chaque condition est appliquée aux messages arrivant dans la file d'attente analysée, et produit un résultat qui est soit vrai soit faux. Si plusieurs conditions sont appliquées, elles doivent toutes être vraies pour que l'action soit exécutée. Si aucune condition n'est spécifiée, une valeur vraie est toujours renvoyée. Cela est pratique si vous souhaitez qu'un déclencheur soit systématiquement actionné à chaque fois qu'un message arrive dans la file analysée. Les conditions appliquées à une règle particulière sont répertoriées dans la liste <b>Condition list</b> de la page <b>Conditions</b> de la boîte de dialogue <b>Properties</b> de cette règle. Les nouvelles règles sont composées en sélectionnant une chaîne initiale prise en charge dans la zone de liste <b>New condition</b> et en tapant une chaîne de conclusion dans la zone de texte qui se trouve dessous. Ces conditions sont résumées dans la tableau ci-dessous&nbsp;:</p>
+
+<table>
+<tr>
+<th>Condition</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>L'étiquette du message contient/ne contient pas</td>
+<td>Vérifie si l'étiquette du message qui vient d'arriver contient (ou ne contient pas) le chaîne que vous spécifiez. Cette chaîne respecte la casse.</td>
+</tr>
+<tr>
+<td>Le corps du message contient/ne contient pas</td>
+<td>Ceci ne s'applique qu'aux messages à type de corps de chaîne (VT_BSTR). Autrement, la condition sera toujours fausse.</td>
+</tr>
+<tr>
+<td>La priorité du message est égale/différente/supérieure/inférieure à</td>
+<td>Vérifie si la priorité du message qui vient d'arriver satisfait l'expression mathématique que vous spécifiez.</td>
+</tr>
+<tr>
+<td>Le numéro du message spécifique à l'application (AppSpecific) est égal/différent/supérieur/inférieur à</td>
+<td>Vérifie si le numéro de message spécifique à l'application satisfait l'expression mathématique que vous spécifiez. </td>
+</tr>
+<tr>
+<td>L'identificateur d'ordinateur source du message (SourceMachineGuid) est égal/différent</td>
+<td>Vérifie si le GUID de l'ordinateur source est égal (ou non) à la valeur que vous spécifiez.</td>
+</tr>
+</table>
+
+<p>Les actions effectuées lorsqu'une ou plusieurs conditions sont vraies sont exprimées sous forme d'un fichier exécutable autonome et de paramètres (arguments) ou sous forme d'un composant COM, d'une méthode et de paramètres. Vous pouvez spécifier un ou plusieurs arguments à passer par action.</p>
+
+<p>Les paramètres pris en charge sont les suivants&nbsp;:</p>
+
+<ul>
+<li>Identificateur de message (variante)</li>
+<li>Étiquette de message (chaîne)</li>
+<li>Corps de message (variante)</li>
+<li>Corps de message (chaîne)</li>
+<li>Priorité de message (nombre)</li>
+<li>Heure d'envoi de message (variante de date)</li>
+<li>Heure d'arrivée de message (variante de date)</li>
+<li>Identificateur de corrélation de message (variante)</li>
+<li>Identificateur de consultation de message (variante)</li>
+<li>Nom de chemin d'accès de file (chaîne)</li>
+<li>Nom de format de file (chaîne)</li>
+<li>Nom de format de file de réponse (chaîne)</li>
+<li>Nom de format de file d'administration (chaîne)</li>
+<li>Numéro de message spécifique à une application (AppSpecific en tant que long)</li>
+<li>Nom de déclencheur (chaîne)</li>
+<li>Identificateur de déclencheur (chaîne)</li>
+<li>Identificateur d'ordinateur source de message (GuidMachineSource en tant que chaîne)</li>
+<li>Littéral de chaîne</li>
+<li>Littéral numérique</li>
+</ul>
+
+<p>Ces paramètres sont présentés dans la zone de liste sous <b>Parameter</b> dans la boîte de dialogue <b>Invocation Parameters</b>, à laquelle vous accédez en cliquant sur <b>Parameters</b> dans la troisième page de la boîte de dialogue <b>New Rule</b>, ainsi que dans la page <b>Action</b> de la boîte de dialogue <b>Properties</b> de cette règle particulière. Si votre règle invoque un composant COM, assurez-vous qu'il puisse être invoqué à partir du contexte de sécurité utilisé par le service Déclencheurs, qu'il soit correctement enregistré et qu'il dispose de dépendances appropriées.</p>
+
+<p>Les déclencheurs et les règles sont créés et modifiés par mqtrig.dll, mais le service est implémenté par mqtgsvc.exe. Par conséquent, les informations sur l'état de tout déclencheur ou de toute règle nouvelle ou modifiée doivent être passées au service. Cela s'obtient en envoyant un message de notification à la file d'attente privée interne msmqtriggersnotifications. Le service lit chaque message envoyé à cette file, met à jour ses données internes en conséquence, puis supprime le message.</p>
+
+<p>Pour plus d'informations sur la création de règles, consultez <a id="specLoc" href="msmq_trig_add_rule.htm">Créer et associer des règles aux déclencheurs</a>.</p>
+
+<h2><a name="changingdefaultconfiguration"></a>Modification des valeurs de configuration par défaut</h2>
+
+<p>Le service Déclencheurs Message Queuing possède un jeu de valeurs de configuration par défaut. Vous pouvez modifier ces valeurs une fois que le service est installé à l'aide du composant logiciel enfichable Gestion de l'ordinateur.</p>
+
+<p>Les informations de configuration et les définitions des déclencheurs et des règles sont stockées dans le registre local.</p> 
+
+<p>Vous pouvez modifier les paramètres de configuration suivants&nbsp;:</p>
+<ul>
+<li>Nombre initial de threads - 5, par défaut.</li> 
+<li>Nombre maximum de threads - 20, par défaut.</li> 
+<li>Taille du corps du message par défaut - 2&nbsp;048, par défaut. Ce paramètre spécifie la taille de la mémoire tampon que Déclencheurs Message Queuing alloue à un message entrant. La valeur de ce paramètre doit être suffisante pour une mémoire tampon chargée d'accueillir 90% des messages devant arriver à la file analysée. Une valeur excessivement basse forcerait le service à réallouer de la mémoire tampon pour chaque message entrant qui posséderait une taille de corps de message supérieure. Une valeur excessivement élevée constituerait une dépense inutile de ressources.</li>
+</ul>
+
+<p>Lorsque vous modifiez un paramètre de configuration, vous devez arrêter et redémarrer le service pour que le nouveau paramètre soit pris en compte. Pour plus d'informations sur la modification des paramètres de configuration, consultez <a id="specLoc" href="msmq_trig_inst_config.htm">Modification des valeurs de configuration par défaut des déclencheurs</a>.</p>
+
+
+</body>
+</html>

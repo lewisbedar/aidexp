@@ -1,0 +1,182 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+<title>Définition d'une stratégie de groupe dans MMC</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">  
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+
+
+<h1>Définition d'une stratégie de groupe dans MMC</h1>
+
+
+
+<p>Cette fonctionnalité ne s'applique que dans un réseau sur lequel la stratégie de groupe a été configurée&nbsp;; un administrateur système doit activer la stratégie de groupe.  Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Stratégie de groupe</a>.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Stratégie</th>
+
+<th>Action</th>
+
+<th>Résultat</th>
+
+</tr>
+
+<tr>
+
+<td>Activez <b>Empêcher l'utilisateur de passer en mode auteur</b>.</td>
+
+<td>Ouvrez MMC ou une console en mode auteur&nbsp;: <ul><li>Tapez <b>mmc</b> à l'invite de commandes. </li>
+
+<li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> <b>/a</b> à l'invite de commandes.</li>
+
+<li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Auteur</b>.</li>
+
+<li>Ouvrez un fichier de console configuré pour s'ouvrir en mode auteur.</li>
+
+</ul></td>
+
+<td>Un message d'erreur s'affiche, indiquant que l'accès à la console est refusé en mode auteur.   <p>Cet accès est accordé aux utilisateurs bénéficiant des privilèges d'administrateur. <a id="specLoc" href="policy_author_mode.htm">Restreindre l'accès à MMC en mode auteur</a>.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Désactivez ou ne configurez pas <b>Empêcher l'utilisateur de passer en mode auteur</b>.</td>
+
+<td>Ouvrez MMC ou une console en mode auteur&nbsp;:<ul><li>Tapez <b>mmc</b> à l'invite de commandes.</li>.<li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> <b>/a</b> à l'invite de commandes.</li>.<li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Auteur</b>.</li>.<li>Ouvrez un fichier de console configuré pour s'ouvrir en mode auteur.</li>.</ul></td>
+
+<td>L'utilisation du mode auteur est illimitée.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Activez <b>Restreindre les utilisateurs à la liste des composants logiciels enfichables explicitement autorisés</b>.</td>
+
+<td>Ouvrez une console contenant un composant logiciel enfichable qui ne figure pas dans la liste des composants autorisés, ou qui est étendu par un composant logiciel enfichable qui ne figure pas dans la liste composants autorisés. <ul><li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> à l'invite de commandes.</li>. <li>Double-cliquez sur un fichier .msc.</li>. <li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Ouvrir</b>.</li>.</ul></td>
+
+<td>Un message d'erreur s'affiche.
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+    Si vous activez cette stratégie, seuls les composants logiciels enfichables explicitement autorisés apparaissent dans la liste des composants logiciels enfichables disponibles de la boîte de dialogue <b>Ajout d'un composant logiciel enfichable autonome</b> de MMC, l'accès de tous les autres composants logiciels enfichables étant restreint.
+
+    </li>
+
+</ul></td>
+
+</tr>
+
+<tr>
+
+<td>Désactivez ou ne configurez pas <b>Restreindre les utilisateurs à la liste des composants logiciels enfichables explicitement autorisés</b>.</td>
+
+<td>Ouvrez une console contenant un composant logiciel enfichable qui ne figure pas dans la liste des composants autorisés, ou qui n'est pas étendu par un composant logiciel enfichable figurant dans la liste composants autorisés. <ul><li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> à l'invite de commandes.</li>. <li>Double-cliquez sur un fichier .msc.</li>. <li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Ouvrir</b>.</li>.</ul></td>
+
+<td>L'utilisation d'une console qui contient le composant logiciel enfichable est illimitée.</td>
+
+</tr>
+
+<tr>
+
+<td>Autorisez explicitement l'accès à un composant logiciel enfichable.</td>
+
+<td>Ouvrez une console contenant le composant logiciel enfichable, ou un composant logiciel enfichable étendu par le composant logiciel enfichable autorisé&nbsp;: <ul><li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> à l'invite de commandes.</li>. <li>Double-cliquez sur le fichier .msc.</li>. <li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Ouvrir</b>.</li>.</ul></td>
+
+<td>L'utilisation d'une console qui contient le composant logiciel enfichable est illimitée.
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Restreignez explicitement l'accès à un composant logiciel enfichable.</td>
+
+<td>Ouvrez une console contenant le composant logiciel enfichable, ou un composant logiciel enfichable étendu par le composant logiciel enfichable restreint&nbsp;: <ul><li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> à l'invite de commandes.</li>. <li>Double-cliquez sur le fichier .msc.</li>. <li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Ouvrir</b>.</li>.</ul></td>
+
+<td>Un message d'erreur s'affiche.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Ne configurez pas de stratégie autorisant ou restreignant l'accès à un composant logiciel enfichable.</td>
+
+<td>Ouvrez une console contenant le composant logiciel enfichable, ou un composant logiciel enfichable étendu par ce même composant&nbsp;: <ul><li>Tapez <b>mmc</b> <i>chemin</i><b>\</b><i>nom_fichier.msc</i> à l'invite de commandes.</li>. <li>Double-cliquez sur le fichier .msc.</li>. <li>Cliquez avec le bouton droit sur le fichier .msc, puis cliquez sur <b>Ouvrir</b>.</li>.</ul></td>
+
+<td>L'utilisation de la console qui contient le composant logiciel enfichable est illimitée, sauf si l'accès de l'utilisateur, du groupe ou de l'unité d'organisation est limité à une liste de composants logiciels enfichables explicitement autorisés.</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

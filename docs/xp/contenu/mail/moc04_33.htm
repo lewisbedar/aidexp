@@ -1,0 +1,48 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Configuration des nouvelles tentatives d'envoi et des intervalles</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_retry"></a>Configuration des nouvelles tentatives d'envoi et des intervalles</h3>
+<p>
+Lorsqu'un message n'a pu &ecirc;tre remis du premier coup, le service SMTP Microsoft le renvoie depuis la file d'attente apr&egrave;s un certain laps de temps. Vous pouvez d&eacute;finir l'intervalle entre les nouvelles tentatives d'envoi ainsi que le nombre maximal de tentatives de remise d'un message &agrave; effectuer. Lorsque cette limite est atteinte, le message est renvoy&eacute; &agrave; l'exp&eacute;diteur avec un rapport de non-remise, et des copies de ce dernier et du message lui-m&ecirc;me sont plac&eacute;es dans l'emplacement sp&eacute;cifi&eacute;. Le rapport de non-remise est mis en file d'attente et est soumis au m&ecirc;me processus de remise que les messages. Lorsque le nombre maximal de nouvelles tentatives est atteint, le rapport de non-remise est envoy&eacute; dans le r&eacute;pertoire du courrier incorrect en m&ecirc;me temps que le message.</p>
+
+<h3>Pour param&eacute;trer le nombre de nouvelles tentatives d'envoi et l'intervalle entre celles-ci</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP (Simple Mail Transfer Protocol), puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>Cliquez sur l'onglet <b>Remise</b>.
+</li>
+<li>
+Dans <b>Intervalle apr&egrave;s premi&egrave;re tentative (minutes)</b>, tapez une valeur qui indique le nombre de minutes &agrave; attendre pour effectuer un nouvel essai de remise du message avant l'&eacute;mission de la premi&egrave;re notification. L'intervalle par d&eacute;faut est de 15&nbsp;minutes.</li>
+<li>
+Dans <b>Intervalle apr&egrave;s deuxi&egrave;me tentative (minutes)</b>, tapez une valeur qui indique le nombre de minutes &agrave; attendre pour effectuer un nouvel essai de remise du message avant l'&eacute;mission de la deuxi&egrave;me notification. L'intervalle par d&eacute;faut est de 30&nbsp;minutes, c'est-&agrave;-dire 30&nbsp;minutes apr&egrave;s l'intervalle de premi&egrave;re tentative.</li>
+<li>
+Dans <b>Intervalle apr&egrave;s troisi&egrave;me tentative (minutes)</b>, tapez une valeur qui indique le nombre de minutes &agrave; attendre pour effectuer un nouvel essai de remise du message avant l'&eacute;mission de la troisi&egrave;me notification. L'intervalle par d&eacute;faut est de 60&nbsp;minutes, c'est-&agrave;-dire 60&nbsp;minutes apr&egrave;s l'intervalle de seconde tentative.</li>
+<li>
+Dans <b>Intervalle tentative suivante (minutes)</b>, tapez une valeur qui indique le nombre de minutes &agrave; attendre pour effectuer un nouvel essai de remise du message avant l'&eacute;mission d'une notification. L'intervalle par d&eacute;faut est de 240&nbsp;minutes.</li>
+</ol>
+<p>
+<h3>Notification de d&eacute;lai</h3>
+
+Pour permettre la prise en compte de retards dus au r&eacute;seau, vous pouvez d&eacute;finir une p&eacute;riode de d&eacute;lai avant l'envoi de la notification de remise. Le d&eacute;lai minimal est d'une minute, le d&eacute;lai par d&eacute;faut, de douze heures et le d&eacute;lai maximal, de 9&nbsp;999&nbsp;jours. Pour s&eacute;lectionner les minutes, les heures ou les jours, utilisez le menu d&eacute;roulant situ&eacute; &agrave; c&ocirc;t&eacute; de la zone de saisie des valeurs.
+
+<h3>D&eacute;lai d'expiration</h3>
+
+Tapez un d&eacute;lai d'expiration pour les messages qui n'ont pas &eacute;t&eacute; remis &agrave; l'issue de toutes les nouvelles tentatives et tous les d&eacute;lais. Le d&eacute;lai minimal est d'une minute, le d&eacute;lai par d&eacute;faut, de deux jours et le d&eacute;lai maximal, de 9&nbsp;999&nbsp;jours. Pour s&eacute;lectionner les minutes, les heures ou les jours, utilisez le menu d&eacute;roulant situ&eacute; &agrave; c&ocirc;t&eacute; de la zone de saisie des valeurs.
+
+</body>
+</html>
+ 

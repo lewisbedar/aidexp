@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Security Levels for Access Checks</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_security_boundaries"></a>Niveaux de sécurité pour les vérifications d'accès</h2>
+
+<p>La sécurité est uniquement vérifiée aux limites de l'application. En d'autres termes, pour deux composants se trouvant dans la même application, lorsque l'un d'entre eux fait appel à l'autre, aucune vérification de sécurité n'est effectuée. Cependant, si deux applications partagent le même processus et qu'un composant de l'une d'entre elles appelle un composant de l'autre, une vérification de la sécurité est effectuée, car une limite d'application est franchie. De la même manière, si deux applications résident dans différents processus serveur et qu'un composant de la première application fait appel à un composant de la seconde, une vérification de la sécurité est effectuée. Par conséquent, si vous possédez deux composants et que vous voulez effectuer des vérifications de sécurité lorsque l'un d'entre eux appelle l'autre, vous devez placer les composants dans des applications COM+ distinctes.</p>
+
+<p>Puisque les applications bibliothèque COM+ sont hébergées par d'autres processus, il existe une limite de sécurité entre l'application bibliothèque et le processus hôte. En outre, l'application bibliothèque ne contrôle pas la sécurité au niveau du processus, ce qui affecte la manière dont vous devez configurer la sécurité pour celle-ci. Pour plus d'informations, consultez <a href="adsecureconcepts_0flf.htm">Sécurité de l'application bibliothèque</a>.</p>
+
+<p><b>Vérifications d'accès au niveau du composant</b></p>
+
+<p>Pour une application serveur COM+, vous avez le choix entre appliquer les vérifications d'accès au niveau du composant ou au niveau du processus. Lorsque vous sélectionnez la vérification d'accès au niveau du composant, vous activez des attributions de rôles à grain fin. Vous pouvez attribuer des rôles à des composants, des interfaces et des méthodes et obtenir une stratégie d'autorisation articulée. Il s'agit de la configuration standard pour les applications qui utilisent la sécurité basée sur les rôles. Pour les applications bibliothèque COM+, vous devez sélectionner la sécurité au niveau du composant si vous voulez utiliser des rôles.</p>
+
+<p>Vous devez sélectionner la vérification d'accès au niveau du composant si vous utilisez une sécurité basée sur les rôles par programme. Les informations de contexte des appels de la sécurité sont uniquement disponibles lorsque la sécurité au niveau du composant est activée. En outre, lorsque vous sélectionnez la vérification d'accès au niveau du composant, la propriété de la sécurité est incluse dans le contexte de l'objet. Cela signifie que la configuration de la sécurité peut jouer un rôle dans la manière dont l'objet est activé.</p>
+
+<p><b>Vérifications d'accès au niveau du processus</b></p>
+
+<p>Les vérifications au niveau du processus s'appliquent uniquement aux limites de l'application. En d'autres termes, les rôles que vous avez définis pour l'ensemble de l'application COM+ déterminent les personnes qui disposent d'un accès aux ressources au sein de l'application. Aucune attribution de rôles à grain fin ne s'applique. Les rôles sont essentiellement utilisés pour créer un descripteur de sécurité par rapport auquel tout appel aux composants de l'application est validé. Dans ce cas, vous n'avez pas besoin de créer une stratégie d'autorisation détaillée avec plusieurs rôles. L'application utilise un seul descripteur de sécurité.</p>
+
+<p>Pour les applications bibliothèque COM+, vous n'avez pas à sélectionner de vérifications d'accès au niveau du processus. L'application bibliothèque s'exécute en étant hébergée dans le processus du client et ne contrôle donc pas la sécurité au niveau du processus. Pour plus d'informations, consultez <a href="adsecureconcepts_0flf.htm">Sécurité de l'application bibliothèque</a>.</p>
+
+<p>Lorsque les vérifications d'accès au niveau du processus sont activées, les informations de contexte des appels de la sécurité ne sont pas disponibles. Cela signifie que vous ne pouvez pas définir de sécurité par programme lorsque vous utilisez uniquement la sécurité au niveau du processus. En outre, la propriété de sécurité n'est pas incluse dans le contexte de l'objet. Cela signifie que lorsque vous utilisez uniquement les vérifications d'accès au niveau du processus, la configuration de la sécurité ne joue jamais de rôle dans la manière dont l'objet est activé.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la définition du niveau de la sécurité pour les vérifications d'accès, consultez <a href="adsecuretasks_4kab.htm">Définition d'un niveau de sécurité pour les vérifications d'accès</a>.</p>
+<br>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;sactiver la configuration d'adresse automatique</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">
+
+<a name="sag_tcpip_pro_disableautoconfiguration">Pour d&eacute;sactiver la configuration d'adresse automatique</a></p>
+
+
+
+<ol>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Éditeur du Registre</a>.</li>
+
+
+
+<p class="caution">Attention</p>
+
+
+
+<ul>
+
+<li>
+
+Une modification incorrecte du Registre peut endommager gravement votre syst&egrave;me. Avant d'apporter des modifications au Registre, sauvegardez toutes les donn&eacute;es de valeur pr&eacute;sentes sur l'ordinateur. Vous pouvez &eacute;galement utiliser l'option de d&eacute;marrage <b>Derni&egrave;re bonne configuration connue</b> si des probl&egrave;mes surviennent apr&egrave;s la prise en compte des modifications manuelles.
+
+</li>
+
+</ul>
+
+<li>Dans l'&Eacute;diteur du Registre, recherchez la cl&eacute; de Registre suivante&nbsp;:
+
+<p><b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\<br> Services\Tcpip\Parameters</b></p></li>
+
+<li>Cr&eacute;ez l'entr&eacute;e suivante&nbsp;:
+
+<p><b>IPAutoconfigurationEnabled: REG_DWORD</b></p></li>
+
+<li>Attribuez la valeur&nbsp;<b>0</b> afin de d&eacute;sactiver la prise en charge de l'adressage IP priv&eacute; automatique (APIPA, <i>Automatic Private IP Addressing</i>).</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><span class="reuse" id="regedit">XOX</span></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Si l'entr&eacute;e <b>IPAutoconfigurationEnabled</b> n'existe pas, la valeur attribu&eacute;e par d&eacute;faut est de&nbsp;<b>1</b>, ce qui indique une utilisation de l'adressage APIPA.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_autoconfig.htm">Configurer TCP/IP pour l&#x27;adressage automatique</a></li><li><a href="sag_tcpip_pro_dynamicconfig.htm">Configurer TCP/IP pour l&#x27;adressage dynamique</a></li><li><a href="sag_tcpip_pro_manualconfig.htm">Configurer TCP/IP pour l&#x27;adressage statique</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

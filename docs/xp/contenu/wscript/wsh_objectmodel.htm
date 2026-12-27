@@ -1,0 +1,394 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+   <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+      
+
+      
+
+      
+
+      <title>Modèle d'objet de l'environnement d'exécution de scripts Windows</title>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+
+
+
+
+
+
+      <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+      <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+      
+
+
+
+   </head>
+
+
+
+   <body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+      <h1><a name="wsh_objectmodel">Modèle d'objet de l'environnement d'exécution de scripts Windows</a></h1>
+
+
+
+      <p>Le modèle d'objet de l'environnement d'exécution de scripts Windows vous permet d'effectuer de nombreuses tâches administratives de façon logique et systématique. L'ensemble d'interfaces COM qu'il propose présente deux catégories principales.</p>
+
+
+
+      <p><a class="deplier" href="#">Exécution de scripts et résolution des problèmes</a></p>
+
+      <div class="expand">
+
+      <p>Propriétés et méthodes directement liées à l'exécution de scripts. Cet ensemble d'interfaces permet aux scripts d'effectuer les manipulations de base de l'environnement d'exécution de scripts Windows, d'afficher des messages et d'exécuter des fonctions COM de base telles que<b>CreateObject</b> et <b>GetObject</b>.</p>
+
+      </div>
+
+
+
+      <p><a class="deplier" href="#">Fonctions d'assistance</a></p>
+
+      <div class="expand">
+
+      <p>Propriétés et méthodes pour l'exécution d'opérations comme le mappage de lecteurs de réseau, la connexion à des imprimantes, la lecture et la modification de <a class="glossaire" role="button" tabindex="0" title="Chaîne comportant des informations sur l&#x27;environnement, telles qu&#x27;un lecteur, un chemin ou un nom de fichier, associées à un nom symbolique pouvant être utilisé par Windows. Vous définissez des variables d&#x27;environnement à l&#x27;aide de l&#x27;option Système du Panneau de configuration ou à l&#x27;aide de la commande &lt;b&gt;Set&lt;/b&gt; dans l&#x27;invite de commandes.">variables d'environnement</a>, et la manipulation de clés de <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">registre</a>. Un administrateur peut également utiliser les fonctions d'assistance de l'environnement d'exécution de scripts Windows pour créer des <a class="glossaire" role="button" tabindex="0" title="Fichiers qui peuvent être assignés à des comptes d&#x27;utilisateurs. Il s&#x27;agit généralement d&#x27;un fichier de commandes qui s&#x27;exécute automatiquement à chaque fois que l&#x27;utilisateur ouvre une session. Le script peut être utilisé pour configurer l&#x27;environnement de travail de l&#x27;utilisateur à chaque ouverture de session. Il permet à un administrateur d&#x27;influencer un environnement utilisateur sans avoir à en gérer tous les aspects. Un script d&#x27;ouverture de session peut être assigné à un ou plusieurs comptes d&#x27;utilisateurs.">scripts d'ouverture de session</a>.</p>
+
+      </div>
+
+
+
+      <table>
+
+        <tr>
+
+          <td><b>Objet</b></td><td><b>Opérations possibles avec cet objet</b></td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WScript</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Définir et lire les arguments de ligne de commande</li>
+
+              <li>Déterminer le nom du fichier script</li>
+
+              <li>Déterminer le nom du fichier de l'environnement d'exécution (Wscript.exe ou Cscript.exe)</li>
+
+              <li>Déterminer les informations sur la version de l'environnement d'exécution</li>
+
+              <li>Créer des objets COM, s'y connecter et s'en déconnecter</li>
+
+              <li>Réceptionner les événements</li>
+
+              <li>Programmer l'arrêt de l'exécution d'un script</li>
+
+              <li>Envoyer des informations au dispositif de sortie par défaut (une boîte de dialogue ou la console)</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshArguments</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder à la totalité du jeu d'arguments de ligne de commande</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshNamed</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder au jeu d'arguments de ligne de commande nommés</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshUnnamed</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder au jeu d'arguments de ligne de commande non nommés</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshNetwork</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Se connecter aux partages et imprimantes réseau et s'en déconnecter</li>
+
+              <li>Établir une liaison avec les partages réseau et s'en déconnecter</li>
+
+              <li>Accéder aux informations sur l'utilisateur actuellement connecté</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshController</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Créer un processus de script distant à l'aide de la méthode Contrôleur <b>CreateScript()</b></li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshRemote</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Administrer à distance les systèmes informatiques d'un réseau</li>
+
+              <li>Programmer la manipulation d'autres programmes et scripts</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshRemoteError</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder aux informations d'erreur générées par l'interruption d'un script distant (objet WshRemote) à la suite d'une erreur de script</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshShell</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Exécuter un programme localement</li>
+
+              <li>Manipuler le contenu du registre</li>
+
+              <li>Créer un raccourci</li>
+
+              <li>Accéder au dossier système</li>
+
+              <li>Manipuler les variables d'environnement, telles que WINDIR, PATH ou PROMPT</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshShortcut</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Programmer la création d'un raccourci</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshSpecialfolders</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder à tout dossier spécial Windows</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshURLShortcut</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Programmer la création d'un raccourci vers une ressource Internet</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshEnvironment</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Accéder à toute variable d'environnement, telle que WINDIR, PATH ou PROMPT</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+
+
+        <tr>
+
+          <td><b>WshScriptExec</b></td>
+
+          <td>
+
+            <ul>
+
+              <li>Déterminer les informations d'état et d'erreur sur un script exécuté avec <b>Exec()</b></li>
+
+              <li>Accéder aux canaux stdIn, stdOut et stdErr</li>
+
+            </ul>
+
+          </td>
+
+        </tr>
+
+      </table>
+
+
+
+      <p>Outre les interfaces d'objets fournies par l'environnement d'exécution de scripts Windows, les <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateurs</a> peuvent utiliser n'importe quel contrôle ActiveX, mettant à disposition des interfaces d'automatisation, pour exécuter différentes tâches sur la plate-forme Windows. Par exemple, un administrateur peut rédiger des scripts de gestion des services d'annuaire <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>.</p>
+
+      <p>Pour plus d'informations, consultez le site Web Windows Script Technologies sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=298" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly"> (http://www.microsoft.com/)</span>.</p> 
+
+
+
+      <p><a href="wsh_download.htm">Voir aussi</a></p>
+
+
+
+   </body>
+
+
+
+</html>
+
+
+

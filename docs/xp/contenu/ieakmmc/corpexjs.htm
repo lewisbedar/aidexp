@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Fichiers d'exemple de proxy automatique JScript ou JavaScript</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+<body>
+
+<h1>Fichiers d'exemple de proxy automatique JScript ou JavaScript</h1>
+
+<p>Les scripts suivants constituent des exemples d'utilisation d'un fichier .pac en vue de spécifier une URL de proxy automatique. Pour utiliser ces fonctions, vous devez changer les noms de proxy, les numéros de port et les adresses IP.</p>
+
+<p class="note">Remarques</p>
+<ul>
+	<li>Les fonctions isInNet(),isResolvable() et dnsResolve() interrogent un serveur DNS.</li>
+	<li>Des références aux objets, propriétés ou méthodes Object Model provoquent l'échec sans avertissement du fichier de configuration automatique du proxy. Par exemple, les références window.open(...), alert(...) et password(...) provoquent l'échec du fichier de configuration automatique du proxy sur Internet Explorer.</li>
+</ul>
+
+<h2>Exemple&nbsp;1&nbsp;: Les hôtes locaux se connectent directement, tandis que tous les autres se connectent via un proxy</h2>
+
+<p>La fonction suivante vérifie que le nom de l'hôte est celui d'un hôte local, et le cas échéant, si la connexion est directe. Si le nom de l'hôte n'est pas celui d'un hôte local, la connexion se fait par la fonction proxy (<i>proxy</i>).</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+    if (isPlainHostName(host))
+      return &quot;DIRECTE&quot;&nbsp;;
+    else
+      return &quot;PROXY proxy:80&quot;&nbsp;;
+  }</pre>
+
+<p>La fonction isPlainHostName() vérifie si le nom d'hôte contient des points. Si tel est le cas, elle renvoie la valeur <b>false</b>, sinon elle renvoie la valeur <b>true.</b></p>
+
+<h2>Exemple 2&nbsp;: Les hôtes situés à l'intérieur du pare-feu se connectent directement, tandis que les serveurs locaux externes se connectent via le proxy.</h2>
+
+<p>La fonction suivante vérifie si l'hôte est un nom d'hôte «&nbsp;simple&nbsp;» (ce qui signifie que le nom de domaine n'est pas inclus) ou s'il fait partie d'un domaine spécifique (.societe.com) mais le nom de l'hôte n'est ni www ni accueil.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+    if ((isPlainHostName(host) ||
+       dnsDomainIs(host, &quot;.société.com&quot;)) &amp;&amp;
+      !localHostOrDomainIs(host, &quot;www.société.com&quot;) &amp;&amp;
+      !localHostOrDoaminIs(host, &quot;accueil.societe.com&quot;))
+
+      return &quot;DIRECTE&quot;&nbsp;;
+    else
+      return &quot;PROXY proxy:80&quot;&nbsp;;
+  }</pre>
+
+<p class="note">Remarques</p>
+<ul>
+	<li>La fonction localHostOrDomainIs() est exécutée uniquement pour les URL du domaine local.</li>
+	<li>La fonction dnsDomainIs() renvoie la valeur <b>true</b> si le domaine du nom d'hôte correspond au domaine indiqué.</li>
+</ul>
+
+<h2>Exemple 3&nbsp;: Si l'hôte peut être résolu, il se connecte directement. Dans le cas contraire, la connexion s'effectue via le proxy.</h2>
+
+<p>La fonction suivante demande au serveur DNS d'essayer de résoudre le nom de l'hôte qui lui a été transmis. S'il réussit, la connexion se fait directement. S'il ne réussit pas, la connexion se fait par proxy. Cette fonction est utile pour résoudre tous les noms d'hôtes internes, lorsque vous utilisez un serveur DNS interne.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+    if (isResolvable(host))
+      return &quot;DIRECTE&quot;&nbsp;;
+    else
+      return &quot;PROXY proxy:80&quot;&nbsp;;
+  }</pre>
+
+<p>Consultez plus haut la remarque sur la fonction isResolvable().</p>
+
+<h2>Exemple 4&nbsp;: Si l'hôte se trouve dans un sous-réseau spécifié, il se connecte directement. Dans le cas contraire, la connexion s'effectue via le proxy.</h2>
+
+<p>La fonction suivante compare le nom de l'hôte avec un modèle et un masque d'adresse IP donnés. Cette fonction est utile si certains hôtes d'un sous-réseau doivent être connectés directement tandis que d'autres doivent l'être via le proxy.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+    if (isInNet(host, &quot;999.99.9.9&quot;, &quot;255.0.255.0&quot;))
+      return &quot;DIRECTE&quot;&nbsp;;
+    else
+      return &quot;PROXY proxy:80&quot;;
+  }</pre>
+
+<p>Consultez plus haut la remarque sur la fonction isInNet().</p>
+
+<p>La fonction isInNet(hôte, modèle, masque) renvoie la valeur <b>true</b> si l'adresse IP de l'hôte correspond au modèle spécifié. Le masque indique quelle partie de l'adresse IP doit correspondre (255=faire correspondre, 0=ignorer).</p>
+
+<h2>Exemple 5&nbsp;: Déterminez le type de connexion en fonction du domaine de l'hôte.</h2>
+
+<p>La fonction suivante indique une connexion directe si l'hôte est local. Si l'hôte n'est pas local, cette fonction détermine le proxy à utiliser en fonction du domaine de l'hôte. Cette fonction est utile si le nom du domaine de l'hôte constitue l'un des critères de sélection du proxy.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+    if (isPlainHostName(host))
+      return &quot;DIRECTE&quot;&nbsp;;
+    else if (shExpMatch(host, &quot;*.com&quot;))
+      return &quot;PROXY comproxy:80&quot;&nbsp;;
+    else if (shExpMatch(host, &quot;*.edu&quot;))
+      return &quot;PROXY eduproxy:80&quot;&nbsp;;
+    else
+      return &quot;PROXY proxy&quot;&nbsp;;
+  }</pre>
+
+<p>La fonction shExpMatch(str, shexp) renvoie la valeur <b>true</b> si str correspond à shexp en utilisant les modèles d'expression de l'interpréteur de commandes.</p>
+
+<h2>Exemple 6&nbsp;: Déterminez le type de connexion en fonction du protocole utilisé.</h2>
+
+<p>La fonction suivante extrait le protocole utilisé et effectue une sélection de proxy en conséquence. S'il n'y a aucune correspondance dans le protocole, une connexion directe est établie. Cette fonction est utile si le protocole utilisé est l'un des critères de sélection du proxy.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+	  if (url.substring(0, 5) == &quot;http:&quot;) {
+		return &quot;PROXY proxy:80&quot;;
+	  }
+	  else if (url.substring(0, 4) == &quot;ftp:&quot;) {
+		return &quot;PROXY fproxy:80&quot;;
+	  }
+	  else if (url.substring(0, 7) == &quot;gopher:&quot;) {
+		return &quot;PROXY gproxy&quot;;
+	  }
+	  else if (url.substring(0, 6) == &quot;https:&quot;) {
+		return &quot;PROXY secproxy:8080&quot;;
+	  }
+	  else {
+		return &quot;DIRECTE&quot;;
+	  }
+  }
+</pre>
+
+<p>La fonction substring() extrait de la chaîne le nombre de caractères spécifié.</p>
+
+<h2>Exemple 7&nbsp;: Déterminez la configuration du proxy en vérifiant si le nom d'hôte correspond à l'adresse IP.</h2>
+
+<p>La fonction suivante effectue une sélection de proxy en transformant le nom de l'hôte en une adresse IP et en la comparant à une chaîne spécifique.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+	  if (dnsResolve(host) == &quot;999.99.99.999&quot;) { // = http://secproxy
+		return &quot;PROXY secproxy:8080&quot;;
+	  }
+	  else {
+		return &quot;PROXY proxy:80&quot;;
+	  }
+  }
+</pre>
+
+<p>Consultez plus haut la remarque sur la fonction dnsResolve().</p>
+
+<h2>Exemple 8&nbsp;: Si l'adresse IP de l'hôte correspond à l'adresse IP spécifiée, l'hôte se connecte via le proxy. Dans le cas contraire, la connexion s'effectue directement.</h2>
+
+<p>La fonction suivante est une autre façon de sélectionner un proxy en indiquant une adresse IP. Cet exemple, à la différence de l'exemple 7, utilise l'appel de fonction pour obtenir explicitement l'adresse IP numérique (l'exemple 7 utilise la fonction dnsResolve() pour traduire le nom d'hôte en adresse IP numérique).</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+	  if (myIpAddress() == &quot;999.99.999.99&quot;) {
+		return &quot;PROXY proxy:80&quot;;
+	  }
+	  else {
+		return &quot;DIRECTE&quot;;
+	  }
+  }</pre>
+
+<p>La fonction myIpAddress() renvoie l'adresse IP (au format nombre entier/point) de l'hôte sur lequel le navigateur s'exécute.</p>
+
+<h2>Exemple 9&nbsp;: Si le nom d'hôte contient un point, l'hôte se connecte via le proxy. Dans le cas contraire, la connexion s'effectue directement.</h2>
+
+<p>La fonction suivante vérifie le nombre de points dans le nom de l'hôte. S'il y a des points dans le nom de l'hôte, établissez une connexion par proxy. S'il n'y a pas de points dans le nom de l'hôte, faites une connexion directe. C'est une autre façon de définir les types de connexion selon les particularités du nom de l'hôte.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+	  if (dnsDomainLevels(host) &gt; 0) { // si le nombre de points dans le nom de l'hôte &gt; 0
+		return &quot;PROXY proxy:80&quot;;
+	  }
+		return &quot;DIRECTE&quot;;
+  }
+</pre>
+
+<p>La fonction dnsDomainLevels() renvoie un nombre entier égal au nombre de points contenus dans le nom d'hôte.</p>
+
+<h2>Exemple 10&nbsp;: Spécifiez les jours de la semaine où la connexion s'effectue via le proxy. Les autres jours, elle est établie directement.</h2>
+
+<p>La fonction suivante détermine le type de connexion en indiquant les jours de la semaine qui conviennent à une connexion par proxy. Une connexion directe est utilisée pendant les jours qui ne répondent pas à ces paramètres. Cette fonction pourrait être utile dans les cas où vous voudriez utiliser un proxy quand le trafic est encombré et inversement permettre une connexion directe quand le trafic est fluide.</p>
+
+<pre>function FindProxyForURL(url, host)
+  {
+	if (weekdayRange(&quot;WED&quot;, &quot;SAT&quot;, &quot;GMT&quot;))
+	 return &quot;PROXY proxy:80&quot;;
+	else
+	 return &quot;DIRECTE&quot;;
+  }</pre>
+
+<p>La fonction weekdayRange( &lt;jour1&gt; [,&lt;jour2&gt;] [,&lt;fGMT&gt;] ) indique si le temps système courant est compris dans la plage spécifiée par les paramètres &lt;jour1&gt;, &lt;jour2&gt; et &lt;fGMT&gt;. Seul le premier paramètre est nécessaire. Le paramètre GMT spécifie que l'heure doit être définie en GMT, et non par rapport au fuseau horaire local.</p>
+
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>At</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>At</h1>
+
+
+
+<p>Programme l'exécution de commandes et de programmes sur un ordinateur aux date et heure spécifiées. Vous ne pouvez utiliser la commande <b>at</b> que lorsque le service Planning est en cours d'exécution. Utilisée sans paramètre, la commande <b>at</b> donne la liste des commandes programmées.</p>
+
+  
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>at</b> [<b>\\</b><i>NomOrdinateur</i>] <wbr>[{[<i>ID</i>] [<b>/delete</b>]|<b>/delete</b> [<b>/yes</b>]}]</nobr></p>
+
+
+
+<p><nobr><b>at</b> [[<b>\\</b><i>NomOrdinateur</i>] <i>heures</i><b>:</b><i>minutes</i> [/<b>interactive</b>] [{<b>/every:</b><i>date</i>[<b>,</b>...]|<b>/next:</b><i>date</i>[<b>,</b>...]}] <i>commande</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>\\</b><i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Désigne un ordinateur distant. 	En l'absence de ce paramètre, <b>at</b> planifie les commandes et les programmes sur l'ordinateur local.</dd>
+
+	
+
+	<dt><i>ID</i></dt>
+
+
+
+	<dd>Représente le numéro d'identification assigné à une commande programmée.</dd>
+
+	
+
+	<dt><b>/delete</b></dt>
+
+
+
+	<dd>Annule une commande programmée. En l'absence de <i>ID</i>, toutes les commandes programmées sur l'ordinateur sont annulées.</dd>
+
+	
+
+	<dt><b>/yes</b></dt>
+
+
+
+	<dd>Approuve toutes les requêtes venant du système lorsque vous supprimez les événements programmés.</dd>
+
+	
+
+	<dt><i>heures</i><b>:</b><i>minutes</i></dt>
+
+
+
+	<dd>Indique l'heure à laquelle vous souhaitez exécuter la commande. L'heure est exprimée en <i>heures</i><b>:</b><i>minutes</i> au format 24&nbsp;heures (de 00:00 [minuit] à &nbsp;23:59).</dd>
+
+	
+
+	<dt><b>/interactive</b></dt>
+
+
+
+	<dd>Permet à la <i>commande</i> d'interagir avec le Bureau de l'utilisateur qui conduit une session au moment où la <i>commande</i> est en cours d'exécution.</dd>
+
+	
+
+	<dt><b>/every:</b></dt>
+
+
+
+	<dd>Exécute la <i>commande</i> toutes les fois que le ou les jours spécifiés de la semaine ou du mois reviennent (par exemple tous les jeudis ou le troisième jour de chaque mois).</dd>
+
+	
+
+<dt><i>date</i></dt>
+
+<dd> Indique la date à laquelle vous souhaitez exécuter la commande. Vous pouvez spécifier un ou plusieurs jours de la semaine (en tapant <b>M</b>,<b>T</b>,<b>W</b>,<b>Th</b>,<b>F</b>,<b>S</b>,<b>Su</b>) ou bien un ou plusieurs jours du mois (en tapant un nombre compris entre 1 et 31). Séparez chaque entrée de date par une virgule. En l'absence du paramètre <i>date</i>, <b>at</b> utilise le jour en cours du mois.</dd>
+
+
+
+	<dt><b>/next:</b> </dt>
+
+
+
+	<dd>Exécute la <i>commande</i> la prochaine fois que le jour indiqué se présente (le jeudi suivant, par exemple). </dd>
+
+	
+
+	<dt><i>commande</i></dt>
+
+
+
+	<dd>Spécifie la commande, le programme (fichier .exe ou .com) ou le programme de commandes (fichier .bat ou .cmd) Windows que vous souhaitez exécuter. Si la commande a besoin d'un chemin d'accès comme argument, utilisez le chemin absolu (c'est-à-dire le nom de chemin complet commençant par la lettre du lecteur). Si la commande se trouve sur un ordinateur distant, spécifiez la notation UNC (Universal Naming Convention) du serveur et le nom de partage plutôt que la lettre d'un lecteur distant.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><p><b>Schtasks</b> est un outil plus puissant de planification de sur-ensemble sous forme de ligne de commandes, qui comprend toutes les fonctionnalités de l'utilitaire de ligne de commande <b>at</b>. Utilisez <b>schtasks</b> à la place de <b>at</b> pour toutes les tâches de programmation avec une ligne de commande.  Pour plus d'informations sur <b>schtasks</b>, consultez Rubriques connexes.</p></li>
+
+	<li>Utilisation de <b>at</b>
+
+	
+
+<p>Pour utiliser la commande <b>at</b>, vous devez être membre du groupe local Administrateurs.</p>
+
+</li> 
+
+    <li>
+
+	Chargement de Cmd.exe
+
+    <p>La commande <b>at</b> ne charge pas automatiquement l'interpréteur de commande Cmd.exe avant d'exécuter les commandes. Si vous n'exécutez pas un fichier exécutable (.exe), vous devez charger Cmd.exe de manière explicite au début de la commande, comme suit&nbsp;:</p>
+
+	<p><b>cmd /c dir &gt; c:\test.out</b></p>
+
+    </li>
+
+    <li>
+
+    Affichage des commandes programmées
+
+	<p> Lorsque vous utilisez <b>at</b> sans options de ligne de commande, les tâches programmées s'affichent dans un tableau présentant le format suivant&nbsp;:</p>
+
+<code>État&nbsp;&nbsp;ID&nbsp;&nbsp;&nbsp;Jour&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Heure&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ligne de commande<br> OK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;Each F&nbsp;&nbsp;&nbsp;&nbsp;4:30 PM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;net send group leads status due<br> OK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;Each M&nbsp;&nbsp;&nbsp;&nbsp;12:00 AM&nbsp;&nbsp;&nbsp;&nbsp;chkstor &gt; check.file<br> OK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;Each F&nbsp;&nbsp;&nbsp;&nbsp;11:59 PM&nbsp;&nbsp;&nbsp; backup2.bat</code>    </li>
+
+    <li>
+
+    Indication d'un numéro d'identification (<i>ID</i>)
+
+	<p>Lorsque vous indiquez un numéro d'identification (<i>ID</i>) avec <b>at</b> à une invite de commandes, les informations d'une seule entrée s'affichent, dans le format suivant&nbsp;:</p>
+
+<pre><code>ID tâche:      1
+
+
+
+État&nbsp;:       OK
+
+
+
+Jour(s)&nbsp;:     Chaque v
+
+
+
+Heure&nbsp;:  4:30 PM
+
+
+
+Commande&nbsp;:      net send rapport aux chefs de projet</code></pre>
+
+<p>
+
+Après avoir programmé une commande avec <b>at</b>, surtout si elle possède des options de ligne de commande, tapez <b>at</b> sans option de ligne de commande pour vérifier que la syntaxe de la commande est correcte. Si les informations de la colonne Ligne de commande sont incorrectes, supprimez la commande et retapez-la. Si elles sont toujours incorrectes, retapez la commande avec moins d'options de ligne de commande.</p>
+
+	</li>
+
+	<li>
+
+	Affichage des résultats
+
+	<p>Les commandes programmées avec <b>at</b> s'exécutent en arrière-plan. Les données de sortie ne sont pas affichées sur l'écran de l'ordinateur. Pour les rediriger vers un fichier, utilisez le symbole de redirection (&gt;). Si vous redirigez les données de sortie vers un fichier, vous devez faire précéder le symbole de redirection du symbole d'échappement (^), que vous utilisiez <b>at</b> sur la ligne de commande ou dans un fichier de commandes. Par exemple, pour rediriger les données de sortie vers Output.txt, tapez&nbsp;: </p>
+
+<p>
+
+<b>at 14:45 c:\test.bat ^&gt;c:\output.txt</b></p>
+
+<p>Le répertoire en cours pour la commande à exécuter est le dossier <a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a>.</p>
+
+	</li>
+
+	<li>Changement de l'heure système
+
+	<p>Si vous changez l'heure système d'un ordinateur après avoir programmé l'exécution d'une commande avec <b>at</b>, tapez <b>at</b> sans option de ligne de commande pour resynchroniser le programmateur <b>at</b> avec la nouvelle heure système.</p>
+
+	</li>
+
+	<li>
+
+	Stockage des commandes
+
+	<p>Les commandes programmées sont stockées dans le Registre. Par conséquent, vous ne perdez pas les tâches programmées si vous redémarrez le service Planning.</p>
+
+	</li>
+
+	<li>
+
+	Connexion à un lecteur réseau
+
+	<p>N'utilisez pas de lecteur redirigé pour les tâches programmées accédant au réseau. Le service Planning risque de ne pas pouvoir accéder à ce lecteur ou celui-ci peut ne pas être présent si un autre utilisateur conduit une session pendant l'exécution de la tâche planifiée. Utilisez des chemins d'accès UNC pour les tâches programmées. Par exemple&nbsp;:</p>
+
+<p>
+
+<b>at 13:00 ma_sauvegarde \\serveur\partage </b></p>
+
+<p>
+
+N'utilisez pas la syntaxe suivante, dans laquelle <b>x:</b> représente une connexion établie par l'utilisateur&nbsp;:
+
+</p> 
+
+<p>
+
+<b>at 13:00 ma_sauvegarde x: </b></p>
+
+<p>
+
+Si vous programmez une commande <b>at</b> utilisant une lettre de lecteur permettant la connexion à un répertoire partagé, incluez une commande <b>at</b> pour déconnecter le lecteur quand vous ne l'utilisez plus. Si le lecteur n'est pas déconnecté, la lettre de lecteur assignée n'est pas disponible à l'invite de commandes.</p>
+
+	</li>
+
+	
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour afficher la liste des commandes programmées sur le serveur Marketing, tapez&nbsp;:</p>
+
+<b>at \\marketing</b>
+
+<p>
+
+Pour en apprendre davantage sur une commande dotée du numéro d'identification 3 sur le serveur Soc, tapez&nbsp;:</p>
+
+<b>at \\soc 3</b>
+
+<p>
+
+Pour programmer l'exécution d'une commande net share à 08:00 sur le serveur Soc et rediriger la liste de sortie vers le serveur Maintenance, dans le répertoire partagé Rapports et le fichier Soc.txt, tapez&nbsp;:</p>
+
+<b>at \\soc 20:00 cmd /c &quot;net share rapports=d:\marketing\rapports &gt;&gt; \\maintenance\rapports\soc.txt&quot;</b>
+
+<p>
+
+Pour sauvegarder le contenu du disque dur du serveur Marketing sur un lecteur de bande tous les cinq jours à minuit, créez un programme de commandes appelé Archives.cmd qui contient les commandes de sauvegarde, puis programmez l'exécution du programme de commandes en tapant&nbsp;:</p>
+
+<b>at \\marketing 00:00 /every:5,10,15,20,25,30 archives</b>
+
+<p>
+
+Pour annuler toutes les commandes programmées sur le serveur en cours, effacez les informations de programmation de la commande <b>at</b> à l'aide de la syntaxe suivante&nbsp;:</p>
+
+<b>at /delete</b>
+
+<p>
+
+Pour exécuter une commande qui n'est pas un fichier exécutable (.exe), insérez <b>cmd /c</b> avant la commande afin de charger Cmd.exe&nbsp;:</p>
+
+<b>cmd /c dir &gt; c:\test.out</b>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li><li><a href="schtasks.htm">Schtasks</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 

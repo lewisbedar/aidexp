@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Setting an Authentication Level for a Server Application</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h3><a name="_comad_setting_an_authentication_level_for_a_server_application"></a>Paramétrage d'un niveau d'authentification pour une application serveur</h3>
+
+<p>Lorsque vous définissez un niveau d'authentification pour une application, vous déterminez le degré d'authentification utilisé lorsque des clients appellent l'application. Des niveaux d'authentification plus élevés garantissent une meilleure sécurité et une meilleure intégrité des données, mais entraînent généralement une certaine baisse de performances. Pour avoir une vue d'ensemble de l'authentification dans COM+, consultez <a href="adsecureconcepts_836n.htm">Authentification dans COM+</a>. </p>
+
+<p><b>Pour sélectionner un niveau d'authentification pour une application serveur</b>
+
+<ol>
+	<li>Cliquez avec le bouton droit sur l'application serveur COM+ pour laquelle vous définissez l'authentification, puis cliquez sur <b>Propriétés</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'application, cliquez sur l'onglet <b>Sécurité</b>.<br><br></li>
+
+	<li>Dans la zone <b>Niveau d'authentification pour les appels</b>, sélectionnez le niveau approprié. Les niveaux sont les suivants, de la sécurité la plus basse à la plus élevée&nbsp;:
+<ul type="disc">
+	<li><b>Aucun</b>&nbsp;&nbsp;&nbsp;Aucune authentification n'est effectuée.<br><br></li>
+
+	<li><b>Connecter</b>&nbsp;&nbsp;&nbsp;Les informations d'identification sont authentifiées uniquement au moment de la connexion.<br><br></li>
+
+	<li><b>Appeler</b>&nbsp;&nbsp;&nbsp;Les informations d'identification sont authentifiées au début de chaque appel.<br><br></li>
+
+	<li><b>Paquet</b>&nbsp;&nbsp;&nbsp;Les informations d'identification sont authentifiées et la réception de l'intégralité des données de l'appel est vérifiée. Il s'agit du paramètre par défaut pour les applications serveur COM+.<br><br></li>
+
+	<li><b>Intégrité du paquet</b>&nbsp;&nbsp;&nbsp;Les informations d'identification sont authentifiées et l'absence de modification des données de l'appel au cours du transit est vérifiée.<br><br></li>
+
+	<li><b>Confidentialité du paquet</b>&nbsp;&nbsp;&nbsp;Les informations d'identification sont authentifiées et le paquet est crypté, y compris les données ainsi que l'identité et la signature de l'expéditeur.</li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Le niveau d'authentification sélectionné est pris en compte au prochain démarrage de l'application. </p>
+<br>
+</body>
+</html>

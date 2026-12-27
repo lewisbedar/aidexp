@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Opérateurs de chaîne</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="howto_scripting_stringliterals"></a>Opérateurs de chaîne</h1>
+
+<p>Les scripts prennent en charge les séquences d'échappement et des conversions de signes insertion, comme décrit dans le tableau suivant.</p>
+
+<table>
+<tr>
+<th>Opérateur de chaîne</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>^</b><i>car</i></td>
+<td>Conversion des signes insertion.<p>Si la valeur de <i>car</i> est comprise entre '&nbsp;@&nbsp;' et '&nbsp;_&nbsp;', la suite de caractères est convertie en une valeur sur un seul octet comprise entre 0 et 31. Par exemple, ^M est converti en un retour chariot.</p><p>Si la valeur de <i>car</i> est comprise entre a et z, la suite de caractères est convertie en une valeur sur un seul octet comprise entre 1 et 26.</p><p>
+Si <i>car</i> possède une autre valeur, la suite de caractères ne fait l'objet d'aucun traitement particulier.</p></td>
+</tr>
+<tr>
+<td><b>&lt;cr&gt;</b></td>
+<td>Retour chariot.</td>
+</tr>
+<tr>
+<td><b>&lt;lf&gt;</b></td>
+<td>Saut de ligne.</td>
+</tr>
+<tr>
+<td><b>\"</b></td>
+<td>Guillemets.</td>
+</tr>
+<tr>
+<td><b>\^</b></td>
+<td>Signe insertion simple.</td>
+</tr>
+<tr>
+<td><b>\&lt;</b></td>
+<td>Crochet pointu simple.</td>
+</tr>
+<tr>
+<td><b>\\</b></td>
+<td>Barre oblique inverse.</td>
+</tr>
+</table>
+
+Exemple&nbsp;:
+<p class="indent">
+    <code>transmit "^M"</code>
+</p>
+
+<p class="indent">
+    <code>transmit "Joe^M"</code>
+</p>
+
+<p class="indent">
+    <code>transmit "&lt;cr&gt;&lt;lf&gt;"</code>
+</p>
+
+<p class="indent">
+    <code>waitfor "&lt;cr&gt;&lt;lf&gt;"</code>
+</p>
+
+<p>Pour plus d'informations sur l'automatisation du processus d'ouverture de session d'accès à distance à l'aide du langage de script Windows&nbsp;95, consultez <a id="specLoc" href="howto_scripting.htm">Automatisation du processus d'ouverture de session d'accès à distance à l'aide de scripts Windows</a>. Pour plus d'informations sur l'activation d'un script d'ouverture de session, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>.</p> 
+
+</body>
+</html>

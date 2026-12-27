@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: dirty</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: dirty</h1>
+
+<p>Détermine si un bit d'impureté du volume est défini. Définit le bit d'impureté d'un volume. Si le bit d'impureté d'un volume est défini, <b>autochk</b> vérifie automatiquement ce volume lors du prochain redémarrage de l'ordinateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil dirty</b> {<b>query</b>|<b>set</b>} <i>Chemin</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>query</b></dt>
+
+<dd>Interroge le bit d'impureté.</dd>
+
+
+
+
+
+<dt><b>set</b></dt>
+
+<dd>Définit le bit d'impureté d'un volume.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Si le bit d'impureté d'un volume est défini, cela indique que le système de fichiers est peut-être dans un état non cohérent. Le bit d'impureté peut être défini parce que le volume est en ligne et qu'il fait l'objet d'importantes modifications, parce que des modifications ont été apportées au volume et que l'ordinateur a été arrêté avant l'écriture des modifications sur le disque, ou encore parce que des erreurs ont été détectées sur le volume. Si le bit d'impureté est défini au redémarrage de l'ordinateur, <b>chkdsk</b> s'exécute pour vérifier la cohérence du volume.
+
+
+
+<p>Chaque fois que <noloc>Windows&nbsp;XP</noloc> démarre, Autochk.exe est appelé par le noyau pour analyser tous les volumes et vérifier si le bit d'impureté du volume est défini. Si le bit d'impureté est défini, autochk exécute immédiatement <b>chkdsk&nbsp;/f</b> sur ce volume. <b>Chkdsk&nbsp;/f</b> vérifie l'intégrité du système de fichiers et tente de résoudre les problèmes liés au volume. </p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour interroger le bit d'impureté sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil dirty query  C:</b></p>
+
+<p>Exemple de sortie&nbsp;:</p>
+
+<pre><code>L'intégrité du volume C: est incertaine</code></pre>
+
+<p>ou</p>
+
+<pre><code>Le volume C: est intègre</code></pre>
+
+
+
+<p>Pour définir le bit d'impureté sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil dirty set  C:</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="chkdsk.htm">Chkdsk</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

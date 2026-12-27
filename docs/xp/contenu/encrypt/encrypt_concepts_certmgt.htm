@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Gestion des certificats</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1>Gestion des certificats</h1>
+
+
+
+<p>Le système de fichiers de cryptage (EFS, Encrypting File System) recourt à la <a class="glossaire" role="button" tabindex="0" title="Méthode de cryptographie utilisant deux clés : une clé publique pour le cryptage des données et une clé privée pour leur décryptage. La cryptographie par clé publique est aussi appelée cryptographie asymétrique.">cryptographie de clé publique</a> pour crypter le contenu des fichiers. Il utilise des clés obtenues à partir du <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> de l'utilisateur et des autres utilisateurs ainsi que des agents de récupération désignés configurés. Étant donné que les certificats peuvent également contenir des informations de <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a>, ils doivent être gérés correctement. </p>
+
+
+
+<p>Le certificat et la clé privée de tous les agents de récupération désignés doivent être exportés vers un disque amovible et stockés en sécurité jusqu'à leur utilisation.  Pour plus d'informations, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsexportpriv.htm">Pour exporter un certificat avec la clé privée</a>. Lorsque vous exportez le certificat et la clé privée, vérifiez que le certificat sélectionné comprend <b>Système de fichiers de cryptage</b> parmi ses rôles prévus et que vous possédez la clé privée associée. Le composant logiciel enfichable Certificats vous permet d'afficher les rôles prévus d'un certificat.</p>
+
+
+
+<p>Les certificats et les clés privées peuvent être utilisés sur plusieurs ordinateurs. Si votre réseau <noloc>Windows&nbsp;XP</noloc> utilise des profils itinérants, les certificats sont accessibles sur tout ordinateur auquel vous vous connectez. Sinon, les certificats et les clés privées doivent être exportés et importés manuellement. Pour exporter manuellement un certificat et une clé privée, utilisez la procédure indiquée plus haut. Pour importer les informations, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsimport.htm">Pour importer un certificat</a>.</p>
+
+
+
+</body>
+
+</html>
+

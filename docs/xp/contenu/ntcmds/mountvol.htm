@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Mountvol</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Mountvol</h1>
+
+
+
+<p>Crée, supprime ou répertorie le point de montage d'un volume. <b>Mountvol</b> permet de lier des volumes sans avoir recours à une lettre de lecteur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mountvol</b> [<i>Lecteur</i><b>:</b>]<i>Chemin</i> <i>NomVolume</i></nobr></p>
+
+
+
+<p><nobr><b>mountvol</b> [<i>Lecteur</i><b>:</b>]<i>Chemin</i> <b>/d</b></nobr></p>
+
+
+
+<p><nobr><b>mountvol</b> [<i>Lecteur</i><b>:</b>]<i>Chemin</i> <b>/L</b></nobr></p>
+
+
+
+<p><nobr><b>mountvol</b> <i>Lecteur</i><b>:</b> <b>/s</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt>[<i>Lecteur</i><b>:</b>]<i>Chemin</i></dt>
+
+
+
+<dd>Spécifie le dossier du répertoire NTFS existant où résidera le point de montage.</dd>
+
+
+
+<dt><i>NomVolume</i></dt>
+
+
+
+<dd>Indique le nom de volume qui correspond à la cible du point de montage. Le nom de volume est de la forme <b>\\?\Volume{</b><i>GUID</i><b>}\</b>, où {<i>GUID</i>} est un <a class="glossaire" role="button" tabindex="0" title="Valeur à 16 octets générée à partir de l’identificateur unique d’un périphérique, la date et l’heure en cours, et une séquence de chiffres. Un GUID est utilisé pour identifier un périphérique ou un composant particulier.">globally unique identifier (GUID)</a> (par exemple, \\?\Volume\{2eca078d-5cbc-43d3-aff8-7e8511f60d0e}\).</dd>
+
+	
+
+<dt><b>/d</b></dt>
+
+
+
+<dd>Supprime le point de montage du volume dans le dossier spécifié.</dd>
+
+
+
+<dt><b>/L</b></dt>
+
+
+
+<dd>Affiche la liste des noms de volume du dossier spécifié.</dd>
+
+
+
+<dt><b>/s</b></dt>
+
+
+
+<dd>Ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a> uniquement. Monte la <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">Partition système EFI</a> sur le lecteur spécifié.</dd>
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Si vous n'avez plus de lettres de lecteur disponibles, montez vos volumes locaux sans lettre de lecteur.</li>
+
+<li>Si vous devez augmenter l'espace d'un volume sans reformater ni remplacer un disque dur, vous pouvez ajouter un chemin de montage vers un autre volume.</li>
+
+<li>Cette méthode s'avère utile quand vous utilisez un même volume avec plusieurs chemins de montage, car elle permet d'accéder à tous les volumes locaux à l'aide d'une seule lettre de lecteur (par exemple, C:). Il n'est pas nécessaire de mémoriser la correspondance entre volumes et lettres de lecteur&nbsp;; vous pouvez néanmoins monter des volumes locaux en les assignant à des lettres de lecteur.</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dir.htm">Dir</a></li><li><a href="net_use.htm">Net use</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

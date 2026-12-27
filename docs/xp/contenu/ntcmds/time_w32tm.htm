@@ -1,0 +1,200 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>W32tm</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"> 
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>W32tm</h1>
+
+
+
+<p>Outil permettant d'établir des diagnostics sur les problèmes liés au service Temps Windows</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>{<b>/config</b> [<b>/computer:</b><i>NomOrdinateur</i>] [ [<b>/update</b>] [<b>/manualpeerlist:</b><i>ListeNomsOrdinateurs</i>] ] [<b>/syncfromflags:</b><i>ListeIndicateurs</i>] ]|<b>/monitor</b>|<b>/ntte</b>|<b>/ntpte</b>|<b>/register</b>|</nobr><nobr><b>/resync</b> [{<b>:</b><i>NomOrdinateur</i>] [<b>/nowait</b>]|[<b>/rediscover</b>}]|<b>/tz</b>|<b>/unregister</b>}</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+
+
+	<dt><b>/config</b> [<b>/computer:</b><i>NomOrdinateur</i>] [ [<b>/update</b>] [<b>/manualpeerlist:</b><i>ListeNomsOrdinateurs</i>] ] [<b>/syncfromflags:</b><i>ListeIndicateurs</i>]</dt>
+
+
+
+	<dd>Règle les paramètres relatifs à l'heure sur l'ordinateur local ou sur l'ordinateur cible. Il est possible de définir des homologues de synchronisation de l'heure avec le commutateur <b>/manualpeerlist</b>. Les modifications apportées à la configuration ne sont pas prises en compte par le service Temps Windows excepté lorsque le service est redémarré ou lorsque le commutateur <b>/update</b> est utilisé. Le paramètre <b>/syncfromflags</b> peut être utilisé pour définir les types de sources utilisés pour la synchronisation. Il peut prendre la valeur <b>MANUAL</b> pour utiliser la liste d'homologues manuelle ou la valeur <b>DOMHIER</b> pour effectuer la synchronisation à partir d'un contrôleur de domaine.</dd>
+
+
+
+	<dt><b>/monitor</b></dt>
+
+
+
+	<dd>Surveille l'ordinateur ou les listes d'ordinateurs cibles.</dd>
+
+
+
+	<dt><b>/ntte</b></dt>
+
+
+
+	<dd>Convertit une heure système&nbsp;NT dans un format lisible.</dd>
+
+
+
+	<dt><b>/ntpte</b></dt>
+
+
+
+	<dd>Convertit une heure&nbsp;NTP dans un format lisible.</dd>
+
+
+
+	<dt><b>/register</b></dt>
+
+
+
+	<dd>Permet l'enregistrement en tant que service et l'ajout de la configuration par défaut dans le Registre.</dd>
+
+
+
+	<dt><b>/resync</b> [{<b>:</b><i>NomOrdinateur</i>] [<b>/nowait</b>]|[<b>/rediscover</b>}]</dt>
+
+
+
+	<dd>Resynchronise l'horloge dès que possible en vidant toutes les statistiques d'erreur accumulées. Si aucun nom d'ordinateur n'est spécifié, c'est l'ordinateur local qui est resynchronisé. La commande attend la fin de la resynchronisation, excepté si le commutateur <b>/nowait</b> est utilisé. Les ressources temps actuelles sont utilisées, excepté si le paramètre <b>/rediscover</b> est indiqué, ce qui force la nouvelle détection des ressources réseau préalablement à la resynchronisation. </dd>
+
+
+
+	<dt>/<b>tz</b></dt>
+
+
+
+	<dd>Affiche les paramètres de fuseau horaire actuels.</dd>
+
+	
+
+	<dt>/<b>unregister</b></dt>
+
+
+
+	<dd>Annule l'enregistrement du service et supprime toutes les informations de configuration du Registre.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+  <li>
+
+  Cet outil est destiné aux administrateurs réseau qui doivent diagnostiquer les problèmes liés au temps Windows.
+
+
+
+<p>Pour plus d'informations, consultez <b>net time</b> dans Rubriques connexes.</p>
+
+
+
+</li>
+
+<li>Pour que le service Temps Windows puisse utiliser les modifications apportées avec l'outil W32tm, ces modifications doivent lui être notifiées. Pour notifier le service Temps Windows, à l'invite de commandes, tapez <b>w32tm /config /update</b>.</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher les paramètres de fuseau horaire actuels, tapez&nbsp;:</p>
+
+<p><b>w32tm /tz</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="net_time.htm">Net time</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

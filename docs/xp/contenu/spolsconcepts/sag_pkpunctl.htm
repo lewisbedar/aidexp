@@ -1,0 +1,65 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Stratégie d'approbation d'entreprise</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="wr_CTLPolicies"></a>Stratégie d'approbation d'entreprise</h1>
+
+<p>
+Une <a class="glossaire" role="button" tabindex="0" title="Liste signée de certificats émis par des Autorités de certification racine qu&#x27;un administrateur estime dignes de confiance pour des rôles désignés, tels que l&#x27;authentification du client ou la messagerie électronique sécurisée.">liste de certificats de confiance (CTL)</a> vous permet de contrôler l'approbation de l'objectif et de la période de validité de certificats qui sont fournis par des <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">Autorités de certification (CA)</a> externes.</p>
+<p>
+Généralement, une Autorité de certification peut émettre des certificats pour une grande variété d'utilisation, comme une messagerie électronique sécurisée ou l'authentification de clients. Il peut cependant y avoir des situations dans lesquelles vous voulez limiter l'approbation des certificats qui sont émis par une Autorité de certification particulière, spécialement si cette autorité est extérieure à votre organisation. Dans ces situations, la création d'une liste de certificats de confiance et son utilisation à travers une <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> peut être utile.
+</p>
+<p>
+Supposez par exemple qu'une Autorité de certification appelée «&nbsp;Mon AC&nbsp;» puisse distribuer des certificats pour l'authentification de serveurs, l'authentification de clients, la signature de code et la messagerie électronique sécurisée. Vous ne voulez cependant approuver que les certificats distribués par Mon AC ayant comme objectif l'authentification de clients. Vous pouvez créer une liste de certificats de confiance et limiter les objectifs pour lesquels vous approuvez les certificats distribués par Mon AC, de telle façon qu'ils soient valides seulement pour l'authentification de clients. Tous les certificats distribués avec un objectif différent par Mon AC ne sont pas acceptés et ne sont utilisés pour aucun ordinateur ou aucun utilisateur concerné par l'<a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> auquel la liste de certificats de confiance est appliquée.</p>
+<p>
+Il peut y avoir plusieurs listes de certificats de confiance dans une organisation. Comme les utilisations et les approbations de certificats pour des <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaines</a> ou des <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unités d'organisation</a> particulières peuvent être différentes, vous pouvez créer des listes de certificats de confiance pour refléter ces utilisations et attribuer ces listes à des objets de stratégie de groupe particuliers.</p>
+<p>
+En utilisant une stratégie de groupe dans votre organisation, vous pouvez choisir de désigner des approbations dans des Autorités de certification au moyen d'une stratégie d'Autorité de certification racine de confiance ou d'une stratégie d'approbation d'entreprise (listes de certificats de confiance). Appliquez les règles suivantes pour déterminer quelle stratégie utiliser&nbsp;:</p>
+<ul>
+<li>
+Si votre organisation a ses propres Autorités de certification racines et utilise <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>, vous n'avez pas besoin d'utiliser le mécanisme de stratégie de groupe pour distribuer ces certificats racines.</li>
+<li>
+Si votre organisation a ses propres Autorités de certification racines qui ne sont pas installées sur des serveurs, vous devez utiliser la Stratégie de l'Autorité de certification racine de confiance pour distribuer les certificats racines de votre organisation. </li>
+<li>
+Si votre organisation ne dispose pas de ses propres Autorités de certification racines, utilisez la stratégie d'approbation d'entreprise pour créer des listes de certificats de confiance (CTL) pour établir dans votre organisation l'approbation d'Autorités de certification racines externes. 
+</li>
+</ul>
+
+
+
+<p>Pour plus d'informations, consultez&nbsp;: </p>
+<ul>
+<li><a id="specLoc" href="sag_pkpusecertroot.htm">Stratégie de l'Autorité de certification racine de confiance</a></li>
+<li><a id="specLoc" href="sag_pkpusectl.htm">Utilisation de la stratégie d'approbation d'entreprise</a></li>
+<li><a id="specLoc" href="sag_pkpintro.htm">Vue d'ensemble des stratégies de clé publique</a></li>
+</ul>
+
+</body>
+</html>
+
+
+
+ 

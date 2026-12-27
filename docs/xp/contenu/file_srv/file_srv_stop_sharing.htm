@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Mettre fin au partage d'une ressource</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="ProcLabel">Pour mettre fin au partage d'une ressource</p>
+
+<p><a class="deplier" href="#">Utilisation de Dossiers partagés</a></p>
+
+<div class="expand">	
+<ol>
+	<li><noloc><span class="reuse" id="para13">XOX</span></noloc></li>
+	<li>Dans l'arborescence de la console, cliquez sur <b>Partages</b>.
+	<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Outils système</li> 
+			<li class="branch">Dossiers partagés</li> 
+			<li class="branch">Partages</li> 
+		</ul>
+	</div>
+	</li>
+	<li>Dans le volet d'informations, cliquez avec le bouton droit sur le dossier dont vous souhaitez mettre fin au partage, puis cliquez sur <b>Arrêter le partage</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+	<li>Vous devez être un membre du groupe Administrateurs ou Utilisateurs avec pouvoir pour utiliser Dossiers partagés.</li>
+</ul>
+</div>
+
+<p><a class="deplier" href="#">Utilisation de l'Explorateur Windows</a></p>
+
+<div class="expand">
+
+	<p>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>, puis recherchez le dossier ou le lecteur partagé pour lequel vous souhaitez mettre fin au partage.</p>
+	
+		<p>Si vous êtes connecté à un domaine, effectuez l'une des actions suivantes&nbsp;:</p>
+		<ol>
+			<li>Cliquez avec le bouton droit sur le dossier ou le lecteur partagé, puis cliquez sur <b>Partage et sécurité</b>.</li>
+			<li>Pour mettre fin au partage de toutes les instances de la ressource partagée, cliquez sur <b>Ne pas partager ce dossier</b>. Pour mettre fin uniquement au partage d'une instance d'un dossier ou d'un lecteur partagé plusieurs fois, dans <b>Nom du partage</b>, cliquez sur le partage que vous voulez supprimer, cliquez sur <b>Supprimer le partage</b>, puis sur <b>OK</b>.</li>
+		</ol>
+		
+		<p>Si vous n'êtes pas connecté à un domaine ou si vous utilisez Windows&nbsp;XP Édition familiale, effectuez l'une des actions suivantes&nbsp;:</p>
+		<ol>
+			<li>Cliquez avec le bouton droit sur le dossier ou le lecteur partagé, puis cliquez sur <b>Propriétés</b>.</li>
+			<li>Sous l'onglet <b>Partage</b>, désactivez la case à cocher <b>Partager ce dossier sur le réseau</b>.</li>
+		</ol>
+	
+
+
+
+<p class="note">Remarque</p>
+<ul>
+	<li><noloc><span class="smart" id="para15">XOX</span></noloc></li>
+</ul>
+</div>
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez la commande&nbsp;:
+	<p><b>net share</b> <i>nom_partage</i> <b>/delete</b></p>
+	 </li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>net share</b></td>
+<td>Crée, supprime ou affiche des ressources partagées.</td>
+</tr>
+<tr>
+<td><i>nom_partage</i></td>
+<td>Nom réseau de la ressource partagée.</td>
+</tr><tr>
+<td><b>/delete</b></td>
+<td>Met fin au partage de la ressource.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, tapez à l'invite de commandes&nbsp;:<br>
+<p><b>net help share</b></p>
+</li>
+</ul>
+
+</div>
+
+
+<p class="caution">Attention</p>
+<ul>
+	<li>Les utilisateurs risquent de perdre des données s'ils sont connectés à un dossier lorsque vous en arrêtez le partage. Prévenez les utilisateurs connectés avant de mettre fin au partage d'un dossier.</li>
+	<li>Dans la plupart des cas, vous devez vous abstenir de mettre fin aux partages spéciaux créés par le système (par exemple A$, B$, C$, ADMIN$, IPC$, NETLOGON, SYSVOL ou PRINT$).</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>Vous pouvez utiliser Dossiers partagés pour gérer les ressources partagées à la fois sur des ordinateurs locaux et distants. L'Explorateur Windows et la ligne de commande vous permettent de gérer des ressources partagées uniquement sur votre ordinateur local.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="file_srv_overview.htm">Vue d&#x27;ensemble de Dossiers partagés</a></li><li><a href="../mmc/mmc_topnode.htm">Microsoft Management Console</a></li><li><a href="../ntcmds/net_share.htm">Net share</a></li><li><a href="../sendcmsg/cmsg_send_message_fsm.htm">Envoyer un message de console à tous les ordinateurs connectés</a></li><li><a href="../sendcmsg/cmsg_send_message_compmgmt.htm">Envoyer un message de console à un ordinateur que vous gérez</a></li></ul></p>
+
+
+</body>
+</html>
+
+
+

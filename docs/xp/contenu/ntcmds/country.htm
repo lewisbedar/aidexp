@@ -1,0 +1,702 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Country</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Country</h1>
+
+
+
+<p>Permet au sous-système <nobr>MS-DOS</nobr> d'utiliser les formats appropriés à d'autres pays pour l'heure, la date, le symbole monétaire, la conversion des caractères et les séparateurs décimaux.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>country=</b><i>xxx</i>[,[<i>yyy</i>][,[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>xxx</i></dt>
+
+
+
+	<dd>Indique le code du pays/région.</dd>
+
+
+
+	<dt><i>yyy</i></dt>
+
+
+
+	<dd>Indique la page de codes du pays/région.</dd>
+
+	
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier qui comprend des informations relatives au pays/région.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    La commande <b>country</b> configure le sous-système <nobr>MS-DOS</nobr> de manière à ce qu'il reconnaisse l'ensemble des caractères et autres conventions de ponctuation appropriées lors de l'utilisation de l'une des langues prises en charge par le système. Utilisez le fichier %<i>racine_système</i>%\System2\Config.nt ou le fichier de démarrage équivalent spécifié dans le fichier PIF (Program Information File) d'un programme pour charger le paramètre <b>Country/Region</b>.
+
+    </li>
+
+    <li>
+
+    Liste des langues prises en charge
+
+	<p>Chaque langue ou pays/région pris en charge par le sous-système <nobr>MS-DOS</nobr> est indiqué dans le tableau ci-dessous. Les pages de codes que vous pouvez utiliser avec chaque code de pays/région sont également indiquées. Si vous utilisez le code de pays/région 003, par exemple, vous devez utiliser la page de codes 437 ou 850 pour le paramètre <i>yyy</i>. La première des deux pages de codes énumérées pour chaque pays/région est la page de codes par défaut.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Pays/région ou langue</th>
+
+<th>Code de pays/région</th>
+
+<th>Pages de codes</th>
+
+</tr>
+
+<tr>
+
+<td>États-Unis</td>
+
+<td>001</td>
+
+<td>437, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Français (Canada)</td>
+
+<td>002</td>
+
+<td>863, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Pays-Bas</td>
+
+<td>031</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Belgique</td>
+
+<td>032</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>France</td>
+
+<td>033</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Espagne</td>
+
+<td>034</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Hongrie</td>
+
+<td>036</td>
+
+<td>852, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Italie</td>
+
+<td>039</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Suisse</td>
+
+<td>041</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>République tchèque</td>
+
+<td>042</td>
+
+<td>852, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Slovaquie</td>
+
+<td>042</td>
+
+<td>852, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Royaume-Uni</td>
+
+<td>044</td>
+
+<td>437, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Danemark</td>
+
+<td>045</td>
+
+<td>850, 865</td>
+
+</tr>
+
+<tr>
+
+<td>Suède</td>
+
+<td>046</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Norvège</td>
+
+<td>047</td>
+
+<td>850, 865</td>
+
+</tr>
+
+<tr>
+
+<td>Pologne</td>
+
+<td>048</td>
+
+<td>852, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Allemagne</td>
+
+<td>049</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Brésil</td>
+
+<td>055</td>
+
+<td>850, 437</td>
+
+</tr>
+
+<tr>
+
+<td>Anglais (International)</td>
+
+<td>061</td>
+
+<td>437, 850</td>
+
+</tr>
+
+<tr>
+
+<td>Portugal</td>
+
+<td>351</td>
+
+<td>850, 860</td>
+
+</tr>
+
+<tr>
+
+<td>Finlande</td>
+
+<td>358</td>
+
+<td>850, 437</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+    <li>
+
+    Formats internationaux de date et d'heure
+
+	<p>
+
+	Le code de pays/région indique les formats de date et d'heure utilisés avec les commandes suivantes&nbsp;: <b>backup</b>, <b>date</b> et <b>time</b>. </p>
+
+<p>
+
+Les formats d'heure et de date de chaque code de pays/région sont indiqués dans le tableau suivant. Pour chaque code de pays/région, la colonne Format de date affiche le format approprié pour la date du 3 janvier 1994 et la colonne Format horaire affiche le format approprié pour indiquer 17:35 (avec 0 seconde et 0 centième de seconde). </p>
+
+<table width="100%">
+
+<tr>
+
+<th>Pays/région ou langue</th>
+
+<th>Code de pays/région</th>
+
+<th>Format de date</th>
+
+<th>Format horaire</th>
+
+</tr>
+
+<tr>
+
+<td>États-Unis</td>
+
+<td>001</td>
+
+<td>01/03/1994</td>
+
+<td>5:35:00.00p</td>
+
+</tr>
+
+<tr>
+
+<td>Français (Canada)</td>
+
+<td>002</td>
+
+<td>1994-01-03</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Amérique latine</td>
+
+<td>003</td>
+
+<td>03/01/1994</td>
+
+<td>5:35:00.00p</td>
+
+</tr>
+
+<tr>
+
+<td>Pays-Bas</td>
+
+<td>031</td>
+
+<td>03-01-94</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Belgique</td>
+
+<td>032</td>
+
+<td>03/01/94</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>France</td>
+
+<td>033</td>
+
+<td>03.01.1994</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Espagne</td>
+
+<td>034</td>
+
+<td>3/01/94</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Hongrie</td>
+
+<td>036</td>
+
+<td>1994.01.03</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Italie</td>
+
+<td>039</td>
+
+<td>03/01/94</td>
+
+<td>17.35.00</td>
+
+</tr>
+
+<tr>
+
+<td>Suisse</td>
+
+<td>041</td>
+
+<td>03.01.94</td>
+
+<td>17 35.00</td>
+
+</tr>
+
+<tr>
+
+<td>République tchèque</td>
+
+<td>042</td>
+
+<td>03.01.1994</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Slovaquie</td>
+
+<td>042</td>
+
+<td>03.01.1994</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Royaume-Uni</td>
+
+<td>044</td>
+
+<td>03/01/94</td>
+
+<td>17:35:00.00</td>
+
+</tr>
+
+<tr>
+
+<td>Danemark</td>
+
+<td>045</td>
+
+<td>03-01-94</td>
+
+<td>17.35.00</td>
+
+</tr>
+
+<tr>
+
+<td>Suède</td>
+
+<td>046</td>
+
+<td>1994-01-03</td>
+
+<td>17.35.00</td>
+
+</tr>
+
+<tr>
+
+<td>Norvège</td>
+
+<td>047</td>
+
+<td>03.01.94</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Pologne</td>
+
+<td>048</td>
+
+<td>1994-01-03</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Allemagne</td>
+
+<td>049</td>
+
+<td>03.01.1994</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Brésil</td>
+
+<td>055</td>
+
+<td>03/01/94</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Anglais (International)</td>
+
+<td>061</td>
+
+<td>03/01/1994</td>
+
+<td>17:35:00.00</td>
+
+</tr>
+
+<tr>
+
+<td>Portugal</td>
+
+<td>351</td>
+
+<td>03-01-1994</td>
+
+<td>17:35:00</td>
+
+</tr>
+
+<tr>
+
+<td>Finlande</td>
+
+<td>358</td>
+
+<td>3.1.1994</td>
+
+<td>17.35.00</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour convertir le format international de la monnaie, l'heure, la date et les caractères aux conventions françaises, ajoutez la commande suivante au fichier Config.nt&nbsp;: </p>
+
+<p>
+
+<code>country=033 </code></p>
+
+<p>
+
+Pour indiquer une page de codes avec le code de pays de la France, tapez&nbsp;: </p>
+
+<p>
+
+<b>country=033,850 </b></p>
+
+<p>
+
+Si vous n'ajoutez pas la page de codes mais incluez le paramètre [<i>Lecteur</i>:][<i>Chemin</i>] <i>NomFichier</i>, vous devez quand même taper la virgule qui aurait précédé la page de codes, comme le montre l'exemple suivant&nbsp;: </p>
+
+<p>
+
+<code>country=033,,c:\winnt\system32\country.sys</code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Commandes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_how_c"></a>Commandes</h1>
+
+<p>
+Chaque ligne d'un script correspond à une commande envoyée par votre ordinateur local à l'ordinateur distant, ou à une réponse que ce dernier adresse à votre ordinateur local. Chaque commande ou réponse constitue un flux de données ou de texte. Par exemple, la commande suivante envoie à l'ordinateur distant le nom d'utilisateur (Martha) ainsi qu'un retour chariot (&lt;cr&gt;)&nbsp;: </p>
+
+<pre><code>COMMAND=Martha&lt;cr&gt;</code></pre>
+
+<p>
+L'ordre des commandes et des réponses doit être identique à celui attendu par l'ordinateur distant. Les instructions de branchement comme GOTO ou IF ne sont pas prises en charge. </p>
+
+<p>
+La séquence de commandes et de réponses requise par un périphérique distant spécifique figure en principe dans la documentation qui l'accompagne. Si vous êtes connecté à un service commercial, vous pouvez aussi l'obtenir auprès de son personnel de Support technique. Si la séquence exacte n'est pas disponible, activez le script générique fourni avec Connexions réseau et modifiez-le afin qu'il corresponde à la séquence d'ouverture de session de l'ordinateur distant en procédant de la manière décrite dans <a id="specLoc" href="using_devicelog.htm">Résolution des problèmes liés aux scripts d'ouverture de session</a>. </p>
+
+<p>
+Il existe deux autres manières d'utiliser l'instruction COMMAND=&nbsp;:</p><ul>
+<li>
+
+<pre><code>COMMAND= NoResponse</code></pre>
+
+<p>
+C'est le comportement par défaut et il entraîne un délai d'environ deux secondes. Il peut s'avérer utile lorsque le périphérique intermédiaire nécessite un délai.</p></li>
+<li>
+
+<pre><code>COMMAND= <i>chaîne</i></code></pre>
+
+<p>Dans ce cas, <i>chaîne</i> n'est pas suivi d'un retour chariot (&lt;cr&gt;). Ce comportement s'avère utile lorsqu'un périphérique exige que les données soient entrées lentement. Au lieu de recevoir une chaîne de commandes entière, le périphérique requiert que les caractères soient envoyés un à un.</p></li></ul>
+
+<p>
+Dans l'exemple de script suivant, le périphérique intermédiaire est tellement lent qu'il ne peut recevoir et traiter qu'un seul caractère de la commande PPP à la fois&nbsp;: </p>
+
+<pre><code>COMMAND=P
+NoResponse
+COMMAND=P
+NoResponse
+COMMAND=P
+NoResponse</code></pre>
+
+<p class="note">Remarque</p>
+
+<ul>
+    <li>
+    Pour activer un fichier script.inf, consultez <a id="specLoc" href="ras_how_ass.htm">Pour activer un script d'ouverture de session</a>.
+    </li>
+</ul>
+
+</body>
+</html>

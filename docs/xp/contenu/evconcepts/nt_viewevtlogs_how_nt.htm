@@ -1,0 +1,160 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Sélectionner un autre ordinateur</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel"><a name="nt_viewevtlogs_how_nt">Pour sélectionner un autre ordinateur</a></p>
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+<div class="expand">	
+<ol>
+<li>Cliquez sur <b>Démarrer</b>, sur <b>Exécuter</b>, tapez <b>mmc</b>, puis cliquez sur <b>OK</b>.</li>
+<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Ajouter/Supprimer un composant logiciel enfichable</b>.</li>
+<li>Sous l'onglet <b>Autonome</b>, cliquez sur <b>Ajouter</b>.</li>
+<li>Cliquez sur <b>Observateur d'événements</b>, puis sur <b>Ajouter</b>.</li>
+<li>Cliquez sur <b>Un autre ordinateur</b>, puis entrez le chemin d'accès et le nom de l'ordinateur, par exemple, \\<i>nomdomaine</i>\<i>nomordinateur</i>.</li>
+<li>Cliquez successivement sur <b>Terminer</b>, sur <b>Fermer</b>, puis sur <b>OK</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Si l'étape&nbsp;1 n'entraîne pas l'ouverture d'une console MMC, il est possible que votre ordinateur ne dispose pas de cette console. Si une fenêtre MMC s'ouvre mais que le menu Fichier ou la commande Ajouter/Supprimer un composant logiciel enfichable ne sont pas disponibles, la console MMC s'exécute en mode Utilisateur et il n'est pas possible d'ajouter ou de supprimer des composants logiciels enfichables. Pour plus d'informations, contactez l'administrateur de votre réseau ou consultez Rubriques connexes. </li>
+<li>L'autre ordinateur peut être une station de travail exécutant Windows&nbsp;XP Édition familiale, Windows&nbsp;XP Professionnel, Windows&nbsp;2000 Professionnel ou Windows&nbsp;NT Workstation, un serveur ou un contrôleur de domaine exécutant Windows&nbsp;2000 Server ou Windows&nbsp;NT Server, ou bien un serveur LAN Manager&nbsp;2.x.</li>
+<li>Si le nouvel ordinateur exige une connexion à basse vitesse, cliquez avec le bouton droit sur le journal que vous souhaitez afficher, puis cliquez sur <b>Propriétés</b>. Sous l'onglet <b>Général</b>, cliquez sur <b>Utiliser une connexion à basse vitesse</b>.</li>
+</ul>
+</div>
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez&nbsp;:
+	<p><nobr><b>eventquery</b>[<b>.vbs</b>] [-?]</nobr> <nobr>[<b>-s</b> <i>Ordinateur</i> [<b>-u</b> <i>Domaine\Utilisateur</i> [<b>-p</b> <i>Mot de passe</i>]]]</nobr> <nobr>[<b>-fi</b> <i>Nom de filtre</i> ]</nobr> <nobr>[<b>-fo</b> {<b>TABLE</b>|<b>LIST</b>|<b>CSV</b>}]</nobr> <nobr>[<b>-r</b> <i>Gamme d'événements</i></nobr> <nobr>[<b>-nh</b>]</nobr> <nobr>[<b>-v</b>]</nobr> <nobr>[<b>-l</b> {<b>APPLICATION</b>|<b>SYSTEM</b>|<b>SECURITY</b>|&quot;<b>DNS Server</b>&quot;|<b>LOG</b>|<i>Nom du journal service d'annuaire</i>|<b>*</b>}]</nobr></p>
+	 </li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>-?</td>
+<td>Affiche de l'aide sur Eventquery.vbs</td>
+</tr>
+<tr>
+<td><b>-s</b> <i>Ordinateur</i></td>
+<td>Spécifie le nom d'un ou plusieurs ordinateurs distants (sans barre oblique inverse). Il s'agit par défaut de l'ordinateur local.</td>
+</tr>
+<tr>
+<td><b>-u</b> <i>Domaine\Utilisateur</i></td>
+<td>Utilisé lorsqu'un mot de passe est requis.</td>
+</tr><tr>
+<td><b>-p</b> <i>Mot de passe</i></td>
+<td>Utilisé lorsque la stratégie de sécurité réseau le requiert.</td>
+</tr><tr>
+<td><b>-fi</b> <i>Nom de filtre</i></td>
+<td>Spécifie les types d'événements à inclure ou à exclure de la requête.</td>
+</tr><tr>
+<td><b>-fo</b> {<b>TABLE</b>|<b>LIST</b>|<b>CSV</b>}</td>
+<td>Format de sortie à utiliser.</td>
+</tr><tr>
+<td><b>-r</b> <i>Gamme d'événements</i></td>
+<td>Gamme des événements à répertorier.</td>
+</tr><tr>
+<td><nobr><b>-nh</b></nobr></td>
+<td>Supprime les en-têtes de colonnes dans les sorties aux formats tableau et .csv.</td>
+</tr><tr>
+<td><b>-v</b></td>
+<td>Spécifie que des commentaires sur les tâches doivent être affichés dans la sortie.</td>
+</tr><tr>
+<td><b>-l</b> {<b>APPLICATION</b>|<b>SYSTEM</b>|<b>SECURITY</b>|&quot;<b>DNS Server</b>&quot;|<b>LOG</b>|<i>Nom du journal service d'annuaire</i>|<b>*</b>}</td>
+<td>Indique les journaux à surveiller.</td>
+</tr>
+
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>eventquery.vbs -?</b></p>
+</li>
+<li>L'autre ordinateur peut être une station de travail exécutant Windows&nbsp;XP Édition familiale, Windows&nbsp;XP Professionnel, Windows&nbsp;2000 Professionnel ou Windows&nbsp;NT Workstation, un serveur ou un contrôleur de domaine exécutant Windows&nbsp;2000 Server ou Windows&nbsp;NT Server, ou bien un serveur LAN Manager&nbsp;2.x.</li>
+<li>Les valeurs suivantes sont valides pour le paramètre <b>-fi</b> <i>Nom de filtre</i>&nbsp;:<br>
+<p><table>
+<tr>
+<th>Datetime</th>
+<td>eq, ne, ge, le, gt, lt</td>
+<td>mm/jj/aa(aaaa), hh:mm:ssAM(/PM)</td>
+</tr>
+<tr>
+<th>Type</th>
+<td>eq, ne</td>
+<td>ERROR|INFORMATION|WARNING|SUCCESSAUDIT|FAILUREAUDIT</td>
+</tr>
+<tr>
+<th>ID</th>
+<td>eq, ne, ge, le, gt, lt</td>
+<td>entier non négatif</td>
+</tr>
+<tr>
+<th>Utilisateur</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Ordinateur</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Source</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide.</td>
+</tr>
+<tr>
+<th>Catégorie</th>
+<td>eq, ne</td>
+<td>Toute chaîne valide</td>
+</tr>
+
+</table></p></li>
+</ul>
+
+</div>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hc_view_refresh.htm">Actualiser un journal des événements</a></li><li><a href="nt_viewdetail_how_ev.htm">Afficher des détails supplémentaires sur un événement</a></li><li><a href="selecting_another_log.htm">Ajouter une autre vue d&#x27;un journal des événements</a></li><li><a href="nt_findevent_how_ev.htm">Rechercher des types d&#x27;événements spécifiques</a></li><li><a href="event_overview_01.htm">Vue d&#x27;ensemble de l&#x27;Observateur d&#x27;événements</a></li><li><a href="event_commandline.htm">Gestion des journaux des événements à partir de la ligne de commande</a></li></ul></p>
+
+</body>
+</html>
+
+
+ 
+ 
+ 

@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Rôle des applications dans la priorité de la stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_52299162"></a>Rôle des applications dans la priorité de la stratégie de groupe</h1>
+
+<p>L'infrastructure <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> ne peut pas forcer les applications à utiliser la Stratégie de groupe. Par exemple, des applications ayant toujours recherché des entrées du <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">Registre</a> ailleurs que dans les arborescences de Registre réservées à la Stratégie de groupe persisteront dans cette voie. La Stratégie de groupe ne copie pas les paramètres de Registre des zones Stratégie de groupe vers les zones de stratégie système de Windows&nbsp;NT&nbsp;4.0, de même qu'elle ne copie pas les paramètres de stratégie système de Windows&nbsp;NT&nbsp;4.0 dans les zones réservées aux Stratégies de groupe. Pour plus d'informations, consultez <a id="specloc" href="tattooing.htm">Stratégies système de Windows&nbsp;NT&nbsp;4.0</a> et <a id="specLoc" href="migration.htm">Problèmes de migration</a>.</p>
+
+<p>Pour tirer le meilleur parti de la Stratégie de groupe lors de l'écriture de vos applications, consultez la documentation accompagnant le kit de développement utilisé par les développeurs. Pour plus d'informations, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=144" title="http://www.microsoft.com/" target="_blank" rel="noopener">Kit de développement Platform SDK de Stratégie de groupe</a><span class="printOnly"> (http://www.microsoft.com/)</span> sur le site Web de Microsoft. Les administrateurs, qui doivent anticiper le comportement des applications dont ils ne sont pas les auteurs, doivent connaître les étapes suivies par les applications correctement écrites pour obtenir les données du Registre dont elles ont besoin.</p>
+
+<h2><a name="H2_52300114"></a>État d'origine du Registre</h2>
+
+<p>Une fois que l'ordinateur a démarré et que l'utilisateur a ouvert une session, les zones du Registre de la Stratégie de groupe sont réécrites pour tenir compte des paramètres Stratégie de groupe cumulatifs en vigueur dans l'<a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> et dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Si la stratégie système de Windows&nbsp;NT&nbsp;4.0 est activée (non recommandé pour les clients Windows&nbsp;XP ou Windows&nbsp;2000), d'autres zones du Registre risquent également d'être modifiées lors de l'ouverture de la session.</p>
+
+<h2><a name="H2_52300536"></a>Séquence des événements</h2>
+<ol>
+<li>L'utilisateur lance l'application.</li>
+<li>Une application utilisateur classique recherche les données du Registre dans la zone <b>HKEY_LOCAL_MACHINE<wbr>\Software\Policies</b> réservée à la Stratégie de groupe. Si l'application trouve ce dont elle a besoin, elle ne cherche pas plus loin.
+<p>Cependant, une application modifiant ou remplaçant des fonctions au niveau du système d'exploitation (telle que la commande <b>Exécuter</b>) et qui, par conséquent, affecte également le comportement d'autres applications, peut faire des recherches dans la clé réservée aux Stratégies de groupe suivante&nbsp;: <br> <b>HKEY_LOCAL_MACHINE<wbr>\Software\Microsoft\Windows<wbr>\CurrentVersion\Policies</b>.<br> Si l'application trouve ce dont elle a besoin, elle ne cherche pas plus loin.
+</p>
+</li>
+
+<li>L'application cherche les données de Registre <b>HKEY_LOCAL_MACHINE</b> en dehors de la zone réservée aux Stratégies de groupe et, si elle trouve ce dont elle a besoin, ne cherche pas plus loin.</li>
+<li>L'application cherche les données du Registre <b>HKEY_CURRENT_USER</b> hors de la zone réservée aux Stratégies de groupe. Si elle trouve ce dont elle a besoin, elle ne cherche pas plus loin.</li>
+<li>L'application utilise les fichiers .ini (ce qui est déconseillé) ou les paramètres par défaut.</li>
+</ol>
+
+<p>Il se peut que les applications Windows&nbsp;XP natives récemment créées n'effectuent que les trois premières étapes. Les applications utilisant une Stratégie de groupe sous Windows&nbsp;XP, mais demeurant compatibles avec les anciennes versions de Windows, traitent également l'étape 4 lorsqu'elles fonctionnent sur des anciens systèmes d'exploitation. Les applications antérieures à Windows&nbsp;2000 ignorent toujours les étapes 2 et 3 et passent directement à l'étape 4.</p>
+
+<p>L'ordre dans lequel se déroule cette séquence des événements implique les facteurs suivants :
+<ul>
+<li>Dans le cas d'applications correctement écrites qui s'exécutent sur des clients Windows&nbsp;XP, la Stratégie de groupe a priorité sur la stratégie système de Windows&nbsp;NT&nbsp;4.0.</li>
+<li>Les anciennes versions des applications (qui n'utilisent pas Active Directory et la Stratégie de groupe) continuent à fonctionner sur des ordinateurs Windows&nbsp;XP comme elles le faisaient sous Windows&nbsp;NT&nbsp;4.0.</li>
+<li>Les paramètres <b>HKEY_LOCAL_MACHINE</b> ont priorité sur les paramètres <b>HKEY_CURRENT_USER</b>, comme c'était le cas sous Windows&nbsp;NT&nbsp;4.0.</li>
+</ul>
+
+</p>
+
+<p>Pour plus d'informations, consultez&nbsp;:
+<ul>
+<li><a id="specloc" href="orderofevents.htm">Ordre des événements lors du démarrage et de l'ouverture de session</a></li>
+<li><a id="specloc" href="orderuser.htm">Ordre de traitement des paramètres</a></li>
+<li><a id="specLoc" href="sag_inherit.htm">Héritage de stratégies</a></li>
+<li><a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=203" title="http://www.microsoft.com/" target="_blank" rel="noopener">Livre blanc sur la Stratégie de groupe</a><span class="printOnly"> (http://www.microsoft.com/)</span> sur le site Web de Microsoft</li>
+<li><a id="specloc" href="gpe_resources.htm">Ressources</a></li>
+</ul>
+
+
+</p>
+
+</body>
+</html>
+
+

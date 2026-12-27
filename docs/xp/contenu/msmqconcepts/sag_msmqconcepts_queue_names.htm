@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Noms des files d'attente</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+<h1><a name="wr_queuenames">Noms des files d'attente</a></h1>
+
+<p>Les sections suivantes décrivent les différentes manières de désigner les files d'attente Message Queuing. Les files d'attente sont spécifiées par <i>nom de chemin d'accès</i> et <i>nom de format</i>. Pour plus d'informations sur les types de files mentionnées ici, consultez <a id="specLoc" href="sag_msmqconcepts1_3.htm">Type de file</a>.</p>
+
+<h2><a name="wr_pathnames">Noms de chemins d'accès</a></h2>
+
+<p>Le nom de chemin d'accès d'une file d'attente se compose du nom de l'ordinateur hébergeant la file d'attente et du nom de la file séparés par une barre oblique comme suit&nbsp;: <i>NomOrdinateur</i>\<i>NomFile</i> ou .\<i>NomFile</i> pour une file d'attente publique située sur l'ordinateur local. Les noms des files d'attente privées sont précédés de la chaîne private$ entre barres obliques. Par conséquent, le nom de chemin d'accès d'une file d'attente privée a la forme suivante : <i>NomOrdinateur</i>\private$\<i>NomFile</i> ou .\private$\<i>NomFile</i> pour une file d'attente privée située sur l'ordinateur local.</p>
+
+<h2><a name="wr_formatnames">Noms de formats</a></h2>
+
+<p>Les noms de formats sont essentiellement utilisés par les applications Message Queuing pour exécuter certaines tâches par programmation. Toutefois, ils sont également utilisés dans des tâches administratives telles que créer des noms de formats multi-éléments, et les administrateurs doivent comprendre les noms de formats pour prendre des décisions appropriées. Les sections suivantes décrivent la plupart des types de noms de formats utilisés dans Message Queuing.</p>
+
+<h3><a name="wr_directformatnames">Noms de formats directs</a></h3>
+
+<p>Les noms de formats directs sont utilisés pour faire référence à des files d'attente publiques ou privées sans accéder au service d'annuaire. Message Queuing peut utiliser les informations fournies par les noms de formats directs pour envoyer des messages directement à leur destination. Par conséquent, les noms de format directs peuvent être utilisés pour envoyer et recevoir des messages en mode de groupe de travail, pour envoyer de messages à des ordinateurs sur Internet et pour envoyer des messages directement à un ordinateur.</p>
+
+<p>Les noms de formats directs contiennent la chaîne <code>DIRECT=</code> suivie de l'emplacement et du nom de la file d'attente. Le format général des noms de formats directs des files d'attente publiques, privées, système et à URL est indiqué ci-dessous&nbsp;:</p>
+
+<p><code>DIRECT=<i>AdresseOrdinateur</i>\<i>NomFilePublique</i><br> DIRECT=<i>AdresseOrdinateur</i>\PRIVATE$\<i>NomFile</i><br> DIRECT=<i>AdresseOrdinateur</i>\SYSTEM$;<i>NomFileSystème</i><br> DIRECT=HTTP://<i>AdresseURL</i>\msmq\<i>NomFilePublique</i><br> DIRECT=HTTPS://<i>AdresseURL</i>\msmq\<i>NomFilePublique</i><br> DIRECT=HTTPS://<i>AdresseURL</i>\msmq\private$\<i>NomFilePrivée</i></code></p>
+
+<p>L'adresse de l'ordinateur peut être spécifiée de deux manières&nbsp;: en tant qu'adresse réseau de l'ordinateur cible (avec le protocole réseau, TCP) ou en tant que nom quelconque pour l'ordinateur cible pris en charge en mode natif par le système d'exploitation sous-jacent (OS sert à indiquer que le protocole natif de l'ordinateur doit être utilisé). Les exemples suivants illustrent ces deux formes&nbsp;:</p>
+
+<p><code>DIRECT=TCP:157.18.3.1\MaFilePublique<br> DIRECT=OS:elvisp.ms.com\MaFilePublique</code></p>
+
+<p>Dans le cas d'une file d'attente à nom d'URL, le nom de la file est précédé de la chaîne <code>msmq</code> séparée par une barre oblique. Les noms au format HTTP peuvent utiliser des barres obliques avant ou inverses pour séparer leurs composants (les autres noms de formats nécessitent des barres obliques inverses). Par exemple, les deux noms de formats suivants permettent de faire référence à «&nbsp;MaFilePublique&nbsp;».</p>
+<p><code>DIRECT=HTTP://<i>AdresseURL</i>/msmq/MaFilePublique<br> DIRECT=HTTP://<i>AdresseURL</i>\msmq\MaFilePublique</code></p>
+
+<h3><a name="wr_publicformatnames">Noms de formats publics</a></h3>
+
+<p>Les noms de formats publics servent à référencer des files d'attente publiques. Les files d'attente publiques peuvent également être référencées par des noms de formats directs. Lorsqu'un nom de format public est utilisé, Message Queuing utilise son algorithme de routage interne pour définir la route vers la file de destination. Lorsqu'un nom de format direct est utilisé, le message est envoyé directement à la file de destination.</p>
+
+<p>Lorsque Message Queuing détecte un nom de format public, il interroge le service d'annuaire pour déterminer l'ordinateur qui héberge actuellement la file d'attente, le protocole qu'utilise l'ordinateur et toutes les informations dont il a besoin pour router un message vers la file d'attente.</p>
+
+<p>Les noms de formats publics contiennent la chaîne <code>PUBLIC=</code> suivie de l'identificateur qui a été affecté à la file lors de sa création. Cet identificateur est le GUID répertorié pour l'objet file d'attente dans Active Directory. Le format général utilisé pour référencer une file d'attente publique et son journal de file d'attente associé est présenté ci-dessous&nbsp;:</p>
+
+<p><code>PUBLIC=<i>GUIDFile</i><br> PUBLIC=<i>GUIDFile</i>;JOURNAL</code></p>
+
+<p>Un nom de format public est strictement équivalent à l'identificateur de la file d'attente à ceci près qu'il a un format de chaîne plutôt que de données binaires. Ci-dessous un exemple de chaîne de nom de format public (notez que la chaîne de nom de format est une chaîne Unicode terminée par un caractère nul).</p>
+
+<p><code>PUBLIC=308FB580-1EB2-11CA-923B-08002B1075A7</code><p>
+
+<p>Notez que l'emplacement de la file publique (l'ordinateur hébergeant spécifiquement la file d'attente) ne fait pas partie de son nom de format public. Cela permet aux opérations de messages de se réaliser lorsque vous utilisez des noms de formats publics quel que soit l'emplacement de la file d'attente. Lorsqu'une file d'attente publique est repositionnée sur un autre ordinateur, son nom de format demeure valide. Ce n'est pas vrai des noms de formats directs qui sont associés à un emplacement spécifique.</p>
+
+<h3><a name="wr_privateformatnames">Noms de formats privés</a></h3>
+
+<p>Les noms de formats privés servent à référencer des files d'attente privées. Les files d'attente privées peuvent également être référencées par des noms de formats directs. Lorsqu'un nom de format privé est utilisé, Message Queuing utilise son algorithme de routage interne pour définir la route vers la file de destination. Lorsqu'un nom de format direct est utilisé, le message est envoyé directement à la file de destination.</p>
+
+<p>Lorsque Message Queuing détecte un nom de format privé, il ne consulte pas le service d'annuaire pour obtenir des informations sur la file d'attente. Toutefois, il utilise le service d'annuaire pour rechercher des informations sur l'ordinateur à des fins de routage.</p>
+
+<p>Les noms de formats privés contiennent la chaîne <code>PRIVATE=</code> suivie de l'identificateur de l'ordinateur où la file est inscrite et d'un numéro hexadécimal identifiant la file. Le format général utilisé pour référencer une file d'attente privée et son journal associé est présenté ci-dessous&nbsp;:</p>
+
+<p><code>PRIVATE=<i>GUIDOrdinateur</i>\<i>NuméroFile</i><br> PRIVATE=<i>GUIDOrdinateur</i>\<i>NuméroFile</i>;JOURNAL</code></p>
+
+<p>Ci-dessous un exemple de chaîne de nom de format privé (notez que la chaîne de nom de format est une chaîne Unicode terminée par un caractère nul).</p>
+
+<p><code>PRIVATE=ae0c5671-f190-12ce-ae10-00dd0114290f\0000000d</code></p>
+
+<h3><a name="wr_dlformatnames">Noms de formats de listes de distribution</a></h3>
+
+<p>Les noms de listes de distribution sont utilisés pour référencer les listes de distribution (objets Groupe) stockées dans Active Directory. L'identificateur de liste de distribution est le GUID répertorié pour l'objet liste de distribution (groupe) dans Active Directory.</p>
+
+<p>Les noms de formats de listes de distribution contiennent la chaîne <code>DL=</code> suivie de l'identificateur de liste de distribution. Cet identificateur est le GUID répertorié pour l'objet liste de distribution dans Active Directory. Ci-après le format général utilisé pour référencer une liste de distribution avec son nom de domaine&nbsp;(facultatif) :</p>
+
+<p><code>DL=<i>GUIDListeDistribution</i>[@<i>NomDomaine</i>]</code></p>
+
+<p>Ci-dessous un exemple de chaîne de nom de format de liste de distribution (notez que la chaîne de nom de format est une chaîne Unicode terminée par un caractère nul).</p>
+
+<p><code>DL=ae0c5671-f190-12ce-ae10-00dd0114290f</code></p>
+
+<p>Un nom de format de liste de distribution peut être un élément d'un nom de format multi-éléments et, à ce titre, l'analogie avec un nom de format de file d'attente est préservée.</p>
+
+<p>Pour plus d'informations sur les listes de distribution, consultez <a id="specLoc" href="sag_msmqconcepts_multiple_dest.htm#wr_distlists">Listes de distribution</a>.</p>
+
+<h3><a name="wr_multielementname">Noms de formats multi-éléments</a></h3>
+
+<p>Un nom de format multi-éléments est formé par la concaténation d'un ou plusieurs noms de formats publics, privés, directs, ou de listes de distribution séparés par des virgules. Par conséquent, différents types de noms de formats utilisés dans Message Queuing peuvent être utilisés conjointement en tant qu'éléments d'un nom de format multi-éléments. Ci-dessous, un nom de format multi-éléments qui contient un nom de format direct, un nom de format public et un nom de format de liste de distribution.</p>
+
+<p><code>DIRECT=<i>AdresseOrdinateur</i>\<i>NomFile</i>,PUBLIC=<i>GUIDFile</i>,DL=<i>GUID_LD</i></code></p>
+
+<p>Notez qu'un nom de format multi-éléments contenant un élément pointant vers une file d'attente publique ou une liste de distribution ne peut pas être utilisé sans accès à Active Directory.</p>
+
+<p>Les noms de formats multi-éléments ne peuvent pas contenir les noms de formats de files en lecture seule, telles que les journaux de files, d'ordinateurs ou de lettres mortes. Une erreur est renvoyée si le nom de format d'une file d'attente en lecture seule est inclus dans le nom de format multi-éléments.</p>
+
+<p>Pour plus d'informations sur les noms de formats multi-éléments, consultez <a id="specLoc" href="sag_msmqconcepts_multiple_dest.htm#wr_multielement">Noms de formats multi-éléments</a>.</p>
+
+<p>Pour plus d'informations sur ces noms de formats ou d'autres types de noms de formats tels que les noms de formats de machines et de connecteurs, consultez le Kit de développement logiciel (SDK) de Message Queuing. Pour plus d'informations sur l'accès à Message Queuing SDK, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts_other_info.htm#wr_msmqsdk">Kit de développement de plate-forme <noloc>Microsoft</noloc></a>.</p>
+
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble des quotas de disque</title>
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Vue d'ensemble des quotas de disque</h1>
+<p>Les quotas de disque suivent et contrôlent l'utilisation de l'espace disque des <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volumes</a> <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. Les <a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateurs</a> peuvent configurer Windows pour&nbsp;:</p>
+<ul>
+<li>empêcher toute nouvelle utilisation de l'espace disque et enregistrer un événement lorsqu'un utilisateur dépasse la limite d'espace disque qui lui est allouée&nbsp;;</li>
+<li>enregistrer un événement lorsqu'un utilisateur dépasse son niveau d'avertissement d'espace disque, c'est-à-dire le point auquel il ou elle approche sa limite de quota.</li>
+</ul>
+
+<p>En activant les quotas de disque, vous pouvez définir deux valeurs&nbsp;: la limite de quota de disque et le niveau d'avertissement de quota de disque. Par exemple, vous pouvez définir pour un utilisateur une limite de quota de disque de 500&nbsp;Mo et un niveau d'avertissement de 450&nbsp;Mo. Dans ce cas, l'utilisateur ne peut pas stocker plus de 500&nbsp;Mo d'informations dans des fichiers sur le volume. Si l'utilisateur stocke plus de 450&nbsp;Mo d'informations sur le volume, vous pouvez faire enregistrer un événement système par le système de quotas de disque. Pour administrer des quotas sur un volume, vous devez être un membre du groupe Administrateurs. Pour obtenir des instructions sur la définition de valeurs de quota de disque, consultez <a id="specLoc" href="nt_quota_assigndefaultlimitwarningtonewusers.htm">Pour affecter des valeurs de quota par défaut</a>.</p>
+<p>Vous pouvez configurer les quotas de disque sans pour autant interdire aux utilisateurs de dépasser leur limite de quota. L'activation des quotas sans limitation de l'utilisation de l'espace disque s'avère utile si vous ne voulez pas interdire l'accès à un volume, mais souhaitez suivre l'utilisation de l'espace disque par utilisateur. Vous pouvez également spécifier si le système doit enregistrer un événement lorsque des utilisateurs dépassent leur niveau d'avertissement ou leur limite de quota.</p>
+
+<p>Lorsque vous activez les quotas de disque pour un volume, l'utilisation de ce volume par tous les utilisateurs est automatiquement suivie à partir de ce point.</p>
+
+<p>Vous pouvez activer les quotas sur des volumes locaux, des volumes réseau et des lecteurs amovibles à condition qu'ils soient au format NTFS. En outre, les volumes réseau doivent être partagés depuis le répertoire racine du volume et les lecteurs amovibles doivent également être partagés. Les volumes formatés avec la version de NTFS utilisée dans Windows&nbsp;NT&nbsp;4.0 sont mis à niveau automatiquement par le programme d'installation de Windows.</p>
+
+<p>Vous ne pouvez pas utiliser la compression des fichiers pour éviter le dépassement des limites de quota des utilisateurs car le suivi des fichiers compressés tient compte de la taille des fichiers non compressés. Par exemple, si un fichier de 50&nbsp;Mo est compressé à 40&nbsp;Mo, Windows prend en compte la taille d'origine du fichier de 50&nbsp;Mo pour la limite de quota.</p>
+
+<p>Inversement, Windows effectue le suivi de l'utilisation du volume en matière de dossiers compressés et calcule la limite de quota en fonction de la taille des dossiers compressés. Par exemple, si un dossier de 500&nbsp;Mo est compressé à 300&nbsp;Mo, Windows prend seulement en compte la taille de 300&nbsp;Mo pour la limite de quota.</p>
+
+</body>
+</html>
+
+
+
+ 
+ 

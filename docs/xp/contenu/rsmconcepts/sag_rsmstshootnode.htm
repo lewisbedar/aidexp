@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="H1_19196967">Résolution des problèmes</a></h1>
+
+
+
+<p>Cette rubrique décrit les procédures de résolution des incidents relatifs au Stockage amovible et aux bibliothèques. Des incidents peuvent survenir lorsque le Stockage amovible essaie de configurer automatiquement des bibliothèques automatisées.</p>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#"><noloc>Windows</noloc> ne peut pas détecter la bibliothèque après son installation</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La <a class="glossaire" role="button" tabindex="0" title="Système de stockage des données, habituellement gérées par le Stockage amovible. Une bibliothèque est constituée d&#x27;un support amovible (notamment des bandes ou des disques) et d&#x27;un périphérique matériel capable de lire et d&#x27;écrire sur ce support. Il existe deux types principaux de bibliothèques : les lecteurs de bibliothèque sur bande automatisés (périphériques automatisés à plusieurs lecteurs acceptant plusieurs supports) et des bibliothèques de lecteurs autonomes (périphériques non automatisés à un seul lecteur). Les lecteurs de bibliothèques sur bande automatisés sont également appelés jukebox ou changeurs.">bibliothèque</a> n'est peut-être pas prise en charge par <noloc>Windows</noloc>.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que la bibliothèque figure dans la Liste du matériel compatible de <noloc>Microsoft</noloc> <noloc>Windows</noloc>. <noloc><span class="reuse" id="link_compatibility">XOX</span></noloc> Assurez-vous que la bibliothèque a été configurée conformément aux instructions appropriées.</p>
+
+
+
+<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La bibliothèque n'est peut-être pas correctement connectée à votre ordinateur.</p>
+
+
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que la bibliothèque est correctement connectée à votre ordinateur. Si une bibliothèque automatisée est connectée à une carte hôte <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">SCSI</a> (au moyen d'un câble SCSI), assurez-vous qu'aucun ID SCSI n'est en conflit avec d'autres périphériques connectés à votre ordinateur, comme un lecteur de disque dur ou un lecteur de CD-ROM. En outre, assurez-vous que tous les câbles sont correctement installés, conformément aux règles de fonctionnement SCSI. Veillez en particulier à respecter la longueur maximale autorisée pour ce type de câbles.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le Stockage amovible a interrompu le processus de configuration automatique d'une bibliothèque automatisée</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Il arrive parfois que <noloc>Windows</noloc> configure un lecteur à l'intérieur d'une bibliothèque automatisée avant que celle-ci ait été configurée. Dans ce cas, le Stockage amovible interrompt le processus de configuration aussitôt que <noloc>Windows</noloc> a achevé la configuration de la bibliothèque.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que <noloc>Windows</noloc> a reconnu la bibliothèque et les lecteurs associés, et a correctement configuré les pilotes de périphérique.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le Stockage amovible n'a pas pu configurer automatiquement une bibliothèque automatisée</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause:</b>&nbsp;&nbsp;La bibliothèque ne prend peut-être pas en charge la détection d'adresse des éléments de lecteur. Par conséquent, le Stockage amovible ne peut pas connecter chaque lecteur de la bibliothèque à une baie de disques donnée.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;N'utilisez que des bibliothèques prenant en charge la détection d'adresse des éléments de lecteur et connectez tous les lecteurs de bibliothèque au même bus SCSI que la baie de disques associée. Pour savoir si votre bibliothèque prend en charge la détection d'adresse des éléments de lecteur, consultez le fabricant de la bibliothèque.</p>
+
+
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si le Stockage amovible ne peut toujours pas configurer automatiquement votre bibliothèque correctement, vous devrez y procéder manuellement. Cependant, n'utilisez cette méthode que si elle est absolument nécessaire, car les bibliothèques configurées manuellement ne reconnaissent pas les modifications apportées à la configuration du système et impliquent également des modifications du registre. Pour plus d'informations sur la configuration manuelle des bibliothèques, consultez le <i>Kit de Ressources Techniques <noloc><span class="reuse" id="windowsxp">XOX</span></noloc></i>.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">La bibliothèque est correctement configurée, mais elle fonctionne mal</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Ce type d'incident peut être dû à des erreurs des périphériques matériels.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Consultez le journal des événements du système <noloc>Windows</noloc> pour plus de détails. Vous pouvez utiliser l'Observateur d'événements pour consulter les messages d'erreur stockés dans le journal des événements. Recherchez les messages d'erreur relatifs au Stockage amovible, ainsi qu'aux périphériques, lecteurs et contrôleurs afin d'identifier précisément la source du problème. Une fois que vous avez écarté le Stockage amovible comme source du problème, prenez contact avec le fabricant de la bibliothèque.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Lors de la configuration d'un pool de médias, le Stockage amovible ne peut pas détecter le type de média</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La bibliothèque ne contient peut-être aucun disque ni aucune bande.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Avant de créer un pool de <a class="glossaire" role="button" tabindex="0" title="Tout objet fixe ou amovible qui stocke des données de l&#x27;ordinateur. Il s&#x27;agit, par exemple, des disques durs, des disquettes, des bandes et des disques compacts.">médias</a>, insérez les médias dans chaque bibliothèque automatisée que vous voulez contrôler par le Stockage amovible.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous ne pouvez pas définir ou modifier la sécurité pour le Stockage amovible</a>.</p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le Stockage amovible exige que vous disposiez des autorisations d'administration pour effectuer ces opérations.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que vous vous êtes connecté avec les autorisations d'administration.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+

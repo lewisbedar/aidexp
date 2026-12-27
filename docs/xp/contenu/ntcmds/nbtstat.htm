@@ -1,0 +1,464 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Nbtstat</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Nbtstat</h1>
+
+
+
+<p>Affiche les statistiques du protocole NetBIOS sur TCP/IP (NetBT), les tables de noms NetBIOS associées à l'ordinateur local et aux ordinateurs distants ainsi que le cache de noms NetBIOS. <b>Nbtstat</b> permet d'actualiser le cache de noms NetBIOS et les noms inscrits avec le service de nom Internet Windows (WINS). Utilisée sans paramètres, la commande <b>nbtstat</b> affiche l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>nbtstat</b> <wbr>[<b>-a</b> <i>NomDistant</i>] <wbr>[<b>-A</b> <i>AdresseIP</i>] <wbr>[<b>-c</b>] <wbr>[<b>-n</b>] <wbr>[<b>-r</b>] <wbr>[<b>-R</b>] <wbr>[<b>-RR</b>]  <wbr>[<b>-s</b>] <wbr>[<b>-S</b>] <wbr>[<i>Intervalle</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-a</b> <i>NomDistant</i></dt>
+
+
+
+	<dd>Affiche la table de noms NetBIOS d'un ordinateur distant, <i>NomDistant</i> étant le nom NetBIOS de l'ordinateur distant. La table de noms NetBIOS est la liste de noms NetBIOS correspondant aux applications NetBIOS qui s'exécutent sur l'ordinateur.</dd>
+
+
+
+	<dt><b>-A</b> <i>AdresseIP</i></dt>
+
+
+
+	<dd>Affiche la table de noms NetBIOS d'un ordinateur distant spécifié par son adresse IP (en notation décimale pointée).</dd>
+
+	
+
+	<dt><b>-c</b></dt>
+
+
+
+	<dd>Affiche le contenu du cache de noms NetBIOS, la table de noms NetBIOS et les adresses IP correspondantes.</dd>
+
+
+
+	<dt><b>-n</b></dt>
+
+
+
+	<dd>Affiche la table de noms NetBIOS de l'ordinateur local. L'état <b>Inscrit</b> indique que le nom a été inscrit, par diffusion ou à l'aide d'un serveur WINS.</dd>
+
+	
+
+	<dt><b>-r</b></dt>
+
+
+
+	<dd>Affiche les statistiques de la résolution de noms NetBIOS. Sur un ordinateur <noloc>Windows&nbsp;XP</noloc> configuré pour utiliser WINS, ce paramètre renvoie le nombre de noms qui ont été résolus et inscrits par diffusion et par WINS.</dd>
+
+	
+
+	<dt><b>-R</b></dt>
+
+
+
+	<dd>Purge le contenu du cache de noms NetBIOS, puis charge à nouveau les entrées #PRE-tagged à partir du fichier Lmhosts.</dd>
+
+
+
+	<dt><b>-RR</b></dt>
+
+
+
+	<dd>Libère, puis actualise les noms NetBIOS pour l'ordinateur local inscrit par des serveurs WINS.</dd>
+
+
+
+	<dt><b>-s</b></dt>
+
+
+
+	<dd>Affiche les sessions NetBIOS client et serveur en essayant de convertir l'adresse IP de destination en nom.</dd>
+
+	
+
+	<dt><b>-S</b></dt>
+
+
+
+	<dd>Affiche les sessions NetBIOS client et serveur, en répertoriant les ordinateurs distants par adresse IP de destination uniquement.</dd>
+
+
+
+	<dt><i>Intervalle</i></dt>
+
+
+
+	<dd>Répète l'affichage des statistiques sélectionnées en observant une pause égale à <i>Intervalle</i> secondes entre chaque affichage. Appuyez sur CTRL+C pour interrompre l'affichage des statistiques. Si ce paramètre est omis, <b>nbtstat</b> n'imprime qu'une seule fois les informations de configuration.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+	<li>
+
+	Les paramètre de la ligne de commande <b>nbtstat</b> respectent la casse.
+
+	</li>
+
+    <li>
+
+    Le tableau suivant décrit les colonnes générées par <b>nbtstat</b>.
+
+	<table width="100%">
+
+<tr>
+
+<th>Titre</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>Entrée</b></td>
+
+<td>Nombre d'octets reçus.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Sortie</b></td>
+
+<td>Nombre d'octets envoyés.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Ent/Sor</b></td>
+
+<td>Indique le sens de la connexion&nbsp;: de l'ordinateur local vers un autre système (connexion sortante) ou d'un autre système vers l'ordinateur local (connexion entrante).</td>
+
+</tr>
+
+<tr>
+
+<td><b>Vie</b></td>
+
+<td>Temps restant avant la purge d'une entrée du cache de table des noms.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Nom local</b></td>
+
+<td>Nom NetBIOS local associé à la connexion.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Hôte distant</b></td>
+
+<td>Nom ou adresse IP associé à l'ordinateur distant.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&lt;03&gt;</b></td>
+
+<td> Dernier octet d'un nom NetBIOS converti en notation hexadécimale. Chaque nom NetBIOS contient 16 caractères. Le dernier octet revêt souvent une importance particulière dans la mesure où un même nom (au dernier octet près) peut apparaître plusieurs fois sur un ordinateur donné. Par exemple, &lt;20&gt; est un espace en texte ASCII.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Type</b></td>
+
+<td>Type de nom. Il peut s'agir d'un nom unique ou d'un nom de groupe.</td>
+
+</tr>
+
+<tr>
+
+<td><b>Statut</b></td>
+
+<td>Indique si le service NetBIOS de l'ordinateur distant est actif (Inscrit) ou si un nom d'ordinateur identique a enregistré le même service (Conflit).</td>
+
+</tr>
+
+<tr>
+
+<td><b>État</b></td>
+
+<td>État des connexions NetBIOS.</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+	<li>
+
+	Le tableau suivant décrit les états de connexion NetBIOS possibles.
+
+	<table width="100%">
+
+<tr>
+
+<th>État</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Connecté</td>
+
+<td>Une session est établie.</td>
+
+</tr>
+
+<tr>
+
+<td>Associé</td>
+
+<td>Un point terminal de la connexion a été créé et associé à une adresse IP.</td>
+
+</tr>
+
+<tr>
+
+<td>Écoute</td>
+
+<td>Ce point terminal est disponible pour une connexion entrante.</td>
+
+</tr>
+
+<tr>
+
+<td>Inactif</td>
+
+<td>Ce point terminal a été ouvert, mais ne peut pas être connecté.</td>
+
+</tr>
+
+<tr>
+
+<td>Connexion</td>
+
+<td>Une session est en phase de connexion et le mappage du nom de la destination en adresse IP est en cours de résolution.</td>
+
+</tr>
+
+<tr>
+
+<td>Acceptation</td>
+
+<td>Une session entrante est en cours de validation et la connexion est imminente.</td>
+
+</tr>
+
+<tr>
+
+<td>Reconnecter</td>
+
+<td>Une session tente de se reconnecter (après l'échec de la première tentative).</td>
+
+</tr>
+
+<tr>
+
+<td>Sortant</td>
+
+<td>Une session est en phase de connexion et la connexion TCP est en cours de création.</td>
+
+</tr>
+
+<tr>
+
+<td>Entrant</td>
+
+<td>Une session entrante est en phase de connexion.</td>
+
+</tr>
+
+<tr>
+
+<td>Déconnexion</td>
+
+<td>Une session est en phase de déconnexion.</td>
+
+</tr>
+
+<tr>
+
+<td>Déconnecté</td>
+
+<td>L'ordinateur local a demandé une déconnexion et attend la confirmation du système distant.</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+	<li>
+
+	Cette commande est disponible uniquement si le <b>Protocole Internet (TCP/IP)</b> est installé comme composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.
+
+	</li>
+
+    </ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher la table de noms NetBIOS de l'ordinateur distant dont le nom NetBIOS est CORP07, tapez&nbsp;:</p>
+
+<p><b>nbtstat -a CORP07</b></p>
+
+
+
+<p>Pour afficher la table de noms NetBIOS de l'ordinateur distant dont l'adresse IP est 10.0.0.99, tapez&nbsp;:</p>
+
+<p><b>nbtstat -A 10.0.0.99</b></p>
+
+
+
+<p>Pour afficher la table de noms NetBIOS de l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>nbtstat -n</b></p>
+
+
+
+<p>Pour afficher le contenu du cache de noms NetBIOS de l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>nbtstat -c</b></p>
+
+
+
+<p>Pour purger le cache de noms NetBIOS et recharger les entrées #PRE-tagged du fichier Lmhosts local, tapez&nbsp;:</p>
+
+<p><b>nbtstat -R</b></p>
+
+
+
+<p>Pour libérer les noms NetBIOS inscrits avec le serveur WINS et les inscrire à nouveau, tapez&nbsp;:</p>
+
+<p><b>nbtstat -RR</b></p>
+
+
+
+<p>Pour afficher les statistiques de session NetBIOS par adresse IP toutes les cinq secondes, tapez&nbsp;:</p>
+
+<p><b>nbtstat -S 5</b></p>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+

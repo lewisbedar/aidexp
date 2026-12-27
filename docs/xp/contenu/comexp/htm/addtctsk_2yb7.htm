@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Controlling Background Tracing</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_controlling_trace_settings"></a>Contrôle du traçage en arrière-plan</h2>
+
+<p>DTC fournit une boîte de dialogue vous permettant de contrôler le traçage en arrière-plan. Cette boîte de dialogue est uniquement destinée au traçage en arrière-plan&nbsp;; vous ne pouvez pas l'utiliser pour contrôler le traçage de transactions individuelles ou pour contrôler à distance les paramètres de trace.</p>
+
+<p><b>Pour contrôler les paramètres de trace en arrière-plan</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur Propriétés.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Cliquez sur le bouton <b>Options de traçage</b>. La boîte de dialogue <b>Options de traçage</b> s'affiche alors. </li>
+</ol>
+
+<p>La boîte de dialogue <b>Options de traçage</b> vous permet de définir les options de sortie et d'enregistrement dans le journal. Pour plus d'informations, consultez les sections suivantes concernant la définition des options de sortie et d'enregistrement dans le journal.</p>
+
+<p><b>Définition des options de sortie</b></p>
+
+<p>Par défaut, les options <b>Suivre les transactions abandonnées</b> et <b>Suivre les transactions à long terme</b> sont activées.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Si la case à cocher <b>Suivre les transactions</b> de niveau supérieur ou la case à cocher <b>Sortie de suivi</b> du niveau le plus haut est désactivée, les options de traçage par défaut sont alors désactivées.</p>
+
+<p><b>Pour définir le type de traçage à activer ou à désactiver</b>
+
+<ol>
+	<li>Affichez la boîte de dialogue <b>Options de traçage</b> comme décrit dans la procédure précédente. <br><br></li>
+
+	<li>Dans le panneau <b>Options de sortie</b>, activez ou désactivez la case à cocher appropriée. Les choix sont les suivants&nbsp;:
+<ul type="disc">
+	<li><b>Suivre toutes les transactions</b><br><br></li>
+
+	<li><b>Suivre les transactions abandonnées</b><br><br></li>
+
+	<li><b>Suivre les transactions à long terme</b></li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p><b>Définition des options d'enregistrement dans le journal</b></p>
+
+<p>Les options d'enregistrement dans le journal vous permettent de contrôler les données de trace dans le fichier journal. </p>
+
+<p><b>Pour définir les options d'enregistrement dans le journal</b>
+
+<ol>
+	<li>Affichez la boîte de dialogue <b>Options de traçage</b> comme décrit au début de cette page. <br><br></li>
+
+	<li>Dans le panneau <b>Options d'enregistrement</b>, cliquez sur l'une des options suivantes&nbsp;:
+<ul type="disc">
+	<li><b>Nouvelle session</b>&nbsp;&nbsp;&nbsp;Cliquez sur ce bouton pour démarrer une nouvelle session de suivi. Lors du démarrage d'une nouvelle session, DTC effectue une sauvegarde du fichier journal existant, s'il en existe un.<br><br></li>
+
+	<li><b>Arrêter la session</b>&nbsp;&nbsp;&nbsp;Cliquez sur ce bouton pour arrêter une session de suivi en cours. L'arrêt d'une session de suivi entraîne le déverrouillage du fichier journal de trace, de manière à pouvoir le supprimer si nécessaire.<br><br></li>
+
+	<li><b>Purger les données</b>&nbsp;&nbsp;&nbsp;Cliquez sur ce bouton pour déplacer toutes les données des zones de mémoire tampon vers le fichier journal sur disque. Vous devez cliquer sur ce bouton avant d'afficher les données de trace, afin de vous assurer que toutes les données de trace en mémoire sont envoyées vers le disque&nbsp;; sinon, certaines données de trace risquent de ne pas apparaître dans le fichier journal lorsque vous l'affichez. Les performances de votre système risquent d'être affectées si vous cliquez sur ce bouton. Une fois la session de suivi arrêtée, ce bouton est désactivé.<br><br></li>
+
+	<li><b>Taille max. de la mémoire tampon (taille TaillePage)</b>&nbsp;&nbsp;&nbsp;Modifiez cette valeur pour changer le nombre maximal de zones de mémoire tampon autorisé. La valeur maximale par défaut est&nbsp;25. Si l'augmentation de cette limite est recommandée, DTC écrit un message dans l'Observateur d'événements. Cette mémoire est extraite de la mémoire tampon non paginable. Par conséquent, si la quantité de mémoire disponible dans la mémoire tampon non paginable est insuffisante, vous ne pourrez peut-être pas définir un nombre élevé pour cette valeur. Dans ce cas, DTC affiche un message à cet effet. Si cela se produit, cliquez sur <b>OK</b>.</li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

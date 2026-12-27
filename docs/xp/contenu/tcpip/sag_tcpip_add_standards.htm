@@ -1,0 +1,738 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>RFC TCP/IP</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="sag_tcpip_add_standards">RFC TCP/IP</a></h1>
+
+
+
+<p>Les normes relatives &agrave; <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> sont publi&eacute;es dans une s&eacute;rie de documents appel&eacute;s RFC (Request for Comments). Les RFC sont une s&eacute;rie de rapports, propositions de protocoles et standards de protocoles d&eacute;crivant le fonctionnement interne de TCP/IP et d'Internet.</p>
+
+
+
+<p>Les standards TCP/IP sont toujours publi&eacute;s en tant que RFC, mais les RFC ne concernent pas tous des normes. Les RFC sont des propositions r&eacute;dig&eacute;es par des volontaires concernant un de nouveau protocole ou une sp&eacute;cification, soumises &agrave; l'IETF (Internet Engineering Task Force) et &agrave; d'autres groupes de travail. Les propositions soumises sont d'abord revues par un expert technique, un groupe de travail ou un &eacute;diteur de RFC, puis un &eacute;tat lui est affect&eacute;.</p>
+
+
+
+<p>Si un brouillon passe avec succ&egrave;s ce premier stade de test, il est envoy&eacute; dans la communaut&eacute; plus grande de Internet pour de plus amples commentaires et tests et un num&eacute;ro de RFC lui est affect&eacute;. Ce num&eacute;ro de RFC est constant.</p>
+
+
+
+<p>Si des modifications sont apport&eacute;es &agrave; la sp&eacute;cification propos&eacute;e, les brouillons r&eacute;vis&eacute;s ou mis &agrave; jour sont envoy&eacute;s en utilisant un nouveau num&eacute;ro de RFC (un num&eacute;ro sup&eacute;rieur au num&eacute;ro de RFC initial) afin d'identifier les documents plus r&eacute;cents.</p>
+
+
+
+<p>Il y a cinq affectations d'&eacute;tat pour les RFC dans le processus de normalisation, comme le montre le tableau ci-dessous.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>&Eacute;tat</th>
+
+<th>Description&nbsp;:</th>
+
+</tr>
+
+<tr>
+
+<td>Protocole standard</td>
+
+<td>Un protocole standard officiel de Internet.</td>
+
+</tr>
+
+<tr>
+
+<td>Protocole standard de brouillon</td>
+
+<td>Subit de nombreux tests et &eacute;tudes pour devenir un protocole standard.</td>
+
+</tr>
+
+<tr>
+
+<td>Protocole standard propos&eacute;</td>
+
+<td>Protocole pouvant devenir &agrave; l'avenir un protocole standard.</td>
+
+</tr>
+
+<tr>
+
+<td>Protocole exp&eacute;rimental</td>
+
+<td>Protocole con&ccedil;u pour faire des exp&eacute;riences. Un protocole exp&eacute;rimental n'est pas op&eacute;rationnel.</td>
+
+</tr>
+
+<tr>
+
+<td>Protocole d'informations</td>
+
+<td>Protocole mis au point par une autre organisation de normalisation et inclus pour les besoins de la communaut&eacute; Internet.</td>
+
+</tr>
+
+<tr>
+
+<td>Protocole historique</td>
+
+<td>Protocole qui a &eacute;t&eacute; pr&eacute;c&eacute;d&eacute; ou remplac&eacute; par un autre protocole.</td>
+
+</tr>
+
+</table>
+
+<h2><a name="H2_32107898"></a>RFC pour TCP/IP pour <noloc><span class="reuse" id="windowsxp">XOX</span></noloc></h2>
+
+
+
+<p>Le tableau suivant affiche les RFC prises en charge par le protocole TCP/IP et les services de prise en charge dans <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>
+
+Num&eacute;ro de RFC</th>
+
+<th>Titre</th>
+
+</tr>
+
+<tr>
+
+<td>768</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Complément TCP qui fournit un service de datagrammes sans connexion ne garantissant ni la remise des paquets ni leur classement dans l&#x27;ordre correct (semblable à IP).">User Datagram Protocol (UDP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>783</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Protocole utilisé par le serveur IntelliMirror pour télécharger les fichiers initiaux nécessaires pour commencer le processus d&#x27;amorçage-installation.">Trivial File Transfer Protocol (TFTP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>791</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Protocole TCP/IP prenant en charge le routage responsable de l&#x27;adressage IP, du routage, ainsi que de la fragmentation et du réassemblage des paquets IP.">Internet Protocol (IP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>792</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Protocole de maintenance requis dans la suite TCP/IP qui rapporte les erreurs et permet la mise en place d&#x27;une connectivité simple. Le protocole ICMP est utilisé par l&#x27;outil Ping dans ses opérations de dépannage TCP/IP.">Internet Control Message Protocol (ICMP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>793</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">Protocole TCP (Transmission Control Protocol)</a></td>
+
+</tr>
+
+<tr>
+
+<td>816</td>
+
+<td>Fault Isolation and Recovery</td>
+
+</tr>
+
+<tr>
+
+<td>826</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Dans TCP/IP, protocole qui utilise le trafic de diffusion sur le réseau local pour résoudre une adresse IP attribuée de manière logique à son adresse de couche de contrôle d&#x27;accès ou son adresse matérielle physique. &lt;p&gt;Dans ATM, le protocole ARP s&#x27;utilise de deux manières différentes. Dans le cas d&#x27;un classique IP sur ATM, le protocole ARP sert à résoudre les adresses en adresses matérielles ATM. Dans le cas d&#x27;une émulation de réseau local ATM, le protocole ARP sert à résoudre les adresses Ethernet/802.3 ou Token Ring en adresses matérielles ATM.&lt;/p&gt;">Address Resolution Protocol (ARP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>854</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;émulation de terminal largement répandu sur l&#x27;Internet pour se connecter aux ordinateurs en réseau. Telnet fait également référence à l&#x27;application qui utilise le protocole Telnet pour les utilisateurs qui se connectent à partir d&#x27;emplacements distants.">Protocole Telnet</a> (TELNET)</td>
+
+</tr>
+
+<tr>
+
+<td>862</td>
+
+<td>Echo Protocol (ECHO)</td>
+
+</tr>
+
+<tr>
+
+<td>863</td>
+
+<td>Discard Protocol DISCARD</td>
+
+</tr>
+
+<tr>
+
+<td>864</td>
+
+<td>Character Generator Protocol (CHARGEN)</td>
+
+</tr>
+
+<tr>
+
+<td>865</td>
+
+<td>Quote of the Day Protocol (QUOTE)</td>
+
+</tr>
+
+<tr>
+
+<td>867</td>
+
+<td>Daytime protocol (DAYTIME)</td>
+
+</tr>
+
+<tr>
+
+<td>894</td>
+
+<td>IP over Ethernet</td>
+
+</tr>
+
+<tr>
+
+<td>919</td>
+
+<td>Broadcasting Internet Datagrams</td>
+
+</tr>
+
+<tr>
+
+<td>922</td>
+
+<td>Broadcasting Internet Datagrams in the Presence of Subnets</td>
+
+</tr>
+
+<tr>
+
+<td>950</td>
+
+<td>Internet Standard Subnetting Procedure</td>
+
+</tr>
+
+<tr>
+
+<td>959</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Membre de la suite de protocoles TCP/IP, utilisé pour copier des fichiers entre deux ordinateurs sur Internet. Les deux ordinateurs doivent prendre en charge leur rôle FTP respectif : l&#x27;un doit être un client FTP et l&#x27;autre un serveur FTP.">File Transfer Protocol (FTP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>1001</td>
+
+<td>Protocol Standard for a NetBIOS Service on a TCP/UDP Transport: Concepts et m&eacute;thodes</td>
+
+</tr>
+
+<tr>
+
+<td>1002</td>
+
+<td>Protocol Standard for a NetBIOS Service on a TCP/UDP Transport: Sp&eacute;cifications d&eacute;taill&eacute;es</td>
+
+</tr>
+
+<tr>
+
+<td>1009</td>
+
+<td>Requirements for Internet Gateways</td>
+
+</tr>
+
+<tr>
+
+<td>1034</td>
+
+<td>Domain Names &ndash; Concepts and Facilities</td>
+
+</tr>
+
+<tr>
+
+<td>1035</td>
+
+<td>Domain Names &ndash; Implementation and Specification</td>
+
+</tr>
+
+<tr>
+
+<td>1042</td>
+
+<td>IP over Token Ring</td>
+
+</tr>
+
+<tr>
+
+<td>1055</td>
+
+<td>A Nonstandard for Transmission of IP Datagrams Over Serial Lines: Protocole SLIP</td>
+
+</tr>
+
+<tr>
+
+<td>1065</td>
+
+<td>Structure et identification des informations de gestion pour les interr&eacute;seaux de type TCP/IP</td>
+
+</tr>
+
+<tr>
+
+<td>1112</td>
+
+<td>Internet Group Management Protocol (IGMP)</td>
+
+</tr>
+
+<tr>
+
+<td>1122</td>
+
+<td>Requirements for Internet Hosts &ndash; Communication Layers</td>
+
+</tr>
+
+<tr>
+
+<td>1123</td>
+
+<td>Requirements for Internet Hosts &mdash; Application and Support</td>
+
+</tr>
+
+<tr>
+
+<td>1144</td>
+
+<td>Compressing TCP/IP Headers for Low-Speed Serial Links</td>
+
+</tr>
+
+<tr>
+
+<td>1157</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Protocole réseau utilisé pour gérer les réseaux TCP/IP. Sous Windows, le service SNMP permet de fournir des informations d&#x27;état relatives à un hôte sur un réseau TCP/IP.">Simple Network Management Protocol (SNMP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>1179</td>
+
+<td>Line Printer Daemon Protocol</td>
+
+</tr>
+
+<tr>
+
+<td>1188</td>
+
+<td>IP over FDDI</td>
+
+</tr>
+
+<tr>
+
+<td>1191</td>
+
+<td>Path MTU Discovery</td>
+
+</tr>
+
+<tr>
+
+<td>1201</td>
+
+<td>IP over ARCNET</td>
+
+</tr>
+
+<tr>
+
+<td>1256</td>
+
+<td>ICMP Router Discovery Messages</td>
+
+</tr>
+
+<tr>
+
+<td>1323</td>
+
+<td>TCP Extensions for High Performance</td>
+
+</tr>
+
+<tr>
+
+<td>1332</td>
+
+<td>PPP Internet Protocol Control Protocol (IPCP)</td>
+
+</tr>
+
+<tr>
+
+<td>1518</td>
+
+<td>An Architecture for IP Address Allocation with CIDR</td>
+
+</tr>
+
+<tr>
+
+<td>1519</td>
+
+<td>Classless Inter-Domain Routing (CIDR): Strat&eacute;gie d'affectation et de regroupement d'adresses</td>
+
+</tr>
+
+<tr>
+
+<td>1534</td>
+
+<td>Interfonctionnement entre DHCP et BOOTP</td>
+
+</tr>
+
+<tr>
+
+<td>1542</td>
+
+<td>Clarifications et extensions pour le protocole Bootstrap (BOOTP)</td>
+
+</tr>
+
+<tr>
+
+<td>1552</td>
+
+<td>Protocole PPP IPXCP (Internetwork Packet Exchange Control Protocol)</td>
+
+</tr>
+
+<tr>
+
+<td>1661</td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="Suite de protocoles standard de l&#x27;industrie régissant l&#x27;utilisation de liaisons point-par-point pour le transport de datagrammes multi-protocoles. PPP est documenté dans le RFC 1661.">Point-to-Point Protocol (PPP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>1662</td>
+
+<td>PPP in HDLC-like Framing</td>
+
+</tr>
+
+<tr>
+
+<td>1748</td>
+
+<td>IEEE 802.5 MIB using SMIv2</td>
+
+</tr>
+
+<tr>
+
+<td>1749</td>
+
+<td>IEEE 802.5 Station Source Routing MIB using SMIv2</td>
+
+</tr>
+
+<tr>
+
+<td>1812</td>
+
+<td>Requirements for IP Version&nbsp;4 Routers</td>
+
+</tr>
+
+<tr>
+
+<td>1828</td>
+
+<td>IP Authentication using Keyed MD5</td>
+
+</tr>
+
+<tr>
+
+<td>1829</td>
+
+<td>ESP DES-CBC Transform</td>
+
+</tr>
+
+<tr>
+
+<td>1851</td>
+
+<td>ESP Triple DES-CBC Transform</td>
+
+</tr>
+
+<tr>
+
+<td>1852</td>
+
+<td>IP Authentication using Keyed SHA</td>
+
+</tr>
+
+<tr>
+
+<td>1878</td>
+
+<td>Variable Length Subnet Table For IPv4</td>
+
+</tr>
+
+<tr>
+
+<td>1886</td>
+
+<td>DNS Extensions to Support IP Version 6</td>
+
+</tr>
+
+<tr>
+
+<td>1994</td>
+
+<td>Protocole PPP <a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;authentification challenge-réponse pour les connexions PPP documentées dans le RFC 1994 qui utilise le schéma de cryptage unidirectionnel MD5 (Message Digest 5) standard de l&#x27;industrie pour hacher la réponse donnée à un challenge provenant du serveur d&#x27;accès distant.">Challenge Handshake Authentication Protocol (CHAP)</a></td>
+
+</tr>
+
+<tr>
+
+<td>1995</td>
+
+<td>Incremental Zone Transfer in DNS</td>
+
+</tr>
+
+<tr>
+
+<td>1996</td>
+
+<td>A Mechanism for Prompt DNS Notification of Zone Changes</td>
+
+</tr>
+
+<tr>
+
+<td>2018</td>
+
+<td>TCP Selective Acknowledgment Options</td>
+
+</tr>
+
+<tr>
+
+<td>2085</td>
+
+<td>HMAC-MD5 IP Authentication with Replay Prevention</td>
+
+</tr>
+
+<tr>
+
+<td>2104</td>
+
+<td>HMAC&nbsp;: Keyed Hashing for Message Authentication</td>
+
+</tr>
+
+<tr>
+
+<td>2131</td>
+
+<td>Dynamic Host Configuration Protocol (DHCP)</td>
+
+</tr>
+
+<tr>
+
+<td>2136</td>
+
+<td>Dynamic Updates in the Domain Name System (DNS UPDATE, mises &agrave; jour DNS dynamiques)</td>
+
+</tr>
+
+<tr>
+
+<td>2181</td>
+
+<td>Clarifications to the DNS Specification</td>
+
+</tr>
+
+<tr>
+
+<td>2205</td>
+
+<td>Resource ReSerVation Protocol (RSVP) - Version 1 Functional Specification</td>
+
+</tr>
+
+<tr>
+
+<td>2236</td>
+
+<td>Protocole de gestion de groupe Internet (IGMP, <i>Internet Group Management Protocol</i>) version&nbsp;2</td>
+
+</tr>
+
+<tr>
+
+<td>2308</td>
+
+<td>Negative Caching of DNS Queries (DNS NCACHE)</td>
+
+</tr>
+
+<tr>
+
+<td>2401</td>
+
+<td>Security Architecture for the Internet Protocol</td>
+
+</tr>
+
+<tr>
+
+<td>2402</td>
+
+<td>IP Authentication Header</td>
+
+</tr>
+
+<tr>
+
+<td>2406</td>
+
+<td>IP Encapsulating Security Payload (ESP)</td>
+
+</tr>
+
+<tr>
+
+<td>2581</td>
+
+<td>TCP Congestion Control</td>
+
+</tr>
+
+</table>
+
+<h2><a name="sag_tcpip_obtainingrfcs">Obtention des RFC</a></h2>
+
+
+
+<p><span class="reuse" id="link_RFCeditor">XOX</span> Ce site Web est actuellement g&eacute;r&eacute; par les membres de l'ISI (Information Sciences Institute), qui publient un classement de l'ensemble des RFC. Les RFC sont class&eacute;es d'apr&egrave;s l'un des crit&egrave;res suivants&nbsp;: norme Internet approuv&eacute;e, norme Internet &agrave; l'&eacute;tude (distribu&eacute;e sous forme de brouillon pour r&eacute;vision), m&eacute;thodes conseill&eacute;es Internet ou document Pour votre information.</p>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+    <li>
+
+    <noloc><span class="reuse" id="para5">XOX</span></noloc>
+
+    </li>
+
+	</ul>
+
+
+
+</body>
+
+</html>
+

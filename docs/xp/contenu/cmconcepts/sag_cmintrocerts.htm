@@ -1,0 +1,223 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Vue d'ensemble des certificats</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="a_sag_CMIntroCerts">Vue d'ensemble des certificats</a></h1>
+
+<h2><a name="H2_357061068">Certificats</a></h2>
+<p>
+Un certificat de clé publique, généralement appelé simplement un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a>, est une instruction signée numériquement qui lie la valeur d'une <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> à l'identité de la personne, de la machine ou du service qui contient la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> correspondante.  La plupart des certificats communément utilisés sont basés sur la norme de <a class="glossaire" role="button" tabindex="0" title="Version 3 de la recommandation X.509 de l&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; relative à la syntaxe et au format des certificats. Il s&#x27;agit du format standard des certificats utilisés par les processus de Windows XP. &lt;p&gt;Un certificat X.509 comprend la clé publique et des informations sur la personne ou l&#x27;entité à laquelle le certificat est délivré, des informations relatives au certificat, ainsi que des informations facultatives sur l&#x27;Autorité de certification qui délivre le certificat.&lt;/p&gt;">certificat X.509v3</a>. Pour obtenir des informations plus détaillées sur la <a class="glossaire" role="button" tabindex="0" title="Méthode de cryptographie utilisant deux clés : une clé publique pour le cryptage des données et une clé privée pour leur décryptage. La cryptographie par clé publique est aussi appelée cryptographie asymétrique.">cryptographie de clé publique</a>, consultez <a id="specLoc" href="sag_cm_pkiref.htm">Resources&nbsp;: Public key infrastructure</a>.</p>
+
+<p>Des certificats peuvent être émis pour une variété de fonctions telles que l'authentification d'utilisateurs Web, l'authentification de serveurs Web, la sécurisation d'une <nobr>messagerie</nobr> (<a class="glossaire" role="button" tabindex="0" title="Extension de MIME permettant de gérer la messagerie sécurisée. S/MIME permet aux expéditeurs des messages de signer numériquement des messages électroniques pour attester de l&#x27;origine des messages et de l&#x27;intégrité des données. Les messages peuvent également être transmis dans leur format crypté pour garantir des communications confidentielles.">Secure/Multipurpose Internet Mail Extensions, or  S/MIME</a>), la sécurité IP (IPSec), la <a class="glossaire" role="button" tabindex="0" title="Protocole standard utilisé pour sécuriser les communications Web sur les intranets et l&#x27;Internet. Il permet aux clients d&#x27;authentifier les serveurs et, facultativement, aux serveurs d&#x27;authentifier les clients. Il garantit également la sécurité du canal par cryptage des communications. TLS est la version la plus récente et la plus sécurisée du protocole SSL.">Transport Layer Security (TLS)</a> et la signature de code. Des certificats sont également délivrés par une <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">certification authority (CA)</a> à une autre afin d'établir une <a class="glossaire" role="button" tabindex="0" title="Modèle d&#x27;approbation des certificats dans lequel des chemins d&#x27;accès de la certification sont créés par l&#x27;établissement de relations parent-enfant entre les autorités de certification.">hiérarchie de certification</a>.</p>
+<p>
+L'entité qui reçoit le certificat est appelée le <i>sujet</i> du certificat. L'émetteur et signataire du certificat est une autorité de certification. 
+</p>
+<p>En général, les certificats contiennent les informations suivantes&nbsp;:</p>
+<ul>
+<li>La valeur de la clé publique du sujet</li>
+<li>Des informations identifiant le sujet, par exemple son nom et son adresse de <nobr>messagerie</nobr></li>
+<li>La période de validité (durée pendant laquelle le certificat est valide)</li>
+<li>Des informations identifiant l'émetteur</li>
+<li>La <a class="glossaire" role="button" tabindex="0" title="Moyen dont dispose le créateur d&#x27;un message d&#x27;un fichier ou de toute autre information codée numériquement, de lier son identité à l&#x27;information. Le processus de signature numérique des informations implique la transformation de celles-ci, ainsi que de quelques informations secrètes connues de l&#x27;expéditeur, en une balise appelée signature. Les signatures numériques sont utilisées dans les environnements de clés publiques et fournissent des services d&#x27;intégrité et de non-répudiation.">signature numérique</a> de l'émetteur qui atteste la validité de la liaison entre la clé publique du sujet et les informations d'identification de ce dernier.</li>
+</ul> 
+<p>
+Un certificat n'est valide que pour la durée spécifiée à l'intérieur&nbsp;; chaque certificat contient les dates <i>Valide à partir du</i> et <i>Valide jusqu'au</i> qui définissent les limites de la période de validité. Une fois que la période de validité d'un certificat est dépassée, un nouveau certificat doit être demandé par le sujet du certificat expiré.
+</p>
+<p>
+Dans le cas où il devient nécessaire de défaire la liaison déclarée dans un certificat, ce dernier peut être révoqué par l'émetteur. Chaque émetteur gère une <a class="glossaire" role="button" tabindex="0" title="Document géré et publié par une Autorité de certification qui énumère les certificats qui ont été révoqués.">liste de révocation de certificats</a> qui peut être utilisée par des programmes lors de la vérification de la validité de n'importe quel certificat.
+</p>
+<p>
+L'un des principaux avantages des certificats est que les hôtes n'ont plus besoin de gérer un jeu de mots de passe pour des sujets individuels qui doivent être authentifiés avant d'obtenir un accès. Il suffit désormais à l'hôte d'établir une relation d'approbation avec un émetteur de certificats.
+</p>
+<p>Lorsqu'un hôte, tel qu'un serveur Web sécurisé, désigne un émetteur en tant qu'<a class="glossaire" role="button" tabindex="0" title="Autorité de certification située au sommet de la hiérarchie de certification. L&#x27;autorité de certification racine possède un certificat auto-signé. Egalement appelée autorité de certification racine.">autorité racine</a> approuvée, l'hôte approuve implicitement les stratégies que l'émetteur a utilisées pour établir les liaisons des certificats qu'il émet. En fait, l'hôte fait confiance à l'émetteur en ce qui concerne la vérification de l'identité du sujet du certificat. Un hôte désigne un émetteur en tant qu'autorité racine de confiance en plaçant le certificat auto-signé de l'émetteur contenant sa clé publique dans le <a class="glossaire" role="button" tabindex="0" title="En général, stockage permanent qui renferme les certificats, les listes de révocation de certificats et les listes de certificats de confiance.">magasin de certificats</a> de l'autorité de certification racine de confiance de l'ordinateur hôte. Les autorités de certification intermédiaires ou secondaires ne sont approuvées que si elles ont un <a class="glossaire" role="button" tabindex="0" title="Chaîne d&#x27;approbation ininterrompue, composée de certificats émis par des autorités de certification fiables, entre un certificat particulier et l&#x27;autorité de certification source dans une hiérarchie de certification.">chemin d'accès de la certification</a> valide à partir d'une autorité de certification racine de confiance.</p>
+
+<p>Pour plus d'informations sur les certificats, consultez <a id="specLoc" href="sag_cmunderstandwks.htm">Présentation des certificats</a>.</p>
+
+
+<h2>Utilisation des certificats</h2>
+
+<p>Dans la mesure où les certificats sont généralement utilisés pour établir une identité et créer des approbations pour sécuriser l'échange des données, les autorités de certification peuvent délivrer des certificats à des personnes, à des machines (ordinateurs) et à des services (comme IPSec) exécutés sur des ordinateurs.</p>  
+
+<p>Dans certains cas, les ordinateurs doivent être en mesure d'échanger des informations avec un haut niveau de confiance en l'identité de l'autre machine, service ou personne participant à la transaction. Parfois, les personnes ont besoin d'échanger des informations avec un haut niveau de confiance en l'identité de l'autre personne, ordinateur ou service participant à la transaction. Les applications et services qui s'exécutent sur les ordinateurs ont eux aussi souvent besoin de vérifier que les informations auxquelles ils accèdent proviennent d'une source de confiance.</p>
+
+<p>Lorsque deux entités (machines, personnes, applications ou services) essaient d'établir leur identité et leur relation d'approbation, le fait que les deux entités approuvent la même autorité de certification permet d'établir entre elles le lien d'identité et d'approbation.  Une fois qu'un sujet de certificat a présenté un certificat émis par une autorité de certification approuvée, l'entité qui essaie d'établir la relation d'approbation peut entreprendre un échange d'informations en stockant le certificat du sujet dans son propre magasin de certificats et, le cas échéant, en utilisant la clé publique contenue dans le certificat pour crypter une clé de session afin de sécuriser toutes les communications suivantes avec le sujet du certificat.</p>
+
+<p>Par exemple, lorsque vous utilisez Internet pour effectuer une opération bancaire en ligne, il est important de savoir que votre navigateur Web communique directement et de manière sécurisée avec le serveur Web de votre banque. Votre navigateur Web doit être capable d'authentifier le serveur Web pour que vous puissiez effectuer votre transaction en toute sécurité. Autrement dit, le serveur Web doit être en mesure de prouver son identité à votre navigateur Web pour que la transaction puisse avoir lieu. Microsoft Internet Explorer utilise <a class="glossaire" role="button" tabindex="0" title="Standard ouvert proposé pour l&#x27;établissement d&#x27;un canal de communication sécurisé permettant d&#x27;éviter l&#x27;interception d&#x27;informations critiques comme les numéros de carte de crédit. Il permet principalement de sécuriser les transactions financières électroniques sur le World Wide Web, bien qu&#x27;il fonctionne aussi avec d&#x27;autres services Internet.">Secure Sockets Layer (SSL)</a> pour crypter les messages et les transmettre en toute sécurité à travers Internet&nbsp;; la plupart des autres navigateurs et serveurs Web récents en font autant.</p> 
+
+<p>Lorsque vous vous connectez à l'aide d'un navigateur utilisant SSL à un serveur Web de banque qui possède un certificat de serveur émis par une autorité de certification telle que Verisign, les événements suivants se produisent&nbsp;:</p>
+
+
+<ul>
+	<li>À l'aide de votre navigateur Web, vous accédez à la page Web de connexion aux services bancaires en ligne sécurisés de votre banque. Si vous utilisez Internet Explorer, une icône de cadenas verrouillé apparaît dans le coin inférieur droit de la barre d'état pour indiquer que le navigateur est connecté à un site Web sécurisé. D'autres navigateurs représentent différemment les connexions sécurisées.</li>
+	<li>Le serveur Web de la banque envoie automatiquement un certificat de serveur à votre navigateur Web.</li>
+	<li>Pour authentifier le serveur Web, le navigateur consulte le magasin de certificats de votre ordinateur.  Si l'autorité de certification qui a délivré le certificat à votre banque est approuvée, la transaction peut continuer et le certificat de la banque est stocké dans votre magasin de certificats.</li>
+	<li>Pour crypter toutes les communications avec le serveur Web de la banque, votre navigateur Web crée une clé de session unique. Le navigateur crypte la clé de session avec le certificat du serveur Web de la banque pour que seul ce serveur puisse lire les messages envoyés par votre navigateur. (Certains de ces messages contiennent votre nom de connexion, votre mot de passe et d'autres informations confidentielles, de sorte que ce niveau de sécurité est nécessaire.)</li>
+	<li>La session sécurisée est établie et des informations sensibles peuvent circuler en toute sécurité entre votre navigateur Web et le serveur Web de la banque.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_cmcertspurpose.htm">Sécurité et certificats</a>.</p>
+
+<p>Il est également possible d'utiliser des certificats pour vérifier l'authenticité des logiciels que vous téléchargez à partir d'Internet, installez à partir de l'intranet de votre entreprise ou achetez sur CD-ROM et installez sur votre ordinateur. Un logiciel non signé (c'est-à-dire dépourvu de certificat d'éditeur de logiciel valide) peut représenter un risque pour votre ordinateur et les informations qui y sont stockées.</p> 
+
+<p>Lorsqu'un logiciel est signé avec un certificat valide provenant d'une autorité de certification approuvée, vous savez qu'il n'a pas été falsifié et pouvez l'installer en toute sécurité sur votre ordinateur.  Pendant l'installation du logiciel, vous êtes invité à vérifier que vous approuvez le fabricant (Microsoft Corporation par exemple).  Éventuellement, une option vous permet d'approuver systématiquement tous les logiciels provenant de ce fabricant particulier. Si vous choisissez d'approuver le contenu fourni par ce fabricant, le certificat de ce dernier est placé dans votre magasin de certificats et d'autres installations de ses produits peuvent avoir lieu dans des conditions d'approbation prédéfinie.  En cas d'approbation prédéfinie, vous pouvez installer les logiciels du fabricant sans être invité à indiquer si ce dernier est approuvé&nbsp;; le certificat stocké sur votre ordinateur établit que vous approuvez le fabricant.</p>
+
+<p>Comme les autres certificats, ceux utilisés pour vérifier l'authenticité des logiciels et l'identité de leurs éditeurs peuvent avoir d'autres usages.  Par exemple, lorsque le composant logiciel enfichable Certificats est configuré pour afficher les certificats selon leur rôle, le dossier Signature du code peut contenir un certificat délivré à Microsoft Windows Hardware Compatibility par l'autorité racine Microsoft.  Ce certificat remplit à lui seul trois rôles&nbsp;:</p>
+
+<ul>
+	<li>Il garantit que le logiciel provient de l'éditeur de logiciel</li>
+	<li>Il protège le logiciel contre toute altération après sa publication</li>
+	<li>Il assure la vérification de pilote matériel Windows</li>
+</ul>
+
+<h3>Utilisation des certificats dans les organisations</h3>
+
+<p>De nombreuses organisations installent leurs propres autorités de certification et délivrent des certificats aux machines, services et employés de l'organisation pour créer un environnement informatique plus sécurisé. Les organisations de grande taille peuvent avoir plusieurs autorités de certification configurées en une hiérarchie qui aboutit à une autorité de certification racine. Ainsi, les employés d'une organisation peuvent avoir dans leur magasin de certificats une multitude de certificats émis par diverses autorités de certification internes qui partagent toutes une connexion d'approbation à l'autorité de certification racine via le chemin d'accès de certification.</p>
+
+<p>Lorsqu'un employé se connecte au réseau de l'organisation depuis son domicile à l'aide d'un <a class="glossaire" role="button" tabindex="0" title="L&#x27;extension d&#x27;un réseau privé qui couvre des liaisons encapsulées, cryptées et authentifiées sur des réseaux partagés ou publics. Les connexions VPN peuvent offrir des connexions routées et des connexions d&#x27;accès distant à des réseaux privés par l&#x27;intermédiaire d&#x27;Internet.">virtual private network (VPN)</a>, le serveur VPN peut présenter un certificat de serveur pour établir son identité.  Comme l'autorité racine de l'entreprise est approuvée et que l'autorité de certification racine a émis le certificat du serveur VPN, l'ordinateur client peut procéder à la connexion et l'employé sait que son ordinateur est bien connecté au serveur VPN de son organisation.</p>
+
+<p>Le serveur VPN doit également être en mesure d'authentifier le client VPN avant que l'échange de données puisse s'effectuer sur la connexion VPN.  Une authentification au niveau de l'ordinateur se produit avec l'échange des certificats des ordinateurs ou une authentification de niveau utilisateur a lieu à l'aide d'une méthode d'authentification <a class="glossaire" role="button" tabindex="0" title="Suite de protocoles standard de l&#x27;industrie régissant l&#x27;utilisation de liaisons point-par-point pour le transport de datagrammes multi-protocoles. PPP est documenté dans le RFC 1661.">Point-to-Point Protocol (PPP)</a>. Pour les connexions <a class="glossaire" role="button" tabindex="0" title="Protocole de tunneling Internet standard. Contrairement au protocole PPTP (Point-to-Point Tunneling Protocol), le protocole L2TP n&#x27;exige pas de connectivité IP entre la station de travail cliente et le serveur. L2TP requiert seulement que le support du tunneling assure une connectivité point à point orientée paquet. Le protocole peut être employé sur des médias tels que ATM, Frame Relay et X.25. L2TP fournit les mêmes fonctionnalités que PPTP. Fondé sur les spécifications L2F (Layer 2 Forwarding) et PPTP, le protocole L2TP permet aux clients d&#x27;établir des tunnels sur les réseaux impliqués.">L2TP (Layer&nbsp;2 Tunneling Protocol)</a>/IPSec, des certificats d'ordinateur sont obligatoires pour le client comme pour le serveur.</p> 
+ 
+<p>Le certificat de l'ordinateur client peut remplir plusieurs rôles, basés pour la plupart sur l'authentification, qui permettent au client d'utiliser différentes ressources de l'organisation sans avoir besoin de certificats individuels pour chaque ressource.  Par exemple, le certificat client peut permettre à la fois la connectivité VPN et l'accès au site intranet du magasin de l'entreprise, à des serveurs de produits et à la base de données de ressources humaines où sont stockées les données sur les employés.</p>
+
+<p>Le certificat du serveur VPN peut également remplir plusieurs rôles. Le même certificat peut servir à vérifier l'identité de serveurs de messagerie, de serveurs Web ou de serveurs d'applications.  L'autorité de certification qui émet le certificat détermine combien de rôles il remplit.</p>
+
+<h3>Certificats délivrés à des personnes</h3>
+
+<p>Il est possible d'acheter un certificat auprès d'une autorité de certification commerciale comme Verisign pour envoyer des messages électroniques personnels qui seront cryptés à des fins de sécurité ou signés numériquement pour prouver leur authenticité.</p>
+
+<p>Si vous avez acheté un certificat et l'utilisez pour signer numériquement un message électronique, le destinataire peut vérifier que ce message n'a pas été altéré pendant son transfert et qu'il vient bien de vous (en admettant, bien sûr, que le destinataire approuve l'autorité de certification qui a émis votre certificat).</p>
+
+<p>Lorsque vous cryptez un message électronique, personne ne peut le lire pendant son transit et seul son destinataire peut le décrypter et le lire.</p>
+
+<h3>Certificats et applications</h3>
+
+<p>La plupart des clients de messagerie vous permettent de signer ou crypter automatiquement vos messages électroniques ou de crypter ou signer des messages individuels.  Les applications Microsoft qui permettent la signature numérique ou le cryptage des messages électroniques sont Microsoft Outlook&nbsp;2000, Microsoft Outlook Express et Microsoft Outlook&nbsp;98.</p>
+
+<p>De nombreuses applications Windows utilisent des certificats. Voici quelques liens et des informations sur la manière d'utiliser les certificats avec Microsoft Internet Information Services (IIS)&nbsp;5.1, Microsoft Outlook&nbsp;2000, Microsoft Outlook Express, Microsoft Outlook&nbsp;98 et Microsoft Internet Explorer.</p>
+
+<b>Informations sur les certificats IIS&nbsp;5.1</b>
+
+<p>Le stockage des certificats IIS est désormais intégré au stockage CryptoAPI. Le composant logiciel enfichable Certificats fournit un point d'entrée unique qui permet aux administrateurs de stocker, sauvegarder et configurer des certificats de serveur.</p>
+
+<p>IIS offre trois nouveaux Assistants de sécurité qui simplifient la plupart des tâches de sécurité nécessaires à la gestion d'un site Web sécurisé. L'Assistant Certificat de serveur Web permet de gérer les fonctionnalités SSL (Secure Sockets Layer) dans les certificats IIS et les certificats de serveur. Les certificats sont utilisés pour la négociation d'une liaison sécurisée entre votre serveur et le navigateur d'un utilisateur. L'Assistant Liste de certificats de confiance permet de gérer les listes de certificats de confiance (CTL). Les listes de certificats de confiance contiennent les autorités de certification approuvées pour chaque site Web ou répertoire virtuel. L'Assistant Autorisations IIS permet d'assigner des autorisations d'accès Web et NTFS à des sites Web, des répertoires virtuels et des fichiers de votre serveur.</p>
+
+<p>
+Pour plus d'informations sur l'utilisation des certificats dans IIS, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=229" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com/)</span>.
+</p>
+
+<b>Informations sur les certificats Outlook&nbsp;2000</b>
+
+<ul>
+<li>«&nbsp;Set Up Security for Internet E-mail Messages&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=160" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com/)</span>.</li>
+
+<li>«&nbsp;How Can I Get a Copy of Another Person's Certificate? What You Must Do Before You Can Send Encrypted E-mail in Outlook&nbsp;2000&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=217" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://officeupdate.microsoft.com/)</span>.</li>
+
+<li>«&nbsp;Step-by-Step Guide to Public Key Features of Outlook&nbsp;2000&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=219" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+
+</ul>
+
+
+<b>Informations sur les certificats Outlook&nbsp;98</b>
+<ul>
+<li>«&nbsp;Secure Your Messages on the Internet&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=216" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://officeupdate.microsoft.com/)</span>.</li>
+</ul>
+
+<b>Informations sur les certificats Outlook Express&nbsp;versions&nbsp;5.x et supérieures</b>
+<ul>
+<li>«&nbsp;Step-by-Step Guide to Public Key Features in Outlook Express&nbsp;5.0 and Above&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=220" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+</ul>
+
+<b>Informations sur les certificats Internet Explorer</b>
+<ul>
+<li>«&nbsp;Step-by-Step Guide to Public Key-Based Client Authentication in Internet Explorer&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=218" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+</ul>
+
+<p>Les articles de la base de connaissances Microsoft fournissent d'autres ressources sur les certificats&nbsp;:</p>
+<ul>
+
+<li>«&nbsp;Description of Symmetric and Asymmetric Encryption&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=167" title="http://support.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com)</span>.</li>
+
+<li>«&nbsp;Information About Renewing a Certification Authority Certificate in Windows&nbsp;2000&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=169" title="http://support.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com)</span>.</li>
+
+<li>«&nbsp;Using a Certificate Authority for the Encrypting File Service&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=169" title="http://support.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com)</span>.</li>
+
+<li>«&nbsp;How to Restore an Encrypting File System Private Key for Encrypted Data Recovery » sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=169" title="http://support.microsoft.com/" target="_blank" rel="noopener">site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com)</span>.</li>
+
+<li><a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=163" title="http://support.microsoft.com/" target="_blank" rel="noopener">Site Web Microsoft</a><span class="printOnly">(http://support.microsoft.com)</span>.</li>
+
+<li><a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=169" title="http://support.microsoft.com/Microsoft Web site&lt;/A&gt;&lt;SPAN CLASS=" target="_blank" rel="noopener">(http://support.microsoft.com)</span>.</li>
+
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="reuse" id="para5">XOX</span></noloc>
+    </li>
+</ul>
+
+<h2>Importation et exportation de certificats</h2>
+
+<p>Si vous souhaitez utiliser vos certificats sur d'autres ordinateurs, vous pouvez les exporter en vue de les importer sur d'autres machines.  Pour plus d'informations, consultez <a id="specLoc" href="sag_cmimportexport.htm">Importation et exportation de certificats</a> et <a id="specLoc" href="sag_cm_eximnode.htm">Importer et exporter des certificats</a>.</p>
+
+<h2>Le magasin de certificats</h2>
+
+<p>Les certificats qui se trouvent dans les magasins de certificats de votre ordinateur peuvent provenir de quatre sources principales&nbsp;:</p>
+<ul>
+	<li>Le certificat fait partie de votre installation de <noloc>Windows&nbsp;XP</noloc> et provient du CD-ROM <noloc>Windows&nbsp;XP</noloc>.</li>
+	<li>Vous utilisez une application telle qu'un navigateur Web pour engager une session SSL pendant laquelle des certificats sont stockés sur votre ordinateur une fois la relation d'approbation établie.</li>
+	<li>Vous choisissez explicitement d'accepter un certificat, notamment lors de l'installation d'un logiciel ou de la réception d'un message électronique crypté ou signé numériquement.</li>
+	<li>Vous demandez un certificat à une autorité de certification, par exemple pour accéder à des ressources spécifiques d'une organisation.</li>
+</ul>
+
+<p>À mesure que vous utilisez Internet et vous connectez à des serveurs utilisant des certificats (à des fins d'authentification ou autres), de nouvelles entrées viennent peupler le magasin de certificats de votre ordinateur.  Certains certificats remplissent un seul rôle, par exemple l'authentification du serveur ou du client, tandis que d'autres ont plusieurs finalités.  L'autorité de certification qui émet le certificat détermine les rôles qu'il remplit.</p>
+
+<p>Internet Explorer et Windows stockent les certificats dans les mêmes magasins mais permettent des affichages différents de ces magasins.  Pour plus d'informations, consultez <a id="specLoc" href="../iexplore/cert_def.htm">Pour afficher des certificats de sécurité</a> dans l'aide de Microsoft Internet Explorer et <a id="specLoc" href="sag_cm_displays.htm">Set display options of the Certificates snap-in</a> dans l'aide du composant Certificats. Pour mieux comprendre comment le composant logiciel enfichable Certificats affiche le magasin de certificats, consultez <a id="specLoc" href="sag_cmuncertstor.htm">Magasins de certificats</a>.</p>
+
+<p>Le composant logiciel enfichable Certificats vous permet d'afficher les certificats en fonction de leur magasin logique ou de leur rôle. Si vous affichez les certificats selon leur rôle, un certificat qui remplit plusieurs rôles va apparaître dans chaque dossier définissant l'un de ces rôles.</p>
+
+
+<h2><a name="H2_357065584">Le composant logiciel enfichable Certificats</a></h2>
+
+<p>
+Vous pouvez utiliser le composant logiciel Certificats pour gérer des certificats pour des utilisateurs, des ordinateurs ou des services.
+</p>
+<p>
+Les utilisateurs et les administrateurs peuvent utiliser le composant logiciel enfichable Certificats pour demander de nouveaux certificats aux autorités de certification d'entreprise Windows&nbsp;2000.  En outre, les utilisateurs peuvent rechercher, afficher, importer et exporter des certificats à partir de magasins de certificats. Cependant, dans la plupart des cas, les utilisateurs n'ont pas à gérer personnellement leurs certificats ni leurs magasins de certificats. Cela peut être effectué par des administrateurs, par des paramètres de stratégie et via des programmes utilisant des certificats.</p>
+
+<p>Les administrateurs sont les principaux utilisateurs du composant logiciel enfichable Certificats et en tant que tels, ils sont en mesure d'effectuer toute une variété de tâches de gestion de certificats dans leur magasin de certificats personnel ainsi que dans les magasins de certificats de tout ordinateur ou service qu'ils ont le droit d'administrer.</p>
+
+
+<p>Voir aussi&nbsp;: <a id="specLoc" href="sag_cmreqcerts.htm">Demande de certificats</a></p>
+
+
+</body>
+</html>
+
+
+
+
+ 

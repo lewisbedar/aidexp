@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Removing COM+ Applications</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_removing_com_applications"></a>Suppression d'applications COM+</h1>
+
+<p>Lorsque des applications existantes deviennent obsolètes ou ne sont plus utilisées, il peut s'avérer nécessaire de les supprimer. La suppression de l'application entraîne également la suppression des composants qui y sont contenus. Si ces composants dépendent d'autres ressources (connexions de base de données, fichiers de données ou texte, configuration de racine virtuelle IIS, etc.), ces ressources doivent être supprimées à l'aide d'outils ou d'utilitaires autres que l'outil d'administration Services de composants. </p>
+
+<p class="indent"><b>Remarque&nbsp;</b>&nbsp;&nbsp;Si vous supprimez une application serveur COM+ alors qu'elle est en cours d'exécution, l'application est arrêtée sans avertissement avant la suppression. </p>
+
+<p><b>Pour supprimer une application COM+ à l'aide de l'outil d'administration Services de composants</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, double-cliquez sur l'ordinateur dont vous voulez supprimer une application.<br><br></li>
+
+	<li>Double-cliquez sur le dossier <b>Applications COM+</b> de l'ordinateur spécifié pour afficher toutes les applications.<br><br></li>
+
+	<li>Cliquez sur l'application que vous voulez supprimer.<br><br></li>
+
+	<li>Si vous avez sélectionné une application serveur, arrêtez l'application. Pour ce faire, cliquez avec le bouton droit sur l'application, puis cliquez sur <b>Arrêter</b>. Si vous avez sélectionné une application bibliothèque, assurez-vous que tous les processus utilisant actuellement cette application bibliothèque sont arrêtés.<br><br></li>
+
+	<li>Cliquez avec le bouton droit sur l'application. Si l'option <b>Supprimer</b> n'est pas visible lorsque vous cliquez avec le bouton droit sur l'application, vous devez activer la suppression de l'application, en effectuant les opérations suivantes&nbsp;:
+<ol type="a">
+	<li>Cliquez avec le bouton droit sur l'application, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la page des propriétés de l'application, sélectionnez l'onglet <b>Avancé</b>.<br><br></li>
+
+	<li>Sous <b>Protection</b>, désactivez la case à cocher <b>Désactiver les suppressions</b>.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+</li>
+
+	<li>Cliquez avec le bouton droit sur l'application, puis cliquez sur <b>Supprimer</b>.<br><br></li>
+
+	<li>Cliquez sur <b>Oui</b> dans la boîte de dialogue <b>Confirmer la suppression de l'élément</b> pour supprimer l'application.</li>
+</ol>
+
+<p>Les procédures suivantes sont particulièrement utiles pour la suppression d'applications COM+ sur des ordinateurs clients qui n'exécutent pas l'outil d'administration Services de composants. </p>
+
+<p><b>Pour supprimer une application COM+ à l'aide de l'Explorateur Windows</b>
+
+<ol>
+	<li>Sur l'ordinateur sur lequel vous voulez supprimer l'application COM+, utilisez l'Explorateur Windows pour rechercher le fichier d'application serveur (.msi) ou le fichier de proxy d'application (.msi). <br><br></li>
+
+	<li>Cliquez avec le bouton droit sur le fichier&nbsp;.msi, puis cliquez sur <b>Désinstaller</b>. Windows Installer supprime automatiquement l'application.</li>
+</ol>
+
+<p><b>Pour supprimer une application COM+ avec l'invite de commande</b></p>
+
+<p>À l'invite de commande, tapez la commande suivante&nbsp;:</p>
+
+<p><code><b>msiexec -x </b>&lt;<b>application_name</b>&gt;<b>.msi</b></code></p>
+
+<p><b>Alternative à ces procédures</b></p>
+
+<p>Vous pouvez supprimer une application COM+ à l'aide de l'utilitaire <b>Ajout/suppression de programmes</b> du Panneau de configuration.</p>
+<br>
+</body>
+</html>

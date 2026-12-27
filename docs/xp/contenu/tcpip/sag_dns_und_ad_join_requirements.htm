@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configuration DNS requise pour l'adh&eacute;sion &agrave; un domaine Active Directory</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Configuration DNS requise pour l'adh&eacute;sion &agrave; un domaine Active Directory</h1>
+
+
+
+<p>Active Directory utilise <a class="glossaire" role="button" tabindex="0" title="Base de données distribuée et hiérarchique contenant des noms de domaines DNS mappés avec différents types de données telles que des adresses IP. Le système DNS permet de localiser des ordinateurs et des services à l&#x27;aide de noms significatifs pour l&#x27;utilisateur, et de découvrir d&#x27;autres informations stockées dans la base de données.">Domain Name System (DNS)</a> pour localiser les contr&ocirc;leurs de domaine, ce qui permet aux ordinateurs de joindre le r&eacute;seau et d'obtenir ainsi un contr&ocirc;leur de domaine, pour ensuite entamer le processus d'<a class="glossaire" role="button" tabindex="0" title="Processus de vérification de la nature réelle ou prétendue d&#x27;une entité ou d&#x27;un objet. L&#x27;authentification consiste par exemple à confirmer la source et l&#x27;intégrité des informations, vérifier une signature numérique ou l&#x27;identité d&#x27;un utilisateur ou d&#x27;un ordinateur.">authentification</a> r&eacute;seau.</p>
+
+
+
+<p>Les ordinateurs qui adh&egrave;rent &agrave; un domaine Active Directory doivent r&eacute;pondre aux trois conditions suivantes requises par DNS&nbsp;:</p>
+
+
+
+<ul>
+
+	<li>L'ordinateur doit &ecirc;tre configur&eacute; avec l'adresse IP d'un serveur DNS pr&eacute;f&eacute;r&eacute;.</li>
+
+	<li>L'<a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé dans une zone pour inscrire et rechercher les services TCP/IP connus. L&#x27;enregistrement de ressource SRV est spécifié dans RFC 2782 et utilisé pour localiser les contrôleurs de domaine pour Active Directory.">service (SRV) resource record</a> <b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_DNS</i> doit figurer dans DNS.</li>
+
+	<li>L'<a class="glossaire" role="button" tabindex="0" title="Enregistrement de ressource utilisé pour mapper un nom de domaine DNS vers une adresse IP hôte sur le réseau.">address (A) resource record</a> du nom DNS des contr&ocirc;leurs de domaine sp&eacute;cifi&eacute;s dans le champ de donn&eacute;es de l'enregistrement de ressource SRV <b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_DNS</i> doit figurer dans DNS.</li>
+
+</ul>
+
+<h2>Configuration du serveur DNS pr&eacute;f&eacute;r&eacute; d'un ordinateur</h2>
+
+
+
+<p>Pour configurer un ordinateur de sorte qu'il fasse partie d'un domaine, vous pouvez lui affecter l'adresse IP statique d'un serveur DNS pr&eacute;f&eacute;r&eacute; soit manuellement, soit &agrave; l'aide de <a class="glossaire" role="button" tabindex="0" title="Protocole de service TCP/IP qui offre une configuration louée dynamique d&#x27;adresses IP hôte et qui distribue d&#x27;autres paramètres de configuration aux clients réseau admissibles. DHCP fournit une configuration de réseau TCP/IP sûre, fiable et simple, qui évite les conflits d&#x27;adresse et permet de continuer à utiliser des adresses IP par clients sur le réseau. &lt;p&gt;DHCP utilise un modèle client/serveur dans lequel le serveur DHCP assure la gestion centralisée des adresses IP utilisées sur le réseau. Les clients qui prennent en charge DHCP peuvent ensuite demander et obtenir la location d&#x27;une adresse IP auprès d&#x27;un serveur DHCP dans le cadre de leur procédure d&#x27;amorçage réseau.&lt;/p&gt;">Dynamic Host Configuration Protocol (DHCP)</a>.</p>
+
+
+
+<h2>Configuration des enregistrements de ressource DNS requis</h2>
+
+
+
+<p>Les ordinateurs qui adh&egrave;rent &agrave; un domaine Active Directory n&eacute;cessitent la pr&eacute;sence des enregistrements de ressource suivants dans DNS pour localiser un contr&ocirc;leur de domaine Active Directory&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Un enregistrement de ressource SRV <b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_DNS</i>, qui identifie les noms des contr&ocirc;leurs de domaine desservant le domaine Active Directory 
+
+<p><i>nom_domaine_DNS</i> est le nom DNS du domaine Active Directory auquel l'ordinateur tente d'adh&eacute;rer.</p>
+
+
+
+</li> 
+
+<li>Un enregistrement de ressource A correspondant qui identifie les adresses IP des contr&ocirc;leurs de domaine r&eacute;pertori&eacute;s dans l'enregistrement de ressource SRV <b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_DNS</i>.</li>
+
+</ul>
+
+
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_dns_tro_dclocator_verifysrv.htm">Pour vérifier les enregistrements de ressource DNS requis pour l'adhésion de l'ordinateur à un domaine Active Directory</a>.</p>
+
+
+
+</body>
+
+</html>
+

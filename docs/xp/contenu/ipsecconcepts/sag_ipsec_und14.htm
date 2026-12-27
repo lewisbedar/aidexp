@@ -1,0 +1,177 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Internet Key Exchange (IKE)</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Internet Key Exchange (IKE)</h1>
+
+<p>Pour que des données sécurisées puissent être échangées, un contrat entre les deux ordinateurs doit préalablement être établi. Comme le montre l'illustration ci-dessous, ce contrat, appelé association de sécurité (SA, <i>Security Association</i>), définit un accord entre les deux ordinateurs sur le mode d'échange et de protection des informations.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Service ISAKMP/Oakley</a></span>
+
+<span class="printonly"><img src="../ntart/s03ag_ipsecconcepts.gif"></span>
+
+<p>Pour créer un tel contrat entre deux ordinateurs, l'IETF a défini une méthode standard de résolution d'échange de clés et d'association de sécurité appelée Internet Key Exchange (IKE), qui&nbsp;:</p>
+
+<ul>
+<li>
+centralise la gestion des associations de sécurité, en réduisant le temps de connexion&nbsp;;
+</li>
+<li>
+génère et gère les clés secrètes partagées utilisées pour sécuriser les informations.
+</li>
+</ul>
+
+<p>Ce processus sécurise non seulement la communication entre ordinateurs, mais également l'accès des ordinateurs distants au réseau d'une entreprise. De plus, il entre en jeu chaque fois que la négociation de l'ordinateur de destination final (point de terminaison) est effectuée par une passerelle de sécurité.</p>
+
+<h2>Définition de l'association de sécurité</h2>
+
+<p>Une association de sécurité est la combinaison d'une clé négociée, d'un protocole de sécurité et d'un index des paramètres de sécurité (SPI, <i>security parameters index</i>). Cette combinaison définit la sécurité mise en œuvre pour protéger la communication de l'expéditeur au destinataire. L'index SPI est une valeur d'identification unique contenue dans l'association de sécurité et qui permet de distinguer les différentes associations de sécurité existant sur l'ordinateur récepteur. Par exemple, plusieurs associations peuvent exister si un ordinateur communique simultanément, de manière sécurisée, avec plusieurs ordinateurs. C'est le cas généralement lorsque l'ordinateur est un serveur de fichiers ou un serveur d'accès distant qui dessert plusieurs clients. L'ordinateur récepteur utilise alors le SPI pour déterminer l'association de sécurité à utiliser pour traiter les paquets entrants.</p>
+
+<h2>Association de sécurité de mode principal ou de phase&nbsp;I </h2>
+
+<p>Pour assurer la réussite et la sécurisation de la communication, IKE procède en deux phases. Il assure la confidentialité et l'authentification durant chaque phase à l'aide d'algorithmes de cryptage et d'authentification sur lesquels les deux ordinateurs se sont accordés lors de négociations de sécurité. Les tâches étant réparties en deux phases, la génération des clés peut être effectuée très rapidement. </p>
+
+<p>Au cours de la première phase, les deux ordinateurs définissent un canal sécurisé et authentifié. C'est ce que l'on nomme une association de sécurité de mode principal ou de phase&nbsp;I. IKE assure automatiquement la protection d'identité requise durant l'échange.</p>
+
+<h3>Négociation de mode principal ou de phase&nbsp;I</h3>
+
+<p>La négociation de mode principal implique les étapes suivantes&nbsp;:</p>
+
+<ol>
+<li>
+Négociation de la stratégie
+</li>
+<p>Les quatre paramètres obligatoires suivants sont négociés dans le cadre de l'association de sécurité de mode principal&nbsp;:</p>
+<ul>
+<li>
+algorithme de cryptage (DES ou 3DES)&nbsp;;
+</li>
+<li>
+algorithme de hachage (MD5 ou SHA1)&nbsp;;
+</li>
+<li>
+méthode d'authentification (Kerberos&nbsp;V5, par certificat ou par clé pré-partagée)&nbsp;;
+</li>
+<li>
+groupe Diffie-Hellman, qui va déterminer le support de gestion des clés de base.
+</li>
+</ul>
+
+<p>Si l'authentification sera effectuée au moyen de certificats ou de clés pré-partagées, l'identité de l'ordinateur est protégée. Si, en revanche, c'est l'authentification au moyen de Kerberos&nbsp;V5 qui est choisie, l'identité de l'ordinateur demeure en clair jusqu'au moment où l'intégralité de la charge utile d'identité est cryptée au cours de l'authentification.</p>
+<li>
+Échange Diffie-Hellman (de valeurs publiques)
+</li>
+<p>
+Les véritables clés ne sont échangées à aucun moment. Seules les informations de base requises par l'algorithme servant à déterminer la clé Diffie-Hellman requise pour générer la clé secrète partagée le sont. Après cet échange, le service IKE de chaque ordinateur génère la clé principale utilisée pour protéger l'authentification.
+</p>
+<li>
+Authentification
+</li>
+<p>
+Les ordinateurs essaient d'authentifier l'échange de clés Diffie-Hellman. Sans authentification de l'échange de clés Diffie-Hellman, la communication demeure sujette aux attaques de l'intercepteur. Si l'authentification échoue, la communication ne peut pas se poursuivre. La clé principale est utilisée conjointement avec les méthodes et les algorithmes de négociation pour authentifier les identités. La charge utile d'identité tout entière (y compris son type, son port et son protocole) est hachée et cryptée à l'aide des clés générées par l'échange Diffie-Hellman au cours de la deuxième étape. Quelle que soit la méthode d'authentification employée, la charge utile d'identité est protégée contre toute modification ou interprétation.
+</p>
+</ol>
+
+<p>L'expéditeur propose une association de sécurité potentielle au récepteur. L'ordinateur qui répond ne peut pas modifier la proposition. Sinon, l'initiateur refuse le message du répondeur. Le répondeur envoie une réponse qui soit stipule l'acceptation de cette proposition, soit suggère des alternatives. </p>
+
+<p>Les messages envoyés au cours de cette phase suivent un cycle de relance automatique qui est répété à cinq reprises. Si une réponse est reçue avant la fin du cycle de relance, la négociation d'association de sécurité standard débute. Si elles sont autorisées par la stratégie IPSec, des communications non sécurisées commencent au terme d'un bref intervalle. Ce comportement porte le nom de «&nbsp;retour à la communication en texte clair&nbsp;». Même si la communication revient au mode texte clair, des tentatives de négociation d'une communication sécurisée ont lieu toutes les cinq minutes. </p>
+
+<p>Le nombre d'échanges qui peuvent avoir lieu est illimité. Le nombre d'associations de sécurité pouvant être établies n'est quant à lui limité que par les ressources système. </p>
+
+<p>Pour plus d'informations sur le retour à la communication en texte clair, consultez <a id="specLoc" href="sag_ipsecnegpol-sm.htm">Action de filtrage</a>.</p>
+
+<h2>Association de sécurité de mode rapide ou de phase&nbsp;II</h2>
+
+<p>Au cours de cette phase, des associations de sécurité sont négociées pour le compte du pilote IPSec.</p>
+
+
+<h3>Négociation de mode rapide ou de phase&nbsp;II</h3>
+
+<p>La négociation de mode rapide suppose les étapes suivantes&nbsp;:</p>
+
+<ol>
+<li>
+Négociation de la stratégie
+</li>
+<p>Les ordinateurs IPSec échangent les paramètres obligatoires suivants pour sécuriser le transfert de données&nbsp;:</p>
+<ul>
+<li>
+protocole IPSec (AH ou ESP)&nbsp;;
+</li>
+<li>
+algorithme de hachage pour l'intégrité et l'authentification (MD5 ou SHA1)&nbsp;;
+</li>
+<li>
+algorithme de cryptage, si celui-ci est demandé (3DES ou DES).
+</li>
+</ul>
+<p>Un accord commun est obtenu et deux associations de sécurité sont établies, l'une pour la communication entrante et l'autre pour la communication sortante.</p>
+<li>
+Actualisation ou échange du support de gestion des clés de session
+</li>
+<p>
+IKE actualise le support de gestion des clés, et de nouvelles clés partagées sont générées pour assurer l'intégrité, l'authentification et le cryptage (s'il est négocié) des paquets. Si un changement de clé est requis, un second échange Diffie-Hellman (tel qu'il est décrit pour la négociation de mode principal) ou une actualisation de la clé Diffie-Hellman d'origine a lieu.
+</p>
+<li>
+Transfert des associations de sécurité et des clés, ainsi que de l'index SPI, vers le pilote IPSec
+</li>
+</ol>
+
+<p>La deuxième négociation des paramètres de sécurité et des supports de gestion des clés (destinés à sécuriser les données) est protégée par l'association de sécurité de mode principal. De la même façon que la première phase assure la protection des identités, la seconde protège les données en actualisant avant leur envoi les supports de gestion des clés. IKE peut accepter une charge utile d'échange de clés en vue d'un échange de clés Diffie-Hellman supplémentaire, au cas où une régénération de clé serait nécessaire (en cas d'activation de la clé principale PFS). Autrement, IKE actualise les supports de gestion des clés de l'échange de clés Diffie-Hellman réalisé en mode principal. </p>
+
+<p>Le mode principal produit une paire d'associations de sécurité, chacune dotée de son propre index SPI et de sa propre clé. L'une de ces associations est utilisée pour la communication entrante, l'autre pour la communication sortante.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Bien que deux associations de sécurité de mode rapide distinctes aient été établies, le Moniteur de sécurité IP n'en affiche qu'une seule.
+</li>
+</ul>
+
+<p>L'algorithme de relance d'un message fonctionne de façon similaire au processus décrit pour la négociation de mode principal. Si toutefois, pour un quelconque motif, ce processus se heurte à un dépassement de délai au cours de la deuxième négociation (ou d'une négociation ultérieure) avec la même association de sécurité de mode principal, une nouvelle tentative de négociation de l'association de sécurité de mode principal intervient. Si un message relatif à cette phase est reçu sans qu'une association de sécurité de mode principal ait été établie, il est rejeté.</p>
+
+<p>L'emploi d'une seule association de mode principal pour plusieurs négociations d'associations de sécurité de mode rapide accélère le processus. Tant que l'association de sécurité de mode principal n'a pas expiré, aucune nouvelle négociation ou authentification n'est nécessaire. Le nombre de négociations d'associations de sécurité de mode rapide pouvant être réalisées dépend des paramètres de la stratégie IPSec.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Des régénérations de clés excessives à partir de la même association de sécurité de mode principal risquent d'exposer la clé secrète partagée à une attaque au moyen de texte en clair connu. Ce type d'attaque vise à déterminer au moyen d'un renifleur la clé de cryptage à partir de données non cryptées basées sur du texte en clair connu.
+</li>
+</ul>
+
+<h2>Durée de vie des associations de sécurité</h2>
+
+<p>L'association de sécurité de mode principal est mise en cache de façon à permettre plusieurs négociations d'associations de sécurité de mode rapide (à moins que la clé principale PFS ne soit activée). Lorsque la durée de vie d'une clé principale ou de session est atteinte, l'association de sécurité est renégociée. En outre, la clé est actualisée ou régénérée.</p>
+
+<p>Au terme de la période d'expiration par défaut de l'association de sécurité de mode principal ou lorsque la durée de vie de la clé principale ou de la clé de session est atteinte, un message de suppression est envoyé au répondeur. Le message de suppression IKE indique au répondeur qu'il doit forcer l'expiration de l'association de sécurité de mode principal. Cette opération empêche la création de nouvelles associations de sécurité de mode rapide supplémentaires à partir de l'association de sécurité de mode principal arrivée à expiration. IKE ne force pas l'expiration de l'association de sécurité de mode rapide, parce que seul le pilote IPSec comporte le nombre de secondes écoulées ou le nombre d'octets transmis pour que la durée de vie de la clé soit atteinte.</p>
+
+<p>Faites preuve de prudence lorsque vous définissez des durées de vie très différentes pour la clé principale et la clé de session. Si, par exemple, vous établissez une durée de vie égale à huit heures pour la clé principale et à deux heures pour la clé de session, une association de sécurité de mode rapide risque de demeurer en place pendant presque deux heures après l'expiration de l'association de sécurité de mode principal. Ce peut être le cas lorsque l'association de sécurité de mode rapide est générée peu de temps avant l'expiration de l'association de sécurité de mode principal.</p>
+
+
+</body>
+</html>
+

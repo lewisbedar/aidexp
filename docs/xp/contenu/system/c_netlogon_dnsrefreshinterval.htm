@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Intervalle d'actualisation des enregistrements DNS du localisateur de contrôleurs de domaine</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Intervalle d'actualisation des enregistrements DNS du localisateur de contrôleurs de domaine</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session réseau\Enregistrements DNS du localisateur de contrôleurs de domaine\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie l'intervalle d'actualisation des enregistrements de ressource DNS de recherche des contrôleur de domaine pour les contrôleurs de domaine auxquels ce paramètre est appliqué. Ces enregistrements DNS sont enregistrés dynamiquement par le service d'ouverture de session réseau et sont utilisés par l'algorithme de recherche pour trouver le contrôleur de domaine. Ce paramètre ne peut s'appliquer aux contrôleurs de domaine qu'en utilisant la mise à jour dynamique.</p><p>Les contrôleurs de domaine configurés pour effectuer l'enregistrement dynamique des enregistrements de ressource DNS de recherche des contrôleur de domaine réenregistrent périodiquement leurs enregistrements avec les serveurs DNS, même si les données de leurs enregistrements n'ont pas changé. Si des serveurs DNS faisant autorité sont configurés pour effectuer le nettoyage des enregistrements inactifs, cette réinscription est nécessaire afin de d'indiquer aux serveurs DNS configurés pour supprimer automatiquement les enregistrements inactifs que ces enregistrements sont à jour et doivent être conservés dans la base de données.</p><p>Avertissement : si les enregistrements de ressource DNS sont enregistrés dans des zones où le nettoyage est activé, la valeur de ce paramètre ne doit pas être plus importante que l'intervalle d'actualisation configuré pour ces zones. La définition de l'intervalle d'actualisation des enregistrements de ressource DNS de recherche des contrôleur de domaine à une valeur supérieure à l'intervalle d'actualisation des zones DNS peut produire une suppression indésirable des enregistrements de ressource DNS.</p><p>Pour spécifier l'intervalle d'actualisation des enregistrements du contrôleur de domaine, cliquez sur Activer puis entrez une valeur supérieure à 1800. Cette valeur spécifie l'intervalle d'actualisation des enregistrements du contrôleur de domaine en secondes (par exemple, la valeur 3600 correspond à 60 minutes).</p><p>Si ce paramètre n'est pas configuré, il n'est appliqué à aucun contrôleur de domaine et les contrôleurs de domaine utilisent leur configuration locale.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Op&eacute;rateurs d'expressions r&eacute;guli&egrave;res</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_66">Op&eacute;rateurs d'expressions r&eacute;guli&egrave;res</a></h1>
+<h2><a name="H2_126334010"></a>Les r&egrave;gles d'utilisation des op&eacute;rateurs d'expressions r&eacute;guli&egrave;res sont les suivantes&nbsp;:</h2>
+<ul>
+<li>L'ast&eacute;risque (*), le point (.) et le point d'interrogation (?) ont, dans les requ&ecirc;tes, le m&ecirc;me comportement que dans Windows. L'ast&eacute;risque (*) correspond &agrave; n'importe quel nombre de caract&egrave;res. Le point (.) correspond &agrave; une fin de cha&icirc;ne. Le point d'interrogation (?) correspond &agrave; un seul caract&egrave;re.</li>
+<li>Tous les caract&egrave;res, &agrave; l'exception de l'ast&eacute;risque (*), du point (.), du point d'interrogation (?) et de la barre verticale (|) ne permettent de rechercher qu'eux-m&ecirc;mes.</li>
+<li>Les expressions r&eacute;guli&egrave;res peuvent &ecirc;tre plac&eacute;es entre guillemets ("&nbsp;")&nbsp;; elles doivent l'&ecirc;tre obligatoirement si elles contiennent un espace ou une parenth&egrave;se fermante (&nbsp;)&nbsp;).</li></ul>
+<p>Pr&eacute;c&eacute;d&eacute;s d'une barre verticale (|), les caract&egrave;res suivants ont une signification particuli&egrave;re&nbsp;:</p>
+<table>
+<tr>
+<th>Caract&egrave;re</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>&nbsp;(</td>
+<td>Ouvre un groupe. Doit &ecirc;tre suivi de la parenth&egrave;se fermante (&nbsp;)&nbsp;) correspondante.</td>
+</tr>
+<tr>
+<td>&nbsp;)</td>
+<td>Ferme un groupe. Doit &ecirc;tre pr&eacute;c&eacute;d&eacute; de la parenth&egrave;se ouvrante (&nbsp;(&nbsp;) correspondante.</td>
+</tr>
+<tr>
+<td>&nbsp;[</td>
+<td>Ouvre une classe de caract&egrave;res. Doit &ecirc;tre suivi du crochet fermant (]) correspondant.</td>
+</tr>
+<tr>
+<td>&nbsp;]</td>
+<td>Ferme une classe de caract&egrave;res. Doit &ecirc;tre pr&eacute;c&eacute;d&eacute; du crochet ouvrant ([) correspondant.</td>
+</tr>
+<tr>
+<td>&nbsp;{</td>
+<td>Ouvre une mise en correspondance par comptage. Doit &ecirc;tre suivi de l'accolade fermante (}) correspondante.</td>
+</tr>
+<tr>
+<td>&nbsp;}</td>
+<td>Ferme une mise en correspondance par comptage. Doit &ecirc;tre pr&eacute;c&eacute;d&eacute; de l'accolade ouvrante ({) correspondante.</td>
+</tr>
+<tr>
+<td>&nbsp;,</td>
+<td>S&eacute;pare les clauses OR (ou).</td>
+</tr>
+<tr>
+<td>&nbsp;*</td>
+<td>Correspond &agrave; un nombre &eacute;gal ou sup&eacute;rieur &agrave; z&eacute;ro d'occurrences de l'expression pr&eacute;c&eacute;dente.</td>
+</tr>
+<tr>
+<td>&nbsp;?</td>
+<td>Correspond &agrave; aucune ou &agrave; une occurrence de l'expression pr&eacute;c&eacute;dente.</td>
+</tr>
+<tr>
+<td>&nbsp;+</td>
+<td>Correspond &agrave; une ou &agrave; plusieurs occurrences de l'expression pr&eacute;c&eacute;dente.</td>
+</tr>
+<tr>
+<td>Tout autre caract&egrave;re</td>
+<td>Se cherche lui-m&ecirc;me.</td>
+</tr>
+</table>
+<h2><a name="H2_126335933"></a>Crochets</h2>
+<p>Plac&eacute;s entre crochets ([&nbsp;]), les caract&egrave;res suivants ont une signification particuli&egrave;re&nbsp;:</p>
+<table>
+<tr>
+<th>Caract&egrave;re</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>&nbsp;^</td>
+<td>Doit &ecirc;tre le premier caract&egrave;re. Cherche tout sauf les classes suivantes.</td>
+</tr>
+<tr>
+<td>&nbsp;]</td>
+<td>Ferme la classe. Peut uniquement &ecirc;tre pr&eacute;c&eacute;d&eacute; d'un signe d'insertion (^).</td>
+</tr>
+<tr>
+<td>&nbsp;-</td>
+<td>Op&eacute;rateur de plage. Pr&eacute;c&eacute;d&eacute; et suivi par d'autres caract&egrave;res.</td>
+</tr>
+<tr>
+<td>Tout autre caract&egrave;re</td>
+<td>Se cherche lui-m&ecirc;me ou termine une plage.</td>
+</tr>
+</table>
+<h2><a name="H2_126336499"></a>Accolades</h2>
+<p>Plac&eacute;s entre accolades ({&nbsp;}), les caract&egrave;res suivants ont ces significations&nbsp;:</p>
+<table>
+<tr>
+<th>Caract&egrave;re</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>m</td>
+<td>Cherche exactement <i>m</i> occurrences de l'expression pr&eacute;c&eacute;dente (0&lt; m &lt;&nbsp;256).</td>
+</tr>
+<tr>
+<td>m,</td>
+<td>Cherche au moins <i>m</i> occurrences de l'expression pr&eacute;c&eacute;dente (1&lt; m &lt;&nbsp;256).</td>
+</tr>
+<tr>
+<td>m,n</td>
+<td>Cherche entre <i>m</i> et <i>n</i> occurrences de l'expression pr&eacute;c&eacute;dente, <i>m</i> et <i>n</i> compris (0 &lt; m &lt; 256, 0 &lt; n &lt;&nbsp;256).</td>
+</tr>
+</table>
+<p>Pour &eacute;tablir des correspondances avec des ast&eacute;risques (*), des points (.) et des points d'interrogation (?), placez-les entre crochets. Par exemple, pour rechercher &laquo;&nbsp;pourquoi?&nbsp;&raquo;, tapez <b>pourquoi[?]</b> dans le formulaire de requ&ecirc;te.</p>
+</body>
+</html>

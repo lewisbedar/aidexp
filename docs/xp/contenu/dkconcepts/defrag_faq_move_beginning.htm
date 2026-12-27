@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Pourquoi les fichiers ne sont-ils pas d&eacute;plac&eacute;s vers certaines r&eacute;gions des volumes au format NTFS&nbsp;?</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="defrag_faq_move_beginning">Pourquoi les fichiers ne sont-ils pas d&eacute;plac&eacute;s vers certaines r&eacute;gions des volumes au format NTFS&nbsp;?</a></h1>
+
+<p>Dans les <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volumes</a> format&eacute;s pour <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, Windows r&eacute;serve une partie de l'espace libre appel&eacute;e zone de table de fichiers principale (MFT, Master File Table), la taille de cette zone <a class="glossaire" role="button" tabindex="0" title="Fichier système NTFS de volumes formatés pour NTFS, qui contient des informations relatives à chaque fichier et dossier du volume. La table de fichiers principale (MFT) est le premier fichier d&#x27;un volume NTFS.">MFT</a> pouvant &ecirc;tre augment&eacute;e. Windows stocke dans la MFT toutes les informations n&eacute;cessaires &agrave; la r&eacute;cup&eacute;ration des fichiers sur le volume.</p>
+
+<p>Le D&eacute;fragmenteur de disque ne peut pas d&eacute;placer les fichiers dans la zone MFT car celle-ci est r&eacute;serv&eacute;e par Windows. Windows permet toutefois l'enregistrement d'autres fichiers dans l'espace r&eacute;serv&eacute; &agrave; la zone MFT lorsqu'il n'y a plus d'autre espace disque libre.</p>
+</body>
+</html>
+
+
+
+ 

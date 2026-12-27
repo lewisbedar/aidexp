@@ -1,0 +1,1528 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes de diagnostic (diag) Netsh</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Commandes de diagnostic (diag) Netsh</h1>
+
+
+
+<p>Vous pouvez utiliser les commandes de diagnostic r&eacute;seau Netsh, c'est-&agrave;-dire le contexte diag, pour l'administration et la r&eacute;solution des probl&egrave;mes li&eacute;s au syst&egrave;me d'exploitation et aux param&egrave;tres de service r&eacute;seau &agrave; partir de la ligne de commande. L'invite de commandes du contexte de diagnostic Netsh est <b>netsh diag&gt;</b>.</p>
+
+
+
+<p>Les commandes suivantes sont disponibles &agrave; l'invite de commandes du contexte de diagnostic Netsh (distinct de l'invite de commandes <noloc>Windows&nbsp;XP</noloc>). Le contexte Netsh Diag est une nouveaut&eacute; de <noloc>Windows&nbsp;XP</noloc>. Vous ne pouvez pas effectuer de commandes Netsh Diag &agrave; distance sur un ordinateur ex&eacute;cutant Windows&nbsp;2000&nbsp;Server.</p>
+
+
+
+<p>Pour plus d'informations sur <b>netsh</b>, consultez <a id="specLoc" href="netsh.htm">Utilisation de Netsh</a>.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">connect ieproxy</a></p> <div class="expand">
+
+<p>&Eacute;tablit, v&eacute;rifie puis lance une connexion TCP/IP avec le serveur proxy sp&eacute;cifi&eacute; dans Internet Explorer.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>connect ieproxy</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Si aucun serveur proxy n'est sp&eacute;cifi&eacute; dans Internet Explorer, la commande g&eacute;n&egrave;re un r&eacute;sultat tel que&nbsp;: <pre><code>Proxy Internet Explorer (Non configur&eacute;)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Non configur&eacute;</code></pre>
+
+</li>
+
+<li>Si vous avez sp&eacute;cifi&eacute; dans Internet Explorer un serveur proxy nomm&eacute; corpproxy avec un port de 80, la commande g&eacute;n&egrave;re un r&eacute;sultat tel que&nbsp;: <pre><code>Proxy Internet Explorer (corpproxy)
+
+&nbsp;&nbsp;&nbsp;&nbsp;IEProxyPort = 80
+
+&nbsp;&nbsp;&nbsp;&nbsp;IEProxy = corpproxy
+
+&nbsp;&nbsp;&nbsp;&nbsp;Serveur fonctionnant sur le(s) port(s) [80]</code></pre></li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">connect iphost</a></p> <div class="expand">
+
+<p>&Eacute;tablit, v&eacute;rifie puis lance une connexion TCP/IP avec un h&ocirc;te et via un port sp&eacute;cifi&eacute;s.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>connect iphost</b> <i>H&ocirc;te</i> <i>Port</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>H&ocirc;te</i></dt>
+
+<dd>Sp&eacute;cifie l'adresse IP, le nom NetBIOS ou le nom de domaine complet de l'h&ocirc;te avec lequel vous souhaitez vous connecter.</dd>
+
+<dt><i>Port</i></dt>
+
+<dd>Sp&eacute;cifie le port par le biais duquel vous souhaitez vous connecter.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Pour vous connecter &agrave; l'h&ocirc;te nomm&eacute; microsoft.com via le port 28, tapez&nbsp;:</p>
+
+<p><b>connect iphost microsoft.com 28</b></p> </div>
+
+
+
+<p><a class="deplier" href="#">connect mail</a></p> <div class="expand">
+
+<p>&Eacute;tablit, v&eacute;rifie puis lance une connexion TCP/IP avec le n&oelig;ud sp&eacute;cifi&eacute; en tant que serveur de messagerie dans le profil Outlook Express par d&eacute;faut de l'utilisateur actuel.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>connect mail</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">connect news</a></p> <div class="expand">
+
+<p>&Eacute;tablit, v&eacute;rifie puis lance une connexion TCP/IP avec le n&oelig;ud sp&eacute;cifi&eacute; en tant que serveur de News dans le profil Outlook Express par d&eacute;faut de l'utilisateur actuel.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>connect news</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">dump</a></p> <div class="expand">
+
+<p>Cr&eacute;e un script contenant la configuration actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>dump</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Si vous enregistrez ce script dans un fichier, vous pouvez utiliser celui-ci pour r&eacute;tablir des param&egrave;tres de configuration qui ont &eacute;t&eacute; modifi&eacute;s.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">gui</a></p> <div class="expand">
+
+<p>D&eacute;marre l'outil de diagnostic r&eacute;seau dans le centre d'Aide et de support.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>gui</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">ping</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec un h&ocirc;te distant sp&eacute;cifi&eacute;.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping</b></nobr> <i>H&ocirc;te</i></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>H&ocirc;te</i></dt>
+
+<dd>Sp&eacute;cifie l'adresse IP, le nom NetBIOS ou le nom de domaine complet de l'h&ocirc;te avec lequel vous souhaitez v&eacute;rifier la connectivit&eacute;.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">ping adapter</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec les ordinateurs et autres p&eacute;riph&eacute;riques (par exemple des routeurs) identifi&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de la (des) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping adapter</b> v&eacute;rifie la connectivit&eacute; au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping adapter</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Cette commande v&eacute;rifie la connectivit&eacute; avec tous les ordinateurs et autres p&eacute;riph&eacute;riques configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau que vous sp&eacute;cifiez. Par exemple, si vous poss&eacute;dez une carte r&eacute;seau dont les propri&eacute;t&eacute;s TCP/IP sont configur&eacute;es avec des adresses IP pour un serveur DNS par d&eacute;faut, une passerelle par d&eacute;faut et un serveur DHCP, la commande <b>ping adapter</b> v&eacute;rifie la connectivit&eacute; avec chacun de ces p&eacute;riph&eacute;riques.</li>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec tous les ordinateurs et autres p&eacute;riph&eacute;riques configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>ping adapter</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec tous les ordinateurs et autres p&eacute;riph&eacute;riques configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping adapter 2</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec tous les ordinateurs et autres p&eacute;riph&eacute;riques configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau dont le nom commence par &laquo;&nbsp;net&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>ping adapter net*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping dhcp</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec les serveurs DHCP (Dynamic Host Configuration Protocol) configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de la (des) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping dhcp</b> v&eacute;rifie la connectivit&eacute; avec les serveurs DHCP au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping dhcp</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DHCP configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>ping dhcp</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DHCP configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de la carte r&eacute;seau dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping dhcp 2</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DHCP configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau dont le nom commence par &laquo;&nbsp;net&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>ping dhcp net*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping dns</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec les serveurs DNS (Domain Name System) configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de la (des) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping dns</b> v&eacute;rifie la connectivit&eacute; avec les serveurs DNS au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping dns</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DNS configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>ping dns</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DNS configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de la carte r&eacute;seau dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping dns 2</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur DNS configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau dont le nom commence par &laquo;&nbsp;net&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>ping dns net*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping gateway</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec les serveurs des passerelles par d&eacute;faut configur&eacute;s dans les propri&eacute;t&eacute;s TCP/IP de la (des) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping gateway</b> v&eacute;rifie la connectivit&eacute; au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping gateway</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur de passerelle configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>ping gateway</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur de passerelle configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de la carte r&eacute;seau dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping gateway 2</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec le serveur de passerelle configur&eacute; dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau dont le nom commence par &laquo;&nbsp;net&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>ping gateway net*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping ieproxy</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec le serveur Web proxy pour Internet Explorer.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping ieproxy</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">ping ip</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec toutes les adresses IP de la (des) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping ip</b> v&eacute;rifie la connectivit&eacute; au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping ip</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec chaque carte r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>ping ip</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec la carte r&eacute;seau dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping ip 2</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec chaque carte r&eacute;seau dont le nom commence par &laquo;&nbsp;net&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>ping ip net*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping iphost</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec un h&ocirc;te distant ou local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping iphost</b> <i>N&oelig;ud</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><i>N&oelig;ud</i></dt>
+
+<dd>Sp&eacute;cifie un h&ocirc;te par le biais de son adresse IP, de son nom NetBIOS ou de son nom de domaine complet.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec l'h&ocirc;te local (&agrave; l'adresse de boucle 127.0.0.1), tapez&nbsp;:</p>
+
+<p><b>ping iphost 127.0.0.1</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec l'h&ocirc;te microsoft.com, tapez&nbsp;:</p>
+
+<p><b>ping iphost microsoft.com</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">ping loopback</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec l'adresse de boucle de l'h&ocirc;te local (127.0.0.1).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping loopback</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">ping mail</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec le serveur de messagerie configur&eacute; dans le profil Outlook Express par d&eacute;faut de l'utilisateur actuel.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping mail</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">ping news</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec le serveur de messagerie configur&eacute; dans le profil Outlook Express par d&eacute;faut de l'utilisateur actuel.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping news</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<p>aucun</p> </div>
+
+
+
+<p><a class="deplier" href="#">ping wins</a></p> <div class="expand">
+
+<p>V&eacute;rifie la connectivit&eacute; avec les serveurs WINS (Windows Internet Name Service) par d&eacute;faut et auxiliaire pour la (les) carte(s) r&eacute;seau sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>ping wins</b> v&eacute;rifie la connectivit&eacute; au travers de toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><nobr><b>ping wins</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez v&eacute;rifier la connectivit&eacute;. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec les serveurs WINS dont les adresses IP sont configur&eacute;es dans les propri&eacute;t&eacute;s TCP/IP de chaque carte install&eacute;e, tapez&nbsp;:</p>
+
+<p><b>ping wins</b></p>
+
+<p>Pour v&eacute;rifier la connectivit&eacute; avec les serveurs WINS dont les adresses IP sont configur&eacute;es dans les propri&eacute;t&eacute;s TCP/IP de chaque carte install&eacute;e dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>ping wins 2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show adapter</a></p> <div class="expand">
+
+<p>Affiche des informations sur la (les) carte(s) logique(s) sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>show adapter</b> affiche des informations &agrave; propos de toutes les cartes d&eacute;finies pour ce serveur.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show adapter</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes &agrave; propos desquelles vous souhaitez afficher des informations. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Cette commande liste les cartes par num&eacute;ro d'index inclus entre crochets, suivi par le nom de la carte tel qu'il est inscrit. Voici un exemple typique de r&eacute;sultat de cette commande&nbsp;:</li>
+
+<p>Cartes r&eacute;seau</p>
+
+<ol>
+
+<li>[00000001] Contrôleur Fast Ethernet intégré 3Com 3C920 (compatible 3C905C-TX) </li>
+
+<li>[00000002] Carte Async RAS</li>
+
+<li>[00000003] WAN Miniport (L2TP)</li>
+
+<li>[00000004] WAN Miniport (PPTP)</li>
+
+<li>[00000005] WAN Miniport (PPPOE)</li>
+
+<li>[00000006] Parallèle direct</li>
+
+<li>[00000007] WAN Miniport (IP)</li>
+
+<li>[00000008] WAN Miniport (Moniteur réseau)</li>
+
+</ol>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les cartes logiques d&eacute;finies sur l'ordinateur, tapez&nbsp;:</p>
+
+<p><b>show adapter</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show all</a></p> <div class="expand">
+
+<p>Affiche la liste de tous les objets r&eacute;seau d&eacute;finis pour le serveur local. Utilis&eacute;e sans param&egrave;tres, la commande <b>show all</b> affiche des informations de configuration g&eacute;n&eacute;rales pour les composants mat&eacute;riels et logiciels suivants&nbsp;: Courrier d'Outlook Express par d&eacute;faut, Outlook Express News par d&eacute;faut, Proxy Web Internet Explorer, Boucle, Syst&egrave;me de l'ordinateur, Syst&egrave;me d'exploitation, Version, Modems, Cartes r&eacute;seau et Clients r&eacute;seau.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show all</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le r&eacute;sultat de cette commande peut &ecirc;tre volumineux et inclut des informations de configuration sur les serveurs de messagerie, de News et les serveurs proxy. Il inclut &eacute;galement des informations sur l'adresse de boucle TCP/IP ainsi que des d&eacute;tails sur l'ordinateur, le syst&egrave;me d'exploitation et tous les clients et cartes r&eacute;seau.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">show client</a></p> <div class="expand">
+
+<p>Affiche la liste de tous les clients r&eacute;seau d&eacute;finis pour la (les) carte(s) sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>show client</b> affiche la liste des clients d&eacute;finis pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show client</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des clients. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la liste de tous les clients r&eacute;seau d&eacute;finis pour toutes les cartes r&eacute;seau sur l'h&ocirc;te, tapez&nbsp;:</p>
+
+<p><b>show client</b></p>
+
+<p>Pour afficher la liste de tous les champs contenant des valeurs non NULL pour tous les clients r&eacute;seau d&eacute;finis pour la carte portant le num&eacute;ro 2, tapez&nbsp;:</p>
+
+<p><b>show client 2 /p</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show computer</a></p> <div class="expand">
+
+<p>Affiche des d&eacute;tails sur WMI (Windows Management Interface) pour le serveur. Utilis&eacute;e sans param&egrave;tres, la commande <b>show computer</b> affiche le nom NetBIOS de l'ordinateur local.
+
+</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show computer</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la liste de tous les param&egrave;tres d'interface WMI non NULL pour le serveur&nbsp;:</p>
+
+<p><b>show computer /p</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show dhcp</a></p> <div class="expand">
+
+<p>Affiche la liste de tous les serveurs DHCP d&eacute;finis pour la carte sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show dhcp</b> affiche la liste des serveurs d&eacute;finis pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show dhcp</b> {<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>} [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des serveurs. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher les d&eacute;tails de tous les serveurs DHCP d&eacute;finis pour toutes les cartes r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>show dhcp /v</b></p>
+
+<p>Pour afficher les d&eacute;tails des serveurs DHCP d&eacute;finis pour la carte r&eacute;seau portant le num&eacute;ro 2, tapez&nbsp;:</p>
+
+<p><b>show dhcp 2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show dns</a></p> <div class="expand">
+
+<p>Affiche la liste de tous les serveurs DNS d&eacute;finis pour une carte sp&eacute;cifi&eacute;e. Utilis&eacute;e sans param&egrave;tres, la commande <b>show dns</b> affiche la liste des serveurs d&eacute;finis pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show dns</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des serveurs. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher tous les d&eacute;tails non NULL de tous les serveurs DNS d&eacute;finis pour toutes les cartes r&eacute;seau, tapez&nbsp;:</p>
+
+<p><b>show dns /p</b></p>
+
+<p>Pour afficher la liste des serveurs DNS d&eacute;finis pour la carte r&eacute;seau portant le num&eacute;ro 2, tapez&nbsp;:</p>
+
+<p><b>show dns 2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show gateway</a></p> <div class="expand">
+
+<p>Affiche la liste de toutes les passerelles Internet d&eacute;finies pour la (les) carte(s) sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>show gateway</b> affiche la liste des passerelles d&eacute;finies pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show gateway</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des passerelles. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher tous les d&eacute;tails disponibles &agrave; propos de toutes les passerelles Internet d&eacute;finies pour toutes les cartes, tapez&nbsp;:</p>
+
+<p><b>show gateway /v</b></p>
+
+<p>Pour afficher la liste de toutes les valeurs non NULL disponibles pour les passerelles d&eacute;finies pour la carte r&eacute;seau portant le num&eacute;ro 3, tapez&nbsp;:</p>
+
+<p><b>show gateway 3 /p</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show ieproxy</a></p> <div class="expand">
+
+<p>Affiche la liste des serveurs proxy Internet Explorer d&eacute;finis pour la (les) carte(s) sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>show ieproxy</b> affiche la liste des serveurs d&eacute;finis pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show ieproxy</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des serveurs. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la liste de tous les serveurs proxy Internet Explorer d&eacute;finis pour toutes les cartes r&eacute;seau dans le serveur, tapez&nbsp;:</p>
+
+<p><b>show ieproxy</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show ip</a></p> <div class="expand">
+
+<p>Affiche des informations &agrave; propos de la ou des cartes sp&eacute;cifi&eacute;es pour lesquelles TCP/IP est activ&eacute;. Utilis&eacute;e sans param&egrave;tres, la commande <b>show ip</b> affiche des informations relatives &agrave; toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show ip</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes &agrave; propos desquelles vous souhaitez afficher des informations. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher le num&eacute;ro d'index, le nom et l'adresse TCP/IP de toutes les cartes pour lesquelles TCP/IP est activ&eacute;, tapez&nbsp;:</p>
+
+<p><b>show ip</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show mail</a></p> <div class="expand">
+
+<p>Affiche le serveur de messagerie &eacute;lectronique Outlook Express sp&eacute;cifi&eacute; pour l'ordinateur local. Utilis&eacute;e sans param&egrave;tres, la commande <b>show mail</b> affiche des informations de configuration g&eacute;n&eacute;rales pour le Courrier d'Outlook Express par d&eacute;faut.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show mail</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher le serveur de messagerie configur&eacute; pour l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>show mail</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show modem</a></p> <div class="expand">
+
+<p>Affiche des d&eacute;tails relatifs au(x) p&eacute;riph&eacute;rique(s) modem(s) sp&eacute;cifi&eacute;(s) et configur&eacute;(s) sur l'ordinateur local. Utilis&eacute;e sans param&egrave;tres, la commande <b>show modem</b> affiche des d&eacute;tails sur tous les p&eacute;riph&eacute;riques modems.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show modem</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletModem</i> | <i>NomPartielModem</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletModem</i> | <i>NomPartielModem</i>}</dt>
+
+<dd>Sp&eacute;cifie le ou les p&eacute;riph&eacute;riques modems pour lesquels vous souhaitez afficher des d&eacute;tails. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index du p&eacute;riph&eacute;rique. Le param&egrave;tre <i>NomCompletModem</i> sp&eacute;cifie le nom du p&eacute;riph&eacute;rique tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielModem</i> sp&eacute;cifie le(s) p&eacute;riph&eacute;rique(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher tous les d&eacute;tails, m&ecirc;me ceux avec des valeurs NULL, &agrave; propos de tous les p&eacute;riph&eacute;riques modems configur&eacute;s sur l'ordinateur local, tapez&nbsp;:</p>
+
+<p><b>show modem /v</b></p>
+
+<p>Pour afficher le nom et le num&eacute;ro d'index de tous les p&eacute;riph&eacute;riques modems configur&eacute;s sur l'ordinateur local et dont le nom commence par &laquo;&nbsp;dialup&nbsp;&raquo;, tapez&nbsp;:</p>
+
+<p><b>show modem dialup*</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show news</a></p> <div class="expand">
+
+<p>Affiche des informations de configuration &agrave; propos du serveur de News d&eacute;fini pour l'ordinateur local. Utilis&eacute;e sans param&egrave;tres, la commande <b>show news</b> affiche des informations de configuration g&eacute;n&eacute;rales pour le composant Outlook Express News par d&eacute;faut.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show news</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher le nom et l'adresse TCP/IP du serveur de News, tapez&nbsp;:</p>
+
+<p><b>show news</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show os</a></p> <div class="expand">
+
+<p>Affiche des informations &agrave; propos du syst&egrave;me d'exploitation fonctionnant sur l'ordinateur local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show os</b> [<b>/v</b>]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt><b>/v</b></dt>
+
+<dd>Sp&eacute;cifie que les champs contenant une valeur NULL doivent appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Les informations affich&eacute;es par le biais de cette commande sont collect&eacute;es par le fournisseur d'infrastructure WMI win32_operatingsystem.</li>
+
+</ul>
+
+
+
+</div><p><a class="deplier" href="#">show test</a></p> <div class="expand">
+
+<p>Affiche tous les objets r&eacute;seau d&eacute;finis pour l'ordinateur local et v&eacute;rifie la connectivit&eacute; avec chaque objet &agrave; l'aide de la commande <b>ping</b>. Utilis&eacute;e sans param&egrave;tres, la commande <b>show test</b> affiche des informations de configuration g&eacute;n&eacute;rales pour les composants mat&eacute;riels et logiciels suivants&nbsp;: Courrier d'Outlook Express par d&eacute;faut, Outlook Express News par d&eacute;faut, Proxy Web Internet Explorer, Boucle, Syst&egrave;me de l'ordinateur, Syst&egrave;me d'exploitation, Version, Modems, Cartes r&eacute;seau et Clients r&eacute;seau. En outre, cette commande v&eacute;rifie la connectivit&eacute; avec la carte de bouclage et toutes les adresses IP configur&eacute;es comme une option client dans les propri&eacute;t&eacute;s TCP/IP de chaque carte r&eacute;seau. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show test</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le r&eacute;sultat de cette commande peut &ecirc;tre volumineux et requ&eacute;rir quelques minutes d'attente. Il comprend des informations de configuration sur les serveurs de messagerie, de News et les serveurs proxy, ainsi que les r&eacute;sultats des tentatives de v&eacute;rification de la connectivit&eacute; avec ces serveurs &agrave; l'aide de la commande <b>ping</b>. Cette commande v&eacute;rifie la connectivit&eacute; avec l'adresse de boucle TCP/IP et affiche des informations sur celle-ci. Elle affiche &eacute;galement des d&eacute;tails &agrave; propos de l'ordinateur, du syst&egrave;me d'exploitation et de tous les clients et cartes r&eacute;seau. Elle v&eacute;rifie enfin la connectivit&eacute; avec les clients et cartes r&eacute;seau &agrave; l'aide de la commande <b>ping</b>, et affiche les r&eacute;sultats.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher toutes les informations disponibles dans le contexte de diagnostic Netsh, tapez&nbsp;:</p>
+
+<p><b>show test /v</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show version</a></p> <div class="expand">
+
+<p>Affiche la version du syst&egrave;me d'exploitation et, facultativement, la version de WMI (Windows Management Infrastructure). Utilis&eacute;e sans param&egrave;tres, la commande <b>show version</b> affiche le num&eacute;ro de version du syst&egrave;me d'exploitation install&eacute; sur l'ordinateur local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show version</b> [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La premi&egrave;re ligne du r&eacute;sultat de cette commande indique la version du syst&egrave;me d'exploitation. La deuxi&egrave;me ligne indique la version de WMI. Voici un exemple typique de r&eacute;sultat de cette commande&nbsp;:</li> <pre><code>Version (5.1.2416)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Version = 5.1.2416
+
+&nbsp;&nbsp;&nbsp;&nbsp;BuildVersion = 2416.0000</code></pre>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la version du syst&egrave;me d'exploitation et de WMI, en incluant les champs avec une valeur NULL, tapez&nbsp;:</p>
+
+<p><b>show version /v</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show wins</a></p> <div class="expand">
+
+<p>Affiche la liste des serveurs WINS pour la (les) carte(s) sp&eacute;cifi&eacute;e(s). Utilis&eacute;e sans param&egrave;tres, la commande <b>show wins</b> affiche la liste des serveurs d&eacute;finis pour toutes les cartes install&eacute;es.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+<p><b>show wins</b> [{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}] [{<b>/v</b> | <b>/p</b>}]</p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+<dl>
+
+<dt>{<i>Num&eacute;roIndex</i> | <i>NomCompletCarte</i> | <i>NomPartielCarte</i>}</dt>
+
+<dd>Sp&eacute;cifie la ou les cartes pour lesquelles vous souhaitez afficher la liste des serveurs. Le param&egrave;tre <i>Num&eacute;roIndex</i> sp&eacute;cifie le num&eacute;ro d'index de la carte. Le param&egrave;tre <i>NomCompletCarte</i> sp&eacute;cifie le nom de la carte tel qu'il est inscrit dans le syst&egrave;me d'exploitation. Le param&egrave;tre <i>NomPartielCarte</i> sp&eacute;cifie le(s) carte(s) dont le nom contient la s&eacute;quence de caract&egrave;res indiqu&eacute;e dans le param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre au d&eacute;but du nom, tapez un ast&eacute;risque &agrave; la fin du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res doit appara&icirc;tre &agrave; la fin du nom, tapez un ast&eacute;risque au d&eacute;but du param&egrave;tre. Si la s&eacute;quence de caract&egrave;res peut appara&icirc;tre n'importe o&ugrave; dans le nom, tapez un ast&eacute;risque au d&eacute;but et &agrave; la fin du param&egrave;tre.</dd>
+
+<dt>{<b>/v</b> | <b>/p</b>}</dt>
+
+<dd>Sp&eacute;cifie si les champs contenant une valeur NULL doivent appara&icirc;tre. Le param&egrave;tre <b>/v</b> sp&eacute;cifie que ces champs doivent appara&icirc;tre. Le param&egrave;tre <b>/p</b> sp&eacute;cifie que ces champs ne doivent pas appara&icirc;tre.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Vous pouvez utiliser la commande <b>show adapter</b> pour afficher les num&eacute;ros d'index et les noms complets de toutes les cartes logiques d&eacute;finies sur l'ordinateur.</li>
+
+<li>Si vous sp&eacute;cifiez une carte par le biais de son num&eacute;ro d'index, il n'est pas n&eacute;cessaire de taper les z&eacute;ros en en-t&ecirc;te.</li>
+
+<li>Voici un exemple typique de r&eacute;sultat de cette commande&nbsp;:</li> <pre><code>Serveurs WINS
+
+&nbsp;&nbsp;&nbsp;&nbsp;2. [00000002] Contrôleur Fast Ethernet intégré 3Com 3C920 (3C905C-TX Compatible)
+
+&nbsp;&nbsp;&nbsp;&nbsp;WINSPrimaryServer = 172.16.44.17
+
+&nbsp;&nbsp;&nbsp;&nbsp;WINSSecondaryServer = 172.16.32.22</code></pre>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Pour afficher la liste des serveurs WINS d&eacute;finis pour toutes les cartes sur le serveur, tapez&nbsp;:</p>
+
+<p><b>show wins</b></p>
+
+<p>Pour afficher la liste des serveurs WINS sp&eacute;cifi&eacute;s pour la carte dont le num&eacute;ro d'index est &eacute;gal &agrave; 2, tapez&nbsp;:</p>
+
+<p><b>show wins 2</b></p>
+
+
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+</body>
+
+</html>
+
+
+

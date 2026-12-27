@@ -1,0 +1,62 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Mode de fonctionnement de SNMP</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_98720521"></a>Mode de fonctionnement de SNMP</h1>
+
+<p>Les agents ainsi que les systèmes de gestion utilisent des messages <a class="glossaire" role="button" tabindex="0" title="Protocole réseau utilisé pour gérer les réseaux TCP/IP. Sous Windows, le service SNMP permet de fournir des informations d&#x27;état relatives à un hôte sur un réseau TCP/IP.">SNMP</a> pour contrôler et communiquer les informations à l'hôte. Les messages SNMP sont envoyés à l'aide du protocole UDP (User Datagram Protocol).  Le protocole IP (Internet Protocol) est utilisé pour router les messages entre le système de gestion et l'hôte. </p>
+
+<p>Les informations requises par le système de gestion sont contenues dans une
+
+<a class="glossaire" role="button" tabindex="0" title="Ensemble d&#x27;objets qui représentent différents types d&#x27;informations relatives à un périphérique, utilisé par le protocole SNMP (Simple Network Management Protocol) pour gérer le périphérique. Comme différents services de gestion réseau sont utilisés pour divers types de périphériques et de protocoles, chaque service possède son propre ensemble d&#x27;objets.">base d'informations de gestion (MIB, <i>management information base</i>)</a>.  La base MIB est une base de données contenant plusieurs types d'informations sur un ordinateur en réseau, par exemple, la version du logiciel réseau s'exécutant sur cet ordinateur et l'espace disponible du disque dur.</p>
+
+<p>L'exemple suivant illustre la réponse d'un agent SNMP à une demande d'informations de la part du système de gestion&nbsp;:</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Le modèle SNMP</a></span>
+
+<span class="printonly"><img src="../ntart/s03ag_snmpconcepts.gif"></span>
+
+<ol>
+<li>
+Le système de gestion (Hôte&nbsp;A), envoie un datagramme SNMP à l'agent (Hôte&nbsp;B), en utilisant le nom d'hôte de l'agent, son adresse IP ou IPX. </li>
+
+<li>L'a	gent SNMP reçoit le datagramme et vérifie le <a class="glossaire" role="button" tabindex="0" title="Nom utilisé pour regrouper des hôtes SNMP. Ce nom est placé dans les messages SNMP échangés entre des périphériques gérés par SNMP, notamment des ordinateurs Windows 2000 Server et des stations de gestion SNMP. Habituellement, tous les hôtes font partie de Public, qui est le nom standard d&#x27;une communauté regroupant tous les hôtes SNMP.">nom de communauté</a> auquel le système de gestion appartient. Si le nom de communauté est valide, l'agent récupère les données demandées. Si le nom de communauté est incorrect et si le service SNMP est configuré pour envoyer une interruption d'authentification, l'agent envoie le message d'interruption &quot;échec de l'authentification&quot; à ses destinations d'interruption (Hôtes C et D). </li>
+
+<li>Si le nom de communauté est valide, l'agent SNMP renvoie le datagramme au système de gestion avec les informations demandées.</li>
+</ol>
+
+<p>Pour plus d'informations sur les types de message SNMP ou les bases d'informations de gestion (MIB), consultez &quot;Simple Network Management Protocol&quot; sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=249" title="http://www.microsoft.com/" target="_blank" rel="noopener">Microsoft Windows Resource Kits Web site</a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+Pour effectuer ces tâches, le système de gestion SNMP envoie les messages suivants : Get, Get-next, Set et Getbulk.
+</li>
+<li>Lorsqu'un événement se produit, un agent peut envoyer un message d'interruption.  Par exemple, un message d'interruption peut être envoyé à un événement de redémarrage du système.</li>
+<li><noloc><span class="reuse" id="ipx32">XOX</span></noloc></li>
+</ul>
+</body>
+</html>
+
+
+ 

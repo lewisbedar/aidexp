@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Détection d'une liaison lente de stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Détection d'une liaison lente de stratégie de groupe</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration utilisateur\Système\Stratégie de groupe\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Définit une connexion lente pour l'application et la mise à jour des paramètres de groupe.</p><p>Si le taux de transfert entre le contrôleur de domaine qui fournit les mises à jour de paramètre et les ordinateurs de ce groupe est plus lent que le taux spécifié dans ce paramètre, le système considère que la connexion est lente.</p><p>La réponse du système à une connexion de paramètre lente dépend de chaque paramètre. Le programme implémentant le paramètre peut spécifier la réponse à une liaison lente. De même, le paramètre qui traite des paramètres dans ce dossier vous permet de remplacer les réponses spécifiées par le programme à des liaisons lentes.</p><p>Pour utiliser ce paramètre, dans la boîte Vitesse de connexion, entrez un nombre décimal entre 0 et 4 294 967 200 (0xFFFFFFA0) indiquant un taux de transfert en kilobits par seconde. Toute connexion inférieure à ce taux est considérée comme lente. Si vous entrez 0, toutes les connexions sont considérées comme rapides.</p><p>Si vous désactivez ce paramètre, ou si vous ne le configurez pas, le système utilise la valeur par défaut de 500 kilobits par seconde.</p><p>Ce paramètre apparaît dans les dossiers Configuration ordinateur et Configuration utilisateur. Le paramètre dans Configuration ordinateur définit une liaison lente pour les paramètres dans le dossier Configuration de l'ordinateur. Le paramètre dans Configuration utilisateur définit une liaison lente pour les paramètres dans le dossier Configuration utilisateur.</p><p>Voyez également Ne pas détecter les connexions réseau lentes et les paramètres associés dans Configuration ordinateur\Modèles d'administration\Système\Profil utilisateur. Remarque : si le serveur de profils a une connectivité IP, le paramètre de la vitesse de la connexion sera utilisé. Si le serveur de profils n'a pas de connectivité IP, la durée SMB sera utilisée.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

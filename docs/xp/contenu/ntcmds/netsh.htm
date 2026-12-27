@@ -1,0 +1,1196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de Netsh</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Utilisation de Netsh</h1>
+
+
+
+<p> <b>Netsh</b> est un utilitaire d'ex&eacute;cution de scripts de ligne de commande qui permet, localement ou &agrave; distance, d'afficher ou de modifier la configuration r&eacute;seau d'un ordinateur en fonctionnement. <b>Netsh</b> fournit &eacute;galement une fonction de script qui permet d'ex&eacute;cuter un ensemble de commandes en mode batch sur un ordinateur sp&eacute;cifique.  L'utilitaire <b>Netsh</b> peut &eacute;galement enregistrer un script de configuration dans un fichier texte pour des besoins d'archivage ou pour la configuration d'autres serveurs.</p>
+
+
+
+<h2>Contextes de Netsh</h2>
+
+<p> <b>Netsh</b> interagit avec d'autres composants du syst&egrave;me d'exploitation &agrave; l'aide de fichiers DLL.  Chaque DLL d'application d'assistance de Netsh fournit un vaste ensemble de fonctionnalit&eacute;s portant le nom de contexte et regroupant des commandes sp&eacute;cifiques &agrave; un composant de mise en r&eacute;seau.  Ces contextes accroissent les fonctionnalit&eacute;s de <b>netsh</b> en permettant la prise en charge d'un ou plusieurs services, utilitaires ou protocoles en mati&egrave;re de configuration et de surveillance.  Par exemple, Dhcpmon.dll fournit &agrave; <b>netsh</b> le contexte et l'ensemble des commandes n&eacute;cessaires &agrave; la configuration et &agrave; la gestion des serveurs DHCP.  </p>
+
+
+
+<p>Pour ex&eacute;cuter une commande <b>netsh</b>, vous devez d&eacute;marrer <b>netsh</b> &agrave; partir de l'invite de commandes Cmd.exe et aller dans le contexte qui contient la commande que vous voulez utiliser. Les contextes auxquels vous avez acc&egrave;s d&eacute;pendent des composants de mise en r&eacute;seau install&eacute;s.  Par exemple, si vous tapez <b>dhcp</b> &agrave; l'invite de commandes Netsh, vous acc&eacute;dez au contexte DHCP, tandis que le message suivant appara&icirc;t si DHCP n'est pas install&eacute;&nbsp;:</p>
+
+
+
+<p><code>La commande suivante n'a pas &eacute;t&eacute; trouv&eacute;e&nbsp;: dhcp.</code></p>
+
+
+
+<p>Pour plus d'informations sur les contextes de Netsh, consultez les rubriques suivantes&nbsp;:</p>
+
+<ul>
+
+<li><a id="specLoc" href="netsh_aaaa.htm">Commandes Netsh pour AAAA</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_dhcp.htm">Commandes Netsh pour DHCP</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_diag.htm">Commandes de diagnostic (diag) Netsh</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_int_ip.htm">Commandes Netsh pour l'interface IP</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_ras.htm">Commandes Netsh pour RAS</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_routing.htm">Commandes Netsh pour le routage</a></li>
+
+
+
+<li><a id="specLoc" href="netsh_wins.htm">Commandes Netsh pour WINS</a></li>
+
+</ul>
+
+
+
+<h2>Utilisation de contextes multiples</h2>
+
+
+
+<p>Un contexte peut contenir un autre contexte. Par exemple, &agrave; l'int&eacute;rieur du contexte Routage, vous pouvez passer du sous-contexte IP au sous-contexte IPX.</p>
+
+
+
+<p>Pour afficher la liste des sous-contextes et des commandes susceptibles d'&ecirc;tre utilis&eacute;s dans un contexte, &agrave; l'invite de commandes <b>netsh</b>, tapez le nom du contexte, suivi de <b>/?</b> ou de <b>help</b>. Par exemple, pour afficher la liste des sous-contextes et des commandes susceptibles d'&ecirc;tre utilis&eacute;s dans le contexte Routage, &agrave; l'invite <b>netsh</b> (c'est-&agrave;-dire, netsh&gt;), tapez l'une des commandes suivantes&nbsp;:</p>
+
+
+
+<p><b>routing&nbsp;/?</b></p>
+
+<p><b>routing&nbsp;help</b></p>
+
+
+
+<p>Pour effectuer des t&acirc;ches dans un autre contexte sans changer le contexte actuel, tapez le chemin d'acc&egrave;s du contexte de la commande que vous voulez utilisez &agrave; l'invite de commandes <b>netsh</b>.  Par exemple, pour ajouter l'interface Connexion au réseau local dans le contexte IGMP sans passer au contexte IGMP, &agrave; l'invite de commandes <b>netsh</b>, tapez&nbsp;:</p>
+
+
+
+<p><b>routing ip igmp add interface &quot;Connexion au réseau local&quot; startupqueryinterval=21</b></p>
+
+
+
+<h2>Ex&eacute;cution de commandes Netsh &agrave; partir de l'invite de commandes Cmd.exe</h2>
+
+
+
+<p>Lorsque vous ex&eacute;cutez Netsh &agrave; partir de l'invite de commandes Cmd.exe, <b>netsh</b> utilise la syntaxe suivante. Pour ex&eacute;cuter ces commandes Netsh sur un ordinateur distant fonctionnant sous Windows&nbsp;2000&nbsp;Server, vous devez tout d'abord utiliser Connexion au Bureau &agrave; distance pour vous connecter &agrave; un ordinateur fonctionnant sous Windows&nbsp;2000&nbsp;Server qui ex&eacute;cute Terminal Server. Des diff&eacute;rences fonctionnelles peuvent appara&icirc;tre entre les commandes du contexte Netsh sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+
+<p>Pour afficher la syntaxe de la commande, cliquez sur la commande suivante&nbsp;:</p>
+
+
+
+<p><a class="deplier" href="#">netsh </a></p> <div class="expand">
+
+
+
+<p>Netsh est un utilitaire d'ex&eacute;cution de scripts de ligne de commande qui permet, localement ou &agrave; distance, d'afficher ou de modifier la configuration r&eacute;seau d'un ordinateur en fonctionnement.  Utilis&eacute;e sans param&egrave;tres, la commande <b>netsh</b> ouvre l'invite de commandes Netsh.exe (&agrave; savoir netsh&gt;).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>netsh</b> <wbr>[<b>-a</b> <i>FichierAlias</i>] <wbr>[<b>-c</b> <i>Contexte</i>] <wbr>[<b>-r</b> <i>OrdinateurDistant</i>] <wbr>[{<i>CommandeNetsh</i>|<b>-f</b> <i>FichierScript</i>}]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>-a</b></dt>
+
+
+
+	<dd>Revient &agrave; l'invite de commandes <b>netsh</b> apr&egrave;s l'ex&eacute;cution de <i>FichierAlias</i>.</dd>
+
+
+
+	<dt><i>FichierAlias</i></dt>
+
+
+
+	<dd>Indique le nom du fichier texte contenant une ou plusieurs commandes <b>netsh</b>.</dd>
+
+
+
+	<dt><b>-c</b></dt>
+
+
+
+	<dd>S&eacute;lectionne le contexte <b>netsh</b> sp&eacute;cifi&eacute;.</dd>
+
+
+
+	<dt><i>Contexte</i> </dt>
+
+
+
+	<dd>Sp&eacute;cifie le contexte <b>netsh</b>.  Le tableau suivant &eacute;num&egrave;re les contextes <b>netsh</b> disponibles.
+
+	<table width="100%">
+
+<tr>
+
+<th>Contexte</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_aaaa.htm">AAAA</a></td>
+
+<td>Affiche et d&eacute;finit la configuration de la base de donn&eacute;es d'authentification, d'autorisation, de gestion des comptes et d'audit (AAAA) utilis&eacute;e par IAS (Internet Authentication Service) et le service de routage et d'acc&egrave;s &agrave; distance.</td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_dhcp.htm">DHCP</a></td>
+
+<td>Administre les serveurs DHCP et fournit une alternative &eacute;quivalente &agrave; la gestion par console. </td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_diag.htm">Diag</a></td>
+
+<td>Administre et r&eacute;sout les probl&egrave;mes li&eacute;s aux param&egrave;tres de syst&egrave;me d'exploitation et de service r&eacute;seau. </td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_int_ip.htm">Interface</a></td>
+
+<td>Configure le protocole TCP/IP (notamment les adresses, les passerelles par d&eacute;faut, les serveurs DNS et les serveurs WINS) et affiche des informations de configuration et des statistiques.</td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_ras.htm">RAS</a></td>
+
+<td>Administre les serveurs d'acc&egrave;s distant.</td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_routing.htm">Routage</a></td>
+
+<td>Administre les serveurs de routage.</td>
+
+</tr>
+
+<tr>
+
+<td><a id="specLoc" href="netsh_wins.htm">WINS</a></td>
+
+<td>Administre les serveurs WINS.</td>
+
+</tr>
+
+</table>
+
+	</dd>
+
+
+
+	<dt><b>-r</b></dt>
+
+
+
+	<dd>Configure un ordinateur distant.</dd>
+
+
+
+	<dt><i>OrdinateurDistant</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie l'ordinateur distant &agrave; configurer. </dd>
+
+
+
+	<dt><i>CommandeNetsh</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie la commande <b>netsh</b> &agrave; ex&eacute;cuter. </dd>
+
+
+
+	<dt><b>-f</b></dt>
+
+
+
+	<dd>Quitte Netsh.exe apr&egrave;s l'ex&eacute;cution du script.</dd>
+
+
+
+	<dt><i>FichierScript</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le script &agrave; ex&eacute;cuter.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Utilisation de <b>-r</b>
+
+	<p>Si vous sp&eacute;cifiez <b>-r</b> suivi d'une autre commande, <b>netsh</b> ex&eacute;cute la commande sur l'ordinateur distant puis revient &agrave; l'invite de commandes Cmd.exe. Si vous sp&eacute;cifiez <b>-r</b> sans autre commande, <b>netsh</b> s'ouvre en mode distant. Ce processus est similaire &agrave; l'utilisation de <b>set machine</b> &agrave; l'invite de commandes Netsh. Lorsque vous utilisez <b>-r</b>, vous d&eacute;finissez l'ordinateur cible pour l'instance de <b>netsh</b> en cours uniquement. Si vous quittez et d&eacute;marrez &agrave; nouveau <b>netsh</b>, l'ordinateur cible est r&eacute;initialis&eacute; &agrave; l'ordinateur local. Vous pouvez ex&eacute;cuter des commandes <b>netsh</b> sur un ordinateur distant en indiquant un nom d'ordinateur stock&eacute; dans WINS, un nom UNC, un nom Internet que le serveur DNS peut r&eacute;soudre, ou une adresse IP num&eacute;rique.</p>
+
+	</li>
+
+</ul> </div>
+
+
+
+<h2>Ex&eacute;cution de commandes Netsh &agrave; partir de l'invite de commandes Netsh.exe</h2>
+
+
+
+<p> <b>Netsh</b> utilise les commandes standard suivantes dans tous les contextes ex&eacute;cutables &agrave; partir de l'invite de commandes Netsh.exe (c'est-&agrave;-dire, netsh&gt;). Pour ex&eacute;cuter ces commandes Netsh sur un ordinateur distant fonctionnant sous Windows&nbsp;2000&nbsp;Server, vous devez tout d'abord utiliser Connexion au Bureau &agrave; distance pour vous connecter &agrave; un ordinateur fonctionnant sous Windows&nbsp;2000&nbsp;Server qui ex&eacute;cute Terminal Server. Des diff&eacute;rences fonctionnelles peuvent appara&icirc;tre entre les commandes du contexte Netsh sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, cliquez sur la commande&nbsp;:</p>
+
+<p><a class="deplier" href="#">..</a></p> <div class="expand">
+
+
+
+<p>Se d&eacute;place vers le contexte situ&eacute; &agrave; un niveau au-dessus.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>..</b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">abort</a></p> <div class="expand">
+
+
+
+<p>Ignore les modifications apport&eacute;es en mode hors connexion. <b>Abort</b> n'a aucun effet en mode Connect&eacute;.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>abort</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#"><b>add helper</b></a></p> <div class="expand">
+
+
+
+<p>Installe la DLL de l'application d'assistance dans <b>netsh</b>.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add helper</b> <i>NomDLL</i> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomDLL</i></dt>
+
+	<dd>Requis.  Indique le nom de la DLL de l'application d'assistance que vous voulez installer.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#"><b>alias</b></a></p> <div class="expand">
+
+
+
+<p>Ajoute un alias sous la forme d'une cha&icirc;ne de caract&egrave;res d&eacute;finie par l'utilisateur, que <b>netsh</b> traite comme une autre cha&icirc;ne de caract&egrave;res.  Utilis&eacute;e sans param&egrave;tres, la commande <b>alias</b> affiche tous les alias disponibles.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>alias</b> <wbr>[<i>NomAlias</i>] <wbr>[<i>cha&icirc;ne1</i> [<i>cha&icirc;ne2</i> ...]]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>alias</b> [<i>NomAlias</i>]</dt>
+
+
+
+	<dd>Affiche l'alias sp&eacute;cifi&eacute;.</dd>
+
+
+
+	<dt><b>alias</b> <wbr>[<i>NomAlias</i>][<i>cha&icirc;ne1</i>[<i>cha&icirc;ne2</i> ...]]</dt>
+
+
+
+	<dd>D&eacute;finit <i>NomAlias</i> &agrave; la (aux) cha&icirc;ne(s) sp&eacute;cifi&eacute;e(s).</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple de script <b>netsh</b> suivant d&eacute;finit deux alias <b>netsh</b>, Shaddr et Shp, puis quitte l'invite de commandes Netsh dans le contexte Interface IP&nbsp;:</p>
+
+<p><code> alias shaddr show interface ip addr<br> alias shp show helpers<br> interface ip</code></p>
+
+<p>Si vous tapez <b>shaddr</b> &agrave; l'invite de commandes Netsh, Netsh.exe interpr&egrave;te cette commande comme la commande <b>show interface ip addr</b>. Si vous tapez <b>shp</b> &agrave; l'invite de commandes Netsh, Netsh.exe interpr&egrave;te cette commande comme la commande <b>show helpers</b>.</p> </div>
+
+
+
+<p><a class="deplier" href="#">bye</a></p> <div class="expand">
+
+
+
+<p>Quitte Netsh.exe.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>bye</b></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">commit</a></p> <div class="expand">
+
+
+
+<p>Applique toutes les modifications apport&eacute;es au routeur en mode hors connexion. <b>Commit</b> n'a aucun effet en mode Connect&eacute;.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>commit </b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">delete helper</a></p> <div class="expand">
+
+
+
+<p>Supprime la DLL de l'application d'assistance de <b>netsh</b>.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete helper</b> <i>NomDLL</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomDLL</i></dt>
+
+
+
+	<dd>Requis.  Indique le nom de la DLL de l'application d'assistance que vous voulez d&eacute;sinstaller. </dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">dump</a></p> <div class="expand">
+
+
+
+<p>Cr&eacute;e un script contenant la configuration actuelle.  Si vous enregistrez ce script dans un fichier, vous pouvez utiliser celui-ci pour r&eacute;tablir les param&egrave;tres de configuration qui ont &eacute;t&eacute; modifi&eacute;s.  Utilis&eacute;e sans param&egrave;tres, la commande <b>dump</b> affiche toutes les configurations du contexte <b>netsh</b>.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>dump</b> [<i>NomFichier</i>]</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>[<i>NomFichier</i>]</dt>
+
+
+
+	<dd>Indique le nom du fichier vers lequel vous souhaitez rediriger la sortie.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">exec</a></p> <div class="expand">
+
+
+
+<p>Charge un fichier de script et ex&eacute;cute des commandes &agrave; partir de ce fichier.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>exec</b> <i>FichierScript</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>FichierScript</i></dt>
+
+
+
+	<dd>Requis.  Indique le nom du script que vous voulez charger et ex&eacute;cuter.</dd>
+
+
+
+</dl>
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Le <i>FichierScript</i> peut s'ex&eacute;cuter sur un ou plusieurs ordinateurs.</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">exit</a></p> <div class="expand">
+
+
+
+<p>Quitte Netsh.exe.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>exit </b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">help</a></p> <div class="expand">
+
+
+
+<p>Affiche de l'aide.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr>{<b>/?</b>|<b>?</b>|<b>help</b>|<b>h</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt>aucun</dt>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">offline</a></p> <div class="expand">
+
+
+
+<p>Active le mode hors connexion.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>offline </b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Les modifications effectu&eacute;es dans ce mode sont enregistr&eacute;es, mais vous devez ex&eacute;cuter la commande <b>commit</b> ou <b>online</b> pour impl&eacute;menter ces modifications dans le routeur.</li>
+
+	<li>Lorsque vous passez du mode hors connexion au mode Connect&eacute;, les modifications effectu&eacute;es en mode hors connexion sont prises en compte dans la configuration en cours d'ex&eacute;cution.</li>
+
+	<li>Les modifications apport&eacute;es en mode Connect&eacute; sont imm&eacute;diatement prises en compte dans la configuration en cours d'ex&eacute;cution.</li>
+
+</ul>
+
+
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">online</a></p> <div class="expand">
+
+
+
+<p>Active le mode Connect&eacute;.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>online </b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Les modifications apport&eacute;es en mode Connect&eacute; sont imm&eacute;diatement prises en compte dans la configuration en cours d'ex&eacute;cution.</li>
+
+	<li>Lorsque vous passez du mode hors connexion au mode Connect&eacute;, les modifications effectu&eacute;es en mode hors connexion sont prises en compte dans la configuration en cours d'ex&eacute;cution.</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">popd</a></p> <div class="expand">
+
+
+
+<p>Restaure un contexte de la pile.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>popd</b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Utilis&eacute;e en conjonction avec <b>pushd</b>, la commande <b>popd</b> permet de changer de contexte, d'ex&eacute;cuter la commande dans le nouveau contexte puis de revenir au contexte pr&eacute;c&eacute;dent.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>L'exemple de script suivant passe du contexte racine au contexte <b>interface ip</b>, ajoute une route IP statique puis revient au contexte racine&nbsp;:</p>
+
+<p><code>netsh&gt;</code><b>pushd</b><br> <code>netsh&gt;</code><b>interface ip</b><br> <code>netsh interface ip&gt;</code><b>set address local static 10.0.0.9 255.0.0.0 10.0.0.1 1</b><br> <code>netsh interface ip&gt;</code><b>popd</b> <code>netsh&gt;</code></p> </div>
+
+
+
+<p><a class="deplier" href="#">pushd</a></p> <div class="expand">
+
+
+
+<p>Enregistre le contexte actuel dans une pile FILO (first-in-last-out).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>pushd</b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Utilis&eacute;e en conjonction avec <b>popd</b>, la commande <b>pushd</b> permet de changer de contexte, d'ex&eacute;cuter la commande dans le nouveau contexte puis de revenir au contexte pr&eacute;c&eacute;dent.</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">quit</a></p> <div class="expand">
+
+
+
+<p>Quitte Netsh.exe.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>quit </b> </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">set file</a></p> <div class="expand">
+
+
+
+<p>Dirige la sortie de la fen&ecirc;tre DOS vers un fichier.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set file</b> {<b>open</b> <i>NomFichier</i>|<b>append</b> <i>NomFichier</i>|<b>close</b>} </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>open</b> <i>NomFichier</i></dt>
+
+
+
+	<dd>Dirige la sortie de la fen&ecirc;tre DOS vers le fichier sp&eacute;cifi&eacute;.</dd>
+
+
+
+	<dt><b>append</b> <i>NomFichier</i></dt>
+
+
+
+	<dd>Ajoute la sortie de la fen&ecirc;tre DOS au fichier existant sp&eacute;cifi&eacute;. </dd>
+
+
+
+	<dt><b>close</b></dt>
+
+
+
+	<dd>Arr&ecirc;te l'envoi du contenu et ferme le fichier.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>Utilisation de <i>NomFichier</i>
+
+	<p>Si le <i>NomFichier</i> sp&eacute;cifi&eacute; n'existe pas, <b>netsh</b> cr&eacute;e un nouveau fichier portant ce nom.  Si le <i>NomFichier</i> sp&eacute;cifi&eacute; existe d&eacute;j&agrave;, <b>netsh</b> remplace les donn&eacute;es existantes.</p>
+
+	</li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>Pour cr&eacute;er un nouveau fichier journal appel&eacute; Session.log et y copier toutes les entr&eacute;es et sorties ult&eacute;rieures de <b>netsh</b>, tapez&nbsp;:</p>
+
+<p><b>set file open c:\session.log</b></p> </div>
+
+
+
+<p><a class="deplier" href="#">set machine</a></p> <div class="expand">
+
+
+
+<p>D&eacute;finit l'ordinateur actuel o&ugrave; effectuer les t&acirc;ches de configuration. Utilis&eacute;e sans param&egrave;tres, la commande <b>set machine</b> d&eacute;finit l'ordinateur local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set machine</b> [[<i>NomOrdinateur</i><b>=</b>]<i>cha&icirc;ne</i>] </nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomOrdinateur</i></dt>
+
+
+
+	<dd>Sp&eacute;cifie le nom de l'ordinateur o&ugrave; effectuer les t&acirc;ches de configuration. </dd>
+
+
+
+	<dt><i>cha&icirc;ne</i> </dt>
+
+
+
+	<dd>Indique l'emplacement de l'ordinateur distant. </dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+	<li>R&eacute;alisation de t&acirc;ches de configuration sur plusieurs ordinateurs
+
+	<p>Il est possible d'ex&eacute;cuter des commandes sur plusieurs ordinateurs &agrave; partir d'un seul script.  Vous pouvez utiliser la commande <b>set machine</b> dans un script pour sp&eacute;cifier un ordinateur de destination (par exemple, OrdinateurA), puis ex&eacute;cuter les commandes qui suivent <b>set machine</b> sur cet ordinateur (c'est-&agrave;-dire OrdinateurA).  Vous pouvez ensuite utiliser <b>set machine</b> pour sp&eacute;cifier un autre ordinateur de destination (par exemple, OrdinateurB), puis ex&eacute;cuter des commandes sur cet ordinateur (c'est-&agrave;-dire OrdinateurB). </p>
+
+	</li>
+
+</ul> </div>
+
+
+
+<p><a class="deplier" href="#">set mode</a></p> <div class="expand">
+
+
+
+<p>S&eacute;lectionne le mode Connect&eacute; ou hors connexion comme mode en cours.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set mode</b> {<b>online</b>|<b>offline</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>online</b></dt>
+
+
+
+	<dd>Active le mode Connect&eacute;.</dd>
+
+
+
+	<dt><b>offline</b></dt>
+
+
+
+	<dd>Active le mode hors connexion.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">show </a></p> <div class="expand">
+
+
+
+<p>Affiche des informations sur les alias, les applications d'assistance et les modes.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show</b> {<b>alias</b>|<b>helper</b>|<b>mode</b>}</nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><b>alias</b> </dt>
+
+
+
+	<dd>Affiche la liste de tous les alias d&eacute;finis. </dd>
+
+
+
+	<dt><b>helper</b> </dt>
+
+
+
+	<dd>Affiche la liste de toutes les applications d'assistance de niveau sup&eacute;rieur. </dd>
+
+
+
+	<dt><b>mode</b> </dt>
+
+
+
+	<dd>Affiche le mode en cours.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<p><a class="deplier" href="#">unalias</a></p> <div class="expand">
+
+
+
+<p>Supprime l'alias sp&eacute;cifi&eacute;.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>unalias</b> <i>NomAlias</i></nobr></p>
+
+
+
+<h3>Param&egrave;tres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomAlias</i></dt>
+
+
+
+	<dd>Requis.  Sp&eacute;cifie le nom de l'alias.</dd>
+
+
+
+	<dt><b>/?</b></dt><dd>Affiche de l'aide &agrave; l'invite de commandes.</dd>
+
+</dl> </div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,214 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Cmstp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Cmstp</h1>
+
+
+
+<p>Installe ou supprime un profil de service Connection Manager. Utilisée sans paramètre facultatif, la commande <b>cmstp</b> installe un profil de service à partir des valeurs par défaut du système d'exploitation et des autorisations de l'utilisateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><b>Syntaxe 1&nbsp;:</b> <nobr><i>NomFichierProfilService</i><b>.exe /q:a /c:&quot;cmstp.exe </b><i>NomFichierProfilService</i><b>.inf</b> [<b>/nf</b>] [<b>/ni</b>] [<b>/ns</b>] [<b>/s</b>] [<b>/su</b>] [<b>/u</b>]<b>&quot;</b></nobr></p>
+
+
+
+<p><b>Syntaxe 2&nbsp;:</b> <nobr><b>cmstp.exe</b> [<b>/nf</b>] [<b>/ni</b>] [<b>/ns</b>] [<b>/s</b>] [<b>/su</b>] [<b>/u</b>] <b>&quot;</b>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>]<i>NomFichierProfilService</i><b>.inf</b><b>&quot;</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+
+
+	<dt><i>NomFichierProfilService</i><b>.exe</b></dt>
+
+	<dd>Requis pour la syntaxe&nbsp;1 mais non valide pour la syntaxe&nbsp;2. Spécifie le nom du package d'installation contenant le profil à installer.</dd>
+
+
+
+	<dt><b>/q:a</b></dt>
+
+	<dd>Requis pour la syntaxe&nbsp;1 mais non valide pour la syntaxe&nbsp;2. Indique que le profil doit être installé sans solliciter l'utilisateur. Le message de vérification indiquant que l'installation est terminée s'affiche toujours.</dd>
+
+
+
+	<dt> [<i>Lecteur</i><b>:</b>][<i>Chemin</i>]<i>NomFichierProfilService</i><b>.inf</b></dt>
+
+	<dd>Requis. Spécifie le nom du fichier de configuration qui détermine comment le profil doit être installé. Le paramètre [<i>Lecteur</i><b>:</b>][<i>Chemin</i>] n'est pas valide pour la syntaxe&nbsp;1.</dd>
+
+
+
+	<dt><b>/nf</b></dt>
+
+	<dd>Spécifie que les fichiers de prise en charge ne doivent pas être installés.</dd>
+
+	
+
+	<dt><b>/ni</b></dt>
+
+	<dd>Spécifie qu'aucune icône de bureau ne doit être créée. Ce paramètre est uniquement valide pour les ordinateurs exécutant <noloc>Windows&nbsp;95, Windows&nbsp;98, Windows&nbsp;NT 4.0</noloc> ou <noloc>Windows Millennium Edition</noloc>.</dd>
+
+	
+
+	<dt><b>/ns</b></dt>
+
+	<dd>Spécifie qu'aucun raccourci de bureau ne doit être créé. Ce paramètre est uniquement valide pour les ordinateurs exécutant <noloc>Windows&nbsp;2000</noloc> ou <noloc>Windows&nbsp;XP</noloc>.</dd>
+
+
+
+	<dt><b>/s</b></dt>
+
+	<dd>Spécifie que le profil de service doit être installé ou désinstallé automatiquement (sans sollicitation de réponse de la part de l'utilisateur ni affichage de message de vérification).</dd>
+
+	
+
+	<dt><b>/su</b></dt>
+
+	<dd>Spécifie que le profil de service doit être installé pour un seul utilisateur plutôt que pour tous les utilisateurs. Ce paramètre est uniquement valide pour les ordinateurs exécutant <noloc>Windows&nbsp;2000</noloc> ou <noloc>Windows&nbsp;XP</noloc>.</dd>
+
+	
+
+	<dt><b>/u</b></dt>
+
+	<dd>Spécifie que le profil de service doit être désinstallé.</dd>
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+	
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li><b>/s</b> est le seul paramètre que vous pouvez associer au paramètre <b>/u</b>.</li>
+
+	<li>La syntaxe&nbsp;1 est la syntaxe généralement utilisée dans une application d'installation personnalisée. Pour utiliser cette syntaxe, vous devez exécuter <b>cmstp</b> à partir du répertoire qui contient le fichier <i>NomFichierProfilService</i>.exe. </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Les exemples suivants illustrent l'utilisation de <b>cmstp</b> dans le cadre d'un profil de service fictif, appelé Fiction, et de ses fichiers associés. </p>
+
+<ul>
+
+<li>Pour installer le profil de service Fiction sans aucun fichier de prise en charge, tapez&nbsp;: </li>
+
+<p><b>fiction.exe /c:&quot;cmstp.exe fiction.inf /nf&quot;</b></p>
+
+
+
+<li>Pour installer automatiquement le profil de service Fiction pour un seul utilisateur, tapez&nbsp;:</li>
+
+<p><b>fiction.exe /c:&quot;cmstp.exe fiction.inf /s /su&quot;</b></p>
+
+
+
+<li>Pour désinstaller automatiquement le profil de service Fiction, tapez&nbsp;:</li>
+
+<p><b>fiction.exe /c:&quot;cmstp.exe fiction.inf /s /u&quot;</b></p>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds_shelloverview.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

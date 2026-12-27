@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer des déclencheurs</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+<p class="proclabel">Création de déclencheurs</p>
+
+<ol><li>Ouvrez le composant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion de l'ordinateur</a>.
+</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Déclencheurs</b>.</li>
+
+<ol><p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Services et applications</li> 
+			<li class="branch">Message Queuing</li> 
+			<li class="branch">Déclencheurs Message Queuing</li> 
+			<li class="branch">Déclencheurs</li> 
+			</ul>
+	</div></ol>
+
+	
+<li>Pointez sur <b>Nouveau</b>, puis cliquez sur <b>Déclencheur</b>.</li>
+
+<li>Dans <b>Nom déclencheur</b> sur la première page de la boîte de dialogue <b>Nouveau déclencheur</b>, tapez un nom pour le nouveau déclencheur.</li>
+
+<li>Si vous voulez spécifier une file d'attente définie par l'utilisateur en tant que <i>file d'attente surveillée</i>, dans <b>Nom du chemin de la file d'attente</b>, tapez le nom de la file d'attente à laquelle le déclencheur sera associé dans la syntaxe <i>NomD'ordinateur\FileD'attente</i> ou <i>.\NomFileD'attente</i> pour l'ordinateur local. (N'utilisez pas des noms de format.) Sinon, cliquez sur le nom d'une file d'attente créée automatiquement sur votre ordinateur.</li>
+
+<li>Cliquez sur <b>Lecture</b>, <b>Extraction</b> ou <b>Extraction transactionnelle</b> pour spécifier le type de traitement du message.</li>
+
+<li>Cliquez sur la case à cocher appropriée pour activer ou désactiver le déclencheur.</li>
+
+<li>Cliquez sur la case à cocher appropriée pour que le déclencheur soit sérialisé ou non sérialisé, puis cliquez sur <b>Suivant</b>.</li>
+
+<li>Dans la seconde page de la boîte de dialogue <b>Nouveau déclencheur</b>, cliquez sur <b>Règles existantes</b> si vous voulez associer une règle existante au nouveau déclencheur. Dans la boîte de dialogue <b>Règles existantes</b>, sous <b>Liste des règles</b>, sélectionnez une ou plusieurs règles existantes à associer, cliquez sur <b>Attacher</b> pour chaque règle sélectionnée, puis cliquez sur <b>Fermer</b> pour retourner à la seconde page de la boîte de dialogue <b>Nouveau déclencheur</b>. Vous pouvez utiliser les boutons <b>Monter</b> et <b>Descendre</b> pour modifier l'ordre dans lequel les règles sont testées ou cliquer sur <b>Déconnecter</b> pour dissocier la règle sélectionnée du déclencheur. Lorsque vous disposez de la liste des règles attachées que vous souhaitez, cliquez sur <b>Terminer</b>.</li>
+
+</ol>
+
+<p class="note">Remarque</p>
+<ul>
+<li>Pour ouvrir le composant Gestion de l'ordinateur, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur <b>Gérer</b>.</li>
+
+<li>Pour effectuer cette procédure, vous pouvez également ouvrir la boîte de dialogue <b>Nouveau déclencheur</b> à partir du dossier Déclencheurs sous les files d'attente surveillées dans l'arborescence de la console. Pour ce faire, cliquez avec le bouton droit sur <b>Déclencheurs</b>, pointez sur <b>Nouveau</b>, puis cliquez sur <b>Déclencheur</b>. Dans ce cas, la file d'attente devient automatiquement une file d'attente surveillée.</li>
+
+<li>Quel que soit l'emplacement de création d'un déclencheur, tous les déclencheurs créés sur l'ordinateur local, appelé <i>ensemble de déclencheurs</i>, sont répertoriés dans le volet Détails du composant logiciel enfichable Gestion de l'ordinateur lorsque <b>Déclencheurs</b> est sélectionné dans l'arborescence de la console sous le dossier Déclencheurs Message Queuing. Par défaut, le volet Détails affiche le nom de la file d'attente surveillée et le nombre de règles qui sont associées à chaque déclencheur, et il indique si le déclencheur est activé ou sérialisé.</li>
+
+<li>Avant de créer un déclencheur, vérifiez que le compte sous lequel le service Déclencheurs Message&nbsp;Queuing est exécuté bénéficie de l'autorisation Lire le message pour toutes les files d'attente existantes qui seront associées aux déclencheurs, ainsi que de l'autorisation Recevoir le message pour toutes les files d'attente existantes qui seront associées aux déclencheurs dont le type de traitement est récupération ou récupération-transactionnel. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+
+<li>Une fois que vous avez tapé le nom d'une file d'attente utilisateur à laquelle le déclencheur sera associé dans <b>Nom du chemin de la file d'attente</b>, l'existance de la file d'attente est vérifiée. Si le nom d'une file d'attente ne peut pas être trouvé, un message d'erreur apparaît.
+
+<li>Les déclencheurs peuvent être sérialisés ou non sérialisés. Un déclencheur sérialisé teste les conditions de toutes les règles associées sur chaque message, et il effectue les opérations correspondantes avant de passer message suivant, dans l'ordre de réception des messages&nbsp;; cependant, la transmission est moins rapide que pour les déclencheurs non sérialisés car les messages sont traités un par un. Les déclencheurs non sérialisés permettent une transmission plus rapide mais ne réussissent pas nécessairement à effectuer une opération donnée sur les messages dans l'ordre de réception. Ceci se produit, par exemple, lorsque plusieurs messages sont traités simultanément. Si vous créez plusieurs déclencheurs pour une file d'attente donnée et que l'un d'entre eux au moins est sérialisé, tous les déclencheurs se comporteront comme des déclencheurs sérialisés, même s'il ne sont pas définis comme étant sérialisés. Les déclencheurs avec un type de traitement récupération-transactionnel peuvent uniquement être sérialisés. Il est recommandé d'utiliser un seul déclencheur avec l'option Sérialisé car l'ordre de déclenchement est aléatoire par rapport à leurs identificateurs universels uniques.</li> 
+
+<li>Une fois qu'un déclencheur a été créé, des règles peuvent lui être associées. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+</ul>
+ 
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="msmq_sec_set_access_control.htm">Définir les autorisations pour les objets Ordinateur et File d&#x27;attente</a></li><li><a href="msmq_trig_add_rule.htm">Créer des règles et les attacher aux déclencheurs</a></li><li><a href="msmq_trig_rule_prop.htm">Afficher ou modifier les propriétés des déclencheurs et les règles des déclencheurs</a></li><li><a href="msmq_trig_remove.htm">Supprimer des déclencheurs et des règles pour les déclencheurs</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+</html>

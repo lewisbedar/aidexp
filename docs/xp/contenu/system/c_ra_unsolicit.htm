@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Proposer l'Assistance à distance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Proposer l'Assistance à distance</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Assistance à distance\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Utilisez ce paramètre de stratégie pour indiquer si un membre du support technique (appelé expert) peut offrir l'assistance à distance sur cet ordinateur sans qu'un utilisateur ne le demande explicitement via un canal, un courrier électronique ou un message instantané.</p><p>Ce paramètre permet à l'expert d'offrir une assistance à distance à cet ordinateur.</p><p>L'expert ne peut pas se connecter à l'ordinateur sans s'être annoncé, ni le contrôler sans l'autorisation de son utilisateur. Lorsque l'expert tente de se connecter, l'utilisateur peut accepter ou refuser la demande de connexion (en donnant à l'expert un accès au Bureau de type Affichage seul) ; l'utilisateur doit ensuite cliquer sur un bouton pour donner à l'expert la possibilité de contrôler l'ordinateur à distance, si la prise de contrôle à distance est activée.</p><p>Si vous activez ce paramètre de stratégie, l'assistance à distance peut être offerte aux utilisateurs ayant ouvert une session sur l'ordinateur. Vous avez deux possibilités pour indiquer comment les conseillers peuvent offrir l'assistance à distance : Ne permettre aux conseillers que de voir l'ordinateur ou Permettre aux conseillers de contrôler l'ordinateur à distance. En plus de ces deux possibilités, vous pouvez, lorsque vous configurez ce paramètre, indiquer quels utilisateurs ou groupes pourront offrir une assistance à distance. Ces personnes sont appelées conseillers.</p><p>Pour configurer la liste des conseillers, cliquez sur Afficher. Ceci affiche un écran dans lequel vous pouvez entrer le nom des conseillers. Ajoutez les utilisateurs ou les groupes un par un. Utilisez le format suivant pour entrer un nom d'utilisateur ou de groupe :</p><p>&lt;Domaine&gt;\&lt;Utilisateur&gt; ou</p><p>&lt;Domaine&gt;\&lt;Groupe&gt;</p><p>Si vous désactivez ou ne configurez pas ce paramètre de stratégie, les utilisateurs et les groupes ne peuvent pas offrir d'assistance à distance à cet ordinateur.</p><p>Si vous utilisez le Pare-feu Windows, vous devrez également ajouter les exceptions suivantes aux paramètres de stratégie locales ou de groupe du Pare-feu Windows pour que l'assistance à distance non sollicitée fonctionne.</p><p>Ajoutez l'entrée suivante aux exceptions de ports du Pare-feu Windows :</p><p>TCP port 135</p><p>Ajoutez les entrées suivantes aux exceptions de programmes du Pare-feu Windows :</p><p>%WINDIR%\SYSTEM32\Sessmgr.exe</p><p>%WINDIR%\PCHealth\HelpCtr\Binaries\Helpsvc.exe</p><p>%WINDIR%\PCHealth\HelpCtr\Binaries\Helpctr.exe
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

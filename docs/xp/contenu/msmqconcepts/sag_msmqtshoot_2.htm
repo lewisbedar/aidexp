@@ -1,0 +1,490 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>R&eacute;solution des probl&egrave;mes d'administration pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body><div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>R&eacute;solution des probl&egrave;mes d'administration pour Message Queuing</h1>
+
+<p>Cette rubrique fournit des instructions pour la r&eacute;solution des probl&egrave;mes li&eacute;s &agrave; l'affichage ou &agrave; la d&eacute;finition de propri&eacute;t&eacute;s, &agrave; l'acc&egrave;s aux objets dans Active Directory ou &agrave; l'utilisation des composants logiciels enfichables pour Message Queuing.</p>
+
+<p class="uatshoot">Quels sont les probl&egrave;mes rencontr&eacute;s&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas trouver les outils d'administration ou les menus contextuels pour Message Queuing</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Message Queuing est g&eacute;r&eacute; &agrave; l'aide d'extensions des composants logiciels enfichables Gestion de l'ordinateur, Utilisateurs et ordinateurs Active Directory et Sites et services Active Directory des consoles MMC.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ouvrez les composants logiciels enfichables n&eacute;cessaires&nbsp;: Gestion de l'ordinateur, Utilisateurs et ordinateurs Active Directory ou Sites et services Active Directory.</p>
+
+<p>Si vous voulez g&eacute;rer un client d&eacute;pendant, vous devez faire r&eacute;f&eacute;rence au serveur de prise en charge.</p>
+
+<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Sur <noloc>Windows&nbsp;XP</noloc> Professionnel, seul le composant logiciel enfichable Gestion de l'ordinateur est install&eacute; par d&eacute;faut. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory ainsi que Sites et services Active Directory ne sont pas fournis avec <noloc>Windows&nbsp;XP</noloc> Professionnel et ne peuvent &ecirc;tre install&eacute;s sur un ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel en installant les Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Ces composants logiciels enfichables sont n&eacute;cessaires pour administrer un r&eacute;seau Message Queuing bas&eacute; sur le domaine ou pour acc&eacute;der et afficher des informations dans Active Directory. Vous pouvez d&eacute;marrer ces composants logiciels enfichables en ouvrant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal server sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> ou un membre du serveur qui dispose des composants logiciels enfichables. De cette fa&ccedil;on, vous pouvez effectuer des t&acirc;ches d'administration de domaine et acc&eacute;der &agrave; Active Directory &agrave; partir d'un ordinateur Message Queuing ex&eacute;cutant <noloc>Windows&nbsp;XP</noloc> Professionnel.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_1.htm">Vue d'ensemble de l'administration de Message Queuing</a> ;&nbsp;<a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Outils d'administration</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne trouvez pas <b>Message Queuing</b> sous <b>Services et applications</b> dans Gestion de l'ordinateur</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Message Queuing n'est pas en cours d'ex&eacute;cution.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans l'arborescence de la console Gestion de l'ordinateur, sous <b>Services et applications</b>, cliquez sur <b>Services</b>. Dans le volet de d&eacute;tails, sous <b>Nom</b>, cliquez avec le bouton droit sur <b>Message Queuing</b>, puis cliquez sur <b>D&eacute;marrer</b>. Red&eacute;marrez ensuite Gestion de l'ordinateur.</p>
+
+
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne trouvez pas d'objets pour Message Queuing dans Active Directory</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous n'avez pas s&eacute;lectionn&eacute; les options d'affichage appropri&eacute;es pour ces composants logiciels enfichables.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans Utilisateurs et ordinateurs Active Directory, dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>. En r&egrave;gle g&eacute;n&eacute;rale, les objets Message Queuing sont situ&eacute;s sous le conteneur Ordinateurs ou sous le conteneur Contr&ocirc;leurs de domaine.</p>
+
+<p>Lorsque Message Queuing est ex&eacute;cut&eacute; en mode hors connexion, vous &ecirc;tes en mesure d'afficher les files d'attente publiques, mais pas les messages, les propri&eacute;t&eacute;s des files d'attente, les files d'attente priv&eacute;es, les files d'attente syst&egrave;me ou les d&eacute;clencheurs.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans Sites et services Active Directory, dans le menu <b>Affichage</b>, cliquez sur <b>Afficher le n&oelig;ud des services</b>. Les objets Message Queuing se trouvent sous l'objet Serveurs et sous l'objet Services.</p>
+
+<p>Vous pouvez enregistrer ces modifications de sorte que les vues soient toujours activ&eacute;es par d&eacute;faut en cr&eacute;ant votre propre fichier .msc pour ces composants logiciels enfichables. Dans un cas de ce type, la premi&egrave;re fois que vous ouvrez un fichier .msc que vous avez pr&eacute;alablement cr&eacute;&eacute;, dans le menu <b>Fichier</b>, cliquez sur <b>Options</b> puis s&eacute;lectionnez une des trois entr&eacute;es de mode utilisateur dans <b>Mode de console</b>. La console s'ouvrira d&eacute;sormais dans un mode utilisateur avec les affichages ad&eacute;quats activ&eacute;s. L'ouverture de la console du composant logiciel enfichable dans l'un des modes utilisateur (plut&ocirc;t qu'en mode auteur) pr&eacute;sente moins de risques d'un point de vue administratif, car aucun autre utilisateur ne peut modifier le comportement ou l'apparence de la console.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_1.htm#wr_ActiveDirectoryManagersnapin">Composant logiciel enfichable Utilisateurs et ordinateurs Active Directory</a>&nbsp;;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_1.htm#wr_ActiveDirectorysitesandservicesmanagersnapin">Composant logiciel enfichable Sites et services Active Directory</a>&nbsp;;&nbsp;<a id="specLoc" href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous n'avez pas acc&egrave;s aux objets pour Message Queuing dans Active Directory</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Message Queuing a &eacute;t&eacute; modifi&eacute; pour s'ex&eacute;cuter sous un compte d'utilisateur sp&eacute;cifique. Pour autoriser l'acc&egrave;s aux objets dans Active Directory pour les clients pr&eacute;-<noloc>Windows&nbsp;XP</noloc>, ce service doit s'ex&eacute;cuter sous le compte LocalSystem sur les contr&ocirc;leurs de domaine <noloc>Windows&nbsp;2000</noloc>.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que le service Message Queuing s'ex&eacute;cute sous le compte LocalSystem sur le serveur Message Queuing applicable.</p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas &eacute;tablir une connexion avec Active Directory</a></p>
+
+	<div class="expand">
+	
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le serveur Message Queuing avec lequel vous communiquez est hors connexion ou le service Message Queuing est arr&ecirc;t&eacute;.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que le serveur Message Queuing avec lequel vous communiquez est en ligne et que le service Message Queuing s'ex&eacute;cute.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Votre ordinateur peut &ecirc;tre hors connexion, votre carte r&eacute;seau fonctionne mal ou votre ordinateur ne dispose pas d'une adresse IP affect&eacute;e (ou a une adresse IP &eacute;gale &agrave; 0.0.0.0.).</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que votre ordinateur est en ligne, que votre carte r&eacute;seau fonctionne correctement et que TCP/IP est correctement configur&eacute;.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le serveur DNS est hors connexion, n'est pas configur&eacute; correctement ou l'adresse IP du serveur Message Queuing a &eacute;t&eacute; r&eacute;cemment modifi&eacute;e et n'a pas encore &eacute;t&eacute; r&eacute;pliqu&eacute;e sur le serveur DNS.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que le service DNS est en ligne et configur&eacute; correctement.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le site sur lequel vous vous trouvez ne contient pas un serveur Message Queuing s'ex&eacute;cutant sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> qui est configur&eacute; en tant que serveur de catalogue global ou le certificat de serveur a expir&eacute; ou n'existe pas. Cela affecte les utilisateurs MSMQ&nbsp;1.0 ex&eacute;cutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et tous les utilisateurs s'ex&eacute;cutant sous un compte d'utilisateur local.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que le serveur Message Queuing avec lequel vous communiquez est correctement configur&eacute; et dispose d'un certificat de serveur valide.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous ne disposez pas des autorisations suffisantes pour acc&eacute;der &agrave; Active Directory.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Accordez-vous les autorisations n&eacute;cessaires pour effectuer cette op&eacute;ration.</p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les modifications que vous avez apport&eacute;es ne s'affichent pas dans Active Directory</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;La r&eacute;plication peut retarder les mises &agrave; jour d'informations qui s'affichent dans les composants logiciels enfichables, c'est pourquoi les modifications que vous effectuez &agrave; l'aide des composants logiciels enfichables ne s'affichent pas tant que la r&eacute;plication n'a pas eu lieu.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Appuyez sur F5 apr&egrave;s avoir effectu&eacute; le changement, ou attendez au moins 15 minutes.</p>
+
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;&laquo;&nbsp;R&eacute;plication&nbsp;&raquo; et &laquo;&nbsp;Configurer la r&eacute;plication&nbsp;&raquo; dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les clients <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et les utilisateurs locaux ne peuvent pas acc&eacute;der &agrave; Active Directory</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;La s&eacute;curit&eacute; assouplie n'a pas &eacute;t&eacute; s&eacute;lectionn&eacute;e au cours d'une installation d'un serveur Message Queuing sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> de votre for&ecirc;t. Pour prendre en charge efficacement les clients MSMQ&nbsp;1.0 ex&eacute;cutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et les utilisateurs s'ex&eacute;cutant sous un compte d'utilisateur local, la s&eacute;curit&eacute; pour Active Directory doit &ecirc;tre assouplie. (Les clients d&eacute;pendants ne peuvent pas s'ex&eacute;cuter sous un compte d'utilisateur local, et tout ordinateur qui envoie des requ&ecirc;tes &agrave; propos des objets Message Queuing &agrave; Active Directory directement sur un contr&ocirc;leur de domaine, plut&ocirc;t que par l'interm&eacute;diaire d'un serveur Message Queuing, ne sera pas capable d'acc&eacute;der &agrave; Active Directory lorsqu'il ouvrira une session avec un compte d'utilisateur local m&ecirc;me si la s&eacute;curit&eacute; pour Active Directory est assouplie.)</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez l'&eacute;diteur ADSI fourni avec le Kit de Ressources Techniques <noloc>Windows&nbsp;XP</noloc> pour assouplir la s&eacute;curit&eacute;.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_1.htm#wr_Relaxedsecuritymodeconsiderations">Consid&eacute;rations relatives &agrave; la s&eacute;curit&eacute; assouplie</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous n'&ecirc;tes pas autoris&eacute; &agrave; acc&eacute;der au contenu d'une file d'attente donn&eacute;e</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous ne disposez pas des autorisations appropri&eacute;es pour afficher la file d'attente. Message Queuing affiche toutes les files d'attente qui sont affichables par d&eacute;faut. Cependant, vous ne pouvez afficher le contenu que des files d'attente pour lesquelles vous disposez des autorisations suffisantes pour ouvrir. C'est pourquoi le contenu de certaines files d'attente publiques n'est pas visible dans les composants logiciels enfichables.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Accordez-vous les autorisations Lire le message et Lecture pour la file d'attente. Pour afficher le contenu d'un journal de file d'attente, vous devez disposer de l'autorisation Peek Journal pour cette file d'attente.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_7.htm#wr_queueproperties">Affichage des files d'attente</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous n'&ecirc;tes pas autoris&eacute; &agrave; cr&eacute;er des files d'attente</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous ne disposez pas des autorisations suffisantes pour effectuer cette op&eacute;ration.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Accordez-vous les autorisations n&eacute;cessaires pour effectuer cette op&eacute;ration. </p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_settingpermissionsforacomputer">D&eacute;finition des autorisations pour les objets msmq</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas envoyer des messages vers un autre site</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Un lien de routage n'a pas &eacute;t&eacute; d&eacute;fini entre les deux sites ou le portail de site d&eacute;sign&eacute; n'est pas disponible. En cons&eacute;quence, les messages peuvent &ecirc;tre envoy&eacute;s par une application, mais ils ne peuvent pas quitter la file d'attente sortante.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Cr&eacute;ez un lien de routage entre les deux sites et d&eacute;finissez des portails de site pour le lien de routage. Il est recommand&eacute; de cr&eacute;er plusieurs liens de routage entre tous les sites pour la redondance.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_3.htm#wr_configuringroutinglinks">Configuration des liens de routage</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas envoyer ou recevoir des messages authentifi&eacute;s</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le certificat de l'utilisateur pour l'ordinateur a &eacute;t&eacute; supprim&eacute;, a expir&eacute; ou n'a pas &eacute;t&eacute; enregistr&eacute; dans Active Directory. Le certificat de l'utilisateur est n&eacute;cessaire pour l'envoi de messages authentifi&eacute;s. Le certificat de l'utilisateur est install&eacute; lors du programme d'installation de Message Queuing et est enregistr&eacute; dans Active Directory la premi&egrave;re fois que vous ouvrez une session.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez la bo&icirc;te de dialogue<b>Propri&eacute;t&eacute;s de Message Queuing</b>, que vous pouvez ouvrir dans Gestion de l'ordinateur, pour renouveler le certificat et l'enregistrer.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le fournisseur de services cryptographiques de base <noloc>Microsoft</noloc> fourni avec <noloc>Windows&nbsp;XP</noloc> n'est pas utilis&eacute; par les applications Message Queuing. Le fournisseur de services cryptographiques de base <noloc>Microsoft</noloc> est n&eacute;cessaire pour toutes les applications Message Queuing qui envoient ou re&ccedil;oivent des messages authentifi&eacute;s.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que les applications Message Queuing utilisent le fournisseur de services cryptographiques de base (ou &eacute;tendu) <noloc>Microsoft</noloc> lors de l'envoi ou de la r&eacute;ception des messages.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_4.htm#wr_internalcertificates">Certificats de l'utilisateur</a>&nbsp;; <a id="specLoc" href="sag_msmqconcepts5_4.htm">Authentification pour Message Queuing</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Tous les messages envoy&eacute;s &agrave; une file d'attente sont rejet&eacute;s</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;La file d'attente peut limiter l'acc&egrave;s.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que la file d'attente est situ&eacute;e dans le m&ecirc;me domaine que l'ordinateur qui a envoy&eacute; le message ou sur un domaine approuv&eacute;.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_settingpermissionsforaqueue">D&eacute;finition des autorisations pour les objets File d'attente</a></p>
+
+</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas r&eacute;cup&eacute;rer les messages d'une file d'attente</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Pour r&eacute;cup&eacute;rer les messages d'une file d'attente, vous devez disposer de l'autorisation de r&eacute;ception des messages pour la file d'attente. Il n'est pas suffisant de disposer de l'autorisation de lecture sur la file d'attente.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Accordez-vous l'autorisation de r&eacute;ception de messages pour la file d'attente.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_viewingmessage">Lecture des messages</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les messages ne peuvent plus &ecirc;tre envoy&eacute;s vers un ordinateur ou une file d'attente donn&eacute;</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le quota de l'ordinateur ou le quota de la file d'attente pour cet ordinateur a &eacute;t&eacute; d&eacute;pass&eacute;.</p>
+	
+	<p>Vous pouvez v&eacute;rifier cela des deux mani&egrave;res suivantes&nbsp;:
+<ol><li>En demandant des messages d'accus&eacute; de r&eacute;ception n&eacute;gatifs et en v&eacute;rifiant leur classe. (Cette technique s'applique aux quotas de files d'attente, pas aux quotas d'ordinateurs.).</li>
+<li>En utilisant des compteurs de performances afin de comparer la file d'attente ou le quota de l'ordinateur par rapport au volume effectif des messages.</li>
+	</ol>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Continuez et supprimez les messages des files d'attente applicables ou augmentez la valeur du quota appropri&eacute;.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_6.htm#wr_Settingcomputerquotasformessages">D&eacute;finition des quotas d'ordinateurs pour les messages</a>;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_7.htm#wr_Settingqueuequotasformessages">D&eacute;finition des quotas de files d'attente pour les messages</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les messages rapides sont absents ou perdus</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les messages rapides non remis sont perdus d&egrave;s lors que le service Message Queuing est arr&ecirc;t&eacute; sur l'ordinateur o&ugrave; ils r&eacute;sident en m&eacute;moire volatile, ou que l'ordinateur subit une panne ou une d&eacute;faillance.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez des messages r&eacute;cup&eacute;rables ou transactionnels. (Notez que seuls les messages transactionnels assurent une garantie totale contre les pertes de donn&eacute;es.).</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_messagebackupandrestoreutility">Sauvegarde et restauration des messages</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La messagerie transactionnelle ne fonctionne pas pour les clients d&eacute;pendants</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les clients d&eacute;pendants MSMQ&nbsp;1.0 ex&eacute;cutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> dont le serveur de prise en charge ex&eacute;cute <noloc>Windows&nbsp;2000</noloc> ne disposent peut-&ecirc;tre pas du Service Pack&nbsp;4 (SP4) de <noloc>Windows</noloc>&nbsp;NT. SP4 ou une version ult&eacute;rieure est n&eacute;cessaire pour la messagerie transactionnelle.</p>
+	
+	<p><b>Solution&nbsp;:</b>  Installez le Service Pack&nbsp;4 de <noloc>Windows</noloc>&nbsp;NT ou une version ult&eacute;rieure sur les clients d&eacute;pendants applicables.</p>
+
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service <noloc>Microsoft</noloc> DTC (Distributed Transaction Coordinator) n'est pas en cours d'ex&eacute;cution. Le service DTC est n&eacute;cessaire pour les transactions externes.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;D&eacute;marrez le DTC.</p>
+		</div>
+
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Un message de test ne peut pas &ecirc;tre envoy&eacute; vers une file d'attente sp&eacute;cifique</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les messages de test ne peuvent &ecirc;tre envoy&eacute;s du composant logiciel enfichable MMC que vers des files d'attente de test qui utilisent un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, identificateur global unique (GUID, Globally Unique Identifier) spécifié par l&#x27;application qui a créé la file d&#x27;attente.">ID de type de file d'attente</a> &eacute;gal &agrave; (55EE8F33-CCE9-11CF-B108-0020AFD61CE9).</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;V&eacute;rifiez que la file d'attente vers laquelle vous souhaitez envoyer le message de test utilise l'ID de type de file d'attente correct. Il n'est pas conseill&eacute; de modifier une file d'attente transactionnelle ou une file d'attente n&eacute;cessitant une authentification sur une file d'attente de test car les messages de test envoy&eacute;s ne seront pas remis sur une file d'attente de ce type. Notez que vous pouvez envoyer des messages de test par programmation &agrave; des files d'attente de n'importe quel type.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts4_7.htm#wr_sendingatestmessageq">Envoi d'un message de test &agrave; une file d'attente</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas acc&eacute;der aux fichiers de message stock&eacute;s localement sur un disque</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Par d&eacute;faut, seuls les membres du groupe Administrateurs pour l'ordinateur local disposent d'un acc&egrave;s complet aux fichiers de messages, aux fichiers journaux et aux fichiers LQS (local queue storage) stock&eacute;s localement.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Accordez-vous les autorisations d'administration pour l'ordinateur ou ajoutez-vous au groupe local Administrateurs.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_securingmsmqfilesandfolders">D&eacute;finition des autorisations pour les objets de messagerie</a></p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Vous ne pouvez pas trouver les messages d'audit pour une op&eacute;ration donn&eacute;e</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les messages d'audit sont stock&eacute;s dans le journal de s&eacute;curit&eacute; sur le serveur Message Queuing qui ex&eacute;cute l'op&eacute;ration, qui n'est pas n&eacute;cessairement l'ordinateur qui est propri&eacute;taire de l'objet. De plus, les messages d'audit sont cr&eacute;&eacute;s uniquement dans le journal de s&eacute;curit&eacute; lorsqu'une file d'attente est ouverte et non chaque fois qu'un message est re&ccedil;u ou envoy&eacute;.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez l'Observateur d'&eacute;v&eacute;nements pour afficher les informations du journal de s&eacute;curit&eacute; de l'ordinateur appropri&eacute;.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_3.htm">Audit d'acc&egrave;s pour Message Queuing</a>.</p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">La communication avec les ordinateurs IPX pose probl&egrave;me</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Message Queuing ne prend plus en charge le protocole IPX.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ajoutez le protocole IP sur tous les ordinateurs qui n'utilisent que le protocole IPX.</p>
+
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les clients MSMQ&nbsp;1.0 ne peuvent pas authentifier un serveur Message Queuing</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Lorsque vous op&eacute;rez dans un environnement en mode mixte, les clients MSMQ&nbsp;1.0 utilisent des certificats de serveur pour authentifier les serveurs Message Queuing. Le certificat de serveur pour le serveur applicable peut &ecirc;tre absent ou n'est pas enregistr&eacute; dans Active Directory.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Cr&eacute;ez et enregistrez un certificat de serveur pour chaque serveur Message Queuing qui r&eacute;pond aux requ&ecirc;tes de clients MSMQ&nbsp;1.0.</p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_msmqconcepts5_4.htm#wr_serverauthentication">Authentification de serveur</a>.</p>
+	
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Les clients d&eacute;pendants ne peuvent pas ex&eacute;cuter les applications Message Queuing</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Vous avez ouvert une session &agrave; l'aide du compte d'utilisateur local ou d'un autre compte non authentifi&eacute;. Les applications Message Queuing ne peuvent pas s'ex&eacute;cuter sous des comptes non authentifi&eacute;s.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ouvrez une session sur un compte d'utilisateur de domaine, qui est authentifi&eacute;.</p>
+
+
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Une erreur indiquant un manque de ressources s'affiche lors de l'ex&eacute;cution de plusieurs applications qui r&eacute;cup&egrave;rent les messages &agrave; partir d'une file d'attente distante</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication :</b>&nbsp;&nbsp;Lorsqu'une application Message Queuing r&eacute;cup&egrave;re un message d'une file d'attente distante, une thread est cr&eacute;&eacute;e sur l'ordinateur local (l'ordinateur sur lequel l'application s'ex&eacute;cute). Le nombre de threads maximal par d&eacute;faut pouvant &ecirc;tre cr&eacute;&eacute;es dans ce but est de 64 sur un serveur Message Queuing et de 16 sur un client ind&eacute;pendant.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez l'&Eacute;diteur du Registre pour augmenter la valeur de l'entr&eacute;e <b>MaxRRThreads</b> selon vos besoins. Cette entr&eacute;e ne s'affiche pas dans le Registre si vous ne l'avez pas au pr&eacute;alable ajout&eacute;e &agrave; l'aide de l'&Eacute;diteur du Registre ou modifi&eacute;e ult&eacute;rieurement. Pour augmenter ce param&egrave;tre, effectuez les actions suivantes&nbsp;:</p>
+<ol>
+<li>Pour ouvrir l'&Eacute;diteur du Registre, cliquez sur <b>D&eacute;marrer</b>, sur <b>Ex&eacute;cuter</b>, puis tapez <b>regedit32</b>.</li>
+<li>Cliquez sur la sous-cl&eacute; du Registre <b>Parameters</b>.
+</ol>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave; ?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">HKEY_LOCAL_MACHINE</li>
+
+			<li class="branch">SOFTWARE</li> 
+
+			<li class="branch"><noloc>Microsoft</noloc></li> 
+	
+			<li class="branch">MSMQ</li>
+
+			<li class="branch">Param&egrave;tres</li> 
+
+		</ul>
+	</div></ol>
+	</li>
+<li>Dans le menu <b>Edition</b>, cliquez sur <b>Ajouter une valeur</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Ajout d'une valeur</b>, dans la zone <b>Nom de la valeur</b>, entrez <b>MaxRRThreads</b>, puis dans <b>Type de donn&eacute;es</b>, cliquez sur la fl&egrave;che d'ouverture de la liste et s&eacute;lectionnez <b>REG_DWORD</b>, puis cliquez sur <b>OK</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>&Eacute;diteur DWORD</b>, dans <b>Donn&eacute;es</b>, entrez la nouvelle valeur (d&eacute;cimale), puis sous <b>Base</b>, cliquez sur <b>D&eacute;cimal</b>, puis sur <b>OK</b>.</li>
+</ol>
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Une modification incorrecte du Registre peut endommager gravement votre syst&egrave;me. Avant d'apporter des modifications au Registre, il est conseill&eacute; de sauvegarder les donn&eacute;es de valeur stock&eacute;es dans l'ordinateur.
+    </li>
+</ul>
+<p class="note">Remarque</p>
+<ul>
+    <li>
+Ces threads sont cr&eacute;&eacute;es &agrave; la demande et existeront aussi longtemps que le service Message Queuing s'ex&eacute;cutera sur l'ordinateur local.
+    </li>
+	</ul>
+	</div>
+	</td>
+</tr>	
+	
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le d&eacute;lai a expir&eacute; pour des ressources pour Message Queuing sur un cluster serveur</a></p>
+
+	<div class="expand">
+
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les ressources du cluster utilisent un d&eacute;lai d'expiration par d&eacute;faut de trois minutes pour se mettre en ligne. Message Queuing peut prendre plus de trois minutes, en fonction des sc&eacute;narios de r&eacute;cup&eacute;ration et du nombre de messages stock&eacute;s.</p>
+	
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Augmentez la valeur du param&egrave;tre du d&eacute;lai d'expiration pour les ressources Message Queuing. </p>
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;&laquo;&nbsp;Ressource de cluster&nbsp;&raquo; dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+		
+	</div>
+	</td>
+</tr>
+</table>
+
+</body>
+</html>
+
+

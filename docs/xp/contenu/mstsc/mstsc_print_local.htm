@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Impression sur votre imprimante locale depuis une session distante</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+
+</head>
+
+<body>
+<h1><a name="mstsc_print_local"></a>Impression sur votre imprimante locale depuis une session distante</h1>
+
+<p>La redirection d'imprimante route les travaux d'impression depuis le serveur Terminal Server ou l'ordinateur Bureau à distance vers une imprimante connectée à votre ordinateur local (également appelé l'ordinateur client). Il existe deux moyens d'accéder aux imprimantes locales&nbsp;: par la redirection d'imprimante automatique ou manuelle. Utilisez la redirection manuelle lorsque votre imprimante locale requiert un pilote qui n'est pas disponible sur la version de Windows exécutée sur l'ordinateur distant.</p>
+<h2>Redirection automatique d'imprimante</h2>
+<p>La redirection d'imprimante est automatique lorsque l'imprimante locale utilise un pilote installé sur le serveur. Lorsque vous ouvrez une session sur un serveur Terminal Server, ou sur un ordinateur exécutant Windows Professional ou Server et Bureau à distance, les imprimantes locales connectées aux ports LPT, COM et USB de l'ordinateur client (local) sont automatiquement détectées et une file d'attente locale est créée sur le serveur. Les paramètres d'imprimante définis sur l'ordinateur client pour l'imprimante par défaut, ainsi que pour certaines propriétés (impression recto verso, par exemple) sont utilisés par le serveur.</p>
+<p>Lorsque vous vous déconnectez ou fermez la session, la file d'impression est supprimée et les travaux inachevés ou en cours d'exécution sont perdus. Les informations sur les imprimantes et les paramètres locaux du client sont enregistrées sur l'ordinateur client. Lors des prochaines ouvertures de session, la file d'impression est créée à l'aide des informations stockées sur l'ordinateur client.</p>
+<p>Si un pilote d'imprimante n'est pas trouvé sur le serveur, un événement est enregistré et l'imprimante cliente n'est pas créée. Pour rendre l'imprimante disponible, le pilote doit être installé manuellement sur le serveur.</p>
+<h2>Redirection manuelle d'imprimante</h2>
+<p>Les imprimantes connectées aux ports LPT et COM de l'ordinateur client (local) peuvent être redirigées manuellement. La redirection manuelle des imprimantes connectées aux ports USB n'est pas prise en charge. </p>
+<p>Pour rediriger manuellement une imprimante cliente, contactez votre administrateur et indiquez-lui le nom de votre ordinateur (ou l'adresse IP pour un terminal Windows). Le client doit être connecté à l'ordinateur distant durant la redirection manuelle.</p>
+<p>Après la redirection manuelle initiale, les imprimantes sont redirigées automatiquement au cours des ouvertures de session suivantes. </p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Les imprimantes redirigées sont disponibles pour les applications s'exécutant sur le serveur. Elles apparaissent dans le dossier Imprimantes et télécopies du Panneau de configuration et sont nommées selon le format suivant&nbsp;: Nom imprimante cliente/Nom ordinateur client/Numéro de session. </li>
+<li>Lorsque vous vous déconnectez ou fermez une session, la file d'impression est supprimée et les travaux inachevés ou en cours d'exécution sont perdus.</li> 
+</ul>
+
+<p id="relTopics">Rubriques connexes</p>
+
+<img class="relTopics" src="rel_top.gif" alt="*">
+
+<p class="relTopics"><a id="SpecLoc" href="mstsc_map_local_printer.htm">Pour mettre à disposition votre imprimante locale dans une session</a></p>
+
+<img class="relTopics" src="rel_top.gif" alt="*">
+
+<p class="relTopics"><a id="SpecLoc" href="mstsc_use.htm">Comment...</a></p>
+
+</body>
+</html>
+

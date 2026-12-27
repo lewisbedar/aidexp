@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Outils de résolution des problèmes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Outils de résolution des problèmes</h1>
+
+<p>Les outils suivants sont à votre disposition pour résoudre les problèmes liés à IPSec dans <noloc>Windows&nbsp;XP</noloc>&nbsp;:</p>
+
+<ul>
+<li>
+Composant logiciel enfichable Stratégies de sécurité IP
+</li>
+<li>
+Composants logiciels enfichables Utilisateurs et ordinateurs Active Directory et Stratégie de groupe
+</li>
+<li>
+Composant logiciel enfichable Moniteur de sécurité IP
+</li>
+<li>
+IPSecCMD
+</li>
+<li>
+Enregistrement d'audit
+</li>
+<li>
+Journal Oakley
+</li>
+<li>
+Moniteur réseau
+</li>
+</ul>
+
+<h2>Composant logiciel enfichable Stratégies de sécurité IP</h2>
+
+<p>Vous pouvez utiliser le composant logiciel enfichable Stratégies de sécurité IP pour créer, modifier et activer des stratégies IPSec. Vous pouvez créer une console en ajoutant soit le composant logiciel enfichable Stratégies de sécurité IP sur Ordinateur local, soit le composant logiciel enfichable Stratégies de sécurité IP sur Active Directory. Le composant logiciel enfichable Stratégies de sécurité IP est également accessible via Stratégie de groupe. Pour plus d'informations, consultez <a id="specLoc" href="ipsec_start_snap-in.htm">Pour démarrer le composant logiciel enfichable Stratégies de sécurité IP</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>Vous ne pouvez pas administrer une stratégie IPSec basée sur Active Directory à partir d'un ordinateur Windows&nbsp;XP Édition familiale.</li>
+</ul>
+
+<h2>Composants logiciels enfichables Utilisateurs et ordinateurs Active Directory et Stratégie de groupe</h2>
+
+<p>Pour résoudre les éventuels problèmes liés à l'ordre de priorité des stratégies et déterminer l'ensemble de stratégies utilisé par des clients IPSec, vous pouvez utiliser les composants logiciels enfichables Utilisateurs et ordinateurs Active Directory et Stratégie de groupe. Le niveau de priorité des stratégies est déterminé par le modèle d'héritage de la stratégie de groupe. La stratégie utilisée est celle qui est attribuée au niveau le plus bas de la hiérarchie de domaines du conteneur de domaines dont fait partie l'ordinateur. Si, par exemple, des stratégies IPSec sont configurées à la fois pour le domaine et pour une unité d'organisation de ce domaine, les ordinateurs membres du domaine utilisent les stratégies IPSec du domaine. Les stratégies IPSec de l'unité d'organisation sont quant à elles appliquées aux ordinateurs qui font partie de l'unité d'organisation. Quand aucune stratégie IPSec n'est configurée pour Active Directory, les stratégies locales sont appliquées.</p>
+
+<p>Pour plus d'informations sur le fonctionnement des stratégies IPSec dans un environnement Active Directory, consultez <a id="specLoc" href="sag_ipsecpolassign.htm#H2_358268273">Stratégies stockées dans Active Directory</a>.</p>
+
+<h2>Composant logiciel enfichable Moniteur de sécurité IP</h2>
+
+<p>À l'aide du composant logiciel enfichable Moniteur de sécurité IP, vous pouvez visualiser divers types d'informations sur l'ordinateur local ou les ordinateurs distants&nbsp;:</p>
+
+<ul>
+<li>
+des associations de sécurité, des filtres spécifiques et des filtres génériques de mode principal et de mode rapide&nbsp;;
+</li>
+<li>
+des stratégies IKE&nbsp;;
+</li>
+<li>
+des stratégies de négociation&nbsp;;
+</li>
+<li>
+des statistiques de sécurité IP et IKE.
+</li>
+</ul>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="ipsec_mon_node.htm">Surveiller l'activité IPSec</a>. Pour plus d'informations sur les statistiques de sécurité IP, consultez <a id="specLoc" href="sag_ipsecmon_stats.htm">Statistiques du Moniteur de sécurité IP</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Le composant logiciel enfichable Moniteur de sécurité&nbsp;IP ne peut être utilisé pour la surveillance de la sécurité&nbsp;IP que sur les ordinateurs <noloc>Windows&nbsp;XP</noloc>. Pour contrôler IPSec sur un ordinateur Windows&nbsp;2000, employez la commande ipsecmon à l'invite de commandes Windows&nbsp;2000 de l'ordinateur en question.
+</li>
+</ul>
+
+<h2>IPSecCMD</h2>
+
+<p>Vous pouvez utiliser IPSecCMD pour configurer des stratégies, des filtres et des actions de filtrage IPSec à partir de l'invite de commandes. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Ipseccmd</a>. Ipseccmd ne peut s'employer que sur les ordinateurs <noloc>Windows&nbsp;XP</noloc>. Pour configurer des stratégies, des filtres et des actions de filtrage IPSec à l'invite de commandes d'un ordinateur Windows&nbsp;2000, utilisez la commande ipsecpol contenue dans le Kit des ressources techniques de Windows&nbsp;2000 Server.</p>
+
+<h2>Enregistrement d'audit</h2>
+
+<p>Vous pouvez utiliser le composant logiciel enfichable <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a> de <noloc>Windows&nbsp;XP</noloc> pour examiner les événements suivants liés à IPSec&nbsp;:</p>
+<ul>
+<li>
+Événements de l'Agent de stratégie IPSec présents dans le journal d'audit.
+</li>
+<li>
+Événements du pilote IPSec présents dans le journal système. Pour activer l'enregistrement des événements du pilote IPSec, affectez à la clé de Registre <b>HKEY_LOCAL_MACHINE\System<wbr>\CurrentControlSet\Services<wbr>\IPSEC<wbr>\DiagnosticMode</b> la valeur <b>1</b>. Redémarrez l'ordinateur afin que cette modification soit prise en compte. Le pilote IPSec ne consigne les événements dans le journal système qu'une fois par heure. Pour plus d'informations sur l'enregistrement des événements du pilote IPSec, consultez les <a id="specLoc" href="sag_ipsec_rfc_comp.htm">Kits de ressources techniques de Windows</a>.
+</li>
+<li>
+Événements IKE (détails sur les associations de sécurité) présents dans le journal d'audit. Pour afficher ces événements, activez l'audit des échecs ou des réussites pour la stratégie d'audit <b>Auditer les événements de connexion</b> du domaine ou de l'ordinateur local. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour établir une stratégie d'audit</a>.
+</li>
+<li>
+Événements de modification de stratégie IPSec présents dans le journal d'audit. Pour afficher ces événements, activez l'audit des échecs ou des réussites pour la stratégie d'audit <b>Auditer les modifications de stratégie</b> du domaine ou de l'ordinateur local. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour établir une stratégie d'audit</a>.
+</li>
+</ul>
+
+<p>La solution la plus simple et la plus rapide pour résoudre les problèmes liés aux échecs de négociations de mode rapide ou de mode principal consiste à activer l'enregistrement des événements d'audit et à examiner ces événements dans l'Observateur d'événements.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>Les stratégies d'audit d'un ordinateur Windows&nbsp;XP Édition familiale ne peuvent pas être configurées. Néanmoins, l'audit des échecs et des réussites est activé par défaut pour les stratégies <b>Auditer les modifications de stratégie</b> et <b>Auditer les événements de connexion</b> de l'ordinateur local.</li>
+</ul>
+
+<h2>Journal Oakley</h2>
+
+<p>Vous pouvez consulter le journal Oakley pour obtenir des informations sur le processus d'établissement des associations de sécurité. La consignation des événements dans le journal Oakley peut être activée au moyen du Registre. Elle est désactivée par défaut. Pour activer l'enregistrement des événements dans le journal Oakley, affectez à la clé de Registre <b>HKEY_LOCAL_MACHINE\System<wbr>\CurrentControlSet\Services<wbr>\PolicyAgent\Oakley<wbr>\EnableLogging</b> la valeur <b>1</b>. La clé Oakley n'existe pas par défaut&nbsp;; elle doit donc être créée. Pour plus d'informations sur l'ajout de valeurs aux clés de Registre, consultez <a id="specLoc" href="../regedit/regedit_add_value.htm">Pour ajouter une valeur</a>.</p>
+
+<p>Une fois activé, le journal Oakley, qui est stocké dans le dossier <i>racine_système</i>\Debug, enregistre toutes les négociations de mode rapide et de mode principal ISAKMP. Un nouveau fichier Oakley.log étant créé chaque fois que l'Agent de stratégie IPSec est démarré, la version précédente de ce fichier est enregistrée sous le nom d'Oakley.log.sav.</p>
+
+<p>Pour activer la nouvelle clé de Registre <b>EnableLogging</b> après avoir modifié sa valeur, arrêtez, puis redémarrez l'Agent de stratégie IPSec et les services IPSec apparentés en exécutant les commandes <b>net stop policyagent</b> et <b>net start policyagent</b> à l'invite de commandes. Sur les ordinateurs Windows&nbsp;2000 Server exécutant le service Routage et accès distant, vous devez respecter la séquence suivante pour redémarrer l'Agent de stratégie IPSec et les services apparentés&nbsp;:</p>
+
+<ol>
+<li>
+Arrêtez le service Routage et accès distant à l'aide de la commande <b>net stop remoteaccess</b>.
+</li>
+<li>
+Arrêtez les services IPSec à l'aide de la commande <b>net stop policyagent</b>.
+</li>
+<li>
+Démarrez les services IPSec à l'aide de la commande <b>net start policyagent</b>.
+</li>
+<li>
+Démarrez le service Routage et accès distant à l'aide de la commande <b>net start remoteaccess</b>.
+</li>
+</ol>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, sauvegardez toutes les données importantes de votre ordinateur.</li>
+</ul>
+
+<h2> Moniteur réseau</h2>
+
+<p>Vous pouvez recourir au Moniteur réseau Microsoft pour résoudre les problèmes liés à IPSec. Le Monitor réseau version&nbsp;2.0, qui figure aussi bien dans Windows&nbsp;2000 Server que dans Systems Management Server&nbsp;2.0, comprend des analyseurs pour les protocoles AH et ESP ainsi que pour ISAKMP. Il n'analyse cependant pas les parties cryptées du trafic protégé par IPSec.</p>
+
+<p>Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Moniteur réseau</a>.</p>
+
+
+
+</body>
+</html>

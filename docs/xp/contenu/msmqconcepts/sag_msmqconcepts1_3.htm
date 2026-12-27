@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Type de file d'attente</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+<body>
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758326925"></a>Type de file d'attente</h1>
+
+<p>Dans le contexte de Message Queuing, les files d'attente sont des emplacements de stockage temporaires pour différents types de messages. Les sections suivantes décrivent les différents types et rôles des files d'attente Message Queuing. Pour plus d'informations sur les noms de format utilisés pour ces types de file, consultez <a id="specLoc" href="sag_msmqconcepts_queue_names.htm">Noms des files</a>.</p>
+
+<h2><a name="wr_queuesandprivatequeues">Files d'attente publiques</a></h2>
+
+<p>Dans un environnement de domaine, les <i>files d'attente publiques</i> sont des files d'attente qui sont publiées dans Active Directory et répliquées sur l'intégralité de votre forêt <noloc>Windows&nbsp;2000</noloc>. Remarquez que seules les propriétés de ces files d'attente sont répliquées et non les files elles-mêmes ou leur contenu. Tout ordinateur de votre forêt a la capacité d'accéder aux informations relatives aux files d'attente publiques dans la mesure où l'utilisateur dispose des autorisations nécessaires pour accéder aux objets de file d'attente voulus. En règle générale, tout utilisateur de la forêt disposant d'un accès à Active Directory et de l'autorisation Envoyer vers sur une file d'attente publique peut y envoyer des messages.</p>
+
+<p>Les files d'attente publiques ne sont pas accessibles dans un environnement de groupe de travail.</p>
+
+<h2><a name="wr_privatequeues">Files d'attente privées</a></h2>
+
+<p>Les <i>files d'attente privées</i> sont des files d'attente qui ne sont pas publiées dans Active Directory et qui sont affichées uniquement sur l'<a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel vous avez ouvert une session en tant qu&#x27;utilisateur. Plus généralement, un ordinateur local est celui auquel vous pouvez accéder directement sans recourir à une ligne ou un périphérique de communication, notamment un adaptateur réseau ou un modem.">ordinateur local</a> qui les contient. Les files d'attente privées sont accessibles uniquement par l'intermédiaire des applications Message Queuing qui connaissent le nom du chemin d'accès complet ou le nom de format de la file d'attente. Les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke divers types de messages d&#x27;administration. Message Queuing utilise jusqu&#x27;à cinq files d&#x27;attente système, toutes privées. Les files d&#x27;attente système ne peuvent pas être supprimées.">files d'attente privées internes</a> ne sont pas répertoriées dans le dossier Files d'attente privées, et toute information sur ces files d'attente ou leur contenu ne peut être obtenu que par programmation.</p>
+
+<h2><a name="wr_journalqueues">Journaux</a></h2>
+
+<p>Le processus de stockage de copies des messages est appelé <i>journalisation</i>. Ces copies, appelées <i>messages journal</i>, sont stockées dans des files d'attente spéciales, appelées <i>journaux</i>. Parmi celles-ci, citons le <i>journal de l'ordinateur</i> dans le cas de la <i>journalisation source</i> ou les <i>journaux des files d'attente</i> dans le cas de la <i>journalisation cible</i>.</p>
+
+<h3><a name="wr_sourcejournaling">Journalisation source</a></h3>
+
+<p>La <i>journalisation source</i> est le processus de stockage sur l'ordinateur source de copies de messages non transactionnels sortants. Elle est configurée individuellement pour chaque message et est une propriété qui est définie par le biais d'un programme par une application Message Queuing. La journalisation source est désactivée par défaut.</p>
+
+<p>Lorsque la journalisation source est activée pour un message non transactionnel, une copie du message sortant est placée dans le journal de l'ordinateur source, qui est répertorié comme file d'attente des <i>messages journal</i> dans le dossier Files d'attente système des composants Gestion de l'ordinateur et Utilisateurs et ordinateurs Active Directory. Cela se produit lorsque le message arrive sur l'ordinateur hébergeant la file de destination ou lorsque le message atteint un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur de routage Message Queuing</a> qui se trouve à un saut plus près de l'ordinateur de destination. Un serveur Message Queuing qui route les messages pour des clients ne stocke pas les copies de ces messages dans son journal d'ordinateur.</p>
+
+<p>Les messages sortants envoyés par des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">clients dépendants</a> sont placés dans le journal de l'ordinateur sur le serveur Message Queuing de prise en charge.</p>
+
+<h3><a name="wr_targetjournaling">Journalisation cible</a></h3>
+
+<p>La <i>journalisation cible</i> est le processus de stockage de copies des messages entrants sur l'ordinateur hébergeant la file d'attente de destination voulue. La journalisation cible est configurée au cas par cas pour les files d'attente. Si la journalisation cible est activée, une copie de chaque message atteignant la file voulue est transférée dans le journal de la file d'attente correspondante à la réception du message (supprimé par une application Message Queuing).</p>
+
+<p>Toutefois, il n'y a aucune garantie que tous les messages entrants seront placés dans un journal de file d'attente à leur réception. Par exemple, si la limite de taille de stockage, ou quota, d'un journal de file d'attente est atteinte ou dépassée, lorsque les messages qui sont envoyés par la suite sont récupérés (supprimés) de la file d'attente, ceux-ci disparaissent sans laisser de trace car aucune copie de ces messages n'est consignée dans le journal de la file d'attente.</p>
+
+<p>Un journal de file d'attente est automatiquement créé pour chaque file. Il est répertorié en tant que <i>messages journal</i> sous la file d'attente appropriée dans les composants logiciels enfichables Gestion de l'ordinateur et Utilisateurs et ordinateurs Active Directory. La journalisation cible est désactivée par défaut. Pour plus d'informations sur l'activation de la journalisation cible, consultez&nbsp;<a id="specLoc" href="msmq_que_enable_target_journaling.htm">Pour activer ou désactiver la journalisation cible</a>.</p>
+
+<h2><a name="wr_deadletterqueues">Files d'attente de lettres mortes</a> </h2>
+
+<p>Les messages non transactionnels non remis ou expirés sont stockés dans des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke des messages non transactionnels qui ne peuvent pas être remis ou qui ont expiré. Ces files d&#x27;attente stockent ces messages sur l&#x27;ordinateur sur lequel ils ont expiré. Les messages de ces files d&#x27;attente sont enregistrés sur disque et demeurent donc récupérables.">files d'attente de lettres mortes</a> non transactionnelles. Les messages transactionnels non remis ou expirés sont stockés dans les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke les messages transactionnels ne pouvant atteindre leur file d&#x27;attente de destination. Les files d&#x27;attente de lettres mortes de transaction stockent ces messages sur l&#x27;ordinateur sur lequel ils ont expiré. Les messages de ces files d&#x27;attente sont enregistrés sur disque et demeurent donc récupérables.">files d'attente de lettres mortes transactionnelles</a>. De tels messages sont stockés dans les files d'attente appropriées sur l'ordinateur sur lequel le message a expiré (ou n'a pas pu être remis ou transmis). Il peut s'agir de l'ordinateur source, de l'ordinateur cible ou d'un serveur Message Queuing intermédiaire.</p>
+
+<p>Il existe une file d'attente de lettres mortes non transactionnelles et une file d'attente de lettres mortes transactionnelles sur chaque serveur Message Queuing et <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel Message Queuing est installé et capable d&#x27;héberger des files d&#x27;attente et de stocker localement des messages. Les clients independants ne nécessitent pas d&#x27;accès synchrone à un serveur Message Queuing pour envoyer et recevoir des messages, mais ils peuvent utiliser des serveurs Message Queuing avec routage activé pour plus d&#x27;efficacité dans le routage des messages.">client indépendant</a>. Ces files d'attente sont créées automatiquement et 	répertoriées dans le dossier Files d'attente système de l'ordinateur approprié dans les composants logiciels enfichables MMC.</p>
+  
+<p>Les messages sont considérés comme non livrables dans les conditions suivantes&nbsp;:</p>
+<ul><a name="UL_758332012"></a>
+<li>La file d'attente de destination est inconnue par l'expéditeur.</li>
+
+<li>Le message dépasse le nombre maximal de sauts autorisés.</li>
+
+<li>La limite de stockage de la file d'attente, ou quota, est atteinte.</li>
+
+<li>Un message non transactionnel est envoyé par une file d'attente transactionnelle ou vice versa.</li>
+
+<li>Pour les messages transactionnels, la transaction d'envoi ou de réception a échoué. Toutefois, lorsque la transaction de réception échoue, ces messages ne sont pas placés dans la file d'attente de lettres mortes transactionnelle.</li>
+</ul>
+
+<p>Les messages ont expiré lorsque&nbsp;:</p>
+<ul>
+<li>La durée de vie des messages sur le réseau, appelée délai pour atteindre la file d'attente (TTRQ), est écoulée. (Elle peut être définie à l'aide d'un programme par une application Message Queuing.)</li>
+
+<li>Leur délai imparti pour la réception (TTBR) a expiré. (Il peut être défini à l'aide d'un programme par une application Message Queuing.)</li>
+</ul>
+
+<p>Lorsqu'une application émettrice ne peut pas envoyer de messages à une file d'attente spécifique pour cause de manque de droits d'accès nécessaires, ces messages ne sont pas stockés dans des files d'attente de lettres mortes transactionnelles ou non transactionnelles. Toutefois, des <a class="glossaire" role="button" tabindex="0" title="For Message Queuing, a message class that indicates that a message arrived or was retrieved by the target application (a positive acknowledgment), or that an error occurred before the original message could be retrieved (a negative acknowledgment). These messages are sent to administrative queues on the source computer.">messages d'accusé de réception</a> négatifs peuvent être générés si les messages d'origine sont configurés de cette manière.</p>
+
+<p>Les messages situés dans les files d'attente de lettres mortes non transactionnelles et les files d'attente de lettres mortes transactionnelles sont également écrits sur le disque et sont par conséquent récupérables.</p>
+
+<p>Pour plus d'informations sur la messagerie transactionnelle, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_transactionalmessaging">Messagerie transactionnelle</a>.</p>
+
+<h2><a name="wr_administrationqueues">Files d'attente d'administration</a></h2>
+
+<p>Les <i>files d'attente d'administration</i> stockent des messages d'accusé de réception et sont spécifiées par programmation dans les messages d'origine par l'application émettrice. N'importe quelle file d'attente non transactionnelle disponible peut être spécifiée comme file d'attente d'administration. Plusieurs files d'attente d'administration peuvent être spécifiées avec des listes de distribution, des noms de format multi-éléments et des adresses IP multidiffusion.</p>
+
+<p>Les files d'attente d'administration ne contiennent pas de messages administratifs, ceux-ci étant stockés dans des files d'attente privées internes.</p>
+
+<p>Pour plus d'informations sur les messages d'accusé de réception, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_messageclass">Type de message</a>.</p>
+
+<h2><a name="wr_responsequeues">Files d'attente de réponses</a></h2>
+
+<p>Les <i>files d'attente de réponses</i> contiennent des messages de réponse qui sont renvoyés à l'application émettrice par l'application réceptrice. Les files d'attente de réponses sont spécifiées par un programme par l'application émettrice lorsqu'un message est envoyé. N'importe quelle file d'attente disponible peut être spécifiée comme file d'attente de réponses. </p>
+
+<p>Lorsqu'une file d'attente de réponses et une file d'attente d'administration sont nécessaires, leur fonctionnalité peut être combinée dans une seule file d'attente. Cependant, étant donné que toutes les files d'attente d'administration doivent être non transactionnelles, cette file d'attente n'acceptera que des messages non transactionnels.</p>
+
+<p>Les messages de réponse ne sont pas identiques aux messages de réponse administratifs, qui sont stockés dans une file d'attente privée interne.</p>
+    
+<h2><a name="wr_reportqueues">Files d'attente de rapports</a></h2>
+
+<p>Les <i>files d'attente de rapports</i> stockent les messages de rapport, qui indiquent la route qu'a pris un message pour atteindre sa destination sur un ordinateur distant ou la route qu'a pris un message de test pour atteindre la file de test sur un ordinateur distant. Il ne peut exister qu'une file d'attente de rapports par ordinateur. Les messages de rapport sont envoyés à une file d'attente de rapports uniquement si le suivi de routage est activé sur l'ordinateur hôte et que l'indicateur de suivi de routage des messages est défini.</p>
+
+<h2><a name="wr_systemqueues">Files d'attente privées internes</a></h2>
+
+<p>Message Queuing utilise jusqu'à sept files d'attente privées internes standard ainsi que des files d'attente privées internes supplémentaires qui servent de files d'attente temporaires pour stocker et transférer les messages en transit vers une file d'attente de destination. Puisqu'elles sont privées, aucune de ces files d'attente n'est publiée dans Active Directory. De plus, elles ne sont pas répertoriées dans le dossier Files d'attente privées des composants logiciels enfichables, et toute information sur ces files d'attente ou leur contenu ne peut être obtenu que par programmation. Vous ne pouvez pas supprimer les files d'attente privées internes.</p>
+
+<p>Le tableau suivant décrit chacune des files d'attente privées internes ainsi que leur utilisation&nbsp;:</p>
+
+<table>
+<tr>
+<th>File d'attente privée interne</th>
+<th>Utilisez</th>
+</tr>
+<tr>
+<td>admin_queue$</td>
+<td>Stockage des messages administratifs.</td>
+</tr>
+<tr>
+<td>msmqadminresp</td>
+<td>Stockage des messages de réponse administratifs (sauf messages MQPing).</td>
+</tr>
+<tr>
+<td>mqis_queue$</td>
+<td>Stockage des messages MQPing renvoyés et des réponses aux requêtes d'écriture provenant du service de réplication Message Queuing ou du service d'annuaire Message Queuing sur les ordinateurs ne possédant pas de service de réplication dans un environnement en mode mixte.</td>
+</tr>
+<tr>
+<td>msmqtriggersnotifications</td>
+<td>Stockage des messages notifiant au service Déclencheurs (mqtgsvc.exe) que des déclencheurs ou des règles ont été créées ou modifiées par mqtrig.dll. Les messages stockés dans cette file d'attente sont supprimés après traitement.</td>
+</tr>
+<tr>
+<td>notify_queue$</td>
+<td>Stockage des messages de notification. Ces messages répertorient les modifications des propriétés de l'ordinateur ou de la file d'attente, y compris la création et la suppression de files d'attente.</td>
+</tr>
+<tr>
+<td>nt5pec_mqis_queue$</td>
+<td>Stockage des réponses aux requêtes d'écriture provenant du service d'annuaire Message Queuing sur les ordinateurs exécutant le service de réplication Message Queuing, tel que l'ancien contrôleur d'entreprise principal, dans un environnement en mode mixte.</td>
+</tr>
+<tr>
+<td>order_queue$</td>
+<td>Suivi des messages transactionnels qui requièrent une remise dans un ordre donné.</td>
+</tr>
+</table>
+
+<h2><a name="wr_outgoingqueues">Files d'attente sortantes</a></h2>
+
+<p>Les <i>files d'attente sortantes</i> sont des file d'attente internes locales qui servent au stockage des messages envoyés à des files d'attente distantes. Les messages peuvent être stockés dans des files d'attente sortantes en cas de situation d'état hors connexion, puis être envoyés aux files d'attente de destination sur les ordinateurs distants une fois la connexion rétablie. Les files d'attente sortantes sont répertoriées dans le dossier Files d'attente sortantes. Ces files d'attente sont générées automatiquement et ne peuvent être créées ou supprimées manuellement.</p>
+
+<h2><a name="wr_typequeueconn">Files d'attente de connecteurs</a></h2>
+
+<p>Les <i>files d'attente de connecteurs</i> reçoivent des messages envoyés à des destinations situées sur des <a class="glossaire" role="button" tabindex="0" title="Ordinateur qui utilise un autre système de mise en file d&#x27;attente des messages mais qui, par l&#x27;intermédiaire de l&#x27;application Connecteur, peut échanger des messages avec des ordinateurs qui exécutent Message Queuing.">ordinateurs étrangers</a>. Ces files d'attente résident sur des serveurs Message Queuing exécutant une application de connexion, qui permet aux ordinateurs étrangers de communiquer avec d'autres ordinateurs Message Queuing de votre réseau. Les serveurs de ce type possèdent généralement deux files d'attente de connecteurs&nbsp;: une utilisée pour les messages transactionnels et une utilisée pour les messages non transactionnels. Lorsqu'un client Message Queuing envoie un message vers un ordinateur étranger, le message est d'abord routé vers une file d'attente de connecteurs. L'application de connexion récupère, convertit et transfère ensuite le message à l'ordinateur étranger.</p>
+
+<p>Les files d'attente de connecteurs sont créées de manière implicite. Elles ne sont pas publiées dans Active Directory et sont transparentes aux applications Message Queuing qui envoient des messages vers les files d'attentes étrangères. Du point de vue des applications, l'envoi d'un message vers une file d'attente étrangère est identique à l'envoi d'un message vers une file d'attente Message Queuing. Une <i>file d'attente étrangère</i> fait partie du système de messagerie étranger mais est exposée à l'environnement Message Queuing.</p>
+
+<p>Pour plus d'informations sur la communication avec des ordinateurs étrangers, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_foreignsites">Support inter-plates-formes et connectivité avec les ordinateurs étrangers</a>.</p>
+
+
+</body>
+</html>
+
+
+

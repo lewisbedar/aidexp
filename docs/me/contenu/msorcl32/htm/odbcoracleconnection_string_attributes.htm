@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="ltr">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p>
+<h1><a name="odbcoracleconnection_string_attributes"></a>Attributs de chaîne de connexion</h1>
+<p>
+Au lieu de passer par une boîte de dialogue, certaines applications nécessitent une chaîne de connexion qui spécifie, à l'aide d'attributs particuliers, comment un pilote se connecte à une source de données. Chaque attribut identifie des informations spécifiques dont le pilote a besoin pour établir une connexion. Le format de la chaîne de connexion est toujours le suivant&nbsp;:</p>
+<p>
+<code>"DSN=&lt;nom_source_de_données&gt; ;[SERVER=&lt;valeur&gt;] [;PWD=&lt;valeur&gt;] [;UID=&lt;valeur&gt;] [;&lt;Attribut&gt;=&lt;valeur&gt;]"</code></p>
+<p class="indent">
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Le pilote Microsoft ODBC Driver pour Oracle prend également en charge l'argument CONNECTSTRING de la première version (1.x) du pilote.</p>
+<p>
+Vous devez spécifier le nom de la source de données si vous ne spécifiez pas les attributs UID, PWD, SERVER (ou CONNECTSTRING) et DRIVER. Cependant, tous les autres attributs sont facultatifs. Lorsqu'un attribut n'est pas spécifié, l'attribut spécifié sous l'onglet <b>Source de données</b> de la boîte de dialogue <b>Administrateur de source de données ODBC</b> est la valeur par défaut. </p>
+<p class="indent">
+Les attributs de chaîne de connexion sont décrits dans le tableau suivant.</p>
+<table border="1" cellpadding="5" frame="below" rules="rows">
+<tr valign="top">
+<td width="30%"><b>Attribut</b></td>
+<td width="48%"><b>Description</b></td>
+<td width="22%"><b>Valeur par défaut</b></td>
+</tr>
+<tr valign="top">
+<td width="30%">DSN</td>
+<td width="48%">Le nom de la source de données, affiché sous l'onglet <b>Source de données utilisateur </b>ou<b> Source de données système</b> de la boîte de dialogue <b>Administrateur de source de données ODBC</b>.</td>
+<td width="22%">""</td>
+</tr>
+<tr valign="top">
+<td width="30%">PWD</td>
+<td width="48%">Le mot de passe du serveur Oracle auquel vous souhaitez accéder. Ce pilote prend en charge la limite Oracle de 30&nbsp;caractères et présente les mêmes limitations que celles imposées par Oracle en termes de mots de passe.</td>
+<td width="22%">""</td>
+</tr>
+<tr valign="top">
+<td width="30%">SERVER</td>
+<td width="48%">La chaîne du serveur Oracle auquel vous souhaitez accéder. <p>
+Cette chaîne peut être un alias de base de données Oracle, une entrée du fichier Tnsnames.ora ou un alias qui sera mappé sur le serveur approprié à l'aide de Oracle Names Server. </p>
+<p>
+Un alias de base de données peut être défini à l'aide de l'outil Oracle SQL*Net Fast Configuration (ou Net8 Easy Configuration pour les bases de données Oracle8). Pour plus d'informations sur la connexion à une base de données Oracle, consultez votre documentation Oracle.</p>
+</td>
+<td width="22%">""</td>
+</tr>
+<tr valign="top">
+<td width="30%">UID</td>
+<td width="48%">Le nom d'utilisateur du serveur Oracle. Cet attribut peut ne pas être facultatif, il se peut que certaines bases de données et tables requièrent cet attribut pour les besoins de la sécurité.<p>
+Pour indiquer l'authentification du système d'exploitation d'Oracle, utilisez «&nbsp;<code>UID=/;&nbsp;»</code>. </p>
+</td>
+<td width="22%">""</td>
+</tr>
+<tr valign="top">
+<td width="30%">BUFFERSIZE</td>
+<td width="48%">La taille optimale de la mémoire tampon pour l'extraction des colonnes.<p>
+Le pilote optimise l'extraction, de sorte qu'une opération d'extraction du serveur Oracle renvoie suffisamment de lignes pour remplir une mémoire tampon de cette taille. Les valeurs plus importantes tendent à augmenter les performances lors de l'extraction d'un volume important de données.</p>
+</td>
+<td width="22%">65535</td>
+</tr>
+<tr valign="top">
+<td width="30%">SYNONYMCOLUMNS</td>
+<td width="48%">Lorsque cette valeur est True (1), l'appel de l'API <b>SQLColumns </b>renvoie des informations de colonnes pour Tables, Vues et Synonymes. Dans le cas contraire, <b>SQLColumns</b> ne renvoie que les colonnes de Tables et Vues. Pour obtenir les meilleures performances, ne définissez pas cette valeur.</td>
+<td width="22%">1</td>
+</tr>
+<tr valign="top">
+<td width="30%">REMARKS</td>
+<td width="48%">Lorsque cette valeur est définie sur True (1), le pilote renvoie des colonnes Remarks pour le jeu de résultats <a href="odbcoraclesqlcolumns.htm">SQLColumns</a>. Pour obtenir les meilleures performances, ne définissez pas cette valeur.</td>
+<td width="22%">0</td>
+</tr>
+<tr valign="top">
+<td width="30%">StdDayOfWeek</td>
+<td width="48%">Impose la norme ODBC pour la valeur scalaire DAYOFWEEK. Il s'agit de la valeur par défaut&nbsp;; les utilisateurs qui utilisent la version localisée peuvent modifier le comportement lorsque Oracle renvoie des données.</td>
+<td width="22%">1</td>
+</tr>
+</table><br>
+<p class="indent">
+<b>Remarque&nbsp;&nbsp;&nbsp;</b>Il se peut que les valeurs des attributs distinguent les majuscules des minuscules.</p>
+<p>
+<b>Exemples </b></p>
+<p>
+La chaîne de connexion suivante établit la connexion avec la source de données Employees à l'aide du serveur Oracle <i>mickey.world</i> et de l'utilisateur Oracle <i>cindy&nbsp;</i>:</p>
+<p>
+<code>"DSN=Employees;UID=cindy;PWD=secret;SERVER=mickey.world"</code></p>
+<p>
+La chaîne de connexion suivante établit la connexion avec la source de données Paie à l'aide de l'authentification par le système d'exploitation d'Oracle et du serveur Oracle <i>moola&nbsp;</i>:</p>
+<p>
+<code>"DSN=Payroll;UID=/;PWD=;SERVER=moola"</code></p>
+</body>
+</html>

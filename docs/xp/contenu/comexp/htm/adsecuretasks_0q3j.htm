@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Setting an Impersonation Level in COM+</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_setting_an_impersonation_level_in_com_"></a>Paramétrage d'un niveau d'emprunt d'identité dans COM+</h2>
+
+<p>Lorsque vous définissez un niveau d'emprunt d'identité pour une application, vous déterminez le degré d'autorité que l'application accorde à d'autres applications pour utiliser son identité lorsqu'elle les appelle. Vous pouvez définir ce paramètre pour les applications serveur COM+ uniquement&nbsp;; les applications bibliothèque sont exécutées sous l'identité du processus hôte et utilisent le niveau d'emprunt d'identité qu'il spécifie. Pour avoir une vue d'ensemble de l'emprunt d'identité dans COM+, consultez <a href="adsecureconcepts_1p27.htm">Emprunt d'identité et délégation dans COM+</a>.</p>
+
+<p><b>Pour sélectionner un niveau d'emprunt d'identité pour une application serveur</b>
+
+<ol>
+	<li>Cliquez avec le bouton droit sur l'application serveur COM+ pour laquelle vous définissez l'emprunt d'identité, puis cliquez sur <b>Propriétés</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'application, cliquez sur l'onglet <b>Sécurité</b>.<br><br></li>
+
+	<li>Dans la zone <b>Niveau d'emprunt d'identité</b>, sélectionnez le niveau approprié. Les niveaux, de l'octroi de l'autorité la moins élevée à la plus élevée, sont les suivants&nbsp;:
+<ul type="disc">
+	<li><b>Anonyme</b>&nbsp;&nbsp;&nbsp;Le client est anonyme pour le serveur. Le serveur peut emprunter l'identité du client, mais le jeton d'emprunt d'identité (informations d'identification locales) ne contient aucune information concernant le client.<br><br></li>
+
+	<li><b>Identifier</b>&nbsp;&nbsp;&nbsp;Le serveur peut obtenir l'identité du client et peut emprunter l'identité du client pour déterminer les niveaux de vérification d'accès.<br><br></li>
+
+	<li><b>Emprunter l'identité</b>&nbsp;&nbsp;&nbsp;Il s'agit du paramètre par défaut pour les applications serveur COM+. Le serveur peut emprunter l'identité du client lorsqu'il agit en son nom, mais certaines restrictions sont imposées. Le serveur peut accéder aux ressources sur le même ordinateur que le client. Si le serveur se trouve sur le même ordinateur que le client, il peut accéder aux ressources réseau, comme le client. Si le serveur se trouve sur un ordinateur distinct du client, il peut accéder uniquement aux ressources qui se trouvent sur le même ordinateur que le serveur. <br><br></li>
+
+	<li><b>Délégué</b>&nbsp;&nbsp;&nbsp;Le serveur peut emprunter l'identité du client lorsqu'il agit en son nom, qu'il se trouve ou non sur le même ordinateur que le client. Au cours de l'emprunt d'identité, les informations d'identification du client (celles à validité locale et à validité réseau) peuvent être transmises à un nombre quelconque d'ordinateurs.</li>
+</ul>
+</li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p>Le niveau d'emprunt d'identité sélectionné est pris en compte au prochain démarrage de l'application. </p>
+
+<p>Pour obtenir des instructions sur la configuration d'un compte afin d'utiliser l'emprunt d'identité de niveau Délégué, consultez <a href="adsecuretasks_7px5.htm">Configuration d'un compte pour la délégation avec Active Directory</a>.</p>
+<br>
+</body>
+</html>

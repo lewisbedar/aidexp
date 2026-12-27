@@ -1,0 +1,383 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Setver</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Setver</h1>
+
+
+
+<p>Définit le numéro de version de <nobr>MS-DOS</nobr> que le sous-système <nobr>MS-DOS</nobr> renvoie à un programme.  Utilisée sans paramètres, la commande <b>setver</b> affiche la table des versions en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>setver</b> [<i>Lecteur</i><b>:</b><i>Chemin</i>] <wbr>[<i>NomFichier</i> <i>n.nn</i>]</nobr></p>
+
+
+
+<p><nobr><b>setver</b> [<i>Lecteur</i><b>:</b><i>Chemin</i>] <wbr>[<i>NomFichier</i> <wbr>[<b>/delete</b> [<b>/quiet</b>]]</nobr></p>
+
+<p>
+
+Pour afficher la table des versions en cours, utilisez la syntaxe suivante&nbsp;: </p>
+
+
+
+<p><nobr><b>setver</b> [<i>Lecteur</i><b>:</b><i>Chemin</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>Lecteur</i><b>:</b><i>Chemin</i>]</dt>
+
+
+
+	<dd>Indique l'emplacement du fichier Setver.exe.</dd>
+
+
+
+	<dt><i>NomFichier</i></dt>
+
+
+
+	<dd>Indique le nom du fichier programme (.exe ou .com) à ajouter à la table des versions. Les caractères génériques (* ou ?) ne sont pas autorisés.</dd>
+
+	
+
+	<dt><i>n.nn</i></dt>
+
+
+
+	<dd>Spécifie la version <nobr>MS-DOS</nobr> (3.3 ou 4.01, par exemple) que le sous-système <nobr>MS-DOS</nobr> renvoie au fichier programme spécifié.</dd>
+
+	
+
+	<dt><b>/delete</b> </dt>
+
+
+
+	<dd>Supprime l'entrée correspondant au fichier programme spécifié dans la table des versions. Vous pouvez aussi utiliser <b>/d</b>.</dd>
+
+	
+
+	<dt><b>/quiet</b></dt>
+
+
+
+	<dd>Permet de masquer le message qui s'affiche habituellement lorsque vous supprimez une entrée de la table des versions.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	<noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+	</li>
+
+    <li>
+
+    Utilisation de la table des versions
+
+	<p>De nombreux programmes conçus pour être exécutés sous une version antérieure de <nobr>MS-DOS</nobr> fonctionnent correctement sous <noloc>Windows&nbsp;XP</noloc>. Dans certains cas cependant, il se peut qu'un programme ne fonctionne pas correctement à moins que son nom ne soit inclus dans la table des versions. Cette table indique en effet au programme qu'il s'exécute sous la version <nobr>MS-DOS</nobr> pour laquelle il a été conçu, bien qu'il s'exécute en fait sous le sous-système <nobr>MS-DOS</nobr>. En interprétant la version&nbsp;5.0 de <nobr>MS-DOS</nobr> comme la version antérieure voulue, il est probable que le programme s'exécute correctement. Cependant, si le programme n'est pas compatible avec <noloc>Windows&nbsp;XP</noloc>, l'utilisation de la commande <b>setver</b> ne résoudra pas le problème.</p>
+
+    </li>
+
+    <li>
+
+    Chargement en mémoire de la table des versions
+
+	<p>Pour que la commande <b>setver</b> puisse être utilisée, il faut que la table des versions soit chargée en mémoire en ajoutant une commande <b>device</b> dans le fichier Config.nt. </p>
+
+    </li>
+
+    <li>
+
+    Redémarrage après la mise à jour de la table des versions
+
+	<p>Lorsque vous mettez à jour la table des versions en lui ajoutant ou en supprimant des entrées, vous devez démarrer une nouvelle session d'invite de commandes pour relire la table des versions.</p> 
+
+    </li>
+
+	<li>
+
+	Mise à jour des entrées existantes
+
+	<p>
+
+Si vous spécifiez un nom de fichier qui se trouve déjà dans la table des versions, la nouvelle entrée se substitue à l'ancienne. </p>
+
+	</li>
+
+	<li>
+
+	Présentation des codes de sortie de la commande <b>setver</b>
+
+	<p>
+
+Vous pouvez utiliser le paramètre <i>errorlevel</i> sur la ligne de commandes <b>if</b> dans un programme de commandes pour traiter les codes de sortie renvoyés par la commande <b>setver</b>. Pour obtenir un exemple d'un programme de commandes qui traite les codes de sortie en utilisant la commande <b>if</b>, consultez Rubriques connexes. Le tableau suivant énumère chaque code de sortie accompagné d'une description.</p>
+
+<table>
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td><b>Setver</b> a accompli sa tâche avec succès. </td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>L'utilisateur a spécifié une option de ligne de commandes non valide. </td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>L'utilisateur a spécifié un nom de fichier non valide. </td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>La mémoire système est insuffisante pour exécuter la commande. </td>
+
+</tr>
+
+<tr>
+
+<td>4</td>
+
+<td>L'utilisateur a spécifié un numéro de version sous un format non valide. </td>
+
+</tr>
+
+<tr>
+
+<td>5</td>
+
+<td><b>Setver</b> ne trouve pas l'entrée spécifiée dans la table des versions. </td>
+
+</tr>
+
+<tr>
+
+<td>6</td>
+
+<td><b>Setver</b> ne trouve pas le fichier Setver.exe. </td>
+
+</tr>
+
+<tr>
+
+<td>7</td>
+
+<td>L'utilisateur a désigné un lecteur non valide. </td>
+
+</tr>
+
+<tr>
+
+<td>8</td>
+
+<td>L'utilisateur a utilisé trop de paramètres sur la ligne de commandes. </td>
+
+</tr>
+
+<tr>
+
+<td>9</td>
+
+<td><b>Setver</b> a détecté l'absence de certaines options de ligne de commandes. </td>
+
+</tr>
+
+<tr>
+
+<td>10</td>
+
+<td><b>Setver</b> a détecté une erreur lors de la lecture du fichier Setver.exe. </td>
+
+</tr>
+
+<tr>
+
+<td>11</td>
+
+<td>Le fichier Setver.exe est endommagé. </td>
+
+</tr>
+
+<tr>
+
+<td>12</td>
+
+<td>Le fichier Setver.exe spécifié ne prend en charge aucune table des versions. </td>
+
+</tr>
+
+<tr>
+
+<td>13</td>
+
+<td>Il n'y a pas assez de place pour une nouvelle entrée dans la table des versions. </td>
+
+</tr>
+
+<tr>
+
+<td>14</td>
+
+<td><b>Setver</b> a détecté une erreur lors de l'écriture dans le fichier Setver.exe. </td>
+
+</tr>
+
+</table>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour exécuter MonProg.exe, un fichier qui fonctionne sous la version&nbsp;3.30 de <nobr>MS-DOS</nobr>, créez une entrée dans la table des versions qui fait que MonProg.exe interprète le sous-système <nobr>MS-DOS</nobr> comme étant la version&nbsp;3.30 en tapant&nbsp;: </p>
+
+<p>
+
+<b>setver monprog.exe 3.30 </b></p>
+
+<p>
+
+Pour supprimer l'entrée MonProg.exe de la table des versions (sans toucher à MonProg.exe), tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<b>setver monprog.exe /delete </b></p>
+
+<p>
+
+Pour afficher le contenu de la table des versions sur le lecteur&nbsp;C, tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<b>setver c: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="if.htm">If</a></li><li><a href="device.htm">Device</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Carte à puce et autre authentification de certificats</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<a name="smartcard"></a><h1>Carte à puce et autre authentification de certificats</h1>
+
+<p>Si un certificat figure dans la banque de certificats de l'ordinateur ou sur une carte à puce alors que le <a id="specLoc" href="auth_eap.htm">protocole EAP (Extensible Authentication Protocol)</a> est activé, vous pouvez utiliser l'authentification avec certificat au cours d'un même processus d'ouverture de session sur le réseau, ce qui garantit l'inviolabilité du stockage des informations d'authentification.</p>
+
+<p>Un certificat est un jeu d'informations d'identification crypté. Un certificat contient la signature numérique de l'Autorité de certification qui l'a émis. Au cours du processus d'authentification par certificat, votre ordinateur présente son certificat au serveur et le serveur lui présente le sien, ce qui permet une authentification mutuelle. L'authentification des certificats s'opère à l'aide d'une clé publique qui vérifie cette signature numérique contenue dans le certificat racine de l'autorité approuvée stocké sur votre ordinateur. Ces certificats racines constituent la base de la vérification des certificats et ne doivent être fournis que par un administrateur système. Plusieurs certificats racines approuvés sont fournis. N'ajoutez ou ne supprimez des certificats racines approuvés qu'à la demande de l'administrateur système.</p>
+
+<p>Les certificats se situent soit dans la banque de certificats de votre ordinateur, soit sur une carte à puce, à savoir un périphérique de la taille d'une carte de crédit qui s'insère dans un lecteur de cartes à puce installé à l'intérieur de l'ordinateur ou connecté à l'extérieur de celui-ci.</p>
+
+<p>La spécification des options de sécurité d'une connexion permet soit d'utiliser une carte à puce ou un autre certificat, soit de spécifier des exigences déterminées de certificat. Par exemple, vous pouvez spécifier que le certificat du serveur doit être validé et définir l'autorité racine de certification du serveur hautement approuvée.</p>
+
+<p>Lorsque vous créez une connexion à l'aide de l'Assistant Nouvelle connexion alors qu'un lecteur de carte à puce est installé, le système d'exploitation le détecte et vous demande de l'utiliser en tant que méthode d'authentification pour la connexion. Si vous décidez de ne pas employer la carte à puce au moment de la création d'une connexion, vous pouvez modifier la connexion de manière à ce qu'elle utilise ultérieurement la carte à puce ou un autre certificat. Pour plus d'informations, consultez <a id="specLoc" href="howto_enable_smartcard.htm#HOWTO_ENABLE_SMARTCARD">Pour activer la carte à puce ou une autre authentification de certificat</a>. </p>
+
+<p>Pour demander un certificat en tant que membre d'un domaine Active Directory, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsreqcert.htm">Pour demander un certificat</a>. Pour demander un certificat par l'intermédiaire d'Internet alors que vous n'appartenez pas à un domaine Active Directory, consultez <a id="specLoc" href="../cmconcepts/sag_cswprocs_reqcert.htm">Pour soumettre une demande de certificat d'utilisateur par l'intermédiaire du Web</a>. Pour plus d'informations sur les utilisateurs itinérants et les certificats, consultez <a id="specLoc" href="using_certs_bootstrap.htm">Utilisateurs itinérants et certificats</a>.</p>
+
+</body>
+</html>

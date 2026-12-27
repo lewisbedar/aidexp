@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Administration des files d'attente pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_52613385"></a>Administration des files d'attente pour Message Queuing</h1>
+
+<p>Cette section montre comment gérer et configurer les files d'attente pour Message Queuing. Vous pouvez utiliser le <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composant logiciel enfichable</a> Gestion de l'ordinateur ou le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory pour administrer les files d'attente. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_1.htm">Vue d'ensemble de l'administration pour Message Queuing</a>.</p>
+
+<h2><a name="wr_creatingqueues">Création, recherche et suppression de files d'attente</a></h2>
+
+<p>Certaines restrictions existent sur la création de files d'attente sur des ordinateurs qui sont déterminées pendant l'exécution du programme d'installation de Message Queuing. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_Securitydescriptorsformsmqobjects">Descripteurs de sécurité pour les objets msmq</a>.</p>
+
+<p>Pour plus d'informations sur la création, la suppression ou la recherche d'une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_add_queue.htm">Créer des files d'attente</a>, <a id="specLoc" href="msmq_que_remove_queue.htm">Supprimer des files d'attente</a> et <a id="specLoc" href="msmq_que_find_queue.htm">Rechercher des files d'attente</a>.</p>
+
+<h2><a name="wr_queueproperties">Affichage des files d'attente</a></h2>
+
+<p>L'affichage du contenu d'une file d'attente à partir de l'ordinateur sur lequel est située la file d'attente est appelé lecture <i>locale</i>. L'accès au contenu d'une file d'attente à partir d'un ordinateur différent de celui sur lequel est située la file d'attente est appelé lecture <i>à distance</i>.</p>
+
+<p>Vous pouvez afficher le contenu des files d'attente pour lesquelles vous disposez des <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> suffisantes pour ouvrir. C'est pourquoi, le contenu de certaines <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui est publiée dans Active Directory et répliquée à travers une entreprise Windows. Les files d&#x27;attente publiques peuvent ainsi se trouver sur n&#x27;importe quel ordinateur exécutant Message Queuing au sein de l&#x27;entreprise.">files d'attente publiques</a> n'est pas visible dans les composants logiciels enfichables. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_settingpermissionsforaqueue">Définition d'autorisations pour les objets File d'attente</a>.</p>
+
+<p>Certaines <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke divers types de messages d&#x27;administration. Message Queuing utilise jusqu&#x27;à cinq files d&#x27;attente système, toutes privées. Les files d&#x27;attente système ne peuvent pas être supprimées.">files d'attente privées internes</a> sont utilisées exclusivement pour des opérations internes. Il existe des files d'attente interim qui stockent et transfèrent les messages en transit vers une file de destination. Les composants logiciels enfichables Utilisateurs et ordinateurs Active Directory et Gestion de l'ordinateur n'affichent pas le contenu des files d'attente privées internes. Par conséquent, si un message se trouve actuellement dans une file d'attente interim, il ne s'affiche dans aucune des files d'attente de ces composants logiciels enfichables.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Vous pouvez recevoir une erreur indiquant un manque de ressources lorsque vous exécutez plusieurs applications Message Queuing (ou plusieurs instances d'une application) qui récupèrent les messages à partir d'une file d'attente distante. Pour plus d'informations sur la résolution de ce problème, consultez&nbsp;<a id="specLoc" href="sag_msmqtshoot_2.htm">Résolution des problèmes d'administration pour Message Queuing</a>.</li>
+<li>Lorsque vous utilisez le composant logiciel enfichable Gestion de l'ordinateur, les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, message qui ne peut être envoyé et reçu qu&#x27;au sein d&#x27;une transaction. Ce type de message retrouve son état antérieur si une transaction se termine de manière impromptue. Un message transactionnel n&#x27;est supprimé de la file d&#x27;attente que si la transaction est validée ; sinon, il reste dans la file et peut être lu ultérieurement au cours d&#x27;une autre transaction.">messages transactionnels</a> situés dans les files d'attente sortantes ne peuvent pas être affichés.</li>
+</ul>
+
+<h2><a name="H2_52616860"></a>Modification des propriétés d'une file d'attente</h2>
+
+<p>Les messages sont envoyés sur des files d'attente publiques en fonction de la somme de la valeur de la priorité de chaque message et de la priorité de la file d'attente de destination ou valeur de la <a class="glossaire" role="button" tabindex="0" title="Priorité qui détermine l&#x27;ordre de planification des threads d&#x27;un processus pour le processeur. Utilisez le Gestionnaire des tâches pour afficher et modifier les priorités de base. &lt;p&gt;Pour Message Queuing, une propriété qui spécifie la priorité de la file d&#x27;attente dans une file d&#x27;attente publique. Vous pouvez définir la priorité de base entre -32 768 et 32 767 ; la priorité par défaut étant 0. Les files d&#x27;attente privées ne prennent pas en charge la priorité de base. Message Queuing achemine et remet d&#x27;abord les messages par rapport à la priorité de base, puis ensuite par rapport à la priorité des messages.&lt;/p&gt;">priorité de base</a>. Les messages dont la valeur numérique est la plus élevée sont envoyés en premier. Les messages sont envoyés tout d'abord en fonction de la priorité de base, puis en fonction de la priorité du message. Les files d'attente privées ne prennent pas en charge la priorité de base, ils sont donc envoyés en fonction uniquement de la priorité du message.</p> 
+
+<p>Pour plus d'informations sur la modification de la priorité de base pour une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_change_queue_priority.htm">Modifier la priorité de base des files d'attente</a>.</p>
+
+<p>L'<a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, identificateur global unique (GUID, Globally Unique Identifier) spécifié par l&#x27;application qui a créé la file d&#x27;attente.">ID de type de file d'attente</a> spécifie le type de service fourni par la file d'attente. L'ID de type de file d'attente doit être un GUID valide au format {<i>dddddddd-dddd-dddd-dddd-dddddddddddd</i>}, où <i>d</i> est une valeur de texte hexadécimale. Il peut servir à rechercher, ouvrir ou supprimer des files d'attente de types spécifiques. L'utilisation de l'ID de type de file d'attente est facultative.</p>
+
+<p>Pour plus d'informations sur la modification de l'ID de type d'une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_change_queue_id.htm">Modifier les ID de type de file d'attente</a>.</p>
+
+<p>Chaque file d'attente peut avoir un libellé, qui est une chaîne d'une longueur maximale de 124 caractères Unicode pouvant être utilisée pour identifier la file d'attente. Par exemple, les files d'attente qui acceptent les messages envoyés par une application particulière peuvent toutes avoir le libellé «&nbsp;Messages provenant de mon application&nbsp;». Pour plus d'informations sur la modification d'un libellé de file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_change_queue_label.htm">Modifier les libellés de file d'attente</a>.</p>
+
+<p>Vous pouvez indiquer si une file d'attente accepte les messages cryptés, les messages non cryptés ou les deux en sélectionnant le niveau de confidentialité de la file d'attente. Si le niveau de confidentialité a la valeur <b>Aucun</b>, la file d'attente accepte uniquement les messages non cryptés. Si le niveau de confidentialité a la valeur <b>Corps</b>, la file d'attente accepte uniquement les messages cryptés. Si le niveau de confidentialité a la valeur <b>Facultatif</b>, la file d'attente accepte les messages non cryptés et les messages cryptés. Vous pouvez contrôler si un message envoyé à la file d'attente est crypté ou non crypté à l'aide du composant logiciel enfichable Utilisateurs et ordinateurs Active Directory (ou avec un programme en contrôlant la propriété du message PROPID_M_PRIV_LEVEL).</p>
+
+<p>Pour plus d'informations sur la définition de la confidentialité d'une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_set_queue_encrypt_message.htm">Modifier le niveau de confidentialité des files d'attente</a>. Pour des informations générales sur le cryptage des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_5.htm">Cryptage pour Message Queuing</a>.</p>
+
+<p>Vous pouvez également indiquer si la file d'attente accepte uniquement les messages authentifiés. Pour plus d'informations sur la définition de cette option, consultez <a id="specLoc" href="msmq_que_set_queue_authen_message.htm">Autoriser uniquement les messages authentifiés dans les files d'attente</a>. Pour plus d'informations sur le cryptage des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_4.htm#wr_messageauthentication">Authentification du message</a>.</p>
+
+
+<h2><a name="wr_Settingqueuequotasformessages">Définition des quotas de file d'attente pour les messages</a></h2>
+
+<p>Les quotas de file d'attente indiquent la limite cumulée des messages stockés dans une file d'attente donnée. Lorsque le quota d'une file d'attente est atteint, les messages ne peuvent plus être envoyés à la file d'attente tant qu'un ou plusieurs messages n'ont pas été supprimés (lus) de la file d'attente.</p>
+
+<p>Les quotas de la file d'attente peuvent être définis uniquement pour les serveurs Message Queuing et les clients indépendants. Les quotas de la file d'attente définis sur les serveurs Message Queuing qui prennent en charge des clients dépendants, s'appliquent à ce serveur et à tous ses clients dépendants.</p>
+
+<p>Pour des informations générales sur les quotas, consultez <a id="specLoc" href="sag_msmqconcepts1_8.htm#wr_queueandcomputerquotas">Quotas pour les messages</a>.</p>
+
+<p>Pour plus d'informations sur la définition du quota d'une file d'attente pour les messages normaux, consultez&nbsp;<a id="specLoc" href="msmq_que_set_message_queue_size.htm">Définition de la taille limite du stockage des messages pour les files d'attente</a>.</p>
+
+<p>Pour plus d'informations sur la définition du quota d'une file d'attente pour les messages normaux, consultez&nbsp;<a id="specLoc" href="msmq_que_source_journal_size.htm">Définition de la taille limite du stockage du journal pour les files d'attente</a>.</p>
+
+<h2><a name="H2_52620776"></a>Activation de la journalisation cible</h2>
+
+<p>La <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, processus de stockage d&#x27;une copie des messages entrants. La journalisation cible est configurée pour chaque file d&#x27;attente. Lorsque la journalisation cible est activée, une copie de chaque message entrant est placée dans la file d&#x27;attente du journal cible au moment où le message est récupéré (lu) dans la file d&#x27;attente de destination.">journalisation cible</a> est configurée pour chaque file d'attente. Lorsque la journalisation cible est activée, une copie de chaque message entrant est placée dans le journal de file d'attente applicable au moment où le message est supprimé (lu) de la file d'attente de destination.</p>
+
+<p>Pour plus d'informations sur l'activation de la journalisation cible pour une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_enable_target_journaling.htm">Activer ou désactiver la journalisation cible</a>.</p>
+
+<h2><a name="wr_pausingqueues">Suspension et reprise du fonctionnement d'une file d'attente sortante</a></h2>
+
+<p>Les files d'attente sortantes sur un ordinateur sont utilisées pour stocker temporairement les messages avant qu'ils ne soient envoyés vers leur destination. Les files d'attente sortantes sont visibles uniquement lorsque le composant logiciel enfichable Gestion de l'ordinateur est utilisé.</p> 
+
+<p>Vous pouvez interrompre et reprendre le traitement d'une file d'attente sortante locale, ce qui revient à différer l'envoi des messages de cette file vers la file d'attente de destination correspondante. De cette façon, vous pouvez envoyer ultérieurement tous les messages en attente vers une file d'attente de destination. Pour plus d'informations sur la suspension ou la reprise d'une file d'attente sortante, consultez&nbsp;<a id="specLoc" href="msmq_local_suspend_que.htm">Interrompre ou reprendre une file d'attente sortante</a>.</p>
+
+<p>Vous pouvez également déconnecter Message Queuing du réseau. Lorsque vous déconnectez Message Queuing du réseau, vous interrompez le traitement de toutes les files d'attente sortantes sur l'ordinateur local. Cela s'avère utile lorsque vous communiquez sur une connexion lente et onéreuse et souhaitez remettre à une date ultérieure l'envoi de messages de toutes les files d'attente sortantes sur l'ordinateur. Pour plus d'informations sur la déconnexion de Message Queuing du réseau pour un ordinateur, consultez&nbsp;<a id="specLoc" href="msmq_local_take_offline.htm">Déconnecter les files d'attente sortantes</a>.</p>
+
+<h2><a name="wr_sendingatestmessageq">Envoi d'un message de test à une file d'attente</a></h2>
+
+<p>Un message de test est un message qui est généré par le service Message Queuing sur un ordinateur source spécifié et qui est envoyé à une file d'attente cible sur un ordinateur de destination spécifié. L'ordinateur source peut être n'importe quel client indépendant ou serveur Message Queuing, et l'ordinateur de destination spécifié hébergeant la file d'attente cible peut être n'importe quel autre client indépendant ou serveur Message Queuing au sein de la même forêt. La file d'attente cible doit être une file d'attente de test, c'est-à-dire, une file d'attente publique non transactionnelle avec un ID de type de file d'attente égal à {55EE8F33-CCE9-11CF-B108-0020AFD61CE9}.<p>
+
+<p>Les messages de test sont envoyés pour vérifier que les messages peuvent être envoyés depuis un ordinateur source donné et remis à des files d'attente publiques sur un ordinateur de destination donné et, si le suivi de routage des messages est activé, pour suivre la route prise par les messages envoyés par l'ordinateur source vers des files d'attente publiques sur l'ordinateur de destination. Pour plus d'informations sur le suivi des routes prises par les messages, consultez <a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_Trackingmessages">Suivi des messages</a>.</p> 
+
+<p>Vous pouvez soit créer une nouvelle file d'attente de test, soit transformer une file d'attente publique existante en une file d'attente de test. Vous pouvez transformer la plupart des files d'attente publiques existantes en files d'attente de test en modifiant l'ID de type de la file d'attente en ID de type de file d'attente de test. Toutefois, il est inutile de changer l'ID de type d'une file d'attente transactionnelle ou d'une file d'attente nécessitant l'authentification des messages pour la convertir en file d'attente de test car les messages de test, qui sont non transactionnels et non authentifiés, ne seront pas remis à une file d'attente transactionnelle ou à une file d'attente nécessitant l'authentification des messages (à moins que la file d'attente soit située sur l'ordinateur source).</p>
+
+<p>Pour plus d'informations sur l'envoi d'un message de test, consultez <a id="specLoc" href="msmq_mes_send_test_message.htm">Envoyer des messages de test</a>.</p>
+
+</body>
+</html>
+
+
+

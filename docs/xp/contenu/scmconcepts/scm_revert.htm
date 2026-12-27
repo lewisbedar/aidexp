@@ -1,0 +1,348 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Réappliquer les paramètres de sécurité par défaut</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="ProcLabel">Pour réappliquer les paramètres de sécurité par défaut</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez Configuration et analyse de la sécurité.</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Configuration et analyse de la sécurité</b>, puis cliquez sur <b>Ouvrir une base de données</b>.
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch"><i>RacineConsole</i></li>
+
+
+
+			<li class="branch"><b>Configuration et analyse de la sécurité</b></li> 
+
+
+
+		</ul>
+
+	</div>
+
+	</li>
+
+
+
+<li>Dans la zone <b>Nom de fichier</b>, tapez le nom du fichier, puis cliquez sur <b>Ouvrir</b>.</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Configuration et analyse de la sécurité</b> et dans  <b>Importer le modèle</b> cliquez sur <b>Setup security</b> et cliquez sur <b>Ouvrir</b></li>
+
+
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Configuration et analyse de la sécurité</b>, puis cliquez sur <b>Configurer l'ordinateur maintenant</b>.</li>
+
+
+
+<li>Effectuez l'une des actions suivantes&nbsp;:
+
+
+
+<ul>
+
+<li>Pour utiliser le journal par défaut, dans la zone <b>Erreur du chemin d'accès du fichier journal</b>, cliquez sur <b>OK</b>.</li>
+
+<li>Pour spécifier un autre journal, dans la zone <b>Erreur du chemin d'accès du fichier journal</b>, tapez un chemin d'accès et un nom de fichier valides.</li>
+
+</ul>
+
+
+
+</li>
+
+
+
+<li>Pour afficher le fichier journal, cliquez avec le bouton droit sur <b>Configuration et analyse de la sécurité</b>, puis cliquez sur <b>Visualiser le fichier journal</b>.</li>
+
+
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Pour ouvrir Configuration et analyse de la sécurité, cliquez sur le menu <b>Démarrer</b>, sur <b>Exécuter</b>, puis tapez <b>mmc</b> et cliquez sur <b>OK</b>. Dans le menu <b>Fichier</b>, cliquez sur <b>Ouvrir</b>, cliquez sur la console à ouvrir, puis sur <b>Ouvrir</b>. Dans l'arborescence de la console, cliquez sur <b>Configuration et analyse de la sécurité</b>.</li>
+
+<li>Le chemin d'accès par défaut au fichier journal est :
+
+<p><nobr><i>RacineSystème</i><wbr>\Documents and Settings<wbr>\<i>CompteUtilisateur</i><wbr>\Mes Documents<wbr>\Security<wbr>\Logs\</nobr></p></li>
+
+    <li>
+
+Lorsque vous réappliquez les paramètres de sécurité par défaut, tous ceux qui sont définis dans le fichier Setup security.inf sont définis tels que le modèle le spécifie, mais les autres paramètres qui ne sont pas définis dans le modèle peuvent persister. Pour plus d'informations, consultez <a id="specLoc" href="../secsetconcepts/ss_apply.htm#tattoo">Persistance des paramètres de sécurité</a>.  
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ul>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+	<li>Tapez&nbsp;:
+
+	<p><b>secedit</b> <b>/configure</b> <b>/DB</b> <i>NomFichier</i> <b>/CFG</b> <b> &quot;<nobr>%windir%</nobr>\Security\Templates\Setup security.inf&quot;</b> [<b>/overwrite</b>][<b>/areas</b> <i>Zone1 Zone2...</i>] [<b>/log</b> <i>CheminJournal</i>] [<b>/quiet</b>]</p>
+
+	 </li>
+
+</ul>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Argument</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>/DB</b> <i> NomFichier</i> </td>
+
+<td>Obligatoire. Indique le chemin d'accès à la base de données qui contient le modèle de sécurité devant être appliqué. Pour créer une nouvelle base de données, tapez le nom de fichier et le chemin de la base de données. </td>
+
+</tr>
+
+<tr>
+
+<td><b>/CFG</b> <b> &quot;<nobr>%windir%</nobr>\Security\Templates\Setup security.inf&quot;</b></td>
+
+<td>Spécifie le modèle Setup Security.inf contenant les paramètres de sécurité par défaut.</td>
+
+</tr><tr>
+
+<td><b>/overwrite</b> </td>
+
+<td>Indique que le modèle Setup security écrase tous les modèles enregistrés dans la base de données.</td>
+
+</tr>
+
+<tr>
+
+<td><b>/areas</b> <i>Zone1 Zone2</i>...</td>
+
+<td>Spécifie les zones de sécurité à appliquer au système. Toutes les zones est la valeur par défaut. Chaque zone doit être délimitée par un espace.
+
+
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Nom des zones</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>SECURITYPOLICY</td>
+
+<td>Stratégie locale et stratégie de domaine du système, comprenant les stratégies de compte, les stratégies d'audit, etc. </td>
+
+</tr>
+
+<tr>
+
+<td>GROUP_MGMT</td>
+
+<td> Paramètres de groupes restreints pour n'importe quels groupes spécifiés dans le modèle de sécurité </td>
+
+</tr>
+
+<tr>
+
+<td>USER_RIGHTS</td>
+
+<td>Droits d'ouverture de session et octroi de privilèges.</td>
+
+</tr>
+
+<tr>
+
+<td>REGKEYS</td>
+
+<td>Sécurité sur les clés de registre locales</td>
+
+</tr>
+
+<tr>
+
+<td>FILESTORE</td>
+
+<td>Sécurité sur les emplacements de fichiers locaux</td>
+
+</tr>
+
+<tr>
+
+<td>SERVICES</td>
+
+<td> Sécurité pour tous les services définis</td>
+
+</tr>
+
+</table>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>/log</b> <i>CheminJournal </i>
+
+</td>
+
+<td>Chemin d'accès au fichier journal. S'il n'est pas spécifié, c'est le chemin par défaut qui est utilisé.</td>
+
+</tr>
+
+<tr>
+
+<td><b>/quiet </b>
+
+</td>
+
+<td>Supprime les sorties écran et journal. </td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>secedit /?</b></p>
+
+</li>
+
+</ul>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../secedit/sag_secedittopnode.htm">Automatiser les tâches de configuration de la sécurité</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</div>
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 
+

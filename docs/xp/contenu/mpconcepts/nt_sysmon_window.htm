@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+<title>Interface du Moniteur système</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Interface du Moniteur système
+
+</h1>
+
+<p>Lorsque vous ouvrez la console Performance, une barre d'outils apparaît par défaut et la zone d'affichage de courbe affiche le même jeu de compteurs que celui qui apparaît avec la requête de vue d'ensemble du système des Journaux et alertes de l'Analyseur de performances. Une fois que vous avez ajouté des compteurs à la courbe, après un bref délai (qui dépend du temps que vous sélectionnez pour l'intervalle de mise à jour), le Moniteur système commence à tracer les valeurs du compteur dans la zone de courbe. Vous pouvez choisir de mettre les données à jour de manière automatique ou à la demande&nbsp;;&nbsp;pour une mise à jour à la demande, utilisez le bouton <img src="../ntart/s17ag_mpconcepts.gif" alt="Modifier les données"> pour démarrer et arrêter les intervalles de collecte. Cliquez sur le bouton <img src="../ntart/s04ag_mpconcepts.gif" alt="Effacer l&#x27;écran"> pour supprimer toutes les données de l'écran.</p>
+
+
+
+<p>Les noms et informations associées des compteurs que vous sélectionnez s'affichent dans les colonnes situées sous la courbe. On appelle cela une <i>légende</i>. La légende affiche les informations suivantes :</p>
+
+<ul>
+
+<li>Ordinateur sur lequel est exécuté le Moniteur système.
+
+</li>
+
+
+
+<li>
+
+
+
+<a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, ensemble logique de compteurs associé à une ressource ou un service qui peut être analysé.">Objet de performance</a>.
+
+
+
+</li>
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, élément de données associé à un objet de performance. Pour chaque compteur sélectionné, le Moniteur système présente une valeur correspondant à un aspect particulier des performances définies pour l&#x27;objet de performance.">Compteur de performance</a>.</li>
+
+
+
+<li>Propriétés graphiques de chaque compteur.</li>
+
+
+
+
+
+<li>
+
+<a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, terme utilisé pour différencier plusieurs objets de performance de même type sur un ordinateur.">instance de l'objet de performance</a>. Notez que, par défaut, les instances de compteur sont affichées par nom et index numérique. Cet index s'affiche après le nom de l'instance, représenté par un signe dièse (#) et par un numéro. Cet index permet d'analyser plus facilement plusieurs instances, par exemple, lorsque vous analysez les threads d'un processus. 
+
+
+
+<p>Pour désactiver l'affichage de l'index, cliquez avec le bouton droit sur la courbe, cliquez sur <b>Propriétés</b> et désactivez la case à cocher <b>Autoriser les instances de compteurs dupliquées</b>. Par défaut, #<i>n</i> (où <i>n</i> est un nombre entier) est ajouté aux instances de processus et de thread. Pour ajouter de préférence l'identification (ID) du processus, créez une valeur DWORD appelée ProcessNameFormat sous la sous-clé suivante :  </p> <p><b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance</b> </p>
+
+
+
+<p>et définissez sa valeur sur 2. De même, pour ajouter de préférence l'ID de la thread, créez une valeur DWORD appelée ThreadNameFormat sous la sous-clé :</p>
+
+
+
+ <p><b>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfProc\Performance</b></p>  
+
+
+
+<p>et définissez sa valeur sur 2.</p>
+
+
+
+<p>Pour désactiver l'une ou l'autre de ces options et retourner à la configuration par défaut, définissez la valeur DWORD appropriée sur 1.</p></li>
+
+
+
+
+
+</ul>
+
+
+
+
+
+<p>Pour faire correspondre une ligne d'une courbe avec le compteur pour lequel elle trace les valeurs, sélectionnez un compteur dans la légende, puis appuyez sur les touches CTRL+H ou cliquez sur le bouton <img src="../ntart/s12ag_mpconcepts.gif" alt="Surbrillance"> dans la barre d'outils, ou double-cliquez sur une position sur la ligne. Lorsque la surbrillance est activée, la barre ou la ligne représentant les données pour le compteur sélectionné se colorie en blanc pour la plupart des couleurs d'arrière-plan (y compris la couleur par défaut) ou passe du blanc au noir pour les arrière-plans de couleur claire. Si les courbes sont proches les unes des autres, essayez de trouver un point du graphique où elles divergent. Sinon, le Moniteur système risque d'avoir des difficultés à localiser la valeur qui vous intéresse.</p>
+
+
+
+
+
+<p>Au-dessus des colonnes se trouve la <i>barre des valeurs</i>, dans laquelle vous pouvez voir les valeurs récentes, minimales, maximales et moyennes du compteur actuellement sélectionné. Ces valeurs sont calculées en fonction de la période et du nombre d'échantillons affichés dans la courbe (représentée par la valeur <b>Durée</b>) et non pas en fonction du temps qui s'est écoulé depuis le début de l'analyse. La valeur <b>Durée</b> de la barre des valeurs indique le temps total écoulé affiché dans la courbe (sur la base de l'intervalle de mise à jour). Le déplacement de la <i>barre du compteur</i> à travers la courbe indique le passage de chaque intervalle de mise à jour. Quel que soit l'intervalle de mise à jour, l'affichage représentera jusqu'à&nbsp;100 échantillons. Le Moniteur système compresse les données journal de telle sorte qu'elles tiennent dans l'écran. Pour voir les données compressées dans un journal, cliquez avec le bouton droit sur la courbe, cliquez sur <b>Propriétés</b> et sélectionnez une période plus courte sous l'onglet <b>Source</b> Les périodes plus courtes contiennent moins de données, il est donc moins probable que des points de données soient éliminés.
+
+</p>
+
+<p>Vous pouvez définir les attributs de la courbe&nbsp;:</p>
+
+<ul>
+
+<li>Type d'affichage, avec des options de courbe, d'histogramme ou de rapport</li>
+
+<li>Couleur d'arrière-plan du volet d'informations et de la zone d'affichage des données</li>
+
+<li>Taille, type et style de police utilisés pour afficher le texte à l'écran</li>
+
+<li>Couleur, largeur et style de ligne utilisés pour tracer les données</li>
+
+</ul>
+
+
+
+
+
+<p>N'oubliez pas que les paramètres des touches par défaut dans Microsoft Word risquent d'entrer en conflit avec la combinaison de touches CTRL+H utilisée pour la surbrillance du Moniteur système.  Il peut être nécessaire de les modifier afin de prendre en charge l'affichage en surbrillance lorsque vous utilisez le contrôle du Moniteur système (Sysmon.ocx situé dans le dossier <i>RacineSystème</i>\System32 ) dans Microsoft Word.
+
+</p>
+
+<p>Le fait de cliquer sur <b>Objet</b>, <b>Compteur</b>, <b>Instance</b> ou <b>Ordinateur</b> dans la légende du compteur trie les entrées de cette catégorie par ordre croissant ou décroissant. Par exemple, pour trier tous les compteurs par nom, cliquez sur <b>Compteur</b>.</p>
+
+
+
+<p>Pour plus d'informations, consultez l'<a id="specLoc" href="nt_sysmon_change_props.htm">Aide-mémoire sur les paramètres du Moniteur système</a>.</p>
+
+
+
+</body>
+
+</html>
+
+
+

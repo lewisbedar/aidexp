@@ -1,0 +1,151 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Popd</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Popd</h1>
+
+
+
+<p>Remplace le répertoire en cours par le répertoire stocké par la commande <b>pushd</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>popd</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Chaque fois que vous utilisez la commande <b>pushd</b>, un seul répertoire est stocké en vue de son utilisation. Vous pouvez toutefois utiliser la commande <b>pushd</b> à plusieurs reprises pour stocker plusieurs répertoires.<br> <br>Les répertoires sont stockés de manière séquentielle dans une pile virtuelle. Si vous utilisez une seule fois la commande <b>pushd</b>, le répertoire dans lequel vous utilisez la commande est placé au bas de la pile. Si vous utilisez à nouveau la commande, le deuxième répertoire est placé avant le premier répertoire. Le processus se répète chaque fois que vous utilisez la commande <b>pushd</b>.<br> <br>Vous pouvez utiliser la commande <b>popd</b> pour remplacer le répertoire actuel par le répertoire le plus récent stocké à l'aide de la commande <b>pushd</b>. Si vous utilisez la commande <b>popd</b>, le répertoire situé au sommet de la pile est supprimé de la pile au moment où le répertoire actuel est remplacé par ce répertoire. Si vous utilisez à nouveau la commande <b>popd</b>, le répertoire suivant dans la pile est supprimé.</li>
+
+    <li>
+
+    Lorsque les extensions de commandes sont activées, la commande <b>popd</b> supprime toutes les affectations de lettres de lecteurs créées par la commande <b>pushd</b>.
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Vous pouvez utiliser les commandes <b>pushd</b> et <b>popd</b> dans un fichier de commandes pour utiliser un autre répertoire actuel que celui dans lequel le fichier de commandes était exécuté, et pour le remplacer de nouveau. Le fichier de commandes utilisé comme exemple ci-dessous vous indique comment procéder&nbsp;:</p>
+
+<pre><code>@echo off
+
+rem Ce fichier de commandes supprime tous les fichiers .txt du répertoire spécifié.
+
+pushd %1
+
+del *.txt
+
+popd
+
+cls
+
+echo Tous les fichiers texte sont supprimés du répertoire %1</code></pre>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="pushd.htm">Pushd</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

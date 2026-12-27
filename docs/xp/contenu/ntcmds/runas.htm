@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Runas</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Runas</h1>
+
+
+
+<p>Permet à un utilisateur d'exécuter des outils et des programmes spécifiques avec des autorisations différentes de celles attribuées à l'ouverture de session.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>runas</b> [{<b>/profile</b>|<b>/noprofile</b>}] [<b>/env</b>] [<b>/netonly</b>] [<b>/savedcreds</b>] [<b>/smartcard</b>] [<b>/showtrustlevels</b>] [<b>/trustlevel</b>] <b>/user:</b><i>NomCompteUtilisateur</i> <b>program</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/profile</b></dt>
+
+	<dd>Permet de charger le profil de l'utilisateur. Le paramètre <b>/profile</b> est utilisé par défaut.</dd>
+
+	<dt><b>/no profile</b></dt>
+
+
+
+	<dd>Permet de spécifier que le profil de l'utilisateur n'est pas chargé.  Cela permet à l'application de se charger plus rapidement mais cela peut parfois également entraîner un dysfonctionnement dans certaines applications.
+
+</dd>
+
+
+
+	<dt><b>/env</b></dt>
+
+
+
+	<dd>Spécifie l'utilisation de l'environnement réseau actuel au lieu de l'environnement local de l'utilisateur.</dd>
+
+	
+
+	<dt><b>/netonly</b></dt>
+
+
+
+	<dd>Indique que les informations utilisateur spécifiées ne servent qu'à l'accès distant.</dd>
+
+	
+
+				
+
+	<dt><b>/smartcard</b></dt>
+
+
+
+	<dd>Indique si les informations d'identification sont fournies ou non par une carte à puce. </dd>
+
+	
+
+		<dt><b>/showtrustlevels</b></dt>
+
+
+
+	<dd>Affiche la liste des options du paramètre <b>/trustlevel</b>.</dd>
+
+	
+
+<dt><b>/trustlevel</b></dt>
+
+<dd>Spécifie le niveau d'autorisation auquel l'application doit être lancée. Utilisez le paramètre <b>/showtrustlevels</b> pour afficher les niveaux d'approbation disponibles. </dd>
+
+	
+
+	<dt><b>/user:</b><i>NomCompteUtilisateur</i></dt>
+
+
+
+	<dd>Indique le nom du compte d'utilisateur sous lequel le programme doit être exécuté. Le compte d'utilisateur doit être spécifié sous le format <i>utilisateur@domaine</i> ou <i>Domaine\Utilisateur</i>.</dd>
+
+	
+
+	<dt><b>program</b></dt>
+
+
+
+	<dd>Indique le programme ou la commande à exécuter à l'aide du compte spécifié par <b>/user</b>.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+	Il est conseillé aux administrateurs d'utiliser un compte avec un nombre restreint d'autorisations pour exécuter des tâches courantes, non administratives et d'utiliser un compte avec des autorisations plus étendues uniquement pour l'exécution de tâches d'administration spécifiques. Pour que cela soit possible sans devoir fermer et réouvrir les sessions, ouvrez une session avec un compte d'utilisateur normal et utilisez la commande <b>runas</b> pour exécuter les outils qui nécessitent des autorisations plus étendues.
+
+    </li>
+
+    <li>
+
+    Si vous souhaitez des exemples d'utilisation de la commande <b>runas</b>, consultez Rubriques connexes.
+
+    </li>
+
+    <li>L'emploi de la commande <b>runas</b> n'est pas limité aux comptes d'administrateur, bien que ceux-ci soient les plus fréquemment utilisés. N'importe quel utilisateur possédant plusieurs comptes peut employer la commande <b>runas</b> pour exécuter un programme, la console MMC ou une fonction du Panneau de configuration avec d'autres identifications.</li>
+
+<li>Si vous souhaitez utiliser le compte Administrateur sur votre ordinateur, pour le paramètre <b>/user:</b>, tapez  l'une des commandes suivantes&nbsp;: <p><b>/user:</b><i>NomCompteAdministrateur</i><b>@</b><i>NomOrdinateur</i></p> <p><b>/user:</b><i>NomOrdinateur</i><b>\</b><i>NomCompteAdministrateur</i></p></li>
+
+ <li>Si vous voulez utiliser cette commande en tant qu'administrateur de domaine, tapez l'une des commandes suivantes&nbsp;: <p><b>/user:</b><i>NomCompteAdministrateur</i><b>@</b><i>NomDomaine</i></p> <p><b>/user:</b><i>NomDomaine</i><b>\</b><i>NomCompteAdministrateur</i></p></li>
+
+<li>La commande <b>runas</b> vous permet d'exécuter des programmes (*.exe), des consoles MMC enregistrées (*.msc), des raccourcis à des programmes et des consoles MMC enregistrées ainsi que des fonctions du Panneau de configuration. Vous pouvez les exécuter en tant qu'administrateur pendant que vous êtes connecté à votre ordinateur en tant que membre d'un autre groupe tel que le groupe Utilisateurs ou Utilisateurs avec pouvoir.</li>
+
+<li>Vous pouvez utiliser la commande <b>runas</b> pour démarrer n'importe quel programme, console MMC ou fonction du Panneau de configuration. Dans la mesure où vous spécifiez le compte d'utilisateur et le mot de passe appropriés, le compte d'utilisateur est autorisé à se connecter à l'ordinateur et le programme, la console MMC ou la fonction du Panneau de configuration est disponible sur le système ainsi que pour le compte d'utilisateur.</li>
+
+<li>La commande <b>runas</b> vous permet d'administrer un serveur dans une autre forêt (l'ordinateur à partir duquel vous exécutez un outil et le serveur que vous administrez se trouvent dans des domaines différents).</li>
+
+<li>Si vous tentez de démarrer un programme, une console MMC ou une fonction du Panneau de configuration à partir d'un emplacement réseau avec la commande <b>runas</b>, celle-ci risque d'échouer car les informations d'identification utilisées pour se connecter au réseau et celles employées pour démarrer le programme sont différentes. Il se peut en effet que ces dernières identifications ne permettent pas d'accéder au même partage du réseau.</li>
+
+<li>Certains éléments, tels que le dossier Imprimantes et les éléments du Bureau, sont ouverts indirectement et ne peuvent pas être démarrés avec la commande <b>runas</b>.</li>
+
+<li>Si la commande <b>runas</b> échoue, il se peut que le service Secondary Logon ne soit pas en cours d'exécution ou que le compte d'utilisateur ne soit pas valide. Pour contrôler l'état de ce service, dans Gestion de l'ordinateur, cliquez sur <b>Services et applications</b>, puis sur <b>Services</b>. Pour tester le compte d'utilisateur, essayez de vous connecter au domaine approprié à l'aide du compte.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour démarrer une instance de l'invite de commandes en tant qu'administrateur sur l'ordinateur local, tapez&nbsp;:</p>
+
+<b>runas  /user:<i>NomOrdinateurLocal</i>\administrator cmd</b>
+
+<p>
+
+Lorsqu'un message vous y invite, tapez le mot de passe administrateur.</p>
+
+<p>
+
+Pour démarrer une instance du composant logiciel enfichable Gestion de l'ordinateur à partir d'un compte d'administrateur de domaine nommé <b>domaine_société\admin_domaine</b>, tapez&nbsp;:</p>
+
+<b>runas /user:domaine_société\admin_domaine &quot;mmc <nobr>%windir%</nobr>\system32\compmgmt.msc&quot;</b>
+
+<p>
+
+Lorsqu'un message vous y invite, tapez le mot de passe du compte.</p>
+
+
+
+<p>
+
+Pour démarrer une instance du Bloc-notes à partir du compte d'administrateur de domaine <b>utilisateur</b> dans un domaine appelé <b>domain.microsoft.com</b>, tapez&nbsp;:</p>
+
+<b>runas /user:user@domain.microsoft.com &quot;bloc-notes mon_fichier.txt&quot;</b>
+
+<p>
+
+Lorsqu'un message vous y invite, tapez le mot de passe du compte.</p>
+
+<p>
+
+Pour démarrer une instance d'une fenêtre d'invite de commandes, une console MMC enregistrée, une fonction du Panneau de configuration ou un programme qui administrera un serveur dans une autre forêt, tapez&nbsp;:</p>
+
+<b>runas /netonly /user:<i>domaine\nom_utilisateur &quot;command&quot;</i> </b>
+
+<p>
+
+Le paramètre <i>domaine\nom_utilisateur</i> doit correspondre à un utilisateur disposant des autorisations suffisantes pour administrer le serveur. Lorsqu'un message vous y invite, tapez le mot de passe du compte.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../localsec/windows_security_runas_shortcut.htm">Créer un raccourci en utilisant les paramètres de la commande runas</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,319 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Cipher</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Cipher</h1>
+
+
+
+<p>Affiche ou modifie le cryptage des dossiers et des fichiers sur des volumes NTFS. Utilisée sans paramètre, <b>cipher</b> affiche l'état de cryptage du dossier actuel et des fichiers qu'il contient.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>cipher</b> [{<b>/e</b>|<b>/d</b>}] <wbr>[<b>/s:</b><i>rép</i>] <wbr>[<b>/a</b>]<wbr> [<b>/i</b>] <wbr>[<b>/f</b>] <wbr>[<b>/q</b>] <wbr>[<b>/h</b>]  <wbr>[<b>/k</b>] <wbr>[<b>/u</b><wbr>[<b>/n</b>]]  <wbr>[<i>NomChemin</i> [...]] |  <wbr>[<b>/r:</b><i>NomCheminSansExtension</i>] |  <wbr>[<b>/w:</b><i>NomChemin</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/e</b></dt>
+
+
+
+	<dd>Crypte les dossiers spécifiés. Les dossiers sont marqués de manière à ce que les fichiers qui s'y ajoutent ultérieurement soient cryptés également.</dd>
+
+
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Décrypte les dossiers spécifiés. Les dossiers sont marqués de manière à ce que les fichiers qui s'y ajoutent ultérieurement soient cryptés également.</dd>
+
+
+
+	<dt><b>/s:</b> <i>rép</i></dt>
+
+
+
+	<dd>Exécute l'opération sélectionnée dans le dossier et tous les sous-dossiers spécifiés.</dd>
+
+
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Exécute l'opération pour des fichiers et des répertoires.</dd>
+
+
+
+	<dt><b>/i</b></dt>
+
+
+
+	<dd>Poursuit l'exécution de l'opération spécifiée même en présence d'erreurs. Par défaut, <b>cipher</b> s'arrête quand elle rencontre une erreur.</dd>
+
+	
+
+	<dt><b>/f</b></dt>
+
+
+
+	<dd>Force le cryptage ou le décryptage de tous les objets spécifiés. Par défaut, <b>cipher</b> ignore les fichiers qui ont déjà été cryptés ou décryptés.</dd>
+
+
+
+	<dt><b>/q</b></dt>
+
+
+
+	<dd>Signale uniquement les informations les plus importantes.</dd>
+
+
+
+	<dt><b>/h</b></dt>
+
+
+
+	<dd>Affiche les fichiers cachés ou les fichiers système. Par défaut, ces fichiers ne sont pas cryptés ou décryptés.</dd>
+
+
+
+	<dt><b>/k</b></dt>
+
+
+
+	<dd>Crée une nouvelle clé de cryptage de fichier pour l'utilisateur qui exécute <b>cipher</b>. Si vous utilisez cette option, <b>cipher</b> ignore toutes les autres options.</dd>
+
+
+
+	<dt><b>/u</b></dt>
+
+
+
+	<dd> Met à jour la clé de cryptage de fichier de l'utilisateur ou la clé de l'agent de récupération à partir des clés en cours dans tous les fichiers cryptés stockés sur les lecteurs locaux (dans le cas où les clés ont été modifiées). Cette option fonctionne uniquement avec <b>/n</b>.</dd>
+
+
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Empêche la mise à jour des clés. Utilisez cette option pour rechercher tous les fichiers cryptés stockés sur les lecteurs locaux. Cette option fonctionne uniquement avec <b>/u</b>. </dd>
+
+
+
+	<dt><i>NomChemin</i></dt>
+
+
+
+	<dd>Spécifie un modèle, un fichier ou un dossier.</dd>
+
+	
+
+	<dt><b>/r:</b><i>NomCheminSansExtension</i></dt>
+
+
+
+	<dd>Génère une nouvelle clé privée et un nouveau certificat d'agent de récupération puis les écrit dans des fichiers dont le nom est indiqué dans <i>NomCheminSansExtension</i>. Si vous utilisez cette option, <b>cipher</b> ignore toutes les autres options.</dd>
+
+
+
+	<dt><b>/w:</b><i>NomChemin</i></dt>
+
+
+
+	<dd>Supprime les données de portions inutilisées d'un volume. <i>NomChemin</i> peut désigner un répertoire quelconque du volume concerné. Si vous utilisez cette option, <b>cipher</b> ignore toutes les autres options.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Utilisation de <b>/w</b>
+
+	<p><b>/w</b> supprime les données de portions de volume accessibles allouées à aucun fichier ou répertoire. Cette option ne verrouillant pas le lecteur, l'espace disponible peut être alloué à des programmes sans qu'ils risquent d'être effacés par <b>cipher</b>. Étant donné que cette option écrit sur une large portion du volume du disque dur, l'opération peut prendre du temps et ne doit être effectuée qu'en cas de nécessité.</p></li>
+
+
+
+    <li>
+
+    Cryptage ou décryptage des fichiers
+
+	<p>Pour qu'un fichier crypté ne soit pas décrypté lorsqu'il est modifié, il est recommandé de crypter le fichier et le dossier dans lequel il réside.</p>
+
+    </li>
+
+
+
+    <li>
+
+    Utilisation de dossiers et de fichiers accessibles en lecture seule
+
+	<p>La commande <b>cipher</b> ne peut pas crypter les fichiers accessibles en lecture seule.</p>
+
+    </li>
+
+
+
+
+
+    <li>
+
+    Utilisation de plusieurs noms de dossier
+
+	<p>Vous pouvez utiliser plusieurs noms de dossier ainsi que des caractères génériques.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de plusieurs paramètres
+
+	<p>Vous devez séparer les paramètres par un espace au moins.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour utiliser la commande <b>cipher</b> pour crypter un sous-dossier appelé May dans un dossier appelé MonthlyReports, tapez&nbsp;: </p>
+
+<p>
+
+<b>cipher /e monthlyreports\may </b></p>
+
+
+
+<p>Pour crypter le dossier MonthlyReports, les sous-dossiers January à December et les sous-dossiers Manufacturing situés à l'intérieur des sous-dossiers des mois, tapez&nbsp;:</p>
+
+<p>
+
+<b>cipher /e /s:monthlyreports </b></p>
+
+<p>Pour crypter uniquement le fichier Marketing.xls situé dans le sous-dossier May, tapez&nbsp;:</p> 
+
+<p>
+
+<b>cipher /e /a monthlyreports\may\marketing.xls</b></p>
+
+<p>Pour crypter le fichier Marketing.xls, le fichier Maintenance.doc et le sous-dossier Manufacturing (situés également dans le dossier May), tapez&nbsp;:</p>
+
+<p><b>cipher /e /a monthlyreports\may\ma*</b></p>
+
+<p>Pour déterminer si le dossier May est crypté, tapez&nbsp;:</p>
+
+<p>
+
+<b>cipher monthlyreports\may </b></p>
+
+<p>Pour déterminer les fichiers cryptés dans le dossier May, tapez&nbsp;:</p>
+
+<p>
+
+<b>cipher monthlyreports\may\* </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

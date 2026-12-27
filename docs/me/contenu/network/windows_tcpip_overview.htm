@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Attribution d'adresses IP privées pour un réseau simple</title> <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+</head>
+<body>
+
+<h1><a name="windows_tcpip_overview"></a>Attribution d'adresses IP privées pour un réseau simple
+</h1>
+
+<p>Avec WindowsMillennium Edition, le protocole TCP/IP de Microsoft offre un nouveau mécanisme d'adressage IP appelé adressage IP privé automatique. Si votre réseau est de petite taille et dépourvu de <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">serveur DHCP</a>, vous pouvez affecter une adresse IP unique à votre carte réseau en utilisant l'espace d'adressage IP du <i>réseau LINKLOCAL</i>. Les adresses réseau LINKLOCAL commencent toujours par 169.254 et présentent le format suivant&nbsp;:
+</p>
+
+<p>169.254.X.X
+</p>
+
+<p>Les adresses réseau LINKLOCAL sont réservées aux adresses privées et internes et ne sont pas adaptées aux ordinateurs hôtes visibles sur Internet. Elles ne peuvent pas être utilisées pour les ordinateurs reliés par le Partage de connexion Internet (ICS, <i>Internet Connection Sharing</i>). Pour plus d'informations sur la définition d'adresses IP pour ICS, cliquez sur <b>Voir aussi</b> à la fin de cette rubrique.
+</p>
+
+<p>Après l'attribution à la carte réseau d'une adresse IP réseau LINKLOCAL, les ordinateurs peuvent, via TCP/IP, communiquer avec n'importe quel autre ordinateur sur le réseau qui utilise le même adressage.
+</p>
+
+<p>Un ordinateur Windows dont la configuration prévoit un adressage IP privé automatique peut s'attribuer une adresse IP privée dans les cas suivants&nbsp;:
+</p>
+<ul>
+	<li>Si l'ordinateur n'est pas configuré comme un portable, il peut s'attribuer au démarrage une adresse IP automatique en l'absence de bail DHCP valide et de serveur DHCP sur le réseau.
+	</li>
+	<li>Si l'ordinateur est configuré comme un portable, il peut s'attribuer une adresse IP automatique en l'absence de serveur DHCP sur le réseau, qu'il dispose ou non d'un bail DHCP.
+	</li>
+</ul>
+
+<p>L'adressage IP automatique permet la configuration automatique de l'adresse IP. Cette méthode présente l'avantage de réduire le temps d'administration et permet la réutilisation des adresses IP. Elle est recommandée pour les réseaux de toutes tailles qui ne disposent pas d'une connexion directe à Internet ni d'un service DHCP.</p>
+
+<p class="note">Remarques</p>
+<ul>
+	<li>Si un service DHCP est trouvé ultérieurement, l'ordinateur cesse d'utiliser l'adresse IP automatique et utilise l'adresse IP attribuée par le service DHCP. Une adresse IP DHCP ne remplace pas une adresse IP statique et doit être modifiée manuellement.
+	</li>
+	<li>En cas de déplacement d'un ordinateur depuis un réseau local (LAN, <i>Local Area Network</i>) pourvu d'un service DHCP vers un réseau LAN sans service DHCP, vous pouvez utiliser l'utilitaire de configuration IP (WINIPCFG) pour diffuser l'adresse DHCP attribuée. Vous avez ensuite la possibilité de prescrire à l'ordinateur d'affecter automatiquement une adresse IP privée. Pour plus d'informations, cliquez sur <b>Voir aussi</b> à la fin de cette rubrique.
+	</li>
+	<li>L'adressage IP statique permet d'entrer manuellement une adresse IP permanente. L'utilisation de cette méthode n'est recommandée qu'en dernier recours.
+	</li>
+</ul>
+
+<p><span class="connexes">Voir aussi</span><ul><li><a href="configure_simple_tcpip.htm">Pour attribuer une adresse IP privée pour un réseau simple</a></li><li><a href="ip_config_utility.htm">Pour utiliser l&#x27;utilitaire de configuration IP (WINIPCFG)</a></li></ul>
+</p>
+
+
+</body>
+</html>

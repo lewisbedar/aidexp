@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Systèmes de fichiers Windows</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Systèmes de fichiers Windows</h1>
+
+
+
+<p>Avant de formater un <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volume</a> ou une <a class="glossaire" role="button" tabindex="0" title="Partie d&#x27;un disque physique qui se comporte comme s&#x27;il s&#x27;agissait d&#x27;un disque physiquement distinct. Lorsque vous créez une partition, vous devez la formater et lui assigner une lettre de lecteur avant de pouvoir y stocker des données. &lt;p&gt;Sur les disques de base, les partitions sont appelées des volumes de base, qui peuvent être des partitions principales et des lecteurs logiques. Sur les disques dynamiques, les partitions sont appelées des volumes dynamiques qui peuvent être simples, fractionnés, agrégés par bande, en miroir ou RAID-5. &lt;/p&gt;">partition</a>, réfléchissez au <a class="glossaire" role="button" tabindex="0" title="Dans un système d&#x27;exploitation, structure d&#x27;ensemble au sein de laquelle les fichiers sont nommés, stockés et organisés. NTFS, FAT et FAT32 sont des types de systèmes de fichiers.">système de fichiers</a> avec lequel vous allez le formater. <noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> prennent en charge le système de fichier <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT (File Allocation Table)</a> et <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a>. NTFS est le système de fichiers recommandé pour <noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> car il prend en charge plusieurs fonctionnalités que n'offrent pas les autres, telles que les autorisations de fichiers et de dossiers, le cryptage, la prise en charge de volumes importants et la gestion de fichiers éparpillés. Toutefois, vous devez formater le volume ou la partition en FAT si vous souhaitez accéder aux fichiers de ce volume ou de cette partition à partir d'autres systèmes d'exploitation, notamment <noloc><nobr>MS-DOS</nobr></noloc>, <noloc><nobr>Windows&nbsp;95</nobr></noloc>, <noloc><nobr>Windows&nbsp;98</nobr></noloc>, <noloc><nobr>Windows&nbsp;Millennium Edition</nobr></noloc> et <noloc><nobr>Windows&nbsp;NT&nbsp;4.0</nobr></noloc>.</p>
+
+
+
+<p>Choisissez NTFS uniquement si vous exécutez <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> et que vous souhaitez bénéficier des fonctionnalités de NTFS.</p>
+
+
+
+<p>Les fonctionnalités suivantes sont exclusivement offertes par NTFS&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Compression</li>
+
+<li>Quotas de disque</li>
+
+<li>Cryptage</li>
+
+<li>Points de montage</li>
+
+<li>Stockage étendu</li>
+
+</ul>
+
+
+
+<p>De plus, NTFS est requis sur tous les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a> et les disques <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>.</p>
+
+
+
+<p>
+
+Pour plus d'informations sur l'installation de plusieurs systèmes d'exploitation sur un volume, consultez <a id="specLoc" href="../misc/dual_booting.htm">Installation de plusieurs systèmes d'exploitation sur votre ordinateur</a>.
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 
+

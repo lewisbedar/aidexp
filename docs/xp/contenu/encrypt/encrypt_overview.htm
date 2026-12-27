@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble du système de fichiers de cryptage</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="encrypt_overview">Vue d'ensemble du système de fichiers de cryptage</a></h1>
+
+<p>
+
+Le <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">Encrypting File System (EFS)</a> fournit la technologie centrale de <a class="glossaire" role="button" tabindex="0" title="Déguisement d&#x27;un message de données en vue d&#x27;en masquer la substance.">cryptage</a> de fichiers qui permet de stocker des fichiers cryptés sur des volumes du système de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. Une fois qu'un fichier ou un dossier est crypté, vous pouvez l'exploiter de la même façon que n'importe quel autre fichier ou dossier.</p>
+
+
+
+<p>Le cryptage est un processus transparent pour l'utilisateur qui a crypté le fichier. En d'autres termes, vous n'avez pas besoin de décrypter manuellement le fichier crypté avant de pouvoir l'utiliser. Vous pouvez ouvrir et modifier le fichier comme vous le faites habituellement.</p>
+
+
+
+<p>L'utilisation du système de fichiers EFS est similaire à celle des autorisations sur les fichiers et les dossiers. Les deux méthodes peuvent être utilisées pour limiter l'accès aux données. Toutefois, une personne non autorisée qui accède physiquement à vos fichiers et dossiers cryptés ne peut pas les lire. Si elle essaie d'ouvrir ou de copier l'un de vos fichiers ou dossiers cryptés, un message de refus d'accès s'affiche. Les autorisations sur les fichiers et dossiers n'offrent pas de protection contre les accès physiques non autorisés.</p>
+
+
+
+<p>Pour crypter ou décrypter un dossier ou un fichier, vous devez définir la propriété de cryptage pour les dossiers et les fichiers tout comme vous définiriez n'importe quel autre attribut, tel que lecture seule, compressé ou caché. Si vous cryptez un dossier, tous les fichiers et sous-dossiers créés dans le dossier crypté sont automatiquement cryptés. Il est recommandé d'effectuer le cryptage au niveau des dossiers.  </p>
+
+<p>
+
+Vous pouvez également crypter ou décrypter un fichier ou un dossier à l'aide de la commande <b>cipher</b>. Pour plus d'informations, consultez <a id="specLoc" href="../ntcmds/cipher.htm">Chiffrer</a>. Pour plus d'informations sur la gérabilité, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion et administration</a>.</p>
+
+
+
+<p>Lorsque vous travaillez avec des fichiers et des dossiers cryptés, tenez compte des informations ci-après.</p>
+
+
+
+<ul>
+
+<li>Seuls les fichiers et dossiers se trouvant sur des volumes NTFS peuvent être cryptés. Étant donné que <a class="glossaire" role="button" tabindex="0" title="Protocole d&#x27;application associé à HTTP 1.1 qui pemet aux clients de publier et de gérer des ressources de manière transparente sur le World Wide Web.">WebDAV</a> utilise le système de fichiers NTFS, celui-ci est requis lors du cryptage de fichiers via WebDAV.</li>
+
+
+
+<li>Les fichiers ou les dossiers qui sont compressés ne peuvent pas être cryptés.  Si l'utilisateur marque un fichier ou un dossier afin qu'il soit crypté, celui-ci sera décompressé.</li>
+
+
+
+<li>Les fichiers cryptés peuvent devenir décryptés si vous les copiez ou les déplacez dans un volume qui n'est pas de type NTFS.</li>
+
+
+
+<li>Lorsque des fichiers non cryptés sont déplacés vers un dossier crypté, ils sont automatiquement cryptés dans celui-ci.  Néanmoins, l'opération inverse ne décrypte pas automatiquement des fichiers.  Les fichiers doivent être décryptés explicitement.</li>
+
+
+
+<li>Les fichiers marqués de l'attribut Système ne peuvent pas être cryptés, pas plus que les fichiers du répertoire <a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a>.</li>
+
+
+
+<li>Le cryptage d'un dossier ou d'un fichier n'empêche pas sa suppression ni l'affichage de fichiers ou de répertoires. Toute personne possédant les autorisations appropriées peut supprimer des dossiers ou des fichiers cryptés ou en afficher la liste. Par conséquent, il est recommandé d'utiliser conjointement le système de fichiers EFS et les autorisations NTFS.</li>
+
+
+
+<li>Vous pouvez crypter ou décrypter des fichiers et des dossiers situés sur un ordinateur distant qui a été activé pour le cryptage à distance. Toutefois, si vous ouvrez le fichier crypté sur le réseau, les données transmises sur le réseau par ce processus ne sont pas cryptées. D'autres protocoles, tels que SSL/TLS (Single Socket Layer/Transport Layer Security) ou IPSec (Internet Protocol security), doivent être utilisés pour crypter les données sur le réseau. WebDAV, toutefois, est à même de crypter le fichier localement et de le transmettre dans sa forme cryptée.</li>
+
+
+
+</ul>
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+

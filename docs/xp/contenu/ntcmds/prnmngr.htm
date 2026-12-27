@@ -1,0 +1,431 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prnmngr.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prnmngr.vbs</h1>
+
+
+
+<p>Ajoute, supprime et répertorie les imprimantes ou les connexions à une imprimante. Définit et affiche également l'imprimante par défaut. Utilisée sans paramètres, <b>prnmngr.vbs</b> affiche l'aide de la ligne de commande correspondant à la commande <b>prnmngr.vbs</b>.</p>
+
+
+
+<p><a class="deplier" href="#">Pour ajouter une imprimante locale</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-a</b><wbr> <b>-p</b> <i>NomImprimante</i> [<b>-s</b> <i>OrdinateurDistant</i>] <b>-m</b> <i>NomLecteur</i> <b>-r</b> <i>NomPort</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-a</b></dt>
+
+<dd>Requis. Spécifie que vous voulez ajouter une imprimante locale.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant auquel vous voulez ajouter une imprimante locale. Si vous ne spécifiez aucun ordinateur, l'imprimante est ajoutée à l'ordinateur local.
+
+</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante locale que vous voulez ajouter.</dd>
+
+<dt><b>-m</b> <i>NomLecteur</i></dt>
+
+<dd>Requis. Spécifie le nom du lecteur correspondant à l'imprimante locale que vous voulez ajouter. Les lecteurs sont souvent nommés en fonction du modèle d'imprimante qu'ils prennent en charge. Consultez la documentation relative à l'imprimante pour plus d'informations.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Requis. Spécifie le port auquel l'imprimante est connectée. S'il s'agit d'un port parallèle ou série, utilisez l'ID du port (par&nbsp;exemple,&nbsp;LPT1&nbsp;ou&nbsp;COM1). S'il s'agit d'un port TCP/IP, utilisez le nom de port que vous avez spécifié lors de l'ajout du port. Pour plus d'informations, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur auquel vous voulez ajouter une imprimante, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd> 
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour ajouter une imprimante nommée ImprimanteCouleur_2 qui est connectée au port LPT1 sur l'ordinateur local et qui requiert un pilote d'imprimante nommé Pilote Imprimante Couleur1, tapez&nbsp;:</p>
+
+<p><b>cscript prnmngr.vbs -a -p ImprimanteCouleur_2 -m &quot;Pilote Imprimante Couleur1&quot; -r lpt1:</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour ajouter une connexion d'imprimante</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-ac</b><wbr> <b>-p</b> <i>NomImprimante</i> </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-ac</b></dt>
+
+<dd>Requis. Spécifie que vous voulez ajouter une connexion d'imprimante.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante pour laquelle vous voulez ajouter une connexion.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+
+
+
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour supprimer une imprimante</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-d</b><wbr> <b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] [<b>-s</b> <i>OrdinateurDistant</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-d</b></dt>
+
+<dd>Requis. Spécifie que vous voulez supprimer une imprimante.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante que vous voulez supprimer.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur sur lequel vous voulez supprimer une imprimante, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd> 
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant auquel vous voulez ajouter une imprimante locale. Si vous ne spécifiez aucun ordinateur, l'imprimante est ajoutée à l'ordinateur local.
+
+</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour supprimer l'imprimante nommée ImprimanteCouleur_2 de l'ordinateur distant nommé ServeurHR, tapez&nbsp;:</p>
+
+<p><b>cscript prnmngr.vbs -d -s ServeurHR -p ImprimanteCouleur_2</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour supprimer toutes les imprimantes d'un ordinateur</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-x</b>  [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> [<b>-u</b> <i>NomUtilisateur</i>] [<b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-x</b></dt>
+
+<dd>Requis. Spécifie que vous voulez supprimer toutes les imprimantes d'un ordinateur.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant sur lequel vous voulez supprimer toutes les imprimantes. Si vous ne spécifiez aucun ordinateur, toutes les imprimantes sont supprimées de l'ordinateur local.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur sur lequel vous voulez supprimer toutes les imprimantes, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour afficher l'imprimante par défaut</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-g</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-g</b></dt>
+
+<dd>Requis. Spécifie que vous voulez afficher l'imprimante par défaut.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir l'imprimante par défaut</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-t</b> <b>-p</b> <i>NomImprimante</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-t</b></dt>
+
+<dd>Requis. Spécifie que vous voulez définir l'imprimante par défaut.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante que vous voulez définir comme imprimante par défaut.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour répertorier toutes les imprimantes d'un ordinateur</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnmngr.vbs</b> <b>-l</b> [<b>-s</b> <i>OrdinateurDistant</i>]  <wbr>[<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-l</b></dt>
+
+<dd>Requis. Spécifie que vous voulez répertorier toutes les imprimantes d'un ordinateur.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant pour lequel vous voulez répertorier les imprimantes. Si vous ne spécifiez aucun ordinateur, les imprimantes ajoutées à l'ordinateur local sont répertoriées.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur pour lequel vous voulez répertorier les imprimantes, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prncnfg.htm">Prncnfg.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prndrvr.htm">Prndrvr.vbs</a></li><li><a href="prnport.htm">Prnport.vbs</a></li><li><a href="prnqctl.htm">Prnqctl.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="cscript_overview.htm">Utilisation de l&#x27;environnement d&#x27;exécution de script par commande (CScript.exe)</a></li><li><a href="../newfeat1/windows_wmi_overview.htm">Vue d&#x27;ensemble de l&#x27;infrastructure WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 

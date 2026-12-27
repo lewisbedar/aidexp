@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Envoi de messages à plusieurs destinations</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="wr_sendmultidest">Envoi de messages à plusieurs destinations</a></h1>
+
+<p>Le modèle de messagerie un-à-plusieurs permet aux clients d'envoyer le même message à plusieurs files d'attente de destination. Ce modèle peut être implémenté de diverses manières avec Message&nbsp;Queuing. Premièrement, un objet groupe de distribution Active&nbsp;Directory qui encapsule un ensemble de files d'attente de destination peut faire office de <i>liste de distribution</i> dans Message&nbsp;Queuing. Deuxièmement, un message peut être envoyé par programmation à plusieurs destinations spécifiées par un nom de format, appelé <i>nom de format à plusieurs éléments</i>, qui est composé d'une liste de destinations délimitées par des virgules. (Bien qu'un nom de format à plusieurs éléments soit aussi une forme de liste de distribution, dans le contexte de Message&nbsp;Queuing, le terme liste de distribution fait toujours référence à un groupe de distribution publié dans Active&nbsp;Directory.) Troisièment, les messages peuvent être envoyés à une adresse&nbsp;IP de destination, puis re&ccedil;us et traités par plusieurs hôtes&nbsp;IP, qui attendent une <i>adresse de multidiffusion IP</i> spécifique et y re&ccedil;oivent tous les paquets.</p>
+
+<p>Les listes de distribution et les noms de format à plusieurs éléments peuvent également être utilisés pour les opérations suivantes&nbsp;:</p> 
+<ul>
+<li>Envoyer des messages transactionnels et non transactionnels à plusieurs destinations.</li>
+<li>Spécifier plusieurs files d'attente d'administration pour l'envoi des messages d'accusé de réception.</li>
+<li>Spécifier plusieurs files d'attente de réponse pour l'envoi de messages.</li>
+</ul>
+
+<h2><a name="wr_distlists">Listes de distribution</a></h2>
+
+<p>Les listes de distribution sont des listes publiques qui sont publiées en tant qu'objets groupe de distribution dans Active&nbsp;Directory. Les membres explicites d'une liste de distribution peuvent être des destinations publiées dans Active&nbsp;Directory&nbsp;; c'est-à-dire des files d'attente publiques, des alias de files d'attente et d'autres listes de distribution, mais pas des files d'attente privées ou des files d'attente avec des noms d'URL.</p>
+
+<p>Cependant, les d'attente privées et les files d'attente avec des noms d'URL peuvent être référencées indirectement dans une liste de distribution par le biais des alias de files d'attente. Les alias de files d'attente offrent des avantages supplémentaires lorsqu'ils sont utilisés dans des listes de distribution. Lorsqu'un objet alias de file d'attente est supprimé, l'alias est automatiquement supprimé de toutes les listes de distribution qui référencent l'alias. Une file d'attente référencée par un alias de file d'attente peut être modifiée sans qu'il ne soit nécessaire de modifier une liste de distribution qui la référence.</p>
+
+<p>Les listes de distribution peuvent avoir une étendue locale globale ou locale au niveau du domaine. Les listes de distribution avec une étendue locale au niveau du domaine peuvent posséder uniquement des files d'attente et d'autres listes de distribution du domaine local en tant que membre, et elles ne peuvent pas être déplacées dans un autre domaine. Les listes de distribution avec une étendue globale peuvent, en outre, posséder des files d'attente et d'autres listes de distribution globales d'autres domaines dans la forêt, et elles peuvent être déplacées dans un autre domaine.</p> 
+
+<p>Inversement, dans la mesure où les listes de distribution sont des objets dans Active&nbsp;Directory, elles ne peuvent pas être utilisées en mode groupe de travail ou hors connexion, lorsqu'il n'y a aucun accès à Active&nbsp;Directory. Dans ces modes, les messages peuvent être envoyés à plusieurs destinations en utilisant des noms de format à plusieurs éléments (décrits dans la section suivante), à condition qu'ils ne contiennent pas d'élément qui pointe vers une liste de distribution ou une file d'attente publique.</p>
+
+<p>Vous pouvez utiliser le composant Utilisateurs et ordinateurs Active&nbsp;Directory pour créer et supprimer des listes de distribution comme objets groupe de distribution, pour ajouter et supprimer des membres, et pour afficher leurs propriétés. Pour plus d'informations sur ces tâches, consultez <a id="specLoc" href="msmq_dist_lists_add.htm">Créer des listes de distribution</a>, <a id="specLoc" href="msmq_dist_lists_del.htm">Supprimer des listes de distribution</a>  et <a id="specLoc" href="msmq_dist_lists_elem.htm">Afficher, ajouter ou supprimer des éléments dans une liste de distribution</a>.</p>
+
+<p>Les listes de distribution peuvent être référencées par programme via les noms de format de listes de distribution. Pour plus d'informations sur l'utilisation des noms de format de listes de distribution et leur syntaxe, reportez-vous au kit de développement&nbsp;(SDK) de Message&nbsp;Queuing. Pour des informations sur l'accès à Message&nbsp;Queuing&nbsp;SDK, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts_other_info.htm#wr_msmqsdk"><noloc>Microsoft</noloc> Platform Software Development Kit</a>.
+
+<p>Lorsqu'un message est envoyé à une liste de distribution, Active&nbsp;Directory est interrogé pour authentifier ses membres et pour convertir tous les alias de files d'attente en files d'attente. Ainsi, la liste de distribution est étendue à une liste de files d'attente cibles. Des membres de listes de distribution peuvent être ajoutés ou supprimés dynamiquement lors du processus d'extension. Ensuite, une copie du message avec le même ID de message est envoyée à chacune de ces files d'attente. Si une liste de distribution contient plusieurs références à la même destination, les références dupliquées sont ignorées lorsque les destinations sont ouvertes pour l'envoi des messages. Par exemple, si les membres de la liste de distribution&nbsp;D1 incluent la file Q1 et une autre liste de distribution&nbsp;D2, il est possible que D2 contienne aussi Q1 ou D1. Si c'est le cas, la seconde référence à Q1 ou D1 est ignorée. Ainsi, les cycles récursifs spécifiés par des listes de distribution contenant d'autres listes de distribution sont interrompus.</p>
+
+<p>Les listes de distribution et les noms de format à plusieurs éléments, qui sont décrits dans la section suivante, peuvent également être utilisés pour spécifier plusieurs files d'attente d'administration lorsque des messages d'accusé de réception sont requis, et pour spécifier plusieurs files d'attente de réponse lorsque des messages de réponse sont requis.</p>
+
+<p>Des listes de distribution ou des noms de format à plusieurs éléments peuvent référencer différentes files d'attente cibles transactionnelles et non transactionnelles. Lorsqu'un message non transactionnel est envoyé à des cibles différentes, le message est autorisé à être envoyé à toutes les files d'attente cibles transactionnelles et non transactionnelles sur l'ordinateur local ou distant. Cependant, lorsque le message atteint une file d'attente transactionnelle, il est rejeté et transféré vers la file d'attente de lettre morte non transactionnelle sur l'ordinateur qui héberge la file d'attente transactionnelle pour le stockage. Un message d'accusé de réception négatif indiquant qu'un message non transactionnel a été envoyé à une file d'attente non transactionnelle est envoyé à la file d'attente d'administration spécifiée dans le message d'origine.</p>
+
+<p>Un expéditeur doit attendre au moins <i>n</i> messages d'accusé de réception pour un message envoyé à une liste de distribution ou un nom de format à plusieurs éléments avec <i>n</i> destinataire finaux lorsque des messages d'accusé de réception sont requis. Plus de <i>n</i> messages d'accusé de réception doivent être attendus lorsqu'un seul message génère un message d'accusé de réception positif lorsqu'il parvient à sa destination et un message d'accusé de réception de lecture positif ou négatif. Observez que toutes les listes de distribution et les listes de distribution incorporées sont étendues, et les destinataires dupliqués sont éliminés avant que les messages ne soient envoyés.</p>
+
+
+<h3><a name="wr_distlistsec">Paramètres de sécurité des listes de distribution</a></h3>
+
+<p>Dans la mesure où les listes de distribution sont des objets dans Active&nbsp;Directory, des attributs de sécurité peuvent être attachés pour contrôler leur accès, et leurs propriétés peuvent être interrogées dans Active&nbsp;Directory. De plus, elles prennent en charge le cryptage tout comme les files d'attente. Chaque copie d'un message peut être cryptée avec la clé publique de l'ordinateur de destination correspondant à cette copie.</p>
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="Structure de données qui contient des informations de sécurité associées à un objet protégé. Les descripteurs de sécurité comprennent des informations sur le propriétaire de l&#x27;objet, les utilisateurs qui peuvent y accéder et de quelle manière ainsi que sur les types d&#x27;accès qui feront l&#x27;objet d&#x27;audits.">descripteur de sécurité</a> est affecté à chaque file d'attente et chaque liste de distribution. Ce descripteur répertorie les utilisateurs et les groupes auxquels l'accès à la file d'attente ou la liste de distribution est accordé ou refusé, ainsi que les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> spécifiques affectées à ces utilisateurs et ces groupes. Les autorisations suivantes sont associées aux listes de distribution&nbsp;:</p>
+<ul>
+<li>L'autorisation Envoyer à permet à un groupe ou un utilisateur d'envoyer des messages à la liste de distribution appropriée. Par défaut, l'autorisation est accordée à tous les utilisateurs.</li>
+<li>L'autorisation S'ajouter/se supprimer comme membre pour une file d'attente publique ou un alias de file d'attente permet à un groupe ou un utilisateur d'ajouter ou de supprimer la file d'attente ou la file d'attente publique appropriée en tant que membre dans une liste de distribution. Cette autorisation est accordée par défaut à tous les utilisateurs.</li>
+<li>L'autorisation S'ajouter/se supprimer comme membre pour une liste de distribution permet à un groupe ou un utilisateur d'ajouter ou de supprimer la liste de distribution appropriée en tant que membre dans une autre liste de distribution. Seul le propriétaire d'une liste de distribution possède l'autorisation S'ajouter/se supprimer comme membre pour celle-ci.</li>
+</ul>
+
+<p>Lorsqu'un membre (une file d'attente ou une liste de distribution) est ajouté à une liste de distribution, le groupe d'utilisateurs avec l'autorisation Envoyer à pour la liste de distribution contenant le nouveau membre n'est pas altéré. Ainsi, en particulier, lorsqu'une liste de distribution avec un accès plus restreint est ajoutée à une liste de distribution avec un accès moins restreint, les clients de la liste de distribution étendue ont alors la possibilité d'accéder à la nouvelle liste de distribution avec un accès plus restreint. Cette opération ne pose pas un problème de sécurité car chaque liste de distribution peut encore contrôler le groupe d'utilisateurs autorisé à lui ajouter des membres.</p>
+
+<h2><a name="wr_multielement">Noms de format à plusieurs éléments</a></h2>
+
+<p>Les différences fonctionnelles entre les listes de distribution et les noms de format à plusieurs éléments proviennent du fait que les listes de distribution sont des listes publiques qui sont publiées dans Active&nbsp;Directory, alors que les noms de format à plusieurs éléments sont des listes privées qui ne sont pas stockées dans Active&nbsp;Directory et doivent être créées et gérées au niveau de l'application.</p>
+
+<p>Un nom de format à plusieurs éléments est formé comme une chaîne d'un ou de plusieurs noms de format de liste de distribution, privé, public ou direct, séparés par des virgules (pour plus d'informations sur les noms de format, consultez <a id="specLoc" href="sag_msmqconcepts_queue_names.htm#wr_formatnames">Noms de format</a>). Ainsi, différents types de noms de format utilisés dans Message&nbsp;Queuing peuvent être utilisés ensemble en tant qu'éléments d'un nom de format à plusieurs éléments. L'exemple de nom de format présenté ci-dessous contient un nom de format direct, un nom de format public et un nom de format de liste de distribution.</p>
+
+<p><code>DIRECT=<i>AdresseOrdinateur</i>\<i>NomFileD'attente</i>,PUBLIC=<i>GUIDFileD'attente</i>,LD=<i>GUID_LD</i></code></p>
+
+<p>Les noms de format à plusieurs éléments peuvent être utilisés pour envoyer des messages à plusieurs destinations même en mode groupe de travail ou hors connexion, à condition qu'ils ne contiennent pas un élément qui pointe sur une file d'attente publique ou une liste de distribution. Par exemple, si un nom de format à plusieurs éléments fait référence à une liste de distribution et une file d'attente privée, aucun message ne sera envoyé à aucune des cibles lorsqu'il n'existe pas d'accès à Active&nbsp;Directory.</p>
+
+<p> Les noms de format à plusieurs éléments peuvent être utilisés pour faire référence à plusieurs files d'attente de réponse et d'administration. Cependant, ils ne peuvent pas contenir des noms de format de file d'attente en lecture seule, comme les journaux de file d'attente, les journaux d'ordinateur ou les files d'attente de lettres mortes. Une erreur est renvoyée si un nom de format d'une file d'attente en lecture seule est inclus dans un nom de format à plusieurs éléments.</p>
+
+<p>Pour permettre la compatibilité avec les ordinateurs pré-Windows&nbsp;XP, une liste de destinations explicites est dérivée de chaque liste de distribution ou nom de format à plusieurs éléments utilisé pour envoyer un message dans l'ordinateur source, et ces informations sont incluses avec le nom de format à plusieurs éléments ou la liste de distribution dans chaque paquet de messages qui est envoyé. Par exemple, lorsqu'un message est envoyé à la liste de distribution&nbsp;D1 qui fait référence à trois files d'attente (Q1, Q2 et Q3), le paquet de messages envoyé aux trois ordinateurs contient les destinations explicites Q1, Q2 et Q3, ainsi que la liste de distribution d'origine&nbsp;D1. Si l'un des ordinateurs de destination exécute Message&nbsp;Queuing&nbsp;2.0 ou une version antérieure, il utilisera les destinations explicites Q1, Q2 ou&nbsp;Q3. Un ordinateur qui exécute Message&nbsp;Queuing&nbsp;3.0 utilisera D1 et ignorera les destinations répétées.</p>
+
+<h2><a name="wr_reliableipmulticast">Multidiffusion IP fiable</a></h2>
+
+<p>Message Queuing propose un système pour envoyer et recevoir le trafic de multidiffusion&nbsp;IP avec le pilote&nbsp;PGM (Pragmatic&nbsp;General&nbsp;Multicast), qui est installé et configuré en tant qu'élément du sous-composant principal lors de chaque installation de Message&nbsp;Queuing. Les messages peuvent être envoyés à une adresse IP de destination, puis re&ccedil;us et traités par plusieurs <i>hôtes</i>&nbsp;IP. Un hôte attend une adresse de multidiffusion IP spécifique et re&ccedil;oit tous les paquets qui lui sont envoyés. Le groupe d'hôtes qui attend une adresse IP de multidiffusion est appelé le <i>groupe hôte</i>.</p>
+
+<p>Le service Message&nbsp;Queuing sur un hôte spécifique analyse toutes les adresses de multidiffusion auxquelles ses files d'attente locales sont liées, dirige les messages entrants vers les files d'attente appropriées, duplique les messages qui sont envoyés à plusieurs files d'attente, et démarre et arrête dynamiquement l'analyse d'une adresse de multidiffusion lorsque les files d'attente locales deviennent liées et non liées.</p>
+
+<p>La liste suivante répertorie certaines des fonctions de la messagerie de multidiffusion&nbsp;IP&nbsp;:</p>
+<ul>
+<li>Une seule copie du message est envoyée, et elle est re&ccedil;ue et traité uniquement par les ordinateurs, ou hôtes, qui l'attendent.</li>
+<li>Les hôtes peuvent se joindre au groupe hôte et le quitter dynamiquement à tout moment.</li> 
+<li>Il n'existe pas de limitation au niveau de la taille d'un groupe hôte.</li>
+<li>Un hôte peut envoyer des messages à une adresse IP de multidiffusion sans appartenir au groupe hôte correspondant.</li>
+</ul>
+
+<p>Une adresse de multidiffusion et un numéro de port, avec la syntaxe <i>Adresse_IP</i>:<i>NuméroPort</i>, peuvent être associés à des files d'attente publiques ou privées. Pour les files d'attente publiques, ces informations sont stockées dans Active&nbsp;Directory. Pour les files d'attente privées, ces informations sont stockées sur l'ordinateur qui stocke les messages envoyés à la file d'attente. Ainsi, en mode groupe de travail, les adresses de multidiffusion peuvent être associées uniquement à des files d'attente privées. En mode domaine, un contrôleur de domaine qui gère les adresses de multidiffusion dans Active&nbsp;Directory doit être disponible pour associer les adresses de multidiffusion aux files d'attente publiques.</p>
+
+<p>Les adresses de multidiffusion&nbsp;IP doivent être situées dans la plage de la classe&nbsp;D, de 224.0.0.0 à 239.255.255.255, ce qui correspond à définir les quatre premiers octets supérieurs à&nbsp;1110. Cependant, seules certaines plages d'adresses situées dans ces limites sont disponibles pour l'envoi de messages de multidiffusion. Pour obtenir la liste la plus récente des adresses de multidiffusion réservées, consultez le lien vers les adresses de multidiffusion Internet du IANA (Internet&nbsp;Assigned&nbsp;Number&nbsp;Authority)&nbsp;: <a href="http://www.Microsoft.com/isapi/redir.dll?Prd=Win2000&amp;Sbp=reskit&amp;Ar=webresources" target="_blank" rel="noopener"><noloc>Windows&nbsp;2000</noloc> Resource Kits&nbsp;- Web Resources</a><span class="printOnly"> (http://www.Microsoft.com/Windows&nbsp;2000/library/resources/reskit/WebResources/default.asp)</span>.</p>
+
+<p>Pour obtenir des informations sur la manière de spécifier ou de consulter l'adresse de multidiffusion et le numéro de port d'une file d'attente, consultez <a id="specLoc" href="msmq_que_set_multicast.htm">Spécifier ou afficher les adresses et les ports de multidiffusion d'une file d'attente</a>.</p>
+
+<p>Aucun dispositif de sécurité supplémentaire n'est fourni pour la messagerie de multidiffusion. La sécurité est obtenue par le biais de l'autorisation et de l'authentification qui reposent sur les méthodes utilisées pour la messagerie un-à-un. Toutes les files d'attente cibles sont protégées par l'authentification basée sur l'expéditeur et l'accès basé sur l'expéditeur/destinataire. Le cryptage et le décryptage ne sont pas pris en charge.</p>
+
+<h2><a name="wr_transactmultidest">Envoi de messages à plusieurs destinations dans des transactions</a></h2>
+
+<p>Les listes de distribution et les noms de format à plusieurs prennent en charge l'envoi de messages transactionnels. Lorsqu'un message est envoyé à une liste de distribution ou un nom de format à plusieurs éléments au sein d'une transaction, une copie du message est envoyée à chaque file d'attente sortante appropriée. Lorsque le message ne peut être envoyé à aucune de ces files d'attente sortantes, toute la transaction est abandonnée.</p>
+
+<p>Pour que les messages soient remis une fois et dans l'ordre, l'expéditeur joint des informations à chaque message qui permettent au destinataire d'éliminer les messages en double et qui ne sont pas dans l'ordre. Tous les messages liés par des rapports d'ordre sont dans le même <i>flux de messages</i>. Chaque message dans un flux dispose d'un numéro de séquence identifiant le message dans le flux, et d'un numéro antérieur identifiant le message précédent dans le même flux de messages. Le numéro antérieur attribué au premier message dans un flux est toujours égal à&nbsp;0.</p>
+
+<p>Chaque destinataire filtre les messages récemment arrivés et accepte uniquement ceux qui arrivent dans l'ordre et ne constituent pas des doublons. Pour ce faire, le destinataire utilise les numéros de séquence et les numéros antérieurs joints aux messages. Le destinataire doit garder trace du numéro de séquence du dernier message accepté dans chaque flux de messages&nbsp;; il n'est pas nécessaire d'effectuer un suivi des messages ou de conserver une base de données plus importante. Le destinataire accuse réception en envoyant à l'expéditeur le numéro de séquence du dernier message accepté.  L'expéditeur sait ainsi que le destinataire a accepté tous les messages jusqu'au message dont il a accusé réception.</p>
+
+<p>Une liste de distribution ou un nom de format à plusieurs éléments peut référencer différentes files d'attente cibles transactionnelles et non transactionnelles. Lorsqu'un message transactionnel est envoyé à des cibles aussi différentes, le message est autorisé à être envoyé à toutes les files d'attente cibles transactionnelles et non transactionnelles sur l'ordinateur local ou distant. Cependant, lorsque le message atteint une file d'attente non transactionnelle, il est rejeté et transféré vers la file d'attente de lettre morte transactionnelle sur l'ordinateur qui héberge la file d'attente non transactionnelle pour le stockage. Un message d'accusé de réception négatif indiquant qu'un message transactionnel a été envoyé à une file d'attente non transactionnelle est envoyé à la file d'attente d'administration spécifiée dans le message d'origine.</p>
+
+<p>Les paragraphes suivants décrivent les fonctionnalités propres à l'envoi de messages transactionnels à des listes de distribution et des noms de format à plusieurs éléments.</p>
+
+<p>Pour plus d'informations sur l'envoi de messages dans des transactions, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_transactionalmessaging">Messagerie transactionnelle</a>.
+
+<h3><a name="wr_transactdl">Envoi de messages transactionnels à des listes de distribution</a></h3>
+
+<p>Message Queuing garantit que tous les messages envoyés au sein d'une transaction arriveront exactement une fois et dans l'ordre dans lequel ils ont été envoyés. Message Queuing garantit également que tous les messages envoyés dans des transactions consécutives, à partir d'un ordinateur donné vers la même file d'attente de destination, arriveront exactement une fois et dans l'ordre dans lequel ils ont été envoyés. Ceci signifie que les messages envoyés dans la première transaction arriveront avant ceux qui ont été envoyés dans une transaction suivante.</p>
+
+<p>Les mêmes sémantiques transactionnelles sont également prises en charge pour les listes de distribution. Les message envoyés à la même liste de distribution dans une transaction seront remis à la liste de distribution exactement une fois et dans l'ordre dans lequel ils ont été envoyés. De plus, les message envoyés dans plusieurs transactions du même ordinateur source à la même liste de distribution seront remis à la liste de distribution exactement une fois et dans l'ordre dans lequel ils ont été envoyés. Ainsi, la remise des messages transactionnels aux listes de distribution et aux files d'attente est identique.</p>
+
+<p>Cependant, cette équivalence ne s'étend pas aux files d'attente référencées par les listes de distribution. Il n'existe aucune garantie de remise dans l'ordre à une file d'attente pour les messages transactionnels envoyés à différentes listes de distribution, même si elles contiennent les mêmes éléments (files d'attente). Prenons l'exemple de deux listes de distribution, D1 et D2, chacune contenant la file d'attente&nbsp;Q1 comme membre. Si le message&nbsp;M1 est envoyé à D1 et le message&nbsp;M2 est envoyé à&nbsp;D2 dans la même transaction, les messages n'arriveront pas nécessairement à Q1 dans l'ordre dans lequel ils ont été envoyés. Néanmoins, les messages seront remis exactement une fois.<p>
+
+<p>En cas d'échec de la remise, Message&nbsp;Queuing place le message d'origine, avec une indication de la première remise qui a échoué, dans la file d'attente de lettre morte transactionnelle de l'ordinateur source.</p>
+
+<p>Dans la mesure où les listes de distribution sont dynamiques, des destinataires peuvent être ajoutés alors que des messages transactionnels sont en transit. Ces nouveaux destinataires commenceront à recevoir des messages transactionnels au terme de la transaction suivante appropriée. Seuls les messages envoyés une fois qu'une nouvelle file d'attente rejoint une liste de distribution parviendront au nouveau membre.</p>
+
+<h3><a name="wr_transactmef">Envoi de messages transactionnels à des noms de format à plusieurs éléments</a></h3>
+
+<p>Lorsqu'un message transactionnel est envoyé à un nom de format à plusieurs éléments, les messages d'accusé de réception négatif ou positif appropriés peuvent être renvoyés à l'application qui a envoyé le message. En outre, Message&nbsp;Queuing garantit que les messages envoyés dans des transactions consécutives lancées sur le même ordinateur vers la même file d'attente de destination arriveront exactement une fois et dans l'ordre dans lequel les transactions ont été effectuées, indépendamment de la manière dont la file d'attente cible a été traitée&nbsp;: soit comme un élément d'un nom de format à plusieurs éléments, soit comme une file d'attente individuelle.</p>
+
+<p>Lorsqu'un message transactionnel est envoyé à un nom de format à plusieurs éléments, Message&nbsp;Queuing construit de manière logique une transaction unique, composée d'une série d'opérations discrètes pour l'envoi du message à toutes les files d'attente cibles contenues dans le nom de format à plusieurs éléments, puis valide ou arrête l'ensemble de la transaction. Ceci signifie que l'envoi d'un message à un nom de format à plusieurs éléments dans une transaction est sémantiquement équivalent à l'envoi d'une série de messages à des files d'attente individuelles dans une seule transaction.</p>
+
+<p>Prenons par exemple, un nom de format à plusieurs éléments&nbsp;N1, qui contient deux files, Q1 et Q2, et un second nom de format à plusieurs éléments&nbsp;N2, qui contient Q2 et&nbsp;Q3. Imaginons à présent une transaction qui se compose des trois actions suivantes&nbsp;: 1) l'envoi du message M1 à N1, 2) l'envoi de M2 à N2, et 3) l'envoi de M3 à Q2. Les messages M1, M2 et M3 atteindront la file d'attente&nbsp;Q2 exactement une fois et dans l'ordre dans lequel ils ont été envoyés.</p>
+
+<p>Cependant, la garantie d'une remise unique et dans l'ordre s'applique uniquement aux éléments de niveau supérieurs identiques des noms de format à plusieurs éléments et ne s'étend pas aux files d'attente qui sont membres de différentes listes de distribution référencées par plusieurs noms de formats à plusieurs éléments. Prenons deux listes de distribution D1 et D2, chacune contenant la file&nbsp;Q1 en tant que membre, et un nom de format à plusieurs éléments&nbsp;N1, qui contient D1 et une autre file Q2 en tant qu'éléments, et un autre nom de format à plusieurs éléments&nbsp;N2, qui contient D2 et Q2 en tant qu'éléments. Si le message&nbsp;M1 est envoyé à&nbsp;N1 et le message&nbsp;M2 est envoyé à&nbsp;N2 dans la même transaction, les messages parviendront à la file&nbsp;Q2 dans l'ordre dans lequel ils ont été envoyés, mais ils ne parivendront pas nécessairement à la file&nbsp;Q1 dans cet ordre. Néanmoins, les messages seront remis une fois aux deux files d'attente.<p>
+
+</body>
+</html>

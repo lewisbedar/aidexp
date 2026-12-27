@@ -1,0 +1,198 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Subst</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Subst</h1>
+
+
+
+<p>Associe un chemin d'accès à une lettre de lecteur.  Utilisée sans paramètres, la commande <b>subst</b> affiche les noms des lecteurs virtuels en vigueur. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>subst </b>[<i>lecteur1</i><b>:</b> [<i>lecteur2</i><b>:</b>]<i>Chemin</i>]</nobr></p>
+
+
+
+<p><nobr><b>subst </b><i>lecteur1</i><b>:</b> <b>/d</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>lecteur1</i><b>:</b></dt>
+
+
+
+	<dd>Désigne le lecteur virtuel auquel vous voulez affecter un chemin d'accès.</dd>
+
+
+
+	<dt><i>lecteur2</i><b>: </b></dt>
+
+
+
+	<dd>Désigne le lecteur physique qui contient le chemin d'accès spécifié (s'il est différent du lecteur actif).</dd>
+
+		
+
+	<dt><i>Chemin</i></dt>
+
+
+
+	<dd>Spécifie le chemin d'accès que vous souhaitez affecter à un lecteur virtuel.</dd>
+
+		
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Supprime un lecteur virtuel.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Les commandes ci-dessous ne fonctionnent pas ou ne doivent pas être lancées sur les lecteurs indiqués dans la commande <b>subst</b>&nbsp;:
+
+<ul>
+
+<li><b>chkdsk</b></li>
+
+<li><b>diskcomp</b></li>
+
+<li><b>diskcopy</b></li>
+
+<li><b>format</b></li>
+
+<li><b>label</b></li>
+
+<li><b>recover </b></li>
+
+</ul>
+
+    </li>
+
+    <li>Le paramètre <i>lecteur1</i> doit être compris dans la plage définie par la commande <b>lastdrive</b>. Sinon, la commande <b>subst</b> affiche le message d'erreur suivant&nbsp;:
+
+<p>
+
+<code>Paramètre non valide - lecteur1: </code></p>
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour créer un lecteur virtuel Z pour le chemin d'accès B:\Utilisateur\Marie\Formulaires, tapez&nbsp;: </p>
+
+<p>
+
+<b>subst z: b:\utilisateur\marie\formulaires </b></p>
+
+<p>
+
+Au lieu de taper le chemin complet, vous pouvez désormais atteindre ce répertoire en tapant simplement la lettre du lecteur virtuel suivie d'un signe deux-points (:), comme dans l'exemple suivant&nbsp;: </p>
+
+<p>
+
+<b>z: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

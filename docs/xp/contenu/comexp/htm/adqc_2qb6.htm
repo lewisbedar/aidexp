@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Using the Message Mover</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_using_the_message_mover"></a>Utilisation de l'utilitaire de déplacement de messages</h1>
+
+<p>Vous pouvez utiliser l'utilitaire de déplacement de messages afin de déplacer des demandes entre les files d'attente. L'utilitaire de déplacement de messages est un objet Automation qui peut être appelé avec un simple script. Seuls les utilisateurs auxquels est attribué le rôle Utilisateur approuvé QC sont autorisés à utiliser cet utilitaire. Pour plus d'informations sur l'attribution du rôle Utilisateur approuvé QC, consultez <a href="adsecuretasks_8g9x.htm">Attribution d'un compte d'utilisateur ou d'un groupe d'utilisateurs à un rôle</a>.</p>
+
+<p class="indent"><b>Remarque&nbsp;&nbsp;&nbsp;</b>Pour pouvoir utiliser Queued Components, Message Queuing doit être installé sur votre ordinateur. Pour plus d'informations sur l'installation de Message Queuing, consultez <b>Utilisation de Message Queuing</b>, sous <b>Support sur les applications et le développement</b> dans la page <b>Centre d'aide et de support</b>, accessible à partir du menu <b>Démarrer</b> de Microsoft&reg; Windows&reg;.</p>
+
+<p>La fonction VBScript suivante illustre l'utilisation de l'utilitaire de déplacement de messages pour déplacer une demande Queued Components entre des files d'attente, où <code>strSource</code> est le chemin d'accès à la file d'attente source et <code>strDest</code> est le chemin d'accès à la file d'attente de destination sur votre ordinateur.</p>
+
+<pre><code>Function MyMessageMover ( _
+  strSource, _
+  strDest _
+)  ' Return False if any errors occur.
+    
+    MyMessageMover = False  ' Initialize the function.
+    On Error Resume Next    ' Initialize error handling.
+    Err.Clear               ' Clear the error object.
+
+    Dim objMessageMover   ' The message mover
+    Dim lngMovedMessages  ' Number of messages moved
+
+<span class="cfe"><b>    Set objMessageMover = Wscript.CreateObject("QC.MessageMover")</b></span>
+    If Err.Number &lt;&gt; 0 Then  
+        MsgBox "Error # " &amp; Hex(Err.Number) &amp; vbNewLine &amp; Err.Description
+        Exit Function  ' Replace with specific error handling.
+    End If
+    
+<span class="cfe"><b>    objMessageMover.SourcePath = strSource</b></span>
+<span class="cfe"><b>    objMessageMover.DestPath = strDest</b></span>
+<span class="cfe"><b>    lngMovedMessages = objMessageMover.MoveMessages</b></span>
+    If Err.Number &lt;&gt; 0 Then  
+        MsgBox "Error # " &amp; Hex(Err.Number) &amp; vbNewLine &amp; Err.Description
+        Exit Function  ' Replace with specific error handling.
+    End If
+
+    Wscript.Echo lngMovedMessages, "messages moved from", _ 
+      strSource, "to", strDest
+
+    MyMessageMover = True  ' Successful end to procedure
+    Set objMessageMover = Nothing
+    Set lngMovedMessages = Nothing
+End Function</code></pre>
+
+<p>Le code VBScript suivant montre comment appeler la fonction <b>MyMessageMover</b>.</p>
+
+<pre><code>' Replace AppName with a COM+ application that has Queuing enabled.
+If Not MyMessageMover(".\private$\AppName_deadqueue", ".\AppName") Then
+    Wscript.Echo "MyMessageMover failed."
+End If</code></pre>
+<br>
+</body>
+</html>

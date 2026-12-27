@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Defrag</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Defrag</h1>
+
+
+
+<p>Localise et regroupe des dossiers, des fichiers de données et des fichiers d'amorçage fragmentés sur des volumes locaux.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>defrag</b> <i>volume</i></nobr></p>
+
+<p><nobr><b>defrag</b> <i>volume</i> [<b>/a</b>]</nobr></p>
+
+<p><nobr><b>defrag</b> <i>volume</i> [<b>/a</b>] [<b>/v</b>]</nobr></p>
+
+<p><nobr><b>defrag</b> <i>volume</i> [<b>/v</b>]</nobr></p>
+
+<p><nobr><b>defrag</b> <i>volume</i> [<b>/f</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>volume</i></dt>
+
+
+
+<dd>Lecteur ou point de montage du volume à défragmenter.</dd>
+
+
+
+<dt><b>/a</b></dt>
+
+
+
+<dd>Analyse un volume et affiche un récapitulatif du rapport d'analyse.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+
+
+<dd>Affiche les rapports complets de défragmentation et d'analyse.
+
+<p>Utilisé conjointement avec <b>/a</b>, affiche uniquement le rapport d'analyse. Utilisé seul, affiche les rapports de défragmentation et d'analyse.</p></dd>
+
+
+
+<dt><b>/f</b></dt>
+
+
+
+<dd>Impose la défragmentation du volume, que celle-ci soit ou non nécessaire.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Un volume doit disposer au moins de 15% d'espace libre pour que la défragmentation au moyen de la commande <b>defrag</b> puisse s'effectuer complètement et de façon adéquate. La commande <b>defrag</b> utilise cet espace comme zone de tri pour les fragments de fichiers. Si un volume dispose de moins de 15% d'espace libre, la commande <b>defrag</b> effectue uniquement une défragmentation partielle. Pour augmenter l'espace libre sur un volume, supprimez les fichiers inutiles ou déplacez-les vers un autre disque.</li>
+
+<li>Vous ne pouvez pas défragmenter des volumes que le système de fichiers a identifiés comme étant douteux, c'est-à-dire susceptibles d'être corrompus. Vous devez exécuter <b>chkdsk</b> sur un volume douteux avant de pouvoir le défragmenter. Pour déterminer si un volume est douteux, utilisez la commande <b>fsutil dirty query</b>. Pour plus d'informations sur <b>chkdsk</b> et <b>fsutil dirty</b>, consultez Rubriques connexes.</li>
+
+<li>Pendant que <b>defrag</b> analyse et défragmente un volume, un curseur clignotant est affiché. Lorsque <b>defrag</b> a terminé d'analyser et de défragmenter le volume, il affiche le rapport d'analyse, le rapport de défragmentation, ou les deux, puis retourne vers l'invite de commande.</li>
+
+<li>Par défaut, <b>defrag</b> affiche un résumé des rapports d'analyse et de défragmentation si vous ne spécifiez pas les paramètres <b>/a</b> ou <b>/v</b>.</li>
+
+<li>Vous pouvez envoyer les rapports vers un fichier de texte en tapant &gt;<i>nom_fichier.txt</i>, où <i>nom_fichier.txt</i> est le nom de fichier que vous spécifiez. Par exemple&nbsp;:</li>
+
+<p><b>defrag</b> <i>volume</i> <b>/v</b> &gt;<i>nom_fichier.txt</i></p>
+
+<li>Pour arrêter la défragmentation, sur la ligne de commande, appuyez sur CTRL+C.</li>
+
+<li>Vous ne pouvez pas exécuter la commande <b>defrag</b> et le Défragmenteur de disque en même temps. Si vous utilisez le Défragmenteur de disque pour défragmenter un volume et que vous exécutez la commande <b>defrag</b> sur la ligne de commande, la commande <b>defrag</b> n'aboutit pas. Inversement, si vous exécutez la commande <b>defrag</b> et que vous lancez le Défragmenteur de disque, les options de défragmentation ne sont pas disponibles.</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../defrag/defrag_overview.htm">Défragmenteur de disque</a></li><li><a href="defrag.htm">Defrag</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="chkdsk.htm">Chkdsk</a></li><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

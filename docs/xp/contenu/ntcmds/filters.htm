@@ -1,0 +1,198 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de filtres</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Utilisation de filtres</h1>
+
+<p>
+
+Utilisé conjointement avec le caractère de redirection de commande (|), un filtre de commande est une commande à l'intérieur d'une commande qui lit l'entrée d'une commande, transforme l'entrée et écrit la sortie. Les commandes filtre vous permettent de trier, d'afficher et de sélectionner les données de sortie d'une commande. </p>
+
+
+
+<p>Les commandes filtre assurent la division, la réorganisation ou l'extraction d'une partie des informations qui les traversent. Le tableau suivant répertorie les commandes filtre disponibles dans Windows&nbsp;XP.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><a href="more.htm"><b>more</b></a></td>
+
+<td>Affiche le contenu d'un fichier ou la sortie d'une commande dans une fenêtre d'invite de commande à la fois.</td>
+
+</tr>
+
+<tr>
+
+<td><a href="find.htm"><b>find</b></a></td>
+
+<td>Recherche dans les fichiers et les sorties de commande les caractères que vous spécifiez.</td>
+
+</tr>
+
+<tr>
+
+<td><a href="sort.htm"><b>sort</b></a></td>
+
+<td>Trie par ordre alphabétique les fichiers et les sorties de commandes.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Pour envoyer des données d'entrée à une commande filtre à partir d'un fichier, utilisez le signe &lt;. Si vous voulez que la commande filtre reçoive ses données d'entrée à partir d'une autre commande, utilisez le signe |. </p>
+
+<h2>Utilisation de la commande more</h2>
+
+<p>
+
+La commande <b>more</b> affiche le contenu d'un fichier ou la sortie d'une commande dans une fenêtre d'invite de commande à la fois. Par exemple, pour afficher le contenu d'un fichier appelé List.txt dans une fenêtre d'invite de commande à la fois, tapez&nbsp;: </p>
+
+<p>
+
+<b>more &lt; list.txt </b></p>
+
+<p>
+
+Une fenêtre d'invite de commande apparaît, suivie de l'invite <code>-- More --</code> qui s'affiche au bas de la fenêtre. Pour faire apparaître la fenêtre d'invite de commande suivants, appuyez sur n'importe quelle touche du clavier, à l'exception de la touche PAUSE. Pour arrêter la commande sans examiner la suite des informations, appuyez sur CTRL+C.</p>
+
+<p>
+
+Vous pouvez utiliser la commande <b>more</b> lorsque vous travaillez à l'aide d'une commande qui génère plusieurs fenêtres d'invite de commande de sortie. Supposons que vous vouliez examiner l'arborescence des répertoires de votre disque dur, par exemple. Si vous avez plus de répertoires que Windows&nbsp;ne peut en afficher dans la fenêtre d'invite de commande, vous pouvez utiliser la commande <b>tree</b> avec un signe | et une commande <b>more</b>, comme suit&nbsp;: </p>
+
+<p>
+
+<b>tree c:\ | more </b></p>
+
+<p>
+
+La première fenêtre d'invite de commande de sortie de la commande <b>tree</b> apparaît, suivie de l'invite <code>-- More --</code>.  La sortie s'interrompt jusqu'à ce que vous appuyiez sur une touche quelconque du clavier, à l'exception de PAUSE. </p>
+
+<h2>Utilisation de la commande find</h2>
+
+<p>
+
+La commande <b>find</b> recherche dans les fichiers la chaîne ou le texte que vous spécifiez. Cmd.exe affiche toutes les lignes qui correspondent à la chaîne ou au texte que vous spécifiez dans la fenêtre d'invite de commande. Vous pouvez utiliser la commande <b>find</b> en tant que commande filtre ou que commande Windows&nbsp;XP standard. Pour plus d'informations sur l'utilisation de <b>find</b> en tant que commande standard, consultez <a id="specLoc" href="find.htm">Gérer les utilisateurs et les ordinateurs</a>. </p>
+
+<p>
+
+Pour utiliser <b>find</b> en tant que commande filtre, vous devez inclure un signe &lt; (inférieur à) et la chaîne ou le texte que vous recherchez. Par défaut, les recherches de <b>find</b> respectent la casse. La commande ci-dessous, par exemple, recherche toutes les occurrences de la chaîne &ldquo;&nbsp;Côte du Pacifique&nbsp;&rdquo; dans le fichier Commerce.txt&nbsp;: </p>
+
+<p>
+
+<b>find &quot;Côte du Pacifique&quot; &lt; commerce.txt </b></p>
+
+<p>
+
+La sortie ne comprend aucune occurrence de &quot;côte du pacifique&quot;. Elle comprend uniquement les occurrences de l'expression &quot;Côte du Pacifique&quot; en majuscules uniquement.</p>
+
+<p>
+
+Pour enregistrer la sortie de la commande <b>find</b> au lieu de l'afficher dans la fenêtre d'invite de commande, utilisez un signe supérieur à (&gt;) et spécifiez le nom du fichier où vous voulez stocker la sortie. La commande suivante, par exemple, recherche les occurrences de la chaîne &ldquo;Côte du Pacifique&rdquo; dans le fichier Commerce.txt et les enregistre dans le fichier Nouvcommerce.txt&nbsp;: </p>
+
+<p>
+
+<b>find &quot;Côte du Pacifique&quot; &lt; commerce.txt &gt; nouvcommerce.txt </b></p>
+
+<h2>Utilisation de la commande sort</h2>
+
+<p>La commande <b>sort</b> trie par ordre alphabétique les lignes d'un fichier texte ou les données de sortie d'une commande. Par exemple, la commande suivante trie le contenu d'un fichier nommé List.txt et affiche les résultats dans la fenêtre d'invite de commande&nbsp;: </p>
+
+<p>
+
+<b>sort &lt; list.txt </b></p>
+
+<p>
+
+Dans cet exemple, la commande <b>sort</b> trie les lignes du fichier List.txt par ordre alphabétique et affiche le résultat de l'opération sans modifier le fichier. Pour enregistrer la sortie de la commande <b>sort </b> au lieu de l'afficher, tapez un signe supérieur à (&gt;) et un nom de fichier. Par exemple, pour classer dans l'ordre alphabétique les lignes du fichier List.txt et enregistrer le résultat dans le fichier Listalph.txt, tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<b>sort &lt; list.txt &gt; listalph.txt </b></p>
+
+<p>
+
+Pour trier la sortie d'une commande, tapez la commande, le signe |, puis tapez <b>sort</b> (c'est-à-dire, <i>commande</i><b> | sort</b>). Par exemple, la commande suivante trie les lignes qui comprennent la chaîne &quot;Jeanson&quot; (c'est-à-dire, la sortie de la commande <b>find</b>) par ordre alphabétique&nbsp;: </p>
+
+<p>
+
+<b>find &quot;Jeanson&quot; listdiff.txt | sort </b></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

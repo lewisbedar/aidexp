@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Verbes</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="WMIC_Commands">Verbes</a></h1>
+
+
+
+La plupart des alias prennent en charge les verbes ci-dessous. Ils peuvent également prendre en charge d'autres verbes. Pour utiliser des verbes dans la ligne de commande WMI, entrez le nom de l'alias suivi du verbe (consultez l'aide de l'alias pour plus de détails, au moyen de la syntaxe <b>&lt;alias&gt; /?</b>). Si un alias ne prend pas en charge un verbe, vous obtenez le message «&nbsp;Le fournisseur ne prend pas en charge l'opération tentée&nbsp;».
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Verbe</th>
+
+<th>Action</th>
+
+<th>Paramètres ou options propres au verbe</th>
+
+<th>Exemple</th>
+
+</tr>
+
+<tr>
+
+<td>ASSOC</td>
+
+<td>Renvoie le résultat de la requête&nbsp;: <code>Associators of {&lt;objet wmi&gt;}</code> où &lt;objet wmi&gt; est le chemin de l'objet en cours si la commande PATH ou CLASS est utilisée. Sinon, la requête est appelée pour chaque instance de l'alias.</td>
+
+<td>Éventuellement un format de fichier de sortie, TABLE ou MOF</td>
+
+<td>PROCESS ASSOC</td>
+
+</tr>
+
+<tr>
+
+<td>CALL</td>
+
+<td>Exécute des méthodes.</td>
+
+<td>Le cas échéant, méthode et liste de paramètres. Les paramètres de la liste de paramètres sont séparés par des virgules. Utilisez la syntaxe <b>CALL /?</b> afin d'obtenir la liste des méthodes disponibles et leurs paramètres pour l'alias en cours.</td>
+
+<td>PROCESS CALL </td>
+
+</tr>
+
+<tr>
+
+<td>CREATE</td>
+
+<td>Crée une instance et définit les valeurs de ses propriétés (ce verbe ne permet pas de créer une classe).</td>
+
+<td>Les propriétés correspondent à des valeurs et sont séparées par des virgules. Utilisez la syntaxe <b>CREATE /?</b> pour obtenir la liste des noms de propriétés de l'alias.</td>
+
+<td>ENVIRONMENT CREATE NAME=&quot;TEMP&quot;,VARIABLEVALUE=&quot;NEW&quot;</td>
+
+</tr>
+
+<tr>
+
+<td>DELETE</td>
+
+<td>Supprime l'instance en cours du jeu d'instances (ce verbe permet également de supprimer une classe).</td>
+
+<td>/INTERACTIVE (présence d'invite de confirmation) ou /NOINTERACTIVE (absence d'invite de confirmation)</td>
+
+<td>chemin DELETE</td>
+
+</tr>
+
+<tr>
+
+<td>GET</td>
+
+<td>Opérations d'obtention des propriétés. </td>
+
+<td>Option ou nom de propriété. Consultez ci-après le tableau des options de GET. La syntaxe <b>GET /?</b> permet également d'obtenir la liste des options et noms de propriétés de l'alias.</td>
+
+<td>PROCESS GET NAME</td>
+
+</tr>
+
+<tr>
+
+<td>LIST</td>
+
+<td>Affiche les données. LIST est le verbe par défaut.</td>
+
+<td>Consultez ci-après les tableaux d'adverbes et d'options de LIST.</td>
+
+<td>PROCESS LIST BRIEF</td>
+
+</tr>
+
+<tr>
+
+<td>SET</td>
+
+<td>Opérations de définition des propriétés.</td>
+
+<td>Les propriétés correspondent à des valeurs et sont séparées par des virgules. Utilisez la syntaxe <b>SET /?</b> pour obtenir la liste des noms de propriétés de l'alias.</td>
+
+<td>ENVIRONMENT SET NAME=&quot;TEMP&quot;,VARIABLEVALUE=&quot;NEW&quot;</td>
+
+</tr>
+
+</table>
+
+
+
+Le verbe <b>List</b> possède les adverbes ci-dessous. Pour utiliser des adverbes dans la ligne de commande WMI, entrez le nom de l'alias suivi d'un verbe et d'un adverbe (consultez l'aide de l'alias pour plus de détails, au moyen de la syntaxe <b>&lt;alias&gt; /?</b>).
+
+<table width="100%">
+
+<tr>
+
+<th>Adverbe</th>
+
+<th>Résultats</th>
+
+</tr>
+
+<tr>
+
+<td>BRIEF</td>
+
+<td>Ensemble fondamental de propriétés.</td>
+
+</tr>
+
+<tr>
+
+<td>FULL</td>
+
+<td>Ensemble complet des propriétés. Il s'agit de l'ensemble par défaut des propriétés LIST.</td>
+
+</tr>
+
+<tr>
+
+<td>INSTANCE</td>
+
+<td>Uniquement les chemins d'instance.</td>
+
+</tr>
+
+<tr>
+
+<td>STATUS</td>
+
+<td>État des objets.</td>
+
+</tr>
+
+<tr>
+
+<td>SYSTEM</td>
+
+<td>Propriétés Système</td>
+
+</tr>
+
+<tr>
+
+<td>Format utilisateur ou propre à l'alias.</td>
+
+<td>Les formats utilisateur ou propres à l'alias peuvent être définis à partir de listes distinctes de propriétés et d'un format à utiliser pour leur affichage.</td>
+
+</tr>
+
+</table>
+
+
+
+Le verbe <b>List</b> possède les options ci-dessous. Pour utiliser des options propres à un verbe dans la ligne de commande WMI, entrez le nom de l'alias puis une option et, éventuellement, des verbes et des adverbes (consultez l'aide de l'alias pour plus de détails, au moyen de la syntaxe <b>&lt;alias&gt; /?</b>).
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Option</th>
+
+<th>Effet</th>
+
+</tr>
+
+<tr>
+
+<td>/TRANSLATE:&lt;table de traduction&gt;</td>
+
+<td>Renvoie le texte issu de la ligne de commande à partir de la table de traduction spécifiée par la commande.</td>
+
+</tr>
+
+<tr>
+
+<td>/EVERY:&lt;intervalle&gt;</td>
+
+<td>Renvoie des valeurs toutes les X secondes, X étant déterminé par l'intervalle.</td>
+
+</tr>
+
+<tr>
+
+<td>/FORMAT:&lt;spécificateur de format&gt;</td>
+
+<td>Spécifie un mot clé ou un nom de fichier XSL pour mettre en forme les données, comme indiqué dans la remarque ci-après.</td>
+
+</tr>
+
+</table>
+
+
+
+Le verbe <b>Get</b> possède les options ci-dessous.
+
+ 	
+
+<table width="100%">
+
+<tr>
+
+<th>Option</th>
+
+<th>Effet</th>
+
+</tr>
+
+<tr>
+
+<td>/VALUE</td>
+
+<td>La mise en forme du résultat fait apparaître le nom de la propriété et chaque valeur sur une ligne distincte.</td>
+
+</tr>
+
+<tr>
+
+<td>/ALL</td>
+
+<td>Le résultat a la forme d'un tableau. /ALL est le format de sortie par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td>/TRANSLATE:&lt;table de traduction&gt;</td>
+
+<td>Renvoie le texte issu de la ligne de commande à partir de la table de traduction spécifiée par la commande.</td>
+
+</tr>
+
+<tr>
+
+<td>/EVERY:&lt;intervalle&gt;</td>
+
+<td>Renvoie des valeurs toutes les X secondes, X étant déterminé par l'intervalle.</td>
+
+</tr>
+
+<tr>
+
+<td>/FORMAT:&lt;spécificateur de format&gt;</td>
+
+<td>Spécifie un mot clé ou un nom de fichier XSL pour mettre en forme les données, comme indiqué dans la remarque ci-après.</td>
+
+</tr>
+
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+      Dans le cas des verbes <b>List</b> et <b>Get</b>, le spécificateur de format permet de désigner le nom d'un fichier XSL ou les formats standard <b>TABLE</b> et <b>MOF</b>. <b>/FORMAT:TABLE</b> est équivalent à <b>/ALL</b>, qui est le format de sortie par défaut. Le résultat au format MOF peut être capturé dans un fichier (à l'aide de l'option <b>/RECORD</b>) puis ce fichier peut être compilé au moyen du fichier Mofcomp.exe sur un autre ordinateur en vue de son importation dans l'infrastructure WMI d'un autre système. Toutefois, veillez à ce que les propriétés propres à un ordinateur soient correctement modifiées par rapport à l'autre ordinateur.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+Les exemples suivants illustrent l'utilisation des verbes et de leurs adverbes et options&nbsp;:
+
+<ul>
+
+    <li>
+
+    <pre><code>PROCESS GET NAME /FORMAT:XML.XSL /TRANSLATE:BASICXML</code></pre>
+
+	<p>Les noms de processus sont générés au format XML. L'absence de l'option <b>/TRANSLATE</b> générerait l'affichage des caractères entourant les valeurs dans leur format HTML.</p>
+
+    </li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+

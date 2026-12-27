@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Ajouter des ordinateurs &eacute;trangers &agrave; un site</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour ajouter des ordinateurs &eacute;trangers &agrave; un site</p>
+
+<ol><a name="OL_759459405"></a>
+<li>Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sites et services Active Directory</a>.</li>
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Afficher le n&oelig;ud des services</b>.</li>
+<li>Dans l'arborescence de la console, cliquez sur avec le bouton droit sur <b>MsmqServices</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Sites et services Active Directory</li>
+			<li class="branch">Services</li> 
+			<li class="branch">MsmqServices</li> 
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Nouvel ordinateur &eacute;tranger</b> pour ouvrir la bo&icirc;te de dialogue <b>Nouvel objet&nbsp;-&nbsp;Ordinateur &eacute;tranger</b>.</li>
+<li>Dans la zone de texte <b>Nom de l'ordinateur</b>, tapez le nom de l'ordinateur &eacute;tranger, et, dans la zone de liste <b>Site &eacute;tranger</b>, s&eacute;lectionnez le nom du site &eacute;tranger auquel l'ordinateur sera ajout&eacute; &agrave; partir de la liste des sites &eacute;trangers disponibles.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Vous pouvez d&eacute;marrer les Sites et services Active Directory ainsi que les Utilisateurs et ordinateurs Active Directory en ouvrant <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP Professional</noloc> pour acc&eacute;der aux services Terminal server sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> ou un serveur membre disposant des composants logiciels enfichables install&eacute;s. Les composants logiciels enfichables Sites et services Active Directory et Utilisateurs et ordinateurs Active Directory ne sont pas fournis avec <noloc>Windows&nbsp;XP Professional</noloc> et ne peuvent &ecirc;tre install&eacute;s sur un ordinateur fonctionnant sous <noloc>Windows&nbsp;XP Professional</noloc> en installant les Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques&nbsp;connexes.</li>
+<li>Cette proc&eacute;dure cr&eacute;e deux objets dans Active Directory pour l'ordinateur &eacute;tranger. L'un est un objet ordinateur dans le conteneur Ordinateurs. Cet objet est similaire &agrave; un objet ordinateur ordinaire. L'autre est un objet msmq (Configuration MSMQ), qui est cr&eacute;&eacute; sous l'objet ordinateur et contient un pointeur vers le site &eacute;tranger dans l'attribut <b>MSMQ-Sites</b>.</li>  
+<li>Vous devez cr&eacute;er un site non-Windows&nbsp;2000 avant de pouvoir ajouter un ordinateur &eacute;tranger au site. Pour plus d'informations sur la cr&eacute;ation d'un site non-Windows&nbsp;2000, consultez Voir aussi.</li>
+<li>Lorsque vous tapez le nom d'un ordinateur &eacute;tranger dans la bo&icirc;te de dialogue <b>Nouvel ordinateur &eacute;tranger</b>, cela ne garantit pas que des messages peuvent y &ecirc;tre envoy&eacute;s.</li>
+<li>Un lien de routage d&eacute;finit l'itin&eacute;raire pour la connectivit&eacute; entre deux sites, et un portail de site est un serveur de routage Message&nbsp;Queuing ou l'un des serveurs de ce type sur lesquels le trafic des messages entre deux sites est configur&eacute; pour le transfert. Pour plus d'informations sur les liens de routage, les portails de site et la mani&egrave;re dont ils sont utilis&eacute;s pour router les messages, consultez la section Rubriques connexes.</li>
+<li>Un serveur de routage Message Queuing qui ex&eacute;cute une application de connecteur et qui a &eacute;t&eacute; configur&eacute; en tant que passerelle de site pour un lien de routage entre son site et le site &eacute;tranger doit &eacute;galement &ecirc;tre ajout&eacute; au site &eacute;tranger. Pour cela, effectuez la t&acirc;che suivante&nbsp;:
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>msmq</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>
+			<li class="branch">Contr&ocirc;leurs de domaine</li>	
+			<li class="branch"><i>ServeurApplicable</i></li>
+			<li class="branch">msmq</li>
+		</ul>
+	</div></ol>
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+<li>Sur la page <b>Sites</b>, s&eacute;lectionnez le site &eacute;tranger sous <b>Tous les sites</b>, puis cliquez sur <b>Ajouter</b> pour ajouter ce site &agrave; la liste des sites o&ugrave; r&eacute;side ce serveur et pour l'ajouter ainsi au site &eacute;tranger.</li>
+</ol>
+<li>Les messages ne peuvent &ecirc;tre envoy&eacute;s par transport HTTP vers des ordinateurs &eacute;trangers.</li>
+</ul>
+
+<p><span class="connexes">Related Topics</span><ul><li><a href="sag_msmqconcepts4_3.htm">Administration d&#x27;un réseau Message Queuing</a></li><li><a href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a></li><li><a href="sag_msmqconcepts1_2.htm">Routage de messages</a></li><li><a href="msmq_comp_create_foreign_site.htm">Créer des sites non-Windows 2000</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul></p>
+
+</body>
+</html>
+

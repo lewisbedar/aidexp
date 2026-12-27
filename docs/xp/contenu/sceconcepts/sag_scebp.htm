@@ -1,0 +1,122 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Métodes conseillées pour l'utilisation des modèles de sécurité</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="a_sag_SCEbp">Méthodes conseillées</a></h1>
+
+
+
+<h2>Utilisez les modèles correctement</h2>
+
+<ul>
+
+<li>Ne modifiez jamais le modèle Setup security.inf, car il permet de réappliquer les paramètres de sécurité par défaut.</li>
+
+<li>N'appliquez jamais Le modèle Setup security.inf à une stratégie de groupe. Vous ne devez l'appliquer qu'à l'ordinateur local via le composant Configuration et analyse de la sécurité. Ce modèle, modifié au cours de l'installation, est propre à chaque ordinateur.  Il contient une grande quantité de données et peut dégrader les performances s'il est appliqué via une stratégie de groupe, car il réactualise la stratégie périodiquement.</li>
+
+<li>
+
+N'appliquez pas le modèle Compatible aux contrôleurs de domaine.  Par exemple, n'importez pas le modèle Compatible vers l'objet Stratégie de groupe du domaine par défaut ou Stratégie de groupe du contrôleur de domaine par défaut. 
+
+</li>
+
+</ul>
+
+<h2>Soyez prudent lorsque vous modifiez des modèles prédéfinis</h2>
+
+
+
+<ul>
+
+<li>
+
+Au lieu de modifier un modèle prédéfini, personnalisez-le, puis enregistrez les modifications sous un autre nom de modèle.
+
+</li>
+
+<li>
+
+N'appliquez pas à votre ordinateur ou à votre réseau des modèles de sécurité prédéfinis ou récemment créés sans les tester, pour vous assurer qu'ils conservent le niveau de fonctionnalités d'application approprié. 
+
+</li>
+
+</ul>
+
+
+
+<h2>Choisissez le niveau par défaut d'accès à l'ordinateur approprié </h2>
+
+<ul>
+
+<li>
+
+Pour déterminer le niveau par défaut d'accès à l'ordinateur dont bénéficieront les utilisateurs, vous devez prendre en compte la base d'applications installées qui doit être prise en charge.  Pour plus d'informations, consultez <a id="specLoc" href="sce_upgrade_and_clean.htm">Application d'une stratégie de sécurité</a>.
+
+</li>
+
+</ul>
+
+
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="../scmconcepts/sag_scmbp.htm">Méthodes conseillées pour la configuration et l'analyse de la sécurité</a> et <a id="specLoc" href="../secsetconcepts/ss_bp.htm">Méthodes conseillées pour les paramètres de sécurité</a>.</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

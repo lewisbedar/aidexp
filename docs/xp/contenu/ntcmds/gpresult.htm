@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Gpresult</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Gpresult</h1>
+
+
+
+<p>Affiche les paramètres de stratégie de groupe et le jeu de stratégie résultant (RSOP) pour un utilisateur ou un ordinateur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>gpresult</b></nobr> <nobr>[<b>/s</b> <i>Ordinateur</i> [<b>/u</b> <i>Domaine\Utilisateur</i> <b>/p</b> <i>MotDePasse</i>]]</nobr> <nobr>[<b>/user</b> <i>NomUtilisateurCible</i>]</nobr> <nobr>[<b>/scope</b> {<b>user</b>|<b>computer</b>}]</nobr> <nobr>[<b>/v</b>]</nobr> <nobr>[<b>/z</b>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><b>/s</b> <i>Ordinateur</i></dt>
+
+<dd>Spécifie le nom ou l'adresse IP d'un ordinateur distant. (N'utilisez pas de barres obliques inverses.) Il s'agit par défaut de l'ordinateur local.</dd>
+
+
+
+<dt><b>/u</b> <i>Domaine</i>\<i>Utilisateur</i></dt>
+
+<dd>Exécute la commande avec les autorisations de compte de l'utilisateur spécifié par <i>Utilisateur</i> ou <i>Domaine</i>\<i>Utilisateur</i>. L'autorisation par défaut est celle de l'utilisateur qui a actuellement ouvert une session sur l'ordinateur qui émet la commande.</dd>
+
+
+
+<dt><b>/p</b> <i>MotDePasse</i></dt>
+
+<dd>Spécifie le mot de passe du compte d'utilisateur spécifié par le paramètre <nobr><b>/u</b></nobr>.</dd>
+
+
+
+<dt><b>/user</b> <i>NomUtilisateurCible</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur dont les données RSOP doivent être affichées.</dd>
+
+
+
+<dt><b>/scope</b> {<b>user</b>|<b>computer</b>}</dt>
+
+<dd>Affiche les résultats pour <b>user</b> ou <b>computer</b>. Les valeurs valides pour le paramètre <nobr><b>/scope</b></nobr> sont <b>user</b> ou <b>computer</b>. Si vous omettez le paramètre <b>/scope</b>, <b>gpresult</b> affiche les paramètres <b>user</b> et <b>computer</b>.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+<dd>Spécifie que le résultat affiché doit comporter des informations détaillées.</dd>
+
+
+
+<dt><b>/z</b></dt>
+
+<dd>Spécifie que le résultat affiché doit comporter toutes les informations disponibles sur la stratégie de groupe. Étant donné que ce paramètre produit davantage d'informations que le paramètre <b>/v</b>, redirigez le résultat vers un fichier texte (par exemple, <b>gpresult /z &gt;strategi.txt</b>).</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>La stratégie de groupe constitue l'outil principal d'administration permettant de définir et de contrôler le comportement des programmes, des ressources réseau et du système d'exploitation vis-à-vis des utilisateurs et des ordinateurs, au sein d'une organisation. Dans un environnement Active Directory, la stratégie de groupe est appliquée aux utilisateurs ou aux ordinateurs en fonction de leur appartenance à des sites, à des domaines ou à des unités d'organisation.</li>
+
+<li>Étant donné que vous pouvez appliquer des niveaux de stratégies superposés à un ordinateur ou un utilisateur, la fonctionnalité Stratégie de groupe génère un jeu de stratégie résultant lors de l'ouverture de session. <b>Gpresult</b> affiche le jeu de stratégie résultant appliqué à l'ordinateur pour l'utilisateur spécifié lors de l'ouverture de session.</li>
+
+</ul>
+
+<h2>Exemples</h2>
+
+<p>Les exemples suivants montrent comment utiliser la commande <b>gpresult</b>&nbsp;:</p>
+
+<p><b><nobr>gpresult /user NomUtilisateurCible /scope computer</nobr><br> <nobr>gpresult /s srvmain /u maindom\hiropln /p p@ssW23 /user NomUtilisateurCible /scope USER</nobr><br> <nobr>gpresult /s srvmain /u maindom\hiropln /p p@ssW23 /user NomUtilisateurCible /z &gt;strategi.txt</nobr><br> <nobr>gpresult /s srvmain /u maindom\hiropln /p p@ssW23</nobr></b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li></ul></p>
+
+</body>
+
+</html>

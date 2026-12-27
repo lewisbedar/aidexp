@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Créer des méthodes de sécurité pour l'échange de clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_key_exchange_sm">Pour créer des méthodes de sécurité pour l'échange de clés</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier. </li>
+<li>Cliquez sur l'onglet <b>Général</b>, sur <b>Avancé</b>, puis sur <b>Méthodes</b>.</li>
+<li>Cliquez sur <b>Ajouter</b>. Si vous voulez reconfigurer une méthode existante, double-cliquez sur celle-ci.</li>
+
+<li>Sélectionnez un paramètre dans <b>Algorithme d'intégrité</b>&nbsp;:</li>
+<ul>
+<li>Cliquez sur <b>MD5</b> pour utiliser une clé&nbsp;128&nbsp;bits (plus rapide).</li>
+<li>Cliquez sur <b>SHA1</b> pour utiliser une clé&nbsp;160&nbsp;bits (sécurité renforcée et compatible avec FIPS [Federal Information Processing Standard]). </li>
+</ul>
+<li>Sélectionnez un paramètre dans <b>Algorithme de cryptage</b>&nbsp;:</li>
+<ul>
+<li>Cliquez sur <b>3DES</b> pour utiliser l'algorithme Triple DES (Data Encryption Standard) et trois clés&nbsp;56&nbsp;bits uniques.</li>
+<li>Cliquez sur <b>DES</b> pour utiliser l'algorithme DES et une seule clé&nbsp;56&nbsp;bits. Choisissez cette option si vous devez vous connecter à des ordinateurs ne disposant pas de l'algorithme 3DES ou si vous pouvez vous passer de la sécurité renforcée et éviter l'utilisation des ressources propres à 3DES.</li>
+</ul>
+<li>Sélectionnez un paramètre pour <b>Groupe Diffie-Hellman</b> afin de définir la longueur du support de gestion des clés de base utilisé pour générer les clés réelles&nbsp;: </li>
+<ul>
+<li>Cliquez sur <b>Basse&nbsp;(1)</b> pour générer un support de gestion des clés principales de 768&nbsp;bits.</li>
+<li>Cliquez sur <b>Moyenne&nbsp;(2)</b> pour générer un support de gestion des clés principales de 1024&nbsp;bits (sécurité renforcée).</li>
+</ul>
+</ol>
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+<li>Certaines parties de services associés à IPSec sont le fruit d'une collaboration entre Microsoft et Cisco Systems, Inc.</li>
+<li>Une méthode de sécurité pour l'échange de clés résulte de la combinaison de trois paramètres&nbsp;: algorithme d'intégrité, algorithme de cryptage et groupe Diffie-Hellman. Pour que les négociations réussissent, l'initiateur et le répondeur doivent posséder une méthode en commun, c'est-à-dire qui utilise les mêmes paramètres.</li>
+<li>Cliquez sur <b>Supprimer</b> pour supprimer la méthode de sécurité sélectionnée.</li>
+<li>Cliquez sur <b>Monter</b> pour remonter la méthode de sécurité sélectionnée d'un niveau. Répétez cette procédure jusqu'à ce que la méthode de sécurité présente le degré de priorité souhaité.</li>
+<li>Cliquez sur <b>Descendre</b> pour baisser la méthode de sécurité sélectionnée d'un niveau. Répétez cette procédure jusqu'à ce que la méthode de sécurité présente le degré de priorité souhaité.</li>
+<li>Pour plus d'informations sur les paramètres cryptographiques, consultez Rubriques connexes.</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_key_exchange.htm">Configurer l&#x27;échange de clés</a></li><li><a href="sag_ipseckeyexchgsm.htm">Méthodes d&#x27;échange de clés</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="sag_ipsec_und6.htm">Intégrité des données à l&#x27;aide de fonctions de hachage</a></li><li><a href="sag_ipsec_und7.htm">Confidentialité des données par le cryptage</a></li><li><a href="sag_ipsec_und8.htm">Gestion des clés</a></li></ul></p>
+</body>
+</html>
+
+ 

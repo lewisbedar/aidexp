@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Propagation des informations d'erreur étendue</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Propagation des informations d'erreur étendue</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Appel de procédure distante\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique à l'exécution RPC qu'il doit générer les informations d'erreur étendues lorsqu'une erreur se produit.</p><p>Les informations d'erreur étendues comprennent l'heure locale à laquelle l'erreur s'est produite, la version RPC, et le nom de l'ordinateur sur lequel l'erreur s'est produite ou a été propagée. Les programmes peuvent récupérer les informations d'erreur étendues en utilisant les interfaces de programmation d'application Windows standard (API).</p><p>Si vous désactivez ce paramètre, ou si vous ne le configurez pas, l'exécution RPC ne génère qu'un code d'état afin d'indiquer une condition d'erreur.</p><p>Pour utiliser ce paramètre, activez le paramètre et sélectionnez un type de réponse d'erreur à partir de la liste déroulante.</p><p>-- Inactif désactive toutes les informations d'erreur étendues pour tous les processus. RPC ne génère qu'un code d'erreur.</p><p>-- Actif avec exceptions active les informations d'erreur étendues, mais vous permet de les désactiver pour les processus sélectionnés. Pour désactiver les informations d'erreur étendues pour un processus alors que ce paramètre est actif, la commande qui démarre le processus doit commencer par une des chaînes du champ Exception d'informations d'erreur étendues.</p><p>-- Inactif avec exceptions désactive les informations d'erreur étendues, mais vous permet les activer pour les processus sélectionnés. Pour activer les informations d'erreur étendues pour un processus alors que ce paramètre est actif, la commande qui démarre le processus doit commencer par une des chaînes du champ Exception d'informations d'erreur étendues.</p><p>-- Actif active les informations d'erreur étendues pour tous les processus.</p><p>Remarque : pour obtenir des informations sur le champ Exception d'informations d'erreur étendues, consultez le Kit de ressources techniques de Windows 2000 (SDK).</p><p>Remarque : les informations d'erreur étendues sont formatées pour être compatibles avec d'autre systèmes d'exploitation et les systèmes d'exploitation Microsoft de version antérieure, mais seuls les systèmes d'exploitation Microsoft récents peuvent lire et répondre à ces informations.</p><p>Remarque : le paramètre par défaut, Inactif, est conçu pour les systèmes où les informations d'erreur étendues sont considérées comme étant critiques et ne devraient pas être rendues disponibles à distance.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

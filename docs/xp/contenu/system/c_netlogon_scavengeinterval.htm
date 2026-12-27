@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Intervalle de nettoyage</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Intervalle de nettoyage</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session réseau\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine l'intervalle pendant lequel l'ouverture de session réseau effectue les opérations de nettoyage suivantes :</p><p>- Vérifie si un mot de passe sur un canal sécurisé doit être modifié et le modifie si nécessaire.</p><p>- Sur les contrôleurs de domaine, découvre un contrôleur de domaine qui n'a pas été découvert.</p><p>- Sur le contrôleur de domaine principal, tente d'ajouter le nom NetBIOS &lt;NomDomaine&gt;[1B] s'il n'a pas déjà été correctement ajouté.</p><p>Aucune de ces opérations n'est critique. La valeur optimale est de 15 minutes pour tous les cas sauf les plus extrêmes. Par exemple, si un contrôleur de domaine est séparé d'un domaine approuvé par une ligne coûteuse (tel RNIS), ce paramètre peut être ajusté à une valeur supérieure pour éviter la découverte automatique fréquente des contrôleurs de domaine dans un domaine approuvé.</p><p>Pour activer le paramètre, cliquez sur Activer et spécifiez l'intervalle en secondes.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

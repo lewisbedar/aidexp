@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Problèmes de sécurité IP</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Problèmes de sécurité IP</h1>
+
+<p>Un réseau non sécurisé, qu'il soit privé ou public, est vulnérable dans la mesure où il est accessible et peut être surveillé sans autorisation. Une attaque interne peut être le résultat d'une sécurité médiocre sur l'intranet, voire inexistante. Un réseau privé est également sujet à des risques externes, que recèlent les connexions à Internet et aux extranets. À lui seul, le contrôle d'accès des utilisateurs par mot de passe ne suffit pas à protéger les données transmises via un réseau.</p>
+
+<h2>Types courants d'attaques d'un réseau</h2>
+
+<p>Faute de mesures et de contrôles de sécurité, les données sont sujettes aux attaques. Ces intrusions peuvent être passives, lorsque les informations sont uniquement surveillées, mais également actives, quand les informations sont modifiées en vue de corrompre ou de détruire intentionnellement les données ou le réseau lui-même. Si vous n'avez pas mis en place un plan de sécurité, votre réseau et vos données peuvent faire l'objet de différents types d'attaques&nbsp;:</p>
+
+<h3>Écoute clandestine </h3>
+
+<p>En général, la majorité des communications réseau se font dans un format en texte brut (non crypté), ce qui permet à un intrus qui serait parvenu à accéder aux chemins de données sur le réseau de surveiller et d'interpréter le trafic (en somme, de lire les informations). Un intrus qui pratique l'écoute clandestine des communications se rend coupable de surveillance (d'espionnage )de trafic, généralement au moyen de renifleurs. La surveillance du réseau par ce procédé que l'on nomme écoute constitue en règle générale le plus sérieux des problèmes de sécurité auxquels sont confrontés les administrateurs dans une entreprise. En l'absence de services de cryptage renforcé basés sur la cryptographie, les données peuvent être lues par des tiers tout au long de leur cheminement sur le réseau.</p>
+
+<h3>Modification des données</h3>
+
+<p>Après qu'un intrus est parvenu à lire des données, l'étape logique suivante consiste souvent à modifier celles-ci. La modification des données du paquet intercepté peut s'effectuer à l'insu de l'expéditeur ou du récepteur. Même si la confidentialité n'est pas indispensable pour toutes les communications, personne ne souhaite voir l'un de ses messages modifié pendant son transit. Lors de l'envoi de demandes d'achat, par exemple, il est impensable que les articles, montants ou informations de facturation puissent être modifiés. </p>
+
+
+<h3>Usurpation d'identité (emploi d'adresses IP factices)</h3>
+
+<p>La plupart des réseaux et systèmes d'exploitation utilisent l'adresse IP pour attester la validité d'un ordinateur sur le réseau. Dans certaines situations, l'emploi d'une adresse IP factice est possible. Ce processus est appelé «&nbsp;usurpation d'identité&nbsp;». Un intrus peut recourir à des programmes spéciaux pour créer des paquets IP qui semblent provenir d'adresses valides dans l'intranet d'une organisation.</p>
+
+<p>Après s'être infiltré dans le réseau au moyen d'une adresse IP valide, l'intrus peut modifier, rediriger ou supprimer des données. Il peut également se livrer à d'autres types d'attaques, comme le décrivent les sections suivantes.</p>
+
+<h3>Attaques par mot de passe</h3>
+
+<p>Le contrôle d'accès protégé par mot de passe est une mesure couramment rencontrée dans la plupart des systèmes d'exploitation et plans de sécurité d'un réseau. L'accès à un ordinateur et aux ressources réseau est alors régi par un nom d'utilisateur et un mot de passe. </p>
+
+<p>Les anciennes versions de composants de systèmes d'exploitation ne protégeaient pas toujours les informations d'identité à mesure que celles-ci parcouraient le réseau en vue de leur validation. Dans ce genre de situation, un intrus peut, grâce à l'écoute clandestine, prendre connaissance d'un nom d'utilisateur et d'un mot de passe valides et ensuite les utiliser pour accéder au réseau en se faisant passer pour un utilisateur autorisé. </p>
+
+<p>L'intrus qui se sert d'un compte d'utilisateur valide a les mêmes droits que le véritable utilisateur. Par conséquent, si ce dernier possède les droits d'administrateur, l'intrus peut créer des comptes supplémentaires, qu'il utilisera pour accéder au réseau par la suite.</p>
+
+<p>Dès qu'un intrus s'est infiltré dans un réseau au moyen d'un compte valide, il peut&nbsp;:</p>
+
+<ul>
+<li>
+se procurer des listes de noms d'ordinateurs et d'utilisateurs valides, mais aussi d'informations réseau&nbsp;;
+</li>
+<li>
+modifier les configurations du réseau et des serveurs, y compris les tables de routage et les contrôles d'accès&nbsp;;
+</li>
+<li>
+modifier, rediriger ou supprimer des données.
+</li>
+</ul>
+
+<h3>Refus de service</h3>
+
+<p>À la différence de l'attaque par mot de passe, le refus de service est une attaque visant à empêcher l'utilisation d'un ordinateur ou du réseau par les utilisateurs valides.</p>
+
+<p>Dès qu'un intrus s'est infiltré dans un réseau, il peut&nbsp;:</p>
+
+<ul>
+<li>
+distraire l'équipe informatique pour que l'attaque ne soit pas détectée immédiatement (ce qui lui laisse l'occasion de se livrer à des attaques supplémentaires)&nbsp;;
+</li>
+<li>
+envoyer des données non valides aux applications ou aux services réseau, pour provoquer leur arrêt ou un fonctionnement anormal&nbsp;;
+</li>
+<li>
+envoyer un flux massif de trafic pour paralyser le réseau ou un ordinateur&nbsp;;
+</li>
+<li>
+bloquer le trafic, afin que les utilisateurs autorisés n'aient plus accès aux ressources réseau.
+</li>
+</ul>
+
+<h3>Attaques de l'intercepteur</h3>
+
+<p>Comme son nom l'indique, une attaque de l'intercepteur a lieu lorsque quelqu'un s'immisce à leur insu entre deux utilisateurs qui communiquent de façon à surveiller, capturer et contrôler activement la communication. Par exemple, un intercepteur peut négocier des clés de cryptage avec ces deux utilisateurs. Chacun des deux envoie des données cryptées à l'intercepteur, qui peut alors décrypter les données. Lorsque des ordinateurs communiquent à des niveaux bas de la couche réseau, ils ne sont pas toujours en mesure de déterminer les ordinateurs avec lesquels ils échangent des données. </p>
+
+
+<h3>Attaque par révélation de clé</h3>
+
+<p>Une clé est un numéro ou un code secret nécessaire au cryptage, au décryptage ou à la validation d'informations sécurisées. Bien que s'emparer d'une clé constitue pour l'intrus un processus difficile et qui exige énormément de ressources, cela n'en reste pas moins possible. L'attaque par révélation de clé est la découverte d'une clé par un intrus, à la suite de quoi la clé est dite compromise.</p>
+
+<p>L'intrus se sert de la clé compromise pour accéder à une communication sécurisée à l'insu de l'expéditeur ou du destinataire. Grâce à elle, il peut décrypter ou modifier des données. Il peut également l'utiliser pour calculer des clés supplémentaires, qui peuvent lui donner accès à d'autres communications sécurisées.</p>
+
+<h3>Attaque par renifleur</h3>
+
+<p>Un renifleur est une application ou un périphérique qui peut lire, surveiller et capturer des paquets et des échanges de données réseau. Si les paquets ne sont pas cryptés, le renifleur permet d'afficher entièrement les données contenues dans le paquet. Même lorsqu'ils sont encapsulés (dans le cas d'un tunnel), des paquets non cryptés peuvent être ouverts et lus.</p>
+
+<p>Un renifleur permet à l'intrus d'effectuer diverses opérations&nbsp;:</p>
+
+<ul>
+<li>
+analyser les informations d'accès et du réseau, en provoquant finalement une altération, voire la paralysie du réseau&nbsp;;
+</li>
+<li>
+lire des communications privées.
+</li>
+</ul>
+
+<h3>Attaque au niveau de la couche application</h3>
+
+<p>Une attaque au niveau de la couche application vise les serveurs d'applications en déclenchant une défaillance de son système d'exploitation ou de ses applications. De cette façon, l'intrus a la possibilité de passer outre les contrôles d'accès normaux. Il tire profit de la situation, en prenant le contrôle d'une application, d'un système ou d'un réseau, et peut ainsi&nbsp;:</p>
+
+<ul>
+<li>
+lire, ajouter, supprimer ou modifier des données ou un système d'exploitation&nbsp;;
+</li>
+<li>
+introduire un virus qui se sert des ordinateurs et des applications pour se propager sur l'intégralité du réseau&nbsp;;
+</li>
+<li>
+introduire un renifleur, qui va analyser le réseau et s'emparer d'informations qui, au final, vont peut-être lui permettre d'induire une altération, voire une paralysie du réseau&nbsp;;
+</li>
+<li>
+fermer anormalement des applications de données ou des systèmes d'exploitation&nbsp;;
+</li>
+<li>
+désactiver d'autres contrôles de sécurité afin de jeter les bases d'attaques futures.
+</li>
+</ul>
+
+
+</body>
+</html>
+
+
+
+ 

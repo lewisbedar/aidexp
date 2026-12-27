@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+<title>Test et dépannage des services Internet (IIS)</title>
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+
+
+</head>
+<body>
+
+<h1>Test et dépannage des services Internet (IIS)</h1>
+<p>Cette rubrique fournit des procédures de base pour vous aider à tester et à résoudre les problèmes de votre installation de serveur Web IIS.</p>
+<h2>Test de votre installation IIS</h2>
+<p>Après avoir installé Windows&nbsp;XP Professionnel ou effectué une mise à niveau, vous devez vérifier que votre serveur IIS fonctionne correctement.</p>
+<p><b>Pour tester un site Web sur votre intranet</b></p>
+<ol>
+  <li type="1">Ouvrez un navigateur Web, tel que Microsoft Internet Explorer. </li>
+  <li type="1">Tapez l'URL du répertoire de base de votre serveur dans la zone <b>Adresse</b>. L'URL doit être tapée au format suivant&nbsp;: http://NomSiteWeb/default.
+  </li>
+</ol>
+<p>Par défaut, les services Internet (IIS) recherchent dans votre répertoire de base une page d'accueil appelée <i>default.htm</i>, <i>default.asp</i> ou <i>iisstart.asp</i>. Si votre navigateur Web renvoie une erreur, consultez les suggestions présentées dans le <a href="#table">Tableau de résolution des problèmes</a>.</p>
+<p><b>Pour tester un site Web sur Internet</b></p>
+<p>Vous devez tester votre serveur IIS à partir d'un ordinateur qui n'est pas connecté au même réseau local que le serveur IIS que vous souhaitez tester.</p>
+<ol>
+  <li type="1">Ouvrez un navigateur Web, tel que Microsoft Internet Explorer, sur un ordinateur ayant une connexion active à Internet. </li>
+  <li type="1">Tapez l'URL du répertoire de base de votre serveur dans la zone <b>Adresse</b>. L'URL doit être tapée au format suivant&nbsp;: http://NomSiteWeb/default.
+  </li>
+</ol>
+<p>Par défaut, les services Internet (IIS) recherchent dans votre répertoire de base une page d'accueil appelée <i>default.htm</i>, <i>default.asp</i> ou <i>iisstart.asp</i>. Si votre navigateur Web renvoie une erreur, consultez les suggestions présentées dans le <a href="#table">Tableau de résolution des problèmes</a>. </p>
+<p><b><a name="table">Tableau de résolution des problèmes</a></b></p>
+<table border="1" cellpadding="5" cellspacing="1" width="100%">
+  <tr>
+    <td><b>Erreur</b></td>
+    <td><b>Consultez les rubriques de l'utilitaire de résolution des problèmes</b></td>
+  </tr>
+  <tr>
+    <td><i>Serveur introuvable</i></td>
+    <td><a href="#ping">Exécution d'une commande Ping sur votre serveur</a></td>
+  </tr>
+  <tr>
+    <td><i>Impossible d'afficher la page</i></td>
+    <td><a href="#ping">Exécution d'une commande Ping sur votre serveur</a>
+    <p>et</p>
+    <p><a href="#restart">Redémarrez les services Internet (IIS)</a></td>
+  </tr>
+  <tr>
+    <td><i>En construction.</i>
+    <p>ou</p>
+    <p><i>Le site auquel vous avez essayé d'accéder ne comporte actuellement aucune page par défaut</i></td>
+    <td><a href="#default">Vérification ou modification de l'emplacement de vos pages de contenu de site Web par défaut</a></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<h2>Résolution des problèmes</h2>
+<p>Cette section traite des sujets suivants&nbsp;:</p>
+<ul>
+  <li type="1"><a href="#ping">Exécution d'une commande Ping sur votre serveur</a> </li>
+  <li type="1"><a href="#default">Vérification ou modification de l'emplacement de vos pages de contenu de site Web par défaut</a> </li>
+  <li type="1"><a href="#files">Vérification des fichiers</a> </li>
+</ul>
+<h3><a name="ping">Exécution d'une commande Ping sur votre serveur</a></h3>
+<p>Si votre navigateur Web a renvoyé l'erreur <i>Serveur introuvable</i> ou l'erreur <i>Impossible d'afficher la page</i>, utilisez la commande Ping pour tester les éléments suivants&nbsp;: </p>
+<ul>
+  <li type="1">Le serveur de résolution de noms résout le nom de votre serveur Web IIS sur son adresse IP</li>
+  <li type="1">Votre serveur répond aux requêtes réseau d'un ordinateur distant
+  </li>
+</ul>
+<p>La commande Ping est utilisée à partir d'une fenêtre d'invite de commandes. Avant de pouvoir adresser une requête Ping à votre serveur, vous devez déterminer le nom du serveur ou son adresse IP. Si vous souhaitez adresser une requête Ping à votre serveur en utilisant son nom et que votre serveur se trouve sur un intranet, vous devez connaître son nom NetBios&nbsp;; si vous souhaitez adresser une requête Ping à votre serveur en utilisant son nom et que votre serveur est connecté à Internet, vous devez connaître son nom de domaine complet.
+</p>
+<h4>Pour déterminer le nom NetBios</h4>
+<ol>
+  <li>Dans le menu <b>Démarrer</b>, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur <b>Propriétés</b>. </li>
+  <li>Cliquez sur la feuille de propriétés <b>Nom de l'ordinateur</b>, puis cliquez sur <b>Propriétés</b>. La zone de texte <b>Nom de l'ordiinateur&nbsp;:</b> affiche le nom NetBios de votre serveur.</li>
+</ol>
+<h4>Pour déterminer le nom de domaine complet</h4>
+<ol>
+  <li>Dans le menu <b>Démarrer</b>, cliquez avec le bouton droit sur <b>Poste de travail</b>, puis cliquez sur <b>Propriétés</b>. </li>
+  <li>Cliquez sur la feuille de propriétés <b>Nom de l'ordinateur</b>. La zone <b>Nom complet de l'ordinateur</b> contient le nom complet de votre serveur.</li>
+</ol>
+<h4>Pour déterminer l'adresse IP</h4>
+<ul>
+  <li>Utilisez la commande ipconfig dans une fenêtre d'invite de commandes sur le serveur IIS. Consultez <a href="#related">Rubriques connexes</a> pour plus d'informations sur la commande ipconfig.</li>
+</ul>
+<p><strong><font color="#0000ff">Important</font></strong>&nbsp;&nbsp;&nbsp;Pour tester correctement la connectivité réseau, il est nécessaire d'adresser une requête ping à votre serveur à partir d'un ordinateur distant. Si vous effectuez une commande Ping sur votre serveur local, la requête n'accède pas aux boucles réseau de votre serveur local.</p>
+<h4>Pour adresser une requête à votre serveur en utilisant son nom</h4>
+<p>Si votre serveur se trouve sur un intranet, utilisez le nom NetBios pour adresser une requête Ping à votre serveur.
+</p>
+<ol>
+  <li type="1">À partir d'un ordinateur distant, dans la fenêtre d'invite de commandes, tapez ping <i>nomserveur</i> </li>
+  <li type="1">Appuyez sur ENTRÉE. </li>
+</ol>
+<p>Si votre serveur est connecté à Internet, utilisez son nom de domaine complet pour adresser une requête Ping à votre serveur. </p>
+<ul>
+  <li>À partir d'un ordinateur distant, dans la fenêtre d'invite de commandes, tapez ping www.<i>nom_de_domaine_complet</i>.com</li>
+</ul>
+<p>Après avoir adressé une requête ping à votre serveur en utilisant son nom, l'une des deux situations suivantes se présente&nbsp;:</p>
+<ul>
+  <li type="1">Vous recevez quatre réponses du serveur Web qui comprennent l'adresse IP du serveur, ce qui indique que le serveur répond aux requêtes réseau. </li>
+  <li type="1">Vous recevez un message d'erreur tel que <i>Délai d'attente de la demande dépassé</i> ou <i>Hôte inconnu</i>. </li>
+</ul>
+<p>Si vous recevez une erreur <i>Délai d'attente de la demande dépassé</i>, cela indique que le serveur Web ne répond pas aux requêtes réseau ou qu'il existe une défaillance du réseau entre l'ordinateur distant et le serveur. Consultez <a href="#related">Rubriques connexes</a> pour plus d'informations sur la résolution des problèmes.</p>
+<p>Si vous recevez l'erreur <i>Hôte inconnu</i>, essayez d'adresser une requête Ping à votre serveur en utilisant son adresse IP pour déterminer s'il existe un problème de résolution de noms.</p>
+<h4>Pour adresser une requête à votre serveur en utilisant son adresse IP</h4>
+<ul>
+  <li>À partir d'un ordinateur distant, dans la fenêtre d'invite de commandes, tapez ping <i>AdresseIP</i></li>
+</ul>
+<p>Après avoir adressé une requête ping à votre serveur, l'une des deux situations suivantes se présente&nbsp;:</p>
+<ul>
+  <li type="1">Vous recevez quatre réponses du serveur Web qui comprennent l'adresse IP du serveur, ce qui indique que le serveur répond aux requêtes réseau. </li>
+  <li type="1">Vous recevez un message d'erreur tel que <i>Délai d'attente de la demande dépassé</i> ou <i>Hôte inconnu</i>. </li>
+</ul>
+<p>Si le serveur répond quand vous lui adressez une requête Ping par son adresse IP mais qu'il ne répond pas quand vous lui adressez une requête Ping par son nom, vous avez un problème de résolution de noms. Recherchez les mots clés <i>résolution de noms</i> dans les procédures de résolution des problèmes de l'aide en ligne de Windows&nbsp;XP Professionnel.</p>
+<p>Si vous recevez une erreur <i>Délai d'attente de la demande dépassé</i> ou une erreur <i>Hôte inconnu</i>, cela indique que le serveur Web ne répond pas aux requêtes réseau ou qu'il existe une défaillance du réseau entre l'ordinateur distant et le serveur. Consultez <a href="#related">Rubriques connexes</a> pour plus d'informations sur la résolution des problèmes.</p>
+<h3><a name="default">Vérification ou modification de l'emplacement de vos pages de contenu de site Web par défaut</a></h3>
+<p>Si vous recevez l'erreur <i>En construction</i> ou l'erreur <i>Le site auquel vous avez essayé d'accéder ne comporte actuellement aucune page par défaut</i>, vous devez vérifier et/ou modifier l'emplacement de votre site Web par défaut. Par défaut, les fichiers de votre site Web par défaut sont placés dans <i>x</i>:\inetpub\wwwroot, où <i>x</i> représente le lecteur sur lequel Windows&nbsp;XP Professionnel est installé. Par exemple, si Windows&nbsp;XP Professionnel est installé sur le lecteur&nbsp;C:, les fichiers de contenu de votre page d'accueil par défaut sont stockés dans c:\inetpub\wwwroot.</p>
+<p><strong><font color="#0000ff">Important</font></strong>&nbsp;&nbsp;&nbsp;Vous devez tester l'emplacement de vos fichiers de contenu à partir du serveur sur lequel sont exécutés les services Internet (IIS).</p>
+<h4><a name="update">Pour déterminer l'emplacement des pages de contenu de votre site Web par défaut</a></h4>
+<ol>
+  <li type="1">Ouvrez le composant logiciel enfichable Services Internet (IIS). Dans le menu <b>Démarrer</b>, cliquez sur <b>Exécuter</b> et tapez <i>inetmgr</i> dans la zone de texte <b>Ouvrir</b>. </li>
+  <li type="1">Ouvrez le nœud du serveur de gauche dans le composant logiciel enfichable Services Internet (IIS). Un astérisque entre l'icône du serveur et le nom du serveur indique le serveur local. </li>
+  <li type="1">Sélectionnez <b>Site Web par défaut</b>. </li>
+  <li type="1">Dans le menu <b>Action</b>, cliquez sur <b>Propriétés</b>. </li>
+  <li type="1">Sélectionnez la feuille de propriétés <b>Répertoire de base</b>. La zone <b>Chemin d'accès local</b> indique le chemin d'accès des pages de contenu de votre site Web par défaut.
+  </li>
+</ol>
+<p><b>Remarque</b>&nbsp;&nbsp;&nbsp;Si vous souhaitez modifier le chemin d'accès local à vos fichiers de contenu, cliquez sur le bouton <b>Parcourir</b> sur la feuille de propriétés Répertoire de base ou entrez un nouvel emplacement dans la zone <b>Chemin d'accès local</b>. Assurez-vous de vérifier que vos fichiers de contenu sont effectivement dans le dossier correct. Cliquez sur le bouton <b>Aide</b> sur la feuille de propriétés Répertoire de base pour obtenir plus d'informations.</p>
+<h4><a name="files">Pour vérifier que vos fichiers de contenu sont effectivement dans le dossier correct</a></h4>
+<ul>
+  <li>Après avoir déterminé l'emplacement des fichiers de contenu de votre site Web par défaut, utilisez l'Explorateur Windows pour vérifier que les fichiers sont effectivement présents dans le dossier que votre site Web utilisera du fait de sa configuration. Si vos fichiers ne se trouvent pas dans l'emplacement spécifié, déterminez leur emplacement et <a href="#update">mettez à jour l'emplacement des fichiers de contenu de votre site Web par défaut</a> dans la feuille de propriétés Répertoire de base.</li>
+</ul>
+<h3><a name="restart">Redémarrez les services Internet (IIS)</a></h3>
+<p>Si vous recevez une erreur <i>Impossible d'afficher la page</i>, vous devrez peut-être redémarrer les services Internet (IIS) si vous ne parvenez pas à déterminer l'origine du problème en <a href="#ping">adressant une requête Ping à votre serveur</a>. Utilisez le composant logiciel enfichable Services Internet (IIS) pour démarrer ou arrêter tout site Web de votre serveur IIS ou redémarrer le service de publication World Wide Web (WWW), ce qui redémarre les services Internet (IIS) au niveau du serveur. Quand vous redémarrez le service de publication WWW, tous les sites exécutés à partir de l'ordinateur désigné sont affectés. Avant de redémarrer les services Internet (IIS), vous devez être membre du groupe Administrateurs sur l'ordinateur Windows&nbsp;XP Professionnel que vous souhaitez administrer. Pour plus d'informations sur les utilisateurs et les groupes, recherchez le mot clé <i>groupe</i> dans l'aide en ligne de Windows&nbsp;XP Professionnel. </p>
+<p><strong><font color="#0000ff">Important</font></strong>&nbsp;&nbsp;&nbsp;Vous devez redémarrer les services Internet (IIS) à partir du serveur sur lequel ils sont exécutés.</p>
+<h4>Redémarrage d'un site Web </h4>
+<ol>
+  <li type="1">Ouvrez le composant logiciel enfichable Services Internet (IIS). Dans le menu <b>Démarrer</b>, cliquez sur <b>Exécuter</b> et tapez <i>inetmgr</i> dans la zone de texte <b>Ouvrir</b>. </li>
+  <li type="1">Ouvrez le nœud du serveur de gauche dans le composant logiciel enfichable Services Internet (IIS). Un astérisque entre l'icône du serveur et le nom du serveur indique le serveur local. </li>
+  <li type="1">Sélectionnez le site Web à redémarrer. </li>
+  <li type="1">Dans le menu <b>Action</b>, cliquez sur <b>Arrêter</b>. Quand le site sera arrêté, vous verrez (Arrêté) à côté du nom de site dans le composant logiciel enfichable Services Internet (IIS). </li>
+  <li type="1">Pour redémarrer le site Web, dans le menu Action, cliquez sur <b>Démarrer</b>.
+  </li>
+</ol>
+<h4>Redémarrage du service WWW</h4>
+<ol>
+  <li type="1">Ouvrez le composant logiciel enfichable Services Internet (IIS). Dans le menu <b>Démarrer</b>, cliquez sur <b>Exécuter</b> et tapez <i>inetmgr</i> dans la zone de texte <b>Ouvrir</b>. </li>
+  <li type="1">Ouvrez le nœud du serveur de gauche dans le composant logiciel enfichable Services Internet (IIS). Un astérisque entre l'icône du serveur et le nom du serveur indique le serveur local. </li>
+  <li type="1">Dans le menu <b>Action</b>, cliquez sur <b>Redémarrer IIS</b>. </li>
+  <li type="1">Sélectionnez <b>Redémarrer les Services Internet</b> sur <i>nom_serveur</i>, où <i>nom_serveur</i> représente le nom de votre serveur. </li>
+  <li type="1">Cliquez sur <b>OK</b>. </li>
+</ol>
+<p>&nbsp;</p>
+<h2><a name="related">Rubriques connexes</a></h2>
+<ul>
+  <li type="1">Pour obtenir des informations sur la résolution de noms, recherchez les mots clés <i>WINS</i>, <i>DNS</i>, <i>NetBios</i> et <i>résolution de noms</i> dans l'aide en ligne de Windows&nbsp;XP Professionnel. </li>
+  <li type="1">Pour plus d'informations sur la commande Ping, recherchez le mot clé <i>ping</i> dans la documentation en ligne de Windows&nbsp;XP Professionnel. </li>
+  <li type="1">Pour plus d'informations sur la commande ipconfig, recherchez le mot clé <i>ipconfig</i> dans l'aide en ligne de Windows&nbsp;XP Professionnel. </li>
+  <li type="1">Pour plus d'informations sur l'utilisation de l'Explorateur Windows, recherchez le mot clé <i>Explorateur Windows</i> dans l'aide en ligne de Windows&nbsp;XP Professionnel. </li>
+  <li type="1">Pour plus d'informations sur les utilisateurs et les groupes, recherchez le mot clé <i>groupe</i> dans l'aide en ligne de Windows&nbsp;XP Professionnel. </li>
+  <li type="1">L'ouvrage Microsoft Windows&nbsp;2000 Administrator's Pocket Consultant - (ISBN 0-7356-0831-8) contient des informations sur les réseaux TCP/IP, la gestion des fichiers et des répertoires, la gestion de l'administration réseau et la résolution de noms. </li>
+  <li type="1">La documentation en ligne des services Internet (IIS) est disponible à l'adresse suivante&nbsp;: <a href="http://localhost/iisHelp/iis/default.htm" target="_blank" rel="noopener">http://localhost/iisHelp/iis/default.htm</a> </li>
+</ul>
+
+
+
+</body>
+</html>

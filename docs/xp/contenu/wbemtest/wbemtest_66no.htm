@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Création d'un actualisateur avec WBEMTest</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h2>Création d'un actualisateur avec WBEMTest</h2>
+
+
+
+<p>Un actualisateur est un conteneur qui encapsule des objets et d'autres actualisateurs devant être actualisés. Les actualisateurs permettent aux fournisseurs de livrer les informations à un débit très élevé. Étant donné que les actualisateurs sont une bibliothèque de liaison dynamique intra-processus pour les applications clientes, ou pour l'infrastructure WMI dans le cas des fournisseurs distants, ils peuvent livrer des informations de gestion plus rapidement que les fournisseurs standard.</p>
+
+
+
+<p>Vous pouvez utiliser WBEMTest pour créer un actualisateur pour n'importe quel objet dans <noloc>Windows&nbsp;XP</noloc>. Le fournisseur de compteurs de performances est un exemple de fournisseur standard prenant en charge les actualisateurs. Si votre système d'exploitation est <noloc>Windows&nbsp;XP</noloc>, ce fournisseur est probablement déjà installé.</p>
+
+
+
+
+
+
+
+<p>La procédure ci-après indique comment créer un actualisateur à l'aide de WBEMTest.</p>
+
+
+
+<p><b>Pour créer un actualisateur à l'aide de WBEMTest</b></p>
+
+
+
+<ol>
+
+	<li>Cliquez sur <b>Créer un actualisateur</b> dans la boîte de dialogue <b>Testeur WMI</b>. 
+
+<p>La boîte de dialogue <b>Résultats de la requête - ACTUALISATEUR</b> s'affiche. </p>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Ajouter</b> pour ajouter un nouvel actualisateur. 
+
+<p>La boîte de dialogue <b>Obtenir l'objet à actualiser</b> s'affiche.</p>
+
+</li>
+
+
+
+	<li>Dans la zone <b>Chemin d'accès à l'objet</b>, tapez le nom de la classe ou le chemin d'accès de l'instance dont fait partie l'actualisateur. 
+
+<p>Si le fournisseur de compteurs de performances est installé sur votre système et que vous êtes connecté à l'espace de noms root\cimv2, vous pouvez créer un actualisateur pour la classe Win32_PerfRawData_PerfProc_Process. </p>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Ajouter l'énumération</b> pour ajouter un énumérateur de toutes les instances de Win32_PerfRawData_PerfProc_Process (tous processus) sur votre système. 
+
+<p>Le nouvel actualisateur est répertorié dans la boîte de dialogue des actualisateurs qui s'affiche. </p>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Actualiser</b> pour remplir l'actualisateur. </li>
+
+
+
+	<li>Double-cliquez sur l'énumérateur. 
+
+<p>La boîte de dialogue <b>Résultat de requête</b> s'affiche.</p>
+
+</li>
+
+</ol>
+
+
+
+<p>Pour plus d'informations, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=158" title="http://www.microsoft.com/" target="_blank" rel="noopener">Fournisseur système</a>. <span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wbemtest_8ypk.htm">Boîte de dialogue Résultats de la requête - ACTUALISATEUR</a></li><li><a href="wbemtest_77w8.htm">Boîte de dialogue Obtenir l&#x27;objet à actualiser</a></li><li><a href="wbemtest_0ks8.htm">Boîte de dialogue Résultat de requête</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Présentation des paramètres du pare-feu Windows activés</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="hnw_services_overview"></a>Présentation des paramètres du pare-feu Windows activés</h1>
+
+<p>La combinaison des paramètres de l'onglet <b>Exceptions</b> avec les <b>Paramètres de connexion réseau</b> de l'onglet <b>Avancé</b> est appelée "jeu résultant" des paramètres du Pare-feu Windows.</p>
+
+<p>Le jeu résultant peut être différent pour chaque connexion. Les paramètres d'une connexion qui ouvrent un port sont prioritaires par rapport à des paramètres globaux qui ne l'ouvriraient pas. Le tableau suivant présente quelques exemples&nbsp;:</p>
+
+<table>
+<tr>
+<th>Paramétrage global</th>
+<th>Paramétrage par connexion</th>
+<th>Jeu résultant</th>
+</tr>
+<tr>
+<td>Désactivé</td>
+<td>Désactivé</td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td>Activé (Sous-réseau)</td>
+<td>Désactivé</td>
+<td>Activé (Sous-réseau)</td>
+</tr>
+<tr>
+<td>Activé (Global)</td>
+<td>Désactivé</td>
+<td>Activé (Global)</td>
+</tr>
+<tr>
+<td>Désactivé</td>
+<td>Activé</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Activé (Sous-réseau)</td>
+<td>Activé</td>
+<td>Activé (Global)</td>
+</tr>
+<tr>
+<td>Activé (Global)</td>
+<td>Activé</td>
+<td>Activé (Global)</td>
+</tr>
+</table>
+
+<p>Si vous mélangez des paramètres globaux et individuels, le jeu résultant sera complexe. </p>
+
+</body></html>

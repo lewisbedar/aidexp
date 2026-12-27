@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Confidentialité des données par le cryptage</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Confidentialité des données par le cryptage</h1>
+
+
+<p>La sécurité du protocole Internet (IPSec) de <noloc>Windows&nbsp;XP</noloc> utilise la norme américaine DES (Data Encryption Standard) pour assurer la confidentialité (cryptage des données). L'algorithme DES a été publié en 1977 par l'organisme américain National Bureau of Standards (NBS). IPSec offre la possibilité de générer fréquemment de nouvelles clés au cours d'une communication. Cette mesure vise à empêcher que la sécurité de l'ensemble des données ne soit compromise si l'une des clés DES devait être découverte.</p>
+
+<p>DES est un algorithme de cryptage par bloc qui utilise une clé 56&nbsp;bits. Il s'agit d'un algorithme de cryptage qui opère sur un bloc de données de longueur fixe. DES crypte les données par blocs de 64&nbsp;bits au moyen d'une clé 64&nbsp;bits. La clé apparaît comme une clé 64&nbsp;bits, mais sur chaque série de 8&nbsp;octets, un bit est utilisé pour le contrôle des erreurs, ce qui ramène la longueur de clé utilisable à 56&nbsp;bits.</p>
+
+<p>CBC (Cipher Block Chaining) est également utilisé pour masquer des modèles de blocs de données identiques au sein d'un paquet. Un vecteur d'initialisation (numéro initial aléatoire) est utilisé comme premier bloc aléatoire pour crypter et décrypter un bloc de données. Différents blocs aléatoires sont utilisés conjointement avec la clé secrète pour crypter chaque bloc successif. De cette façon, des jeux identiques de données non sécurisées (en texte clair) sont transformés en blocs de données uniques cryptés. </p>
+
+<p>Dans <noloc>Windows&nbsp;XP</noloc>, IPSec prend en charge les algorithmes de cryptage suivants&nbsp;:</p>
+
+<ul>
+<li>
+DES
+</li>
+<p>
+Est utilisé lorsque la sécurité renforcée qu'offre 3DES est inutile (3DES sollicite par ailleurs beaucoup plus de ressources).
+</p>
+<li>
+3DES
+</li>
+<p>
+Est utilisé lorsqu'une sécurité renforcée est requise. L'algorithme 3DES traite chaque bloc trois fois, avec une clé 56&nbsp;bits unique à chaque fois&nbsp;: </p>
+<ol>
+<li>
+Cryptage du bloc avec la clé&nbsp;1
+</li>
+<li>
+Décryptage du bloc avec la clé&nbsp;2
+</li>
+<li>
+Cryptage du bloc avec la clé&nbsp;3
+</li>
+</ol>
+
+<p>Ce processus est inversé lorsque l'ordinateur décrypte un paquet. </p>
+</ul>
+
+
+</body>
+</html>
+
+
+
+ 

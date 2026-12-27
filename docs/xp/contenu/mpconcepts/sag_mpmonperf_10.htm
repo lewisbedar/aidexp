@@ -1,0 +1,250 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Définition d'une configuration d'analyse</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Définition d'une configuration d'analyse</h1>
+
+<p>
+
+La définition d'une configuration d'analyse est la première étape dans l'évaluation des performances de votre système. Pour analyser votre installation de <noloc>Windows&nbsp;XP</noloc>, vous pouvez afficher les données sur une courbe ou les collecter dans des fichiers journaux afin de les utiliser dans d'autres applications.</p>
+
+
+
+Pour obtenir les meilleurs résultats, lisez les sections suivantes afin de définir votre configuration d'analyse. Vous pouvez toutefois effectuer une mise en route rapide en utilisant les paramètres de journal prédéfinis sous <b>Journaux de compteur</b>. Ces paramètres, appelés Vue d'ensemble du système, sont configurés pour créer un journal binaire qui, après un démarrage manuel, procède à une mise à jour toutes les 15 secondes et enregistre en continu jusqu'à ce qu'il atteigne une taille maximale.  Si vous démarrez la journalisation avec ces paramètres, les données sont enregistrées dans le dossier Perflogs du répertoire racine et comprennent les compteurs&nbsp;: Mémoire\Pages/s, Disque physique(_Total)\Moy. Longueur moy. de file d'attente du disque et et Processeur(_Total)\%Temps processeur.<p>
+
+</p>
+
+
+
+<h2><a name="H2_106446224">Choix de la méthode d'analyse</a></h2>
+
+<p>
+
+Les courbes sont recommandées pour effectuer une analyse en temps réel et à court terme d'un ordinateur local ou distant, par exemple pour observer un événement système au moment où il se produit. Choisissez l'intervalle de mise à jour de telle sorte à capturer le type d'activité qui vous intéresse. Les journaux sont utiles pour l'enregistrement et l'analyse étendue, en particulier d'un ordinateur distant&nbsp;; les données enregistrées dans le journal peuvent être exportées afin de générer des rapport et être présentées sous forme de courbes ou d'histogrammes à l'aide du Moniteur système. La journalisation est la méthode la plus pratique pour analyser plusieurs ordinateurs.</p>
+
+
+
+<h2><a name="H2_106446809">Choix de la fréquence d'analyse</a></h2>
+
+
+
+<p>Pour une analyse de routine, commencez par enregistrer l'activité dans le journal à des intervalles de plus de&nbsp;15 minutes. Si vous analysez un problème particulier, vous pouvez faire varier l'intervalle. Si vous analysez l'activité d'un processus spécifique à une heure spécifique, définissez un intervalle de mise à jour fréquent&nbsp;; cependant, si l'analyse porte sur un problème qui se manifeste lentement, tel qu'une fuite de mémoire, utilisez un intervalle plus long.</p>
+
+<p>
+
+Prenez également en compte la durée globale de l'analyse que vous souhaitez effectuer lorsque vous choisissez cet intervalle. Une mise à jour toutes les 15 secondes est raisonnable pour une analyse d'une durée de quatre heures maximum. Si vous analysez un système pendant huit heures ou plus, ne définissez pas un intervalle inférieur à 300 secondes (5 minutes). La définition d'un taux de fréquence de mise à jour élevé (à intervalle faible) peut pousser le système à générer une grande quantité de données, ce qui peut rendre l'utilisation de l'ordinateur difficile et augmenter le délai d'exécution des Journaux et alertes de l'Analyseur de performances.</p>
+
+<p>
+
+L'analyse d'un grand nombre d'objets et de compteurs peut aussi générer de grosses quantités de données et consommer de l'espace disque. Essayez d'équilibrer le nombre d'objets à analyser et la fréquence de l'Echantillonnage de sorte à conserver une taille de fichier journal gérable.</p>
+
+
+
+Si vous préférez maintenir un long intervalle de mise à jour de journalisation, vous pouvez toujours afficher les fluctuations des données qui se produisent entre ces intervalles. Pour ce faire, consultez <a id="specLoc" href="nt_sysmon_workwithlogfiles.htm">Pour utiliser les données inscrites dans le journal</a> pour obtenir des informations sur la manipulation des périodes au sein des journaux.
+
+
+
+<h2><a name="H2_106448367">Choix des données à analyser</a></h2>
+
+<p>
+
+Commencez par analyser l'activité des composants suivants, dans l'ordre&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Mémoire</li>
+
+<li>Processeurs</li>
+
+<li>Disques</li>
+
+<li>Réseau</li>
+
+</ul>
+
+
+
+<p>Le tableau suivant indique les compteurs indispensables recommandés pour l'analyse du serveur. Lors de l'étude de ressources spécifiques, nous vous conseillons d'inclure d'autres compteurs correspondant à l'objet de performance associé.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>
+
+Composant</th>
+
+<th>Aspect des performances en cours d'analyse</th>
+
+<th>Compteurs à analyser</th>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Utilisation</td>
+
+
+
+<td>Disque physique\Lectures disque/s <br>Disque physique\Écritures disque/s <br>Disque logique\%&nbsp;Espace libre <br>Soyez vigilant pour interpréter le compteur %&nbsp;Temps du disque. Dans la mesure où l'instance&nbsp;_Total de ce compteur risque de ne pas refléter correctement l'utilisation réelle sur des systèmes à plusieurs disques, il est important d'utiliser aussi le compteur %&nbsp;Temps d'inactivité. Notez que ces compteurs ne peuvent pas afficher une valeur supérieure à&nbsp;100&nbsp;%. 
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Disque</td>
+
+<td>Obstacles</td>
+
+<td>Disque physique\Long. moy. de file d'attente du disque (toutes les instances)
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Mémoire</td>
+
+<td>Utilisation</td>
+
+<td>Mémoire\Octets disponibles <br>Mémoire\Octets du cache
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Mémoire</td>
+
+<td>Obstacles</td>
+
+<td>Mémoire\Pages/s <br>Mémoire\Lectures de page/s <br>Mémoire\Défauts en transit/s <br>Mémoire\Octets de réserve paginée <br>Mémoire\Octets de réserve non paginée <br>Les compteurs suivants, bien qu'ils ne soient pas spécifiques aux objets de mémoire, sont également utiles pour analyser la mémoire : <br>Fichier d'échange\% objet Usage (toutes les instances) <br>Cache\Présence des données mappées % <br>Serveur\Octets de réserve paginée et Serveur\Octets de réserve non paginée</td>
+
+</tr>
+
+<tr>
+
+<td>Réseau</td>
+
+<td>Débit</td>
+
+<td>Compteurs de transmission de protocole (varie avec le protocole de mise en réseau)&nbsp;;&nbsp;pour TCP/IP : <br>Interface réseau\Nombre total d'octets/s <br>Interface réseau\ Paquets/s <br>Serveur\Nombre total d'octets/s ou Serveur\Octets transmis/s et Serveur\Octets reçus/s <br>Vous pouvez également analyser d'autres objets pour le débit réseau et serveur, comme expliqué dans 
+
+
+
+<a id="specLoc" href="sag_mpmonperf_21.htm">Analyse de l'activité réseau</a>.
+
+</td></tr>
+
+<tr>
+
+<td>Processeur</td>
+
+<td>Utilisation</td>
+
+<td>Processeur\% Temps processeur (toutes les instances)</td>
+
+</tr>
+
+<tr><td>Processeur</td>
+
+<td>Obstacles</td>
+
+<td>Système\Longueur de la file du processeur (toutes les instances) <br>Processeur\ Interruptions/s <br>Système\Changements de contexte/s</td>
+
+</tr>
+
+</table>
+
+<p>Si certains compteurs figurant dans le tableau précédent ne sont pas disponibles sur votre ordinateur, assurez-vous que vous avez installé les services nécessaires ou que vous avez activé les compteurs.</p>
+
+
+
+<h2><a name="H2_106451775">Choix de l'ordinateur à utiliser pour l'analyse</a></h2>
+
+<p>Lorsque vous analysez des ordinateurs à distance, vous disposez de plusieurs options de collecte des données. Par exemple, vous pouvez exécuter une journalisation des performances sur l'ordinateur de l'administrateur, en récupérant les données de manière continue à partir de chaque ordinateur distant. Vous pouvez aussi faire en sorte que chaque ordinateur exécute le service de collecte de données et, à intervalles réguliers, qu'il exécute un programme de commandes pour transférer les données vers l'ordinateur de l'administrateur afin de les analyser et de les archiver.</p>
+
+
+
+<p>La collecte centralisée des données (c'est-à-dire la collecte sur un ordinateur local à partir d'ordinateurs distants que vous analysez) est simple à mettre en œuvre car un seul service de journalisation est en cours d'exécution. Vous pouvez regrouper des données de plusieurs systèmes dans un seul fichier journal.  Toutefois, ce fichier génère un trafic réseau supplémentaire et peut être limité par la quantité d'espace disponible restant sur l'ordinateur de l'administrateur. Pour centraliser la collecte des données, utilisez la boîte de dialogue <b>Ajouter des compteurs</b> pour sélectionner un ordinateur distant tandis que le Moniteur système s'exécute sur votre ordinateur local.</p>
+
+<p>La collecte de données distribuée (c'est-à-dire la collecte de données qui a lieu sur l'ordinateur distant que vous analysez) n'engendre pas les problèmes de mémoire et de trafic réseau posés par la collecte centralisée. Cependant, elle se traduit effectivement par un retard dans la disponibilité des données, du fait que les données doivent être transférées vers l'ordinateur de l'administrateur pour être consultées. Pour effectuer une collecte de données distribuée, utilisez Gestion de l'ordinateur sur un ordinateur local afin de sélectionner un ordinateur distant sur lequel collecter les données.</p>
+
+<a name="remote_monitoring"></a><p>Lors de l'analyse d'ordinateurs distants, notez que l'ordinateur distant n'autorisera l'accès qu'aux comptes d'utilisateurs qui possèdent l'autorisation d'accès nécessaire. Pour pouvoir analyser des systèmes distants à partir de votre ordinateur, vous devez démarrer le service Journaux et alertes de l'Analyseur de performances en utilisant un compte possédant l'autorisation d'accéder aux ordinateurs distants que vous voulez analyser. Par défaut, le service est démarré sous le compte &quot;&nbsp;système&nbsp;&quot; de l'ordinateur local, qui en général n'est autorisé à accéder qu'aux services et aux ressources de l'ordinateur local. Pour le démarrer sous un autre compte, utilisez l'option Exécuter en tant que lors de la configuration de la collection des données ou utilisez Services sous Gestion de l'ordinateur et mettez à jour les propriétés du service Journaux et alertes de l'Analyseur de performances.</p>
+
+
+
+<h2><a name="H2_106453709">Enregistrement des données de performances</a></h2>
+
+<p>
+
+Les Journaux et alertes de l'Analyseur de performances permettent d'enregistrer les données de performance dans une base de données SQL. Lorsque vous conservez vos données journal dans une base de données, vous pouvez demander des informations et les inclure dans des rapports. À l'aide des outils d'analyse de base de données, vous pouvez demander des résultats et les étudier en détail à l'aide de nombreux paramètres. Vous pouvez également utiliser les journaux pour analyser les tendances et planifier les capacités.</p>
+
+
+
+<h2><a name="H2_106454058">Exportation de votre configuration d'analyse</a></h2>
+
+<p>Après avoir configuré les outils de performance à l'aide des compteurs, des intervalles de mise à jour et autres paramètres, vous pouvez enregistrer ces valeurs sur votre ordinateur local. Si vous enregistrez les paramètres sous le nom Perfmon.msc, notez que vous modifiez de manière définitive la configuration des outils sur l'ordinateur. Il est par conséquent conseillé d'enregistrer le fichier sous un autre nom.</p>
+
+<p>Outre l'enregistrement des paramètres d'analyse, vous pouvez ajouter d'autres outils ou ajouter plusieurs copies du Moniteur système, par exemple, si vous voulez analyser simultanément des affichages de courbe et de rapport. Pour obtenir des informations sur l'ajout d'outils à une console, consultez <a id="specLoc" href="nt_sysmon_customconsole.htm">Pour créer une console d'analyse personnalisée</a>.</p>
+
+</body>
+
+</html>
+
+
+
+
+

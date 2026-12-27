@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir, afficher, modifier ou supprimer des autorisations spéciales pour les fichiers et les dossiers</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<a name="acl_set_special_permissions"></a><p class="PROCLABEL">Pour définir, afficher, modifier ou supprimer des autorisations spéciales pour les fichiers et les dossiers</p>
+
+
+
+<ol>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>, puis recherchez le fichier ou le dossier dont vous souhaitez définir les <a class="glossaire" role="button" tabindex="0" title="Ensemble personnalisé d&#x27;autorisations sur des volumes NTFS. Vous pouvez personnaliser des autorisations sur des fichiers et des répertoires en sélectionnant des composants appartenant aux ensembles d&#x27;autorisations standard.">autorisations spéciales</a>.</li>
+
+
+
+<li>Cliquez avec le bouton droit sur le fichier ou le dossier, cliquez sur <b>Propriétés</b>, puis sur l'onglet <b>Sécurité</b>.</li>
+
+
+
+<li>Cliquez sur <b>Avancé</b> puis effectuez l'une des actions suivantes&nbsp;:</li>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Pour</th>
+
+<th>Procédure</th>
+
+</tr>
+
+<tr>
+
+<td>Définir des autorisations spéciales pour un groupe ou un utilisateur supplémentaire</td>
+
+<td>
+
+
+
+<li>Cliquez sur <b>Ajouter</b>.</li>
+
+<li>Dans la zone <b>Nom</b>, tapez le nom de l'utilisateur ou du groupe, puis cliquez sur <b>OK</b>.</li>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Afficher ou modifier des autorisations spéciales pour un groupe ou un utilisateur existant</td>
+
+<td>Cliquez sur le nom du groupe ou de l'utilisateur, puis cliquez sur <b>Modifier</b>.</td>
+
+</tr>
+
+<tr>
+
+<td>Supprimer un groupe ou un utilisateur existant et ses autorisations spéciales</td>
+
+
+
+<td>
+
+Cliquez sur le nom du groupe ou de l'utilisateur, puis cliquez sur <b>Supprimer</b>. Si le bouton <b>Supprimer</b> n'est pas disponible, désactivez la case à cocher <b>Hérite de l'objet parent les entrées d'autorisations qui s'appliquent aux objets enfants. Cela inclut les objets dont les entrées sont spécifiquement définies ici</b>, cliquez sur <b>Supprimer</b> et ignorez les deux étapes suivantes.
+
+</td>
+
+</tr></table>
+
+
+
+<li> Dans la zone <b>Autorisations</b>, activez ou désactivez la case à cocher <b>Autoriser</b> ou <b>Refuser</b>.</li>
+
+
+
+<li>Dans <b>Appliquer à</b>, sélectionnez les dossiers ou sous-dossiers auxquels vous voulez que ces autorisations s'appliquent.</li>
+
+
+
+<li>Pour configurer la sécurité de telle sorte que les sous-dossiers et fichiers n'héritent pas de ces autorisations, désactivez la case à cocher <b>Appliquer ces autorisations uniquement aux objets et/ou aux conteneurs faisant partie de ce conteneur</b>.</li>
+
+
+
+<li>Cliquez sur <b>OK</b> puis, dans <b>Paramètres de sécurité avancés pour <i>NomDossier</i></b>, cliquez sur <b>OK</b>.</li>
+
+</ol>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>Si vous activez la case à cocher <b>Remplacer les entrées d'autorisations de tous les objets enfants par les entrées affichées ici et qui s'appliquent aux objets enfants. Cela inclut les objets dont les entrées sont spécifiquement définies ici</b>, toutes les entrées d'autorisations de tous les sous-dossiers et fichiers redeviendront identiques à celles de l'objet parent. Lorsque vous aurez cliqué sur <b>Appliquer</b> ou sur <b>OK</b>, vous ne pourrez plus annuler cette opération en désactivant la case à cocher.</li>
+
+
+
+</ul>
+
+<p class="important">Important</p>
+
+<ul>
+
+
+
+<li>Si vous n'avez pas rejoint un domaine et que vous voulez afficher l'onglet <b>Sécurité</b>, consultez <a id="specLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour afficher l'onglet Sécurité</a>.</li>
+
+
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+
+
+<li><noloc><span class="smart" id="para15">XOX</span></noloc></li>
+
+
+
+<li>Le groupe Tout le monde ne contient plus l'autorisation Ouverture de session anonyme.
+
+</li>
+
+
+
+<li>Si vous activez la case à cocher <b>Hérite de l'objet parent les entrées d'autorisations qui s'appliquent aux objets enfants. Cela inclut les objets dont les entrées sont spécifiquement définies ici</b>, ce fichier ou dossier héritera des entrées d'autorisations de l'objet parent.</li>
+
+
+
+<li> Vous ne pouvez définir des autorisations que sur des lecteurs de type <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</li>
+
+    <li>Si les cases à cocher sous <b>Autorisations</b> sont grisées, les autorisations sont héritées de l'objet <a class="glossaire" role="button" tabindex="0" title="L&#x27;objet dans lequel réside un autre objet. Un objet parent implique une relation. Un dossier, par exemple, est un objet parent dans lequel réside un fichier (objet enfant). Un objet peut être tout à la fois parent et enfant. Un sous-dossier, par exemple, qui contient des fichiers est à la fois l&#x27;enfant du dossier parent et le dossier parent des fichiers.">parent</a>.</li>
+
+
+
+<li> Pour modifier les autorisations, vous devez être le <a class="glossaire" role="button" tabindex="0" title="Dans un environnement Windows, personne qui contrôle la définition des autorisations pour tous les objets et l&#x27;octroi des autorisations aux autres utilisateurs. &lt;p&gt;Dans l&#x27;environnement Macintosh, le propriétaire correspond à l&#x27;utilisateur responsable de la définition des autorisations pour un dossier sur un serveur. Un utilisateur Macintosh qui crée un dossier sur le serveur devient automatiquement propriétaire de ce dossier et peut en transmettre la propriété à une tierce personne. Chaque volume accessible aux Macintosh sur le serveur possède aussi un propriétaire.&lt;/p&gt;">propriétaire</a> ou avoir reçu de ce dernier l'autorisation correspondante.</li>
+
+
+
+<li>Les groupes ou utilisateurs munis de l'autorisation Contrôle total sur un dossier ont la possibilité de supprimer les fichiers et sous-dossiers contenus dans ce dossier, quelles que soient les autorisations qui les protègent.</li>
+
+
+
+
+
+</ul>
+
+<p>
+
+Pour plus d'informations relatives aux autorisations sur les autres objets, consultez <a id="specLoc" href="sag_seconceptsunobject.htm">Autorisations</a>.
+
+</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="acl_special_permissions.htm">Autorisations spéciales pour les fichiers et les dossiers</a></li><li><a href="acl_inherit_permissions.htm">Influence de l&#x27;héritage sur les autorisations de fichier et de dossier</a></li><li><a href="acl_applyonto_permissions.htm">Sélection de l&#x27;emplacement où doivent être appliquées les autorisations</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

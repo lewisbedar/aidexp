@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Définir le niveau de cryptage de la connexion client</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Définir le niveau de cryptage de la connexion client</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Services Terminal Server\Cryptage et Sécurité\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique les services Terminal Server à appliquer le niveau de cryptage spécifié pour toutes les données envoyées entre le client et le serveur pendant les connexions des services Terminal Server. </p><p>Important : si la conformité FIPS a déjà été activée par la stratégie de groupes : Cryptographie du système : utiliser les algorithmes conformes FIPS pour le cryptage, le hachage et la signature., vous ne pouvez pas changer le niveau de cryptage en utilisant cette stratégie de groupe ou la configuration des services Terminal Server.</p><p>Si vous activez ce paramètre, le cryptage pour toutes les connexions au serveur sera définie au niveau que vous aurez spécifié. Par défaut, le cryptage est défini à Élevé. Les niveaux suivants de cryptage sont disponibles </p><p>Conformité FIPS   cryptage des données envoyées d'un client vers un serveur et d'un serveur vers un client afin de correspondre au standard de processus d'information Fédéral 140-1 (FIPS 140-1), une implémentation conçue pour la certification cryptographique de logiciel. Utilisez ce niveau lorsque les connexions du service Terminal Server nécessite le plus haut degré de cryptage. Les logiciels validés par le cryptage FIPS 140-1 sont demandés par le Gouvernement des États-Unis et par d'autres importantes institutions. </p><p>Haut : cryptage des données envoyées d'un client vers un serveur et d'un serveur vers un client en utilisant un fort cryptage 128 bits. Utilisez ce niveau lorsque l'ordinateur à distance fonctionne sous un environnement ne comprenant que des clients 128 bits (tels que des clients sous connexion Bureau à distance). Les clients ne prenant pas en charge ce niveau de cryptage ne peuvent pas se connecter. </p><p>Compatible client : cryptage des données envoyées d'un client vers un serveur et d'un serveur vers un client à la puissance maximale de la clé prise en charge par le client. Utilisez ce niveau lorsque l'ordinateur à distance fonctionne sous un environnement contenant des clients mélangés ou hérités. </p><p>Bas : cryptage des données envoyées d'un client vers un serveur en utilisant un cryptage 56 bits. Notez que les données envoyées d'un serveur vers un client ne sont pas cryptée lorsque l'option Bas est spécifiée.</p><p>Si vous désactivez ce paramètre ou ne le configurez pas, le niveau de cryptage n'est pas appliqué. Cependant des administrateurs peuvent définir le niveau de cryptage du serveur en utilisant l'outil de configuration des services Terminal Server.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Goto</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Goto</h1>
+
+
+
+<p>Dans un programme de commandes, renvoie <noloc>Windows&nbsp;XP</noloc> à une ligne identifiée par une étiquette. Lorsque l'étiquette est trouvée, les commandes commençant à la ligne suivante sont traitées.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>goto</b> <i>Étiquette</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>Étiquette</i></dt>
+
+
+
+	<dd>Spécifie la ligne du programme de commandes à laquelle vous souhaitez aller.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation d'extensions de commandes
+
+	<p>Si les extensions de commandes sont activées (option par défaut) et que vous utilisez la commande <b>goto</b> avec l'étiquette cible <b>:EOF</b>, vous transférez le contrôle à la fin du fichier de script de commandes en cours pour sortir du fichier sans définir d'étiquette. Lorsque vous utilisez <b>goto</b> avec l'étiquette <b>:EOF</b>, vous devez insérer le signe des deux-points devant l'étiquette. Exemple&nbsp;:
+
+</p>
+
+<p><b>goto :EOF</b></p>
+
+<p>
+
+Pour obtenir une description des extensions utiles à la commande <b>call</b>, consultez <b>cmd</b> dans les rubriques connexes. </p>
+
+    </li>
+
+    <li>
+
+    Utilisation de valeurs d'<i>étiquettes</i> valides
+
+	<p>
+
+Vous pouvez utiliser des espaces dans le paramètre <i>étiquette</i>, mais vous ne pouvez pas inclure d'autres séparateurs (par exemple, le signe du point-virgule ou le signe égal). La commande <b>goto</b> n'utilise que les huit premiers caractères d'une étiquette. Par exemple, les étiquettes suivantes sont équivalentes à <b>:hithere0</b>: </p>
+
+<p><b>:hithere0</b></p>
+
+<p><b>:hithere01</b></p>
+
+<p><b>:hithere02</b></p>
+
+    </li>
+
+	<li>
+
+	Correspondance entre le paramètre <i>étiquette</i> et l'étiquette figurant dans le programme de commandes
+
+	<p>
+
+La valeur <i>étiquette</i> que vous avez spécifiée doit correspondre à une étiquette présente dans le programme de commandes. L'étiquette présente dans le programme de commandes doit commencer par le signe des deux-points (:). <noloc>Windows&nbsp;XP</noloc> reconnaît que la ligne d'un programme de commandes commençant par le signe des deux-points (:) est une étiquette, par conséquent, il ne la traite pas comme une commande. Si une ligne commence par le signe des deux-points, toutes les commandes situées sur cette ligne sont ignorées. Si votre programme de commandes ne contient pas l'étiquette spécifiée, il s'arrête et affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Étiquette introuvable </code></p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>goto</b> pour des opérations conditionnelles
+
+	<p>
+
+Vous pouvez utiliser <b>goto</b> avec d'autres commandes pour effectuer des opérations conditionnelles. Pour plus d'informations sur l'utilisation de <b>goto</b> pour des opérations conditionnelles, consultez <b>if</b> dans les rubriques connexes. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Le programme de commandes suivant formate une disquette placée dans le lecteur&nbsp;A comme une disquette système. En cas de réussite de l'opération, la commande <b>goto</b> renvoie <noloc>Windows&nbsp;XP</noloc> à l'étiquette <b>:end</b>&nbsp;:</p>
+
+<p>
+
+<code>echo off<br> format a: /s<br> if not errorlevel 1 goto end<br> echo Une erreur s'est produite durant le formatage.<br> :end<br> echo Fin du programme de commandes. </code>
+
+</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="call.htm">Call</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="if.htm">If</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

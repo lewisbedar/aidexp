@@ -1,0 +1,228 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Comment activer l'audit de l'accès aux objets</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour activer la stratégie d'audit de l'accès aux objets</p>
+
+
+
+<ol>
+
+<li>Choisissez l'une des options suivantes</li>
+
+<table>
+
+<tr>
+
+<th>Si</th>
+
+<th>Procédez comme suit</th>
+
+</tr>
+
+<tr>
+
+<td>Vous voulez modifier les paramètres de sécurité de l'ordinateur local.</td><td>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres de sécurité locaux</a>.</td>
+
+</tr>
+
+<tr>
+
+<td>Vous utilisez une station de travail ou un serveur qui est rattaché à un domaine et vous voulez modifier les paramètres de sécurité d'un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a>.</td>
+
+<td><ul><li>Cliquez sur <b>Démarrer</b>, pointez sur <b>Exécuter</b>, tapez <b>mmc</b>, puis cliquez sur <b>OK</b>.</li>
+
+<li>Dans la console, cliquez sur le menu <b>Fichier</b>, puis sur <b>Ajouter/Supprimer un composant logiciel enfichable</b>.</li>
+
+<li>Dans <b>Ajouter/Supprimer un composant logiciel enfichable</b>, cliquez sur <b>Ajouter</b>. Dans <b>Ajout d'un composant logiciel enfichable autonome</b>, double-cliquez sur <b>Stratégie de groupe</b>.</li>
+
+<li>Dans <b>Sélection d'un objet de stratégie de groupe</b>, cliquez sur <b>Parcourir</b> pour atteindre l'objet de stratégie à modifier, puis cliquez sur <b>Terminer</b>.</li>
+
+<li>Cliquez sur <b>Fermer</b>, puis sur <b>OK</b>.</li>
+
+
+
+</ul>
+
+</td>
+
+</tr>
+
+
+
+
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+<li>Dans l'arborescence de la console, double-cliquez sur <b>Stratégie d'audit</b>.
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch">Stratégie <i>Objet</i></li>
+
+
+
+			<li class="branch">Configuration de l'ordinateur</li> 
+
+
+
+				<li class="branch">Paramètres de Windows</li>
+
+
+
+			<li class="branch">Paramètres de sécurité</li>
+
+
+
+			<li class="branch">Stratégies locales</li>
+
+
+
+			<li class="branch">Stratégie d'audit</li>
+
+		</ul>
+
+	</div>
+
+	</li>
+
+	
+
+	<li>
+
+	Double-cliquez sur <b>Auditer l'accès aux objets</b> puis, dans <b>Propriétés de l'audit d'accès aux objets</b>, activez la case à cocher <b>Définir ces paramètres de stratégie</b>.</li>
+
+<li>
+
+Effectuez au moins l'une des actions suivantes&nbsp;:
+
+<ul>
+
+<li>Pour auditer les tentatives réussies, activez la case à cocher <b>Réussite</b>.</li>
+
+<li>Pour auditer les tentatives infructueuses, activez la case à cocher <b>Échec</b>.</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+
+
+
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li><noloc><span class="smart" id="localsec">XOX</span></noloc></li>
+
+
+
+<li>Les changements de paramètres sont appliqués toutes les 90&nbsp;minutes sur une station de travail ou un serveur et toutes les 5&nbsp;minutes sur un contrôleur de domaine.  Une actualisation forcée des paramètres a lieu toutes les 16&nbsp;heures, qu'il y ait eu ou non des modifications.</li>
+
+</ul>
+
+
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="../spolsconcepts/519.htm">Accès aux objets d'audit</a>.
+
+</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_seprocsseclog.htm">Afficher le journal de sécurité</a></li><li><a href="acl_audit_file_folder.htm">Définir, afficher, modifier ou supprimer l&#x27;audit d&#x27;un fichier ou d&#x27;un dossier</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>
+
+ 
+

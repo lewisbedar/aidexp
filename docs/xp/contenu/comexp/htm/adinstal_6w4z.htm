@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Installing COM+ Application Proxies</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_installing_com_application_proxies"></a>Installation de proxy d'application COM+</h1>
+
+<p>Une fois que le proxy d'application est créé sous la forme d'un fichier Windows Installer (.msi), il est simple de l'installer sur un ordinateur client. L'installation du proxy d'application fournit les informations d'enregistrement nécessaires aux applications clientes pour accéder à distance à l'application COM+ à partir de l'ordinateur client. </p>
+
+<p class="indent"><b>Important&nbsp;</b>&nbsp;&nbsp;Vous pouvez installer un proxy d'application COM+ sur n'importe quel ordinateur exécutant Windows Installer. Windows Installer est automatiquement installé sur tous les ordinateurs qui exécutent Microsoft&reg; Windows&reg;&nbsp;2000 ou version ultérieure&nbsp;; il est disponible pour les ordinateurs qui exécutent Microsoft Windows&nbsp;95, Microsoft Windows&nbsp;98 et Microsoft Windows&nbsp;NT&reg;&nbsp;4.0. Cependant, si un proxy d'application nécessite le service COM+ Queued Components, ce proxy ne peut être installé que sur un ordinateur exécutant Windows&nbsp;2000 ou version ultérieure. Le service Queued Components est uniquement disponible sur les plates-formes prenant en charge les Services de composants.</p>
+
+<p><b>Pour installer un proxy d'application COM+ à l'aide de l'outil d'administration Services de composants</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, sous <b>Services de composants</b>, recherchez le dossier <b>Applications COM+</b> associé à l'ordinateur sur lequel vous voulez installer l'application. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Si le service Partitions COM+ est activé, vous pouvez rechercher le dossier <b>Applications COM+</b> dans le dossier <b>Partitions COM+</b> de l'ordinateur sur lequel vous voulez installer le proxy d'application. Pour plus d'informations sur le service Partitions COM+ et pour obtenir des instructions pour l'activer sur votre système, consultez <a href="adpartitions_3v1v.htm">Administration des partitions COM+</a>.</p></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Applications COM+</b>, pointez sur <b>Nouveau</b>, puis cliquez sur <b>Application</b>.<br><br></li>
+
+	<li>Dans la première boîte de dialogue de l'<b>Assistant Installation d'applications COM+</b>, cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Installer ou créer une application</b>, cliquez sur <b>Installer des applications préconstruites</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Installer à partir du fichier d'application</b>, recherchez et sélectionnez le fichier&nbsp;.msi du proxy d'application que vous installez, puis cliquez sur <b>Ouvrir</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Sélectionner les fichiers d'application</b>, cliquez sur <b>Ajouter</b> pour rechercher et sélectionner les éventuels autres proxy d'application que vous voulez installer, puis cliquez sur <b>Suivant</b>. <br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Options d'installation d'applications</b>, spécifiez le répertoire dans lequel vous voulez installer le proxy d'application COM+, puis cliquez sur <b>Suivant</b>. 
+<p class="tl">Les fichiers de composants de l'application sont copiés du fichier&nbsp;.msi dans le répertoire d'installation. Le répertoire d'installation par défaut est le suivant&nbsp;:</p>
+<p class="tl">&nbsp;&nbsp;&nbsp;%Program Files%\COMPlus Applications\&lt;appid&gt;</p>
+<p class="tl">Vous pouvez soit accepter le répertoire par défaut, soit cliquer sur <b>Répertoire spécifique</b> et sur <b>Parcourir</b> pour rechercher un autre emplacement. </p>
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Vous devez avoir un accès en écriture au répertoire d'installation pour pouvoir effectuer cette procédure.</p></li>
+
+	<li>Cliquez sur <b>Terminer</b>. </li>
+</ol>
+
+<p>La hiérarchie de l'arborescence de la console affiche à présent la nouvelle application dans le volet d'informations. Si vous installez plusieurs applications, le répertoire que vous sélectionnez à l'étape&nbsp;8 est utilisé pour toutes les applications.</p>
+
+<p><b>Pour installer un proxy d'application COM+ à l'aide de l'Explorateur Windows</b>
+
+<ol>
+	<li>Sur l'ordinateur client, localisez le fichier de proxy d'application (.msi) à l'aide de l'Explorateur Windows. L'emplacement de ce fichier peut être local ou il peut se trouver sur un partage réseau.<br><br></li>
+
+	<li>Double-cliquez sur le fichier de proxy d'application. Vous pouvez également cliquer avec le bouton droit sur le nom du fichier, puis cliquer sur <b>Installer</b>. Windows Installer installe automatiquement le proxy d'application sur l'ordinateur client.</li>
+</ol>
+
+<p><b>Pour installer un proxy d'application COM+ avec l'invite de commande</b></p>
+
+<p>À l'invite de commande, tapez la commande suivante&nbsp;:</p>
+
+<p><code><b>msiexec -i </b>[&lt;<b>property overrides</b>&gt;] &lt;<b>application_name</b>&gt;<b>.msi</b></code></p>
+
+<p>Outre les remplacements de propriétés standard de Windows Installer, vous pouvez spécifier les options de programme d'installation décrites dans le tableau ci-dessous.</p>
+<table>
+
+<tr valign="top">
+<td class="label" width="40%"><b>Option du programme d'installation</b></td>
+<td class="label" width="60%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="40%"><code><b>REMOTESERVERNAME = </b>&lt;<b>new target server</b>&gt; </code></td>
+<td width="60%">Remplace le serveur exporté par défaut auquel le client se connecte par le nouveau serveur cible spécifié.</td>
+</tr>
+
+<tr valign="top">
+<td width="40%"><b><code>ALLUSERS = 0 </code></b></td>
+<td width="60%">Installe le proxy d'application uniquement pour l'utilisateur actuel. Par défaut, le proxy d'application est installé à l'échelle de l'ordinateur.</td>
+</tr>
+
+<tr valign="top">
+<td width="40%"><code><b>TARGETDIR = </b>&lt;<b>target installation directory</b>&gt; </code></td>
+<td width="60%">Remplace le répertoire d'installation par défaut de l'application COM+ par le répertoire spécifié.</td>
+</tr>
+</table>
+<br>
+</body>
+</html>

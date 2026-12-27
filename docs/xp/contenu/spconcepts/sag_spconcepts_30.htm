@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+ 
+
+<title>Méthodes avancées d'extension de la stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>
+<a name="wr_sag_SPconcepts_30">Méthodes avancées d'extension de la stratégie de groupe</a></h1>
+
+<p>Vous pouvez utiliser les méthodes avancées suivantes pour étendre la fonctionnalité <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>.
+
+<table>
+<tr>
+<th>Méthode</th>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+<tr>
+<td>Une option avancée pour les administrateurs&nbsp;: écrire un fichier .adm</td>
+<td><ul><li>Plus facile que d'écrire une extension à la Stratégie de groupe.</li>
+<li>Tout ce dont vous avez besoin se trouve dans Windows&nbsp;XP.</li>
+<li>Les fichiers .adm sont des fichiers texte que vous pouvez modifier dans le Bloc-notes.</li>
+<li>Vous pouvez partir de zéro ou de modèles que vous modifierez à votre convenance.</li></ul>
+</td>
+<td><ul><li>Cette option convient uniquement aux stratégies fondées sur le Registre.</li>
+<li>L'interface utilisateur est restreinte. Trouver où définir les stratégies individuelles peut s'avérer difficile.</li></ul></td>
+</tr>
+<tr>
+<td>Une option pour les développeurs de logiciels uniquement&nbsp;: écrire une extension à la Stratégie de groupe.</td>
+<td><ul><li>Interface utilisateur plus riche.</li>
+<li>Le développeur dispose de l'interface de programmation d'application (API) Stratégie de groupe complète.</li>
+<li>Non limitée aux stratégies fondées sur le Registre.</li></ul></td>
+<td><ul><li>Écrire une extension peut demander au développeur un temps considérable ; cette option n'est donc valable que si elle est largement ou souvent utilisée.</li>
+<li>Nécessite le kit de développement logiciel (SDK) non fourni avec Windows&nbsp;XP.</li></ul></td>
+</tr>
+</table>
+
+</p>
+
+<h2><a name="H2_52301261"></a>Création de fichiers .adm personnalisés</h2>
+
+<p>La création de fichiers .adm personnalisés est une méthode que les administrateurs peuvent envisager si le modèle fourni, System.adm, ne convient pas. Cependant, l'utilisation du modèle fourni est recommandée, autant que possible.</p>
+
+<p>Les modèles d'administration propagent les paramètres du Registre sur un grand nombre d'ordinateurs, sans qu'il vous soit nécessaire d'avoir une connaissance approfondie du <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">Registre</a>. Dans Windows&nbsp;XP, la Stratégie de groupe permet de définir des stratégies basées sur le Registre. Dans Windows&nbsp;NT&nbsp;4.0, l'utilisateur recourait à l'Éditeur de stratégie système (Poledit.exe) pour définir la stratégie système.</p>
+
+<p>Pour plus d'informations, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=205" title="http://www.microsoft.com/" target="_blank" rel="noopener">Implémentation d'une stratégie de groupe reposant sur le Registre</a><span class="printOnly"> (http://www.microsoft.com/)</span> sur le site Web de Microsoft.
+
+
+
+
+
+
+</p>
+
+<h2><a name="H2_52302015"></a>Création d'extensions du composant logiciel enfichable Microsoft Management Console (MMC)</h2>
+
+<p>Les développeurs peuvent créer des extensions du <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composant logiciel enfichable</a> pour <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">Microsoft Management Console (MMC)</a> afin de fournir des interfaces utilisateur spécifiques aux programmes et destinées à définir la Stratégie de groupe. Pour plus d'informations, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=144" title="http://www.microsoft.com/" target="_blank" rel="noopener">Kit de développement Platform SDK de Stratégie de groupe</a><span class="printOnly"> (http://www.microsoft.com/)</span> et <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=295" title="http://www.microsoft.com/" target="_blank" rel="noopener">MSDN Library</a><span class="printOnly">(http://www.microsoft.com/)</span> sur le site Web de Microsoft. Pour obtenir d'autres sources d'informations, consultez <a id="specloc" href="gpe_resources.htm">Ressources</a>.</p>
+
+
+</body>
+</html>
+
+
+

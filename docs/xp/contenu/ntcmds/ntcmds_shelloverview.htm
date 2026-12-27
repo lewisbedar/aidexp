@@ -1,0 +1,648 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de l'interpréteur de commandes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Vue d'ensemble de l'interpréteur de commandes</h1>
+
+
+
+<p>L'interpréteur de commandes est un programme logiciel qui fournit une communication directe entre l'utilisateur et le système d'exploitation. L'interface utilisateur non graphique de l'interpréteur de commandes propose un environnement dans lequel vous exécutez des applications et utilitaires basés sur les caractères. L'interpréteur de commandes exécute des programmes et affiche leur sortie à l'écran en utilisant des caractères individuels, comme l'interpréteur de commandes <nobr>MS-DOS</nobr> Command.com. L'interpréteur de commandes de <noloc>Windows&nbsp;XP</noloc> utilise l'interpréteur de commandes Cmd.exe, qui charge les applications et dirige le flux d'informations entre les applications, afin de convertir l'entrée de l'utilisateur sous une forme que le système d'exploitation peut interpréter.</p>
+
+<p>
+
+Vous pouvez utiliser l'interpréteur de commandes pour créer et éditer des fichiers de commandes (également appelés scripts) afin d'automatiser les tâches routinières.  Par exemple, vous pouvez utiliser les scripts pour automatiser la gestion des comptes utilisateur ou des sauvegardes quotidiennes.  En outre, l'environnement d'exécution de scripts Windows <a id="specLoc" href="cscript_overview.htm">CScript.exe</a> vous permet d'exécuter des scripts plus complexes dans l'interpréteur de commandes.    Les fichiers de commandes vous permettent d'effectuer des opérations plus efficacement que l'interface utilisateur.  Les fichiers de commandes acceptent toutes les commandes qui sont disponibles au niveau de la ligne de commande. Pour plus d'informations sur les fichiers de commandes et les scripts, consultez la section <a id="specLoc" href="batch.htm">Utilisation des fichiers de commandes</a>.</p>
+
+<p>
+
+Vous pouvez personnaliser la fenêtre de l'invite de commandes pour un obtenir un meilleur affichage et pour mieux contrôler l'exécution des programmes.  Pour plus d'informations sur la personnalisation de la fenêtre de l'invite de commandes, consultez la section <a id="specLoc" href="commandpromptoptions.htm">Pour configurer l'invite de commandes</a>.</p>
+
+
+
+<h2>Utilisation de la syntaxe de la commande</h2>
+
+
+
+<p>La syntaxe apparaît dans l'ordre dans lequel vous devez taper une commande et tous les paramètres qui suivent.  L'exemple suivant de la commande <b>xcopy</b> présente plusieurs formats de texte de la syntaxe&nbsp;:</p>
+
+
+
+<p><nobr><b>xcopy</b> <i>Source</i> [<i>Destination</i>] <wbr>[<b>/w</b>] <wbr>[<b>/p</b>] <wbr>[<b>/c</b>] <wbr>[<b>/v</b>] <wbr>[<b>/q</b>] <wbr>[<b>/f</b>] <wbr>[<b>/l</b>] <wbr>[<b>/g</b>] <wbr>[<b>/d</b>[<b>:</b><i>mm-jj-aaaa</i>]] <wbr>[<b>/u</b>] <wbr>[<b>/i</b>] <wbr>[<b>/s</b> [<b>/e</b>]] <wbr>[<b>/t</b>] <wbr>[<b>/k</b>] <wbr>[<b>/r</b>] <wbr>[<b>/h</b>] <wbr>[{<b>/a</b>|<b>/m</b>}] <wbr>[<b>/n</b>] <wbr>[<b>/o</b>] <wbr>[<b>/x</b>] <wbr>[<b>/exclude:</b><i>fichier1</i>[<b>+</b>[<i>fichier2</i>]][<b>+</b>[<i>fichier3</i>]] <wbr>[{<b>/y</b>|<b>/-y</b>}] <wbr>[<b>/z</b>]</nobr></p>
+
+
+
+<p>Le tableau suivant explique comment interpréter les différents formats de texte.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+
+
+<h2>Utilisation de plusieurs commandes et symboles de traitement conditionnel</h2>
+
+<p>
+
+Vous pouvez exécuter plusieurs commandes à partir d'une seule ligne de commande ou d'un script utilisant des symboles de traitement conditionnel.  Lorsque vous exécutez plusieurs commandes avec des symboles de traitement conditionnel, les commandes à droite du symbole de traitement conditionnel agissent en fonction des résultats de la commande à gauche du symbole de traitement conditionnel.  Vous pouvez par exemple exécuter une commande uniquement si la commande précédente a échoué.  Vous pouvez aussi exécuter une commande uniquement si la commande précédente a réussi.</p>
+
+<p>
+
+Vous pouvez utiliser les caractères spéciaux figurant dans le tableau suivant pour transmettre plusieurs commandes.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Caractère</th>
+
+<th>Syntaxe</th>
+
+<th>Définition</th>
+
+</tr>
+
+<tr>
+
+<td><b>&amp;</b> [...]</td>
+
+<td><i>commande1</i>&nbsp;<b>&amp;</b> <i>commande2</i></td>
+
+<td>Permet de séparer plusieurs commandes sur la ligne de commande. Cmd.exe exécute la première commande, puis la seconde.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&amp;&amp;</b> [...]</td>
+
+<td><i>commande1</i>&nbsp;<b>&amp;&amp;</b> <i>commande2</i></td>
+
+<td>Permet d'exécuter la commande suivant <b>&amp;&amp;</b> uniquement si la commande précédant le symbole est exécutée correctement. Cmd.exe exécute la première commande, puis la deuxième commande uniquement si la première a été exécutée correctement. </td>
+
+</tr>
+
+<tr>
+
+<td><b>||</b> [...]</td>
+
+<td><i>commande1</i>&nbsp;<b>||</b> <i>commande2</i></td>
+
+<td> Permet d'exécuter la commande suivant <b>||</b> uniquement si la commande précédant <b>||</b> échoue. Cmd.exe exécute la première commande, puis la deuxième commande uniquement si la première a n'a pas été exécutée correctement (reçoit un code d'erreur supérieur à zéro).</td>
+
+</tr>
+
+<tr>
+
+<td><b>( )</b> [...]</td>
+
+<td><b>(</b><i>commande1</i>&nbsp;<b>&amp;</b>&nbsp;<i>commande2</i><b>)</b> </td>
+
+<td>Permet de grouper ou d'imbriquer plusieurs commandes.</td>
+
+</tr>
+
+<tr>
+
+<td><b>;</b> ou <b>,</b></td>
+
+<td><i>commande1</i>&nbsp;<i>paramètre1</i><b>;</b><i>paramètre2</i></td>
+
+<td>Permet de séparer des paramètres de commande.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>Le signe&nbsp;&amp;, la barre verticale (|) et les parenthèses&nbsp;( ) sont des caractères spéciaux qui doivent être précédés du caractère d'échappement&nbsp;(^) ou de guillemets lorsque vous les transmettez en tant qu'arguments.</li>
+
+	<li>Si une commande exécute une opération avec succès, elle renvoie un code de sortie de zéro&nbsp;(0) ou aucun code de sortie.  Pour plus d'informations sur les codes de sortie, consultez les <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Kits de ressources Microsoft Windows</a>. 
+
+	</li>
+
+</ul>
+
+
+
+<h2>Imbrication d'interpréteurs de commandes</h2>
+
+<p>Vous pouvez imbriquer des interpréteurs de commandes au sein de Cmd.exe en ouvrant une nouvelle instance de Cmd.exe à l'invite de commandes. Par défaut, chaque instance de Cmd.exe hérite de l'environnement de son application Cmd.exe parente. En imbriquant des instances de Cmd.exe, vous pouvez apporter des modifications à l'environnement local sans affecter l'application parente de&nbsp;Cmd.exe.  Cette opération vous permet de préserver l'environnement d'origine de Cmd.exe et d'y retourner lorsque vous quittez l'interpréteur de commandes imbriqué.  Les modifications que vous apportez dans l'interpréteur de commandes imbriqué ne sont pas enregistrées.</p>
+
+
+
+<p>Pour imbriquer un interpréteur de commandes, à l'invite de commandes, tapez&nbsp;: </p>
+
+<p><b>cmd</b></p>
+
+<p>Un message similaire au suivant apparaît&nbsp;:</p>
+
+
+
+<code>Microsoft (R) <noloc>Windows&nbsp;XP</noloc> (TM)<br> (C) Copyright 1985-2001 Microsoft Corp.</code>
+
+
+
+<p>Pour fermer l'interpréteur de commandes imbriqué, tapez <b>exit</b>.</p>
+
+
+
+<p>Vous pouvez encore mieux localiser les changements dans une instance de Cmd.exe (ou dans un script) en utilisant les commandes <b>setlocal</b> et <b>endlocal</b>.  La commande <b>Setlocal</b> crée une étendue locale et <b>endlocal</b> termine l'étendue locale.  Toutes les modifications apportées dans l'étendue de <b>setlocal</b> et <b>endlocal</b> sont rejetées, ce qui permet de garder l'environnement initial inchangé.  Vous pouvez imbriquer ces deux commandes dans 32 niveaux au maximum.  Pour plus d'informations sur les commandes <b>setlocal</b> et <b>endlocal</b>, consultez <a id="specLoc" href="setlocal.htm">Setlocal</a> et <a id="specLoc" href="endlocal.htm">Endlocal</a>.</p>
+
+
+
+<h2>Utilisation des variables d'environnement avec Cmd.exe</h2>
+
+<p>L'environnement de l'interpréteur de commandes Cmd.exe est défini par des variables qui déterminent le comportement de l'interpréteur de commandes et le système d'exploitation.  Vous pouvez définir le comportement de l'environnement de l'interpréteur de commandes ou l'environnement complet du système d'exploitation en utilisant deux types de variables d'environnement, système et locales.  Les variables d'environnement système définissent le comportement de l'environnement global du système d'exploitation.  Les variables d'environnement locales définissent le comportement de l'environnement de l'instance Cmd.exe en cours.</p>
+
+
+
+<p>Les variables d'environnement système sont prédéfinies dans le système d'exploitation et sont disponibles pour tous les processus <noloc>Windows&nbsp;XP</noloc>. Seuls les utilisateurs qui disposent de privilèges d'administrateur peuvent modifier les variables système.  Ces variables sont le plus souvent utilisées dans les scripts d'ouverture de session.</p>
+
+
+
+<p>Les variables d'environnement locales sont disponibles uniquement lorsque l'utilisateur pour lequel elles ont été créées a ouvert une session sur l'ordinateur.  Les variables locales définies dans la <a class="glossaire" role="button" tabindex="0" title="Partie du Registre qui apparaît en tant que fichier sur votre disque dur. Le sous-arbre du Registre est divisé en ruches (en raison de leur ressemblance avec la structure cellulaire d&#x27;une ruche d&#x27;abeilles). Une ruche correspond à un ensemble discret de clés, de sous-clés et de valeurs qui figure en haut de la hiérarchie du Registre. Une ruche est sauvegardée par un fichier unique et un fichier .log qui se trouvent dans le dossier &lt;i&gt;racine_système&lt;/i&gt;\System32\Config ou &lt;i&gt;racine_système&lt;/i&gt;\Profiles\&lt;i&gt;nom_utilisateur&lt;/i&gt;. &lt;p&gt;Par défaut, la plupart de ces fichiers (par défaut, SAM, sécurité et système) sont stockés dans le dossier &lt;i&gt;racine_système&lt;/i&gt;\System32\Config. Le dossier &lt;i&gt;racine_système&lt;/i&gt;\Profiles contient le profil d&#x27;utilisateur de tous les utilisateurs de l&#x27;ordinateur. Puisqu&#x27;une ruche est un fichier, elle peut être déplacée d&#x27;un système à un autre. Cependant, vous devez utilisez l&#x27;Éditeur de Registre pour modifier le fichier.&lt;/p&gt;">ruche</a> <b>HKEY_CURRENT_USER</b> sont valides uniquement pour l'utilisateur en cours, mais elles définissent le comportement de l'environnement global du système d'exploitation.</p>
+
+
+
+<p>La liste suivante décrit les différents types de variables, dans l'ordre de priorité décroissant&nbsp;:</p>
+
+<ol>
+
+	<li>Variables système intégrées</li>
+
+	<li>Variables système trouvées dans la ruche <b>HKEY_LOCAL_MACHINE</b></li>
+
+	<li>Variables locales trouvées dans la ruche <b>HKEY_CURRENT_USER</b> </li>
+
+	<li>Tous les chemins et variables d'environnement définis dans le fichier Autoexec.bat</li>
+
+	<li>Tous les chemins et les variables d'environnement définis dans un script d'ouverture de session (s'il existe)</li>
+
+	<li>Variables utilisées interactivement dans un script ou un fichier de commandes</li>
+
+</ol>
+
+
+
+<p>Dans l'interpréteur de commandes, chaque instance de Cmd.exe hérite de l'environnement de son application Cmd.exe parente.  Par conséquent, vous pouvez modifier les variables dans le nouvel environnement Cmd.exe sans que cela n'affecte l'environnement de l'application parente.</p>
+
+
+
+<p>Le tableau suivant répertorie les variables d'environnement locales et système de <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Variable</th>
+
+<th>Tapez</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr>%ALLUSERSPROFILE%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie l'emplacement du profil All Users (Tous les utilisateurs).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%APPDATA%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie l'emplacement auquel les application stockent les données par défaut.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%CD%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie la chaîne du répertoire en cours.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%CMDCMDLINE%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie la ligne de commande exacte qui est utilisée pour démarrer le programme Cmd.exe actuel.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%CMDEXTVERSION%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie le numéro de version des extensions de l'interpréteur de commandes en cours.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%COMPUTERNAME%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le nom de l'ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%COMSPEC%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le chemin exact de l'exécutable de l'interpréteur de commandes.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%DATE%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie la date. Utilise le même format que la commande <b>date /t</b>. Générée par Cmd.exe. Pour plus d'informations sur la commande <b>date</b>, consultez <a id="specLoc" href="date.htm">Date</a>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%ERRORLEVEL%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le code d'erreur de la commande la plus récente utilisée. Une valeur qui n'est pas égale à zéro indique une erreur.</td>
+
+</tr><tr>
+
+<td><nobr>%HOMEDRIVE%</nobr>  </td>
+
+<td>Système</td>
+
+<td>Renvoie la lettre du lecteur de la station de travail locale qui est connectée au répertoire de base de l'utilisateur. Définie en fonction de la valeur du répertoire de base. Le répertoire de base de l'utilisateur est spécifié dans le composant Utilisateurs et groupes locaux.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%HOMEPATH%</nobr>  </td>
+
+<td>Système</td>
+
+<td>Renvoie le chemin d'accès complet du répertoire de base de l'utilisateur. Définie en fonction de la valeur du répertoire de base. Le répertoire de base de l'utilisateur est spécifié dans le composant Utilisateurs et groupes locaux.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%HOMESHARE%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le chemin réseau du répertoire de base partagé de l'utilisateur. Définie en fonction de la valeur du répertoire de base. Le répertoire de base de l'utilisateur est spécifié dans le composant Utilisateurs et groupes locaux.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%LOGONSEVER%</nobr> </td>
+
+<td>Locale</td>
+
+<td>Renvoie le nom du contrôleur de domaine qui a validé la session d'ouverture de session en cours.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%NUMBER_OF_PROCESSORS%</nobr> </td>
+
+<td>Système</td>
+
+<td>Spécifie le nombre de processeurs installés sur l'ordinateur.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%OS%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le nom du système d'exploitation. <noloc>Windows&nbsp;2000</noloc> affiche le système d'exploitation <noloc>Windows_NT</noloc>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%PATH%</nobr></td>
+
+<td>Système</td>
+
+<td>Spécifie le chemin pour la recherche des fichiers exécutables.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%PATHEXT%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie la liste des extensions de fichier que le système d'exploitation considère comme étant exécutables.</td>
+
+</tr><tr>
+
+<td><nobr>%PROCESSOR_ARCHITECTURE%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie l'architecture du processeur. Les valeurs sont&nbsp;: <a class="glossaire" role="button" tabindex="0" title="Fait référence aux microprocesseurs qui possèdent ou émulent l&#x27;architecture 32 bits d&#x27;Intel.">x86</a>, IA64.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%PROCESSOR_IDENTFIER%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie la description du processeur.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%PROCESSOR_LEVEL%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie le numéro du modèle de processeur installé sur l'ordinateur.</td>
+
+</tr><tr>
+
+<td><nobr>%PROCESSOR_REVISION%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie le numéro de révision du processeur. </td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%PROMPT%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie les paramètres de l'invite de commandes de l'interpréteur en cours. Générée par Cmd.exe.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%RANDOM%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie un nombre décimal compris entre 0 et 32767. Générée par Cmd.exe.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%SYSTEMDRIVE%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie le lecteur contenant le répertoire racine de <noloc>Windows&nbsp;XP</noloc> (c'est-à-dire la racine système).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%SYSTEMROOT%</nobr> </td>
+
+<td>Système</td>
+
+<td>Renvoie l'emplacement du répertoire racine de <noloc>Windows&nbsp;XP</noloc>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%TEMP%</nobr> et <nobr>%TMP%</nobr></td>
+
+<td>Système et utilisateur</td>
+
+<td>Renvoie les répertoires par défaut temporaires utilisés par les applications disponibles pour les utilisateurs qui ont ouvert une session. Certaines applications requièrent TEMP et d'autres TMP.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%TIME%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie l'heure. Utilise le même format que la commande <b>time /t</b>. Générée par Cmd.exe. Pour plus d'informations sur la commande <b>time</b>, consultez <a id="specLoc" href="time.htm">Time</a>.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%USERDOMAIN%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie le nom du domaine qui contient le compte de l'utilisateur.</td>
+
+</tr><tr>
+
+<td><nobr>%USERNAME%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie le nom de l'utilisateur qui a ouvert une session.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%USERPROFILE%</nobr></td>
+
+<td>Locale</td>
+
+<td>Renvoie l'emplacement du profil de l'utilisateur en cours.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>%WINDIR%</nobr></td>
+
+<td>Système</td>
+
+<td>Renvoie l'emplacement du répertoire du système d'exploitation.</td>
+
+</tr>
+
+</table>
+
+
+
+<h2>Définition des variables d'environnement</h2>
+
+
+
+<p>Utilisez les commandes <b>set</b> pour créer, modifier, supprimer ou afficher des variables d'environnement.  La commande <b>set</b> modifie les variables uniquement dans l'environnement de l'interpréteur de commandes en cours.</p> 
+
+
+
+<p>Pour visualiser une variable, à l'invite de commandes, tapez&nbsp;:</p>
+
+<p><b>set</b> <i>NomVariable</i></p>
+
+
+
+<p>Pour ajouter une variable, à l'invite de commandes, tapez&nbsp;:</p>
+
+<p><b>set variablename=</b><i>valeur</i></p>
+
+
+
+<p>Pour supprimer une variable, à l'invite de commandes, tapez&nbsp;:</p>
+
+<p><b>set</b> <i>NomVariable</i><b>=</b></p>
+
+
+
+<p>Vous pouvez utiliser la plupart des caractères en tant que valeurs de variables, y compris les espaces.  Si vous utilisez les caractères spéciaux &lt;, &gt;, |, &amp;, ou&nbsp;^, vous devez les faire précéder d'un caractère d'échappement&nbsp;(^) ou de guillemets.  Si vous utilisez les guillemets, ils sont intégrés dans la valeur car tous les éléments qui suivent le signe égal sont considérés comme la valeur.  Considérons les exemples suivants&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Pour créer la valeur de la variable <b>new&amp;name</b>, tapez&nbsp;:
+
+<p><b>set varname=new^&amp;name</b></p></li>
+
+<li>Pour créer la valeur de la variable <b>&quot;new&amp;name&quot;</b>, tapez&nbsp;:
+
+<p><b>set varname=&quot;new&amp;name&quot;</b></p></li>
+
+<li>Si vous tapez <b>set varname=new&amp;name</b> à l'invite de commandes, un message d'erreur semblable au suivant apparaît&nbsp;:
+
+<pre><code>&quot;'name' n'est pas reconnu comme commande interne ou externe, programme ou fichier de commandes.&quot;</code></pre></li>
+
+</ul>
+
+
+
+<p>Les noms de variables ne respectent pas la casse. Cependant, la commande <b>set</b> affiche la variable telle que vous l'avez tapée. Vous pouvez associer des lettres en majusucles et des lettres en minuscules dans les noms de variables pour que le code soit plus lisible (par exemple NomUtilisateur).</p>
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+    <li>La taille maximale d'une variable d'environnement est 8&nbsp;192 octets.</li>
+
+    <li>La taille maximale des variables d'environnement totales pour toutes les variables, qui inclut le nom des variables et le signe égal, est 65&nbsp;536&nbsp;Ko.</li>
+
+</ul>
+
+
+
+<h2>Remplacement des valeurs de variables d'environnement</h2>
+
+
+
+<p>Pour autoriser le remplacement des valeurs de variables dans la ligne de commandes ou dans des scripts, insérez le nom de la variable entre les signes de pourcentage (<nobr><b>%</b><i>nomvariable</i><b>%</b></nobr>).  Lorsque vous utilisez les signes de pourcentage, vous vous assurez que Cmd.exe référence les valeurs de variables au lieu d'effectuer une comparaison littérale.  Une fois que vous avez défini les valeurs de variables d'un nom de variable, insérez le nom de la variable entre les signes de pourcentage. Cmd.exe effectue une recherche sur toutes les instances du nom de la variable et le remplace par la valeur de variable définie. Par exemple, si vous créez un script qui contient différentes valeurs (par exemple, noms utilisateur) et si vous voulez définir la variable d'environnement USERNAME de chaque utilisateur avec ces valeurs, vous pouvez écrire un script en utilisant la variable USERNAME insérée entre les signes de pourcentage.  Lorsque vous exécutez ce script, Cmd.exe remplace %USERNAME% par les valeurs de variables. Par conséquent, il n'est plus nécessaire d'effectuer cette tâche manuellement pour chaque utilisateur. Le remplacement de variables n'est pas récursif. Cmd.exe vérifie une seule fois les variables.  Pour plus d'informations sur le remplacement de variables, consultez <a id="specLoc" href="for.htm">For</a> et <a id="specLoc" href="call.htm">Call</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

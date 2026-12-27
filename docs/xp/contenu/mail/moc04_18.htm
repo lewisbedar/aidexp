@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Activation de l&rsquo;enregistrement des transactions relatives au protocole</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h2>Activation de l&rsquo;enregistrement des transactions relatives au protocole</h2>
+<p>
+Les journaux de protocole assurent le suivi des commandes re&ccedil;ues par le serveur virtuel SMTP (Simple Mail Transfer Protocol) en provenance des clients SMTP pr&eacute;sents sur le r&eacute;seau. Vous pouvez choisir le format de journal utilis&eacute; par le service SMTP Microsoft pour enregistrer ces informations.</p>
+<p>
+Lorsque vous configurez un fichier journal, n'oubliez pas que les formats de journal et les noms de fichiers par d&eacute;faut sont identiques &agrave; ceux utilis&eacute;s par les autres services IIS (Internet Information Services). Si vous choisissez d'utiliser les noms par d&eacute;faut, toutes les transactions de tous les services sont enregistr&eacute;es dans un m&ecirc;me fichier. Vous pouvez utiliser un fichier distinct pour chaque service si vous voulez conserver des enregistrements distincts. Si vous modifiez l'emplacement par d&eacute;faut, veillez &agrave; placer le fichier journal sur un disque local et non sur le r&eacute;seau. De plus, &eacute;tant donn&eacute; que la fonctionnalit&eacute; d&rsquo;enregistrement dans un journal est partag&eacute;e par IIS, certains noms ne sont pas sp&eacute;cifiques &agrave; SMTP.</p>
+<p>
+Pour des informations d&eacute;taill&eacute;es sur les fichiers journaux des transactions et leurs formats, voir <a href="moc07_11.htm">Analyse des transactions relatives aux messages</a>.</p>
+<h3>Pour activer l&rsquo;enregistrement dans un fichier journal au format texte ASCII</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>Activer l'enregistrement dans le fichier journal</b>.</li>
+<li>
+Dans le menu d&eacute;roulant <b>Format de journal actif</b>, s&eacute;lectionnez un format de fichier journal.</li>
+<li>
+Cliquez sur <b>Propri&eacute;t&eacute;s</b>, puis sur l'onglet <b>Propri&eacute;t&eacute;s g&eacute;n&eacute;rales</b>. Indiquez ensuite la taille et l'emplacement du fichier journal.</li>
+<li>
+Si vous avez s&eacute;lectionn&eacute; le format W3C &eacute;tendu, cliquez sur l'onglet <b>Propri&eacute;t&eacute;s &eacute;tendues</b>, puis s&eacute;lectionnez les &eacute;l&eacute;ments dont vous souhaitez assurer le suivi.</li>
+</ol>
+<h3>Pour activer l'enregistrement dans un fichier journal au format ODBC</h3>
+<ol>
+<li>
+<a href="moc04_19.htm">D&eacute;finissez une base de donn&eacute;es conforme au standard ODBC</a>.</li>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>Activer l'enregistrement dans le fichier journal</b>.</li>
+<li>
+Dans <b>Format de journal actif</b>, s&eacute;lectionnez <b>Journal ODBC</b>.</li>
+<li>
+Cliquez sur <b>Propri&eacute;t&eacute;s</b>, puis indiquez la taille et l'emplacement du fichier journal.</li>
+</ol>
+</body>
+</html>
+ 

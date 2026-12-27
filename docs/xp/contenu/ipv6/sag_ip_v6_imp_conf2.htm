@@ -1,0 +1,126 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Trafic IPv6 entre nœuds dans des sites différents par Internet (6to4)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Trafic IPv6 entre nœuds dans des sites différents par Internet (6to4)</h1>
+
+<p>6to4 est un procédé de tunneling décrit dans le document RFC&nbsp;3056. Lorsque 6to4 est utilisé, le trafic IPv6 est encapsulé avec un en-tête IPv4 avant d'être envoyé sur un réseau d'interconnexion IPv4, tel qu'Internet.</p>
+
+<p>6to4 utilise le préfixe d'adresse global 2002:<i>WWXX</i>:<i>YYZZ</i>::/48, où <i>WWXX</i>:<i>YYZZ</i> représente la partie NLA (Next Level Aggregator) d'une adresse globale et la forme hexadécimale à deux-points d'une adresse IPv4 publique (w.x.y.z) affectée au site ou hôte. L'adresse 6to4 complète d'un hôte 6to4 est 2002:<i>WWXX</i>:<i>YYZZ</i>:[<i>ID SLA</i>]:[<i>ID Interface</i>].</p>
+
+
+<p>Le document RFC&nbsp;3056 définit les termes suivant&nbsp;:</p>
+
+<ul>
+<li>
+Hôte 6to4
+</li>
+<p>Hôte IPv6 configuré avec au moins une adresse 6to4.</p>
+<li>
+Routeur 6to4
+</li>
+<p>Routeur IPv4/IPv6 qui transmet le trafic à adressage 6to4 entre les hôtes 6to4 d'un site et d'autres routeurs 6to4 ou routeurs relais 6to4 d'un réseau d'interconnexion IPv4, tel qu'Internet.</p>
+<li>
+Routeur relais 6to4
+</li>
+<p>Routeur IPv4/IPv6 qui transmet le trafic à adressage 6to4 entre les routeurs 6to4 d'Internet et les hôtes 6bone.</p>
+</ul>
+
+<p>Lorsque vous utilisez des hôtes 6to4, une infrastructure de routage IPv6 au sein des sites 6to4, un routeur 6to4 aux limites des sites et un routeur relais 6to4, les types de communication suivants sont possibles&nbsp;:</p>
+
+<ol>
+<li>
+Un hôte 6to4 peut communiquer avec un autre hôte 6to4 au sein du même site.
+</li>
+<p>Ce type de communication est disponible par le biais de l'infrastructure de routage IPv6, qui permet d'accéder à tous les hôtes appartenant au site.</p>
+<li>
+Un hôte 6to4 peut communiquer avec des hôtes 6to4 d'autres sites via Internet IPv4.
+</li>
+<p>Ce type de communication se produit lorsqu'un hôte 6to4 transmet au routeur 6to4 du site local du trafic IPv6 destiné à un hôte 6to4 appartenant à un autre site. Le routeur 6to4 du site local encapsule le trafic IPv6 avec un en-tête IPv4 puis l'envoie au routeur 6to4 du site de destination sur Internet. Le routeur 6to4 du site de destination retire l'en-tête IPv4 puis transmet le paquet IPv6 à l'hôte 6to4 approprié en utilisant l'infrastructure de routage IPv6 du site de destination.</p>
+<li>
+Un hôte 6to4 peut communiquer avec des hôtes 6bone.
+</li>
+<p>Ce type de communication se produit lorsqu'un hôte 6to4 transmet au routeur 6to4 du site local du trafic IPv6 destiné à un hôte 6bone. Le routeur 6to4 du site local encapsule le trafic IPv6 avec un en-tête IPv4 puis l'envoie à un routeur relais 6to4 connecté à la fois à Internet IPv4 et à 6bone. Le routeur relais 6to4 retire l'en-tête IPv4 puis transmet le paquet IPv6 à l'hôte 6bone approprié en utilisant l'infrastructure de routage IPv6 de 6bone.</p>
+</ol>
+
+<p>Tous ces types de communication utilisent le trafic IPv6 sans qu'il soit nécessaire d'obtenir une connexion directe à 6bone ou un préfixe d'adresse globale IPv6 auprès d'un fournisseur de services Internet.</p>
+
+<p>
+Le service 6to4 inclus avec le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> prend en charge les routeurs et les hôtes 6to4. Le service 6to4&nbsp;:
+</p>
+<ul>
+<li>
+configure automatiquement les adresses 6to4 sur l'interface nommée pseudo-interface de tunneling 6to4 (ID d'interface&nbsp;3) pour toutes les adresses IPv4 publiques affectées aux interfaces de l'ordinateur. À titre d'exemple, consultez le résultat de la commande <b>ipv6 if</b> dans la rubrique <a id="specLoc" href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a>&nbsp;;
+</li>
+<li>
+crée automatiquement un itinéraire 2002::/16 qui transmet tout le trafic 6to4 avec la pseudo-interface de tunneling 6to4 (ID d'interface&nbsp;3). Tout le trafic transmis par cet hôte aux destinations 6to4 est encapsulé avec un en-tête IPv4&nbsp;;
+</li>
+<li>
+exécute automatiquement une requête DNS (Domain Name System) pour le nom 6to4.ipv6.microsoft.com afin d'obtenir l'adresse IPv4 du routeur relais 6to4 Microsoft sur Internet. Vous pouvez utiliser la commande <b>netsh interface ipv6 6to4 set relay</b> pour spécifier le nom DNS à interroger. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_add_utils.htm">Utilitaires IPv6</a>.
+</li>
+</ul>
+
+<p>Grâce à la configuration automatique du service 6to4, tout hôte exécutant le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> et configuré avec une adresse IPv4 publique est automatiquement configuré en tant qu'hôte 6to4. Un hôte 6to4 peut effectuer son propre tunneling pour atteindre des hôtes 6to4 d'autres sites ou des hôtes 6bone.</p>
+
+<p>Pour plus d'informations sur la connexion à 6bone, consultez <a id="specLoc" href="sag_ip_v6_imp_conf4.htm">Connexion à 6bone</a>.</p>
+
+<p>Si le partage de connexion Internet (ICS) est activé sur une interface affectée à une adresse IPv4 publique, le service 6to4&nbsp;:</p> 
+<ul>
+<li>active le routage sur l'interface privée&nbsp;;</li> 
+<li>envoie des annonces de routeurs qui contiennent des préfixes d'adresses 6to4 basés sur l'adresse IPv4 publique de l'interface publique. Le SLA ID du préfixe d'adresse 6to4 a pour valeur l'ID de l'interface sur laquelle les annonces sont envoyées.</li>
+</ul>
+<p>En activant le partage de connexion Internet, vous pouvez utiliser un ordinateur exécutant le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> en tant que routeur 6to4 à même d'encapsuler et de transmettre le trafic 6to4 à d'autres sites ou hôtes 6to4 sur Internet, ainsi que de transmettre le trafic 6bone à un routeur relais 6to4 sur Internet.</p>
+
+<p>
+L'illustration suivante montre l'utilisation de 6to4 dans une communication entre deux sites 6to4.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation de 6to4 dans une communication entre deux sites 6to4</a></span>
+
+<span class="printonly"><img src="../ntart/s19ag_ip6.gif"></span>
+
+<p>Chaque site utilise un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> sur l'interface publique duquel est activé le partage de connexion Internet pour créer un routeur 6to4. Les ordinateurs hôtes exécutant <noloc>Windows&nbsp;XP</noloc> sur les segments réseau privés reçoivent l'annonce de routeur envoyée par le routeur 6to4 de leur site et contenant un préfixe d'adresse 6to4. Par conséquent, deux hôtes 6to4 peuvent communiquer à l'aide d'adresses 6to4 via Internet.</p>
+
+<p>Pour plus d'informations sur les configurations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf_node.htm">Configurations IPv6</a>.</p>
+
+<p>Pour plus d'informations sur l'utilisation du protocole IPv6 dans un atelier de test, consultez <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a>.</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+  

@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Routage de messages</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758326704"></a>Routage de messages</h1>
+
+<p>Un client Message Queuing essaie toujours d'établir une connexion directe, ou <i>session</i>, avec l'ordinateur de destination en utilisant le protocole réseau IP sous-jacent. Si une connexion directe est impossible ou interdite, les serveurs Message Queuing avec fonction de routage activée (serveurs de routage) peuvent temporairement stocker les messages et les envoyer ensuite à l'ordinateur de destination ou à un autre serveur de routage. De cette manière, ils établissent la route prise par les messages à mesure qu'ils transitent entre l'ordinateur source et l'ordinateur de destination. Le routage des messages peut avoir lieu lorsque l'une et/ou l'autre des conditions ci-dessous existent&nbsp;:</p>
+<ul><a name="UL_758327532"></a>
+<li> Une session ne peut pas être établie entre l'ordinateur source et l'ordinateur de destination (par exemple, si l'ordinateur de destination est hors connexion).</li>
+
+<li>Des serveurs Message Queuing spécifiques sont désignés pour stocker et transférer les messages à la place de l'ordinateur source ou de destination.</li>
+</ul>
+
+<a name="H2_758330571"></a>
+<p>Grâce à la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, fonctionnalité qui réduit habituellement la bande passante réseau au sein d&#x27;un site ainsi que le nombre de sessions entre les sites. La concentration des sessions est possible grâce à des serveurs Message Queuing spécialement configurés à cet effet et disposant de services de routage.">concentration de session</a>, l'utilisation des serveurs de routage Message Queuing peut permettre de réduire les coûts d'exploitation. Des serveurs de ce type peuvent réduire la bande passante nécessaire à l'intérieur d'un site et réduire le nombre de sessions entre les différents sites. Le routage intrasite est considéré comme plutôt rapide et économique, tandis que le routage intersite est considéré comme relativement lent et onéreux.</p>
+
+<p>De plus, lorsque les serveurs de routage Message Queuing sont disponibles, les messages ne s'accumulent pas dans des clients indépendants, aux capacités de stockage généralement réduites, mais peuvent être livrés à un serveur de routage de sortie, qui les stocke jusqu'à ce que l'ordinateur de destination soit en ligne.</p>
+
+<p>Les serveurs de routage Message Queuing qui assurent un routage intrasite sont appelés <i>serveurs de routage d'entrée</i> (InRS) ou <i>serveurs de routage de sortie</i> (OutRs). Les serveurs Message Queuing assurant le routage des messages sur un lien de routage, qui définit la connectivité entre sites, sont appelés <i>portails de site</i>.</p>
+
+<p>Le coût relatif d'utilisation d'une route donnée pour atteindre un ordinateur de destination se mesure généralement en <i>sauts</i>, chaque saut correspondant à la livraison d'un message d'un ordinateur à un autre. Si plusieurs routes permettent d'atteindre la même destination, la route présentant le <i>compte de sauts</i> le plus faible est la meilleure.</p> 
+
+<p class="note">Remarques</p>
+<ul>
+    <li>La routage des messages ne fonctionne pas dans un environnement de groupe de travail. Par conséquent, les serveurs de routage d'entrée, les serveurs de routage de sortie et les portails de site ne peuvent pas être utilisés, et une connectivité directe entre les ordinateurs source et de destination est obligatoire.</li>
+</ul>
+
+<h2><a name="H2_758327653"></a><a name="wr_Messageroutingwithinasite">Routage intrasite</a></h2>
+
+<p>Le routage des messages au sein d'un site s'appelle le <i>routage intrasite</i>. Dans le cas le plus simple, les ordinateurs source et destination ne sont pas configurés pour utiliser des serveurs de routage d'entrée ou de sortie. Dans ce cas, Message Queuing essaie en premier lieu de livrer directement le message à l'ordinateur de destination (un saut) ou, en deuxième lieu, de livrer le message à un serveur de routage Message Queuing résidant dans le site et choisi au hasard (deux sauts).</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration du routage de messages à l'intérieur d'un site</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s03ag_msmqconcept1_2.gif">
+</span>
+
+<p>Ce diagramme illustre une possibilité de routage d'un message d'un ordinateur à un autre à l'intérieur d'un site. Bien que le nombre de sauts puisse varier, ici, un message envoyé depuis un ordinateur du site vers un autre ordinateur du même site effectue deux sauts&nbsp;: un saut pour atteindre le serveur de routage Message Queuing et un saut pour atteindre l'ordinateur de destination. Dans la mesure où chaque saut est effectué à l'intérieur d'un site, la surcharge des performances de chaque saut est minimale.</p>
+
+<h3><a name="wr_MessageQueuingserversasInRsOutRsservers">Serveurs de routage en entrée et en sortie</a></h3>
+
+<p>Dans le contexte du routage intrasite, les clients indépendants et les serveurs Message Queuing sans routage activé sont équivalents d'un point de vue fonctionnel. Ces ordinateurs peuvent être configurés de sorte d'utiliser des serveurs de routage d'entrée (InRS) ou des serveurs de routage de sortie (OutRS) pour stocker et transférer des messages à leur place. Les clients dépendants ne peuvent pas être configurés pour utiliser des serveurs de routage d'entrée ou de sortie, car toutes les fonctions de messagerie sont effectuées par un serveur de prise en charge. Pour plus d'informations sur les différents types d'ordinateurs Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts1_6.htm">Ordinateurs Message Queuing</a>.</p>
+
+<p>Si un client indépendant ou un serveur Message Queuing sans routage activé est configuré pour utiliser un serveur de routage de sortie, tout message sortant envoyé par cet ordinateur est routé via ce serveur. De même, si un ordinateur de ce type est configuré pour utiliser un serveur de routage d'entrée, tout message envoyé à l'ordinateur est routé via ce serveur. Un ordinateur de ce type peut utiliser le même serveur de routage Message Queuing comme serveur de routage d'entrée et de sortie.</p>
+
+<p>Tous les serveurs de routage d'entrée et de sortie doivent se trouver sur le site d'origine de l'ordinateur qu'ils servent. Lorsqu'un client mobile est déplacé sur un autre site, ces serveurs ne sont pas utilisés pour le routage des messages tant que le client ne revient pas sur son site d'origine.</p>
+
+<h3><a name="wr_Networkbandwidthusage">Bande passante du réseau</a></h3>
+
+<a name="H3_758331633"></a>
+<p>Grâce à la concentration de session, le routage intrasite peut réduire l'utilisation de la bande passante. Par exemple, si vous utilisez une topologie en étoile sur un site et que chaque client indépendant communique en règle générale directement avec tous les autres clients indépendants, vous pouvez réduire l'utilisation de la bande passante à l'aide de la technique de concentration de session en configurant chaque client pour qu'il utilise des serveurs de routage d'entrée et de sortie.</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration de la concentration de session sur un site</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s05ag_msmqconcept1_2.gif">
+</span>
+
+<p>Dans cette illustration, le même serveur de routage Message Queuing est configuré comme serveur de routage d'entrée et de sortie pour chaque client.</p>
+
+<h2><a name="H2_758328432"></a><a name="wr_Messageroutingbetweensites">Routage intersite</a></h2>
+
+<p>Le routage des messages entre différents sites, ou <i>routage intersite</i>, nécessite une connectivité entre ceux sites. La connectivité entre différents sites peut être définie par des liens de communication logiques, ou <i>liens de routage</i>. Si le trafic des messages entre deux sites spécifiques peut être configuré pour passer par un serveur de routage Message Queuing spécifique ou non parmi ces serveurs, ce serveur de routage est appelé <i>portail de site</i>. Les liens de routage peuvent utiliser des portails de site pour router les messages entre deux sites.</p>
+
+<p>Chaque lien de routage est associé à un coût relatif, qui reflète la vitesse ou le coût financier de la liaison de communication physique sous-jacente. La valeur par défaut est 1 et les coûts sont compris dans une plage de 1 à 999999. Vous devez changer les coûts de liens de routage uniquement dans les cas où d'autres routes intersite sont possibles via les liens de routage existants et où vous voulez forcer l'utilisation d'une route par rapport à une autre en utilisant les coûts des liens individuels.</p>
+
+<p>Dans un environnement de domaine de plusieurs sites <noloc>Windows&nbsp;2000</noloc>, vous devez créer des liens de routage pour garantir que les messages peuvent être routés entre différents sites. (En l'absence de liens de routage, Message Queuing essaie généralement d'établir une connexion directe avec l'ordinateur de destination dans un site non connecté.)</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Un portail de site peut appartenir à l'un des deux sites connectés ou aux deux sites connectés par un lien de routage. Un lien de routage peut être configuré pour utiliser autant de portails de site que vous voulez ou aucun portail de site du tout.</li>
+	<li>Les liens de routage ne doivent pas être confondus avec les liaisons de site. Les liens de routage sont utilisés par les serveurs Message Queuing pour router les messages entre les sites. Les liaisons de site sont utilisées par les contrôleurs de domaine pour répliquer les informations Active Directory entre les sites.</li>
+</ul>
+
+<p>Lorsqu'un message est envoyé à partir d'un client indépendant d'un site vers un ordinateur d'un autre site, l'ordinateur source essaie d'abord de se connecter directement à l'ordinateur de destination et, uniquement en deuxième recours, livre le message à un serveur de routage de son site, qui livre à son tour le message à un portail de site. Ce processus se poursuit jusqu'à ce que le message parvienne à l'ordinateur de destination.</p> 
+
+<p>Prenons par exemple un lien de routage qui connecte les sites A et B et possède quatre portails de site (SG1-SG4). Si SG1 et SG2 appartiennent au site A, SG3 appartient aux sites A et B et SG4 appartient au site B, les messages peuvent être routés via l'un des portails de site du site A (SG1, SG2 ou SG3) puis via l'un des portails de site du site B (SG3 ou SG4). Toutefois, si les messages sont routés via SG3, qui appartient aux deux sites, ils atteindront leur ordinateur de destination en un saut de moins. Par conséquent, les messages sont routés de préférence par le portail de site SG3. En règle générale, si un lien de routage est associé uniquement à une paire de portails de site, un dans chaque site, seuls ces serveurs peuvent router les messages entre les sites désignés de ce lien de routage.</p>
+
+<p>Des liens de routage multiples peuvent être utilisés pour router des messages entre des sites sur votre réseau pour l'équilibrage de charge ou la redondance. Dans ce cas, si vous voulez employer une route plutôt qu'une autre en vous servant des coûts des liens (par exemple, pour spécifier un lien par défaut), vous pouvez changer les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, nombre permettant de déterminer la route que les messages peuvent emprunter entre deux sites. Ce nombre représente le coût financier relatif de la communication sur une liaison. Un lien de routage possède un coût de lien de routage par défaut égal à 1 qui ne doit pas être modifié, sauf en présence de plusieurs liens de routage entre deux sites et pour autant que vous vouliez appliquer le routage des messages sur un lien de routage déterminé.">coûts des liens de routage</a> pour déterminer la route qui sera prise par les messages.</p>
+
+<p>Par exemple, si le coût associé au lien de routage A-B est égal à 3 et que le coût associé aux trois autres liens de routage (B-C, B-D et C-D) est égal à 1, les messages routés entre le site&nbsp;A et le site C suivent toujours l'itinéraire du site&nbsp;A au site&nbsp;B puis au site&nbsp;C. Cependant, si le coût associé aux liens de routage A-B et B-C est égal à&nbsp;3 et que le coût associé aux liens de routage C-D et B-D est égal à&nbsp;1, les messages routés entre le site&nbsp;A et le site C suivent toujours l'itinéraire du site&nbsp;A au site&nbsp;B, au site&nbsp;D, puis au site&nbsp;C.</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration de routage intersite</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s04ag_msmqconcept1_2.gif">
+</span>
+
+<p>L'itinéraire qu'un message emprunte du site&nbsp;A au site&nbsp;C dépend des coûts des liens de routage&nbsp;:</p>
+
+<table>
+<tr>
+<th>Lien de routage</th>
+<th>Coût</th>
+</tr>
+<tr>
+<td>A-B</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B-C</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B-D</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C-D</td>
+<td>1</td>
+</tr>
+</table>
+
+<p>Dans cet exemple, les messages routés du site&nbsp;A au site&nbsp;C empruntent toujours l'itinéraire du site&nbsp;A au site&nbsp;B, puis au site&nbsp;C.</p>
+
+<table>
+<tr>
+<th>Lien de routage</th>
+<th>Coût</th>
+</tr>
+<tr>
+<td>A-B</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B-C</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B-D</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C-D</td>
+<td>1</td>
+</tr>
+</table>
+
+<p>Dans cet exemple, les messages routés du site&nbsp;A au site&nbsp;C empruntent toujours l'itinéraire du site&nbsp;A au site&nbsp;B, puis au site&nbsp;D et enfin au site&nbsp;C.</p>
+
+<p>Pour plus d'informations sur la manière de changer le coût d'un lien de routage existant, consultez <a id="specLoc" href="msmq_net_change_intersite_cost.htm">Modification du coût d'un lien de routage</a>.</p>
+
+<p>Pour plus d'informations sur la création et la configuration des liens de routage, consultez <a id="specLoc" href="sag_msmqconcepts4_3.htm#wr_configuringroutinglinks">Configuration des liens de routage</a>.</p>
+
+
+<h3><a name="wr_Sessionreduction">Réduction de session</a></h3>
+
+<a name="H3_758333882"></a>
+<p>En règle générale, le routage intersite des messages réduit le nombre de sessions créées par les clients. Dans l'illustration suivante, le routage au-delà du site est transparent aux ordinateurs du site, à l'exception du portail du site. Cela simplifie l'itinéraire du message et réduit les sessions entre sites. Seul le serveur Message Queuing désigné peut établir une session entre des sites différents.</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration de concentration de session intersite</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s06ag_msmqconcept1_2.gif">
+</span>
+
+<h2><a name="H2_758329354"></a>Routage des messages entre des réseaux</h2>
+
+<p>Message Queuing peut être utilisé pour envoyer et recevoir des messages de réseaux externes, par exemple d'autres sociétés ou d'autres forêts <noloc>Windows&nbsp;2000</noloc>. Les ordinateurs Message Queuing peuvent utiliser des ports de service pour communiquer avec des réseaux externes par l'intermédiaire de pare-feux correctement configurés qui permettent la communication sur ces ports. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_3.htm#wr_portnumbersinuse">Configuration d'un pare-feu</a>.</p>
+
+</body>
+</html>
+
+

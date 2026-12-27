@@ -1,0 +1,325 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Pathping</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Pathping</h1>
+
+
+
+<p>Fournit des informations sur la latence du réseau et la perte réseau au niveau des relais intermédiaires entre une source et une destination. La commande <b>Pathping</b> envoie plusieurs messages requête d'écho à chaque routeur entre une source et une destination sur une période donnée, puis calcule les résultats en fonction des paquets renvoyés par chaque routeur. Étant donné que <b>pathping</b> affiche le degré de perte de paquets au niveau de n'importe quel routeur ou lien, vous pouvez déterminer quels routeurs ou sous-réseaux peuvent être confrontés à des problèmes de réseau. La commande <b>pathping</b> est l'équivalent de la commande <b>tracert</b> : elle identifie les routeurs qui se trouvent sur l'itinéraire. Ensuite, elle envoie régulièrement des commandes ping à tous les routeurs sur une période spécifiée et calcule les statistiques en fonction des chiffres renvoyés. Utilisée sans paramètres, la commande <b>pathping</b> affiche l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>pathping </b>[<b>-n</b>] <wbr>[<b>-h </b><i>RelaisMaximum</i>] <wbr>[<b>-g </b><i>ListeHôte</i>] <wbr>[<b>-p </b><i>Délai</i>] <wbr>[<b>-q </b><i>NombreInterrogations</i> <wbr>[<b>-w </b><i>Temporisation</i>] <wbr>[<b>-T</b>] <wbr>[<b>-R</b>] <wbr>[<i>NomCible</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-n</b></dt>
+
+
+
+	<dd>Empêche <b>pathping</b> d'effectuer la résolution de noms d'adresses IP de routeurs intermédiaires. Ceci peut accélérer l'affichage des résultats de <b>pathping</b>.</dd>
+
+
+
+	<dt><b>-h</b> <i>RelaisMaximum</i></dt>
+
+
+
+	<dd>Spécifie le nombre maximal de relais dans le chemin d'accès pour rechercher la cible (destination). La valeur par défaut est 30&nbsp;relais.</dd>
+
+	
+
+	<dt><b>-g</b> <i>ListeHôte</i></dt>
+
+
+
+	<dd>Spécifie que les messages requête d'écho utilisent l'option Itinéraire source libre de l'en-tête IP avec l'ensemble des destinations intermédiaires spécifiées dans <i>ListeHôte</i>. Avec le routage de source souple, les destinations intermédiaires successives peuvent être séparées par un ou plusieurs routeurs. Le nombre maximal d'adresses ou de noms de la liste d'hôtes équivaut à&nbsp;9. La <i>ListeHôte</i> est une série d'adresses&nbsp;IP (en notation décimale à point) séparées par des espaces.</dd>
+
+	
+
+	<dt><b>-p </b><i>Délai</i></dt>
+
+
+
+	<dd>Spécifie le nombre de millisecondes d'attente entre les commandes ping consécutives. La valeur par défaut est 250&nbsp;millisecondes&nbsp;(1/4 seconde).</dd>
+
+	
+
+	<dt><b>-q</b> <i>NombreInterrogations</i></dt>
+
+
+
+	<dd>Spécifie le nombre de messages requête écho envoyés à chaque routeur sur l'itinéraire. La valeur par défaut est&nbsp;100 interrogations.</dd>
+
+	
+
+	<dt><b>-w</b><i>Temporisation</i></dt>
+
+
+
+	<dd>Spécifie le nombre de millisecondes d'attente pour chaque réponse. La valeur par défaut est 3&nbsp;000&nbsp;millisecondes (3&nbsp;secondes).</dd>
+
+	
+
+	<dt><b>-T</b></dt>
+
+
+
+	<dd>Associe une balise de priorité de type Layer-2 (par exemple, 802.1p) aux messages requête écho envoyés à chacun des périphériques réseau sur l'itinéraire. Cela permet d'identifier les périphériques réseau qui ne sont pas configurés pour la fonctionnalité de type Layer-2. Ce commutateur est utilisé pour tester la connectivité&nbsp;QoS (Quality of Service).</dd>
+
+	
+
+	<dt><b>-R</b></dt>
+
+
+
+	<dd>Détermine si chaque périphérique réseau sur l'itinéraire prend en charge le protocole&nbsp;RSVP (Resource&nbsp;Reservation&nbsp;Setup&nbsp;Protocol), qui permet à l'ordinateur hôte de réserver une quantité de bande passante spécifiée pour un flux de données. Ce commutateur est utilisé pour tester la connectivité&nbsp;QoS (Quality&nbsp;of&nbsp;Service).</dd>
+
+	
+
+	<dt><i>NomCible</i></dt>
+
+
+
+	<dd>Spécifie la destination, identifiée soit par l'adresse IP, soit par un nom d'hôte.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>
+
+Les paramètres de Pathping respectent la casse.
+
+</li>
+
+    <li>
+
+    Pour éviter toute congestion du réseau, les commandes ping doivent être envoyées à rythme assez lent.
+
+	</li>
+
+	<li>
+
+	Pour réduire les effets des pertes de transmission en rafale, évitez d'envoyer des commandes ping trop fréquemment.
+
+    </li>
+
+	<li>
+
+	Lorsque vous utilisez le paramètre <b>-p</b>, les commandes ping sont envoyées séparément à chaque relais intermédiaire. Pour cette raison, l'intervalle entre deux commandes ping envoyées au même relais est <i>délai</i> multiplié par le nombre de relais.
+
+	</li>
+
+	<li>
+
+	Lorsque vous utilisez le paramètre <b>-w</b>, plusieurs commandes ping peuvent être envoyées en parallèle. Pour cette raison, la durée spécifiée dans le paramètre <i>Temporisation</i> n'est pas liée à la durée spécifiée dans le paramètre <i>Délai</i>  pour l'attente entre les commandes ping.
+
+	</li>
+
+	<li>
+
+	Utilisation du paramètre <b>-T</b> 
+
+	</li>
+
+	<p>
+
+L'activation de la priorité de type Layer-2 sur l'ordinateur hôte permet aux paquets d'être envoyés avec une balise de priorité de type Layer-2, laquelle peut être utilisée par les périphériques de type Layer-2 pour affecter une priorité au paquet. Les périphériques anciens qui ne reconnaissent pas la priorité de type layer-2 rejetteront ces paquets dans la mesure où ils sembleront incorrects. Ce paramètre vous aide à identifier les ordinateurs réseau qui rejettent ces paquets. </p>
+
+	<li>
+
+	Utilisation du paramètre <b>-R</b>
+
+	</li>
+
+	<p>
+
+Un message de réservation RSVP pour une session inexistante est envoyé à chaque périphérique réseau sur l'itinéraire. Si le périphérique ne prend pas en charge&nbsp;RSVP, il renvoie un message&nbsp;d'inaccessibilité du protocole&nbsp;ICMP (Internet&nbsp;Control&nbsp;Message&nbsp;Protocol). Si le périphérique prend en charge&nbsp;RSVP, il renvoie un message d'erreur de réservation&nbsp;RSVP. Certains périphériques ne renvoient aucun des deux types de messages. Si tel est le cas, un message de délai dépassé s'affiche.</p>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>Internet Protocol (TCP/IP)</b> est installé comme composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Les exemples suivants présentent la sortie de la commande pathping&nbsp;:</p>
+
+<p>
+
+<pre><code>
+
+D:\&gt;pathping -n corp1
+
+
+
+Itinéraire vers corp1 [10.54.1.196]
+
+sur un maximum de 30 relais&nbsp;:
+
+  0  172.16.87.35
+
+  1  172.16.87.218
+
+  2  192.168.52.1
+
+  3  192.168.80.1
+
+  4  10.54.247.14
+
+  5  10.54.1.196
+
+
+
+Calcul des statistiques pour 125&nbsp;secondes...
+
+            De la source vers ici   Ce nœud/lien
+
+Relais RTT    Perdu/Envoyé = %  Perdu/Envoyé = %  Adresse
+
+  0                                           172.16.87.35
+
+                                0/ 100 =  0%   |
+
+  1   41ms     0/ 100 =  0%     0/ 100 =  0%  172.16.87.218
+
+                               13/ 100 = 13%   |
+
+  2   22ms    16/ 100 = 16%     3/ 100 =  3%  192.168.52.1
+
+                                0/ 100 =  0%   |
+
+  3   24ms    13/ 100 = 13%     0/ 100 =  0%  192.168.80.1
+
+                                0/ 100 =  0%   |
+
+  4   21ms    14/ 100 = 14%     1/ 100 =  1%  10.54.247.14
+
+                                0/ 100 =  0%   |
+
+  5   24ms    13/ 100 = 13%     0/ 100 =  0%  10.54.1.196
+
+
+
+Suivi terminé.
+
+</code></pre>
+
+</p>
+
+
+
+<p>Lorsque la commande <b>pathping</b> est exécutée, les premiers résultats indiquent le chemin. Il s'agit du même itinéraire que celui qui est indiqué en utilisant la commande <b>tracert</b>. Ensuite, un message occupé s'affiche durant approximativement 90&nbsp;secondes (la durée varie en fonction du nombre de relais). Pendant ce temps, des informations provenant de tous les routeurs répertoriés précédemment et des liaisons qui les relient sont rassemblées. À la fin de cette période, les résultats du test s'affichent.</p>
+
+<p>Dans l'exemple de rapport précédent, les colonnes <b>Ce noeud/Lien</b>, <b>Perdu/Envoyé&nbsp;=&nbsp;%</b> et <b>Adresse</b> montrent que la liaison entre 172.16.87.218 et 192.168.52.1 perd 13&nbsp;% des paquets. Les routeurs situés au niveau des relais 2 et&nbsp;4 perdent également des paquets qui leur sont adressés, mais cette perte n'a aucune incidence sur leur capacité à transférer le trafic qui ne leur est pas adressé.</p>
+
+<p>Les taux de pertes affichés pour les liaisons, identifiées par une barre verticale (<b>|</b>) dans la colonne <b>Adresse</b>, indiquent une congestion de la liaison, provoquant la perte de paquets transférés sur l'itinéraire. Les taux de pertes affichés pour les routeurs (identifiés par leurs adresses&nbsp;IP) indiquent que ces routeurs peuvent être surchargés.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="tracert.htm">Tracert</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

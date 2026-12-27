@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Afficher les ressources NetWare</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour afficher les ressources NetWare</p>
+
+
+
+<p><a class="deplier" href="#">Utiliser l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Favoris réseau</a>.</li>
+
+
+
+<li>Effectuez l'une des actions suivantes&nbsp;:
+
+	<ul>
+
+	<li>Double-cliquez sur <b>Réseau NetWare ou compatible</b>.</li>
+
+	<li>Double-cliquez sur <b>Tout le réseau</b>, puis sur <b>Réseau NetWare ou compatible</b>.</li>
+
+	</ul>
+
+<p>L'Explorateur Windows affiche les arborescences <a class="glossaire" role="button" tabindex="0" title="Sur les réseaux exécutant Novell NetWare 4.0, base de données distribuée qui tient à jour des informations sur chacune des ressources du réseau et qui permet l&#x27;accès à ces ressources.">Novell Directory Services (NDS)</a> avec une arborescence d'icônes et chaque ordinateur NetWare associé à une icône.</p></li>
+
+<li>Double-cliquez sur une arborescence ou un volume pour afficher son contenu. Vous pouvez alors double-cliquer sur ces contenus pour afficher d'autres ordinateurs ou volumes.</li>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="para19">XOX</span></noloc></li>
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Utiliser une ligne de commandes</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Effectuez l'une des actions suivantes&nbsp;:</li>
+
+
+
+<p><a class="deplier" href="#">Pour afficher la liste des serveurs de fichiers NetWare</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net&nbsp;view</b> <b>/network:nw</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher les volumes se trouvant sur un serveur de fichiers NetWare spécifique</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>net&nbsp;view \\</b><i>Nom_serveur_NW</i> <b>/network:nw</b></p>
+
+<p>Par exemple, pour afficher les volumes qui se trouvent sur le serveur NetWare&nbsp;Nw4, tapez ce qui suit :</p>
+
+<p><b>net&nbsp;view</b> <b>\\nw4</b> <b>/network:nw</b></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher le contenu d'un répertoire se trouvant sur un serveur de fichiers NetWare qui exécute la sécurité de type bindery (liaison)</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>À l'invite de commandes, tapez&nbsp;:
+
+<p><b>dir \\</b><i>Chemin_répertoire</i></p></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher le contenu d'un répertoire se trouvant sur un serveur de fichiers NetWare qui exécute les services NDS (Novell Directory Services)</a></p>
+
+<div class="expand">	
+
+<ul>
+
+<li>Encadrez le chemin d'accès au répertoire de guillemets. À l'invite de commandes, tapez&nbsp;:
+
+<p><b>dir &quot;\\</b><i>arborescence_NDS</i><b>\</b><i>volume</i><b>.</b><i>unité</i><b>.</b><i>groupe</i><b>&quot;</b></p></li>
+
+</ul>
+
+</div>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li><noloc><span class="reuse" id="netware32">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher des ressources NetWare ou vous y connecter, vous devez tout d'abord installer le Service client pour NetWare ainsi que le protocole de transport compatible NWLink IPX/SPX/NetBIOS.</li>
+
+<li>La commande <b>Net view</b> permet d'effectuer la même opération que l'utilitaire NetWare <b>slist</b>.</li>
+
+<li>Vous pouvez taper le chemin d'accès à une ressource <a class="glossaire" role="button" tabindex="0" title="Sur les réseaux exécutant Novell NetWare 4.0, base de données distribuée qui tient à jour des informations sur chacune des ressources du réseau et qui permet l&#x27;accès à ces ressources.">NDS</a> avec ou sans noms (soit, <b>cn=</b>, <b>ou=</b>, <b>o=</b>).</li>
+
+<li>Si vous exécutez le Service client pour NetWare et utilisez une invite de commandes, vous devez utiliser la version 32&nbsp;bits (Cmd.exe), disponible à partir du menu <b>Programmes</b>, et non pas la version 16&nbsp;bits (Command.com).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="filemanager.htm">Se connecter à une ressource NetWare</a></li><li><a href="print_manager.htm">Se connecter à une imprimante reliée à un serveur NetWare</a></li><li><a href="netcmd_viewcon.htm">Afficher les connexions réseau courantes</a></li><li><a href="install_nwlink.htm">Installer le protocole de transport compatible NWLink IPX/SPX/NetBIOS</a></li><li><a href="install_csnw.htm">Installer le Service client pour NetWare</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

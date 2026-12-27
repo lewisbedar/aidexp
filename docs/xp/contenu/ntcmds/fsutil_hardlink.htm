@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: hardlink</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: hardlink</h1>
+
+<p>Un lien réel est une entrée de répertoire pour un fichier. Vous pouvez considérer que chaque fichier possède au moins un lien réel. Sur les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, chaque fichier peut posséder plusieurs liens réels, par conséquent, un fichier unique peut apparaître dans de nombreux répertoires (voire dans un même répertoire sous des noms différents). Étant donné que tous les liens font référence au même fichier, les applications peuvent ouvrir n'importe quel lien et modifier le fichier. Un fichier n'est supprimé dans le système de fichiers qu'à partir du moment où tous ses liens ont été supprimés. Après avoir créé un lien réel, les programmes peuvent l'utiliser comme n'importe quel nom de fichier.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil hardlink</b> <b>create</b> <i>NouveauNomFichier</i> <i>NomFichierExistant</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>create</b></dt>
+
+<dd>Établit un lien réel NTFS entre un fichier existant et un nouveau fichier. Un lien réel NTFS est semblable à un lien réel POSIX.</dd>
+
+
+
+<dt><i>NouveauNomFichier</i></dt>
+
+<dd>Spécifie le fichier vers lequel vous souhaitez créer un lien réel.</dd>
+
+
+
+<dt><i>NomFichierExistant</i></dt>
+
+<dd>Spécifie le fichier à partir duquel vous souhaitez créer un lien réel.</dd>
+
+</dl>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

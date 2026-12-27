@@ -1,0 +1,412 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Chkdsk</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Chkdsk</h1>
+
+
+
+<p>Crée et affiche un rapport sur l'état d'un disque donné en fonction du système de fichiers. <b>Chkdsk</b> indique également toutes les erreurs détectées sur le disque et les corrige. Utilisée sans paramètre, la commande <b>chkdsk</b> affiche l'état du disque placé dans le lecteur en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>chkdsk</b> [<i>volume</i><b>:</b>][[<i>Chemin</i>] <i>NomFichier</i>] <wbr>[<b>/f</b>] <wbr>[<b>/v</b>] <wbr>[<b>/r</b>] <wbr>[<b>/x</b>] <wbr>[<b>/i</b>] <wbr>[<b>/c</b>] <wbr>[<b>/l</b>[<b>:</b><i>taille</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>volume<b>:</b></i></dt>
+
+
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+	
+
+<dt>[<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+<dd>Indique l'emplacement et le nom du ou des fichiers dont <b>chkdsk</b> doit vérifier la fragmentation. Pour désigner plusieurs fichiers, vous pouvez utiliser des caractères génériques (? et*).</dd>
+
+	
+
+<dt><b>/f</b></dt>
+
+
+
+<dd>Corrige les erreurs détectées sur le disque. Le disque doit être verrouillé. Si <b>chkdsk</b> ne peut pas verrouiller le lecteur, un message s'affiche vous demandant si vous souhaitez vérifier le lecteur au prochain démarrage de l'ordinateur.</dd>
+
+	
+
+<dt><b>/v</b></dt>
+
+
+
+<dd>Affiche le nom de tous les fichiers de tous les répertoires au fur et à mesure que le disque est vérifié.</dd>
+
+	
+
+<dt><b>/r</b></dt>
+
+
+
+<dd>Détecte les secteurs défectueux et récupère les informations lisibles. Le disque doit être verrouillé.</dd>
+
+
+
+<dt><b>/x</b></dt>
+
+	
+
+<dd>Utilisez avec <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> uniquement. Force le démontage du volume en premier lieu, si nécessaire. Tous les descripteurs ouverts du lecteur sont invalidés. En outre, <b>/x</b> intègre la fonctionnalité de <b>/f</b>.</dd>
+
+	
+
+<dt><b>/i</b></dt>
+
+
+
+<dd>Utilisez avec NTFS uniquement. Effectue une vérification moins rigoureuse des entrées d'index, ce qui réduit la durée d'exécution de <b>chkdsk</b>.</dd>
+
+	
+
+<dt><b>/c</b></dt>
+
+
+
+<dd>Utilisez avec NTFS uniquement. Ne vérifie pas les cycles au sein de la structure des dossiers, ce qui réduit la durée d'exécution de <b>chkdsk</b>.</dd>
+
+	
+
+<dt><b>/l</b>[:<i>taille</i>]</dt>
+
+
+
+<dd>Utilisez avec NTFS uniquement. Limite la taille du fichier journal à celle que vous tapez. Si vous omettez le paramètre de la taille, <b>/l</b> affiche la taille en cours.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Exécution de <b>chkdsk</b>
+
+<p>Vous devez être membre du groupe Administrateurs pour pouvoir exécuter la commande <b>chkdsk</b> sur un disque dur.</p></li>
+
+
+
+<li>Vérification d'un lecteur verrouillé au redémarrage
+
+<p>Si vous souhaitez que <b>chkdsk</b> corrige les erreurs détectées sur le disque, aucun fichier du disque ne doit être ouvert. Si des fichiers sont ouverts, le message d'erreur suivant s'affiche&nbsp;:</p>
+
+
+
+<p><code>CHKDSK ne peut pas s'exécuter parce que le volume est utilisé par un autre processus. Voulez-vous que ce volume soit vérifié au prochain redémarrage du système&nbsp;? (O/N)</code></p>
+
+
+
+<p>Si vous optez pour la vérification du lecteur au prochain redémarrage de l'ordinateur, <b>chkdsk</b> le vérifiera et corrigera automatiquement les erreurs à ce moment-là. Si la partition du lecteur est une partition d'amorçage, <b>chkdsk</b> redémarre automatiquement l'ordinateur après la vérification du lecteur.</p></li>
+
+
+
+<li>Signalement des erreurs sur les disques
+
+
+
+<p>La commande <b>chkdsk</b> effectue l'examen de l'espace disque et de son utilisation pour les systèmes de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">file allocation table (FAT)</a> et <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>. La commande <b>chkdsk</b> fournit des informations sur chaque système de fichiers dans un rapport d'état. Ce dernier indique les erreurs trouvées dans le système de fichiers. Si vous exécutez la commande <b>chkdsk</b> sans utiliser l'option de ligne de commande <b>/f</b> sur une partition active, elle risque de signaler de fausses erreurs, car elle ne peut pas verrouiller le lecteur. Il est recommandé d'exécuter de temps en temps <b>chkdsk</b> sur chaque disque pour vérifier les erreurs.</p></li>
+
+
+
+<li>Correction des erreurs sur les disques
+
+
+
+<p>La commande <b>chkdsk</b> ne corrige les erreurs du disque que si vous spécifiez l'option de ligne de commande <b>/f</b>. Pour corriger ces erreurs, il faut que <b>chkdsk</b> puisse verrouiller le lecteur. Comme les corrections modifient généralement la table d'allocation des fichiers d'un disque et entraînent parfois des pertes de données, <b>chkdsk</b> génère un message de confirmation semblable à ce qui suit&nbsp;:</p>
+
+
+
+<p><code>10 unités d'allocation perdues trouvées dans 3 chaînes.</code></p>
+
+
+
+<p><code>Convertir les chaînes perdues en fichiers&nbsp;?</code></p>
+
+
+
+<p>Si vous appuyez sur <b>O</b>, <noloc>Windows</noloc> enregistre dans le répertoire racine chaque chaîne perdue sous la forme d'un fichier dont le nom présente la structure File<i>nnnn</i>.chk. À la fin de l'exécution de la commande <b>chkdsk</b>, vous pouvez vérifier si ces fichiers contiennent des données requises. Si vous appuyez sur <b>N</b>, <noloc>Windows</noloc> corrige les erreurs du disque sans enregistrer le contenu des unités d'allocation perdues.</p>
+
+
+
+<p>Si vous n'utilisez pas l'option de ligne de commande <b>/f</b>, <b>chkdsk</b> génère un message si un fichier doit être corrigé, mais ne corrige aucune erreur.</p>
+
+
+
+<p>Si vous utilisez <b>chkdsk /f</b> sur un disque très volumineux (par exemple, 70&nbsp;giga-octets) ou sur un disque qui contient un nombre important de fichiers (par exemple, plusieurs millions de fichiers), son exécution risque de prendre un certain temps (par exemple, plusieurs jours). L'ordinateur n'est pas disponible pendant cette période car <b>chkdsk</b> ne passe pas la main avant d'avoir terminé.</p></li>
+
+
+
+<li>Vérification d'un disque FAT
+
+<p>Les rapports d'état de <b>chkdsk</b> qui sont affichés par <noloc>Windows</noloc> pour un disque FAT se présentent sous la forme suivante&nbsp;:</p>
+
+
+
+<code><p>Le numéro de série du volume est B1AF-AFBF</p>
+
+<p>72&nbsp;214&nbsp;528 octets d'espace disque total</p>
+
+<p>73&nbsp;728 octets dans 3 fichiers cachés</p>
+
+<p>30&nbsp;720 octets dans 12 répertoires</p>
+
+<p>11&nbsp;493&nbsp;376 octets dans 386 fichiers utilisateur</p>
+
+<p>61&nbsp;440 octets dans des secteurs défectueux</p>
+
+<p>60&nbsp;555&nbsp;264 octets disponibles sur le disque</p>
+
+<p>2&nbsp;048 octets dans chaque unité d'allocation</p>
+
+<p>35&nbsp;261 unités d'allocation au total sur le disque</p>
+
+<p>29&nbsp;568 unités d'allocation disponibles sur le disque</p></code>
+
+</li>
+
+
+
+<li>Vérification d'un disque NTFS
+
+<p>Les rapports d'état de <b>chkdsk</b> qui sont affichés par <noloc>Windows</noloc> pour un disque NTFS se présentent sous la forme suivante&nbsp;:</p>
+
+
+
+<code><p>Le type de système de fichiers est NTFS.</p>
+
+<p>CHKDSK vérifie les fichiers...</p>
+
+<p>La vérification des fichiers est terminée.</p>
+
+<p>CHKDSK vérifie les index...</p>
+
+<p>La vérification des index est terminée.</p>
+
+<p>CHKDSK vérifie les descripteurs de sécurité...</p>
+
+<p>La vérification des descripteurs de sécurité est terminée.</p>
+
+<p>12&nbsp;372 kilo-octets d'espace disque total.</p>
+
+<p>3 kilo-octets dans 1 fichier utilisateur.</p>
+
+<p>2 kilo-octets dans 1 index.</p>
+
+<p>4&nbsp;217 kilo-octets utilisés par le système.</p>
+
+<p>8&nbsp;150 kilo-octets disponibles sur le disque.</p>
+
+<p>512 octets dans chaque unité d'allocation.</p>
+
+<p>24&nbsp;745 unités d'allocation au total sur le disque.</p>
+
+<p>16&nbsp;301 unités d'allocation disponibles sur le disque.</p></code>
+
+</li>
+
+
+
+<li>Utilisation de <b>chkdsk</b> avec des fichiers ouverts
+
+<p>Si vous spécifiez l'option de ligne de commande <b>/f</b>, <b>chkdsk</b> génère un message d'erreur si le disque contient des fichiers ouverts. Si vous n'employez pas l'option de ligne de commande <b>/f</b> et si des fichiers sont ouverts, il se peut que <b>chkdsk</b> signale des unités d'allocation perdues sur le disque. Cette situation se présente notamment lorsque des fichiers ouverts n'ont pas encore été enregistrés dans la table d'allocation. Si <b>chkdsk</b> signale la perte d'un grand nombre d'unités d'allocation, envisagez de réparer le disque.</p></li>
+
+
+
+<li>Détection d'erreurs disque physiques
+
+<p>Utilisez l'option de ligne de commande <b>/r</b> pour trouver les défauts physiques du disque dans le système de fichiers. Pour plus d'informations sur la récupération de fichiers physiquement endommagés avec la commande <b>recover</b>, consultez Rubriques connexes.</p></li>
+
+
+
+<li>Signalement des secteurs disque défectueux
+
+<p>Les secteurs défectueux signalés par <b>chkdsk</b> ont été marqués comme tels lors de la préparation initiale du disque. Ils ne présentent pas de danger.</p></li>
+
+
+
+<li>Signification des codes de sortie
+
+<p>Le tableau suivant répertorie les codes de sortie indiqués par <b>chkdsk</b> à la fin de son exécution.</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Code de sortie</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>Aucune erreur n'a été trouvée.</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Des erreurs ont été trouvées et corrigées.</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>Le nettoyage du disque, notamment la récupération de place en mémoire, a été effectué ou ne l'a pas été parce que l'option de ligne de commande <b>/f</b> n'a pas été préalablement spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>Impossible d'examiner le disque, les erreurs n'ont pas pu être corrigées ou les erreurs n'ont pas été corrigées parce que l'option de ligne de commande <b>/f</b> n'a pas été préalablement spécifiée.</td>
+
+</tr>
+
+</table>
+
+</li>	
+
+<li>La commande <b>chkdsk</b> est disponible dans la console de récupération avec d'autres paramètres.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour vérifier le disque placé dans le lecteur&nbsp;D et demander à <noloc>Windows</noloc> de corriger les erreurs, tapez&nbsp;:</p>
+
+
+
+<p><b>chkdsk d: /f</b></p>
+
+
+
+<p>Au fur et à mesure qu'elle détecte des erreurs, la commande <b>chkdsk</b> s'interrompt et affiche des messages. <b>Chkdsk</b> termine en présentant un rapport indiquant l'état du disque. Vous ne pouvez ouvrir aucun fichier sur le lecteur spécifié avant la fin de l'exécution de la commande <b>chkdsk</b>.</p>
+
+
+
+<p>Pour vérifier s'il existe des blocs non contigus dans l'ensemble des fichiers du répertoire en cours d'un disque FAT, tapez&nbsp;:</p>
+
+
+
+<p><b>chkdsk *.*</b></p>
+
+
+
+<p><b>Chkdsk</b> affiche un rapport d'état, puis la liste des fichiers correspondant à la spécification donnée qui contiennent des blocs non contigus.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+

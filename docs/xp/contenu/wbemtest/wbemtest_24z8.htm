@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exécution d'une requête de notification avec WBEMTest</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h2>Exécution d'une requête de notification avec WBEMTest</h2>
+
+
+
+<p>Vous pouvez demander des notifications d'événement à l'aide du bouton <b>Requête de notification</b> de la boîte de dialogue <b>Testeur WMI</b>.</p>
+
+
+
+<p>La procédure ci-après décrit l'exécution d'une requête de notification d'événement à l'aide de WBEMTest. </p>
+
+
+
+<p> <b>Pour exécuter une requête de notification d'événement</b></p>
+
+
+
+<ol>
+
+	<li>Cliquez sur <b>Requête de notification</b> dans la boîte de dialogue <b>Testeur WMI</b>.
+
+<p>La boîte de dialogue <b>Requête</b> s'affiche. </p>
+
+</li>
+
+
+
+	<li>Dans la zone <b>Entrez une requête</b>, tapez une requête de notification d'événement. 
+
+<p>La syntaxe suivante est un exemple de requête d'événement qui vous avertit lorsqu'un événement de journal se produit. </p>
+
+
+
+<pre>SELECT * FROM __instancecreationevent WHERE TargetInstance ISA 'Win32_NTLogEvent'</pre>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Appliquer</b>. 
+
+<p>La boîte de dialogue <b>Résultat de requête</b> s'affiche. Les mots <b>Opération en cours</b> apparaissent dans le coin inférieur droit, indiquant que l'infrastructure WMI est en train de traiter votre requête. Étant donné que les requêtes de notification d'événement ne sont jamais complètes, le message d'état <b>Opération en cours</b> demeure affiché dans la boîte de dialogue <b>Résultat de requête</b> jusqu'à ce que vous arrêtiez la requête.</p>
+
+</li>
+
+
+
+	<li>Dans le cas des requêtes de notification d'événement exécutées de façon semi-synchrone, vous devez spécifier le nombre de fichiers de commandes et le délai. Ces valeurs déterminent la façon dont les événements sont extraits de l'énumérateur.</li>
+
+
+
+	<li>Si votre requête de notification d'événement est exécutée de façon asynchrone, les événements s'affichent dans la boîte de dialogue <b>Résultat de requête</b> au fil de leur réception.
+
+<p>Si vous souhaitez afficher une notification d'événement, double-cliquez sur l'événement dans la boîte de dialogue <b>Résultat de requête</b>. La boîte de dialogue <b>Instance de</b> s'affiche.</p>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Fermer</b> pour arrêter la requête.</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>Si vous souhaitez que la requête de notification d'événement s'exécute de façon asynchrone, activez la case à cocher <b>Exécuter de façon asynchrone</b> de la boîte de dialogue <b>Testeur WMI</b>.</li>
+
+</ul>
+
+
+
+
+
+<p>Pour plus d'informations, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=145" title="http://www.microsoft.com/" target="_blank" rel="noopener">Effectuer un appel asynchrone</a>. <span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+
+
+<p>Pour plus d'informations, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=146" title="http://www.microsoft.com/" target="_blank" rel="noopener">Notification d'événement</a>. <span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wbemtest_8aig.htm">Boîte de dialogue Requête</a></li><li><a href="wbemtest_0ks8.htm">Boîte de dialogue Résultat de requête</a></li><li><a href="wbemtest_7d4o.htm">Vue d&#x27;ensemble de la boîte de dialogue Testeur WMI</a></li></ul></p>
+
+
+
+
+
+
+
+</body>
+
+</html>
+

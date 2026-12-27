@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Component Services Administrative Tasks Overview</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_administrative_life_cycle_for_component_services"></a>Vue d'ensemble des tâches d'administration des Services de composants</h1>
+
+<p>Les tâches d'administration effectuées avec l'outil d'administration Services de composants se répartissent en quatre catégories principales, comme suit&nbsp;:
+
+<ul type="disc">
+	<li>la configuration de votre système pour les Services de composants&nbsp;;<br><br></li>
+
+	<li>la définition des paramètres initiaux des services&nbsp;;<br><br></li>
+
+	<li>l'installation et la configuration d'applications COM+&nbsp;;<br><br></li>
+
+	<li>le contrôle et le réglage des Services de composants.
+<p class="atl"><b>Remarque&nbsp;</b>&nbsp;&nbsp;Cette rubrique traite des tâches nécessaires ou courantes, mais il en existe d'autres que vous pouvez être amené à exécuter en fonction des besoins. Pour avoir une vue plus complète, consultez la documentation relative aux domaines que vous administrez.</p></li>
+</ul>
+
+<p><b>Configuration de votre système pour les Services de composants</b></p>
+
+<p>Lors de votre première utilisation de COM+, vous devez effectuer quelques tâches de personnalisation avant de pouvoir utiliser les services avec votre réseau. Par exemple, vous devez commencer par définir l'accès à l'application sous-jacente qui répond aux paramètres et aux tâches que vous exécutez dans l'outil d'administration Services de composants. Pour plus d'informations sur ces tâches nécessaires pour la mise en route, consultez <a href="adconfiguring_35tf.htm">Configuration du système pour les Services de composants</a>.</p>
+
+<p><b>Définition des paramètres initiaux des services</b></p>
+
+<p>Lorsque vous avez défini la configuration de base des Services de composants pour les caractéristiques de votre réseau, la tâche suivante peut consister à régler les paramètres propres aux types d'applications et de services que vous voulez utiliser sur le réseau. </p>
+
+<p>Vous trouverez ci-dessous des exemples des types de paramètres que vous pouvez définir sur les ordinateurs de votre réseau.
+
+<ul type="disc">
+	<li>Pour garantir la sécurité des composants qui ne sont pas configurés dans des applications COM+ (c'est-à-dire les applications ou composants COM déployés indépendamment), il peut s'avérer nécessaire de définir des paramètres de sécurité COM spécifiques pour ces ordinateurs. (Les applications COM+ peuvent quant à elles être conçues pour tirer parti de la <a href="adsecureconcepts_9j3t.htm">sécurité basée sur les rôles</a>.) Pour plus d'informations, consultez <a href="adcom_38vn.htm">Paramètres de sécurité COM</a>.<br><br></li>
+
+	<li>Si vos applications utilisent des transactions distribuées, vous devez spécifier si MS&nbsp;DTC (Microsoft Distributed Transaction Coordinator) démarre manuellement ou automatiquement sur chaque ordinateur qui l'exécute. De même, si des transactions sont utilisées avec le clustering Windows, vous devez configurer le réseau en conséquence. Pour plus d'informations, consultez <a href="addtccpt_6ycz.htm">Administration des transactions distribuées</a>.</li>
+</ul>
+
+<p><b>Installation et configuration d'applications COM+</b></p>
+
+<p>Une application COM+ doit être configurée avec des paramètres propres aux services qu'elle doit utiliser&nbsp;; vous pouvez ensuite installer ses parties côté client et côté serveur sur des ordinateurs du réseau. Avant d'installer des applications COM+, vous pouvez éventuellement créer des <a href="adpartitions_3v1v.htm">partitions COM+</a>.</p>
+
+<p>Vous trouverez ci-dessous des exemples des types de tâches que vous pouvez effectuer pour installer et configurer des applications COM+.
+
+<ul type="disc">
+	<li>Avant de pouvoir définir les paramètres qui régissent le comportement de l'application COM+ sur le réseau, vous devez installer l'application sur un ordinateur de test où vous pouvez la configurer. Pour plus d'informations, consultez <a href="adinstal_6lbn.htm">Ordinateurs de test et de production</a>.<br><br></li>
+
+	<li>Pour garantir que l'application s'intègre correctement au schéma de sécurité de votre réseau (autrement dit que l'accès à l'application et aux autres ressources est adapté à vos besoins), il peut s'avérer nécessaire d'ajouter des utilisateurs aux rôles de l'application et de définir l'identité de sécurité de l'application. Pour plus d'informations, consultez <a href="adsecureconcepts_27eh.htm">Administration de la sécurité de l'application</a>.<br><br></li>
+
+	<li>Lorsque vous avez configuré l'application COM+ en fonction de la sécurité et des services qu'elle doit utiliser, vous devez déployer ses parties côté client et côté serveur sur les ordinateurs de production de votre réseau. Avant d'installer des applications COM+, vous pouvez éventuellement créer des partitions COM+. Pour plus d'informations, consultez <a href="adinstal_0sxf.htm">Installation d'applications COM+</a>.</li>
+</ul>
+
+<p><b>Contrôle et réglage des Services de composants</b></p>
+
+<p>Une fois que vous avez déployé des composants qui utilisent les Services de composants, vous pouvez effectuer le suivi de ces services afin de rechercher les améliorations possibles des performances et de traiter les défaillances. Dans certains cas, les modifications que vous apportez à ces paramètres (en particulier pour exercer un contrôle plus poussé) peuvent en fait diminuer les performances. Assurez-vous de lire la documentation relative au domaine que vous configurez.</p>
+
+<p>Vous trouverez ci-dessous des exemples des types de tâches que vous pouvez effectuer pour contrôler vos composants et applications.
+
+<ul type="disc">
+	<li>Lorsqu'une nouvelle version d'une application COM+ est disponible, la mise à niveau vers la nouvelle version consiste à supprimer la version plus ancienne et à installer la nouvelle. Pour plus d'informations, consultez <a href="adinstal_0sxf.htm">Installation d'applications COM+</a>.<br><br></li>
+
+	<li>Pour améliorer le contrôle de la sécurité (par exemple pour empêcher la libération avant terme accidentelle ou intentionnelle d'objets), vous pouvez utiliser le suivi de référence pour procéder à des vérifications de sécurité supplémentaires et effectuer le suivi d'informations supplémentaires. Pour plus d'informations, consultez <a href="adcom_6gh3.htm">Suivi de référence</a>.<br><br></li>
+
+	<li>Si des applications participent à des transactions distribuées, vous pouvez analyser les performances en affichant l'état, les messages et les statistiques des transactions. Vous pouvez également améliorer les performances du système en modifiant la taille ou l'emplacement du fichier journal dans lequel sont stockées les statistiques de transaction. Pour plus d'informations, consultez <a href="addtctsk_0fc5.htm">Analyse des performances de DTC</a> et <a href="addtctsk_2vvp.htm">Configuration du fichier journal de DTC</a>.</li>
+</ul>
+<br>
+</body>
+</html>

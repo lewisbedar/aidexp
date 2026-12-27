@@ -1,0 +1,292 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Netstat</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Netstat</h1>
+
+
+
+<p>Affiche les connexions TCP actives, les ports sur lesquels l'ordinateur proc&egrave;de &agrave; l'&eacute;coute, la table de routage IP ainsi que des statistiques Ethernet, IPv4 (pour les protocoles IP, ICMP, TCP et UDP) et IPv6 (pour les protocoles IPv6, ICMPv6, TCP sur IPv6 et UDP sur IPv6). Utilis&eacute;e sans param&egrave;tre, la commande <b>netstat</b> affiche les connexions TCP actives.</p>
+
+
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>netstat</b> <wbr>[<b>-a</b>] <wbr>[<b>-e</b>] <wbr>[<b>-n</b>] <wbr>[<b>-o</b>] <wbr>[<b>-p</b> <i>protocole</i>] <wbr>[<b>-r</b>] <wbr>[<b>-s</b>] <wbr>[<i>intervalle</i>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><b>-a</b></dt>
+
+
+
+	<dd>Affiche toutes les connexions TCP actives ainsi les ports TCP et UDP utilis&eacute;s par l'ordinateur pour l'&eacute;coute.</dd>
+
+
+
+	<dt><b>-e</b></dt>
+
+
+
+	<dd>Affiche des statistiques Ethernet, comme le nombre d'octets et de paquets envoy&eacute;s et re&ccedil;us. Ce param&egrave;tre peut &ecirc;tre combin&eacute; &agrave; <b>-s</b>.</dd>
+
+	
+
+	<dt><b>-n</b></dt>
+
+
+
+	<dd>Affiche les connexions TCP actives, mais les num&eacute;ros de port et les adresses sont au format num&eacute;rique et aucune tentative n'est effectu&eacute;e pour d&eacute;terminer les noms.</dd>
+
+
+
+	<dt><b>-o</b></dt>
+
+
+
+	<dd>Affiche les connexions TCP actives et inclut l'ID de processus (PID) de chaque connexion. Vous pouvez d&eacute;terminer l'application sur la base du PID indiqu&eacute; sous l'onglet <b>Processus</b> du Gestionnaire des t&acirc;ches Windows. Ce param&egrave;tre peut &ecirc;tre combin&eacute; &agrave; <b>-a</b>, <b>-n</b> et <b>-p</b>.</dd>
+
+	
+
+	<dt><b>-p</b> <i>protocole</i></dt>
+
+
+
+	<dd>Affiche les connexions utilisant le protocole indiqu&eacute; par <i>protocole</i>. Dans ce cas, le <i>protocole</i> peut &ecirc;tre <b>tcp</b>, <b>udp</b>, <b>tcpv6</b> ou <b>udpv6</b>. Si ce param&egrave;tre est employ&eacute; avec <b>-s</b> pour afficher des statistiques par protocole, le <i>protocole</i> peut &ecirc;tre <b>tcp</b>, <b>udp</b>, <b>icmp</b>, <b>ip</b>, <b>tcpv6</b>, <b>udpv6</b>, <b>icmpv6</b> ou <b>ipv6</b>.</dd>
+
+
+
+	
+
+	<dt><b>-s</b></dt>
+
+
+
+	<dd>Affiche des statistiques par protocole. Par d&eacute;faut, les statistiques de TCP, UDP, ICMP et IP sont affich&eacute;es. Si le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> est install&eacute;, les statistiques portent sur TCP sur IPv6, UDP sur IPv6, ICMPv6 et IPv6. Le param&egrave;tre <b>-p</b> peut &ecirc;tre utilis&eacute; pour sp&eacute;cifier un ensemble de protocoles.</dd>
+
+
+
+
+
+	<dt><b>-r</b></dt>
+
+
+
+	<dd>Affiche le contenu de la table de routage IP. Ce param&egrave;tre est l'&eacute;quivalent de la commande <b>route print</b>.</dd>
+
+
+
+	
+
+
+
+	<dt><i>intervalle</i></dt>
+
+
+
+	<dd>Affiche de nouveau les informations s&eacute;lectionn&eacute;es toutes les <i>intervalle</i> secondes. Appuyez sur CTRL+C pour interrompre l'affichage r&eacute;p&eacute;t&eacute; des statistiques. Si ce param&egrave;tre est omis, <b>netstat</b> n'imprime qu'une seule fois les informations s&eacute;lectionn&eacute;es.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide &agrave; l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+	Les param&egrave;tres utilis&eacute;s avec cette commande doivent &ecirc;tre pr&eacute;c&eacute;d&eacute;s d'un trait d'union (<b>-</b>) et non d'une barre oblique (<b>/</b>).
+
+	</li>
+
+    <li>
+
+   La commande <b>netstat</b> fournit des statistiques sur les &eacute;l&eacute;ments suivants&nbsp;:
+
+<ul>
+
+<li>
+
+Proto
+
+<p>
+
+Nom du protocole (TCP ou UDP).</p></li>
+
+<li>
+
+Adresse locale
+
+<p>
+
+Adresse IP de l'ordinateur local et num&eacute;ro de port utilis&eacute;. Le nom de l'ordinateur local qui correspond &agrave; l'adresse IP et le nom du port sont affich&eacute;s, &agrave; moins que le param&egrave;tre <b>-n</b> ne soit sp&eacute;cifi&eacute;. Si le port n'est pas encore &eacute;tabli, le num&eacute;ro de port appara&icirc;t sous la forme d'un ast&eacute;risque (*).</p></li>
+
+<li>
+
+Adresse ext&eacute;rieure
+
+<p>
+
+Num&eacute;ro de port et adresse IP de l'ordinateur distant auquel le socket est connect&eacute;. Les noms qui correspondent &agrave; l'adresse IP et au port sont affich&eacute;s, &agrave; moins que le param&egrave;tre <b>-n</b> ne soit sp&eacute;cifi&eacute;. Si le port n'est pas encore &eacute;tabli, le num&eacute;ro de port appara&icirc;t sous la forme d'un ast&eacute;risque (*).</p></li>
+
+<li>
+
+(&eacute;tat)
+
+<p>Indique l'&eacute;tat d'une connexion TCP. Les &eacute;tats possibles sont&nbsp;:</p>
+
+<p>CLOSE_WAIT</p>
+
+<p>CLOSED</p>
+
+<p>ESTABLISHED</p>
+
+<p>FIN_WAIT_1</p>
+
+<p>FIN_WAIT_2</p>
+
+<p>LAST_ACK</p>
+
+<p>LISTEN</p>
+
+<p>SYN_RECEIVED</p>
+
+<p>SYN_SEND</p>
+
+<p>TIMED_WAIT</p>
+
+</li>
+
+	<p>Pour plus d'informations sur les &eacute;tats d'une connexion TCP, consultez la RFC&nbsp;793.</p>
+
+</ul>
+
+    </li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>Internet Protocol (TCP/IP)</b> est install&eacute; comme composant dans les propri&eacute;t&eacute;s d'une carte r&eacute;seau dans les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.
+
+    </li>
+
+    </ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher &agrave; la fois les statistiques Ethernet et les statistiques de tous les protocoles, tapez la commande suivante&nbsp;:</p>
+
+<p><b>netstat -e -s</b></p>
+
+
+
+<p>Pour afficher seulement les statistiques des protocoles TCP et UDP, tapez la commande suivante&nbsp;:</p>
+
+<p><b>netstat -s -p tcp udp</b></p>
+
+
+
+<p>Pour afficher les connexions TCP actives et les ID de processus toutes les cinq secondes, tapez la commande suivante&nbsp;:</p>
+
+<p><b>nbtstat -o 5</b></p>
+
+
+
+<p>Pour afficher les connexions TCP actives et les ID de processus au format num&eacute;rique, tapez la commande suivante&nbsp;:</p>
+
+<p><b>nbtstat -n -o</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

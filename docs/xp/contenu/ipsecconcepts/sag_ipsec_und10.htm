@@ -1,0 +1,173 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Mode de transport</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Mode de transport</h1>
+
+<p>Le mode de transport assure la protection d'une charge utile IP au moyen d'un en-tête AH ou ESP. Parmi les exemples de charges utiles IP type, citons les segments TCP (qui contiennent un en-tête TCP et des données de segment TCP), ainsi que les messages UDP (qui contiennent un en-tête UDP et des données de message UDP) et les messages ICMP (qui contiennent un en-tête ICMP et des données de message ICMP).</p>
+
+<h2>Mode de transport AH</h2>
+
+<p>Le protocole AH (Authentication Header) assure l'authentification, l'intégrité et l'anti-relecture de l'ensemble du paquet (aussi bien l'en-tête IP que la charge utile de données transportées dans le paquet). Il n'assure pas la confidentialité, ce qui signifie qu'il ne crypte pas les données. Les données peuvent être lues, mais elles sont protégées contre toute modification. Le protocole AH utilise des algorithmes de hachage par clé pour signer les paquets et ainsi en assurer l'intégrité. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsec_und6.htm">Intégrité des données à l'aide de fonctions de hachage</a>. </p>
+
+<p>Par exemple, Alice utilise l'ordinateur&nbsp;A pour envoyer des données à Robert sur l'ordinateur&nbsp;B. L'en-tête IP, l'en-tête AH et les données sont protégées en termes d'intégrité. Ainsi, Robert peut être certain que c'est vraiment Alice qui a envoyé les données et que celles-ci n'ont pas été modifiées. </p>
+
+<p>Comme le montre l'illustration suivante, l'intégrité et l'authentification sont assurées par l'insertion de l'en-tête AH entre l'en-tête IP et la charge utile IP. </p>
+	 
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Protocole AH (Authentication Header)</a></span>
+
+<span class="printonly"><img src="../ntart/s20ag_ipsecconcepts.gif"></span>
+
+<p>Le protocole AH est identifié dans l'en-tête IP avec l'ID de protocole IP&nbsp;51. Il peut être utilisé seul ou combiné au protocole ESP (Encapsulating Security Payload).</p>
+
+<p>L'en-tête AH contient les champs suivants&nbsp;:</p>
+
+<ul>
+<li>
+Next Header
+</li>
+<p>
+Identifie la charge utile IP à l'aide de l'ID de protocole IP. Par exemple, la valeur&nbsp;6 représente TCP.
+</p>
+<li>
+Length
+</li>
+<p>
+Indique la longueur de l'en-tête AH.
+</p>
+<li>
+Security Parameters Index (SPI)
+</li>
+<p>
+Est associé à l'adresse de destination et au protocole de sécurité (AH ou ESP) pour identifier l'association de sécurité correcte pour la communication. Le récepteur utilise cette valeur pour déterminer l'association de sécurité avec laquelle le paquet est identifié.
+</p>
+<li>
+Sequence Number
+</li>
+<p>
+Assure une protection anti-relecture pour l'association de sécurité. Le numéro de séquence est un nombre incrémentiel codé sur 32&nbsp;bits (en commençant par&nbsp;1) qui indique le numéro de paquet envoyé via l'association de sécurité pour la communication. Il ne peut être dupliqué pendant la durée de vie de l'association de sécurité. Le récepteur examine ce champ pour s'assurer qu'aucun paquet destiné à cette association de sécurité et portant ce numéro n'a déjà été reçu. Si un même paquet a déjà été reçu, le nouveau est refusé.
+</p>
+<li>
+Authentication Data
+</li>
+<p>
+Contient la valeur de contrôle d'intégrité (ICV), également appelée code d'authentification du message et utilisée pour procéder à l'authentification du message et en vérifier l'intégrité. Le récepteur calcule la valeur ICV et la compare ensuite à cette valeur (laquelle est calculée par l'expéditeur) pour s'assurer de l'intégrité du message. La valeur ICV est calculée sur base de l'en-tête IP, de l'en-tête AH et de la charge utile IP.
+</p>
+</ul>
+
+<h3>Signature d'un paquet avec l'en-tête AH</h3>
+
+<p>Le protocole AH signe l'ensemble du paquet pour en garantir l'intégrité, excepté pour certains champs de l'en-tête IP qui peuvent changer lors du transit (les champs Time to Live et Type of Service, par exemple). Si un ou plusieurs autres en-têtes IPSec sont utilisés en plus de l'en-tête AH, ce dernier est inséré avant tous les autres en-têtes IPSec. La signature de paquet AH est illustrée ci-dessous.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Signature d'un paquet avec l'en-tête AH</a></span>
+
+<span class="printonly"><img src="../ntart/s16ag_ipsecconcepts.gif"></span>
+
+
+<h2>Mode de transport ESP</h2>
+
+<p>Outre l'authentification, l'intégrité et la fonction anti-relecture, le protocole ESP assure la confidentialité de la charge utile IP. En mode de transport, ESP ne signe pas l'ensemble du paquet. Seule la charge utile IP est protégée, et non l'en-tête IP. ESP peut être utilisé seul ou combiné à AH.</p>
+
+<p>Par exemple, Alice utilise l'ordinateur&nbsp;A pour envoyer des données à Robert sur l'ordinateur&nbsp;B. La charge utile IP est cryptée et signée pour en assurer l'intégrité. À la réception des données, une fois la vérification de l'intégrité terminée, la charge utile représentant les données au sein du paquet est décryptée. Robert est donc certain que c'est vraiment Alice qui a envoyé les données, que celles-ci n'ont pas été modifiées et que personne d'autre n'a pu les lire. </p>
+
+<p>Le protocole ESP est identifié dans l'en-tête IP à l'aide de l'ID de protocole IP&nbsp;50. Comme le montre l'illustration suivante, l'en-tête ESP est placé avant la charge utile IP, alors que le code de fin ESP et le code de fin d'authentification ESP sont insérés après la charge utile IP.</p>
+	 
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">En-tête ESP</a></span>
+
+<span class="printonly"><img src="../ntart/s21ag_ipsecconcepts.gif"></span>
+
+
+<p>L'en-tête ESP contient les champs suivants&nbsp;:</p>
+
+<ul>
+<li>
+Security Parameters Index
+</li>
+<p>
+Est utilisé conjointement avec l'adresse de destination et le protocole de sécurité (AH ou ESP) pour identifier l'association de sécurité correcte pour la communication. Le récepteur utilise cette valeur pour déterminer l'association de sécurité avec laquelle le paquet doit être identifié.
+</p>
+<li>
+Sequence Number
+</li>
+<p>
+Assure une protection anti-relecture pour l'association de sécurité. Le numéro de séquence est un nombre incrémentiel codé sur 32&nbsp;bits (en commençant par&nbsp;1) qui indique le numéro de paquet envoyé via l'association de sécurité pour la communication. Il ne peut être dupliqué pendant la durée de vie de l'association de sécurité. Le récepteur examine ce champ pour s'assurer qu'aucun paquet destiné à cette association de sécurité et portant ce numéro n'a déjà été reçu. Si un même paquet a déjà été reçu, le nouveau est refusé.
+</p>
+</ul>
+
+
+<p>Le code de fin ESP contient les champs suivants&nbsp;:</p>
+
+<ul>
+<li>
+Padding
+</li>
+<p>
+Un remplissage d'un nombre d'octets compris entre 0 et 255 est utilisé de façon à garantir que la charge utile cryptée avec les octets de remplissage respecte les nombres d'octets limites imposés par les algorithmes de cryptage.
+</p>
+<li>
+Padding Length
+</li>
+<p>
+Indique la longueur du champ Padding en octets. Le récepteur utilise ce champ pour supprimer les octets de remplissage après que la charge utile cryptée a été décryptée.
+</p>
+<li>
+Next Header
+</li>
+<p>
+Identifie le type de données que comprend la charge utile, comme TCP ou UDP. 
+</p>
+</ul>
+
+<p>Le code de fin d'authentification ESP contient les champs suivants&nbsp;:</p>
+
+<ul>
+<li>
+Authentication Data
+</li>
+<p>
+Contient la valeur de contrôle d'intégrité (ICV), également appelée code d'authentification du message et utilisée pour procéder à l'authentification du message et en vérifier l'intégrité. Le récepteur calcule la valeur ICV et la compare ensuite à cette valeur (laquelle est calculée par l'expéditeur) pour s'assurer de l'intégrité du message. La valeur ICV est calculée sur la base de l'en-tête ESP, des données de la charge utile et du code de fin ESP.
+</p>
+</ul>
+
+
+<h3>Signature et cryptage du paquet</h3>
+
+<p>Comme le montre l'illustration suivante, le protocole ESP assure la protection des charges utiles IP. La partie signée du paquet indique l'endroit où le paquet a été signé pour en garantir l'intégrité et l'authentification. Sa partie cryptée désigne quant à elle les informations qui sont protégées dans un souci de confidentialité.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Protocole ESP (Encapsulating Security Payload)</a></span>
+
+<span class="printonly"><img src="../ntart/s18ag_ipsecconcepts.gif"></span>
+
+	 
+<p>L'en-tête IP n'est pas signé et n'est pas nécessairement protégé contre une modification. Utilisez ESP et AH pour assurer l'intégrité des données et l'authentification de l'en-tête IP. </p>
+
+</body>
+</html>
+
+
+
+ 

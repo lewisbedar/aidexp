@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Configurer une connexion entrante pour l'utilisation de TCP/IP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="PROCLABEL">
+ <a name="ras_config_incoming_tcpip">Pour configurer une connexion entrante pour l'utilisation de TCP/IP</a></p>
+
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.</li>
+<li>Cliquez sur <b>Connexions entrantes</b> puis, sous <b>Gestion du réseau</b>, cliquez sur <b>Modifier les paramètres de cette connexion</b>.</li>
+<li>Sous l'onglet <b>Mise en réseau</b>, sous <b>Cette connexion utilise les éléments suivants</b>, cliquez sur <b>Protocole Internet (TCP/IP)</b>, puis sur <b>Propriétés</b></li>.
+<li>Si vous voulez que les utilisateurs entrants puissent accéder au réseau local sur lequel réside l'ordinateur d'accès à distance, activez la case à cocher <b>Autoriser les correspondants appelant à accéder à mon réseau local</b>.</li>
+<li>Effectuez l'une des actions suivantes&nbsp;:</li>
+<ul><li>Pour assigner automatiquement les adresses TCP/IP, cliquez sur <b>Attribuer les adresses TCP/IP automatiquement avec DHCP</b>.</li>
+<li>Pour spécifier des adresses TCP/IP, cliquez sur <b>Spécifier des adresses TCP/IP</b>, puis procédez comme suit&nbsp;:</li> 
+<ul><li>Dans la zone <b>De</b>, tapez l'adresse IP de début.</li>
+<li>Dans la zone <b>À</b>, tapez l'adresse IP de fin.</li>
+
+<p>Le nombre d'adresses allouées, calculé en fonction des adresses tapées dans les zones <b>De</b> et <b>À</b>, s'affiche dans la zone <b>Total</b>. Les adresses IP de début et de fin choisies dépendent de l'espace d'adresses d'origine et du nombre d'adresses requises. Pour plus d'informations sur la définition d'adresses IP pour les connexions entrantes, cliquez sur <b>Rubriques connexes</b>.</p></ul></ul>
+<li>Si vous voulez que les connexions entrantes puissent utiliser une adresse TCP/IP, activez la case à cocher <b>Autoriser l'ordinateur appelant à spécifier sa propre adresse IP</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>
+<noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+<li>La plupart des réseaux TCP/IP utilisent des sous-réseaux afin de gérer efficacement les adresses IP routées. Le sous-réseau correspondant le plus proche est calculé à partir de l'étendue définie à l'aide des zones <b>De</b> et <b>À</b>. Il se peut que l'étendue d'adresses du sous-réseau correspondant le plus proche dépasse l'étendue que vous avez spécifiée. Si les adresses spécifiées dans les zones <b>De</b> et <b>À</b> ne représentent pas des limites de sous-réseau, l'étendue basée sur le sous-réseau calculé est supérieure à celle que vous avez spécifiée. Pour éviter cela, spécifiez une étendue à l'intérieur des limites du sous-réseau. Par exemple, si vous utilisez l'ID de réseau privé 10.0.0.0 pour votre intranet, l'étendue dans les limites du sous-réseau peut être comprise entre 10.0.1.168 et 10.0.1.175. De même, si vous utilisez l'ID de réseau privé 192.168.0.0 pour votre intranet, l'étendue dans les limites du sous-réseau peut être comprise entre 192.168.1.0 et 192.168.1.255.</li>
+<li>
+Permettre à des clients distants de spécifier leur propre adresse TCP/IP peut affecter la sécurité de votre réseau. Un client peut emprunter l'identité d'un autre client précédemment connecté pour accéder aux ressources réseau qu'il a consultées.
+</li>
+<li>
+Si vous activez la case à cocher <b>Autoriser les correspondants appelant à accéder à mon réseau local</b> ou <b>Autoriser l'ordinateur appelant à spécifier sa propre adresse IP</b>, ces modifications sont immédiatement prises en compte.
+</li>
+<li>L'activation de la case à cocher <b>Attribuer les adresses TCP/IP automatiquement avec DHCP</b> alors qu'aucun serveur DHCP n'est disponible entraîne l'affectation d'adresses aléatoires de l'étendue comprise entre 169.254.0.1 et 169.254.255.254.</li>
+</ul> 
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="inc_tcp_rules.htm">Connexions entrantes et adresses IP</a></li><li><a href="ras_config_incoming_tcpip_defaultgw.htm">Configurer une passerelle par défaut</a></li></ul></p>
+
+</body>
+</html>

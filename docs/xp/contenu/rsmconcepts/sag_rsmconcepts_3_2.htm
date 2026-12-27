@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Pools de médias</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="H3_19201975"></a><a name="wr_mediapools">Pools de médias</a></h1>
+
+
+
+<p>Un pool de <a class="glossaire" role="button" tabindex="0" title="Tout objet fixe ou amovible qui stocke des données de l&#x27;ordinateur. Il s&#x27;agit, par exemple, des disques durs, des disquettes, des bandes et des disques compacts.">médias</a> est un ensemble de bandes ou de disques auxquels s'appliquent les mêmes propriétés. Tous les médias d'un système de Stockage amovible appartiennent à un pool de médias, et chaque pool de médias ne comporte qu'un type de média. Les programmes de gestion de données utilisent des pools de médias pour accéder à des bandes ou des disques spécifiques d'une <a class="glossaire" role="button" tabindex="0" title="Système de stockage des données, habituellement gérées par le Stockage amovible. Une bibliothèque est constituée d&#x27;un support amovible (notamment des bandes ou des disques) et d&#x27;un périphérique matériel capable de lire et d&#x27;écrire sur ce support. Il existe deux types principaux de bibliothèques : les lecteurs de bibliothèque sur bande automatisés (périphériques automatisés à plusieurs lecteurs acceptant plusieurs supports) et des bibliothèques de lecteurs autonomes (périphériques non automatisés à un seul lecteur). Les lecteurs de bibliothèques sur bande automatisés sont également appelés jukebox ou changeurs.">bibliothèque</a>.</p>
+
+
+
+<p>En utilisant des pools de médias, vous pouvez définir des propriétés qui s'appliquent à un ensemble de médias. Cela s'avère utile, car le Stockage amovible permet à plusieurs programmes de partager le même média à l'intérieur d'une bibliothèque unique. Une bibliothèque peut comprendre des médias situés dans différents pools de médias, avec des propriétés différentes. Un pool de médias unique peut être fractionné sur plusieurs bibliothèques. Vous pouvez également créer des hiérarchies de pools de médias ou des pools de médias en contenant d'autres. Par exemple, vous pouvez créer un pool de médias pour chaque type de média spécifique nécessaire pour un programme, puis créer un autre pool de médias contenant cet ensemble de pools de médias.  Les pools de médias peuvent contenir soit des médias soit des pools de médias, mais pas les deux.</p>
+
+
+
+<p>Un système de Stockage amovible fournit deux classes de pools de médias&nbsp;: système et application.</p>
+
+
+
+<p>Les pools de médias système comprennent des pools de médias libres, des pools de médias non reconnus et des pools de médias d'importation. Le Stockage amovible crée un pool de médias libres, un pool non reconnu et un pool d'importation pour chaque type de média de votre système de Stockage amovible. Les pools de médias système sont utilisés pour contenir des médias qui ne sont pas en cours d'utilisation par une application.</p>
+
+
+
+<p>Les pools de médias application sont créés par les programmes de gestion de données, tels que l'utilitaire de sauvegarde de Windows&nbsp;2000 et le Stockage étendu (ce dernier étant utilisé pour les ordinateurs exécutant <noloc>Windows&nbsp;2000</noloc> Server).</p>
+
+
+
+<p>Les différents pools de médias sont définis comme suit&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Les <b>pools de médias non reconnus</b> contiennent des médias vides (nouveaux) et des médias qui ne sont pas reconnus par le Stockage amovible. Il est conseillé de déplacer immédiatement une nouvelle bande ou un nouveau disque d'un pool de médias non reconnu vers un pool de médias libres afin que cette bande ou ce disque puisse être utilisé par les applications, ou bien de le supprimer de la bibliothèque.
+
+<p>Les médias non reconnus sont automatiquement supprimés de la base de données du Stockage amovible lorsqu'ils sont éjectés d'une bibliothèque.</p>
+
+
+
+</li>
+
+<li>Les <b>pools de médias d'importation</b> contiennent des médias que le Stockage amovible reconnaît dans la base de données, mais qui n'ont pas été utilisés précédemment dans un système de Stockage amovible donné. Par exemple, les médias d'un pool de médias d'importation peuvent être des médias situés dans un bureau qui sont utilisés pour la première fois dans un système de Stockage amovible d'un autre bureau. 
+
+<p>Vous pouvez déplacer les médias des pools de médias d'importation vers des pools de médias libres ou des pools de médias application afin qu'ils soient utilisés par des applications.</p>
+
+
+
+</li>
+
+<li>Les <b>pools de médias libres</b> contiennent des médias qui ne sont pas en cours d'utilisation par des applications et qui ne contiennent pas de données utiles. Les médias des pools de médias libre sont disponibles pour les applications.
+
+<p>Les pools de médias application peuvent être configurés pour retirer automatiquement des médias des pools de médias libre lorsque les médias disponibles ne sont pas suffisants dans un pool de médias application spécifique. Si cette configuration n'est pas mise en œuvre, vous devez déplacer manuellement les médias d'un pool de médias libres lorsque cela est nécessaire.</p>
+
+
+
+</li>
+
+<li>Les <b>pools de médias application</b>, créés par les applications de gestion de données (et par vous), déterminent les médias accessibles par les différentes applications. 
+
+<p>Les médias d'un pool de médias application sont contrôlés par cette application ou par un administrateur. Une application peut utiliser plusieurs pools de médias, et plusieurs applications peuvent partager un même pool de médias. Par exemple, l'utilitaire de sauvegarde de Windows&nbsp;2000 peut utiliser un pool de médias pour une sauvegarde complète et un autre pour une sauvegarde incrémentielle, chacun contenant un type de média différent.</p>
+
+
+
+<p>Le nombre de pools de médias application d'un système de Stockage amovible est variable. Les médias en situation de réservation à une application, appelés <i>médias alloués</i>, ne peuvent pas être déplacés entre des pools de médias. L'allocation contrôle la façon dont les médias sont utilisés par les applications.</p>
+
+
+
+</li>
+
+</ul>
+
+
+
+<p>L'illustration suivante montre le déplacement de médias d'un pool à un autre.</p>
+
+
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration montrant le déplacement des médias entre les pools de médias par le Stockage amovible</a></span><span class="printonly"><img src="../ntart/s02ag_ntmsconcepts.gif"></span>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,28 @@
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+ 
+
+ 
+ <link rel="StyleSheet" href="../htmlhelp.css">
+ <title>Propriétés LAPB</title>
+ 
+ 
+ 
+</head>
+<body>
+ <h1><font color="black">Propriétés LAPB</font></h1>
+ <p class="Parameter">Compteur de retransmission (N2)</p>
+ <p class="Normal-Indent">Détermine le nombre maximal de retransmissions de trames à tenter après expiration du délai défini par l'horloge de retransmission (T1). La valeur par défaut est 10 et l'intervalle admis va de 1 à 255. Le nombre utilisé par un DTE ne doit pas être le même que celui qu'utilise le DCE. </p>
+ <p class="Parameter">Horloge de retransmission (T1)</p>
+ <p class="Normal-Indent">Définit le laps de temps, exprimé en dixièmes de seconde, pendant lequel il faut attendre l'accusé de réception d'une trame émise. Lorsque le délai T1 expire, la trame est retransmise. La valeur par défaut est 10 et l'intervalle admis va de 1 à 3000. La durée utilisée par un DTE ne doit pas être la même que celle du DCE.</p>
+ <p class="Parameter">Horloge d'accusé de réception (T2)</p>
+ <p class="Normal-Indent">Détermine le délai maximal, exprimé en dixièmes de seconde, autorisé pour l'envoi d'une trame d'accusé de réception (cet envoi doit avoir lieu avant expiration du délai défini par l'horloge T1 à l'autre extrémité de la liaison). La valeur par défaut est 4 et l'intervalle admis va de 0 à 3000.</p>
+ <p class="Parameter">Horloge inactive (T3)</p>
+ <p class="Normal-Indent">Définit le laps de temps, exprimé en dixièmes de seconde, pendant lequel la ligne peut rester inactive avant d'être considérée comme se trouvant dans l'état non actif et non opérationnel. Lorsque cette horloge expire, les procédures de configuration de liaison de données commencent. La valeur zéro désactive l'horloge. La valeur par défaut est 250 et l'intervalle admis va de 0 à 32 000. La durée utilisée par un DTE ne doit pas être la même que celle du DCE.</p>
+ <p class="Parameter">Taille de fenêtre (k)</p>
+ <p class="Normal-Indent">Configure le nombre maximal de trames de données qu'il est possible d'envoyer sans attendre l'accusé de réception. Utilisez ce paramètre avec le paramètre Numérotation de séquences ci-dessous. Dans le cadre d'une mise en séquence modulo 8, la valeur par défaut est 7 et l'intervalle admis va de 1 à 7. Pour une mise en séquence modulo 128, la valeur par défaut est 7 et l'intervalle admis va de 1 à 127.</p>
+ <p class="Parameter">Numérotation de séquences</p>
+ <p class="PARA-DEF" style="margin-left:54.00pt;text-indent:-18.00pt;"><font face="Symbol">·<span style="font-size:8pt; font-family=&#x27;Times New Roman&#x27;;">&nbsp;&nbsp;&nbsp;</span></font><span style="font-weight:bold; ">De base (modulo&nbsp;8)</span> configure une mise en séquence modulo&nbsp;8 (option par défaut).</p>
+ <p class="PARA-DEF" style="margin-left:54.00pt;text-indent:-18.00pt;"><font face="Symbol">·<span style="font-size:8pt; font-family=&#x27;Times New Roman&#x27;;">&nbsp;&nbsp;&nbsp;</span></font><span style="font-weight:bold; ">Étendue (modulo&nbsp;128)</span> configure une mise en séquence modulo&nbsp;128.</p>
+</body>
+</html>

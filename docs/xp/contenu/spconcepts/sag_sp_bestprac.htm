@@ -1,0 +1,294 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Méthodes conseillées</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_52299671"></a>Méthodes conseillées</h1>
+<p>Cette section contient des recommandations destinées à tirer le meilleur parti des composants <a id="specloc" href="sag_sptopnode.htm">Stratégie de groupe</a>, <a id="specloc" href="folder.htm">Redirection de dossiers</a> et <a id="specloc" href="ade.htm">Installation de logiciel</a>.</p>
+<p>Pour obtenir des instructions sur la résolution des problèmes, consultez <a id="specloc" href="sag_sptshoot.htm">Résolution des problèmes</a>. Pour obtenir d'autres sources d'informations, telles que des liens à des sites Web, consultez <a id="specloc" href="gpe_resources.htm">Ressources</a>.</p>
+
+<h2><a name="H2_52299732"></a>Stratégie de groupe</h2>
+
+<h3>Désactiver les composants inutilisés d'un objet Stratégie de groupe.</h3> 
+<ul>
+<li>Sous <a id="specLoc" href="user.htm">Configuration utilisateur</a> ou <a id="specLoc" href="machine.htm">Configuration ordinateur</a> dans l'arborescence de la console du composant logiciel enfichable <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>, si un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> ne contient que des paramètres définis sur <b>Non configuré</b>, vous pouvez éviter que ces paramètres soient traités en désactivant Configuration utilisateur ou Configuration ordinateur. Cette précaution permet d'accélérer les procédures de démarrage et d'ouverture de session pour les utilisateurs et les ordinateurs soumis à l'objet Stratégie de groupe. 
+<p>Pour plus d'informations, consultez&nbsp;:</p>
+<ul><li><a id="specLoc" href="disableuser.htm">Pour désactiver les paramètres de Configuration utilisateur dans un objet Stratégie de groupe</a></li> 
+<li><a id="specLoc" href="disablecomputer.htm">Pour désactiver les paramètres de Configuration ordinateur dans un objet Stratégie de groupe</a></li></ul>
+</li>
+
+<li>Pour empêcher un objet Stratégie de groupe entier d'affecter un site, un domaine ou une unité d'organisation, consultez <a id="specLoc" href="unlinkgpo.htm">Pour désactiver un objet Stratégie de groupe pour un site, un domaine ou une unité d'organisation</a> et <a id="specLoc" href="disablegpolink.htm">Pour désactiver une liaison d'objets Stratégie de groupe</a>. Ces procédures vous permettent d'activer ou de lier de nouveau l'objet Stratégie de groupe ultérieurement si vous le souhaitez.</li>
+
+<li>Si vous souhaitez ne plus jamais utiliser un objet Stratégie de groupe donné, consultez <a id="specLoc" href="deletegpo.htm">Pour supprimer un objet Stratégie de groupe</a>.</li>
+</ul>
+
+<h3>Utiliser les fonctions Bloquer l'héritage de stratégies et Ne pas passer outre avec modération.</h3>
+<ul>
+<li>L'utilisation fortuite de ces fonctions gêne la résolution des problèmes liés aux stratégies. Si vous êtes contraint d'y recourir, consultez <a id="specLoc" href="block.htm">Pour bloquer l'héritage de stratégies</a> et <a id="specLoc" href="nooverride.htm">Pour empêcher le remplacement d'un objet Stratégie de groupe</a>.</li>
+</ul>
+
+<h3>Utiliser des conventions d'affectation de noms logiques pour les objets Stratégie de groupe.</h3>
+<ul>
+<li>Il est déconseillé, par exemple, d'utiliser le même nom pour deux <a id="specLoc" href="gpe_gpo.htm">objets Stratégie de groupe</a> différents. L'utilisation du même nom pour deux objets Stratégie de groupe différents ne nuit pas au bon fonctionnement de la Stratégie de groupe, mais peut être source de confusion.</li>
+</ul>
+
+<p class="Caution">Attention</p>
+<ul>
+<li>Si le nom que vous tapez comporte plus de 255 caractères, il est automatiquement tronqué sans que vous en soyez averti.</li>
+</ul>
+	
+<h3>Réduire le nombre d'objets Stratégie de groupe appliqués aux utilisateurs dans les domaines ou les unités d'organisation. </h3>
+<ul>
+<li>Plus les <a id="specLoc" href="gpe_gpo.htm">objets Stratégie de groupe</a> appliqués à un utilisateur sont nombreux, plus l'ouverture de session de l'utilisateur est longue.</li>
+</ul>
+
+<h3>Filtrer une stratégie selon son appartenance à un groupe de sécurité.</h3>
+<ul>
+<li>L'objet Stratégie de groupe n'étant pas traité dans leur cas, les utilisateurs ne disposant d'aucune <a class="glossaire" role="button" tabindex="0" title="Entrée de la liste de contrôle d&#x27;accès discrétionnaire (DACL, Discretionary Access Control List) qui accorde des autorisations à un utilisateur ou un groupe. Une entrée de contrôle d&#x27;accès (ACE, Access Control Entry) est une liste du contrôle d&#x27;accès système (SACL, System Access Control List (SACL) d&#x27;un objet qui spécifie les événements de sécurité à auditer pour un utilisateur ou un groupe.">entrée de contrôle d'accès (ACE)</a> (élément autorisant qu'un objet Stratégie de groupe donné leur soit appliqué) mettront moins de temps à ouvrir une session.</li>
+<li>Le filtrage n'est possible que dans le cadre d'une appartenance à un groupe de sécurité. Pour plus d'informations, consultez <a id="specLoc" href="filter.htm">	Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</a>.</li>
+<li>Les entrées de contrôle d'accès (ACE) sont visibles sous l'onglet <b>Sécurité</b> de la boîte de dialogue des propriétés d'un objet Stratégie de groupe.</li>
+</ul> 
+  
+<h3>Remplacer une stratégie de groupe utilisateur par une stratégie de groupe ordinateur uniquement en cas de nécessité.</h3> 
+<ul>
+<li>Procédez à ce remplacement uniquement si vous souhaitez que la configuration du Bureau reste la même quelle que soit la personne ouvrant une session. Le mécanisme associé à une telle opération est appelé &laquo;&nbsp;bouclage&nbsp;&raquo;, paramètre de stratégie de groupe avancé qui est utile dans le cadre de certains environnements fermés, comme un kiosque, un laboratoire, une salle de cours ou un comptoir de réception. Vous pouvez trouver le bouclage dans l'arborescence de la console du composant logiciel enfichable Stratégie de groupe.
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Modèles d'administration</li> 
+	
+			<li class="branch">Système</li>
+
+			<li class="branch">Stratégie de groupe</li> 
+<li class="branch">Mode de traitement par boucle de rappel de la stratégie de groupe utilisateur</li> 
+		</ul>
+	 </div> 
+
+
+</li>
+</ul>
+
+<h3>Utiliser la Stratégie de groupe plutôt que la Stratégie système.</h3>
+<p>Utilisez la Stratégie système uniquement pour gérer des ordinateurs munis d'un système d'exploitation antérieur à Windows&nbsp;2000 ou si vous devez gérer les bureaux de plusieurs utilisateurs sur un ordinateur autonome. Pour plus d'informations, consultez <a id="specLoc" href="migration.htm">Problèmes de migration</a>.</p>
+
+<h3>Éviter d'affecter des objets Stratégie de groupe entre les domaines.</h3>
+<ul>
+<li>Le traitement des objets Stratégie de groupe ralentit les procédures de démarrage et d'ouverture de session si la Stratégie de groupe provient d'un autre domaine.</li>
+</ul>
+
+<h3>Ne pas définir une stratégie Système de fichiers sur un lecteur ou un répertoire (Sysvol, par exemple) répliqué par le système de réplication de fichiers NTFS.</h3> 
+<ul>
+<li>Les paramètres situés sous Système de fichiers dans la console Stratégie de groupe peuvent provoquer une réplication excessive, un vidage de lecteur de disque et un gaspillage de la bande passante du réseau.
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Nom de l'objet Stratégie de groupe</li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Paramètres de sécurité</li>
+
+			<li class="branch">Système de fichiers</li> 
+
+		</ul>
+	 </div>
+
+
+</li></ul>
+
+<h2><a name="H2_52301972"></a>Installation et gestion de logiciels</h2>
+
+<h3>Définir des catégories d'applications pour votre organisation. </h3>
+<ul>
+<li>L'utilisation de catégories facilite la recherche d'une application dans Ajout/Suppression de programmes du Panneau de configuration. Vous pouvez regrouper des applications dans des catégories, telles que les applications commerciales, les applications de comptabilité, etc. Pour plus d'informations, consultez <a id="specloc" href="appmgr_specifyappcategories.htm">Pour spécifier les catégories des applications gérées</a>.</li>
+</ul>
+
+<h3>S'assurer que les packages Windows Installer sont correctement transformés avant d'être publiés ou attribués.</h3>
+<ul>
+<li>Les <i>transformations</i> sont appliquées aux packages lors de leur attribution ou de leur publication. Les transformations (fichiers .mst) sont des personnalisations appliquées aux packages Windows Installer. Elles sont appliquées lors de l'affectation ou de la publication, et non à l'installation. D'un point de vue pratique, cela signifie que vous devez vous assurer que l'onglet <b>Modifications</b> de la boîte de dialogue des propriétés du package est configuré comme vous le souhaitez avant de cliquer sur <b>OK</b>. Si vous oubliez de le faire et attribuez ou publiez un package transformé avant de l'avoir complètement configuré, vous pouvez soit supprimer le logiciel, puis le publier ou l'attribuer à nouveau, soit mettre le logiciel à niveau à l'aide d'une version complètement transformée. Pour plus d'informations sur la manière de procéder, consultez <a id="specloc" href="appmgr_removeapp.htm">Pour supprimer une application gérée</a> et <a id="specloc" href="upgradeapps.htm">Pour mettre des applications à niveau</a>. Consultez également <a id="specLoc" href="appmgr_packagemodstop.htm">Utiliser les modifications de package</a>.</li>
+</ul>
+
+<h3>Attribuer ou publier une seule fois une application pour chaque objet Stratégie de groupe.</h3> 
+<ul>
+<li>Il est conseillé d'utiliser un package Windows Installer pour attribuer ou publier une application une seule et unique fois dans le même objet Stratégie de groupe. Par exemple, si vous attribuez Microsoft Office aux <i>ordinateurs</i> affectés par un objet Stratégie de groupe, ne l'attribuez ou ne le publiez pas auprès des <i>utilisateurs</i> affectés par le même objet Stratégie de groupe. Pour plus d'informations, consultez <a id="specloc" href="appmgr_assignapp.htm">Pour attribuer une application</a> et <a id="specloc" href="appmgr_publish.htm">Pour publier une application</a>.</li>
+</ul>
+
+<h3>Tirer avantage des outils de création.</h3> 
+<ul>
+<li>Les développeurs familiarisés avec les fichiers, les entrées de Registre et les autres conditions nécessaires au bon fonctionnement d'une application peuvent créer des packages Windows Installer natifs à l'aide d'outils disponibles auprès de divers distributeurs de logiciels.</li>
+</ul>
+
+<h3>Reconditionner des logiciels existants.</h3>
+<ul>
+<li>Vous pouvez utiliser les outils disponibles dans le commerce pour créer des packages Windows Installer pour des logiciels ne comportant pas de fichiers .msi créés en mode natif. Ces outils comparent l'état d'un ordinateur avant et après l'installation. Pour de meilleurs résultats, procédez à l'installation sur un ordinateur ne contenant aucune autre application (nouvelle installation).
+</li>
+</ul>
+
+<h3>Utiliser Systems Management Server et le système de fichiers distribués (DFS, <i>Distributed File System</i>).</h3> 
+<ul>
+<li>Microsoft Systems Management Server et le système de fichiers distribués (DFS, <i>Distributed File System</i>) sont utiles pour gérer les points de distribution de logiciels (partages réseau à partir desquels les utilisateurs installent leurs logiciels managés). </li>
+</ul>
+
+<h3>Attribuer ou publier des applications à un niveau élevé dans la hiérarchie Active Directory.</h3> 
+<ul>
+<li>Étant donné que les paramètres Stratégie de groupe s'appliquent par défaut aux conteneurs <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> enfant, il est plus efficace d'attribuer ou de publier des applications en liant un objet Stratégie de groupe à une unité d'organisation ou un domaine parent. Utilisez les descripteurs de sécurité (entrées de contrôle d'accès) sur l'objet Stratégie de groupe afin de mieux contrôler les destinataires du logiciel. Pour plus d'informations, consultez <a id="specLoc" href="filter.htm">Pour filtrer l'étendue de la stratégie de groupe selon l'appartenance au groupe de sécurité</a>.</li>
+
+
+
+</ul>
+<h3>Préférer les mises à niveau obligatoires aux mises à niveau facultatives.</h3>
+<ul>
+
+<li>Pour connaître les procédures de mise à niveau appropriées, qu'elles soient obligatoires ou facultatives, consultez <a id="specloc" href="upgradeapps.htm">Pour mettre à niveau une application</a>.</li>
+<li>L'onglet <b>Mises à niveau</b> pour un package dans Installation de logiciel dispose d'une case à cocher <b>Mise à niveau nécessaire pour les packages</b>. Il est recommandé d'activer cette case à cocher. Si deux personnes utilisent l'application sur un seul ordinateur et si la première personne, contrairement à la deuxième, met à niveau cette application, les deux versions coexisteront sur l'ordinateur. Certaines applications ne prennent pas en charge cette configuration.
+
+<p>Vous pouvez accéder à la boîte de dialogue de propriétés d'un package dans l'arborescence de la console du composant logiciel enfichable Stratégie de groupe.</p>
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration ordinateur (ou Configuration utilisateur)</li> 
+
+			<li class="branch">Paramètres du logiciel</li> 
+	        <li class="branch">Installation de logiciel</li> 
+			<li class="branch"><i>Nom du package</i></li>
+		</ul>
+	</div>
+
+</li>
+</ul>
+
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+  Dans le cas d'utilisateurs authentifiés, les entrées de contrôle d'accès (ACE) Lecture et Appliquer la stratégie de groupe doivent être en mesure d'installer des applications à partir du point de distribution de logiciels.
+    </li>
+    <li>
+  Les administrateurs doivent disposer d'un Contrôle total sur la gestion des logiciels.
+    </li>
+    
+</ul>
+
+<h3>Utiliser les propriétés du composant Installation de logiciel pour un contrôle étendu.</h3>
+<ul><li>Dans la console Stratégie de groupe, cliquez avec le bouton droit sur <b>Installation de logiciel</b>, puis cliquez sur <b>Propriétés</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration ordinateur (ou Configuration utilisateur)</li> 
+
+			<li class="branch">Paramètres du logiciel</li> 
+	        <li class="branch">Installation de logiciel</li> 
+		</ul>
+	</div>
+<p>L'utilisation des propriétés du composant Installation de logiciel enregistre les combinaisons de touches d'administration lorsque vous affectez ou publiez un grand nombre de packages avec des propriétés identiques dans un objet Stratégie de groupe (par exemple, lorsque tous les logiciels sont publiés et qu'ils proviennent tous du même point de distribution de logiciels). Pour obtenir des procédures détaillées, consultez <a id="specLoc" href="appmgr_setappdeploymentoptiontop.htm">Définir les options de Installation de logiciel</a>.</p>
+</li>
+</ul> 
+
+<h3>Utiliser les propriétés d'un package Windows Installer pour un meilleur contrôle.</h3> <ul>
+<li>Accédez au composant Installation de logiciel, comme décrit dans la procédure précédente, cliquez avec le bouton droit sur le package dans le volet d'informations, puis cliquez sur <b>Propriétés</b>. Utilisez cette méthode pour attribuer ou publier un seul package. Pour obtenir des procédures détaillées, consultez <a id="specLoc" href="workwithapps.htm">Utiliser des applications</a>.</li>
+</ul>
+
+
+<h2><a name="folder_bestprac">Redirection de dossiers</a></h2>
+
+<h3>Autoriser le système à créer des dossiers.</h3>
+<ul>
+<li>Si vous créez des dossiers vous-même, ces dossiers ne disposeront pas des autorisations appropriées.</li>
+<li>Si vous devez (ou si vous l'avez déjà fait) créer des dossiers, les informations de la section &laquo;&nbsp;Autorisations Redirection de dossiers&nbsp;&raquo; (rubrique d'aide <a id="specLoc" href="folder.htm">Redirection de dossiers</a>) risquent de ne pas s'appliquer.</li>
+</ul>
+
+
+<h3>Ne pas rediriger le dossier Mes documents vers le répertoire de base sauf si vous avez déjà déployé des répertoires de base dans votre organisation.</h3>
+<ul>
+<li>La redirection vers le répertoire de base offre une garantie de sécurité moindre que la redirection de dossiers standard. De plus, elle est fournie uniquement pour des besoins de compatibilité antérieure. Pour plus d'informations, consultez <a id="specLoc" href="folder.htm">Redirection de dossiers</a> et <a id="specloc" href="gpx_redirecthome.htm">Pour rediriger Mes documents vers le répertoire de base</a>.</li>
+</ul>
+
+
+<h3>Ne pas spécifier un répertoire de base des services Terminal Server indépendant si vous redirigez le dossier Mes documents vers le répertoire de base et si vos utilisateurs se connectent au domaine via des clients Terminal Server.</h3>
+<ul>
+<li>Dans Active Directory, la boîte de dialogue Propriétés d'un utilisateur présente un onglet <b>Profil</b> dans lequel vous pouvez définir le <b>dossier de base</b>, ainsi qu'un onglet <b>Profil de services Terminal Server</b> dans lequel le <b>répertoire de base des services Terminal Server</b> peut être défini. Si ces deux dossiers du réseau diffèrent, la connexion au serveur Terminal Server entraîne la copie du dossier de base du profil dans le répertoire de base des services Terminal Server. La déconnexion du serveur Terminal Server entraîne la copie dans le sens inverse. Ce comportement est sans doute inhabituel et risque de ralentir les utilisateurs lors de l'ouverture et la fermeture de sessions. Pour plus d'informations, consultez <a id="specloc" href="gpx_redirecthome.htm">Pour rediriger Mes documents vers le répertoire de base</a>.</li>
+</ul>
+
+<h3>Activer la mise en cache côté client. </h3>
+<ul><li>Ce paramètre essentiel s'adresse plus particulièrement aux utilisateurs munis d'un ordinateur portable. Pour obtenir des informations sur la configuration de la Redirection de dossiers et des fichiers hors connexion en vue d'une utilisation conjointe, consultez <a id="specLoc" href="folder.htm">Redirection de dossiers</a>.</li>
+<li>Activez toujours le paramètre de stratégie de groupe &quot;Synchroniser tous les fichiers hors connexion avant de terminer la session&quot;.
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration ordinateur (ou Configuration utilisateur)</li> 
+
+			<li class="branch">Modèles d'administration</li> 
+	        <li class="branch">Réseau</li> 
+			<li class="branch">Fichiers hors connexion</li>
+		</ul>
+	</div>
+
+L'activation de ce paramètre garantit que les fichiers hors connexion sont totalement synchronisés et que tous les fichiers dans le dossier redirigé de l'utilisateur sont disponibles lorsque l'utilisateur travaille hors connexion. Si ce paramètre n'est pas activé, le système effectue une synchronisation sommaire et rapide et seuls les fichiers récemment utilisés sont mis en cache.
+</li>
+</ul>
+
+<h3>Utiliser des chemins d'accès UNC complets, tels que \\serveur\partage.</h3> 
+<ul>
+<li>L'utilisation de chemins d'accès, tels que C:\Nom de dossier, bien que possible, n'est pas conseillée car il est possible que le chemin spécifié n'existe pas sur l'ordinateur cible.</li>
+</ul>
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Les chemins UNC comportant plus de 260&nbsp;caractères sont tronqués. Si le chemin d'accès est tronqué, la redirection échoue.
+    </li>
+</ul>
+
+<h3>Faire suivre Mes images avec Mes documents.</h3> 
+<ul>
+<li>Cette méthode est recommandée, à moins qu'une raison particulière ne s'y oppose, telle que l'évolutivité du partage des fichiers.</li>
+</ul>
+
+<h3>Ne pas oublier les critères de suppression de stratégie.</h3>
+<ul>
+<li>Souvenez-vous du comportement qu'adoptent les stratégies Redirection de dossiers lors de la suppression des stratégies (voir le tableau des critères de suppression des stratégies dans <a id="specLoc" href="folder.htm">Redirection de dossiers</a>). La redéfinition de l'option de redirection à <b>Non configuré</b> ne permet pas de rediriger le dossier vers l'emplacement du profil utilisateur local. Le dossier continue d'être redirigé vers l'emplacement précédent. Pour le rediriger vers l'emplacement du profil utilisateur local, utilisez le paramètre de stratégie &quot;Rediriger vers le profil utilisateur local&quot; comme le décrit la procédure <a id="specloc" href="gpx_redirectlocalprofile.htm">Pour rediriger des dossiers spéciaux vers l'emplacement du profil local</a>.</li>
+</ul>
+
+<h3>Accepter les paramètres par défaut.</h3>
+<ul>
+<li>En général, il est préférable d'accepter les paramètres par défaut de la Redirection de dossiers.</li>
+</ul>
+</body>
+</html>
+
+

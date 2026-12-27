@@ -1,0 +1,58 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Liste de filtres</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecfilter-fspec">Liste de filtres</a></h1>
+
+<p>Une liste de filtres IP déclenche les négociations de sécurité sur la base d'une correspondance avec la source, la destination et le type du trafic IP. Ce type de filtrage des paquets IP permet à un administrateur réseau de déterminer avec précision le type de trafic IP qui sera sécurisé. Chaque filtre IP contient un ou plusieurs filtres, qui définissent les adresses IP et les types de trafic. Une liste de filtres IP peut servir pour plusieurs scénarios de communication.</p>
+
+<p>IPSec nécessite un filtre entrant et un filtre sortant entre les ordinateurs indiqués dans la liste de filtres. Les filtres entrants s'appliquent au trafic entrant, et permettent à l'ordinateur de réception de répondre aux demandes de communication sécurisée ou font correspondre le trafic à la liste de filtres IP. Les filtres sortants s'appliquent au trafic allant d'un ordinateur vers une destination et déclenchent une négociation de sécurité préalablement à la transmission du trafic. Par exemple, si l'ordinateur&nbsp;A souhaite échanger des données avec l'ordinateur&nbsp;B de manière sécurisée&nbsp;:</p>
+<ul>
+<li>La stratégie IPSec active sur l'ordinateur&nbsp;A doit contenir un filtre à appliquer à tout paquet sortant destiné à l'ordinateur&nbsp;B. Source=A et Destination=B.</li>
+<li>La stratégie IPSec active sur l'ordinateur&nbsp;A doit contenir un filtre à appliquer à tout paquet entrant provenant de l'ordinateur&nbsp;B. Source=B et Destination=A.</li>
+</ul>
+<p>Chaque homologue doit disposer également du filtre inverse&nbsp;:</p>
+<ul>
+<li>La stratégie IPSec active sur l'ordinateur&nbsp;B doit contenir un filtre à appliquer à tout paquet entrant provenant de l'ordinateur&nbsp;A. Source=A et Destination=B. </li>
+<li>La stratégie IPSec active sur l'ordinateur&nbsp;B doit contenir un filtre à appliquer à tout paquet sortant destiné à l'ordinateur&nbsp;A. Source=B et Destination=A.</li>
+</ul>
+
+<h2><a name="H2_358268026">Paramètres de filtres</a></h2>
+<p>Chaque filtre définit un sous-ensemble donné de trafic réseau entrant ou sortant à sécuriser. Vous devez disposer d'un filtre qui couvre tout trafic auquel s'applique la règle associée. Un filtre contient les paramètres suivants&nbsp;:</p>
+<ul>
+<li><b>Adresse de la source et de la destination du paquet IP.</b> Vous pouvez configurer n'importe quelle adresse IP attribuée à l'homologue IPSec, une adresse IP unique, des adresses IP par nom DNS ou des groupes d'adresses qui spécifient des sous-réseaux IP.</li>
+<li><b>Protocole utilisé pour le transfert du paquet.</b> Le filtre s'applique automatiquement à tous les protocoles de la suite TCP/IP. Vous pouvez toutefois configurer un protocole individuel, y compris des protocoles personnalisés, afin de répondre à des exigences particulières. </li>
+<li><b>Port source et de destination du protocole pour les protocoles TCP et UDP.</b> Par défaut, le filtre s'applique à tous les ports TCP et UDP. Vous pouvez toutefois ne définir qu'un port TCP ou UDP spécifique. </li>
+</ul>
+<p>Pour plus d'informations sur la configuration des listes de filtres IP, consultez <a id="specLoc" href="ipsec_ipfilter_create.htm">Pour ajouter ou modifier des listes de filtres IP</a>.</p>
+
+<p>Des filtres spéciaux peuvent être requis pour certains types de trafic, comme le trafic SNMP ou les passerelles de sécurité. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecbpspecial.htm">Considérations relatives à IPSec</a>.</p>
+
+</body>
+</html>
+
+ 

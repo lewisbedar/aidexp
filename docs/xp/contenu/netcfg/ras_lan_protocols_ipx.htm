@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>IPX</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="ras_lan_protocols_ipx">IPX</a></h1>
+
+<p>
+Le protocole IPX (Internetwork Packet Exchange) est le protocole NetWare d'origine largement utilisé sur les premiers réseaux Novell. Cette section explique la procédure à suivre pour intégrer des clients Connexions réseau dans un réseau NetWare IPX.</p>
+
+<p><noloc><span class="reuse" id="IPX32">XOX</span></noloc></p>
+
+<h2>Prise en charge de NetWare</h2>
+
+<p>
+Votre ordinateur doit exécuter un redirecteur NetWare pour reconnaître un réseau Novell NetWare. Ce redirecteur est appelé Service client pour NetWare (CSNW, <i>Client Service for NetWare</i>). </p>
+
+<p>
+Un <a class="glossaire" role="button" tabindex="0" title="Ordinateur Windows exécutant le service de routage et d&#x27;accès distant et configuré pour fournir un accès à distance.">serveur d'accès à distance</a> joue également le rôle de routeur IPX et d'agent SAP (Service Advertising Protocol). Une fois configurés, les serveurs d'accès à distance autorisent les services de fichiers et d'impression ainsi que l'utilisation de programmes Windows Sockets par l'intermédiaire de IPX sur un réseau NetWare pour les clients Connexions réseau. Pour configurer la ligne d'accès distant de IPX, les serveurs d'accès distant et leurs clients Connexions réseau utilisent le protocole IPXCP (PPP IPX Configuration Protocol), défini sous le nom de Protocole IPXCP (PPP Internet Protocol Control Protocol) dans la RFC&nbsp;1552.</p>
+
+<h2>Adressage IPX pour les clients distants</h2>
+
+<p>
+Le serveur d'accès à distance fournit toujours une adresse IPX aux clients Connexions réseau. Soit le numéro de réseau IPX est généré automatiquement par le serveur d'accès à distance, soit celui-ci obtient un groupe statique de numéros de réseau à affecter à Connexions réseau.</p>
+
+<p>
+Pour les numéros de réseau IPX créés automatiquement, le serveur d'accès à distance utilise le protocole NetWare RIP (Router Information Protocol) pour déterminer un numéro de réseau IPX qui n'est pas utilisé sur le réseau IPX. Le serveur d'accès à distance assigne ce numéro à la connexion.</p>
+
+<p>Pour plus d'informations sur la configuration d'une connexion, consultez <a id="specLoc" href="conn_reconfig.htm">Pour configurer une connexion</a>. Pour plus d'informations sur la configuration du protocole de transport compatible IPX/SPX/NetBIOS NWLink, autrement dit la version de IPX mise en œuvre dans <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, consultez <a id="specLoc" href="../nwdoc/ctxnwlinkconfig_w.htm">Pour configurer NWLink</a>.</p>
+
+<p>Pour configurer des connexions entrantes de manière à ce qu'elles utilisent IPX, consultez <a id="specLoc" href="ras_config_ipx.htm">Pour configurer une connexion entrante pour l'utilisation de IPX</a>.</p>
+
+</body>
+</html>

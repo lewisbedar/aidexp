@@ -1,0 +1,62 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Définition des options d'enregistrement des événements</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="sag_evmonevents_13"></a>Définition des options d'enregistrement des événements</h1>
+<p>L'enregistrement de type système et applications démarre automatiquement à la mise en route de l'ordinateur. Il s'arrête lorsque le journal des événements est saturé et ne peut pas remplacer son contenu soit parce que vous avez choisi d'effacer son contenu manuellement, soit parce que le premier événement qu'il contient n'est pas assez ancien. Vous pouvez utiliser la stratégie de groupe pour activer l'enregistrement de la sécurité. </p>
+<p>Pour définir les paramètres d'enregistrement de chaque type de journal, dans l'arborescence de la console de l'Observateur d'événements, cliquez avec le bouton droit sur le type de journal, puis cliquez sur <b>Propriétés</b>. Sous l'onglet <b>Général</b>, vous pouvez définir la taille maximale du journal et spécifier si les enregistrements peuvent être remplacés ou bien conservés pendant une certaine durée.</p>
+<p>La stratégie d'enregistrement par défaut consiste à remplacer les enregistrements autant que nécessaire, à condition que les événements remontent à sept jours au minimum. Vous pouvez personnaliser cette stratégie en fonction des journaux.</p>
+<p>Les options <b>Bouclage du journal des événements</b> incluent les éléments suivants. </p>
+<table>
+<tr>
+<th>Utilisez</th>
+<th>Pour</th>
+</tr>
+<tr>
+<td><b>Remplacer les événements si nécessaire</b></td>
+<td>Continuer d'écrire de nouveaux événements lorsque le journal est saturé. Chaque nouvel événement remplace le plus ancien du journal. Cette option est appropriée pour les systèmes qui font l'objet d'une maintenance limitée.</td>
+</tr>
+<tr>
+<td><b>Remplacer les événements datant de plus de</b> [<i>x</i>] <b>jours</b></td>
+<td>Conserver le journal pendant le nombre de jours spécifiés, puis remplacer les événements qu'il contient. Le délai par défaut est de sept jours. Cette option est la plus appropriée si vous voulez archiver les fichiers journaux toutes les semaines. Cette stratégie limite les risques de pertes de données tout en conservant une taille raisonnable pour les fichiers journaux.</td>
+</tr>
+<tr>
+<td><b>Ne pas remplacer les événements</b></td>
+<td>Effacer le contenu du journal manuellement plutôt qu'automatiquement. N'activez cette option que si vous ne pouvez pas prendre le risque de perdre un événement, par exemple, dans le journal de sécurité sur un site où la sécurité est extrêmement importante.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul><li>Lorsqu'un journal est saturé et qu'il n'est plus possible d'y enregistrer des événements, vous pouvez le libérer en effaçant son contenu. Le fait de diminuer la durée de conservation des événements désengorge aussi le journal s'il est permis de remplacer l'enregistrement le plus ancien par l'écriture de l'enregistrement suivant.</li>
+<li>La taille maximale initiale de chaque fichier journal est de 512&nbsp;Ko. Vous pouvez la porter à hauteur de la capacité du disque et de la mémoire, ou la réduire. Avant de pouvoir diminuer la taille d'un journal, vous devez effacer son contenu.</li></ul>
+
+</body>
+</html>
+
+
+ 
+ 
+ 

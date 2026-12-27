@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Requ&ecirc;tes de mots de substitution</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_48">Requ&ecirc;tes de mots de substitution</a></h1>
+<p>Dans les requ&ecirc;tes de formes de substitution, le service d'indexation cherche d'autres formes du mot fourni. Les formes de substitution peuvent &ecirc;tre des versions fl&eacute;chies du mot qui fait l'objet de la requ&ecirc;te, ou des mots utilisant ce dernier comme pr&eacute;fixe. Exemple&nbsp;:</p>
+<ul><li>Formes fl&eacute;chies&nbsp;: le mot &laquo;&nbsp;nager&nbsp;&raquo; recherch&eacute; g&eacute;n&egrave;re les formes de substitution <i>nager</i>, <i>nageant</i>, <i>nageassent</i>, <i>nager</i>, etc.</li>
+<li>Formes de pr&eacute;fixe&nbsp;: le mot &laquo;&nbsp;cou&nbsp;&raquo; recherch&eacute; g&eacute;n&egrave;re les formes de substitution <i>cou</i>, <i>coup</i>, <i>courage</i>, <i>couverture</i>, <i>couteau</i>, <i>coucher</i>, etc. </li></ul>
+<p>Dans les requ&ecirc;tes de formes de substitution, la balise Generate Method permet de pr&eacute;ciser les formes &agrave; rechercher. Les requ&ecirc;tes de formes de substitution permettent d'effectuer des recherches dans le contenu et dans les valeurs de propri&eacute;t&eacute;.</p>
+<p>Le tableau ci-dessous fournit quelques exemples des formes longue et courte des requ&ecirc;tes de formes de substitution&nbsp;:</p>
+<table>
+<tr>
+<th></th>
+<th>Forme longue</th>
+<th>Forme courte</th>
+<th>R&eacute;sultats</th>
+</tr>
+<tr>
+<td>Pr&eacute;fixe</td>
+<td>{Generate method=prefix} cou {/Generate}</td>
+<td>cou*</td>
+<td>Mots dont le pr&eacute;fixe est &laquo;&nbsp;cou&nbsp;&raquo;, tels que <i>cousin</i> et <i>couture</i>.</td>
+</tr>
+<tr>
+<td>Flexion</td>
+<td>{Generate method=inflect} nager {/Generate}</td>
+<td>nager**</td>
+<td>Diverses formes du mot <i>nager</i>, telles que <i>nag&eacute;</i>, <i>nageant</i>, <i>nageons</i>.</td>
+</tr>
+</table>
+<p class="note">Remarque</p>
+<ul>
+<li> Les formes de pr&eacute;fixe sont disponibles pour l'ensemble des langues reconnues par le service d'indexation. En revanche, les formes fl&eacute;chies ne sont pas utilisables dans toutes les langues.
+</li>
+</ul>
+</body>
+</html>

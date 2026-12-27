@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Pr&eacute;sentation des liaisons entre les p&eacute;riph&eacute;riques infrarouges</title> <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+</head>
+<body>
+<h1><a name="wr_sag_IrDAconcepts_103">Pr&eacute;sentation des liaisons entre les p&eacute;riph&eacute;riques infrarouges</a></h1>
+<p>Une transmission de donn&eacute;es infrarouges a lieu entre deux p&eacute;riph&eacute;riques IrDA (Infrared Data Association). Toutes les transmissions qui utilisent la liaison infrarouge vont du p&eacute;riph&eacute;rique principal (&eacute;metteur) vers le p&eacute;riph&eacute;rique secondaire (r&eacute;cepteur). Le r&ocirc;le de p&eacute;riph&eacute;rique principal est d&eacute;termin&eacute; de fa&ccedil;on dynamique lors de l'&eacute;tablissement de la liaison et ne change pas jusqu'&agrave; la fermeture de la connexion. N'importe quel poste peut assumer le r&ocirc;le de p&eacute;riph&eacute;rique principal. Lorsque deux ordinateurs sont dans le champ, ils peuvent tous les deux assurer le r&ocirc;le principal, de sorte qu'il est possible de lancer un transfert de donn&eacute;es &agrave; partir de l'un comme de l'autre. Certains p&eacute;riph&eacute;riques ne peuvent assumer que le r&ocirc;le secondaire.
+</p>
+<h2><a name="H2_123575252"></a>Mode d'&eacute;tablissement d'une connexion infrarouge</h2>
+<p>Un p&eacute;riph&eacute;rique cr&eacute;e une liaison en d&eacute;tectant automatiquement l'autre ou &agrave; la demande d'un utilisateur. Le poste principal envoie &agrave; l'autre p&eacute;riph&eacute;rique une demande de connexion &agrave; 9600&nbsp;bits/s (avec des informations d'adresse, de d&eacute;bit et autres options). Le p&eacute;riph&eacute;rique destinataire assume le r&ocirc;le secondaire et renvoie des informations qui contiennent son adresse et ses aptitudes. Les postes principal et secondaire adoptent ensuite le d&eacute;bit de donn&eacute;es et les param&egrave;tres de liaison de l'ensemble de param&egrave;tres commun d&eacute;fini par le transfert d'informations initial. Enfin, le poste principal envoie des donn&eacute;es au poste secondaire qui confirme la connexion. Les deux p&eacute;riph&eacute;riques sont alors connect&eacute;s et le transfert de donn&eacute;es commence sous le contr&ocirc;le du poste principal.
+</p>
+<h2><a name="H2_123576006"></a>Connexions infrarouges mutiples</h2>
+<p>L'API Winsock prend en charge plusieurs connexions simultan&eacute;es sur une liaison IrDA unique. Cela permet &agrave; plusieurs programmes d'utiliser en m&ecirc;me temps un p&eacute;riph&eacute;rique IrDA. Par exemple, un utilisateur peut placer un ordinateur de poche dans le champ d'un ordinateur de bureau pour envoyer et recevoir des messages &eacute;lectroniques, mettre &agrave; jour un gestionnaire d'informations personnelles et imprimer des documents en diff&eacute;r&eacute;. Chaque activit&eacute; peut &ecirc;tre contr&ocirc;l&eacute;e par un programme distinct de l'ordinateur portable qui trouve le programme correspondant sur l'ordinateur de bureau et s'y connecte.
+</p>
+<h2><a name="H2_123576598"></a>P&eacute;riph&eacute;riques infrarouges multiples</h2>
+<p>Un p&eacute;riph&eacute;rique IrDA ne peut pas se connecter simultan&eacute;ment &agrave; plusieurs autres p&eacute;riph&eacute;riques IrDa. Windows&nbsp;Millennium&nbsp;Edition prend pourtant en charge plusieurs p&eacute;riph&eacute;riques IrDA. Vous pouvez installer plusieurs p&eacute;riph&eacute;riques IrDA sur un ordinateur pour assurer la liaison simultan&eacute;e &agrave; plusieurs p&eacute;riph&eacute;riques IrDA. Par exemple, en utilisant des p&eacute;riph&eacute;riques infrarouges distincts, un ordinateur de bureau peut simultan&eacute;ment imprimer vers un port infrarouge, communiquer avec un ordinateur de poche et &eacute;tablir une connexion r&eacute;seau.
+</p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_irdaconcepts_201.htm">Installation de p&eacute;riph&eacute;riques infrarouges</a>.
+</p>
+</body>
+</html>

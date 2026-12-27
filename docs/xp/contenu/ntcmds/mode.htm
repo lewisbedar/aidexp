@@ -1,0 +1,828 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Mode</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Mode</h1>
+
+
+
+<p>Affiche l'état du système, modifie les paramètres du système ou reconfigure des ports ou des périphériques. Utilisée sans paramètre, la commande <b>mode</b> affiche tous les attributs contrôlables de la console et les périphériques COM disponibles. Comme la commande <b>mode</b> peut réaliser un grand nombre de tâches différentes, la syntaxe requise pour chacune d'entre elles est différente. Cliquez sur la tâche que vous souhaitez réaliser.</p>
+
+
+
+<p><a class="deplier" href="#">Pour configurer un port de communications série</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> <b>com</b><i>m</i>[<b>:</b>] <wbr>[<b>baud=</b><i>b</i>] <wbr>[<b>parity=</b><i>p</i>] <wbr>[<b>data=</b><i>d</i>] <wbr>[<b>stop=</b><i>s</i>] <wbr>[<b>to=</b>{<b>on</b>|<b>off</b>}] <wbr>[<b>xon=</b>{<b>on</b>|<b>off</b>}] <wbr>[<b>odsr=</b>{<b>on</b>|<b>off</b>}] <wbr>[<b>octs=</b>{<b>on</b>|<b>off</b>}] <wbr>[<b>dtr=</b>{<b>on</b>|<b>off</b>|<b>hs</b>}] <wbr>[<b>rts=</b>{<b>on</b>|<b>off</b>|<b>hs</b>|<b>tg</b>}] <wbr>[<b>idsr=</b>{<b>on</b>|<b>off</b>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>com</b><i>m</i>[<b>:</b>]</dt>
+
+
+
+	<dd>Indique le numéro du port de communications asynchrones (COM).</dd>
+
+
+
+	<dt><b>baud=</b><i>b</i></dt>
+
+
+
+	<dd>Spécifie la vitesse de transmission en bits par seconde. Le tableau suivant indique chacune des abréviations correctes de <i>b</i> et la vitesse de transmission associée&nbsp;:
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Vitesse</th>
+
+</tr>
+
+<tr>
+
+<td><b>11</b></td>
+
+<td>110 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>15</b></td>
+
+<td>150 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>30</b></td>
+
+<td>300 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>60</b></td>
+
+<td>600 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>12</b></td>
+
+<td>1200 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>24</b></td>
+
+<td>2400 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>48</b></td>
+
+<td>4800 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>96</b></td>
+
+<td>9600 bauds</td>
+
+</tr>
+
+<tr>
+
+<td><b>19</b></td>
+
+<td>19&nbsp;200 bauds</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	
+
+	<dt><b>parity=</b><i>p</i></dt>
+
+
+
+	<dd>Spécifie la manière dont le système utilise le bit de parité pour contrôler les erreurs de transmission. Le tableau suivant répertorie les valeurs valides de <i>p</i>. La valeur par défaut est <b>e</b>. Tous les ordinateurs ne prennent pas en charge les valeurs <b>m </b>et <b>s</b>.
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>n</b></td>
+
+<td>aucune</td>
+
+</tr>
+
+<tr>
+
+<td><b>e</b></td>
+
+<td>paire</td>
+
+</tr>
+
+<tr>
+
+<td><b>o</b></td>
+
+<td>impaire</td>
+
+</tr>
+
+<tr>
+
+<td><b>m</b></td>
+
+<td>marque</td>
+
+</tr>
+
+<tr>
+
+<td><b>s</b></td>
+
+<td>espace</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+
+
+	<dt><b>data=</b><i>d</i></dt>
+
+
+
+	<dd>Spécifie le nombre de bits de données d'un caractère. Les valeurs valides de <b>d</b> s'échelonnent de 5 à 8. La valeur par défaut est 7. Tous les ordinateurs ne prennent pas en charge les valeurs 5 et 6.</dd>
+
+	
+
+	<dt><b>stop=</b><i>s</i></dt>
+
+
+
+	<dd>Spécifie le nombre de bits d'arrêt qui définissent la fin d'un caractère&nbsp;: 1, 1,5 ou 2. Si le débit en bauds est 110, la valeur par défaut est 2&nbsp;; sinon, la valeur par défaut est 1. Tous les ordinateurs ne prennent pas en charge la valeur 1,5.</dd>
+
+
+
+	<dt><b>to=</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si un délai de coupure est activé ou non. L'option par défaut est off.</dd>
+
+	
+
+	<dt><b>xon=</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si le protocole xon ou xoff de contrôle de flux des données est activé ou désactivé.</dd>
+
+
+
+	<dt><b>odsr=</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si le protocole de sortie qui utilise le circuit modem prêt (DSR, <i>Data Set Ready</i>) est activé ou non.</dd>
+
+	
+
+	<dt><b>octs=</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si le protocole de sortie qui utilise le circuit prêt à émettre (CTS, <i>Clear To Send</i>) est activé ou non.</dd>
+
+
+
+	<dt><b>dtr=</b>{<b>on</b>|<b>off</b>|<b>hs</b>}</dt>
+
+
+
+	<dd>Indique si le circuit terminal de données prêt (DTR, <i>Data Terminal Ready</i>) est activé ou non, ou établi par le protocole.</dd>
+
+	
+
+	<dt><b>rts=</b>{<b>on</b>|<b>off</b>|<b>hs</b>|<b>tg</b>}</dt>
+
+
+
+	<dd>Indique si le circuit demande pour émettre (RTS, <i>Request To Send</i>) est activé, désactivé, protocole ou bascule.</dd>
+
+
+
+	<dt><b>idsr=</b>{<b>on</b>|<b>off</b>}</dt>
+
+
+
+	<dd>Indique si la communication est sensible ou non au circuit modem prêt (DSR).</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher l'état de tous les périphériques ou d'un seul.</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> [<i>périphérique</i>] [<b>/status</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>périphérique</i></dt>
+
+
+
+	<dd>Indique le nom du périphérique dont vous voulez afficher l'état.</dd>
+
+
+
+	<dt><b>/status </b></dt>
+
+
+
+	<dd>Sollicite l'état de toute imprimante parallèle redirigée. Vous pouvez abréger l'option <b>/status</b> en <b>/sta</b>.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li>Utilisée sans paramètre, la commande <b>mode</b> affiche l'état de tous les périphériques installés sur votre système.</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Pour rediriger les données de sortie d'un port parallèle vers un port de communications série</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> <b>lpt</b><i>n</i>[<b>:</b>]=<b>com</b><i>m</i>[<b>:</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>lpt</b><i>n</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le port parallèle. Les valeurs valides de <i>n</i> vont de 1 à 3. </dd>
+
+
+
+	<dt><b>com</b><i>m</i>[<b>:</b>]</dt>
+
+
+
+	<dd>Obligatoire. Spécifie le port série. Les valeurs valides de <i>m</i> vont de 1 à 4.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+    <li>
+
+    Pour rediriger l'impression, vous devez être membre du groupe Administrateurs.
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour configurer votre système pour qu'il envoie des sorties d'imprimante parallèle vers une imprimante série, vous devez utiliser deux fois la commande <b>mode</b>. La première fois, vous utilisez la commande <b>mode</b> pour configurer le port série. La seconde fois, vous l'utilisez pour rediriger les données de sortie de l'imprimante parallèle vers le port série spécifié dans la première commande <b>mode</b>. </p>
+
+<p>
+
+Par exemple, si votre imprimante série travaille à 4&nbsp;800 bauds avec la parité paire et si elle est raccordée au port COM1 (première connexion série de votre ordinateur), tapez&nbsp;: </p>
+
+<p>
+
+<b>mode com1 48,e,,,b <br> mode lpt1=com1 </b></p>
+
+<p>
+
+Si vous redirigez les données de sortie d'une imprimante parallèle de LPT1 à COM1, mais décidez ensuite d'imprimer un fichier au moyen de LPT1, tapez la commande suivante avant d'imprimer le fichier. </p>
+
+<p>
+
+<b>mode lpt1 </b></p>
+
+
+
+<p>Cette commande empêche la redirection du fichier de LPT1 vers COM1.</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour sélectionner, actualiser ou afficher les numéros des pages de codes de la console.</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> <i>périphérique</i> <b>codepage</b> <b>select=</b><i>yyy</i></nobr></p>
+
+
+
+<p><nobr><b>mode</b> <i>périphérique</i> <b>codepage</b> [<b>/status</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>périphérique</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le périphérique pour lequel vous voulez sélectionner une page de codes. CON est le seul nom valide pour un périphérique.</dd>
+
+
+
+	<dt><b>codepage select=</b></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la page de codes à utiliser avec le périphérique spécifié. Vous pouvez abréger <b>codepage</b> et <b>select </b>respectivement sous les formes <b>cp</b> et <b>sel</b>.</dd>
+
+	
+
+	<dt><i>yyy</i></dt>
+
+
+
+	<dd>Obligatoire. Indique le numéro de la page de codes à sélectionner. Le tableau suivant répertorie les pages de codes prises en charge et le paramètre de Pays/région ou de langue associé.
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Pays/région</th>
+
+</tr>
+
+<tr>
+
+<td>437</td>
+
+<td>États-Unis</td>
+
+</tr>
+
+<tr>
+
+<td>850</td>
+
+<td>Multilingue (Latin I)</td>
+
+</tr>
+
+<tr>
+
+<td>852</td>
+
+<td>Slave (Latin II)</td>
+
+</tr>
+
+<tr>
+
+<td>855</td>
+
+<td>Cyrillique (Russe)</td>
+
+</tr>
+
+<tr>
+
+<td>857</td>
+
+<td>Turc</td>
+
+</tr>
+
+<tr>
+
+<td>860</td>
+
+<td>Portugais</td>
+
+</tr>
+
+<tr>
+
+<td>861</td>
+
+<td>Islandais</td>
+
+</tr>
+
+<tr>
+
+<td>863</td>
+
+<td>Français (Canada)</td>
+
+</tr>
+
+<tr>
+
+<td>865</td>
+
+<td>Nordique</td>
+
+</tr>
+
+<tr>
+
+<td>866</td>
+
+<td>Russe</td>
+
+</tr>
+
+<tr>
+
+<td>869</td>
+
+<td>Grec moderne</td>
+
+</tr>
+
+</table>
+
+</dd>
+
+	
+
+	<dt><b>codepage </b></dt>
+
+
+
+	<dd>Obligatoire. Affiche les numéros des pages de codes éventuellement sélectionnées pour le périphérique spécifié.</dd>
+
+	
+
+	<dt><b>/status </b></dt>
+
+
+
+	<dd>Affiche les numéros des pages de codes en cours sélectionnées pour le périphérique spécifié. Vous pouvez abréger <b>/status</b> en <b>/sta</b>. Que vous spécifiiez ou non <b>/status</b>, <b>mode codepage</b> affiche les numéros des pages de codes qui sont sélectionnées pour le périphérique spécifié. </dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour modifier la taille de la zone tampon de l'écran d'invite de commandes</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> <b>con</b>[<b>:</b>] [<b>cols=</b><i>c</i>] [<b>lines=</b><i>n</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>con</b>[<b>:</b>]</dt>
+
+
+
+	<dd>Obligatoire. Indique que le changement s'applique à la fenêtre d'invite de commandes.</dd>
+
+
+
+	<dt><b>cols=</b><i>c</i></dt>
+
+
+
+	<dd>Spécifie le nombre de caractères (colonnes) définissant la largeur dans la zone tampon de l'écran d'invite de commandes.</dd>
+
+	
+
+	<dt><b>lines=</b><i>n</i></dt>
+
+
+
+	<dd>Spécifie le nombre de lignes définissant la hauteur de la zone tampon de l'écran d'invite de commandes.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour définir la vitesse de répétition du clavier</a></p>
+
+
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mode</b> <b>con</b>[<b>:</b>] [<b>rate=</b><i>r</i> <b>delay=</b><i>d</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>con</b>[<b>:</b>]</dt>
+
+
+
+	<dd>Obligatoire. Se réfère au clavier.</dd>
+
+
+
+	<dt><b>rate=</b><i>r</i></dt>
+
+
+
+	<dd>Indique la vitesse à laquelle un caractère se répète à l'écran lorsque vous maintenez une touche enfoncée.</dd>
+
+
+
+	<dt><b>delay=</b><i>d</i></dt>
+
+	
+
+	<dd>Spécifie l'intervalle de temps au bout duquel le caractère en sortie commence à se répéter lorsque vous maintenez une touche enfoncée.</dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+    <li>
+
+    Le délai de répétition automatique du clavier correspond à la vitesse à laquelle un caractère se répète lorsque vous maintenez la touche correspondante enfoncée. La vitesse de répétition du clavier se compose de deux éléments, la vitesse proprement dite et le délai d'attente. Cette commande n'est pas reconnue par tous les claviers.
+
+    </li>
+
+    <li>
+
+    Utilisation de l'option <b>rate=</b><i>r</i> 
+
+	<p>Les valeurs valides vont de 1 à 32, ce qui correspond respectivement à 2 et 30 caractères par seconde environ. La valeur par défaut est 20 pour les claviers compatibles IBM AT et 21 pour les claviers compatibles IBM PS/2. Si vous définissez la vitesse, vous devez également préciser le délai d'attente.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de l'option <b>delay=</b><i>d</i> 
+
+	<p>Les valeurs valides de <i>d</i> sont 1, 2, 3 et 4 (ce qui représente respectivement 0,25, 0,50, 0,75 et 1 seconde). La valeur par défaut est 2. Si vous définissez le délai, vous devez également préciser la vitesse.</p>
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+

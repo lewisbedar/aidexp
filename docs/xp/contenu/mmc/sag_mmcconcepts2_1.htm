@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+<title>Création de consoles</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">  
+
+</head>
+
+
+
+<body>
+
+
+
+<a name="sag_MMCConcepts2_1"></a><h1><a name="H1_758799513">Création de consoles</a></h1>
+
+
+
+<p>Avant de créer une console, vous devez identifier les tâches qu'elle effectuera, les composants à administrer ainsi que les composants logiciels enfichables et les contrôles nécessaires à l'exécution des tâches. Vous devez également envisager s'il est nécessaire ou non de créer un affichage de la liste des tâches et des tâches. Une fois ces décisions prises, vous pouvez ouvrir une nouvelle console et commencer à ajouter des éléments à l'arborescence de la console. Pour afficher un didacticiel sur la création et la personnalisation de consoles, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=280" title="http://www.microsoft.com/windows" target="_blank" rel="noopener">site Web de Microsoft</a><span class="printOnly"> (http://www.microsoft.com/)(en anglais)</span>.</p>
+
+
+
+<p>Pour créer ou modifier une console, ouvrez-la en mode auteur (utilisez l'option de ligne de commande <b>/a</b>). Pour afficher l'intégralité de la syntaxe de la commande, consultez <a href="mmc_stcl.htm">Pour ouvrir MMC</a>.
+
+</p>
+
+
+
+<h2><a name="H2_758801145">Ajout d'éléments à l'arborescence de la console</a></h2>
+
+
+
+<p>Vous pouvez aider les utilisateurs à localiser les composants dont ils ont besoin dans la console en disposant les éléments de façon hiérarchique ou par groupes dans l'arborescence de la console. Pour ajouter des éléments à l'arborescence de la console, vous pouvez utiliser la commande <b>Ajouter/Supprimer un composant logiciel enfichable</b> du menu <b>Fichier</b> de la barre d'outils principale de MMC.</p>
+
+
+
+<p>
+
+Dans la boîte de dialogue <b>Ajouter/Supprimer un composant logiciel enfichable</b>, <b>Composants logiciels enfichables ajoutés à</b> permet de déterminer l'élément de l'arborescence de la console sous lequel de nouveaux éléments sont ajoutés. La valeur par défaut est <b>Racine de la console</b>. Vous pouvez cliquer sur un élément dans <b>Composants logiciels enfichables ajoutés à</b> pour localiser un objet situé ailleurs dans l'arborescence de la console.</p>
+
+
+
+<p>La boîte de dialogue <b>Ajout d'un composant logiciel enfichable autonome</b> affiche une liste des composants logiciels enfichables disponibles. Pour les ordinateurs membres d'un domaine, cette liste comprend les composants logiciels enfichables installés localement et ceux publiés dans le service d'annuaire Active Directory. Pour les composants logiciels enfichables qui sont disponibles dans Active Directory, <b>Non installé</b> s'affiche dans la colonne <b>Vendeur</b>.</p>
+
+
+
+<p>Si vous avez déjà installé un composant logiciel enfichable et que vous souhaitez activer l'un de ses composants logiciels enfichables d'extension, vous pouvez utiliser l'onglet <b>Extensions</b> de la boîte de dialogue <b>Ajouter/Supprimer un composant logiciel enfichable</b>. Sous cet onglet, vous pouvez sélectionner tout élément de l'arborescence de la console qui peut être étendu et afficher les composants logiciels enfichables d'extension que vous pouvez activer ou désactiver. Lorsque vous activez un composant logiciel enfichable d'extension, il est automatiquement inséré dans l'arborescence de la console sous l'élément sélectionné. S'il existe plusieurs instances d'un composant logiciel enfichable dans l'arborescence de la console, toutes ces instances sont étendues.</p>
+
+
+
+<p>Lorsqu'un composant logiciel enfichable d'extension est activé, vous pouvez noter qu'il apparaît dans <b>Composants logiciels enfichables qui peuvent être étendus</b> avec les composants logiciels enfichables autonomes. Cela signifie que le composant logiciel enfichable d'extension possède également des extensions que vous pouvez activer.</p>
+
+
+
+<p>Comme les composants logiciels enfichables autonomes, un administrateur peut également publier des composants logiciels enfichables d'extension dans Active Directory. Les composants logiciels enfichables d'extension disponibles pour un utilisateur à partir de Active Directory apparaissent dans la liste de ceux qui sont disponibles avec tous les composants logiciels enfichables d'extension installés localement, mais ils sont suivis de <b>(pas installé)</b>. Vous devez télécharger les composants logiciels enfichables d'extension à partir du service d'annuaire pour qu'ils soient disponibles dans une console. Ainsi, pour télécharger toutes les extensions d'un élément donné, n'activez pas la case à cocher <b>Ajouter toutes les extensions</b> sous l'onglet <b>Extensions</b> de la boîte de dialogue <b>Ajouter/Supprimer un composant logiciel enfichable</b>. Désactivez cette case à cocher et activez celle située en regard de chaque extension que vous voulez télécharger.</p>
+
+
+
+<p>Vous pouvez ajouter plusieurs instances du même composant logiciel enfichable à une console pour gérer plusieurs ordinateurs distants à partir de la même console ou pour réparer une console endommagée. Dans ce dernier cas, vous pouvez noter qu'un outil ne se comporte pas comme prévu, que sa configuration est obsolète ou qu'elle est hors délai, car des ressources ont été supprimées. Pour réparer la console, essayez d'ajouter une nouvelle instance du composant logiciel enfichable à la console, configurez-le si nécessaire, puis supprimez l'ancienne version du composant logiciel enfichable.</p>
+
+
+
+<p>Pour plus d'informations sur l'ajout d'éléments à l'arborescence de la console, consultez <a href="mmc_install_local.htm">Pour ajouter un élément à la nouvelle console MMC d'un ordinateur local</a>, <a href="mmc_install_remote.htm">Pour ajouter un élément à la nouvelle console MMC d'un ordinateur distant</a>, <a href="install_snapin_published.htm">Pour ajouter un composant logiciel enfichable publié à une nouvelle console MMC</a>, <a href="mmc_author_tree_add_extension.htm">Pour ajouter un composant logiciel enfichable d'extension à une console MMC</a> et <a href="install_extension_published.htm">Pour ajouter un composant logiciel enfichable d'extension publié à une console MMC</a>.
+
+</p>
+
+
+
+<h2>Ajout des affichages de la liste des tâches et des tâches</h2>
+
+<p>Avant d'ajouter des affichages de la liste des tâches et des tâches à une console, identifiez le nombre d'affichages de la liste des tâches dont vous avez besoin. Si vous nécessitez plusieurs affichages de la liste des tâches, vous devez également définir le mode de répartition dans ces affichages. En outre, vous devez décider du type d'affichage de la liste des tâches que vous voulez utiliser&nbsp;: un qui affiche une liste et les tâches, ou un qui affiche uniquement les tâches.</p>
+
+
+
+<p>Pour créer un affichage de la liste des tâches pour une console, celle-ci doit contenir au moins un composant logiciel enfichable. Vous pouvez utiliser l'Assistant Affichage de la nouvelle liste des tâches pour configurer les titres, les en-têtes et les listes qui apparaissent dans l'affichage de la liste des tâches ainsi que pour définir si un affichage de la liste des tâches est associé à un ou plusieurs éléments dans l'arborescence de la console.</p>
+
+
+
+<p>Une fois l'Assistant Affichage de la nouvelle liste des tâches terminé, vous pouvez utiliser l'Assistant Nouvelle tâche pour ajouter des tâches à l'affichage de la liste des tâches. Les tâches peuvent comprendre les commandes des menus pour les éléments de la console ainsi que des commandes exécutées à partir d'une invite de commandes. Vous pouvez créer des commandes qui sont utilisées sur une partie de l'arborescence de la console ou du volet d'informations, ou qui servent à ouvrir un autre composant de votre ordinateur. Toutefois, si vous créez une tâche à partir d'une commande de menu pour un élément dans l'arborescence de la console, puis supprimez cet élément, la tâche est désactivée. </p>
+
+
+
+<p>Pour plus d'informations sur la création et la modification des affichages de la liste des tâches et des tâches, consultez <a href="create_console_taskpad.htm">Pour créer un affichage de la liste des tâches dans une console MMC enregistrée</a>, <a href="create_tasks_for_taskpad.htm">Pour créer des tâches pour un affichage de la liste des tâches dans une console MMC enregistrée</a>, <a href="edit_taskpad_view.htm">Pour modifier un affichage de la liste des tâches dans une console MMC enregistrée</a> et <a href="edit_tasks_for_taskpad.htm">Pour modifier des tâches d'un affichage de la liste des tâches dans une console MMC enregistrée</a>.</p>
+
+
+
+<h2><a name="H2_758805043">Affichage de l'arborescence de la console dans une fenêtre de la console</a></h2>
+
+
+
+<p>
+
+Lorsque l'arborescence de la console est visible, elle apparaît dans le volet gauche d'une fenêtre de la console. Vous pouvez également masquer l'arborescence de la console. Pour plus d'informations sur le masquage de l'arborescence de la console, consultez <a href="mmc_hide_or_display.htm">Pour masquer ou afficher les fonctionnalités d'une console MMC enregistrée</a>.
+
+</p>
+
+
+
+<p>Les éléments affichés dans une fenêtre de la console sont déterminés par l'emplacement de la racine de cette fenêtre dans l'arborescence de la console. La racine de la première fenêtre d'une nouvelle console se trouve dans Racine de la console, comme la racine de toute fenêtre que vous créez à l'aide de la commande <b>Nouvelle fenêtre</b> du menu <b>Fenêtre</b> de la barre d'outils principale.</p>
+
+
+
+<p>Vous pouvez fermer les fenêtres de la console pour masquer la racine de la console ou des parties entières de l'arborescence de la console. Vous pouvez ensuite configurer la console pour empêcher les utilisateurs d'afficher des parties masquées de l'arborescence. Toutefois, l'intégralité de l'arborescence de la console est toujours enregistrée lorsque vous enregistrez une console.</p>
+
+
+
+<h2><a name="H2_758805472">Placement de la racine des fenêtres de la console sur des éléments de l'arborescence de la console</a></h2>
+
+
+
+<p>
+
+Même si vous pouvez utiliser MMC pour créer des consoles qui répondent à tous les besoins d'administration d'un groupe, vous pouvez également concevoir des consoles simples pour des utilisateurs moins expérimentés. Par exemple, après avoir ajouté des éléments à une arborescence de console, vous pouvez ouvrir d'autres fenêtres de la console dont la racine se situe sur un élément de l'arborescence. Vous pouvez utiliser cette méthode pour créer des fenêtres de la console qui affichent des composants d'administration spécifiques de l'arborescence. Vous pouvez ensuite fermer les fenêtres qui affichent des parties de l'arborescence de la console dont les utilisateurs n'ont pas besoin.</p> 
+
+
+
+<p>La fermeture d'une fenêtre ne supprime aucun élément de l'arborescence de la console&nbsp;; lorsque vous fermez une fenêtre, vous supprimez uniquement cet affichage de l'arborescence. L'intégralité de l'arborescence est toujours enregistrée lorsque vous enregistrez la console et vous pouvez toujours afficher la racine de la console.
+
+</p>
+
+
+
+<p>Pour plus d'informations sur la modification de la racine de la console, consultez <a href="mmc_author_window_different.htm">Pour créer une nouvelle fenêtre de console à l'aide d'une partie de l'arborescence d'une console MMC</a>.
+
+</p>
+
+
+
+<p>Pour plus d'informations sur l'affichage d'une racine de console masquée, consultez <a href="mmc_author_window_root.htm">Pour créer une nouvelle fenêtre de console à partir d'une console MMC</a>.
+
+</p>
+
+
+
+<h2>Ajout d'éléments à la liste des Favoris</h2>
+
+<p>Vous pouvez utiliser la liste des Favoris pour créer des raccourcis vers des éléments de l'arborescence de la console et des affichages de la liste des tâches. Vous pouvez ensuite accéder à ces éléments à partir du menu <b>Favoris</b>.</p>
+
+<p>Pour plus d'informations sur la création de la liste des Favoris, consultez <a href="add_item_favorites.htm">Pour ajouter un élément à la liste des Favoris dans une console MMC</a> et <a href="mmc_organize_favorites.htm">Pour organiser la liste des Favoris dans une console MMC</a>.</p>
+
+
+
+<h2>Configuration des options de la console</h2>
+
+<p>Vous pouvez utiliser la boîte de dialogue <b>Options</b>, disponible à partir du menu <b>Fichier</b>, pour choisir une icône pour une console, modifier son titre et choisir son mode par défaut.</p>
+
+<p>Les icônes sont disponibles dans de nombreuses sources, dont le fichier Shell32.dll, situé dans le dossier <i>racine_système</i>\system32.</p>
+
+<p>Lorsque vous changez le titre d'une console, rappelez-vous que, par défaut, lorsque vous cliquez sur des éléments dans l'arborescence de la console, la barre de titre affiche le chemin d'accès de l'élément sélectionné. Si vous modifiez le titre d'une console, la barre de titre n'affiche pas ce chemin d'accès. Toutefois, si vous supprimez le titre, le comportement par défaut est restauré.</p>
+
+<p>Lorsque vous considérez le mode à définir par défaut pour une console, rappelez-vous que, si vous utilisez l'un des modes utilisateur, vous pouvez ouvrir la console à tout moment à l'aide des commandes <b>Auteur</b> ou <b>Exécuter en tant que</b>&nbsp;; vous n'avez pas à utiliser le mode auteur pour la plupart des tâches de gestion.</p>
+
+<p>Pour plus d'informations sur les options de la console, consultez <a href="mmc_author_set_properties.htm">Pour définir les options d'une console MMC</a> et <a href="sag_mmcconcepts2_3.htm">Options d'accès à la console</a>.</p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

@@ -1,0 +1,1115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Reg</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Reg</h1>
+
+<p>Permet d'ajouter, de modifier et d'afficher des valeurs et des données de sous-clés de Registre dans des entrées du Registre. </p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">reg add</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet d'ajouter une nouvelle sous-clé ou une entrée dans le Registre.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>add</b> <i>NomClé</i> <nobr>[<b>/v</b> <i>NomEntrée</i>|<b>/ve</b>]</nobr> <nobr>[<b>/t</b> <i>TypeDonnées</i>]</nobr> <nobr>[<b>/s</b> <i>séparateur</i>]</nobr> <nobr>[<b>/d</b> <i>valeur</i>]</nobr> <nobr>[<b>/f</b>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><b>/v</b> <i>NomEntrée</i></dt>
+
+<dd>Spécifie le nom de l'entrée à ajouter sous la sous-clé indiquée.</dd>
+
+
+
+<dt><b>/ve</b></dt>
+
+<dd>Spécifie que l'entrée qui est ajoutée dans le Registre a une valeur nulle.</dd>
+
+
+
+<dt><b>/t</b> <i>TypeDonnées</i></dt>
+
+<dd>Spécifie le type de données pour la valeur de l'entrée. Les types de données peuvent être les suivants&nbsp;:<br>
+
+<p><b>REG_SZ</b></p>
+
+<p><b>REG_MULTI_SZ</b></p>
+
+<p><b>REG_DWORD_BIG_ENDIAN</b></p>
+
+<p><b>REG_DWORD</b></p>
+
+<p><b>REG_BINARY</b></p>
+
+<p><b>REG_DWORD_LITTLE_ENDIAN</b></p>
+
+<p><b>REG_LINK</b></p>
+
+<p><b>REG_FULL_RESOURCE_DESCRIPTOR</b></p>
+
+<p><b>REG_EXPAND_SZ</b></p></dd>
+
+
+
+<dt><b>/s</b> <i>séparateur</i></dt>
+
+<dd>Spécifie le caractère utilisé pour séparer les instances des données. Utilisé si le type de données <nobr>REG_MULTI_SZ</nobr> est spécifié et si plusieurs entrées doivent être répertoriées. Si aucun séparateur n'est spécifié, le séparateur utilisé par défaut est&nbsp;\0.</dd>
+
+
+
+<dt><b>/d</b> <i>valeur</i></dt>
+
+<dd>Spécifie la valeur de la nouvelle entrée de Registre.</dd>
+
+
+
+<dt><b>/f</b></dt>
+
+<dd>Ajoute la sous-clé ou l'entrée sans demander de confirmation.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Les sous-arborescences ne peuvent pas être ajoutées par cette opération. Dans cette version de Reg, aucune confirmation n'est demandée lors de l'ajout d'une sous-clé.</li>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg add</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>reg add</b>&nbsp;:</p>
+
+<p><b>reg add \hklm\software\myco /v data /t reg_binary /d fe340ead<br> reg add &quot;hkcu\software\microsoft\winmine&quot; /v Name3 /t reg_sz /d Anonymous<br> reg add &quot;hkcu\software\microsoft\winmine&quot; /v Time3 /t reg_dword /d 5</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg compare</a></p>
+
+
+
+<div class="expand">
+
+<p>Compare les sous-clés ou les entrées du Registre que vous avez spécifiées.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>compare</b> <i>NomClé1</i> <i>NomClé2</i> <nobr>[<b>/v</b> <i>NomEntrée</i> | <b>/ve</b>]</nobr>  <nobr>{[<b>/oa</b>]|[<b>/od</b>]|[<b>/os</b>]|[<b>on</b>]}</nobr>  <nobr>[<b>/s</b>]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>. Si un ordinateur distant est spécifié, seules les sous-arborescences <b>HKLM</b> et <b>HKU</b> peuvent être utilisées.</dd>
+
+
+
+
+
+<dt><b>/v</b> <i>NomEntrée</i></dt>
+
+<dd>Compare une entrée spécifique sous la sous-clé.</dd>
+
+
+
+<dt><b>/ve</b></dt>
+
+<dd>Spécifie que seules les entrées qui n'ont pas de valeur seront comparées.</dd>
+
+
+
+<dt>{[<b>/oa</b>]|[<b>/od</b>]|[<b>/os</b>]|[<b>on</b>]}</dt>
+
+<dd>Spécifie la façon dont sont affichées les différences et les correspondances. Le paramètre par défaut est <b>/od</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>/oa</b></td><td>Spécifie la façon dont sont affichées toutes les différences et les correspondances. Par défaut, seules les différences sont répertoriées.</td></tr>
+
+<tr>
+
+<td><b>/od</b></td><td>Spécifie que seules les différences sont affichées. Il s'agit du paramètre par défaut.</td></tr>
+
+<tr>
+
+<td><b>/os</b></td><td>Spécifie que seules les correspondances sont affichées. Par défaut, seules les différences sont répertoriées.</td></tr>
+
+<tr>
+
+<td><b>/on</b></td><td>Spécifie que rien ne doit être affiché. Par défaut, seules les différences sont répertoriées.</td></tr>
+
+</table>
+
+</dd>
+
+
+
+
+
+<dt><b>/s</b> <i>séparateur</i></dt>
+
+<dd>Compare toutes les sous-clés et les entrées.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg compare</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>La comparaison a réussi et le résultat est identique.</td></tr>
+
+<tr><td><b>1</b></td><td>La comparaison a échoué.</td></tr>
+
+<tr><td><b>2</b></td><td>La comparaison a réussi et des différences ont été trouvées.</td></tr>
+
+</table></li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg compare</b>&nbsp;:</p>
+
+<p><b>reg compare &quot;hkcu\software\microsoft\winmine&quot; &quot;hkcu\software\microsoft\winmine&quot; /od /s</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg copy</a></p>
+
+
+
+<div class="expand">
+
+<p>Copie une entrée du Registre dans un emplacement que vous avez spécifié sur l'ordinateur local ou distant.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>copy</b> <i>NomClé1</i> <i>NomClé2</i> <nobr>[<b>/s</b>]</nobr> <nobr>[<b>/f</b>]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé1</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé à copier. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>. Si un ordinateur distant est spécifié, seules les sous-arborescences <b>HKLM</b> et <b>HKU</b> peuvent être utilisées.</dd>
+
+
+
+<dt><i>NomClé2</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la destination de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>. Si un ordinateur distant est spécifié, seules les sous-arborescences <b>HKLM</b> et <b>HKU</b> peuvent être utilisées.</dd>
+
+
+
+<dt><b>/s</b></dt>
+
+<dd>Copie toutes les sous-clés et les entrées sous la sous-clé spécifiée.</dd>
+
+
+
+<dt><b>/f</b></dt>
+
+<dd>Copie la sous-clé sans demander confirmation.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Dans cette version de Reg, aucune confirmation n'est demandée lors de la copie d'une sous-clé.</li>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg copy</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>reg copy</b>&nbsp;:</p>
+
+<p><b>reg copy &quot;hkcu\software\microsoft\winmine&quot; &quot;hkcu\software\microsoft\winminebk&quot; /s /f<br> reg copy &quot;hkcu\software\microsoft\winminebk&quot; &quot;hkcu\software\microsoft\winmine&quot; /s</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg delete</a></p>
+
+
+
+<div class="expand">
+
+<p>Permet de supprimer une sous-clé ou des entrées du Registre.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>delete</b> <i>NomEntrée</i>  <nobr>[{<b>/v</b> <i>NomEntrée</i>|<b>/ve</b>|<b>/va</b>}]</nobr> <nobr>[<b>/f</b>]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><b>/v</b> <i>NomEntrée</i></dt>
+
+<dd>Supprime une entrée spécifique sous la sous-clé. Si aucune entrée n'est indiquée, toutes les entrées et sous-clés figurant sous la sous-clé sont supprimées.</dd>
+
+
+
+<dt><b>/ve</b></dt>
+
+<dd>Spécifie que seules les entrées qui n'ont pas de valeur seront supprimées.</dd>
+
+
+
+<dt><b>/va</b></dt>
+
+<dd>Supprime toutes les entrées sous la sous-clé spécifiée. Ce paramètre ne permet pas de supprimer les sous-clés sous la sous-clé spécifiée.</dd>
+
+
+
+<dt><b>/f</b></dt>
+
+<dd>Supprime la sous-clé du Registre ou l'entrée sans demander de confirmation.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg delete</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>reg delete</b>&nbsp;:</p>
+
+<p><b>reg delete &quot;hkcu\software\microsoft\winmine&quot; /v Name1<br> reg delete &quot;hkcu\software\microsoft\winmine&quot; /v Time1<br> reg delete &quot;hkcu\software\microsoft\winmine&quot; /va</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg export</a></p>
+
+
+
+<div class="expand">
+
+<p>Copie des sous-clés, des entrées et des valeurs spécifiées dans un fichier afin de pouvoir les transmettre à d'autres serveurs.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>export</b> <i>NomClé</i> <i>NomFichier</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. La commande <b>export</b> fonctionne uniquement avec l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Indique le chemin d'accès et le nom du fichier à exporter. Le fichier doit avoir l'extension .reg.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg export</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg export</b>&nbsp;:</p>
+
+<p><b>reg export &quot;hkcu\software\microsoft\winmine&quot; c:\data\regbackups\wmbkup.reg</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg import</a></p>
+
+
+
+<div class="expand">
+
+<p>Copie un fichier contenant des sous-clés de Registre, des entrées et des valeurs exportées vers le Registre d'un ordinateur local. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>import</b> <i>NomFichier</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Spécifie le nom et le chemin d'accès du fichier qui doit être copié dans le Registre de l'ordinateur local. Ce fichier doit être créé préalablement avec la commande <b>reg export</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg import</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg import</b>&nbsp;:</p>
+
+<p><b>reg import &quot;hkcu\software\microsoft\winmine&quot; c:\data\regbackups\wmbkup.reg</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg load</a></p>
+
+
+
+<div class="expand">
+
+<p>Écrit les sous-clés et les entrées sauvegardées dans une autre sous-clé du Registre. Le fichier dans lequel elles sont enregistrées est un fichier temporaire utilisé pour résoudre des problèmes ou modifier des entrées de Registre.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>load</b> <i>NomClé</i> <i>NomFichier</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Indique le chemin d'accès et le nom du fichier qui doit être chargé. Le fichier doit avoir été créé avec la commande <b>reg save</b> et avoir une extension .hiv.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg load</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg load</b>&nbsp;:</p>
+
+<p><b>reg load &quot;hkcu\software\microsoft\winminebk2&quot; wmbkup.hiv</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">reg query</a></p>
+
+
+
+<div class="expand">
+
+<p>Affiche sous forme de liste les niveaux suivants de sous-clés et d'entrées situés sous une sous-clé du Registre.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>query</b> <i>NomClé</i> <nobr>[{<b>/v</b> <i>NomEntrée</i>|<b>/ve</b>}]</nobr> <nobr>[<b>/s</b>]</nobr> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>. Si un ordinateur distant est spécifié, seules les sous-arborescences <b>HKLM</b> et <b>HKU</b> peuvent être utilisées.</dd>
+
+
+
+
+
+<dt><b>/v</b> <i>NomEntrée</i></dt>
+
+<dd>Renvoie une entrée spécifique et sa valeur. Ce paramètre renvoie uniquement les entrées qui figure dans le niveau situé directement sous la sous-clé spécifiée. Les entrées situées dans les sous-clés de la sous-clé courante ne seront pas trouvées. Si vous n'indiquez pas le paramètre <i>NomEntrée</i>, toutes les entrées figurant sous la sous-clé sont renvoyées.</dd>
+
+
+
+<dt><b>/ve</b></dt>
+
+<dd>Spécifie que seules les entrées qui n'ont pas de valeur seront renvoyées.</dd>
+
+
+
+<dt><b>/s</b></dt>
+
+<dd>Renvoie toutes les sous-clés et les entrées de tous les niveaux. En l'absence de ce paramètre, seul le niveau suivant des sous-clés et des entrées est renvoyé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg query</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>reg query</b>&nbsp;:</p>
+
+<p><nobr><b>reg query &quot;hklm\system\currentcontrolset\control\session manager&quot; /v maxstacktracedepth</b></nobr></p>
+
+<p><b>reg query &quot;hkcu\software\microsoft\winmine&quot; /s</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg restore</a></p>
+
+
+
+<div class="expand">
+
+<p>Écrit les sous-clés et les entrées sauvegardées dans le Registre. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>restore</b> <i>NomClé</i> <i>NomFichier</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. La commande <b>restore</b> fonctionne uniquement avec l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Indique le chemin d'accès et le nom du fichier qui doit être de nouveau écrit dans le Registre. Le fichier doit être créé préalablement avec la commande <b>reg save</b> et avoir une extension .hiv.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Cette commande est utilisée pour remplacer les entrées du Registre qui ont été modifiées. Avant de modifier des entrées, enregistrez la sous-clé parente avec la commande <b>reg save</b>. Si la modification échoue, restaurez la sous-clé au moyen de cette même commande.</li>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg restore</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg restore</b>&nbsp;:</p>
+
+<p><b>reg restore &quot;hkcu\software\microsoft\winmine&quot; wmbkup.hiv</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg save</a></p>
+
+
+
+<div class="expand">
+
+<p>Enregistre dans un fichier spécifique une copie des sous-clés, des entrées et des valeurs du Registre que vous avez spécifiées. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>save</b> <i>NomClé</i> <i>NomFichier</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><i>NomFichier</i></dt>
+
+<dd>Indique le chemin d'accès et le nom du fichier à créer. Si vous n'indiquez pas de chemin d'accès, c'est le chemin courant qui est utilisé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg save</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg save</b>&nbsp;:</p>
+
+<p><b>reg save &quot;hkcu\software\microsoft\winmine&quot; wmbkup.hiv</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">reg unload</a></p>
+
+
+
+<div class="expand">
+
+<p>Supprime une section du Registre qui a été chargée avec la commande <b>reg load</b>.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><b>reg</b> <b>unload</b> <i>NomClé</i> </p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt><i>NomClé</i></dt>
+
+<dd>Spécifie le chemin d'accès complet de la sous-clé. Pour les ordinateurs distants, spécifiez le nom de l'ordinateur avant le chemin d'accès de la sous-clé comme suit&nbsp;: \\<i>NomOrdinateur</i>\<i>CheminVersSousClé</i>. Si vous omettez <i>NomOrdinateur</i>, l'opération utilisera par défaut l'ordinateur local. Spécifiez la sous-arborescence appropriée au début du chemin d'accès. Les sous-arborescences valides sont <b>HKLM</b>, <b>HKCU</b>, <b>HKCR</b>, <b>HKU</b> et <b>HKCC</b>.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>Le tableau suivant répertorie les valeurs renvoyées par la commande <b>reg unload</b>.
+
+<table>
+
+<tr>
+
+<th>Valeur</th><th>Description</th>
+
+</tr><tr>
+
+<td><b>0</b></td><td>Succès</td></tr>
+
+<tr><td><b>1</b></td><td>Échec</td></tr>
+
+</table>
+
+</li>
+
+</ul>
+
+<h3>Exemples</h3>
+
+<p>L'exemple suivant illustre la façon d'utiliser la commande <b>reg unload</b>&nbsp;:</p>
+
+<p><b>reg unload &quot;hkcu\software\microsoft\winminebk2&quot; </b></p>
+
+</div>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, il est conseillé d'effectuer une copie de sauvegarde de toutes les données importantes sur l'ordinateur.</li>
+
+</ul>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>Ne modifiez pas le Registre directement. Envisagez cette solution uniquement si vous n'avez pas d'autres choix. L'Éditeur du Registre ignore la sécurité standard et accepte, de ce fait, des paramètres qui risquent de diminuer les performances du système, de l'endommager voire même, de nécessiter la réinstallation de Windows. Pour modifier les paramètres du Registre et procéder en toute sécurité, utilisez la fonction Programmes du Panneau de configuration ou la console MMC (Microsoft Management Console). Si vous êtes obligé de modifier le Registre directement, pensez à le sauvegarder avant. Pour plus d'informations, consultez l'aide de l'Éditeur du Registre.</li>
+
+</ul>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>La commande Reg permet de modifier directement le Registre des ordinateurs locaux ou distants. Les modifications apportées risquent de rendre les ordinateurs inopérants et de nécessiter une nouvelle installation du système d'exploitation. Pour modifier le Registre, il est conseillé, au lieu de le modifier directement, d'utiliser le Panneau de configuration ou la console MMC à chaque fois que cela est possible.</li>
+
+<li>Certaines opérations autorisent l'affichage ou la configuration des entrées du Registre sur les ordinateurs locaux ou distants, tandis que d'autres opérations autorisent uniquement la configuration des ordinateurs locaux. Par ailleurs, l'accès à distance au Registre limite les paramètres que vous pouvez utiliser dans les commandes. Contrôlez la syntaxe des commandes pour vous assurer qu'elles peuvent être utilisées sur des ordinateurs distants et vérifier les paramètres qu'il est possible d'utiliser dans ce cas.</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+</body>
+
+</html>

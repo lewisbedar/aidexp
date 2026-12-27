@@ -1,0 +1,260 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir, afficher, modifier ou supprimer l'audit d'un fichier ou d'un dossier</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+ <a name="acl_audit_file_folder"></a><p class="PROCLABEL">Pour définir, afficher, modifier ou supprimer l'audit d'un fichier ou d'un dossier</p>
+
+
+
+<ol>
+
+
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>, puis recherchez le fichier ou le dossier sur lequel vous souhaitez effectuer l'<a class="glossaire" role="button" tabindex="0" title="Processus de Suivi des activités des utilisateurs par l&#x27;enregistrement des types d&#x27;événements sélectionnés dans le journal sécurité d&#x27;un serveur ou d&#x27;une station de travail.">audit</a>.</li>
+
+
+
+<li> Cliquez avec le bouton droit sur le fichier ou le dossier, cliquez sur <b>Propriétés</b>, puis sur l'onglet <b>Sécurité</b>.</li>
+
+
+
+<li> Cliquez sur <b>Avancé</b>, puis sur l'onglet <b>Audit</b>.</li>
+
+
+
+<li> Effectuez l'une des actions suivantes&nbsp;:</li>
+
+
+
+<ul>
+
+
+
+<li>Pour configurer l'audit d'un nouvel utilisateur ou groupe, cliquez sur <b>Ajouter</b>. Dans la zone <b>Nom</b>, tapez le nom de l'utilisateur ou du groupe à ajouter, puis cliquez sur <b>OK</b>.
+
+</li>
+
+
+
+<li>
+
+Pour afficher ou modifier l'audit correspondant à un groupe ou à un utilisateur existant, cliquez sur le nom du groupe ou de l'utilisateur, puis sur <b>Modifier</b>.
+
+</li>
+
+
+
+<li>
+
+Pour supprimer l'audit correspondant à un groupe ou à un utilisateur existant, cliquez sur le nom du groupe ou de l'utilisateur, cliquez sur <b>Supprimer</b> puis sur <b>OK</b> et ignorez le reste de cette procédure.
+
+</li>
+
+
+
+</ul>
+
+
+
+<li>Si vous configurez l'audit d'un dossier, sélectionnez l'emplacement de l'audit dans <b>Audit de l'entrée pour <i>Fichier ou Dossier</i></b>, <b>Appliquer à</b>.</li>
+
+ 
+
+<li>Dans la zone <b>Accès</b>, effectuez l'une des actions suivantes pour chaque événement que vous souhaitez spécifier&nbsp;:
+
+<ul>
+
+<li>
+
+Pour auditer les événements qui se déroulent normalement, activez la case à cocher <b>Réussite</b>.
+
+</li>
+
+<li>
+
+Pour cesser d'auditer les événements qui se déroulent normalement, désactivez la case à cocher <b>Réussite</b>.
+
+</li>
+
+<li>
+
+Pour auditer les événements qui échouent, activez la case à cocher <b>Échec</b>.
+
+</li>
+
+<li>
+
+Pour cesser d'auditer les événements qui échouent, désactivez la case à cocher <b>Échec</b>.
+
+</li>
+
+<li>
+
+Pour cesser d'auditer tous les événements, cliquez sur <b>Effacer tout</b>.
+
+</li>
+
+
+
+</ul>
+
+</li>
+
+
+
+<li>Pour empêcher que les fichiers et sous-dossiers de l'arborescence héritent de ces entrées d'audit, activez la case à cocher <b>Appliquer ces entrées d'audit uniquement aux objets et/ou aux conteneurs faisant partie de ce conteneur</b>.</li>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+<li>Avant de configurer l'audit de fichiers et de dossiers, vous devez activer (ou demander à votre administrateur de domaine d'activer) le paramètre <b>Auditer l'accès aux objets</b> dans la Stratégie d'audit.  Si vous ne prenez pas cette précaution, un message d'erreur s'affiche lorsque vous définissez l'audit des fichiers et des dossiers et aucun fichier ni dossier n'est audité. Pour plus d'informations, consultez <a id="specLoc" href="audit_object_access.htm">Activer l'audit de l'accès aux objets</a>.
+
+</li> 
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+
+
+<li>
+
+Pour auditer des fichiers et des dossiers, vous devez être connecté en tant que membre du groupe Administrateurs ou avoir reçu le droit <b>Gestion d'audit et du journal de sécurité</b> dans la stratégie de groupe.
+
+</li>
+
+
+
+<li>
+
+<noloc><span class="smart" id="para15">XOX</span></noloc>
+
+</li>
+
+
+
+<li>Si vous n'êtes pas sur un domaine et que vous voulez voir l'onglet <b>Sécurité</b> , veuillez consulter <a id="specLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour afficher l'onglet sécurité</a>.</li>
+
+
+
+<li>
+
+Une fois l'audit de l'accès aux objets activé, affichez le journal de sécurité dans l'Observateur d'événements pour examiner les résultats de vos modifications.
+
+</li>
+
+
+
+<li> 
+
+Vous pouvez définir l'audit de fichiers et de dossiers sur des lecteurs <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> uniquement.
+
+</li>
+
+
+
+<li>
+
+Vous risquez de rencontrer les situations suivantes&nbsp;:
+
+<ul>
+
+<li>
+
+Dans <b>Audit de l'entrée pour <i>Fichier ou Dossier</i></b> les cases à cocher de la zone <b>Accès</b> sont grisées.
+
+</li>
+
+<li>
+
+Dans <b>Paramètres de sécurité avancés pour <i>Fichier ou Dossier</i></b>, le bouton <b>Supprimer</b> n'est pas disponible.
+
+</li>
+
+</ul>
+
+Dans ces cas, l'audit est hérité du dossier parent.
+
+</li>
+
+
+
+<li>
+
+En raison des limitations de la taille du journal de sécurité, veillez à sélectionner avec le plus grand soin les fichiers et dossiers à auditer. Vous devez également tenir compte de l'espace disque que vous désirez réserver à ce journal. La taille maximale est définie dans l'Observateur d'événements.
+
+</li>
+
+</ul>
+
+
+
+<p>
+
+<span class="connexes">Rubriques connexes</span><ul><li><a href="acl_inherit_auditing.htm">Influence de l&#x27;héritage sur l&#x27;audit des fichiers et des dossiers</a></li><li><a href="acl_applyonto_auditing.htm">Sélection de l&#x27;emplacement où doivent être appliquées les entrées d&#x27;audit</a></li><li><a href="../howto/snap_event_viewer.htm">Utilisation de l&#x27;Observateur d&#x27;événements</a></li></ul>
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+

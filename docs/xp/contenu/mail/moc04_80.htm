@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+	<title>D&eacute;finition des informations de routage LDAP</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<p>
+<h3>D&eacute;finition des informations de routage LDAP</h3>
+<ol>
+	<li>S&eacute;lectionnez <b>Propri&eacute;t&eacute;s</b> pour le serveur virtuel SMTP souhait&eacute; dans <a href="moc10_3.htm">Microsoft Management Console</a>.</li>
+<li>Cliquez sur l'onglet <b>Routage LDAP</b>.</li>
+<li>Activez la case &agrave; cocher  <b>Activer le routage LDAP</b>.
+<li>Pour configurer les options, reportez-vous au tableau suivant&nbsp;:</li>
+</ol>
+<table>
+<tr>
+<td>
+<b>Option</b></td>
+<td>
+<b>Description</b></td>
+</tr>
+<tr>
+<td>
+Serveur</td>
+<td>
+Tapez le nom de l'ordinateur sur lequel est ex&eacute;cut&eacute; l'annuaire LDAP (Lightweight Directory Access Protocol).  Ce champ ne s'applique pas si vous utilisez le type de sch&eacute;ma du Service Exchange LDAP, car ce service &eacute;tablit une liaison avec le serveur avoisinant et l'utilise automatiquement.</td>
+</tr>
+<tr>
+<td>
+Sch&eacute;ma</td>
+<td>
+S&eacute;lectionnez un <a href="moc04_78.htm">type de sch&eacute;ma</a>.</td>
+</tr>
+<tr>
+<td>
+Liaison</td>
+<td>
+S&eacute;lectionnez la <a href="moc04_79.htm">m&eacute;thode d'authentification</a> &agrave; utiliser lors de la liaison au serveur LDAP. Le<strong>Texte brut</strong> transmet les mots de passe sous la forme de texte en clair. Pour appliquer la m&eacute;thode d'authentification la plus astreignante pour le serveur virtuel SMTP, s&eacute;lectionnez <strong>Windows SSPI</strong>. Pour ne pas utiliser d'authentification, utilisez <strong>Anonyme</strong>, qui est la valeur par d&eacute;faut. L'option <b>Comptes de services</b> permet l'emploi des informations de compte de tout utilisateur essayant d'&eacute;tablir une liaison avec le serveur LDAP.
+</td>
+<tr>
+<td>
+Domaine</td>
+<td>
+Tapez le nom du domaine du compte que vous souhaitez utiliser pour &eacute;tablir une liaison &agrave; l'annuaire LDAP. Cette option est applicable si vous s&eacute;lectionnez les types de liaison Texte brut ou Windows SSPI.</td>
+</tr>
+<tr>
+<td>
+Nom d'utilisateur</td>
+<td>
+Tapez le nom unique (DN) du compte que vous souhaitez utiliser pour &eacute;tablir la liaison &agrave; l'annuaire LDAP. Par exemple, cn=utilisateur1,ou=utilisateurs,o=soci&eacute;t&eacute;. Cette option est applicable si vous s&eacute;lectionnez les types de liaison Texte brut ou Windows SSPI.</td>
+</tr>
+<tr valign="top">
+<td>
+Mot de passe</td>
+<td>
+Tapez le mot de passe utilis&eacute; pour vous connecter au service d'annuaire. Cette option est applicable si vous s&eacute;lectionnez les types de liaison Texte brut ou Windows SSPI.</td>
+</tr>
+<tr valign="top">
+<td>
+Base</td>
+<td>
+Tapez le nom unique d'un conteneur du service d'annuaire auquel vous acc&eacute;dez. Ce param&egrave;tre sp&eacute;cifie l'emplacement o&ugrave; vous souhaitez que le service SMTP Microsoft commence &agrave; effectuer une recherche dans l'annuaire LDAP. La recherche d&eacute;bute dans le conteneur et se poursuit dans les sous-conteneurs, si n&eacute;cessaire.</td>
+</tr>
+
+</table>
+
+
+</body>
+</html>
+
+ 

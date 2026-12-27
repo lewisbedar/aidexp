@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+<title>Connexions entrantes et adresses IP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="inc_tcp_rules">Connexions entrantes et adresses IP</a></h1>
+
+<p>L'ordinateur qui réceptionne les connexions entrantes des ordinateurs distants affecte des adresses IP à ceux-ci. Les adresses IP sont affectées de l'une des deux manières suivantes&nbsp;:</p>
+
+<ul>
+    <li>
+    Elles sont automatiquement allouées par DHCP.
+    </li>
+    <li>
+    Elles sont affectées en fonction d'une plage d'adresses définie dans les propriétés TCP/IP des connexions entrantes.
+    </li>
+    </ul>
+ 
+<p>Si vous souhaitez spécifier une plage d'adresses IP, vous devez indiquer l'adresse IP de départ et l'adresse IP de fin de la plage. Connexions réseau calcule le nombre d'adresses utilisables entre les adresses de départ et de fin de la plage. Pour plus d'informations sur la spécification de la plage d'adresses et l'impact d'un sous-réseau sur celle-ci, consultez <a id="specLoc" href="ras_config_incoming_tcpip.htm">Pour configurer une connexion entrante pour l'utilisation de TCP/IP</a>.</p>
+
+<p>Si l'ordinateur qui réceptionne les connexions entrantes est relié à un autre réseau et que la plage d'adresses spécifiée est composée d'un sous-ensemble d'adresses IP de ce réseau, vous devez vérifier que les adresses de la plage ne sont pas déjà affectées à d'autres nœuds TCP/IP de ce réseau. En effet, l'utilisation d'un sous-ensemble d'adresses du réseau étendu allège la configuration manuelle des nœuds de l'intranet.</p>
+
+<p>
+Si la plage d'adresses utilisée n'est pas un sous-ensemble du réseau auquel est relié l'ordinateur qui réceptionne les connexions entrantes, vous devez faire en sorte que les ordinateurs du réseau reliés à cet ordinateur puissent atteindre les clients destinataires des connexions entrantes. Pour ce faire, sur chaque ordinateur du réseau, vous pouvez créer un itinéraire menant aux ordinateurs clients destinataires des connexions entrantes en définissant une passerelle avec l'adresse IP de l'ordinateur qui réceptionne les connexions entrantes. 
+<ul>
+	<li>
+    Si le partage de connexion Internet de l'ordinateur qui réceptionne les connexions entrantes est activé sur une connexion VPN, d'accès à distance ou d'accès à un réseau local, aucune configuration particulière n'est requise. L'adressage DHCP dans le partage de connexion Internet configure les ordinateurs clients du réseau de telle sorte qu'ils utilisent l'ordinateur hôte ICS en guise de passerelle par défaut.
+    </li>
+</ul>
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="ras_config_incoming_tcpip_defaultgw.htm">Pour configurer une passerelle par défaut</a>.</p>
+
+<p class="note">Remarque</p>
+
+<ul>
+   <li>Le partage de connexion Internet ne peut pas être activé sur les connexions entrantes.</li> 
+</ul>
+
+</body>
+</html>

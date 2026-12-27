@@ -1,0 +1,243 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ipconfig</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Ipconfig</h1>
+
+
+
+<p>Affiche toutes les valeurs actuelles de la configuration du réseau TCP/IP et actualise les paramètres DHCP (Dynamic Host Configuration Protocol) et DNS (Domain Name System). Utilisé sans paramètres, <b>ipconfig</b> affiche l'adresse IP, le masque de sous-réseau et la passerelle par défaut de toutes les cartes.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>ipconfig</b> [<b>/all</b>] <wbr>[<b>/renew</b> <wbr>[<i>Carte</i>]] <wbr>[<b>/release</b> [<i>Carte</i>]] <wbr>[<b>/flushdns</b>] <wbr>[<b>/displaydns</b>] <wbr>[<b>/registerdns</b>] <wbr>[<b>/showclassid</b> <i>Carte</i>] <wbr>[<b>/setclassid</b> <i>Carte</i> [<i>IDClasse</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+		<dt><b>/all</b></dt>
+
+
+
+	<dd>Affiche la configuration TCP/IP complète de toutes les cartes. Sans ce paramètre, <b>ipconfig</b> affiche uniquement l'adresse IP, le masque de sous-réseau et les valeurs de la passerelle par défaut de chaque carte. Les cartes peuvent représenter des interfaces physiques, par exemple les cartes réseau installées, ou des interfaces logiques, par exemple les connexions d'accès à distance.</dd>
+
+
+
+	<dt><b>/renew</b> [<i>Carte</i>]</dt>
+
+
+
+	<dd>Renouvelle la configuration DHCP de tous les cartes (si aucune carte n'est spécifiée) ou d'une carte spécifique si le paramètre <i>Carte</i> est inclus. Ce paramètre est disponible uniquement sur les ordinateurs dont les cartes sont configurées de manière à obtenir automatiquement une adresse IP. Pour spécifier un nom de carte, tapez celui qui apparaît quand vous utilisez <b>ipconfig</b> sans paramètre.</dd>
+
+	
+
+	<dt><b>/release</b> [<i>Carte</i>]</dt>
+
+
+
+	<dd>Envoie un message DHCPRELEASE au serveur DHCP pour libérer la configuration DHCP actuelle et annuler la configuration d'adresse IP de toutes les cartes (si aucune carte n'est spécifié) ou d'une carte spécifique si le paramètre <i>Carte</i> est inclus. Ce paramètre désactive TCP/IP pour les cartes configurées de manière à obtenir automatiquement une adresse IP. Pour spécifier un nom de carte, tapez celui qui apparaît quand vous utilisez <b>ipconfig</b> sans paramètre.</dd>
+
+
+
+	<dt><b>/flushdns</b></dt>
+
+
+
+	<dd>Vide et réinitialise le contenu du cache de résolution du client DNS. Au cours de la résolution des problèmes DNS, vous pouvez utiliser cette procédure pour exclure les entrées de cache négatives ainsi que toutes les autres entrées ajoutées de façon dynamique. </dd>
+
+	
+
+	<dt><b>/displaydns</b></dt>
+
+
+
+	<dd>Affiche le contenu du cache de résolution du client DNS, qui inclut les entrées préchargées à partir du fichier des hôtes locaux ainsi que tous les enregistrements de ressources récemment obtenus pour les requêtes de noms résolues par l'ordinateur. Le service Client DNS utilise ces informations pour résoudre rapidement les noms fréquemment sollicités, avant d'interroger ses serveurs DNS configurés.</dd>
+
+	
+
+	<dt><b>/registerdns</b></dt>
+
+
+
+	<dd>Entame une inscription dynamique manuelle des noms DNS et des adresses IP configurés sur un ordinateur. Vous pouvez utiliser ce paramètre pour résoudre un problème d'échec d'inscription de nom DNS ou un problème de mise à jour dynamique entre un client et le serveur DNS sans redémarrage du client. Les paramètres DNS des propriétés avancées du protocole TCP/IP déterminent les noms enregistrés dans DNS. </dd>
+
+	
+
+	<dt><b>/showclassid</b> <i>Carte</i></dt>
+
+
+
+	<dd>Affiche l'ID de classe DHCP d'une carte spécifique. Pour visualiser l'ID de classe DHCP de toutes les cartes, utilisez l'astérisque (<b>*</b>) comme caractère générique à la place de <i>Carte</i>. Ce paramètre est disponible uniquement sur les ordinateurs dont les cartes sont configurées de manière à obtenir automatiquement une adresse IP.</dd>
+
+	
+
+	<dt><b>/setclassid</b> <i>Carte</i> [<i>IDClasse</i>]</dt>
+
+
+
+	<dd>Configure l'ID de classe DHCP d'une carte spécifique. Pour définir l'ID de classe DHCP de toutes les cartes, utilisez l'astérisque (<b>*</b>) comme caractère générique à la place de <i>Carte</i>. Ce paramètre est disponible uniquement sur les ordinateurs dont les cartes sont configurées de manière à obtenir automatiquement une adresse IP. Si aucun ID de classe DHCP n'est spécifié, l'ID de classe en cours est supprimé.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide dans l'invite de commandes.</dd>	
+
+</dl>
+
+
+
+<h2>Remarque</h2>
+
+<ul>
+
+<li>La commande <b>ipconfig</b> représente l'équivalent sous forme de ligne de commande de la commande <b>winipcfg</b>, disponible dans <noloc>Windows&nbsp;Millennium&nbsp;Edition</noloc>, <noloc>Windows&nbsp;98</noloc> et <noloc>Windows&nbsp;95</noloc>. Bien que <noloc>Windows&nbsp;XP</noloc> ne dispose pas de l'équivalent graphique de la commande <b>winipcfg</b>, vous pouvez utiliser Connexions réseau pour afficher et renouveler une adresse IP. Pour ce faire, ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>, cliquez avec le bouton droit sur une connexion réseau, cliquez sur <b>État</b>, puis sur l'onglet <b>Prise en charge</b>.</li> 
+
+    <li>
+
+    Cette commande est très utile sur les ordinateurs configurés de manière à obtenir automatiquement une adresse IP. Cela permet aux utilisateurs de déterminer les valeurs de configuration TCP/IP utilisées par DHCP, APIPA (Automatic Private IP Addressing) ou un autre type de configuration.
+
+    </li>
+
+	<li>Si le nom de la <i>Carte</i> contient des espaces, utilisez des guillemets autour de ce nom (comme ceci&nbsp;: <b>&quot;</b><i>Nom carte</i><b>&quot;</b>).
+
+	</li>
+
+
+
+<li>
+
+En ce qui concerne les noms de cartes, <b>ipconfig</b> prend en charge l'utilisation de l'astérisque (*) comme caractère générique pour spécifier des cartes dont le nom commence par la chaîne indiquée ou des cartes dont le nom contient une chaîne spécifique. Par exemple, <b>Local*</b> recherche toutes les cartes commençant par la chaîne Local et <b>*Con*</b> recherche toutes les cartes contenant la chaîne Con.
+
+</li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP (Internet Protocol)</b> est déclaré comme composant dans les propriétés d'une carte réseau dans les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+
+
+<p>Pour afficher la configuration TCP/IP de base de toutes les cartes, tapez&nbsp;:</p>
+
+<p><b>ipconfig</b></p>
+
+
+
+<p>Pour afficher la configuration TCP/IP complète de toutes les cartes, tapez&nbsp;:</p>
+
+<p><b>ipconfig /all</b></p>
+
+
+
+<p>Pour renouveler une configuration d'adresse IP assignée par DHCP uniquement pour la carte <b>Connexion au réseau local</b>, tapez&nbsp;:</p>
+
+<p><b>ipconfig /renew &quot;Connexion au réseau local&quot;</b></p>
+
+
+
+<p>Pour vider le cache de résolution DNS et résoudre les problèmes de noms DNS, tapez&nbsp;:</p>
+
+<p><b>ipconfig /flushdns</b></p>
+
+
+
+<p>Pour afficher l'ID de classe DHCP de toutes les cartes dont le nom commence par <i>Local</i>, tapez&nbsp;:</p>
+
+<p><b>ipconfig /showclassid Local*</b></p>
+
+
+
+<p>Pour attribuer la valeur <i>TEST</i> à l'ID de classe DHCP de la carte <b>Connexion au réseau local</b>, tapez&nbsp;:</p>
+
+<p><b>ipconfig /setclassid &quot;Connexion au réseau local&quot; TEST</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="tcpip_utils.htm">Utilitaires et services TCP/IP</a></li><li><a href="ping.htm">Ping</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

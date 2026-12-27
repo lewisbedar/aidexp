@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Toujours attendre le réseau lors du démarrage de l'ordinateur et de l'ouverture de session</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Toujours attendre le réseau lors du démarrage de l'ordinateur et de l'ouverture de session</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine si Windows XP attend l'initialisation du réseau lors du démarrage de l'ordinateur et de l'ouverture de session de l'utilisateur. Par défaut, Windows XP n'attend pas que le réseau soit entièrement initialisé au démarrage et à l'ouverture de session. Les utilisateurs existants ouvrent une session en utilisant des informations d'identification mises en cache, ce qui produit une ouverture de session plus rapide. La stratégie de groupe est appliquée en arrière-plan une fois que le réseau devient disponible.</p><p>Notez que puisqu'il s'agit d'une actualisation en arrière plan, les extensions telles que Software de logiciels et Redirection de dossier nécessitent deux ouvertures de session pour que les modifications soient appliquées. Pour agir en toute sécurité, ces extensions nécessitent qu'aucun utilisateur n'ait de session ouverte. Elles doivent donc être traitées en premier plan avant que les utilisateurs ne soient actifs sur l'ordinateur. De plus, les modifications effectuées sur l'objet utilisateur, telles que l'ajout d'un chemin d'accès de profil itinérant, le répertoire d'accueil ou un script d'ouverture de session d'objet utilisateur, peuvent nécessiter jusqu'à deux ouvertures de session avant d'être détectées.</p><p>Si un utilisateur avec un profil itinérant, un répertoire d'accueil ou un script d'ouverture de session d'objet utilisateur ouvre une session sur un ordinateur, Windows XP attend toujours que le réseau soit initialisé avant d'ouvrir la session de l'utilisateur.</p><p>Si un utilisateur n'a jamais ouvert de session sur cet ordinateur précédemment, Windows XP attend toujours que le réseau soit initialisé.</p><p>Si vous activez ce paramètre, les ouvertures de session sont effectuées de la même manière que les clients Windows 2000, dans ce sens que Windows XP attend que le réseau soit entièrement initialisé avant d'ouvrir les sessions des utilisateurs. La stratégie de groupe s'applique en premier plan, de manière synchrone.</p><p>Si vous désactivez ou si vous ne configurez pas ce paramètre, Windows n'attend pas que le réseau soit entièrement initialisé et les utilisateurs ouvrent une session avec les informations d'identification mises en cache. La stratégie de groupe est appliquée de manière asynchrone en arrière-plan.</p><p>Remarque : si vous voulez garantir l'application de la Redirection de dossier, de l'Installation de logiciels ou des paramètres du profil de l'utilisateur itinérant en une seule ouverture de session, activez ce paramètre pour vous assurer que Windows attend que le réseau soit disponible avant d'appliquer la stratégie.</p><p>Remarque : pour les serveurs, le traitement du démarrage et de l'ouverture de session se produit toujours comme si ce paramètre de stratégie était activé.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

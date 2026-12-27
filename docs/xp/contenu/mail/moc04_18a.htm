@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Configuration d&rsquo;un serveur virtuel en vue de la gestion de clusters</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h2>Configuration d&rsquo;un serveur virtuel en vue de la gestion de clusters</h2>
+<p>
+Les clusters sont une fonctionnalit&eacute; de Windows&nbsp;2000 Advanced Server. Pour plus d'informations sur l'installation des fonctionnalit&eacute;s li&eacute;es aux clusters Windows, consultez la documentation relative &agrave; Windows&nbsp;2000.
+</p>
+<p>
+Un cluster de serveurs est un groupe de syst&egrave;mes informatiques ind&eacute;pendants, appel&eacute;s n&oelig;uds, qui collaborent pour former un seul et unique syst&egrave;me, afin que les applications et les ressources essentielles soient toujours accessibles aux clients. Les clusters garantissent une forte disponibilit&eacute;. D&egrave;s lors, lorsqu'un serveur virtuel tombe en panne, ses t&acirc;ches sont r&eacute;parties entre les autres serveurs virtuels du cluster, afin que le service de messagerie ne soit pas interrompu.  Les clusters offrent &eacute;galement l&rsquo;avantage de permettre le basculement des ressources du serveur&nbsp;: lorsqu'un serveur tombe en panne, un autre le remplace.
+</p>
+<p>
+Dans la gestion de clusters, un n&oelig;ud est un syst&egrave;me sur lequel Windows&nbsp;2000 Advanced Server et le service Cluster sont install&eacute;s. Il est recommand&eacute;, pour la gestion de clusters, de cr&eacute;er un nouveau serveur virtuel dans votre n&oelig;ud plut&ocirc;t que de reconfigurer le serveur virtuel SMTP par d&eacute;faut. 
+</p>
+<p>
+Pour plus d'informations sur la gestion de clusters de Windows et les clusters de serveurs, consultez la documentation de Windows&nbsp;2000 Advanced Server. Celle-ci contient des informations d&eacute;taill&eacute;es sur la configuration et la gestion des clusters de serveurs.
+</p>
+
+<h3>Pour configurer un serveur SMTP virtuel en vue de la gestion de clusters</h3>
+<ol>
+<li>
+Si n&eacute;cessaire, <a href="moc04_6.htm">remplacez le param&egrave;tre de d&eacute;marrage par d&eacute;faut</a> du service SMTP par <b>Manuel</b>.
+</li>
+<li>
+Avant de cr&eacute;er un nouveau serveur virtuel, <a href="moc10_3.htm">d&eacute;marrez Microsoft Management Console</a>, cliquez &agrave; l'aide du bouton droit sur le serveur virtuel SMTP par d&eacute;faut, puis cliquez sur <b>Propri&eacute;t&eacute;s</b>.
+</li>
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>Avanc&eacute;</b>.</li>
+<li> 
+Sous <b>Adresse IP</b>, double-cliquez sur <b>(Non attribu&eacute;e)</b>.</li>
+<li>
+Dans la bo&icirc;te de dialogue <b>Identification</b>, remplacez la valeur par d&eacute;faut du port TCP (25). Vous pouvez choisir n&rsquo;importe quel port non attribu&eacute;.  Modifier ce param&egrave;tre est important afin d'&eacute;viter d&rsquo;&eacute;ventuels conflits avec le nouveau serveur virtuel SMTP que vous cr&eacute;ez pour la gestion de clusters.  Tapez le nouveau num&eacute;ro de port (il doit &ecirc;tre unique), puis cliquez sur <b>OK</b>.</li>
+<li>
+<a href="moc05_29.htm">Cr&eacute;ez un nouveau serveur virtuel SMTP</a>. Une fois celui-ci cr&eacute;&eacute;, vous devez <a href="moc04_7.htm">le d&eacute;marrer manuellement</a>. Veillez &agrave; utiliser le port TCP par d&eacute;faut (port 25).
+<p>
+<b>Important</b><p>
+Lorsque vous acc&eacute;dez &agrave; l'&eacute;cran <b>S&eacute;lectionner le r&eacute;pertoire de base et le domaine par d&eacute;faut</b> de l'Assistant Nouveau serveur virtuel SMTP, veillez &agrave; taper les chemins d'acc&egrave;s &agrave; la ressource partag&eacute;e qui sera utilis&eacute;e pour la gestion de clusters. Ne tapez pas un chemin d'acc&egrave;s sur un disque dur local.</li><p></li>
+<li> 
+Ex&eacute;cutez la commande de synchronisation IIS afin de synchroniser toutes les informations IIS du n&oelig;ud avec celles des autres n&oelig;uds du cluster.  &Agrave; l'invite, acc&eacute;dez au r&eacute;pertoire <b>\WINNT\System32\Inetsrv</b> du n&oelig;ud et tapez <b>iissync <i>nom_serveur</b></i>, o&ugrave; <i>nom_serveur</i> d&eacute;signe un autre n&oelig;ud du cluster. Pour plus d'informations sur la commande de synchronisation IIS, consultez la documentation livr&eacute;e avec IIS.</li>
+<li>
+Une fois les n&oelig;uds du cluster synchronis&eacute;s, il se peut que vous deviez v&eacute;rifier les num&eacute;ros de port TCP du serveur virtuel SMTP que vous venez de cr&eacute;er et du serveur virtuel par d&eacute;faut. V&eacute;rifiez plus particuli&egrave;rement que les param&egrave;tres du port TCP sont identiques &agrave; ceux s&eacute;lectionn&eacute;s dans le n&oelig;ud local lorsque vous affichez ce n&oelig;ud &agrave; partir d&rsquo;autres n&oelig;uds du cluster. Le serveur virtuel SMTP par d&eacute;faut ne doit plus pointer vers le port par d&eacute;faut (25) dans aucun n&oelig;ud, et vous devez attribuer le num&eacute;ro de port 25 au nouveau serveur virtuel SMTP. Pour le bon fonctionnement des clusters, les param&egrave;tres doivent &ecirc;tre identiques pour tous les n&oelig;uds.</li>
+<li>
+D&eacute;marrez l&rsquo;Administrateur de cluster.  Suivez les instructions de l'Assistant et associez un type de ressource au nouveau serveur virtuel SMTP.
+<p>
+<b>Remarque</b>&nbsp;&nbsp;&nbsp;&nbsp;Dans la bo&icirc;te de dialogue <b>Param&egrave;tres</b>, veillez &agrave; s&eacute;lectionner le nouveau serveur virtuel SMTP et non le serveur virtuel par d&eacute;faut dans le menu d&eacute;roulant. Pour plus d'informations sur l&rsquo;Administrateur de cluster, consultez la documentation de Windows&nbsp;2000 Advanced Server.
+</ol>
+
+</body>
+</html>
+
+ 

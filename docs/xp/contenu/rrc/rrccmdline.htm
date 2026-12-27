@@ -1,0 +1,340 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Arrêter un ordinateur et documenter la raison de sa mise hors tension</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p class="ProcLabel">Pour arrêter un ordinateur et documenter la raison de sa mise hors tension</p>
+
+
+
+<p><a class="deplier" href="#">Utiliser l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<ol>
+
+<li>Cliquez sur <b>Démarrer</b>, puis sur <b>Arrêter</b>.</li>
+
+
+
+<li>Dans la liste <b>Options</b>, sélectionnez une raison. </li>
+
+<li>Dans la zone <b>Commentaire</b>, tapez un commentaire, puis cliquez sur <b>OK</b>.</li>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+
+
+<ul>
+
+<li>Ne mettez pas votre ordinateur hors tension avant l'apparition du message «&nbsp;Vous pouvez maintenant éteindre votre ordinateur en toute sécurité&nbsp;». Windows stocke des données importantes en mémoire pendant que le système fonctionne et doit écrire ces données sur le disque dur avant l'arrêt de l'ordinateur. Lorsque les données sont enregistrées, Windows vous signale que vous pouvez éteindre l'ordinateur.</li>
+
+</ul>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<p> Vous pouvez fournir des commentaires détaillés sur la raison de la mise hors tension dans la zone <b>Commentaire</b>. Vous êtes invité à compléter cette zone lorsque vous choisissez <b>Autre</b> dans la zone <b>Option</b>.</p>
+
+
+
+<li>Pour fermer votre ordinateur, vous pouvez aussi appuyer sur les touches CTRL+ALT+SUPPR, puis cliquer sur <b>Arrêter</b> dans la fenêtre qui s'affiche.</li>
+
+</ul>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<p><a class="deplier" href="#">Utiliser une ligne de commandes</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+	<li>Tapez&nbsp;:
+
+	<p><nobr><b>shutdown</b> [<b>-l </b>| <b>-s</b> |<b>-r</b> | <b>-a</b>] [<b>-f</b>] [<b>-m </b><b>\\</b><i>Nom_ordinateur</i>] [<b>-t</b> <i>xx</i>] [<b>-c</b> &quot;<i>message</i>&quot;] [<b>-d</b> [<b>u</b>][<b>p</b>]<b>:</b><i>xx</i><b></b>:<i>yy</i>] </nobr></p></li>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>-l</b></td>
+
+<td>Déconnecte l'utilisateur courant (valeur par défaut). Si le paramètre <b>-m </b><i>Nom_ordinateur</i> est utilisé, il est exécuté prioritairement.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-s</b></td>
+
+	<td>Ferme l'ordinateur local.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-r</b></td>
+
+	<td>Redémarre l'ordinateur après son arrêt.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-a</b></td>
+
+	<td>Abandonne la procédure d'arrêt. Ignore les autres paramètres, excepté <b>-l</b> et <i>Nom_ordinateur</i>. Vous pouvez utiliser le paramètre <b>-a</b> uniquement durant la temporisation.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-f</b></td>
+
+	<td>Force la fermeture des applications en cours d'exécution.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-m </b>[\\<i>Nom_ordinateur</i>]</td>
+
+	<td>Désigne l'ordinateur à arrêter.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-t</b> <i>xx</i></td>
+
+	<td>Règle le temporisateur pour que le système soit arrêté dans <i>xx</i> secondes. La valeur par défaut est 20 secondes.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-c</b> <b>&quot;</b><i>message</i><b>&quot;</b></td>
+
+	<td>Spécifie le message qui doit s'afficher dans la zone Message de la fenêtre d'arrêt du système. Vous disposez de 127&nbsp;caractères maximum. Encadrez le message de guillemets.</td>
+
+</tr>
+
+<tr>
+
+<td><b>-d</b> [<b>u</b>][<b>p</b>]<b>:</b><i>xx</i><b>:</b><i>yy</i></td>
+
+	<td>Affiche la liste des codes raison de l'arrêt. Le tableau suivant présente la liste des différentes valeurs.
+
+	<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td> <b>u</b></td>
+
+<td>Indique un code utilisateur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>p</b></td>
+
+<td>Indique un code d'arrêt planifié.</td>
+
+</tr>
+
+<tr>
+
+<td><i>xx</i></td>
+
+<td>Spécifie le code raison principal (0-255).</td>
+
+</tr>
+
+<tr>
+
+<td><i>yy</i></td>
+
+<td>Spécifie le code raison secondaire (0-65536).</td>
+
+</tr>
+
+</table>
+
+</td>
+
+</tr>
+
+</table>
+
+	
+
+</ol>
+
+<h2>Exemple</h2>
+
+
+
+<p>Pour arrêter \\MonServeur dans 60&nbsp;secondes, forcer la fermeture des applications en cours d'exécution, redémarrer l'ordinateur arrêté, indiquer un code utilisateur, signaler que l'arrêt est planifié, consigner le code raison principal&nbsp;125 et le code raison secondaire&nbsp;1, tapez&nbsp;:</p>
+
+
+
+<p><b>shutdown -r -f -m \\MonServeur -t 60 -d up:125:1 </b></p>
+
+
+
+
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+	<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+    <li>
+
+    Si vous indiquez un code raison principal et secondaire, vous devez tout d'abord définir ces codes raison sur chacun des ordinateurs que vous prévoyez de fermer pour cette raison en particulier. S'ils ne sont pas définis sur l'ordinateur cible, l'Observateur d'événements ne peut pas consigner le texte de la raison correspondante. 
+
+    </li>
+
+    
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="rrcmgt.htm">Gérer le Moniteur d&#x27;événement de mise hors tension à partir de la ligne de commande</a></li><li><a href="../evconcepts/event_overview.htm">Observateur d&#x27;événements</a></li><li><a href="../ntcmds/shutdown.htm">Shutdown</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+
+
+</body>
+
+</html>
+
+ 
+

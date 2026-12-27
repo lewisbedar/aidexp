@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Rasdial</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="rasdial">Rasdial</a></h1>
+
+<p>Vous pouvez automatiser le processus de connexion de n'importe quel client Microsoft à l'aide d'un fichier de commande simple et de la commande <b>rasdial</b>. La commande <b>rasdial</b> démarre une connexion réseau à l'aide d'une entrée spécifiée.</p>
+
+<h2>Syntaxe</h2>
+
+<p>
+<b>rasdial</b> <i>nomconnexion</i> [<i>nomutilisateur</i> [<i>motdepasse</i> | <b>*</b>]] [<b>/domain:</b><i>domaine</i>] [<b>/phone:</b><i>numérotéléphone</i>] [<b>/callback:</b><i>numérorappel</i>] [<b>/phonebook:</b><i>cheminannuairetéléphonique</i>] [<b>/prefixsuffix</b>]</p>
+
+<p>
+Pour déconnecter une connexion réseau, la commande <b>rasdial</b> utilise la syntaxe suivante&nbsp;:</p>
+
+<p>
+<b>rasdial</b> [<i>nomconnexion</i>] <b>/disconnect</b> </p>
+
+<h2>Paramètres</h2>
+
+<dl>
+<dt>
+Aucun</dt>
+<dd>
+Utilisée sans options, la commande <b>rasdial</b> affiche l'état des connexions en cours.</dd>
+<dt>
+<i>nomconnexion</i></dt>
+<dd>
+Spécifie une entrée du fichier .pbk en cours situé dans le dossier <i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">systemroot</a></i>\System32\Ras. Si le nom de la connexion contient des espaces ou des caractères spéciaux, entourez-le de guillemets (").
+<p>
+Le fichier Rasphone.pbk est utilisé, sauf si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée. Si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée, c'est le fichier <i>nomutilisateur</i>.pbk qui est utilisé. Le nom est affiché dans la barre de titre Rasphone si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée. Des numéros sont ajoutés en cas de conflit de noms.</p>
+
+</dd>
+<dt>
+<i>nomutilisateur</i> [<i>motdepasse</i> | <b>*</b>]</dt>
+<dd>
+Spécifie un nom d'utilisateur et un mot de passe avec lesquels se connecter. Si un astérisque est utilisé, le système demande un mot de passe à l'utilisateur, mais n'affiche pas les caractères tapés.</dd>
+<dt>
+<b>/domain:</b><i>domaine</i></dt>
+<dd>
+Spécifie le domaine de l'emplacement du compte d'utilisateur.
+<p>
+Si celui-ci est absent, la dernière valeur de la zone <b>Domaine</b> de la boîte de dialogue <b>Se connecter à</b> est utilisée.</p></dd>
+<dt>
+<b>/phone:</b><i>numérotéléphone</i></dt>
+<dd>
+Remplace le numéro de téléphone de l'entrée dans Rasphone.pbk par le numéro de téléphone spécifié.</dd>
+<dt>
+<b>/callback:</b><i>numérorappel</i></dt>
+<dd>
+Remplace le numéro de téléphone de rappel de l'entrée dans Rasphone.pbk par le numéro de téléphone de rappel spécifié.</dd>
+<dt>
+<b>/disconnect</b></dt>
+<dd>
+Déconnecte l'entrée spécifiée.</dd>
+<dt>
+/<b>phonebook</b>:<i>cheminannuairetéléphonique</i></dt>
+<dd>
+Spécifie le chemin d'accès du fichier de l'annuaire téléphonique. Celui par défaut est <i>systemroot</i>\System32\Ras\<i>nomutilisateur</i>.pbk. Vous pouvez spécifier un chemin complet vers le fichier.</dd>
+<dt>
+<b>/prefixsuffix</b></dt>
+<dd>
+Applique au numéro de téléphone les paramètres de numérotation de l'emplacement TAPI actuel. Ces paramètres sont configurés dans Téléphonie, situé dans le Panneau de configuration. Cette option est désactivée par défaut.</dd>
+</dl>
+<h2><a name="rasdial__examples"></a>Exemples de Rasdial</h2>
+
+<p>
+Pour vous connecter à l'entrée BUREAU du fichier Rasphone.pbk, tapez&nbsp;: </p>
+
+<p>
+<b>rasdial bureau</b></p>
+
+<p>
+Pour vous connecter à l'entrée BUREAU2 du fichier Rasphone.pbk et spécifier un numéro de rappel, tapez&nbsp;: </p>
+
+<p>
+<b>rasdial "bureau 2" /rappel:555-0100</b></p>
+
+<p>
+Pour vous déconnecter de l'entrée BUREAU DE L'EST, tapez&nbsp;:</p>
+
+<p>
+<b>rasdial "BUREAU DE L'EST" /d</b></p>
+
+<p class="note">Remarque</p>
+
+<p>Les fonctionnalités suivantes de Rasphone.exe ne sont pas prises en charge avec <b>rasdial</b>&nbsp;:</p>
+
+<ul>
+<li>les entrées qui requièrent l'entrée utilisateur en mode Terminal lors de la séquence de numérotation&nbsp;;</li>
+<li>la numérotation assistée par un opérateur ou la numérotation manuelle.</li>
+</ul>
+
+</body>
+</html>

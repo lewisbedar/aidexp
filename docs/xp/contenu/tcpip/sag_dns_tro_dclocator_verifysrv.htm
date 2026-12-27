@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>V&eacute;rifier les enregistrements de ressource DNS requis pour l'adh&eacute;sion de l'ordinateur &agrave; un domaine Active Directory</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour v&eacute;rifier les enregistrements de ressource DNS requis pour l'adh&eacute;sion de l'ordinateur &agrave; un domaine Active Directory.</p>
+
+
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez&nbsp;:
+
+<p><b>nslookup</b></p></li>
+
+<li>&Agrave; l'invite suivante, tapez&nbsp;:</li>
+
+
+
+<p><b>set q=</b><i>type_enregistrement_ressource</i></p>
+
+
+
+<li>&Agrave; l'invite suivante, tapez&nbsp;:</li>
+
+
+
+<p><b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_Active_Directory</i></p>
+
+
+
+<li>Consultez la sortie de la requ&ecirc;te d'emplacement du service (SRV) pr&eacute;c&eacute;dente et d&eacute;terminez si une action suppl&eacute;mentaire est requise en fonction de l'&eacute;chec ou du succ&egrave;s de la requ&ecirc;te pr&eacute;c&eacute;dente.
+
+	<ul>
+
+		<li>En cas de succ&egrave;s de la requ&ecirc;te, consultez les enregistrements de ressource d'emplacement de service (SRV) renvoy&eacute;s dans la requ&ecirc;te pour d&eacute;terminer si tous les contr&ocirc;leurs de domaine de votre domaine Active Directory sont inclus et inscrits &agrave; l'aide d'adresses IP valides.</li>
+
+		<li>En cas d'&eacute;chec de la requ&ecirc;te, poursuivez la r&eacute;solution des probl&egrave;mes de mise &agrave; jour dynamique ou de serveur DNS pour d&eacute;terminer la cause exacte du probl&egrave;me.</li>
+
+	</ul>
+
+</li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description&nbsp;:</th>
+
+</tr>
+
+<tr>
+
+<td><b>nslookup</b></td>
+
+<td>Nom de la commande.</td>
+
+</tr>
+
+<tr>
+
+<td><b>set q=</b></td>
+
+<td>Commande d'envoi de la requ&ecirc;te au serveur racine.</td>
+
+</tr>
+
+<tr>
+
+<td><i>type_enregistrement_ressource</i></td>
+
+<td>Type d'<a class="glossaire" role="button" tabindex="0" title="Structure de base de données DNS standard qui contient les informations utilisées pour traiter les requêtes DNS. Par exemple, un enregistrement de ressource de type adresse (A) contient l&#x27;adresse IP correspondant à un nom d&#x27;hôte. La plupart des types d&#x27;enregistrements de ressources de base sont définis dans la RFC 1035, mais des types RR supplémentaires ont été définis dans d&#x27;autres RFC et approuvés pour une utilisation avec DNS.">resource record (RR)</a> qui doit &ecirc;tre appliqu&eacute; comme filtre au cours des recherches ult&eacute;rieures.
+
+<p>Par exemple, si vous souhaitez limiter les requ&ecirc;tes de noms ult&eacute;rieures de mani&egrave;re &agrave; appliquer un filtre et renvoyer uniquement les enregistrements de ressource d'emplacement de service (SRV) qui utilisent un nom sp&eacute;cifique, tapez ce qui suit&nbsp;:</p>
+
+
+
+<p><b>set q=srv</b></p></td>
+
+<tr>
+
+<td><b>_ldap._tcp.dc._msdcs.</b><i>nom_domaine_Active_Directory</i></td>
+
+<td>Nom DNS configur&eacute; pour &ecirc;tre utilis&eacute; avec votre domaine Active Directory et tout contr&ocirc;leur de domaine qui lui est associ&eacute;.
+
+<p>Par exemple, si le nom de domaine DNS de votre domaine Active Directory est exemple.microsoft.com, tapez ce qui suit&nbsp;:</p>
+
+
+
+<p><b>_ldap._tcp.dc._msdcs.exemple.microsoft.com</b>.</p></td>
+
+</tr>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe compl&egrave;te de cette commande, tapez &agrave; l'invite de commandes&nbsp;:<br>
+
+
+
+<p><b>nslookup /help</b></p>
+
+
+
+</li>
+
+<li>Dans certains cas, la proc&eacute;dure pr&eacute;c&eacute;dente renvoie plusieurs d&eacute;passements de d&eacute;lai. Notamment, lorsque la recherche indirecte n'est pas configur&eacute;e pour les serveurs DNS prenant en charge le m&ecirc;me domaine DNS que votre domaine Active Directory.</li>
+
+<li>L'exemple suivant illustre une sortie de ligne de commande pour une session nslookup, utilis&eacute;e pour v&eacute;rifier les enregistrements de ressource d'emplacement de service (SRV) qui sont inscrits par les contr&ocirc;leurs de domaine. Dans cet exemple, les deux contr&ocirc;leurs de domaine sont dc1 et dc2 et sont enregistr&eacute;s pour le domaine &laquo;&nbsp;exemple.microsoft.com&nbsp;&raquo;.
+
+<pre><code>
+
+C:\nslookup
+
+Serveur par d&eacute;faut :  dc1.exemple.microsoft.com
+
+Adresse&nbsp;:  10.0.0.14
+
+ set type=srv
+
+ _ldap._tcp.dc._msdcs.exemple.microsoft.com
+
+Serveur&nbsp;:  dc1.exemple.microsoft.com
+
+Adresse&nbsp;:  10.0.0.14
+
+_ldap._tcp.dc._msdcs.exemple.microsoft.com   SRV emplacement du service :
+
+          priority       = 0
+
+          weight         = 0
+
+          port           = 389
+
+          svr nomhote   = dc1.exemple.microsoft.com
+
+_ldap._tcp.dc._msdcs.exemple.microsoft.com   SRV emplacement du service :
+
+          priority       = 0
+
+          weight         = 0
+
+          port           = 389
+
+          svr nomhote   = dc2.exemple.microsoft.com
+
+dc1.exemple.microsoft.com     adresse Internet = 10.0.0.14
+
+dc2.exemple.microsoft.com     adresse Internet = 10.0.0.15
+
+</code></pre>
+
+</li>
+
+<li>L'utilitaire de ligne de commande <a class="glossaire" role="button" tabindex="0" title="Outil de ligne de commande utilisé pour établir un diagnostic de l&#x27;infrastructure DNS (Domain Name System).">Nslookup</a> est un outil standard pr&eacute;sent dans la plupart des impl&eacute;mentations de service DNS. Il offre la possibilit&eacute; d'ex&eacute;cuter des requ&ecirc;tes de test sur des serveurs DNS et d'obtenir des r&eacute;ponses d&eacute;taill&eacute;es dans ses r&eacute;sultats. Ces informations sont utiles pour solutionner les probl&egrave;mes de r&eacute;solution de nom, v&eacute;rifier que les enregistrements de ressource sont correctement ajout&eacute;s ou mis &agrave; jour dans une zone et d&eacute;boguer d'autres probl&egrave;mes li&eacute;s au serveur.</li>
+
+<li>V&eacute;rifiez que les enregistrements de ressources utilis&eacute;s pour inscrire des services et des h&ocirc;tes essentiels, tels que les contr&ocirc;leurs de domaine, sont correctement ajout&eacute;s aux zones.
+
+<p>Dans certains cas, il est possible que vous deviez ajouter ou v&eacute;rifier manuellement l'inscription des enregistrements de ressource SRV utilis&eacute;s pour prendre en charge les contr&ocirc;leurs de domaine.</p>
+
+
+
+<p>Pour ajouter les enregistrements de ressources SRV qui ont &eacute;t&eacute; cr&eacute;&eacute;s pour un contr&ocirc;leur de domaine, ouvrez et affichez le fichier Netlogon.dns, cr&eacute;&eacute; par l'Assistant Installation de Active Directory lorsqu'un ordinateur serveur est promu au titre de contr&ocirc;leur de domaine. Ce fichier se trouve dans l'emplacement suivant&nbsp;:</p>
+
+
+
+<p class="indent">
+
+<i><a class="glossaire" role="button" tabindex="0" title="Chemin d&#x27;accès et nom du dossier dans lequel se situent les fichiers système Windows. Généralement, il s&#x27;agit de C:\Windows, bien que vous puissiez désigner un lecteur ou un dossier différent quand vous installez Windows. Vous pouvez utiliser la valeur &lt;i&gt; &lt;nobr&gt;%systemroot%&lt;/nobr&gt; &lt;/i&gt; pour substituer l&#x27;emplacement réel du dossier qui contient les fichiers système de Windows. Pour identifier votre dossier racinesystème, cliquez sur &lt;b&gt;Démarrer&lt;/b&gt;, sur &lt;b&gt;Exécuter&lt;/b&gt;, tapez &lt;b&gt;%racinesystème%&lt;/b&gt;, puis cliquez sur &lt;b&gt;OK&lt;/b&gt;.">racine_syst&egrave;me</a></i>\System32<wbr>\Config<wbr>\Netlogon.dns
+
+</p></li>
+
+<li>Le service Ouverture de session r&eacute;seau sur chaque contr&ocirc;leur de domaine inscrit le nombre appropri&eacute; d'enregistrements de ressource DNS diff&eacute;rents sur les serveurs DNS. Pour plus d'informations au sujet de ces enregistrements et sur les mises &agrave; jour de DNS par le service Ouverture de session r&eacute;seau, consultez la <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=457" title="Sur http://www.microsoft.com/, recherchez « Windows DNS »" target="_blank" rel="noopener">page de Windows DNS</a> sur le site Web de Microsoft <span class="printOnly">(sur http://www.microsoft.com/, recherchez &laquo;&nbsp;Windows DNS&nbsp;&raquo;)</span>.</li>
+
+</ul>
+
+
+
+<p><a id="relTopics" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+

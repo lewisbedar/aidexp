@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Désinstallation de Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="wr_reinstallingmsmq">Désinstallation de Message Queuing</a></h1>
+
+<p>Pour désinstaller le logiciel Message Queuing sur un ordinateur, vous devez tout d'abord disposer de l'<a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisation</a> Supprimer des Objets de Configuration MSMQ. Pour plus d'informations sur les autorisations d'installation, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_Installationpermissions">Autorisations d'installation</a>.</p>
+
+<h2><a name="H2_52611960"></a>Exécution du programme d'installation de Message Queuing</h2>
+
+<p>Vous désinstallez Message Queuing à l'aide de <b>Ajouter ou supprimer des programmes</b> dans le Panneau de configuration. Lorsque vous désinstallez Message Queuing sur un ordinateur, le programme d'installation de Message Queuing supprime de Active Directory et de l'ordinateur local, toutes les files d'attente (y compris les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui n&#x27;est pas publiée dans Active Directory et qui n&#x27;est accessible qu&#x27;aux applications qui peuvent accéder au nom de format complet du nom de la file d&#x27;attente.">files d'attente privées</a>) et tous les messages pour cet ordinateur. Toutefois, aucun fichier Message Queuing n'est supprimé des dossiers \Windows\System32 et \Windows\System32\Drivers.</p>
+
+<p>Lorsque vous désinstallez un serveur Message Queuing, tous les <a class="glossaire" role="button" tabindex="0" title="Entité, par exemple un fichier, un dossier, un dossier partagé, une imprimante ou un objet Active Directory, identifiée par un jeu nommé et distinct d&#x27;attributs. Les attributs d&#x27;un objet Fichier, par exemple, couvrent son nom, son emplacement et sa taille tandis que les attributs d&#x27;un objet Utilisateur Active Directory peuvent comporter le prénom, le nom et l&#x27;adresse de &lt;nobr&gt;messagerie&lt;/nobr&gt; de l&#x27;utilisateur. &lt;p&gt;Pour OLE et ActiveX, un objet peut aussi être n&#x27;importe quel élément d&#x27;information qui peut être lié (incorporé) à un autre objet.&lt;/p&gt;">objets</a> Ordinateur applicables (les objets MSMQ Configuration et MSMQ Settings) sont également supprimés et le nom du serveur est retiré des listes de routage des messages des clients qui utilisent ce serveur.</p>
+
+<p>Pour plus d'informations sur la désinstallation du logiciel Message Queuing, consultez&nbsp;<a id="specLoc" href="msmq_inst_remove_msmq.htm">Désinstallation de Message Queuing</a>.</p>
+
+<p>Vous pouvez également désinstaller individuellement certains sous-composants Message Queuing en exécutant <b>Ajouter ou supprimer des programmes</b> et en désactivant les cases à cocher des sous-composants applicables dans l'Assistant Composants de <noloc>Windows</noloc>. Pour plus d'informations sur les sous-composants Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_subcomponentinstall">Sous-composants pour l'installation de Message Queuing</a>.</p>
+
+<h2><a name="H2_52613063"></a>Suppression d'objets Message Queuing de Active Directory</h2>
+
+<p>Si vous ne pouvez pas désinstaller le logiciel Message Queuing d'un ordinateur, par exemple lors d'une défaillance matérielle ou si vous n'avez plus un accès physique à l'ordinateur, vous pouvez supprimer de Active Directory les objets Message Queuing pour l'ordinateur. Lorsque vous supprimez les objets Message Queuing de Active Directory, toutes les files d'attente et les messages situés sur l'ordinateur local sont également supprimés.</p>
+
+<p>Pour plus d'informations sur les objets Message Queuing, leur emplacement de création et leur emplacement dans Active Directory, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a>.</p>
+
+<p>Pour plus d'informations sur la suppression des objets pour Message Queuing dans Active Directory, consultez&nbsp;<a id="specLoc" href="msmq_comp_remove_computer.htm">Pour supprimer des objets Message Queuing de Active Directory</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Vous ne devez pas supprimer les objets MsmqServices sauf si vous supprimez Message Queuing de tous les ordinateurs de votre société. Cet objet est l'objet «&nbsp;entreprise&nbsp;» pour Message Queuing.
+    </li>
+</ul>
+
+</body>
+</html>

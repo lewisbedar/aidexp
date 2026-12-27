@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Stacks</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Stacks</h1>
+
+
+
+<p>Prend en charge l'utilisation dynamique de piles de données pour traiter les interruptions liées au matériel. Pour utiliser cette variable d'environnement, placez-la dans votre fichier Config.nt.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>stacks=</b><i>n</i>,<i>s</i> </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>n</i></dt>
+
+
+
+	<dd>Indique le nombre de piles. Les valeurs valides pour <i>n</i> sont 0 et les nombres de 8 à 64.</dd>
+
+
+
+	<dt><i>s</i></dt>
+
+
+
+	<dd>Indique la taille en octets de chaque pile. Les valeurs valides pour <i>s</i> sont 0 et les nombres de 32 à 512.</dd>
+
+
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Paramètres par défaut
+
+	<p>
+
+Le tableau ci-dessous répertorie les paramètres par défaut de la commande <b>stacks</b>.</p>
+
+<table>
+
+<tr>
+
+<th>Ordinateur</th>
+
+<th>Stacks</th>
+
+</tr>
+
+<tr>
+
+<td>IBM PC, IBM PC/XT, IBM PC portable</td>
+
+<td>0,0 </td>
+
+</tr>
+
+<tr>
+
+<td>Autre</td>
+
+<td>9,128 </td>
+
+</tr>
+
+</table>
+
+    </li>
+
+    <li>
+
+    Cas particuliers d'allocation de piles
+
+	<p>
+
+Lorsqu'il reçoit une interruption matérielle, <noloc>Windows&nbsp;XP</noloc> alloue une seule des piles spécifiées. Lorsque vous affectez la valeur 0 à <i>n</i> et <i>s</i>, <noloc>Windows&nbsp;XP</noloc> n'alloue pas de piles. Si les valeurs affectées sont égales à&nbsp;0, chaque programme en cours d'exécution doit disposer de suffisamment d'espace de pile pour les pilotes d'interruption matérielle de l'ordinateur. De nombreux ordinateurs fonctionnent correctement et économise de la mémoire pour les programmes en affectant la valeur&nbsp;0 à <i>n</i> et <i>s</i>. Toutefois, si votre ordinateur montre des signes d'instabilité avec cette valeur, revenez aux valeurs par défaut. </p>
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour allouer 8&nbsp;piles de 512&nbsp;octets chacune pour le traitement des interruptions liées au matériel, ajoutez la commande ci-dessous au fichier Config.nt&nbsp;: </p>
+
+<p>
+
+<b>stacks=8,512 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+

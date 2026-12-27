@@ -1,0 +1,207 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exe2bin</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Exe2bin</h1>
+
+
+
+<p>Convertit les fichiers .exe (exécutables) au format binaire.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>exe2bin</b> [<i>lecteur1</i><b>:</b>][<i>chemin1</i>]<i>FichierEntrée</i> <wbr>[[<i>lecteur2</i><b>:</b>][<i>chemin2</i>]<i>FichierSortie</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt>[<i>lecteur1</i><b>:</b>][<i>chemin1</i>]<i>FichierEntrée</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier d'entrée que vous souhaitez convertir. <i>FichierEntrée</i> est obligatoire.</dd>
+
+
+
+	<dt>[<i>lecteur2</i><b>:</b>][<i>chemin2</i>]<i>FichierSortie</i></dt>
+
+
+
+	<dd>Indique l'emplacement et le nom du fichier de sortie que vous souhaitez créer. </dd>
+
+	
+
+<dt><b>/?</b></dt><dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    <b>Exe2bin</b> est incluse à l'intention des programmeurs de logiciel. Les simples utilisateurs n'en ont généralement pas besoin.
+
+    </li>
+
+	<li>
+
+	Les restrictions suivantes s'appliquent quand vous utilisez <b>exe2bin</b>&nbsp;: 
+
+<ul>
+
+<li>Le fichier d'entrée doit se présenter sous le format .exe valide produit par l'éditeur de liens et ne doit pas être compressé.</li>
+
+
+
+<li>Le code résident ou actuel ainsi que les parties de données du fichier combinées doivent compter moins de 64 ko.</li>
+
+
+
+<li>Il ne doit pas y avoir de segment <b>stack</b>.</li>
+
+</ul>
+
+	</li>
+
+	<li>
+
+<b>Exe2bin</b> effectue les actions spécifiques suivantes, suivant les valeurs que vous utilisez pour les paramètres <i>FichierEntrée</i> et <i>FichierSortie</i>&nbsp;: 
+
+<ul>
+
+<li>L'extension de fichier par défaut pour <i>FichierEntrée</i> est .exe. <b>Exe2bin</b> convertit le <i>FichierEntrée</i> .exe en fichier au format .bin (c'est-à-dire, une image mémoire du programme) et stocke ce fichier de sortie à l'endroit et sous le nom spécifiés pour [<i>lecteur2</i><b>:</b>][<i>chemin2</i>]<i>FichierSortie</i>.</li>
+
+
+
+<li>Si vous ne spécifiez ni <i>lecteur2</i> ni <i>chemin2</i>, <b>exe2bin</b> écrit le fichier de sortie sur le lecteur et dans le répertoire en cours.</li>
+
+
+
+<li>Si vous ne spécifiez pas de nom de fichier pour <i>FichierSortie</i>, <b>exe2bin</b> utilise le nom de fichier <i>FichierEntrée</i>.</li>
+
+
+
+<li>L'extension par défaut du nom de fichier spécifié pour le paramètre <i>FichierSortie</i> est .bin.</li>
+
+</ul>
+
+	</li>
+
+	<li>
+
+Les types de conversions suivants sont pris en charge&nbsp;: 
+
+
+
+<ul>
+
+<li>Si vous ne spécifiez pas CS:IP dans le fichier .exe, <b>exe2bin</b> procède à une conversion binaire pure. Si le programme contient des instructions nécessitant un repositionnement de segment, <b>exe2bin</b> vous invite à spécifier la valeur de résolution. Cette valeur représente le segment absolu où le programme doit être chargé. Vous pouvez utiliser le programme résultant uniquement lorsque vous le chargez à l'adresse mémoire absolue spécifiée par votre programme. L'interpréteur de commandes ne peut pas le charger.</li> 
+
+
+
+<li>Si vous spécifiez CS:IP en tant que 0000:100H, le fichier est exécuté comme un fichier .com avec le pointeur d'instruction établi à 100H par l'instruction d'assemblage <b>ORG</b>. N'omettez pas l'extension .com dans <i>FichierSortie</i>. Aucune correction de segment n'est autorisée, car les fichiers .com doivent être capables de repositionner les segments. Cela signifie que les fichiers .com doivent remplir les conditions d'entrée expliquées dans la documentation Microsoft Macro Assembler. L'interpréteur de commandes peut alors charger et exécuter le programme comme s'il s'agissait d'un des programmes .com fournis sur le disque <noloc>Windows&nbsp;XP</noloc>.</li>
+
+</ul>
+
+	</li>
+
+    </ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

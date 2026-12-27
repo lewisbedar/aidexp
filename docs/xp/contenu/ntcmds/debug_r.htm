@@ -1,0 +1,487 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: r (register)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: r (register)</h1>
+
+
+
+<p>Affiche ou modifie le contenu d'un ou de plusieurs registres de l'unité du processeur central (CPU, <i>Central Processor Unit</i>).  Utilisée sans paramètre, la commande <b>r</b> affiche le contenu de tous les registres et indicateurs de la zone de stockage des registres, l'état de tous les indicateurs et la forme décodée de l'instruction à l'adresse actuelle.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>r</b> [<i>Registre</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>Registre </i></dt>
+
+
+
+	<dd>Indique le nom du registre contenant les informations à afficher.</dd>
+
+
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Utilisation de la sous-commande <b>r</b>
+
+	<p>
+
+Si vous indiquez un registre, Debug.exe affiche la valeur 16 bits de ce registre en notation hexadécimale ainsi qu'un signe deux-points comme invite. Si vous voulez remplacer la valeur contenue dans le registre par une autre valeur, tapez cette dernière et appuyez sur ENTRÉE. Sinon, appuyez sur ENTRÉE pour revenir à l'invite <b>debug</b>. </p>
+
+	</li>
+
+	<li>
+
+	Registres x86 valides
+
+	<p>
+
+Le tableau suivant répertorie les registres x86 admis pour <i>Registre</i>.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>ax</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>bp</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>bx</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>cs</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>cx</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>di</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>ds</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>dx</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>es</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>f</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>ip</b></td>
+
+</tr>
+
+<tr>
+
+<td><b>pc</b></td>
+
+</tr>
+
+<tr>
+
+<td><b>si</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>sp</b></td>
+
+
+
+</tr>
+
+<tr>
+
+<td><b>ss</b></td>
+
+
+
+</tr>
+
+</table>
+
+<p>
+
+Si vous spécifiez un registre n'apparaissant pas dans la liste ci-dessus, Debug.exe affiche le message suivant : </p>
+
+<p>
+
+<code>br erreur </code></p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>f</b> à la place d'un registre
+
+	<p>
+
+Si vous tapez <b>f</b> à la place d'un registre, Debug.exe affiche la valeur courante de chaque indicateur sous forme de code à deux lettres, puis l'invite de <b>debug</b>. Pour changer la valeur d'un indicateur, tapez le code à deux lettres approprié choisi dans le tableau ci-dessous. </p>
+
+<table width="100%">
+
+<tr>
+
+<th>Nom d'indicateur</th>
+
+<th>Définir</th>
+
+<th>Effacer</th>
+
+</tr>
+
+<tr>
+
+<td>Dépassement de capacité</td>
+
+<td><b>ov</b></td>
+
+<td><b>nv</b></td>
+
+</tr>
+
+<tr>
+
+<td>Direction</td>
+
+<td><b>dn</b> (décrément)</td>
+
+<td><b>up</b> (incrément)</td>
+
+</tr>
+
+<tr>
+
+<td>Interruptions</td>
+
+<td><b>ei</b> (activé)</td>
+
+<td><b>di</b> (désactivé)</td>
+
+</tr>
+
+<tr>
+
+<td>Signe</td>
+
+<td><b>ng</b> (négatif)</td>
+
+<td><b>pl</b> (positif)</td>
+
+</tr>
+
+<tr>
+
+<td>Zéro</td>
+
+<td><b>zr</b></td>
+
+<td><b>nz</b></td>
+
+</tr>
+
+<tr>
+
+<td>Report auxiliaire</td>
+
+<td><b>ac</b></td>
+
+<td><b>na</b></td>
+
+</tr>
+
+<tr>
+
+<td>Parité</td>
+
+<td><b>pe</b> (paire)</td>
+
+<td><b>po</b> (impaire)</td>
+
+</tr>
+
+<tr>
+
+<td>Report</td>
+
+<td><b>cy</b></td>
+
+<td><b>nc</b></td>
+
+</tr>
+
+</table>
+
+<p>
+
+Vous pouvez taper des nouvelles valeurs d'indicateur dans n'importe quel ordre. Vous n'avez pas besoin de séparer ces valeurs par des espaces. Pour mettre fin à la sous-commande <b>r</b>, appuyez sur ENTRÉE. Tous les indicateurs pour lesquels vous ne spécifiez pas de nouvelles valeurs restent inchangés. </p>
+
+	</li>
+
+	<li>
+
+	Messages affichés par la sous-commande <b>r</b>
+
+	<p>
+
+Si vous spécifiez plus d'une valeur pour un indicateur, Debug.exe affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>df erreur </code></p>
+
+<p>
+
+Si vous spécifiez un code d'indicateur qui n'apparaît pas dans le tableau ci-dessus, Debug.exe affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>bf erreur </code></p>
+
+<p>
+
+Dans les deux cas, Debug.exe ne tient compte d'aucun paramètre spécifié après l'entrée non valide. </p>
+
+	</li>
+
+	<li>
+
+	Paramètres par défaut de Debug.exe
+
+	<p>
+
+Lorsque vous démarrez Debug.exe, les registres segments sont établis au bas de la mémoire libre, le pointeur d'instruction est établi à 0100h, tous les indicateurs sont désactivés et les registres restants sont remis à zéro, à l'exclusion de <b>sp</b>, qui est établi à FFEEh. </p>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur l'affichage du contenu d'une partie de la mémoire à l'aide de la sous-commande <b>d</b>, consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur le désassemblage des octets à l'aide de la sous-commande <b>u</b>, consultez Rubriques connexes.
+
+	</li>
+
+	</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Si l'adresse actuelle est CS:11A, l'affichage se présente sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>AX=0E00 BX=00FF CX=0007 DX=01FF SP=039D BP=0000 SI=005C DI=0000 <br> DS=04BA ES=04BA SS=04BA CS=O4BA IP=011A  NV UP DI NG NZ AC PE NC <br> 04BA:011A  CD21          INT     21 </code></p>
+
+<p>
+
+Pour examiner l'état des indicateurs uniquement, tapez&nbsp;: </p>
+
+<p>
+
+<b>rf </b></p>
+
+<p>
+
+Debug.exe affiche les informations sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>NV UP DI NG NZ AC PE NC - _ </code></p>
+
+<p>
+
+Tapez une ou plusieurs valeurs valides d'indicateur, dans n'importe quel ordre, avec ou sans espace. Par exemple&nbsp;: </p>
+
+<p>
+
+<b>nv up di ng nz ac pe nc - pleicy </b></p>
+
+<p>
+
+Debug.exe met fin à la sous-commande <b>r</b> et affiche l'invite <b>debug</b>. Pour visualiser les modifications, tapez <b>r</b> ou <b>rf</b>. Debug.exe affiche les éléments suivants&nbsp;: </p>
+
+<p>
+
+<code>NV UP EI PL NZ AC PE CY - _ </code></p>
+
+<p>
+
+Appuyez sur ENTRÉE pour revenir à l'invite de <b>debug</b>.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_d.htm">Debug : d (dump)</a></li><li><a href="debug_u.htm">Debug : u (unassemble)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

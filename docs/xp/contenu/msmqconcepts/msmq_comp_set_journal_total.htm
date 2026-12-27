@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;finir la limite de la taille de stockage du journal pour les ordinateurs</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour d&eacute;finir la limite de la taille de stockage du journal pour les ordinateurs</p>
+<ol><a name="OL_759460941"></a>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+ 
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>MSMQ</b>.</li>
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li> 
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li> 
+			<li class="branch"><i>VotreOrdinateur</i></li> 
+			<li class="branch">msmq</li> 
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sur la page <b>G&eacute;n&eacute;ral</b>, dans <b>Limites de stockage</b>, activez la case &agrave; cocher <b>Limiter le stockage du journal &agrave; (Ko)</b>, puis tapez la taille totale (en kilo-octets) de tous les messages journal qui peuvent &ecirc;tre stock&eacute;s dans l'ensemble des journaux de l'ordinateur s&eacute;lectionn&eacute;.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_759461208"></a>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal Server sur un contr&ocirc;leur de domaine ou un serveur membre <noloc>Windows&nbsp;2000</noloc> disposant du composant logiciel enfichable. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory n'est pas livr&eacute; avec <noloc>Windows&nbsp;XP</noloc> Professionnel et ne peut pas &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel &agrave; partir de l'installation des Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+<li>Cette proc&eacute;dure ne s'applique pas aux ordinateurs qui fonctionnent en mode groupe de travail ni aux serveurs virtuels en clusters. Vous pouvez d&eacute;finir le quota d'un ordinateur dans un groupe de travail par le biais de la cl&eacute; de Registre <b>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSMQ\Parameters\MachineCache\MachineJournalQuota</b>. Pour changer le quota pour un serveur virtuel, vous devez modifier la cl&eacute; du registre analogue pour les serveurs en clusters.</li>
+<li>Les dossiers cr&eacute;&eacute;s automatiquement pour stocker les copies des messages s'appellent des <i>journaux</i>. Les messages stock&eacute;s dans les journaux s'appellent des <i>messages journal</i>. Lorsque la limite (ou quota) de stockage du journal est atteinte, les messages suppl&eacute;mentaires ne peuvent plus &ecirc;tre envoy&eacute;s vers les journaux de l'ordinateur tant que la taille cumul&eacute;e des messages journal de l'ordinateur n'est pas inf&eacute;rieure &agrave; la limite sp&eacute;cifi&eacute;e.</li>
+<li>Les messages journal stock&eacute;s dans les journaux sources ou de l'ordinateur peuvent inclure des messages non transactionnels sortants. Les messages journal stock&eacute;s dans les journaux cibles ou de file d'attente peuvent inclure des messages entrants, y compris des messages transactionnels.</li>
+<li>Pour plus d'informations sur la d&eacute;finition de la limite de stockage des messages (ou quota) pour un ordinateur, consultez la section Rubriques connexes.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="msmq_mes_set_message_total.htm">Définir la taille limite de stockage des messages pour les ordinateurs</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul>
+</p>
+
+</body>
+</html>
+

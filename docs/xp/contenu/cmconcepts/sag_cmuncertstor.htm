@@ -1,0 +1,154 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Magasins de certificats</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="a_sag_CMunCertStor">Magasins de certificats</a></h1>
+
+<p>
+<noloc>Windows&nbsp;XP</noloc> stocke localement un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> sur l'ordinateur ou le périphérique qui l'a demandé ou, dans le cas d'un utilisateur, sur l'ordinateur ou le périphérique utilisé pour le demander.  L'emplacement de stockage est appelé <a class="glossaire" role="button" tabindex="0" title="En général, stockage permanent qui renferme les certificats, les listes de révocation de certificats et les listes de certificats de confiance.">magasin de certificats</a>. Un magasin de certificats contient généralement plusieurs certificats qui peuvent être émis par différentes <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorités de certification</a>.
+</p>
+<p>
+Grâce au composant logiciel enfichable Certificats, vous pouvez afficher le magasin de certificats d'un utilisateur, d'un ordinateur ou d'un service en fonction du rôle auquel les certificats sont destinés ou en fonction de leurs catégories de stockage logiques. Lorsque vous affichez des certificats en fonction de leurs catégories de stockage, vous pouvez également choisir d'afficher les magasins physiques pour avoir une représentation de la hiérarchie de stockage des certificats. (Cette action est recommandée pour les utilisateurs avancés uniquement.)
+</p>
+<p>
+Si vous disposez des droits d'utilisateur appropriés, vous pouvez importer ou exporter des certificats à partir de n'importe quel dossier du magasin de certificats. En outre, si la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> associée à un certificat est marquée comme étant exportable, vous pouvez l'exporter en même temps que le certificat dans un fichier <a class="glossaire" role="button" tabindex="0" title="Personal Information Exchange Syntax Standard, développé et géré par RSA Data Security, Inc. Cette norme de syntaxe spécifie un format portable pour le stockage ou le transport des clés privées, des certificats et de divers secrets d&#x27;un utilisateur.">PKCS&nbsp;#12</a>.
+</p>
+<p>Windows peut également publier des certificats dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Ceci permet à tous les utilisateurs ou ordinateurs disposant des autorisations appropriées de récupérer le certificat requis.
+</p>
+<p>
+Les certificats peuvent être affichés en fonction de leur rôle ou des magasins logiques, comme l'indique le tableau ci-dessous. L'affichage des certificats par magasins logiques est l'option par défaut dans le composant logiciel enfichable Certificats. (Notez que la liste par rôle ne contient pas tous les rôles possibles.)</p>
+
+<table>
+<tr>
+<th>Afficher par</th>
+<th>Nom du dossier</th>
+<th>Contenu</th>
+</tr>
+<tr>
+<td>Magasin logique</td>
+<td>Personnel</td>
+<td><p>Certificats associés aux clés privées auxquelles vous avez accès. Il s'agit des certificats qui ont été émis pour vous ou pour l'ordinateur ou le service dont vous gérez les certificats.</p> 
+<p>Remarque à l'attention des administrateurs&nbsp;: les ordinateurs d'un domaine Windows&nbsp;2000 Active Directory peuvent avoir des certificats placés automatiquement dans ce magasin via l'inscription automatique définie par la stratégie de groupe. Consultez <a id="specLoc" href="../spolsconcepts/sag_pkpuncerten.htm">Paramètres de demande automatique de certificat</a>.</p></td>
+</tr>
+<tr>
+<td> </td>
+<td>Autorités de certification racine de confiance</td>
+<td>Autorités de certification approuvées de manière implicite. Comprend tous les certificats du magasin des autorités de certification racine tierce partie et les certificats racine émis par votre organisation et Microsoft.
+<p>Si vous êtes un administrateur et souhaitez ajouter des certificats d'autorité de certification tierce partie à ce magasin pour tous les ordinateurs d'un domaine Windows&nbsp;2000 Active Directory, vous pouvez utiliser la stratégie de groupe pour distribuer des certificats racine de confiance à votre organisation. Consultez <a id="specLoc" href="../spolsconcepts/sag_pkpusecertroot.htm">Stratégie de l'Autorité de certification racine de confiance</a>.</p>
+</td>
+</tr>
+<tr>
+<td></td>
+<td>Approbation d'entreprise</td>
+<td>Conteneur des listes de certificats de confiance. Une liste de certificats de confiance offre un mécanisme d'approbation des certificats racines auto-signés émanant d'autres organisations qui limite les rôles pour lesquels ces certificats sont approuvés. Pour plus d'informations sur l'approbation d'entreprise, consultez <a id="specLoc" href="../spolsconcepts/sag_pkpunctl.htm">Stratégie d'approbation d'entreprise</a>.</td>
+</tr>
+<tr>
+<td></td>
+<td>Autorités de certification intermédiaires</td>
+<td>Certificats délivrés à des autorités de certification secondaires.</td>
+</tr>
+<tr>
+<td></td>
+<td>Personnes de confiance</td>
+<td>Certificats délivrés à des personnes ou des entités finales explicitement approuvées.  Le plus souvent, il s'agit de certificats auto-signés ou de certificats approuvés explicitement dans une application telle que Microsoft Outlook.</td>
+</tr>
+<tr>
+<td></td>
+<td>Autres personnes</td>
+<td>Certificats délivrés à des personnes ou des entités finales approuvées implicitement.  Ces certificats doivent faire partie d'une hiérarchie de certification approuvée. Il s'agit le plus souvent de certificats en mémoire cache destinés à des services tels que le Système de fichiers de cryptage où les certificats servent à créer l'autorisation de décryper un fichier crypté.</td>
+</tr>
+<tr>
+<td></td>
+<td>Éditeurs approuvés</td>
+<td>Certificats émis par des autorités de certification qui sont approuvées par des stratégies de restriction logicielle.</td>
+</tr>
+<tr>
+<td></td>
+<td>Certificats plus autorisés</td>
+<td>Il s'agit des certificats que vous avez décidé explicitement de ne pas approuver, soit via la stratégie de restriction logicielle, soit en cliquant sur «&nbsp;Ne pas approuver ce certificat&nbsp;» lorsque la messagerie ou un navigateur Web vous invite à prendre cette décision.</td>
+</tr>
+<tr>
+<td></td>
+<td>Autorités de certification racine tierce partie</td>
+<td>Certificats racine approuvés émis par des autorités de certification autres que Microsoft et votre organisation.</td>
+</tr>
+<tr>
+<td></td>
+<td>Demandes d'inscription de certificat</td>
+<td>Demandes de certificats en attente ou rejetées.</td>
+</tr>
+<tr>
+<td></td>
+<td>Objet utilisateur Active Directory</td>
+<td>Certificats associés à votre objet utilisateur et publiés dans Active Directory.</td>
+</tr>
+
+
+<tr>
+<td>Objet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>Authentification serveur</td>
+<td>Certificats que les programmes serveur utilisent pour s'authentifier auprès des clients.</td>
+</tr>
+<tr>
+<td></td>
+<td>Authentification client</td>
+<td>Certificats que les programmes clients utilisent pour s'authentifier auprès des serveurs.</td>
+</tr>
+<tr>
+<td></td>
+<td>Signature du code</td>
+<td>Certificats associés à des paires de clés utilisées pour signer le contenu actif.</td>
+</tr>
+<tr>
+<td></td>
+<td>Messagerie électronique sécurisée</td>
+<td>Certificats associés à des paires de clés utilisées pour signer les messages électroniques.</td>
+</tr>
+<tr>
+<td></td>
+<td>Système de fichiers de cryptage</td>
+<td>Certificats associés à des paires de clés qui cryptent et décryptent la clé symétrique utilisée pour le cryptage et le décryptage des données par le système de fichiers de cryptage.</td>
+</tr>
+<tr>
+<td></td>
+<td>Récupération de fichier</td>
+<td>Certificats associés à des paires de clés qui cryptent et décryptent la clé symétrique utilisée pour la récupération des données cryptées par le système de fichiers de cryptage.</td>
+</tr>
+</table>
+
+<p>Lorsque vous examinez le contenu d'un magasin de certificats en mode Magasin logique, il peut vous arriver d'y trouver deux copies du même certificat. En effet, le même certificat est stocké dans des magasins physiques différents regroupés sous un même magasin logique&nbsp;; c'est le cas des magasins physiques Registre et Entreprise et du magasin logique Autorités de certification racine de confiance. Lorsque le contenu des différents magasins de certificats physiques est combiné en un seul magasin logique, toutes les instances d'un même certificat sont affichées.</p>
+
+<p>Pour le vérifier, définissez l'option d'affichage qui permet de voir les magasins de certificats physiques&nbsp;; vous remarquez que le certificat figure dans des magasins physiques différents dépendant du même magasin logique. Vous constaterez qu'il s'agit d'un seul et même certificat en comparant les numéros de série.</p>
+
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_cmcertskeys.htm">Création de clés de cryptage et de demandes de certificats</a>, <a id="specLoc" href="sag_cmimportexport.htm">Importation et exportation de certificats</a>, <a id="specLoc" href="sag_cmprocsviewpurpose.htm">Pour afficher les magasins de certificats selon leur rôle</a>, <a id="specLoc" href="sag_cmprocsviewstores.htm">Pour afficher les magasins de certificats en mode Magasin logique</a>, <a id="specLoc" href="sag_cmprocsviewarch.htm">Pour afficher des certificats archivés</a>, <a id="specLoc" href="sag_cmprocsviewphysstores.htm">Pour afficher la structure de stockage des magasins de certificats</a>
+</p>
+
+</body>
+</html>
+
+
+
+
+ 

@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+    <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+        <title>Installer des clients indépendants</title>
+        
+        
+        
+        
+        
+        
+        <link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+            <link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+                
+    </head>
+    <body>
+        <div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+        <p class="proclabel">Pour installer des clients indépendants</p>
+        <ol>
+            <a name="OL_758334794"></a>
+            <li>
+                Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Ajout/Suppression de programmes</a> dans le Panneau de configuration.
+            <li>
+                Cliquez sur <b>Ajouter/Supprimer des composants <noloc>Windows</noloc></b>.
+            <li>
+                Dans l'Assistant Composants de <noloc>Windows</noloc>, activez la case à cocher <b>Message&nbsp;Queuing</b>.
+            <li>
+                Si vous ne voulez pas installer un ou plusieurs des sous-composants facultatifs qui sont installés par défaut, effectuez l'opération suivante.
+                <ul>
+                    <li>
+                        Cliquez sur <b>Détails</b> pour ouvrir la page <b>Message Queuing</b>.
+                    <li>
+                        Si l'ordinateur appartient à un domaine et que vous souhaitiez qu'il fonctionne en mode groupe de travail, désactivez la case à cocher <b>Intégration Active&nbsp;Directory</b>.
+                    <li>
+                        Si vous ne voulez pas installer Déclencheurs Message Queuing, désactivez la case à cocher <b>Déclencheurs</b>.
+                    <li>
+                        Si vous n'avez pas l'intention d'envoyer des messages via le transport HTTP, désactivez la case à cocher <b>Prise en charge HTTP MSMQ</b>.
+                    <li>
+                        Cliquez sur <b>OK</b>.</li>
+                </ul>
+            <li>
+                Cliquez sur <b>Suivant</b>.
+            <li>
+                Le cas échéant, à l'invite, tapez le nom DNS ou NetBIOS d'un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> ou d'un contrôleur principal d'entreprise&nbsp;(PEC) MSMQ&nbsp;1.0, ou encore d'un contrôleur principal de site&nbsp;(PSC) MSMQ&nbsp;1.0&nbsp;sur le site local.
+            <li>
+            Suivez les instructions supplémentaires fournies par l'Assistant.
+            <li>
+                Lorsque le système vous demande de redémarrer votre ordinateur, cliquez sur <b>Oui</b> pour terminer le programme d'installation.</li>
+        </ol>
+        <p class="note">Remarques</p>
+        <ul>
+            <a name="UL_758335197"></a>
+            <li>
+                Pour ouvrir le composant Ajouter ou supprimer des programmes, cliquez sur <b>Démarrer</b> et pointez sur <b>Paramètres</b>. Cliquez ensuite sur <b>Panneau de configuration</b>, puis double-cliquez sur <b>Ajouter ou supprimer des programmes</b>.
+            <li>
+                Les sous-composants suivants sont sélectionnés par défaut pour les ordinateurs <nobr>32&nbsp;bits</nobr>&nbsp;: Principal, Stockage local, Intégration Active Directory, Déclencheurs et Prise en charge HTTP MSMQ. Lorsque vous créez un client dépendant, vous installez uniquement le sous-composant Principal.
+            <li>
+                Seuls les clients indépendants peuvent être installés sur des ordinateurs qui exécutent <noloc>Windows&nbsp;XP Professional</noloc>.
+            <li>
+                Si vous ne pouvez pas accéder à un contrôleur de domaine ou s'il n'existe pas sur le site local ou un site voisin, vous pouvez toutefois installer un client indépendant si vous redémarrez le programme d'installation et vous désactivez la case à cocher <b>Intégration Active&nbsp;Directory</b>. Ce mode de fonctionnement de Message&nbsp;Queuing n'autorisera pas l'accès aux files d'attente publiques, et une connectivité directe sera nécessaire pour l'envoi des messages. Dans le contexte de Message Queuing, tout mode de fonctionnement qui ne permet pas l'accès à un service d'annuaire est appelé mode de groupe de travail, même si l'ordinateur concerné appartient à un domaine.
+            <li>
+                Vous pouvez également installer un client indépendant en mode groupe de travail si l'ordinateur fait partie d'un groupe de travail <noloc>Windows&nbsp;2000</noloc>. Dans ce cas, la connectivité directe est nécessaire pour envoyer des messages. Pour plus d'informations, consultez la section Rubriques&nbsp;connexes.
+            <li>
+            N'utilisez pas les fichiers Message&nbsp;Queuing&nbsp;3.0 pour créer un client indépendant sur un ordinateur qui n'exécute pas Windows&nbsp;XP.
+            <li>
+                Pour obtenir des informations sur les considérations relatives au pare-feu Windows pour Message&nbsp;Queuing, consultez <a id="specLoc" href="sag_msmqconcepts3_1a.htm">Pare-feu Windows et Message&nbsp;Queuing</a>.</li>
+        </ul>
+        <p>
+            <a href="sag_msmqconcepts3_5.htm">Rubriques connexes</a>
+        </p>
+    </body>
+</html>

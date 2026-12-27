@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Certificats et autorités de certification</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_CMCertsCAs">Certificats et autorités de certification</a></h1>
+<p>
+Lorsqu'un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> est présenté à une entité en tant qu'instrument d'identification du détenteur (ou <i>sujet</i>) de ce certificat, il n'est utile que si l'entité qui le reçoit approuve l'émetteur, souvent désigné par le terme <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">certification authority (CA)</a>.
+</p>
+<p>
+Vous <i>approuvez</i> une autorité de certification lorsque vous croyez que celle-ci implémente les stratégies appropriées lors de l'évaluation des demandes de certificats et qu'elle refuse les certificats à toute entité qui contrevient à ces stratégies. Vous croyez également que l'autorité de certification révoquera les certificats qui ne sont plus valides en publiant une <a class="glossaire" role="button" tabindex="0" title="Document géré et publié par une Autorité de certification qui énumère les certificats qui ont été révoqués.">certificate revocation list (CRL)</a> tenue à jour. Les listes de révocation de certificats sont considérées comme étant valides jusqu'à leur expiration. Par conséquent, même si l'autorité de certification publie une nouvelle liste de révocation de certificats contenant les derniers certificats révoqués, tous les clients disposant d'une version antérieure ne chercheront ni n'extraieront la nouvelle liste tant que l'ancienne n'aura pas expiré ou n'aura pas été supprimée. Les clients peuvent utiliser les pages Web de l'autorité de certification pour extraire manuellement la dernière liste de révocation de certificats.
+</p>
+<p>Pour les utilisateurs, les services et les ordinateurs Windows, l'approbation d'une autorité de certification est établie lorsque vous avez une copie du <a class="glossaire" role="button" tabindex="0" title="Certificat d&#x27;Autorité de certification auto-signé. Appelé certificat racine car il s&#x27;agit du certificat de l&#x27;autorité racine. Celle-ci doit signer son propre certificat car, par définition, il n&#x27;existe pas d&#x27;Autorité de certification supérieure dans la hiérarchie de certification.">certificat racine</a> dans le magasin d'autorités de certification racine de confiance, ainsi qu'un chemin d'accès de la certification valide&nbsp;; cela signifie qu'aucun des certificats se trouvant dans ce chemin n'a été révoqué ou n'a expiré. Le chemin d'accès de certification contient tous les certificats délivrés à chaque autorité de certification de la hiérarchie de certification, depuis une autorité secondaire jusqu'à l'autorité racine. Par exemple, le chemin d'accès de certification d'une autorité de certification racine consiste en un certificat, à savoir son propre certificat auto-signé.  Pour une autorité de certification secondaire située juste sous l'autorité racine dans la hiérarchie, le chemin d'accès de certification consiste en deux certificats, à savoir son certificat propre et le certificat de l'autorité de certification racine.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Hiérarchie de certification</a></span>
+
+<span class="printonly"><img src="../ntart/certchain.gif"></span>
+
+<p>
+Si votre organisation utilise <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>, l'approbation des autorités de certification de votre organisation sera établie automatiquement, sur la base des décisions et paramètres définis par l'administrateur système.</p>
+<p>
+Un concept connexe avec lequel vous devriez vous familiariser est l'héritage du magasin de certificats. Si vous placez un certificat d'autorité de certification racine dans le magasin d'autorités de certification racine de confiance ou dans le magasin d'approbations d'entreprise d'un ordinateur, n'importe quel utilisateur de cet ordinateur verra ce certificat dans son propre magasin d'autorités de certification racine de confiance ou dans son magasin d'approbations d'entreprise, même si le certificat racine se trouve en fait dans le magasin de l'ordinateur.  Fondamentalement, les utilisateurs approuveront toute autorité de certification approuvée par leur ordinateur. L'héritage des magasins de certificats ne fonctionne pas dans le sens inverse&nbsp;: les certificats qui se trouvent dans le magasin d'autorités de certification racine de confiance et dans le magasin d'approbations d'entreprise de l'utilisateur ne sont pas hérités par l'ordinateur.</p>
+<p>
+Si votre organisation utilise la version des services de certificats disponible dans <noloc>Windows&nbsp;2000</noloc> Server pour exécuter son autorité de certification, cette dernière est alors de l'un des deux types suivants&nbsp;: entreprise ou autonome. Les différences entre les deux types standard d'autorités de certification de <noloc>Windows&nbsp;2000</noloc> pour les utilisateurs et les demandeurs de certificats sont résumées ci-dessous.
+</p>
+
+<h2><a name="H2_357961712">Autorité de certification d'entreprise</a></h2>
+<p>
+L'autorité de certification d'entreprise dépend de l'environnement Active Directory utilisé.
+</p>
+<p>Pour demander des certificats auprès d'une autorité de certification d'entreprise, vous pouvez utiliser l'Assistant Demande de certificat (que vous lancez à partir du composant logiciel enfichable Certificats) ainsi que les pages Web de l'autorité de certification.</p>
+<p>
+Une autorité de certification d'entreprise offre à un demandeur plusieurs types of certificats, selon les certificats qu'elle est habilitée à émettre et les autorisations de sécurité du demandeur. Elle utilise les informations disponibles dans Active Directory pour aider à la vérification de l'identité du demandeur. Elle publie sa liste de révocation des certificats dans Active Directory ainsi que dans un répertoire partagé.
+</p>
+
+<h2><a name="H2_357962547">Autorité de certification autonome</a></h2>
+<p>
+Le fonctionnement d'une autorité de certification autonome pour un utilisateur est moins automatique que celui d'une autorité de certification d'entreprise car une autorité de certification autonome ne dépend pas de l'environnement Active Directory utilisé.</p>
+<p>Par défaut, les utilisateurs peuvent demander des certificats auprès d'une autorité de certification autonome à partir de ses pages Web uniquement.</p>
+<p>Les autorités de certification autonomes qui n'utilisent pas Active Directory devront exiger, en règle générale, que le demandeur de certificat produise des informations d'identification plus complètes. Une autorité de certification autonome publie sa liste de révocation de certificats dans un dossier partagé ou, le cas échéant, dans Active Directory.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour plus d'informations sur la stratégie des services de certificats et les modules de sortie, qui déterminent si une autorité de certification <noloc>Windows</noloc> est du type Entreprise ou Autonome, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Stratégie et modules de sortie</a>.
+</li>
+<li>
+Il est possible de personnaliser une autorité de certification Windows avec un modèle de stratégie différent de celui livré avec Windows. Dans ce cas, l'autorité de certification n'appartient techniquement à aucun de ces deux types (Autonome et Entreprise) mais peut avoir des qualités de l'un ou l'autre type. Pour plus d'informations sur les autorités de certification Windows personnalisées dans votre organisation, prenez contact avec l'administrateur système de l'autorité de certification.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_cmreqcerts.htm">Demande de certificats</a>, <a id="specLoc" href="sag_csw_usingpages.htm">Utilisation des pages Web des services de certificats Windows</a>, <a id="specLoc" href="sag_cmuncertstor.htm">Magasins de certificats</a> et <a id="specLoc" href="sag_cm_pkiref.htm">Ressources : Infrastructure de clé publique</a>
+</p>
+
+</body>
+</html>
+
+
+
+
+ 

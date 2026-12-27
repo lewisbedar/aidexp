@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Surveillance de Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758332811">Surveillance de Message Queuing</a></h1>
+
+<p>Cette section décrit la façon de surveiller les événements Message Queuing à l'aide de l'Observateur d'événements, de surveiller les performances de Message Queuing à l'aide du Moniteur système et de surveiller les transactions Message Queuing à l'aide du composant logiciel enfichable Services de composants lorsque <a class="glossaire" role="button" tabindex="0" title="Gestionnaire de transactions qui coordonne les transactions réparties entre plusieurs gestionnaires de ressources, notamment Message Queuing et Microsoft SQL Server. MS DTC est automatiquement installé en même temps que Message Queuing."><noloc>Microsoft</noloc> Distributed Transaction Coordinator (DTC)</a> est en cours d'exécution.</p>
+
+<h2><a name="wr_monitoringevents">Surveillance des événements</a></h2>
+
+<p>Message Queuing enregistre les informations relatives à son fonctionnement dans les journaux des événements de <noloc>Windows&nbsp;XP</noloc> . Les événements Message Queuing sont situés dans la colonne Source sous «&nbsp;Message Queuing&nbsp;». La plupart des événements sont écrits dans le journal de l'application. Les événements liés à la sécurité sont écrits dans le journal de sécurité.</p>
+
+<p>Pour plus d'informations sur l'affichage des événements Message Queuing, consultez&nbsp;<a id="specLoc" href="msmq_mon_view_events.htm">Afficher les événements Message Queuing</a>.</p>
+
+<p>Pour plus d'informations sur l'Observateur d'événements, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a>.</p>
+
+<p>Il existe trois types d'événements d'application pour Message Queuing dans le journal de l'application <noloc>Windows&nbsp;XP</noloc> &nbsp;:</p>
+<ul><a name="UL_758335072"></a>
+<li><b>Evénements d'information.</b> Événements peu fréquents et importants qui décrivent le succès des opérations.</li>
+<li><b>Événements d'avertissement.</b> Événements qui ne sont pas forcément importants, mais qui indiquent des problèmes potentiels.</li>
+<li><b>Événements d'erreur.</b> Événements générés pour les problèmes importants.</li>
+</ul>
+
+<a name="UL_758335375"></a>
+<p>Certains événements d'application ne sont pas enregistrés dans un journal pour chaque occurrence. Par exemple, si un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> ne peut pas établir une session avec l'ordinateur de destination, un événement est enregistré uniquement pour la première panne et un autre événement est enregistré une fois la session établie.
+</p>
+
+<p>Il existe deux types d'événements de sécurité pour Message Queuing dans le journal de sécurité&nbsp;:</p>
+<ul><a name="UL_758335620"></a>
+<li><b>Audit des succès.</b> Généré lorsque l'accès aux objets sélectionnés est réussi.</li>
+<li><b>Audit des échecs.</b> Généré lorsque l'accès à un objet sélectionné est refusé.</li>
+</ul>
+
+<p>Pour plus d'informations sur l'audit d'accès, consultez <a id="specLoc" href="sag_msmqconcepts5_3.htm">Audit d'accès pour Message Queuing</a>.</p>
+
+<h2><a name="wr_monitoringmsmqperformance">Analyse des performances</a></h2>
+
+<p>Vous pouvez analyser les performances de Message Queuing à l'aide des compteurs de performance fournis. Vous pouvez afficher ces comptes de performance à l'aide du Moniteur système. Les compteurs de performance par défaut sont groupés sous les objets suivants&nbsp;:</p>
+<ul><a name="UL_758337577"></a>
+<li>Service MSMQ</li>
+<li>File d'attente MSMQ</li>
+<li>Session MSMQ</li>
+<li>Trafic HTTP entrant MSMQ</li>
+<li>Session HTTP sortante MSMQ</li>
+<li>Session multidiffusion entrante MSMQ</li>
+<li>Session multidiffusion sortante MSMQ</li>
+<li>Service de réplication MSMQ</li>
+</ul>
+
+<p>Pour plus d'informations sur le Moniteur système, consultez «&nbsp;Vue d'ensemble du Moniteur système&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+Les compteurs de performance ne sont pas disponibles lors de l'exécution de plusieurs instances de Message Queuing sur un cluster de serveurs.
+    </li>
+</ul>
+
+<h3><a name="wr_msmqserviceobject">Objet de performance du service MSMQ</a></h3>
+
+<p>L'objet de performance du service MSMQ est fourni sur les serveurs Message Queuing et les <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel Message Queuing est installé et capable d&#x27;héberger des files d&#x27;attente et de stocker localement des messages. Les clients independants ne nécessitent pas d&#x27;accès synchrone à un serveur Message Queuing pour envoyer et recevoir des messages, mais ils peuvent utiliser des serveurs Message Queuing avec routage activé pour plus d&#x27;efficacité dans le routage des messages.">clients indépendants</a>. L'objet de performance du service MSMQ contient des compteurs de performance qui vous permettent de surveiller les statistiques Message Queuing d'un ordinateur sélectionné. Les compteurs qui surveillent le nombre total d'octets dans les messages comptent tous les octets des messages, y compris les octets dans toutes leurs propriétés.</p>
+
+<p>La valeur qui s'affiche pour l'utilisation de la mémoire comprend l'espace mémoire occupé par tous les messages dans les files d'attente locales sur l'ordinateur. Dans la mesure où les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, message qui peut être récupéré même en cas de défaillance de l&#x27;ordinateur, mais qui exige davantage de ressources tout en étant plus lent qu&#x27;un message rapide.">messages récupérables</a> sont stockés sur le disque, cet espace mémoire est sauvegardé par les fichiers mappés en mémoire sur le disque et non à partir du pool de mémoire paginée de <noloc>Windows&nbsp;XP</noloc> . Pour plus d'informations sur le stockage des messages, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_8.htm#wr_messagestoragedetails">Stockage de message local</a>.</p>
+
+<h3><a name="wr_msmqqueueobject">Objet de performance de file d'attente MSMQ</a></h3>
+
+<p>L'objet de performance de file d'attente MSMQ contient des compteurs de performance qui vous permettent de surveiller les statistiques des messages d'une file d'attente sélectionnée. Il peut y avoir une instance de l'objet pour chaque file d'attente ouverte et pour chaque file d'attente contenant des messages sur l'ordinateur où la file d'attente réside à hauteur du nombre d'instances autorisées sur cet ordinateur. De plus, il peut y avoir une instance pour chaque file d'attente sortante ouverte pour chaque file d'attente de destination sur l'ordinateur où la file d'attente sortante réside, à hauteur du nombre maximum d'instances autorisées sur cet ordinateur. Le nom donné à un compteur de file d'attente correspond au nom de format de la file d'attente. Si une application de connexion s'exécute sur l'ordinateur, un compteur est disponible pour la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente créée sur des serveurs exécutant une application Connecteur. L&#x27;application Connecteur vous permet d&#x27;échanger des messages avec des ordinateurs qui exécutent d&#x27;autres produits de mise en file d&#x27;attente des messages.">file d'attente de connexion</a> également&nbsp;; le nom de la file d'attente est affiché sous la forme <b>foreign=</b><i>GUID</i>.</p>
+
+<p>Sous <b>Instance</b>, seules les 97 premières files d'attente créées sur l'ordinateur, y compris les files d'attente privées, sont répertoriées. Le compteur de file d'attente pour un ordinateur spécifique s'affiche pour chaque instance. L'instance <b>Files d'attente d'ordinateur</b> représente de journal source ou de l'ordinateur et les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke des messages non transactionnels qui ne peuvent pas être remis ou qui ont expiré. Ces files d&#x27;attente stockent ces messages sur l&#x27;ordinateur sur lequel ils ont expiré. Les messages de ces files d&#x27;attente sont enregistrés sur disque et demeurent donc récupérables.">files d'attente de lettres mortes</a> pour l'ordinateur. Les compteurs <b>Nb d'octets dans la file d'attente</b> et <b>Messages dans la file d'attente</b> surveillent la file d'attente de lettres mortes de cet ordinateur. Les compteurs <b>Nombre d'octets dans le journal</b> et <b>Messages dans le journal</b> surveillent ensuite le journal de l'ordinateur (Messages journal dans le dossier Files d'attente système).</p>
+
+<p>Une file d'attente sortante est identifiable pour le fait que le nom de l'ordinateur répertorié dans l'instance du compteur ne correspond pas au nom de l'ordinateur sur lequel réside la file d'attente de destination correspondante.</p>
+
+<h3><a name="wr_msmqsessionobject">Objet de performance de session MSMQ</a></h3>
+
+<p>L'objet de performance de session MSMQ est visible uniquement lorsque l'ordinateur a établi une session avec un autre ordinateur Message Queuing. Cet objet contient des compteurs qui permettent de surveiller les statistiques des sessions actives entre les ordinateurs exécutant Message Queuing. Plusieurs instances de cet objet peuvent être répertoriées, une pour chaque session. Il peut y avoir une instance de cet objet sur les deux ordinateurs impliqués dans chaque session, à hauteur du nombre maximum d'instances autorisées sur chaque ordinateur. <b>Instance</b> répertorie l'adresse IP de l'ordinateur avec lequel il existe une session active.</p>
+
+<h3><a name="wr_msmqhttpobjects">Objets de performance pour les messages HTTP</a></h3>
+
+<p>Les objets de performance Trafic entrant HTTP MSMQ et Session HTTP sortante MSMQ comprennent des compteurs qui surveillent les messages envoyés par protocole HTTP. Ces objets contiennent des compteurs qui calculent des statistiques relatives aux messages HTTP entrants, les vitesses auxquelles les messages et les octets de messages arrivent à l'ordinateur dans le cadre d'une connexion HTTP entrante, le nombre total de messages HTTP arrivés lors de la connexion et le nombre total d'octets de messages arrivés lors de la connexion. Ils contiennent aussi des compteurs qui calculent des statistiques relatives aux sessions HTTP sortantes actives entre l'ordinateur et d'autres ordinateurs, les vitesses auxquelles les octets de messages et les messages sont envoyés de l'ordinateur au cours d'une session sortante donnée, le nombre total de messages HTTP envoyés au cours de la session et le nombre total d'octets de messages envoyés au cours de la session.</p>
+
+<h3><a name="wr_msmqmulticastobjects">Objets de performance pour message multidiffusion</a></h3>
+
+<p>Les objets de performance Session multidiffusion entrante MSMQ et Session multidiffusion sortante MSMQ comprennent des compteurs qui surveillent les messages envoyés lors de sessions multidiffusion. Ces objets contiennent des compteurs qui calculent des statistiques relatives aux sessions multidiffusion entrantes actives, les vitesses auxquelles les messages et les octets de messages arrivent à l'ordinateur dans le cadre d'une session multidiffusion entrante donnée, le nombre total de messages multidiffusion arrivés lors de la session et le nombre total d'octets de messages arrivés lors de la session. Ils contiennent aussi des compteurs qui calculent des statistiques relatives aux sessions multidiffusion sortantes actives entre l'ordinateur et d'autres ordinateurs, les vitesses auxquelles les octets de messages et les messages sont envoyés de l'ordinateur au cours d'une session sortante donnée, le nombre total de messages multidiffusion envoyés au cours de la session et le nombre total d'octets de messages envoyés au cours de la session.</p>
+
+<h3><a name="wr_msmqreplicationobject">Objet de performance du service de réplication MSMQ</a></h3>
+
+<p>L'objet de performance du service de réplication MSMQ est visible uniquement dans des environnements en mode mixte lorsque le contrôleur principal d'entreprise (PEC) MSMQ&nbsp;1.0 a été mis à niveau en serveur Message Queuing exécutant <noloc>Windows&nbsp;2000</noloc> et que le service de réplication Message Queuing est en cours d'exécution. Les compteurs situés sous cet objet analysent différentes statistiques de performance lors de la réplication des données avec un serveur de contrôleurs MSMQ&nbsp;1.0 exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>.</p>
+
+<h3><a name="wr_improvingmessagingperformance">Amélioration des performances de messagerie</a></h3>
+
+<p>Si les ressources de traitement disponibles (temps UC) ne limitent pas les performances de la messagerie, il est possible que les clients indépendants et les serveurs Message Queuing puissent améliorer les performances de messagerie en stockant sur plusieurs disques physiques les différents fichiers journaux et de messages utilisés pour implémenter la messagerie.</p>
+
+<p>Pour déterminer si vos ordinateurs sont limités par l'accès au disque ou par la gestion de l'alimentation, contrôlez le compteur <b>% Temps processeur</b> (situé dans l'objet Processeur) et le compteur <b>Long. moy. de file d'attente du disque</b> (situé dans l'objet DiskLength). Si la valeur maintenue de <b>% Temps processeur</b> est supérieure à 75&nbsp;pour cent pendant l'envoi des messages, l'ajout de processeurs peut améliorer les performances de messagerie. Si la valeur <b> Long. moy. de file d'attente du disque</b> pour un lecteur est supérieure à 0,6 lorsque les messages sont envoyés, des disques supplémentaires peuvent améliorer les performances de messagerie.</p>
+
+<p>Pour plus d'informations sur le stockage des fichiers de messages et journaux sur des disques physiques séparés, consultez&nbsp;<a id="specLoc" href="msmq_comp_set_multiple_disk_drives.htm">Stocker les messages sur plusieurs lecteurs de disque</a>.</p>
+
+<p>Pour plus d'informations sur le nombre de disques à prévoir sur vos serveurs, consultez <a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_numberofdisks">Nombre de disques</a>.</p>
+
+<h2><a name="wr_monitoringmsmqtransactions">Analyse des messages transactionnels</a></h2>
+
+<p>Message Queuing utilise <noloc>Microsoft</noloc> Distributed Transaction Coordinator (DTC), fourni avec <noloc>Windows&nbsp;XP</noloc>, pour implémenter les transactions externes. Vous pouvez utiliser le composant logiciel enfichable Services de composants pour surveiller les statistiques des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, message qui ne peut être envoyé et reçu qu&#x27;au sein d&#x27;une transaction. Ce type de message retrouve son état antérieur si une transaction se termine de manière impromptue. Un message transactionnel n&#x27;est supprimé de la file d&#x27;attente que si la transaction est validée ; sinon, il reste dans la file et peut être lu ultérieurement au cours d&#x27;une autre transaction.">messages transactionnels</a> qui sont envoyés ou reçus au cours de transactions externes et pour surveiller les statistiques de toutes les transactions gérées par le DTC. Pour plus d'informations, consultez <a id="specLoc" href="msmq_mon_open_dtc.htm">Afficher les transactions externes</a>.</p>
+
+<p>Lorsque vous surveillez des transactions externes, ou en deux phases, le volet des détails ouvert en cliquant sur <b>Transaction Statistics</b> dans l'arborescence de la console du composant logiciel enfichable Services de composants fournit des informations utiles sur les transactions actives, validées et abandonnées. Le DTC doit être en cours d'exécution pour effectuer des tâches de messagerie transactionnelle externe pour Message Queuing.</p>
+
+<p>Pour plus d'informations sur la messagerie transactionnelle, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_transactionalmessaging">Messagerie transactionnelle</a>.</p> 
+
+<p>Pour plus d'informations sur <noloc>Microsoft</noloc> DTC, consultez&nbsp;<a id="specLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation des services de composants</a>.</p> 
+
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Software Restriction Policy</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_software_restriction_policy"></a>Stratégie de restriction logicielle</h2>
+
+<p>L'utilisation appropriée de la stratégie de restriction logicielle permet à votre entreprise de maîtriser les derniers développements dans votre secteur d'activité, car elle fournit une infrastructure proactive qui permet d'éviter les problèmes, plutôt qu'une infrastructure réactive qui repose sur une alternative coûteuse, qui consiste à restaurer un système à la suite d'un problème. La stratégie de restriction logicielle a été créée afin de protéger les systèmes contre du code inconnu et éventuellement dangereux&nbsp;; elle fournit un mécanisme où seul du code approuvé dispose d'un accès non limité aux privilèges d'un utilisateur.</p>
+
+<p>En utilisant la stratégie de restriction logicielle, vous autorisez l'exécution de code inconnu, susceptible de contenir des virus ou du code qui entre en conflit avec les programmes actuellement installés, uniquement dans un environnement restreint (souvent appelé <i>sandbox</i>), dans lequel il ne peut pas accéder à des privilèges d'utilisateur liés à la sécurité. Par exemple, une pièce jointe à un message électronique contenant un vers ne serait pas autorisée à accéder automatiquement à votre carnet d'adresses, ce qui empêcherait sa propagation. Si la pièce jointe au message contenait un virus, la stratégie de restriction logicielle réduirait les risques d'endommagement de votre système, car celui-ci serait autorisé à s'exécuter dans un environnement restreint uniquement.</p>
+
+<p>La stratégie de restriction logicielle dépend de l'attribution de niveaux de confiance au code pouvant être exécuté sur un système. Il existe actuellement deux niveaux de confiance&nbsp;: Non&nbsp;restreint et Rejeté. Le code avec un niveau de confiance Non restreint dispose d'un accès sans restriction aux privilèges de l'utilisateur&nbsp;; ce niveau doit donc être uniquement appliqué à du code entièrement approuvé. Le code avec un niveau de confiance Rejeté ne peut pas accéder à des privilèges d'utilisateur liés à la sécurité et peut uniquement être exécuté dans un sandbox, de manière que le code Non restreint ne puisse pas charger le code Rejeté dans son espace d'adressage.</p>
+
+<p>La configuration de la stratégie de restriction logicielle pour un système s'effectue par le biais de l'outil d'administration Stratégie de sécurité locale, tandis que la configuration de la stratégie de restriction d'applications COM+ individuelles est définie par programme ou par le biais de l'outil d'administration Services de composants. Si le niveau de confiance de la stratégie de restriction n'est pas spécifié pour une application COM+, les paramètres à l'échelle du système sont utilisés pour déterminer le niveau de confiance de l'application.</p>
+
+<p>Les paramètres de stratégie de restriction logicielle COM+ doivent être soigneusement coordonnés avec les paramètres à l'échelle du système, car une application COM+ disposant d'un niveau de confiance Non restreint peut uniquement charger des composants avec un niveau de confiance Non restreint, tandis qu'une application COM+ disposant d'un niveau de confiance Rejeté peut charger des composants dotés de n'importe quel niveau de confiance, mais ne peut pas accéder aux privilèges d'utilisateur liés à la sécurité.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la configuration de la stratégie de restriction logicielle dans des applications COM+, consultez <a href="adsecuretasks_6fnd.htm">Configuration de la stratégie de restriction logicielle</a>.</p>
+<br>
+</body>
+</html>

@@ -1,0 +1,191 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: u (unassemble)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: u (unassemble)</h1>
+
+
+
+<p>Désassemble les octets et affiche les instructions sources correspondantes, y compris les adresses et les valeurs des octets. Le code désassemblé ressemble à la liste d'un fichier assemblé.  Utilisée sans paramètre, la sous-commande <b>u</b> désassemble 20h octets (valeur par défaut) à partir de la première adresse qui suit celle affichée par la précédente sous-commande <b>u</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>u</b> [<i>plage</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>plage</i></dt>
+
+
+
+	<dd>Indique les adresses de début et de fin du code à désassembler ou son adresse de début et sa longueur.</dd>
+
+
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées de <i>plage</i> valides
+
+	<p>Utilisez <i>plage</i> avec une sous-commande <b>debug</b> pour spécifier une plage de mémoire. Vous pouvez choisir l'un des formats de <i>plage</i> suivants&nbsp;: une adresse de début et une adresse de fin ou une adresse de début et la longueur (représentée par <b>l</b>) de la plage. Les syntaxes suivantes, par exemple, spécifient toutes deux une plage de 16&nbsp;octets commençant à l'adresse CS:100&nbsp;: </p>
+
+<b><p>
+
+cs:100 10f</p>
+
+<p>
+
+cs:100 l 10</p></b>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur l'assemblage des codes mnémoniques à l'aide de la sous-commande <b>a</b> (assemble), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'affichage du contenu d'une partie de la mémoire à l'aide de la sous-commande <b>d</b> (dump), consultez Rubriques connexes.
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour désassembler 16 (10h) octets à partir de l'adresse 04BA:0100, tapez&nbsp;: </p>
+
+<p>
+
+<b>u04ba:100l10 </b></p>
+
+<p>
+
+Debug.exe affiche les résultats sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>04BA:0100  206472    AND  [SI+72],AH <br> 04BA:0103  69        DB   69 <br> 04BA:0104  7665      JBE  016B <br> 04BA:0106  207370    AND  [BP+DI+70],DH <br> 04BA:0109  65        DB   65 <br> 04BA:010A  63        DB   63 <br> 04BA:010B  69        DB   69 <br> 04BA:010C  66        DB   66 <br> 04BA:010D  69        DB   69 <br> 04BA:010E  63        DB   63 <br> 04BA:010F  61        DB   61 </code></p>
+
+<p>
+
+Pour afficher uniquement les informations des adresses spécifiques 04BA:0100 à 04BA:0108, tapez&nbsp;: </p>
+
+<p>
+
+<b>u04ba:0100 0108 </b></p>
+
+<p>
+
+Debug.exe affiche les éléments suivants&nbsp;: </p>
+
+<p>
+
+<code>04BA:0100  206472    AND  [SI+72],AH <br> 04BA:0103  69        DB   69 <br> 04BA:0104  7665      JBE  016B <br> 04BA:0106  207370    AND  [BP+DI+70],DH </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_a.htm">Debug : a (assemble)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

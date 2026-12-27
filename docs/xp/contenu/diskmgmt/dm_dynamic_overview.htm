@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Disques et volumes dynamiques</title>
+
+
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Disques et volumes dynamiques</h1>
+
+
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a> offrent des fonctionnalités que ne possèdent pas les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disques de base</a>, telles que la capacité de créer des volumes qui s'étendent sur plusieurs disques (les volumes fractionnés et agrégés) et la capacité de créer des volumes <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérants aux pannes</a> (mes volumes en miroir et RAID-5). Tous les volumes sur des disques dynamiques sont appelés des <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">volumes dynamiques</a>.</p>
+
+
+
+<p>Il existe cinq types de volumes dynamiques&nbsp;: Les volumes <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">simples</a>, <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué d&#x27;espace disque réparti sur plusieurs disques physiques. Vous pouvez augmenter la taille d&#x27;un volume fractionné en l&#x27;étendant sur des disques dynamiques supplémentaires. Vous pouvez créer des volumes fractionnés uniquement sur des disques dynamiques. Les volumes fractionnés ne sont pas tolérants aux pannes et ne peuvent pas être mis en miroir.">fractionnés</a>, <a class="glossaire" role="button" tabindex="0" title="Volume qui stocke les données sous la forme d&#x27;agrégats par bande sur deux disques physiques ou davantage. Les données d&#x27;un volume agrégé par bande sont allouées de manière alternative et régulière (par bande) à ces disques. Les volumes agrégés par bande possèdent les meilleures performances de tous les volumes disponibles dans Windows 2000, mais n&#x27;offrent pas la tolérance de pannes. Si un disque d&#x27;un volume agrégé par bande connaît une défaillance, les données de la totalité du volume sont perdues. Vous pouvez créer des volumes agrégés par bande uniquement sur des disques dynamiques. Les volumes agrégés par bande ne peuvent pas être étendus ou mis en miroir.">agrégés par bande</a>, <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">en miroir</a> et  <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes dont les données et la parité sont agrégées par bande de façon intermittente sur trois disques physiques ou davantage. La parité est une valeur calculée qui permet de reconstituer des données après une défaillance. Si une partie d&#x27;un disque physique présente une défaillance, Windows restaure les données de la partie endommagée grâce aux données restantes et au contrôle de parité. Vous ne pouvez créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; que sur des disques dynamiques et il n&#x27;est pas possible de créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; étendus ou en miroir.">RAID-5</a>. Les volumes en miroir et RAID-sont tolérants aux pannes et sont disponibles uniquement sur les ordinateurs exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc>, <noloc>Windows&nbsp;2000 Datacenter Server</noloc> ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Toutefois, vous pouvez utiliser un ordinateur exécutant <noloc><span class="reuse" id="pro">XOX</span></noloc> pour créer des volumes en miroir et RAID-5 sur ces systèmes d'exploitation.</p>
+
+
+
+<p>Quel que soit le style de partition, <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a> du disque dynamique, vous pouvez créer jusqu'à 2&nbsp;000 volumes dynamiques par groupe de disques, même s'il est recommandé de ne pas créer plus de 32 volumes dynamiques par disque.</p>
+
+
+
+<p>Pour plus d'informations sur la gestion des volumes dynamiques, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gérer des volumes dynamiques</a>.</p>
+
+
+
+<h3>Limitations des disques dynamiques et des volumes dynamiques</h3>
+
+
+
+<p>Lorsque vous utilisez des volumes dynamiques, tenez compte des limitations suivantes&nbsp;:</p>
+
+
+
+<ul>
+
+<li><b>Lorsque vous installez <noloc><span class="reuse" id="pro">XOX</span></noloc></b>. Si un volume dynamique est créé à partir d'un espace non alloué sur un disque dynamique, vous ne pouvez pas installer <noloc><span class="reuse" id="pro">XOX</span></noloc> sur ce volume. Vous pouvez, toutefois, étendre le volume (s'il s'agit d'un volume simple ou fractionné). Cette limitation d'installation s'explique par le fait que le programme d'installation de <noloc><span class="reuse" id="pro">XOX</span></noloc> reconnaît uniquement les volumes dynamiques qui ont une entrée dans la table de partition.</li>
+
+<li><b>Ordinateurs portables</b>. <noloc><span class="reuse" id="dynamicvol">XOX</span></noloc> Si vous utilisez un ordinateur portable et cliquez avec le bouton droit sur Gestion des disques en mode graphique ou liste, l'option de conversion en disque dynamique ne s'affichera pas.</li>
+
+<li><b>Ordinateurs à double amorçage</b>. La création ou l'accès aux volumes dynamiques (et aux données qu'ils contiennent) est impossible sur les ordinateurs exécutant <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, <noloc>Windows&nbsp;NT 4.0</noloc> ou <noloc><span class="reuse" id="personal">XOX</span></noloc> qui sont configurés en double amorçage avec <noloc><span class="reuse" id="pro">XOX</span></noloc> ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Si vous voulez que les ordinateurs exécutant ces systèmes d'exploitation puissent accéder aux données, stockez plutôt les données sur des volumes simples. Pour plus d'informations sur les volumes de base , consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Disques et volumes de base</a>.</li>
+
+<li><b>Lorsque vous étendez un volume</b>. Si un volume de base est converti en volume dynamique (par conversion d'un disque de base en disque dynamique), il possède ou non une entrée dans la table de partition suivant que le volume était une partition système ou d'amorçage. Si le volume converti était une partition système ou d'amorçage, il conserve une entrée dans la table de partition. Vous pouvez installer <noloc><span class="reuse" id="pro">XOX</span></noloc> sur le volume, mais vous ne pouvez pas l'étendre. Si le volume converti n'était pas une partition système ou d'amorçage, il ne possède pas d'entrée dans la table de partition. Vous ne pouvez pas installer <noloc><span class="reuse" id="pro">XOX</span></noloc> sur le volume, mais vous pouvez l'étendre.
+
+<p>Sur <noloc>Windows&nbsp;2000</noloc>, les volumes convertis à partir de partitions ont une entrée dans la table de partition. Sur <noloc><span class="reuse" id="pro">XOX</span></noloc>, les volumes convertis à partir de partitions n'ont pas d'entrée dans la table de partition, sauf si les partitions étaient des partitions système ou d'amorçage. Dans Gestion des disques, vous pouvez voir si un volume possède une entrée dans la table de partition en cliquant avec le bouton droit sur le volume. Si <b>Étendre le volume</b> est désactivé, le volume a une entrée dans la table de partition.</p>
+
+
+
+<p>Vous pouvez installer <noloc><span class="reuse" id="pro">XOX</span></noloc> sur des volumes simples et dynamiques en miroir uniquement, et ces volumes doivent posséder des entrées dans la table de partition (ce qui signifie que ces volumes étaient des volumes système ou d'amorçage).</p> 
+
+</li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+ 
+

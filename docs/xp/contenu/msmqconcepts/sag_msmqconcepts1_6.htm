@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Ordinateurs Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_52603496"></a>Ordinateurs Message Queuing</h1>
+
+<p>Les ordinateurs Message Queuing connectés en réseau peuvent avoir différentes fonctionnalités, en fonction de leurs sous-composants logiciels. Cette section présente les sous-composants logiciels de Message Queuing dans l'optique des types d'ordinateurs Message Queuing que l'on peut créer par leur installation. Pour plus d'informations sur les sous-composants Message Queuing et leur installation, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm">Vue d'ensemble de l'installation de Message Queuing</a>.</p>
+
+<h2><a name="wr_msmqservers"></a><a name="H2_758330283"></a>Serveurs Message Queuing</h2>
+
+<p>Les serveurs Message Queuing fournissent la structure principale des communications de votre réseau Message Queuing. Tous les serveurs Message Queuing exécutent le service Message Queuing, hébergent les files d'attente, stockent les messages localement et peuvent envoyer et recevoir les messages par défaut.</p>
+
+<p>Pour obtenir des informations pour les serveurs Message Queuing de votre réseau, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts2_2.htm">Sélection du matériel du serveur Message Queuing</a>.</p>
+
+<p>Les serveurs Message Queuing peuvent également assurer l'accès au service d'annuaire pour les clients pré-<noloc>Windows&nbsp;XP</noloc> et le routage. Ces services supplémentaires sont décrits dans les deux sections suivantes.</p>
+
+<h3><a name="wr_directoryservices">Accès à l'annuaire</a></h3>
+
+<p>Les serveurs Message Queuing installés sur des contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc> offrent par défaut aux clients pre-<noloc>Windows&nbsp;XP</noloc> la possibilité de consulter ou de modifier les informations répertoriées dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>. Les clients <noloc>Windows&nbsp;XP</noloc> peuvent accéder directement à Active Directory, sans l'aide d'un serveur Message Queuing.</p>
+
+<p>Pour plus d'informations sur les contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc>, consultez la rubrique consacrée aux contrôleurs de domaine&nbsp;dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<h3><a name="wr_routingservices">Services de routage</a></h3>
+
+<p>Les serveurs Message Queuing installés avec les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, service d&#x27;un serveur Message Queuing qui offre des services de routage de messages. Avec une telle configuration, cette fonctionnalité peut être employée sur un serveur Message Queuing pour : &lt;ul&gt; &lt;li&gt;permettre la communication entre des ordinateurs qui utilisent des protocoles réseau différents ;&lt;/li&gt; &lt;li&gt;réduire le nombre de sessions en jouant le rôle de passerelle pour tous les messages entrants ou sortants des clients indépendants ;&lt;/li&gt; &lt;li&gt;router les messages entre les sites sur un lien de routage.&lt;/li&gt; &lt;/ul&gt;">services de routage</a> activés fournissent le routage des messages et permettent la mise en file d'attente de message avec envoi différé intermédiaire. De tels serveurs Message Queuing peuvent router les messages sur un site ou entre des sites différents lorsque la connectivité directe entre les ordinateurs clients n'existe pas. Les serveurs Message Queuing qui fournissent les fonctions de routage des messages à l'intérieur d'un même site sont appelés <i>serveurs de routage d'entrée</i> (InRS) ou <i>serveurs de routage de sortie</i> (OutRs). La connectivité intersite est définie par un <i>lien de routage</i>. Un serveur par lequel le trafic des messages d'un site à un autre peut être configuré de sorte de passer par un lien de routage s'appelle un <i>portail de site</i>. Un portail de site peut appartenir à l'un des deux sites connectés ou aux deux sites connectés par un lien de routage. Un lien de routage peut être configuré pour utiliser autant de portails de site que vous voulez ou aucun portail de site du tout.</p>
+
+<p>Bien que les clients d'un site qui utilisent le même protocole réseau sont censés disposer de la connectivité directe, l'utilisation des serveurs de routage en entrée et en sortie pour router les messages à l'intérieur d'un site peut réduire les exigences de bande passante pour votre réseau. Les clients peuvent être configurés pour utiliser des serveurs de routage en entrée et en sortie afin de permettre le routage de leurs messages. Dans ce cas, tous les messages envoyés ou reçus par un client sont routés d'abord via un serveur Message Queuing. Le terme client fait alors référence à un ordinateur Message Queuing qui ne peut pas router les messages tout seul, par exemple des clients indépendants et des serveurs Message Queuing sur lesquels le routage n'est pas activé. Cette fonctionnalité ne s'applique pas aux clients dépendants. Les clients dépendants nécessitent un serveur de prise en charge pour envoyer et recevoir les messages de leur part. Un serveur de prise en charge sans routage activé peut être configuré, plutôt que ses clients dépendants, de manière à utiliser des serveurs de routage d'entrée et de sortie.</p>
+
+<p>Si des portails de site sont utilisés pour router les messages entre les sites, seuls ceux affectés aux serveurs Message Queuing peuvent router les messages entre les sites.</p>
+
+<h2><a name="wr_clusteredservices">Ordinateurs Message Queuing en clusters</a></h2>
+
+<p>Le service Message Queuing, tout comme Déclencheurs Message Queuing, peut être implémenté en clusters. Un cluster est un ensemble d'ordinateurs, également appelés nœuds ou hôtes, qui fonctionnent ensemble sous une identité commune afin de fournir un service. Tous les clusters offrent l'équilibrage de charge, une disponibilité et une évolutivité accrues, mais il est important de faire la distinction entre les clusters créés par le service Cluster, que l'on appelle des <i>clusters de serveurs</i> et qui assurent une tolérance de pannes par basculement, et les clusters créés par NLB (Équilibrage de charge réseau), que l'on appelle <i>clusters NLB</i> et qui n'assurent pas la tolérance de pannes.</p>
+
+<h3><a name="wr_NLBclusters">Clusters NLB pour Message Queuing</a></h3>
+
+<p>Le deuxième type de cluster dans lequel les services Message Queuing peuvent être implémentés est un cluster à Équilibrage de charge réseau (NLB, <i>Network Load Balancing</i>). Les clusters NLB répartissent les connexions clients sur plusieurs serveurs, offrant ainsi de grandes capacités d'évolutivité et de disponibilité pour les requêtes des clients en matières de services et d'applications, mais n'assurent pas de capacités de basculement. Dans son implémentation la plus commune, NLB répartit le trafic TCP/IP entrant entre plusieurs serveurs IIS (Internet Information Services) qui constituent une ferme Web. NLB peut regrouper ainsi jusqu'à 32 serveurs exécutant <noloc>Windows&nbsp;2000</noloc> Advanced Server ou Datacenter Server en un seul cluster à équilibrage de charge. Les serveurs peuvent être ajoutés sans arrêter le cluster.</p>
+
+<p>Le cœur de NLB est le pilote WLBS, qui est chargé dans chaque serveur membre, ou hôte, du cluster. Ce pilote comprend l'algorithme de mappage statistique que les hôtes du cluster utilisent collectivement pour déterminer quel hôte traite chacune des requêtes entrantes.</p>
+
+<p>Dans ce type de cluster, lorsqu'un hôte échoue ou est hors connexion, NLB reconfigure automatiquement le cluster de manière à rediriger les requêtes clients ultérieures vers des hôtes valides du cluster. Toute connexion client qui était ouverte lors de la panne ou de la mise hors connexion de l'hôte est terminée. À la nouvelle tentative, la connexion client est routée vers un hôte valide. Pour les connexions client, le délai d'interruption ne dépasse pas 10 secondes.</p>
+
+<p>NLB permet à tous les ordinateurs du cluster d'être adressés à l'aide du même jeu d'adresses IP (Internet Protocol) de cluster, tout en conservant leur adresse IP existante et dédiée. Cette fonctionnalité répartit de manière transparente les requêtes client entre les hôtes du cluster, à l'aide des adresses IP virtuelles. Vous devez exécuter IIS&nbsp;5.0 ou un autre service TCP/IP sur chaque hôte, et les hôtes doivent servir le même contenu pour que chacun d'eux soit en mesure de traiter n'importe quelle requête. Vous pouvez copier des pages mises à jour sur les disques locaux des hôtes, ou utiliser le logiciel de réplication de fichiers commercial pour effectuer les mises à jour. NLB vous propose l'option de spécifier que toutes les connexions provenant de la même adresse IP de client soit traitées par un serveur spécifique (sauf, bien sûr, en cas de panne de ce serveur). NLB vous permet également d'allouer toutes les requêtes d'une plage d'adresses de classe C à un seul serveur.</p>
+
+<p>Lorsque vous configurez une ferme Web à l'aide de NLB, chaque serveur est en communication constante avec tous les autres. Ils échangent des statistiques de performances et se répartissent les responsabilités du traitement des requêtes entrantes. Toute requête entrante est vue par tous les serveurs de la ferme et NLB possède son propre algorithme pour déterminer quel serveur traite chaque requête.</p>
+
+<p>Lorsque les messages sont envoyés par transport HTTP vers une file d'attente à une adresse URL «&nbsp;virtuelle&nbsp;», une session TCP est établie avec un des nœuds du cluster. Les messages peuvent uniquement être envoyés à des destinations spécifiées par des noms de formats directs. Dans le cas de messages rapides et récupérables, le récepteur n'est pas tenu de maintenir un état interne et Message Queuing ne garantit pas de livrer les messages en une seule fois via une ferme Web, mais s'efforcera de la faire par l'intermédiaire d'un mécanisme léger et temporaire de suppression des doublons.</p>
+
+<p>Lorsqu'une session entre un client et un nœud est déconnectée et que le client est routé vers un autre nœud à la session suivante, les messages dont la livraison n'a pas été confirmée par un accusé de réception sont renvoyés par le client et acceptés par le nouveau nœud, au risque de créer des doublons.</p>
+
+<p>Des applications Message Queuing peuvent être déployées sur les nœuds d'un cluster NLB de manière à recevoir et traiter les messages envoyés au cluster.</p>
+
+<p>Des fermes Web similaires peuvent également être implémentées par la mise en place d'une distribution à répétition alternée DNS , de LocalDirector de Cisco et de la traduction d'adresse réseau (NAT).</p>
+
+<h4>Distribution à répétition alternée DNS</h4>
+<p>Le serveur DNS de <noloc>Microsoft</noloc> prend en charge un processus appelé distribution à répétition alternée DNS, technique d'équilibrage de charge basée sur les sessions qui équilibre le nombre de clients qui se connectent à un site Internet pris en charge par plusieurs serveurs. La distribution à répétition alternée est spécifiée par la RFC 1794. Avec la répétition alternée DNS, un seul nom DNS logique (comme www.Microsoft.com) mappe plusieurs adresses IP. Lorsqu'une requête est faite pour résoudre un nom DNS, le serveur DNS renvoie une des adresses de la liste. Chaque fois qu'une requête est faite pour ce nom DNS, le serveur DNS effectue une rotation des adresses selon le principe de répétition alternée pour répartir l'ensemble des utilisateurs entre les serveurs d'un groupe de serveurs. Par conséquent, différents utilisateurs demandant le même nom DNS reçoivent différentes adresses IP pour équilibrer la charge.</p>
+
+<p>Cette technique permet de répartir les requêtes entrantes de manière équitable entre les adresses IP disponibles mais ne permet pas d'équilibrer complètement la charge car elle n'est pas interactive. Cela s'explique par le fait que le serveur DNS ne surveille pas la charge de chaque adresse IP ni ne vérifie qu'un serveur donné est en cours d'exécution. Quoi qu'il en soit, la distribution à répétition alternée peut être un point de départ utile ou une solution économique pour les petits groupes de serveurs. Si vous utilisez ce mode de distribution, surveillez attentivement vos serveurs pour pouvoir éliminer rapidement les machines défaillantes de la liste de distribution.</p>
+
+<h4>LocalDirector</h4>      
+<p>LocalDirector est une solution matérielle proposée par Cisco Systems disposant d'un système d'exploitation incorporé capable d'équilibrer la charge des requêtes HTTP entrantes. LocalDirector écoute les requêtes entrantes sur une seule adresse IP virtuelle et est capable de les rediriger vers un groupe de serveurs IIS. Chaque serveur physique de la ferme Web possède sa propre adresse IP unique. Toutefois, contrairement aux techniques d'équilibrage de charge dont il a été question dans les paragraphes précédents, les adresses IP des serveurs physiques ne sont pas visibles par les utilisateurs. L'équilibrage de charge est effectuée chaque fois qu'une requête arrive à l'adresse IP virtuelle. Il s'agit d'une technique d'équilibrage de charge basée sur les requêtes.<p>
+
+<p>Les détails fonctionnels des systèmes NLB et LocalDirector sont très différents, mais produisent les mêmes résultats. Chaque utilisateur effectue une requête d'adresse IP virtuelle, et la requête est routée vers un des nombreux serveurs d'une ferme Web. NLB et LocalDirector assurent tous deux un équilibrage de charge basé sur les requêtes, technique qui possède de nombreux avantages sur les solutions basées sur les sessions. L'équilibrage de charge basé sur les requêtes est plus précis car l'algorithme d'équilibrage de charge est exécuté beaucoup plus fréquemment. Cela produit une répartition encore plus équitable des requêtes entre les serveurs.</p>
+
+<p>L'équilibrage de charge basé sur les requêtes produit également des niveaux de tolérance de pannes plus élevés. Avec NLB ou LocalDirector, vous pouvez émettre une commande de mise hors connexion d'un serveur. Cela vous permet d'effectuer des opérations de maintenance ou de mise à niveau sur chaque serveur de la ferme Web sans interruption du service. Les deux solutions sont également capables de détecter lorsqu'un serveur est en panne pour éviter de diriger les requêtes vers une adresse IP indisponible.</p>
+
+<h4>Traduction d'adresse réseau</h4>
+<p>La traduction d'adresse réseau (NAT) est un protocole qui permet à une réseau possédant des adresses privées d'accéder à des informations sur l'Internet via un processus de traduction d'adresses IP. La NAT peut également être utilisée pour permettre à un petit réseau de partager une seule connexion Internet.</p>
+
+
+<a name="H2_758334642"></a>
+<h2><a name="wr_msmqindependentclients">Clients indépendants</a></h2>
+
+<p>Les clients indépendants exécutent le service Message Queuing, hébergent les files d'attente, envoient et reçoivent les messages et peuvent fonctionner lorsqu'ils sont déconnectés du réseau par défaut. Les clients indépendants ne nécessitent pas un accès synchrone à un serveur Message Queuing pour envoyer ou recevoir des messages. La différence principale entre les clients indépendants et les serveurs Message Queuing réside dans le fait que les clients indépendants ne fournissent pas l'accès à Active Directory ou la fonctionnalité de routage des serveurs Message Queuing pour lesquels le routage est activé.</p>
+
+<p>Un client indépendant et un serveur Message Queuing qui n'a pas le routage activé fonctionnent de la même manière. La seule différence est que seuls les clients indépendants peuvent s'exécuter sur <noloc>Windows&nbsp;XP Professionnel</noloc>, tandis que les serveurs Message Queuing ne peuvent s'exécuter que sur des plates-formes de la famille <noloc>Windows&nbsp;2000</noloc> Server. Dans le cadre de cette discussion, un client indépendant et un serveur Message Queuing sans routage activé (s'il est installé sur un contrôleur de non-domaine) sont équivalents d'un point de vue fonctionnel.</p>
+
+<p>Si un client indépendant (ou un serveur Message Queuing équivalent) est déconnecté du réseau, il peut continuer à générer des messages destinés à d'autres ordinateurs. Le client indépendant stocke ces messages en local et les envoie automatiquement dès que la connexion réseau est rétablie.</p>
+
+<h3><a name="H3_758336343"></a>Utilisation mobile</h3>
+
+<p>Les clients indépendants mobiles, par exemple ceux installés sur des ordinateurs portables, peuvent recevoir et envoyer des messages lorsqu'ils sont en déplacement. Lorsqu'un client indépendant se connecte à un nouveau site <noloc>Windows&nbsp;2000</noloc>, il détecte automatiquement les contrôleurs de domaine de son nouveau domaine et interroge le service d'annuaire afin de déterminer le nouveau site dans lequel il réside. Une fois le nouveau site établi, tous les messages qui ont été envoyés au client pendant qu'il était déconnecté du réseau sont automatiquement redirigés du site précédent au nouveau site.</p>
+
+<p>Un ordinateur Message Queuing&nbsp;3.0 appartenant à une entreprise NT&nbsp;4.0 et capable de se connecter à des serveurs de contrôleurs MSMQ&nbsp;1.0 n'est pas en mesure de révéler automatiquement son nouveau site. Dans ce cas, vous pouvez fournir le nom du nouveau site soit avant de déconnecter l'ordinateur du réseau, soit après l'avoir reconnecté au réseau. Sélectionner un nouveau site permet à votre ordinateur de se connecter au serveur de contrôleurs le plus proche et d'optimiser ainsi l'accès à la base de données MQIS. Si vous spécifiez le nouveau site avant la déconnexion du réseau, les messages envoyés à l'ordinateur pendant qu'il est déconnecté sont routés directement vers le nouveau site lorsque l'ordinateur est en route.</p>
+
+<p>Comme il a été indiqué précédemment, les clients peuvent être configurés pour utiliser les serveurs Message Queuing (serveurs de routage d'entrée et de sortie) pour le routage intrasite. Lorsque ce type de client se déplace sur un site différent, ces serveurs de routage en entrée et en sortie ne sont pas utilisés pour le routage des messages sur le nouveau site. Lorsque le client indépendant retourne sur son site d'origine, ces mêmes serveurs Message Queuing sont de nouveau utilisés pour router les messages.</p>
+
+<a name="H3_758337675"></a>
+<p>Si un client indépendant Message Queuing fonctionne dans un environnement de domaine en mode mixte où il doit communiquer avec un serveur de contrôleurs MSMQ&nbsp;1.0 qui exécute <noloc>Windows&nbsp;NT</noloc>, les informations suivantes s'appliquent&nbsp;: Lorsqu'un client indépendant se déplace sur un autre site, le client peut automatiquement reconnaître le nouveau site sur lequel il réside. Lorsqu'il se reconnecte au réseau, le client envoie un message de diffusion et surveille toutes les réponses à cette diffusion. Si un serveur Message Queuing autre que celui affecté à ce client sur le site d'origine répond et si ce nouveau serveur peut communiquer avec un serveur sur le site d'origine du client, le client se connecte à ce nouveau site et l'utilise. Si l'un des serveurs qui répond est un serveur affecté sur le site d'origine du client, le client indépendant ne se connecte pas à ce nouveau site.</p>
+
+<h3><a name="wr_Windowsceversion">utilisation de <noloc>Windows&nbsp;CE</noloc></a></h3>
+
+<p>Une version spéciale du client indépendant est également disponible sur les ordinateurs de poche et les agendas de poche qui exécutent <noloc>Windows&nbsp;CE version&nbsp;3.0</noloc> ou ultérieure. En raison des exigences de capacité et de la non-prise en charge de RPC, les limitations suivantes s'appliquent à la version de <noloc>Windows CE</noloc> du client indépendant&nbsp;:</p>
+<ul>
+<li>Pas de prise en charge de Active Directory. Les clients indépendants <noloc>Windows CE</noloc> ne peuvent pas interroger les serveurs Message Queuing s'exécutant sur des contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc>.</li>
+<li>Prise en charge limitée du routage des messages.</li>
+<li>Prise en charge limitée des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui est publiée dans Active Directory et répliquée à travers une entreprise Windows. Les files d&#x27;attente publiques peuvent ainsi se trouver sur n&#x27;importe quel ordinateur exécutant Message Queuing au sein de l&#x27;entreprise.">files d'attente publiques</a>. </li>
+<li>Pas d'authentification ou de cryptage des messages. Tous les messages envoyés ou reçus par d'autres ordinateurs Message Queuing voyagent en texte brut.</li>
+<li>Pas de récupération à distance des messages. Les messages stockés sur un autre ordinateur Message Queuing ne peuvent pas être récupérés à partir du client indépendant <noloc>Windows&nbsp;CE</noloc>.</li>
+<li>Pas de <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, mise en correspondance de deux actions ou davantage qui sont exécutées simultanément comme s&#x27;il ne s&#x27;agissait que d&#x27;une seule action. Les actions ainsi mises en correspondance réussissent ou échouent globalement. L&#x27;utilisation de MS DTC (Microsoft Distributed Transaction Coordinator) garantit que les deux actions réussissent ou qu&#x27;aucune n&#x27;est exécutée.">transactions</a> de plusieurs messages.</li>
+<li>Pas de prise en charge entre plates-formes. Les messages ne peuvent pas être envoyés ou reçus par des ordinateurs qui exécutent d'autres systèmes de messagerie.</li>
+</ul>
+
+<h2><a name="wr_dependentclients"></a><a name="H2_758339312">Clients dépendants</a></h2>
+
+<p>Les clients dépendants nécessitent un accès synchrone à un serveur Message Queuing, appelé un <i>serveur de prise en charge</i>, pour toutes les fonctions de messagerie. Le serveur de prise en charge peut être n'importe quel serveur Message Queuing fonctionnant en mode de domaine avec au moins une fonctionnalité de client indépendant, préférablement dans le site local, mais aussi dans un site à proximité. Un client dépendant compte sur son serveur de prise en charge pour effectuer toutes les fonctions de messagerie à sa place, par exemple l'hébergement des files d'attente, le stockage, l'envoi et la réception des messages. Si le serveur de prise en charge se met hors connexion, le client dépendant ne sera pas capable d'envoyer et de recevoir des messages.</p>
+
+<p>Les nouvelles fonctions Message Queuing de <noloc>Windows&nbsp;XP</noloc>, telles que le transport HTTP, les déclencheurs Message Queuing et l'envoi de messages vers plusieurs destinations, ne sont pas accessibles aux clients dépendants. Par conséquent, les listes de distribution et les noms de formats multi-éléments ne sont pas pris en charge pour les clients dépendants.</p>
+
+<p>Les clients dépendants ne seront plus pris en charge dans les versions ultérieures de Message Queuing.</p>
+
+<p>Notamment en raison de ces limitations, il est recommandé de déployer des clients indépendants plutôt que des clients dépendants dans votre société lorsque cela est faisable. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_1.htm#wr_dependentclientconsiderations">Considérations relatives au client indépendant</a>.</p>
+
+<h2><a name="wr_rpctransportprovider">Fournisseur de transport RPC MSMQ</a></h2>
+
+<p>Le fournisseur de transport RPC (appel de procédure distante) de MSMQ était pris en charge par les versions précédentes de Message Queuing pour <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et <noloc>Windows&nbsp;2000</noloc>. Il n'est plus pris en charge dans <noloc>Windows&nbsp;XP</noloc>.</p>
+
+<h2><a name="H2_758344961"></a>Connecteur MSMQ Exchange</h2>
+
+<p>Le Connecteur MSMQ Exchange était pris en charge dans les versions précédentes de Message Queuing pour <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et <noloc>Windows&nbsp;2000</noloc>. Il n'est plus pris en charge dans <noloc>Windows&nbsp;XP</noloc>.</p>
+
+
+</body>
+</html>

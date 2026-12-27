@@ -1,0 +1,393 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Copy</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Copy</h1>
+
+
+
+<p>Copie un ou plusieurs fichiers à partir d'un emplacement dans un autre.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>copy</b> [<b>/d</b>] <wbr>[<b>/v</b>] <wbr>[<b>/n</b>] <wbr>[{<b>/y</b>|<b>/-y</b>}] <wbr>[<b>/z</b>] <wbr>[{<b>/a</b>|<b>/b</b>}] <wbr><i>Source</i> [{<b>/a</b>|<b>/b</b>}] <wbr>[<b>+</b> <i>Source</i> [{<b>/a</b>|<b>/b</b>}] [<b>+</b> ...]] <wbr>[<i>Destination</i> [{<b>/a</b>|<b>/b</b>}]]</nobr></p>
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/d</b></dt>
+
+
+
+	<dd>Permet, à l'emplacement de destination, d'enregistrer sous une forme décryptée les fichiers cryptés qui subissent l'opération de copie.</dd>
+
+
+
+	<dt><b>/v</b></dt>
+
+
+
+	<dd>Vérifie que les nouveaux fichiers sont correctement écrits.</dd>
+
+	
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Utilise un nom de fichier court, éventuellement disponible, lors de la copie d'un fichier dont le nom comporte plus de huit caractères ou dont l'extension compte plus de trois caractères.</dd>
+
+	
+
+	<dt><b>/y</b></dt>
+
+
+
+	<dd>Supprime la confirmation de remplacement d'un fichier de destination existant.</dd>
+
+	
+
+	<dt><b>/-y</b></dt>
+
+
+
+	<dd> Invite l'utilisateur à confirmer le remplacement d'un fichier de destination existant.</dd>
+
+	
+
+	<dt><b>/z</b></dt>
+
+
+
+	<dd>Copie des fichiers mis en réseau en mode redémarrage.</dd>
+
+	
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Désigne un fichier texte ASCII. </dd>
+
+	
+
+	<dt><b>/b</b></dt>
+
+
+
+	<dd>Désigne un fichier binaire.</dd>
+
+	
+
+	<dt><i>Source</i></dt>
+
+	<dd>Requis. Indique l'emplacement à partir duquel le fichier ou jeu de fichiers doit être copié. <i>Source</i> peut se composer d'une lettre de lecteur et d'un deux-points, d'un nom de dossier, d'un nom de fichier, ou d'une combinaison de ces éléments.</dd>
+
+	<dt><i>Destination</i></dt>
+
+
+
+	<dd>Requis. Indique l'emplacement vers lequel le fichier ou jeu de fichiers doit être copié. <i>Destination</i> peut se composer d'une lettre de lecteur et d'un deux-points, d'un nom de dossier, d'un nom de fichier, ou d'une combinaison de ces éléments.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Vous pouvez copier un fichier texte ASCII utilisant un caractère de fin de fichier (CTRL+Z) pour indiquer la fin du fichier.
+
+	</li>
+
+    <li>
+
+    Utilisation de <b>/a</b>
+
+	<p>Lorsque l'option de ligne de commande <b>/a</b> précède une liste de fichiers sur la ligne de commande, elle s'applique à tous les fichiers répertoriés jusqu'à ce que la commande <b>copy</b> rencontre l'option de ligne de commande <b>/b</b>. Dans ce cas, <b>/b</b> s'applique au fichier qui précède <b>/b</b>. </p>
+
+<p>
+
+Lorsque l'option de ligne de commande <b>/a</b> suit une liste de fichiers sur la ligne de commande, elle s'applique à tous les fichiers répertoriés jusqu'à ce que la commande <b>copy</b> rencontre l'option de ligne de commande <b>/b</b>. Dans ce cas, <b>/b</b> s'applique au fichier qui précède <b>/b</b>.</p>
+
+<p>
+
+L'effet de l'option de ligne de commande <b>/a</b> dépend de sa position dans la chaîne de la ligne de commande. Lorsque l'option de ligne de commande <b>/a</b> suit <i>Source</i>, la commande <b>copy</b> traite le fichier comme un fichier ASCII et copie toutes les données précédant le premier caractère de fin de fichier.</p>
+
+<p>Lorsque l'option de ligne de commande <b>/a</b> suit <i>Destination</i>, la commande <b>copy</b> ajoute un caractère de fin de fichier comme dernier caractère du fichier.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>/b</b>
+
+	<p>
+
+L'option de ligne de commande <b>/b</b> indique à l'interpréteur de commandes de lire le nombre d'octets spécifié par la taille du fichier dans le répertoire. L'option de ligne de commande <b>/b</b> correspond à la valeur par défaut de <b>copy</b>, à moins que <b>copy</b> combine des fichiers. </p>
+
+	<p>Lorsque l'option de ligne de commande <b>/b</b> précède une liste de fichiers sur la ligne de commande, elle s'applique à tous les fichiers répertoriés jusqu'à ce que la commande <b>copy</b> rencontre l'option de ligne de commande <b>/a</b>. Dans ce cas, <b>/a</b> s'applique au fichier qui précède <b>/a</b>.</p>
+
+<p>Lorsque l'option de ligne de commande <b>/b</b> suit une liste de fichiers sur la ligne de commande, elle s'applique à tous les fichiers répertoriés jusqu'à ce que la commande <b>copy</b> rencontre l'option de ligne de commande <b>/a</b>. Dans ce cas, <b>/a</b> s'applique au fichier qui précède <b>/a</b>. </p>
+
+<p>
+
+L'effet de l'option de ligne de commande <b>/b</b> dépend de sa position dans la chaîne de la ligne de commande. Lorsque l'option de ligne de commande <b>/b</b> suit <i>Source</i>, la commande <b>copy</b> copie intégralement le fichier, y compris tout caractère de fin de fichier.</p>
+
+<p>
+
+Lorsque l'option de ligne de commande <b>/b</b> suit <i>Destination</i>, la commande <b>copy</b> n'ajoute pas de caractère de fin de fichier. </p>
+
+	</li>
+
+	<li>Utilisation de <b>/v</b> 
+
+	<p>Si le système ne peut pas vérifier une opération d'écriture, il affiche un message d'erreur. Bien que les erreurs d'enregistrement soient rares avec la commande <b>copy</b>, l'option de ligne de commande <b>/v</b> permet de vérifier que les données critiques ont été correctement enregistrées. En outre, l'option de ligne de commande <b>/v</b> ralentit la commande <b>copy</b> car chaque secteur enregistré sur le disque doit être vérifié. </p>
+
+	</li>
+
+	<li>Utilisation de <b>/y</b> et <b>/-y</b> 
+
+	<p>Si l'option de ligne de commande <b>/y</b> est prédéfinie dans la variable d'environnement COPYCMD, vous pouvez annuler ce paramètre en spécifiant <b>/-y</b> sur la ligne de commande. Par défaut, vous êtes invité à confirmer le remplacement, sauf si la commande <b>copy</b> est exécutée dans un script de commande.</p>
+
+	</li>
+
+	<li>Ajout de fichiers
+
+<p>Pour ajouter des fichiers, spécifiez un seul fichier de <i>Destination</i>, mais plusieurs fichiers <i>Source</i> (à l'aide de caractères génériques ou du format <i>fichier1</i><b>+</b><i>fichier2</i><b>+</b><i>fichier3</i>).</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>/z</b> 
+
+	<p>Si la connexion est perdue pendant la phase de copie (notamment si le serveur qui est mis hors connexion entrave la connexion), <b>copy /z</b> reprend dès que la connexion est rétablie. En outre, <b>/z</b> affiche le pourcentage de l'opération de copie qui est terminé pour chaque fichier.</p>
+
+	</li>
+
+	<li>Copie à destination et à partir de périphériques
+
+	<p>Vous pouvez substituer un nom de périphérique à une ou plusieurs occurrences de <i>Source</i> ou de <i>Destination</i>. </p>
+
+	</li>
+
+	<li>Emploi ou omission de l'option de ligne de commande <b>/b</b> lors de la copie à destination d'un périphérique
+
+	<p>Lorsque la <i>Destination</i> est un périphérique (COM1 ou LPT1, par exemple), l'option de ligne de commande <b>/b</b> copie les données sur le périphérique en mode binaire. Dans ce mode, <b>copy /b</b> copie tous les caractères (y compris les caractères spéciaux tels que CTRL+C, CTRL+S, CTRL+Z et le retour chariot) sur le périphérique en tant que données. Toutefois, si vous omettez l'option de ligne de commande <b>/b</b>, le système copie les données sur le périphérique en mode ASCII. Dans ce mode, les caractères spéciaux peuvent amener <noloc>Windows&nbsp;XP</noloc> à combiner des fichiers pendant le processus de copie. Pour plus d'informations, consultez «&nbsp;Combinaison de fichiers».</p>
+
+	</li>
+
+	<li>Emploi du fichier destination par défaut
+
+	<p>Si vous ne désignez pas de fichier destination, le système crée une copie du même nom et de mêmes date et heure de création que le fichier d'origine et place cette copie dans le répertoire et le lecteur en cours. Si le fichier source se trouve dans le lecteur et le répertoire en cours et si vous ne spécifiez pas de lecteur ou de répertoire différent pour le fichier destination, la commande <b>copy</b> s'arrête et affiche le message d'erreur suivant&nbsp;: </p>
+
+<code><p>Le fichier ne peut pas être copié sur lui-même</p>
+
+<p>0 fichier(s) copié(s)</p></code>
+
+	</li>
+
+	<li>Combinaison de fichiers
+
+	<p>Si vous désignez plus d'une <i>Source</i>, en séparant les entrées par un signe plus (+), <b>copy</b> combine tous les fichiers en un seul. Si vous utilisez des caractères génériques (* ou ?) dans la <i>Source</i> et si vous ne spécifiez qu'un seul nom de fichier dans la <i>Destination</i>, <b>copy</b> combine tous les fichiers qui concordent avec le nom de fichier de la <i>Source</i> et crée un seul fichier portant le nom spécifié dans la <i>Destination</i>. Dans un cas comme dans l'autre, et à moins que vous n'utilisiez l'option de ligne de commande <b>/b</b>, <b>copy</b> suppose que les fichiers combinés sont au format ASCII. </p>
+
+	</li>
+
+	<li>Copie de fichiers de longueur nulle
+
+	<p><b>Copy</b> ne copie pas les fichiers de longueur égale à 0&nbsp;octet. Pour copier ces fichiers, utilisez la commande <b>xcopy</b>. </p>
+
+	</li>
+
+	<li>Changement de l'heure et de la date d'un fichier
+
+	<p>Pour assigner l'heure et la date en cours à un fichier sans le modifier pour autant, utilisez la syntaxe suivante&nbsp;: </p>
+
+<p>
+
+<b>copy /b</b> <i>Source</i><b>+</b>,,</p>
+
+
+
+<p>Les virgules indiquent l'absence du paramètre <i>Destination</i>.</p>
+
+
+
+	</li>
+
+	<li>Copie des fichiers de sous-répertoires
+
+	<p>Pour copier tous les fichiers et sous-répertoires d'un répertoire, utilisez la commande <b>xcopy</b>.  Pour plus d'informations sur <b>xcopy</b>, consultez Rubriques connexes.</p></li>
+
+    <li>
+
+La commande <b>copy</b> est disponible dans la console de récupération avec d'autres paramètres.
+
+    </li></ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour copier un fichier nommé Memo.doc dans Lettre.doc dans le lecteur en cours et garantir la présence d'un caractère de fin de fichier à la fin du fichier copié, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy memo.doc lettre.doc /a </b></p>
+
+<p>
+
+Pour copier un fichier nommé Merle.typ du lecteur et du répertoire en cours dans un répertoire existant nommé Oiseaux du lecteur&nbsp;C, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy merle.typ c:\oiseaux </b></p>
+
+<p>
+
+Si le répertoire Oiseaux n'existe pas, le système copie le fichier Merle.typ dans un fichier nommé Oiseaux placé dans le répertoire racine du disque du lecteur&nbsp;C.</p>
+
+<p>
+
+Pour copier plusieurs fichiers dans un seul fichier, indiquez plusieurs fichiers <i>Source</i>, séparez leurs noms par un signe positif (+) et spécifiez le fichier <i>Destination</i> qui doit contenir le fichier combiné final. Par exemple, pour combiner Mar89.rpt, Avr89.rpt et Mai89.rpt, situés dans les lecteur et répertoire en cours, et les placer dans un fichier nommé Rapport dans les lecteur et répertoire en cours, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy mar89.rpt + avr89.rpt + mai89.rpt rapport </b></p>
+
+<p>
+
+Lorsque vous combinez des fichiers, <b>copy</b> marque le fichier destination avec la date et l'heure en cours. Si vous omettez la <i>Destination</i>, le système combine les fichiers et enregistre le résultat sous le nom du premier fichier spécifié. Si, par exemple, un fichier nommé Rapport existe déjà, la syntaxe suivante réunit les quatre fichiers dans Rapport&nbsp;: </p>
+
+<p>
+
+<b>copy rapport + mar89.rpt + avr89.rpt + mai89.rpt </b></p>
+
+<p>
+
+Vous pouvez aussi combiner plusieurs fichiers en un seul au moyen de caractères génériques (* ou ?). Par exemple, pour réunir tous les fichiers du répertoire et du lecteur en cours qui sont dotés de l'extension .txt en un seul fichier nommé Combin.doc, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy *.txt combin.doc </b></p>
+
+<p>
+
+	Si vous souhaitez combiner plusieurs fichiers binaires en un seul au moyen de caractères génériques, incluez l'option de ligne de commande <b>/b</b>. Cette commande empêche <noloc>Windows&nbsp;XP</noloc> de traiter CTRL+Z comme un caractère de fin de fichier. Par exemple, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy /b *.exe combin.exe </b></p>
+
+<p class="caution">Attention</p> 
+
+<ul><li>
+
+Si vous combinez des fichiers binaires, il est possible que le fichier résultant de l'opération soit inutilisable en raison des mises en forme internes. </li></ul>
+
+<p>
+
+Dans l'exemple suivant, la commande <b>copy</b> combine chaque fichier doté de l'extension .txt au fichier .ref correspondant. Le résultat est un fichier portant le même nom, mais suivi cette fois de l'extension .doc. La commande <b>copy</b> combine Fichier1.txt avec Fichier1.ref pour former Fichier1.doc, puis combine Fichier2.txt avec Fichier2.ref pour former Fichier2.doc, etc. Par exemple, tapez&nbsp;:</p>
+
+<p>
+
+<b>copy *.txt + *.ref *.doc </b></p>
+
+<p>Pour combiner tous les fichiers dotés de l'extension .txt puis tous ceux portant l'extension .ref en un seul fichier nommé Combin.doc, tapez&nbsp;: </p>
+
+<p>
+
+<b>copy *.txt + *.ref combin.doc </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="xcopy.htm">Xcopy</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

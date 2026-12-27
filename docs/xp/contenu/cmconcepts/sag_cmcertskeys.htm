@@ -1,0 +1,45 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Création de clés de cryptage et de demandes de certificats</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_CMcertsKeys">Création de clés de cryptage et de demandes de certificats</a></h1>
+
+
+<p>La manière dont vous demandez et recevez un <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> dépend des stratégies et des procédures de l'<a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">certification authority (CA)</a> qui émet ce certificat.  Par exemple, certaines autorités de certification gèrent des pages Web auxquelles vous pouvez soumettre votre demande. Dans le cas où vous faites partie d'une organisation qui a déployé Active Directory et les services de certificats, vous pouvez demander un certificat à l'aide du composant logiciel enfichable Certificats si votre ordinateur est membre d'un domaine et si vous êtes autorisé à demander des certificats.</p>
+<p>
+Dans tous les cas, lorsque vous créez une demande de nouveau certificat, les informations contenues dans cette demande sont d'abord transmises par le programme demandeur à l'interface de programmation d'applications <a class="glossaire" role="button" tabindex="0" title="Interface de programmation d&#x27;application (API, Application Programming Interface) fournie dans Microsoft Windows. CryptoAPI fournit un jeu de fonctions qui permettent aux applications de crypter ou de signer numériquement des données, de manière souple, tout en assurant la protection des données sensibles de la clé privée de l&#x27;utilisateur. Les opérations cryptographiques proprement dites sont exécutées par des modules indépendants désignés sous le nom de fournisseurs de services cryptographiques (CSP, Cryptographic Service Providers).">CryptoAPI</a>. CryptoAPI transmet ensuite les données appropriées à un programme appelé <a class="glossaire" role="button" tabindex="0" title="Code qui exécute les services d&#x27;authentification, de codage et de cryptage auxquels les applications Windows accèdent par l&#x27;intermédiaire de CryptoAPI. Un fournisseur de services cryptographiques est chargé de créer les clés, de les détruire et de les utiliser pour diverses opérations cryptographiques. Chaque fournisseur de service cryptographique fournit une mise en oeuvre différente de CryptoAPI. Certains proposent des algorithmes cryptographiques plus puissants tandis que d&#x27;autres contiennent des composants matériels, notamment des cartes à puce.">cryptographic service provider (CSP)</a> qui est installé sur votre ordinateur ou sur un périphérique accessible à votre ordinateur. S'il s'agit d'un fournisseur logiciel, celui-ci génère sur votre ordinateur une <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> et une <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a>, combinaison souvent désignée par le terme «&nbsp;paire de clés&nbsp;».  S'il s'agit d'un fournisseur matériel (carte à puce par exemple), il demande à un équipement de générer la paire de clés.</p>
+<p>
+Une fois les clés générées, un CSP logiciel crypte puis sécurise la clé privée dans le Registre sur l'ordinateur.  Un CSP à carte à puce stocke la clé privée sur une carte à puce. Cette dernière contrôle alors l'accès à la clé.  La clé publique est envoyée à l'autorité de certification en même temps que les informations du demandeur de certificat.  Une fois que l'autorité de certification a vérifié que la demande de certificat est conforme à ses stratégies, elle utilise sa propre clé privée pour créer une <a class="glossaire" role="button" tabindex="0" title="Moyen dont dispose le créateur d&#x27;un message d&#x27;un fichier ou de toute autre information codée numériquement, de lier son identité à l&#x27;information. Le processus de signature numérique des informations implique la transformation de celles-ci, ainsi que de quelques informations secrètes connues de l&#x27;expéditeur, en une balise appelée signature. Les signatures numériques sont utilisées dans les environnements de clés publiques et fournissent des services d&#x27;intégrité et de non-répudiation.">signature numérique</a> dans le certificat avant de délivrer ce dernier au demandeur. Le demandeur de certificat se voit alors présenter le certificat et la possibilité de l'installer dans le magasin de certificats approprié sur l'ordinateur ou le périphérique matériel.
+</p>
+
+<p>Pour plus d'informations sur les clés et les certificats, consultez <a id="specLoc" href="sag_cm_pkiref.htm">Ressources&nbsp;: Infrastructure de clé publique</a>.</p>
+
+</body>
+</html>
+
+
+
+
+ 

@@ -1,0 +1,134 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>ND (Neighbor Discovery)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>ND (Neighbor Discovery)</h1>
+
+<p>Le protocole ND (Neighbor Discovery) du protocole IPv6 est un ensemble de messages et de processus qui déterminent les relations entre les nœuds voisins. ND remplace ARP (Address Resolution Protocol), ICMP (Internet Control Message Protocol) Router Discovery et ICMP Redirection, utilisés dans IPv4, et fournit des fonctionnalités supplémentaires. ND est décrit dans le document RFC&nbsp;2461, «&nbsp;Neighbor Discovery for IP Version 6 (IPv6)&nbsp;».</p>
+
+<p>Les hôtes utilisent ND pour effectuer les tâches suivantes&nbsp;:</p>
+<ul>
+<li>
+Découvrir les routeurs voisins.
+</li>
+<li>
+Découvrir les adresses, les préfixes d'adresse et d'autres paramètres de configuration. 
+</li>
+</ul>
+
+<p>Les routeurs utilisent ND pour effectuer les tâches suivantes&nbsp;:</p>
+<ul>
+<li>
+Annoncer leur présence, les paramètres de configuration des hôtes et les préfixes sur liaison.
+</li>
+<li>
+Indiquer aux hôtes une meilleure adresse de tronçon suivant pour la transmission des paquets à une destination spécifique.
+</li>
+</ul>
+
+<p>Les nœuds utilisent ND pour effectuer les tâches suivantes&nbsp;:</p>
+<ul>
+<li>
+Résoudre l'adresse de couche liaison d'un nœud voisin en direction duquel un paquet IPv6 est transmis et déterminer le moment auquel l'adresse a changé.
+</li>
+<li>
+Déterminer si des paquets IPv6 peuvent être envoyés à un voisin et reçus de celui-ci.
+</li>
+</ul>
+
+<p>Le tableau ci-dessous répertorie et décrit les processus ND.</p>
+
+<table width="100%">
+<tr>
+<th>Processus</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Découverte de routeurs</td>
+<td>Processus par lequel un hôte découvre les routeurs locaux appartenant à une liaison connectée (équivalent à ICMPv4 Router Discovery) et configure automatiquement un routeur par défaut (équivalent à une passerelle par défaut dans IPv4).
+</td>
+</tr>
+<tr>
+<td>Découverte des préfixes</td>
+<td>Processus par lequel un hôte découvre les préfixes réseau des destinations locales.</td>
+</tr>
+<tr>
+<td>Découverte des paramètres</td>
+<td>Processus par lequel un hôte découvre des paramètres de fonctionnement supplémentaires, notamment l'unité de transmission maximale de la liaison et la valeur Hop Limit des paquets sortants.
+</td>
+</tr>
+<tr>
+<td>Configuration automatique des adresses</td>
+<td>Processus de configuration d'adresses IP pour les interfaces en présence ou en l'absence d'un serveur de configuration d'adresse à mémoire d'état tel que DHCPv6 (Dynamic Host Configuration Protocol version 6). Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</td>
+</tr>
+<tr>
+<td>Résolution des adresses</td>
+<td>Processus par lequel un nœud résout l'adresse IPv6 d'un nœud voisin en l'adresse de couche liaison correspondante (équivalent à ARP dans IPv4). L'adresse de couche liaison résolue devient une entrée dans le cache de voisinage d'un nœud (équivalent au cache ARP dans IPv4). Vous pouvez utiliser la commande <b>ipv6 nc</b> pour afficher le contenu du cache de voisinage sur un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>. Le cache de voisinage affiche l'identificateur d'interface de son entrée, l'état de celle-ci, l'adresse IPv6 du nœud voisin et l'adresse de couche liaison correspondante. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_diag_nc.htm">Pour afficher le cache de voisinage</a>.</td>
+</tr>
+<tr>
+<td>Détermination du tronçon suivant</td>
+<td>Processus par lequel un nœud détermine, en fonction de l'adresse de destination, l'adresse IPv6 du voisin vers lequel un paquet est transmis. L'adresse de transmission ou de tronçon suivant est l'adresse de destination du paquet envoyé ou l'adresse d'un routeur voisin. Lorsque l'adresse de tronçon suivant d'une destination est résolue, elle devient une entrée dans le cache de destination d'un nœud (également appelé cache d'itinéraire). Vous pouvez utiliser la commande <b>ipv6 rc</b> pour afficher le contenu du cache d'itinéraire sur un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>. Le cache d'itinéraire affiche l'adresse de destination, l'identificateur d'interface et l'adresse de tronçon suivant, l'identificateur d'interface et l'adresse utilisée comme adresse source lors de l'envoi vers la destination et l'unité de transmission maximale du chemin menant à la destination. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_diag_rc.htm">Pour afficher le cache de l'itinéraire</a>.</td>
+</tr>
+<tr>
+<td>Détection de l'inaccessibilité des voisins</td>
+<td>Processus par lequel un nœud détermine que les paquets IPv6 ne peuvent pas être envoyés à un nœud voisin ni reçus de celui-ci. Une fois que l'adresse de couche liaison d'un voisin a été déterminée, l'état de l'entrée dans le cache de voisinage est suivi. Si le voisin ne reçoit et n'envoie plus de paquets, l'entrée du cache de voisinage est finalement supprimée. La détection de l'inaccessibilité des voisins permet à IPv6 de déterminer que les hôtes ou routeurs voisins ne sont plus disponibles sur le segment de réseau local.
+</td>
+</tr>
+<tr>
+<td>Détection de doublons d'adresses</td>
+<td>Processus par lequel un nœud détermine qu'une adresse considérée comme étant utilisable n'est pas déjà utilisée par un nœud voisin (équivalent à l'utilisation de trames ARP gratuites dans IPv4).</td>
+</tr>
+
+<tr>
+<td>Fonction de redirection</td>
+<td>Processus par lequel un routeur indique à un hôte une meilleure adresse IPv6 de premier tronçon pour atteindre une destination (équivalent à la fonction du message ICMP Redirection IPv4).</td>
+</tr>
+</table>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+    </li>
+</ul>
+
+</body>
+</html>
+ 
+ 

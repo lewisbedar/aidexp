@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Installation de nouveaux clients Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758331669">Installation de nouveaux clients Message Queuing</a></h1>
+
+<p>Cette rubrique décrit l'installation du logiciel client Message Queuing sur des ordinateurs sur lesquels MSMQ&nbsp;1.0 n'est pas installé. Vous pouvez installer des <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel Message Queuing est installé et capable d&#x27;héberger des files d&#x27;attente et de stocker localement des messages. Les clients independants ne nécessitent pas d&#x27;accès synchrone à un serveur Message Queuing pour envoyer et recevoir des messages, mais ils peuvent utiliser des serveurs Message Queuing avec routage activé pour plus d&#x27;efficacité dans le routage des messages.">clients indépendants</a> ou des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">clients dépendants</a>. Il est recommandé d'installer des clients indépendants lorsque cela est possible. Pour plus d'informations sur la mise à niveau du logiciel client MSMQ&nbsp;1.0, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts3_3.htm">Vue d'ensemble de la mise à niveau pour Message Queuing</a>.</p>
+
+<p>Avant de pouvoir installer le logiciel client de Message Queuing, la configuration requise suivante doit être mise en œuvre&nbsp;:</p>
+<ul>
+<li>Vous devez disposer d'une connectivité de réseau et être en mesure de contacter un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> du site local ou d'un site voisin (ou encore un PEC ou un PSC MSMQ&nbsp;1.0 dans le site local) si vous voulez installer le logiciel client Message Queuing sur un ordinateur en mode de domaine.</li>
+<li>Vous devez avoir ouvert une session en disposant d'<a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> d'administration locales (en tant que membre du groupe Administrateurs local).</li>
+<li>Pour installer Message Queuing, vous devrez peut-être disposer également de l'autorisation Supprimer des Objets de Configuration MSMQ, car si le programme d'installation trouve un objet msmq (MSMQ Configuration) dans Active Directory, il devra le supprimer avant d'en créer un nouveau.</li>
+<li>Pour désinstaller Message Queuing, vous devez disposer de l'autorisation Supprimer des Objets MSMQ de Configuration.</li>
+</ul>
+
+<p>Pour plus d'informations sur les autorisations nécessaires pour l'installation, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_Installationpermissions">Autorisations d'installation</a>.</p>
+
+<h2><a name="wr_independentclientsetuprequirements">Installation d'un client indépendant</a></h2>
+
+<p>Le logiciel de client indépendant peut être installé sur des ordinateurs exécutant <noloc>Windows&nbsp;XP Professionnel</noloc>, mais pas sur les ordinateurs exécutant <noloc>Windows&nbsp;XP</noloc> Édition Personnelle.</p>
+
+<p>Le programme d'installation essaie automatiquement de localiser un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> dans le même site ou dans un site à proximité. Si un serveur n'est pas trouvé, vous devrez fournir le nom DNS ou NetBIOS d'un contrôleur de domaine ou d'un PEC ou PSC MSMQ&nbsp;1.0 de ce type lorsque le système vous le demande. Si le contact à l'ordinateur spécifié ne peut se faire, vous pouvez annuler et redémarrer le processus d'installation et installer Message Queuing sans accès à Active Directory en désactivant la case à cocher <b>Intégration Active Directory</b>. Dans le contexte de Message Queuing, tout mode de fonctionnement qui ne permet pas l'accès à un service d'annuaire est appelé mode de groupe de travail, même si l'ordinateur concerné appartient à un domaine. Le mode de fonctionnement en groupe de travail requiert une connectivité directe pour envoyer des messages. Pour plus d'informations sur l'installation de Message Queuing sans accès à Active Directory, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#wr_accessmode">Mode d'accès</a>.</p>
+
+<p>Vous pouvez également choisir d'installer un client indépendant dans un environnement de groupe de travail (ou tout autre environnement qui ne fournit pas un service d'annuaire tel que Active Directory). Dans ce cas aussi, la connectivité directe est nécessaire pour envoyer des messages.</p>
+
+<p>Pour plus d'informations sur l'installation d'un client indépendant lorsque la configuration requise est correcte, consultez&nbsp;<a id="specLoc" href="msmq_inst_ind_client.htm">Installation de clients indépendants</a>.</p>
+
+<h2><a name="wr_dependentclientsetuprequirements">Installation d'un client dépendant</a></h2>
+
+<p>Le logiciel de client dépendant peut être installé sur des ordinateurs exécutant <noloc>Windows&nbsp;XP Professionnel</noloc> 32 bits, mais pas sur des ordinateurs 64 bits ou es ordinateurs fonctionnant en mode de groupe de travail.</p>
+
+<p>Le <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> qui prend en charge un client dépendant (en stockant les files d'attente et les messages) est appelé serveur de prise en charge. Tout serveur Message Queuing en mode de domaine possédant au moins la fonctionnalité de client indépendant peut être le serveur de prise en charge d'un client dépendant. Le programme d'installation essaie automatiquement de trouver un serveur Message Queuing de ce type dans le même site ou dans un site à proximité. Si un serveur n'est pas trouvé, le programme d'installation affiche un message indiquant que ce serveur n'est pas joignable. Vous pouvez spécifier un serveur Message Queuing ou cliquer sur <b>Annuler</b>. Si vous cliquez sur <b>Annuler</b>, le programme d'installation se terminera avec succès. En utilisant cette fonctionnalité, vous pouvez installer un client dépendant avant d'installer son serveur Message Queuing de prise en charge.</p>
+
+<p>Si vous voulez activer un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> en serveur de prise en charge de clients dépendants, vous devez changer la configuration de sécurité du <noloc>Microsoft</noloc> DTC (Distributed Transaction Coordinator). Pour plus d'informations, consultez <a id="specLoc" href="msmq_inst_dep_client.htm">Installation de clients indépendants</a>.</p>
+
+<p>Les clients dépendants et leurs serveurs de prise en charge n'ont pas besoin de se trouver dans le même site. Cependant, dans la mesure où toutes les communications avec le client dépendant passent par le serveur Message Queuing de prise en charge, si la liaison de communication avec le serveur de prise en charge est lente ou coûteuse, toutes les communications d'un client dépendant sont également lentes ou coûteuses.</p>
+
+<p>Pour plus d'informations sur l'installation d'un client dépendant lorsque la configuration d'installation requise est correcte, consultez&nbsp;<a id="specLoc" href="msmq_inst_dep_client.htm">Installation de clients dépendants</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+Si un client dépendant MSMQ&nbsp;1.0 s'exécute sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et que vous souhaitez changer son serveur de prise en charge en serveur Message Queuing s'exécutant sur <noloc>Windows&nbsp;2000</noloc>, le <noloc>Windows&nbsp;NT</noloc> Service Pack&nbsp;4, ou supérieur, doit être installé sur le client dépendant ou la messagerie transactionnelle ne fonctionnera pas.
+    </li>
+</ul>
+
+<a name="UL_758340184"></a>
+
+</body>
+</html>
+

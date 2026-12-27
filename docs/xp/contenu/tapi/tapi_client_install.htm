@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Spécifier les serveurs de téléphonie sur un ordinateur client</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="tapi_installinstalltapiclient"></a>Pour spécifier les serveurs de téléphonie sur un ordinateur client</p>
+
+
+
+<ol>
+
+<li>
+
+Ouvrez une fenêtre d'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.
+
+</li>
+
+
+
+<li>
+
+Tapez <b>tcmsetup /c</b> <i>serveur1 serveur2 ...</i>
+
+</li>
+
+</ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="command">XOX</span></noloc>
+
+</li>
+
+
+
+<li>Vous devez exécuter la commande <b>tcmsetup</b> pour spécifier des serveurs pour les clients TAPI, comme décrit dans cette procédure, afin que TAPI fonctionne correctement. Pour plus d'informations sur la commande <b>tcmsetup</b>, consultez Voir aussi.</li> 
+
+
+
+<li>Le client doit se trouver dans le même domaine que le serveur ou dans un domaine entièrement <a class="glossaire" role="button" tabindex="0" title="Relations logiques qui sont établies entre des domaines, permettant une authentification directe au cours de laquelle un domaine autorisé à approuver honore les authentifications d&#x27;ouverture de session d&#x27;un domaine approuvé. Les comptes d&#x27;utilisateurs et les groupes globaux définis sur un domaine approuvé peuvent recevoir des droits et autorisations d&#x27;accès sur un domaine privé à approuver, même si ces comptes ou groupes n&#x27;existent pas dans l&#x27;annuaire du domaine autorisé à approuver.">approuvé</a> lorsque vous exécutez <b>tcmsetup</b>.</li>
+
+
+
+<li>Vous devez être connecté au client en tant qu'administrateur pour exécuter la commande <b>tcmsetup</b>. Si vous êtes connecté à un ordinateur dans le groupe des utilisateurs ou des utilisateurs avec pouvoirs, vous pouvez utiliser la commande <b>runas</b> pour exécuter <b>tcmsetup</b> en tant qu'administrateur. Par exemple&nbsp;:
+
+
+
+<p><code>runas /utilisateur:mondomaine\monnom &quot;tcmsetup /c nomserveur&quot;</code></p>
+
+
+
+<p>Pour plus d'informations sur la commande <b>runas</b>, consultez Voir aussi.</p>
+
+</li>
+
+
+
+<li>
+
+Dans la ligne de commande <b>tcmsetup /c</b>, <i>serveur1 serveur2 ...</i> représentent les noms d'un ou plusieurs serveurs TAPI. Cette commande remplace toute liste antérieure, aussi vérifiez que vous avez répertorié tous les serveurs de téléphonie à mettre à la disposition du client.</li>
+
+
+
+<li>
+
+Vous devez redémarrer le service de téléphonie pour que cette modification soit prise en compte. Pour plus d'informations sur l'arrêt d'un service, consultez Voir aussi.</li>
+
+
+
+<li>Avant que les utilisateurs client puissent effectuer des appels sortants à l'aide de lignes téléphoniques sur le serveur TAPI, l'administrateur de ce serveur doit affecter des lignes aux utilisateurs.
+
+</li>
+
+</ul>
+
+
+
+<p>
+
+<span class="connexes">Voir aussi</span><ul><li><a href="tapi_client_install.htm">Spécifier les serveurs de téléphonie sur un ordinateur client</a></li><li><a href="../ntcmds/tcmsetup.htm">Tcmsetup</a></li><li><a href="../sys_srv/sys_srv_start_service.htm">Démarrer, arrêter, suspendre, reprendre ou redémarrer un service</a></li><li><a href="../localsec/windows_security_runas.htm">Démarrer un programme en tant qu&#x27;administrateur</a></li><li><a href="../ntcmds/cmd.htm">Cmd</a></li><li><a href="../win_dos/windows_dos_start_dos.htm">Ouvrir un programme MS-DOS à partir d&#x27;une fenêtre d&#x27;invite de commandes</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+

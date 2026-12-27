@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Mettre fin à la session quand les délais d'expiration ont été atteints</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Mettre fin à la session quand les délais d'expiration ont été atteints</h1>
+<h2>Configuration requise : Au minimum services Terminal Server Microsoft Windows XP</h2>
+<h2>Emplacement&nbsp;: Configuration utilisateur\Composants Windows\Services Terminal Server\Sessions\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Spécifie si une session des services Terminal Server ayant expiré doit être terminée plutôt que déconnectée. </p><p>Vous pouvez utiliser ce paramètre pour indiquer aux services Terminal Server de mettre fin à une session (autrement dit, l'utilisateur a fermé sa session et la session est supprimée du serveur) une fois les délais d'expiration des sessions actives ou inactives atteints. Par défaut, les services Terminal Server déconnectent les sessions qui atteignent leurs délais d'expiration. </p><p>Les délais d'expiration sont définis localement par l'administrateur du serveur ou dans la stratégie de groupe. Consultez les paramètres Définir le délai d'expiration des sessions Terminal Server actives et Définit le délai d'expiration des sessions Terminal Services ouvertes mais inactives. </p><p>Si vous activez ce paramètre, les services Terminal Server mettent fin à toute session qui atteint son délai d'expiration. </p><p>Si vous désactivez ce paramètre, les services Terminal Server déconnectent toujours une session ayant expiré, même si l'administrateur le spécifie autrement. </p><p>Si vous ne configurez pas ce paramètre, les services Terminal Server déconnectent une session ayant expiré, à moins que cela ne soit autrement spécifié dans les paramètres régionaux. </p><p>Remarque : ce paramètre ne s'applique qu'aux délais d'expiration délibérément définis (dans l'outil de configuration des services Terminal Server ou l'Éditeur d'objet stratégie de groupe) et non aux événements de délai d'expiration qui se produisent en raison de problèmes de réseau ou de connexion. Notez également que ce paramètre s'affiche à la fois dans Configuration de l'ordinateur et Configuration de l'utilisateur. Si les deux paramètres sont configurés, le paramètre Configuration de l'ordinateur est prioritaire.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

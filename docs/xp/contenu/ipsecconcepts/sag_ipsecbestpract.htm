@@ -1,0 +1,83 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecbestpract">Méthodes conseillées</a></h1>
+
+<p>Le composant logiciel enfichable Stratégies de sécurité IP simplifie de façon considérable le déploiement de la sécurité du protocole Internet (IPSec). Pour en tirer profit et pour éviter les problèmes lors de l'implémentation, effectuez les tâches suivantes&nbsp;:</p>
+
+<ul>
+<li>
+Évaluez le type des informations transmises sur votre réseau. S'agit-il de données financières sensibles, d'informations propriétaires ou de courrier électronique&nbsp;? Selon leur fonction, certains services de l'entreprise peuvent exiger un niveau de sécurité supérieur aux autres. Posez-vous les questions suivantes&nbsp;:
+</li>
+
+ 
+<ul>
+<li>Quels sont les éléments à sécuriser&nbsp;?</li>
+<p> Devez-vous sécuriser le trafic entre certains ou l'ensemble des ordinateurs, ou uniquement pour certains protocoles ou ports&nbsp;?</p>
+<li>Comment devez-vous le sécuriser&nbsp;?</li>
+<p>Devez-vous sécuriser le trafic en termes d'intégrité seulement ou également de confidentialité, et avec quelle puissance&nbsp;?</p>
+<li>Où devez-vous le sécuriser&nbsp;?</li>
+<p>Devez-vous le sécuriser sur les connexions d'accès distant uniquement ou également sur le réseau local&nbsp;?</p>
+<li>Qui sera responsable de la gestion de la stratégie&nbsp;?</li>
+<p>S'agira-t-il des administrateurs de domaine, des administrateurs de serveur ou des administrateurs des ordinateurs locaux&nbsp;?</p>
+<li>Les paramètres de cryptage fonctionneront-ils pour tous les ordinateurs concernés&nbsp;?</li>
+<p> Les données devront-elles être accessibles aux ordinateurs utilisant une cryptographie renforcée (cryptage&nbsp;3DES) et à ceux qui utilisent une cryptographie normale (DES)&nbsp;?</p>
+</ul>
+
+<li>
+Déterminez l'emplacement de stockage de vos informations, leur mode de routage sur le réseau et les ordinateurs qui y auront accès. Ces informations permettent de déterminer la vitesse, la capacité et l'utilisation du réseau préalablement à l'implémentation d'IPSec et sont donc d'une grande utilité pour en optimiser les performances.
+</li>
+<li>
+Évaluez la vulnérabilité du réseau face aux différents types d'attaques auquel il peut être exposé. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsec_ov2.htm">Problèmes de sécurité IP</a>.
+</li>
+<li>
+Concevez et documentez le plan de sécurité d'un réseau d'entreprise. Prenez en considération les points suivants&nbsp;:
+</li>
+<ul>
+<li>
+la structure de sécurité générale de Windows&nbsp;2000, notamment l'utilisation d'Active Directory et le mode d'application de la sécurité aux objets Stratégie de groupe (pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble d'Active Directory</a>)&nbsp;;
+</li>
+<li>
+les scénarios de communication dont vous avez besoin, y compris l'intranet, l'accès distant, les extranets pour vos partenaires commerciaux et la communication entre les sites (de routeur à routeur)&nbsp;;
+</li>
+<li>
+le niveau de sécurité nécessaire pour chaque scénario (par exemple, vous pouvez exiger la confidentialité uniquement pour les communications Internet).
+</li>
+</ul>
+<li>
+Concevez, créez et testez les stratégies IPSec de chaque scénario. Vous serez ainsi en mesure de déterminer les stratégies et structures de stratégies nécessaires et de les peaufiner. Lorsque vous testez vos scénarios de déploiement, soumettez les applications à des charges de travail normales afin que les résultats obtenus en retour soient réalistes. Lors des tests initiaux, il est possible d'afficher le contenu du paquet à l'aide du Moniteur réseau Microsoft ou d'un renifleur, en utilisant une méthode de sécurité soit de niveau <b>Intégrité uniquement</b>, soit personnalisée avec l'option <b>AH</b>&nbsp;; en effet, la sélection de <b>Cryptage et intégrité</b> ou d'<b>ESP</b> avec cryptage empêche l'affichage du paquet.
+</li>
+
+</ul>
+
+<p>Pour plus d'informations sur la planification de la sécurité du protocole Internet (IPSec), consultez <a id="specLoc" href="sag_ipsecsecplan.htm">Établissement d'un plan de sécurité IPSec</a>. Pour plus d'informations sur les exigences particulières d'un déploiement de la sécurité du protocole Internet, consultez <a id="specLoc" href="sag_ipsecbpspecial.htm">Considérations relatives à IPSec</a>.</p>
+
+</body>
+</html>
+
+ 

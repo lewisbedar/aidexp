@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+ <link rel="stylesheet" type="text/css" href="../shared/coua.css">
+</head>
+<body>
+<p class="important"><a name="idh_genemsmemory"></a>Important
+</p>
+<p>Ce programme pour <nobr>MS-DOS</nobr> a besoin de m&eacute;moire pagin&eacute;e (EMS)&nbsp;pour fonctionner correctement. Si vous utilisez un gestionnaire de m&eacute;moire, tel que QEMM ou 386Max, consultez la documentation associ&eacute;e pour plus d'informations sur la proc&eacute;dure &agrave; suivre pour fournir la m&eacute;moire pagin&eacute;e. Si vous utilisez EMM386, proc&eacute;dez comme suit&nbsp;:
+</p>
+<p class="proclabel">Pour v&eacute;rifier que EMM386 fournit de la m&eacute;moire pagin&eacute;e
+</p>
+<ol>
+	<li>Cliquez sur <b>D&eacute;marrer</b>, sur <b>Ex&eacute;cuter</b>, puis tapez <b>sysedit.exe</b> pour d&eacute;marrer l'&Eacute;diteur de configuration syst&egrave;me
+	</li>
+	<li>Dans le menu <b>Fen&ecirc;tre</b>, cliquez sur <b>CONFIG.SYS</b>.
+	</li>
+	<li>Dans la fen&ecirc;tre CONFIG.SYS, si aucune ligne ne contient EMM386.EXE, tapez la premi&egrave;re ligne suivante&nbsp;:
+		<p><b>Device=c:\Windows\Himem.sys</b>
+		</p>
+		<p>En guise de deuxi&egrave;me ligne, tapez&nbsp;:
+		</p>
+		<p><b>Device=c:\Windows\Emm386.exe</b>
+		</p>
+		<p>Si soit Himem.sys, soit Emm386.exe est situ&eacute; dans un autre dossier, remplacez <b>c:\Windows</b> par le chemin d'acc&egrave;s correct du fichier.
+		</p>
+		<p>S'il existe d&eacute;j&agrave; une ligne contenant Emm386.exe, v&eacute;rifiez que cette ligne ne contient pas la mention NOEMS. Si la mention NOEMS est pr&eacute;sente, supprimez uniquement l'instruction NOEMS, sans toucher au reste de la ligne.
+		</p>
+	</li>
+	<li>Dans le menu<b> Fichier</b>, cliquez sur <b>Quitter</b>
+	</li>
+	<li>Cliquez sur <b>Oui</b> pour enregistrer les modifications.
+	</li>
+	<li>Red&eacute;marrez votre ordinateur.
+	</li>
+</ol>
+<p>Votre programme doit &agrave; pr&eacute;sent disposer de m&eacute;moire pagin&eacute;e.
+</p>
+</body>
+</html>

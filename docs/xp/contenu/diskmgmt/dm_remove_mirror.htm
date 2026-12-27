@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Supprimer un miroir d'un volume en miroir</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_remove_mirror">Pour supprimer un miroir d'un volume en miroir</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur le miroir à supprimer, cliquez sur <b>Supprimer le disque miroir</b>, puis suivez les instructions à l'écran.</li>
+
+</ol>
+
+
+
+<p class="important">Important</p>
+
+
+
+<ul>
+
+<li>Une fois que vous avez supprimé un miroir d'un volume en miroir, celui-ci devient un espace non alloué et le miroir restant devient un volume simple qui ne bénéficie plus de la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a>. La suppression du miroir entraîne celle de toutes les données qu'il contient. </li>
+
+</ul>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque qui contient le volume en miroir que vous voulez séparer en deux volumes distincts.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>break disk</b> <i>n</i> [<b>nokeep</b>]</p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>break disk</b> <i>n</i></nobr></td>
+
+<td>S'applique aux disques dynamiques uniquement. Décompose un <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">volume en miroir</a> en deux volumes simples. Ces volumes ne bénéficient plus de la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a>. Le disque spécifié par <i>n</i> reçoit le focus afin que vous puissiez lui affecter une lettre de lecteur. Si le disque spécifié est un volume système ou d'amorçage, la commande échoue. L'autre disque conserve la lettre de lecteur et tous les points de montage qui appartenaient au volume en miroir.
+
+<p>Avec le paramètre <b>nokeep</b>, le disque spécifié, <i>n</i>, est supprimé et converti en espace disque, tandis que l'autre moitié du miroir est conservée en tant que volume simple. Aucun volume ne reçoit le focus.</p></td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>nokeep</b></nobr></td>
+
+<td>Spécifie que seul un des volumes en miroir est conservé tandis que l'autre est supprimé et converti en espace disque disponible. Aucun volume ne reçoit le focus.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="important">Important</p>
+
+
+
+<ul>
+
+<li>Une fois que vous avez supprimé un miroir d'un volume en miroir, celui-ci devient un espace non alloué et le miroir restant devient un volume simple qui ne bénéficie plus de la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a>. La suppression du miroir entraîne celle de toutes les données qu'il contient. </li>
+
+</ul>
+
+
+
+<p class="note">Remarque</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_split_mirror.htm">Décomposer un volume en miroir en deux volumes</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

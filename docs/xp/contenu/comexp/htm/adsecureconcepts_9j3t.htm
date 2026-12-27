@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Role-Based Security</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_role_based_security"></a>Sécurité basée sur les rôles</h2>
+
+<p>Les rôles de sécurité modèlent et appliquent une stratégie de contrôle d'accès pour une application COM+ ou une partition COM+. Les rôles constituent des catégories d'utilisateurs qui ont été définies pour l'application ou la partition COM+ dans le but de déterminer des autorisations d'accès aux ressources de l'application. Le développeur attribue les rôles (sous la forme de catégories d'utilisateurs symboliques) à l'application et potentiellement aux structures plus réduites qu'elle contient, notamment les composants, les interfaces, les méthodes ou les ressources privées de l'application. Ces attributions de rôles sont ensuite utilisées pour déterminer les catégories d'utilisateurs qui bénéficient d'autorisations d'accès à des éléments de l'application.</p>
+
+<p>Lorsqu'une application utilise la sécurité basée sur les rôles, l'adhésion aux rôles d'un appelant est vérifiée à chaque appel de l'application. Si un appelant n'appartient pas à un rôle bénéficiant des autorisations d'accès à l'élément appelé, l'appel échoue. L'accès à l'application ou à ses ressources est accordé aux appelants strictement en fonction des contraintes définies dans les rôles auxquels ils appartiennent.</p>
+
+<p>La tâche de l'administrateur système consiste à remplir les rôles définis pour l'application ou la partition COM+ à l'aide des comptes d'utilisateurs et des groupes d'utilisateurs Microsoft&reg; Windows&reg;. Cette étape est essentielle dans la réalisation de la stratégie de sécurité de l'application. Il est nécessaire d'attribuer les utilisateurs aux rôles qui représentent correctement leur relation aux données et aux ressources auxquelles ils peuvent accéder par le biais de l'application.</p>
+
+<p><b>Attribution de groupes d'utilisateurs à des rôles</b></p>
+
+<p>La méthode par défaut de remplissage des rôles avec des utilisateurs consiste à utiliser des groupes Windows. Vous attribuez en premier lieu un compte d'utilisateur aux groupes appropriés, puis vous vérifiez que les groupes sont attribués aux rôles appropriés. L'utilisation de groupes Windows pour remplir les rôles facilite la gestion d'une grande quantité d'utilisateurs. Dans des environnements informatiques d'entreprise, il s'avère souvent difficile d'effectuer de manière efficace le suivi de la place de chaque utilisateur au sein de l'organisation et de déterminer la façon dont elle s'inscrit dans la stratégie de sécurité basée sur les rôles particulière à chaque application. Cette tâche se complique d'autant à mesure de l'augmentation du nombre des utilisateurs, des administrateurs et des applications. La solution la plus évolutive consiste à attribuer des groupes d'utilisateurs aux rôles des applications COM+.</p>
+
+<p>Avant d'attribuer des groupes à des rôles, vous devez être sûr de comprendre la stratégie de sécurité de l'application. Dans des conditions idéales, les rôles doivent porter des noms suggérant les personnes qui doivent y appartenir, tels que «&nbsp;Directeurs&nbsp;» et «&nbsp;Caissiers&nbsp;». En outre, vous pouvez utiliser l'outil d'administration Services de composants pour accéder à chaque description de rôle, et chaque description de rôle peut indiquer quels types d'utilisateurs doivent appartenir au rôle. Cependant, si vous n'êtes pas certain des groupes d'utilisateurs qui appartiennent aux rôles, consultez la documentation fournie avec l'application ou demandez des explications au développeur. </p>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour effectuer les attributions initiales aux rôles au cours de l'installation de l'application et pour apporter les modifications nécessaires à l'adhésion aux rôles pendant la durée de vie de l'application.</p>
+
+<p>Consultez les rubriques suivantes pour obtenir des instructions pas à pas sur les tâches relevant de la gestion d'adhésion aux rôles&nbsp;:
+
+<ul type="disc">
+	<li><a href="adsecuretasks_63mv.htm">Activation de la vérification d'autorisation basée sur les rôles</a><br><br></li>
+
+	<li><a href="adsecuretasks_8g9x.htm">Attribution d'un compte d'utilisateur ou d'un groupe d'utilisateurs à un rôle</a><br><br></li>
+
+	<li><a href="adsecuretasks_2cpx.htm">Suppression d'un compte d'utilisateur ou d'un groupe d'utilisateurs d'un rôle</a><br><br></li>
+
+	<li><a href="adsecuretasks_78bp.htm">Déplacement d'un compte d'utilisateur ou d'un groupe d'utilisateurs vers un autre rôle</a></li>
+</ul>
+<br>
+</body>
+</html>

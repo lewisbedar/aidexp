@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rasdial</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Rasdial</h1>
+
+<p>Permet d'automatiser le processus de connexion pour les clients Microsoft. Utilisée sans options, la commande <b>rasdial</b> permet d'afficher l'état des connexions en cours.</p>
+
+<h2>Syntaxe</h2>
+
+<p>
+
+<b>rasdial</b> <i>NomConnexion</i> [<i>NomUtilisateur</i> [{<i>MotDePasse</i>|<b>*</b>}]] [<b>/domain:</b><i>Domaine</i>] [<b>/phone:</b><i>NuméroTéléphone</i>] [<b>/callback:</b><i>NuméroRappel</i>] [<b>/phonebook:</b><i>CheminAnnuaireTéléphonique</i>] [<b>/prefixsuffix</b>]</p>
+
+<p>
+
+
+
+<b>rasdial</b> [<i>NomConnexion</i>] <b>/disconnect</b></p>
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>NomConnexion</i></dt>
+
+<dd>
+
+Requis pour la connexion à une entrée (.pbk) de l'annuaire. Spécifie une entrée du fichier .pbk en cours situé dans le dossier <i>RacineSystème</i>\System32\Ras. Si le <i>NomConnexion</i> contient un espace ou des caractères spéciaux, encadrez-le de guillemets (par exemple, <b>&quot;</b><i>Nom&nbsp;Connexion</i><b>&quot;</b>). 
+
+<p>
+
+Le fichier Rasphone.pbk est utilisé, excepté si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée. Si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée, c'est le fichier <i>NomUtilisateur</i>.pbk qui est utilisé. Le nom est affiché dans la barre de titre Rasphone si l'option <b>Annuaire téléphonique personnel</b> est sélectionnée. Des numéros sont ajoutés en cas de conflit de noms.</p>
+
+</dd>
+
+<dt>
+
+<i>NomUtilisateur</i> [{<i>MotDePasse</i>|<b>*</b>}]</dt>
+
+<dd>
+
+Spécifie un nom d'utilisateur et un mot de passe avec lesquels se connecter. Si un astérisque est utilisé, le système demande un mot de passe à l'utilisateur, mais n'affiche pas les caractères saisis.</dd>
+
+<dt>
+
+<b>/domain:</b><i>Domaine</i></dt>
+
+<dd>
+
+Spécifie le domaine de l'emplacement du compte d'utilisateur. Si celui-ci n'est pas indiqué, la dernière valeur de la zone <b>Domaine</b> de la boîte de dialogue <b>Se connecter à</b> est utilisée.</dd>
+
+<dt>
+
+<b>/phone:</b><i>NuméroTéléphone</i></dt>
+
+<dd>
+
+Remplace le numéro de téléphone spécifié par le numéro de téléphone de l'entrée dans Rasphone.pbk.</dd>
+
+<dt>
+
+<b>/callback:</b><i>NuméroRappel</i></dt>
+
+<dd>
+
+Remplace le numéro de téléphone de rappel spécifié par le numéro de téléphone de rappel de l'entrée dans Rasphone.pbk.</dd>
+
+<dt>
+
+<b>/phonebook</b>:<i>CheminAnnuaireTéléphonique</i></dt>
+
+<dd>
+
+Spécifie le chemin d'accès du fichier de l'annuaire téléphonique. Par défaut, il s'agit du chemin <i>RacineSystème</i>\System32\Ras\<i>NomUtilisateur</i>.pbk. Vous pouvez spécifier un chemin complet vers le fichier.</dd>
+
+<dt>
+
+<b>/prefixsuffix</b></dt>
+
+<dd>
+
+Applique au numéro de téléphone les paramètres de numérotation de l'emplacement TAPI actuel. Ces paramètres sont configurés dans Téléphonie, à partir du Panneau de configuration. Cette option est désactivée par défaut.</dd>
+
+<dt><b>/disconnect</b></dt>
+
+<dd>
+
+Obligatoire pour la déconnexion. Déconnecte l'entrée spécifiée. Vous pouvez également effectuer la déconnexion en tapant <b>/d</b>.</dd></dl>
+
+<h2>Remarques</h2>
+
+<ul><li>Les fonctionnalités suivantes de Rasphone.exe ne sont pas prises en charge avec la commande rasdial&nbsp;:
+
+<ul><li>les entrées qui requièrent l'entrée utilisateur en mode Terminal lors de la séquence de numérotation&nbsp;;</li>
+
+<li>la numérotation assistée par un opérateur ou la numérotation manuelle.</li></ul>
+
+</li></ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Dans l'exemple suivant, la commande utilisée permet la connexion à l'entrée BUREAU de Rasphone.pbk&nbsp;: </p>
+
+<p>
+
+<b>rasdial bureau</b></p>
+
+<p>
+
+Dans l'exemple suivant, la commande utilisée permet la connexion à l'entrée BUREAU&nbsp;2 de Rasphone.pbk et indique un numéro de rappel&nbsp;: </p>
+
+<p>
+
+<b>rasdial &quot;bureau 2&quot; /rappel:555-0100</b></p>
+
+<p>
+
+Dans l'exemple suivant, la commande utilisée permet la déconnexion de l'entrée BUREAU EST&nbsp;:</p>
+
+<p>
+
+<b>rasdial &quot;BUREAU EST&quot; /d</b></p>
+
+
+
+<br> <noloc><span class="reuse" id="cmdformat">XOX</span></noloc> <br>
+
+
+
+</body>
+
+</html>
+
+
+

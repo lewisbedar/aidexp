@@ -1,0 +1,223 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: p (proceed)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: p (proceed)</h1>
+
+
+
+<p>Exécute une boucle, une instruction de chaîne répétée, une interruption logicielle, un sous-programme ou toute autre instruction unique (exécution pas à pas). Utilisée sans paramètre, la sous-commande <b>p</b> présente les registres et leurs valeurs en cours. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>p</b> [<b>=</b><i>adresse</i>] [<i>nombre</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>adresse</i></dt>
+
+
+
+	<dd>Indique l'adresse de la première instruction à exécuter. En l'absence de ce paramètre, l'adresse par défaut est l'adresse actuelle spécifiée dans les registres CS:IP.</dd>
+
+
+
+	<dt><i>nombre </i></dt>
+
+
+
+	<dd>Indique le nombre d'instructions à exécuter avant de rendre le contrôle à Debug.exe. La valeur par défaut est 1.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées d'<i>adresse</i> valides
+
+	<p>
+
+<i>Adresse</i> est une désignation en deux parties contenant d'une part un registre de segment sous forme alphabétique ou une adresse de segment à 4 chiffres, et d'autre part une valeur de décalage. Vous pouvez omettre le registre de segment ou l'adresse de segment. CS est le segment par défaut des sous-commandes <b>debug</b> suivantes&nbsp;: <b>a</b>, <b>g</b>, <b>l</b>, <b>t</b>, <b>u</b> et <b>w</b>. Pour toutes les autres sous-commandes, le segment par défaut est DS. Toutes les valeurs numériques se présentent en notation hexadécimale. Vous devez inclure un signe deux-points entre le nom du segment et la valeur de décalage. Les deux adresses suivantes sont valides&nbsp;:</p>
+
+
+
+<b><p>
+
+CS:0100</p>
+
+<p>
+
+04BA:0100</p></b>
+
+	</li>
+
+	<li>
+
+	Utilisation du paramètre <i>adresse</i>
+
+	<p>
+
+Si le paramètre <i>adresse</i> ne spécifie pas de segment, Debug.exe utilise le registre CS du programme en test. Si vous omettez l'<i>adresse</i>, le programme est exécuté à partir de l'adresse spécifiée par les registres CS:IP. Pour distinguer l'<i>adresse</i> du <i>nombre</i>, faites-le précéder d'un signe égal (=). Si l'instruction à l'adresse spécifiée n'est ni une boucle ni une instruction de chaîne répétée ni une interruption au niveau du logiciel ni un sous-programme, la sous-commande <b>p</b> agit de la même façon que la sous-commande <b>t</b> (trace). </p>
+
+	</li>
+
+    <li>
+
+    Transfert de contrôle au programme en cours de test
+
+	<p>
+
+Lorsque la sous-commande <b>p</b> transfère le contrôle de Debug.exe au programme en cours de test, ce dernier s'exécute sans interruption jusqu'à ce que la boucle, l'instruction de chaîne répétée, l'interruption au niveau du logiciel ou le sous-programme existant à l'adresse spécifiée soit achevé ou jusqu'à ce que le nombre indiqué d'instructions machine soit exécuté. Le contrôle est ensuite rendu à Debug.exe. </p>
+
+	</li>
+
+	<li>
+
+	Visualisation des messages
+
+	<p>
+
+Une fois que la sous-commande <b>p</b> est exécutée, Debug.exe affiche le contenu des registres du programme, l'état de ses indicateurs et la forme décodée de la prochaine instruction à exécuter. </p>
+
+<p class="warning">Avertissement</p> 
+
+<ul>
+
+<li>
+
+Il est impossible d'utiliser la sous-commande <b>p</b> pour exécuter pas à pas les instructions contenues dans la mémoire morte (ROM).</li></ul>
+
+	</li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution du programme actuellement en mémoire à l'aide de la sous-commande <b>g</b> (go), consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Pour plus d'informations sur l'exécution d'une instruction à l'aide de la sous-commande <b>t</b> (trace), consultez Rubriques connexes.
+
+    </li>
+
+	</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans cet exemple, le programme en cours de test contient une instruction de commande <b>call</b> à l'adresse CS:143F. Pour exécuter le sous-programme appelé au moyen de <b>call</b> et rendre ensuite le contrôle à Debug.exe, tapez&nbsp;: </p>
+
+<p>
+
+<b>p=143f </b></p>
+
+<p>
+
+Debug.exe affiche les résultats sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>AX=0000  BX=0000  CX=0000  DX=0000  SP=FFEE  BP=0000  SI=0000  DI=0000 <br> DS=2246  ES=2246  SS=2246  CS=2246  IP=1443   NV UP EI PL NZ AC PO NC <br> 2246:1442 7505          JNZ     144A </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="debug_g.htm">Debug : g (go)</a></li><li><a href="debug_t.htm">Debug : t (trace)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

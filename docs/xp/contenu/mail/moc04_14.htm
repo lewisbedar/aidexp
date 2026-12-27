@@ -1,0 +1,111 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>D&eacute;finition des connexions</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><h2><a name="mo4_connections"></a>D&eacute;finition des connexions</h2>
+<p>
+Lorsqu'un message est envoy&eacute; &agrave; un serveur distant ou re&ccedil;u de celui-ci, une connexion est &eacute;tablie.</p>
+<p>
+<h3>Configuration des connexions entrantes</h3>
+<b>Remarque&nbsp;:</b>&nbsp;&nbsp;&nbsp;
+
+Le port TCP utilis&eacute; par le service SMTP Microsoft pour r&eacute;ceptionner les messages entrants est d&eacute;fini lorsque vous <a href="moc04_9.htm">configurez le serveur virtuel SMTP (Simple Mail Transfer Protocol)</a>. 
+<p>
+<b>Pour configurer les connexions entrantes</b></p>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b> , activez la case &agrave; cocher <b>Limiter les connexions &agrave;</b>  (la valeur par d&eacute;faut est aucune limite) et param&eacute;trez les options suivantes.
+<p><table>
+<tr>
+<th valign="bottom">Option</th>
+<th valign="bottom">
+Description</th>
+</tr>
+<tr>
+<td>
+<b>Limiter les connexions &agrave;</b></td>
+<td>
+Si vous activez cette case &agrave; cocher, le nombre de connexions simultan&eacute;es autoris&eacute;es pour la remise des messages entrants est d&eacute;fini. La valeur minimale est 1. Pour n'avoir aucune limite, d&eacute;sactivez la case &agrave; cocher.</td>
+</tr>
+<tr>
+<td>
+<b>D&eacute;lai (minutes)</b>
+<td>
+Indique le d&eacute;lai allou&eacute; avant la fermeture d'une connexion inactive. L'intervalle par d&eacute;faut est de 10&nbsp;minutes. 
+</tr></table></p>
+</li>
+</ol>
+<p>
+<h3>Configuration des connexions sortantes</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Remise</b>, cliquez sur <b>Sortantes</b> pour afficher la bo&icirc;te de dialogue <b>Sortantes</b>.</li>
+<li>
+Sous <b>Sortantes</b>, param&eacute;trez les options suivantes.
+<p><table>
+<tr>
+<th valign="bottom">
+Option</th>
+<th valign="bottom">
+Description</th>
+</tr>
+<tr>
+<td>
+<b>Limiter les connexions &agrave;</b></td>
+<td>
+Cette case &agrave; cocher est activ&eacute;e par d&eacute;faut. La valeur d&eacute;finit le nombre total de messages sortants pouvant &ecirc;tre envoy&eacute;s simultan&eacute;ment &agrave; tous les domaines distants. La valeur par d&eacute;faut est de 1&nbsp;000&nbsp;connexions. La valeur minimale est 1.<p>
+Vous pouvez utiliser ce param&egrave;tre pour am&eacute;liorer les performances de votre syst&egrave;me en m&ecirc;me temps que l'option <a href="moc04_27.htm">Limiter le nombre de messages par connexion &agrave;</a> de l'onglet <b>Messages</b>.</p>
+</td>
+</tr>
+<tr>
+<td>
+<b>D&eacute;lai (minutes)</b></td>
+<td>
+Indique le d&eacute;lai allou&eacute; avant la fermeture d'une connexion inactive. L'intervalle par d&eacute;faut est de 10&nbsp;minutes.</td>
+</tr>
+<tr>
+<td>
+<b>Limiter les connexions par domaine &agrave;</b></td>
+<td>
+Si vous activez cette case &agrave; cocher, le nombre de connexions &agrave; un domaine distant donn&eacute; est limit&eacute;. La valeur par d&eacute;faut est de 100&nbsp;connexions. La valeur de limite doit &ecirc;tre inf&eacute;rieure ou &eacute;gale &agrave; celle de l'option <b>Limiter les connexions &agrave;</b>.</td>
+</tr>
+<tr>
+<td>
+<b>Port TCP</b></td>
+<td>
+D&eacute;signe le port TCP utilis&eacute; pour la transmission des messages sortants. Le port par d&eacute;faut est 25. Vous pouvez choisir le m&ecirc;me port que celui qui sert &agrave; la transmission des messages entrants ou en indiquer un autre.</td>
+</tr>
+</table></p>
+</li>
+</ol>
+<p>
+Pour une vue d&rsquo;ensemble des processus impliqu&eacute;s dans l'envoi des messages, voir <a href="moc02.htm">Concepts</a>.</p>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

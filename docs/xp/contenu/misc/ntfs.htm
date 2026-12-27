@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>NTFS</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="osk_scan_mode">NTFS</a></h1>
+
+<p>Si vous choisissez le système <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, vous pouvez, entre autres, utiliser les fonctionnalités suivantes&nbsp;:</p>
+
+<ul>
+<li>Domaines&nbsp;: font partie de la fonctionnalité <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> et permettent d'ajuster avec précision les options de sécurité, sans pour autant compliquer l'administration. Les <a class="glossaire" role="button" tabindex="0" title="Dans un environnement de domaine Windows, ordinateur qui exécute Active Directory et gère l&#x27;accès des utilisateurs au réseau, ce qui comprend l&#x27;ouverture de session, l&#x27;authentification et l&#x27;accès à l&#x27;annuaire et aux ressources partagées.">contrôleurs de domaine</a> nécessitent NTFS.</li>
+<li>Cryptage des fichiers&nbsp;: améliore considérablement la sécurité.</li>
+<li>Autorisations&nbsp;: peuvent être définies sur des fichiers individuels et sur des dossiers.</li>
+<li>Fichiers éparpillés&nbsp;: il s'agit de fichiers très volumineux créés par des applications de telle sorte qu'une quantité d'espace disque minimale soit nécessaire. NTFS alloue de l'espace disque uniquement pour les portions du fichier qui sont écrites.</li>
+<li>Stockage étendu&nbsp;: permet d'étendre votre espace disque en facilitant l'accès aux médias amovibles tels que les bandes.</li>
+<li>Enregistrement des métadonnées NTFS pour la récupération&nbsp;: facilite et accélère la restauration des informations en cas de panne de courant ou de problème système. Cela permet d'accéder au volume immédiatement après le redémarrage de l'ordinateur sans attendre l'exécution de chkdsk.exe.</li>
+<li>Quotas de disque&nbsp;: permettent d'analyser et de contrôler la quantité d'espace disque utilisée par chaque personne.</li>
+<li>Meilleure évolutivité pour les disques volumineux&nbsp;: NTFS permet une taille de disque maximale très largement supérieure à celle des systèmes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a> et lorsque la taille du disque augmente, elle ne s'accompagne pas d'une dégradation des performances comme avec les systèmes FAT.</li>
+</ul>
+
+<p>Le programme d'installation facilite la conversion de votre partition vers la nouvelle version de NTFS, même si vous utilisiez auparavant le système FAT ou <a class="glossaire" role="button" tabindex="0" title="Variante du système de fichiers FAT (File Allocation Table). FAT32 prend en charge des tailles de cluster moins importantes et des volumes plus grands que FAT, assurant ainsi une allocation d&#x27;espace plus efficace.">FAT32</a>. Contrairement au formatage d'une partition, ce type de conversion n'endommage pas vos fichiers.</p>
+
+<p>Le programme d'installation commence par identifier le système de fichiers existant. S'il s'agit du système NTFS, la conversion n'est pas nécessaire. S'il s'agit du système FAT ou FAT32, le programme d'installation vous laisse décider si vous souhaitez effectuer la conversion vers NTFS. Si vous ne souhaitez pas conserver vos fichiers intacts et que vous avez une partition FAT ou FAT32, il est conseillé de <i>formater</i> votre partition à l'aide de NTFS, plutôt que de la <i>convertir</i> à partir de FAT ou FAT32. Le formatage d'une partition efface toutes les données présentes sur cette partition et vous permet de démarrer avec un lecteur propre.</p>
+
+<p>Il est toujours préférable d'utiliser NTFS, que la partition ait été formatée à l'aide de NTFS ou convertie. Une partition peut également être convertie après l'installation à l'aide de Convert.exe. Pour plus d'informations sur Convert.exe, après avoir terminé l'installation, cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b>, entrez <b>cmd</b> et appuyez sur ENTRÉE. Dans la fenêtre de commande, entrez <b>help convert</b> et appuyez sur ENTRÉE.</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="choosing_between_ntfs_fat_and_fat32.htm">Choix entre NTFS, FAT et FAT32</a></li><li><a href="convert_to_ntfs_using_command.htm">Convertir un volume en NTFS à partir de l&#x27;invite de commandes</a></li></ul></p>
+
+</body>
+</html>
+ 

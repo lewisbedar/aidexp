@@ -1,0 +1,225 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net share</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net share</h1>
+
+
+
+<p>G&egrave;re les ressources partag&eacute;es. Utilis&eacute;e sans param&egrave;tre, la commande <b>net share</b> affiche des informations sur toutes les ressources actuellement partag&eacute;es sur l'ordinateur local.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net share</b> [<i>nom_partage</i>] <wbr><b>net share</b> [<i>nom_partage</i><b>=</b><i>lecteur</i><b>:</b><i>chemin</i> [{<b>/users:</b><i>nombre</i>|<b>/unlimited</b>}] [<b>/remark:</b><b>&quot;</b><i>texte</i><b>&quot;</b>] [/<b>cache: </b> {<b>manual</b>|<b>automatic</b>|<b>no</b>}]]<wbr><b>net share</b> [<i>nom_partage</i> [{<b>/users:</b><i>nombre</i>|<b>unlimited</b>}] [<b>/remark:</b><b>&quot;</b><i>texte</i><b>&quot;</b>] [/<b>cache: </b> {<b>manual</b>|<b>automatic</b>|<b>no</b>}]] <wbr><b>net share</b> [{<i>nom_partage</i>|<i>lecteur</i><b>:</b><i>chemin</i>} <b>/delete</b>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>nom_partage</i></dt>
+
+	<dd>Indique le nom r&eacute;seau de la ressource partag&eacute;e. Tapez <b>net share</b> avec un <i>nom_partage</i> pour afficher des informations sur ce partage uniquement.</dd>
+
+	
+
+	<dt><i>lecteur</i><b>:</b><i>chemin</i></dt>
+
+	<dd>Indique le chemin absolu du r&eacute;pertoire &agrave; partager.</dd>
+
+	
+
+	<dt><b>/users</b>:<i>nombre</i></dt>
+
+	<dd>D&eacute;finit le nombre maximal d'utilisateurs autoris&eacute;s &agrave; acc&eacute;der simultan&eacute;ment &agrave; la ressource partag&eacute;e.</dd>
+
+	
+
+	<dt><b>/unlimited</b></dt>
+
+	<dd>Sp&eacute;cifie un nombre illimit&eacute; d'utilisateurs autoris&eacute;s &agrave; acc&eacute;der simultan&eacute;ment &agrave; la ressource partag&eacute;e.</dd>
+
+	
+
+	<dt><b>/remark:</b><b>&quot;</b><i>texte</i><b>&quot;</b></dt>
+
+	<dd>Ajoute une description concernant la ressource. Placez le texte entre guillemets.</dd>
+
+
+
+	
+
+	<dt><b>/cache:automatic</b></dt>
+
+	<dd>Active la mise en cache du client hors connexion avec r&eacute;int&eacute;gration automatique.</dd>
+
+	
+
+	<dt><b>/cache:manual</b></dt>
+
+	<dd>Active la mise en cache du client hors connexion avec r&eacute;int&eacute;gration manuelle.</dd>
+
+	
+
+	<dt><b>/cache:no</b></dt>
+
+	<dd>Signale au client que la mise en cache hors connexion n'est pas appropri&eacute;e.</dd>
+
+		
+
+	<dt><b>/delete</b></dt>
+
+	<dd>Met fin au partage de la ressource.</dd>
+
+	
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+	<dd>Affiche l'aide de la commande <b>net</b> sp&eacute;cifi&eacute;e.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Pour partager un r&eacute;pertoire avec un chemin contenant un espace, placez le lecteur ainsi que le chemin d'acc&egrave;s du r&eacute;pertoire entre guillemets (par exemple, <b>&quot;C:\nom chemin&quot;</b>).</li>
+
+    <li>Quand vous affichez toutes les ressources partag&eacute;es sur un ordinateur, le syst&egrave;me indique le nom de partage de la ressource, les noms de p&eacute;riph&eacute;riques ou le chemin associ&eacute;s &agrave; la ressource ainsi qu'une description de la ressource. La sortie se pr&eacute;sente comme suit&nbsp;:
+
+
+
+<p><pre><code>Nom de partage  Ressource                     Remarque
+
+------------------------------------------------------
+
+ADMIN$     C:\WINNT                     Administrateur distant
+
+C$         C:\                          Partage par d&eacute;faut &agrave; usage interne
+
+print$     C:\WINNT\SYSTEM\SPOOL        
+
+IPC$                                    IPC distant
+
+LASER      LPT1               Spoul&eacute;e   Imprimante laser</code></pre></p></li>
+
+	
+
+	<li>Les partages sont enregistr&eacute;s au fur et &agrave; mesure de leur cr&eacute;ation sur un serveur. Quand vous arr&ecirc;tez le service Serveur, tous les partages sont d&eacute;connect&eacute;s, mais sont automatiquement reconnect&eacute;s au prochain d&eacute;marrage du service ou lorsque l'ordinateur est relanc&eacute;. Pour plus d'informations sur les services, consultez <a id="specLoc" href="../sys_srv/sys_srv_topnode.htm">Services</a>.</li>
+
+	<li>Les noms de ressource partag&eacute;e qui finissent par un caract&egrave;re <b>$</b> ne sont pas affich&eacute;s si vous parcourez l'ordinateur local &agrave; la recherche d'un ordinateur distant.</li>	
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher des informations concernant toutes les ressources partag&eacute;es sur l'ordinateur, tapez&nbsp;:</p>
+
+<p><b>net share</b></p>
+
+
+
+<p>Pour partager le r&eacute;pertoire C:\Donn&eacute;es d'un ordinateur avec le nom de partage PartageDonn&eacute;es et inclure une remarque, tapez&nbsp;:</p>
+
+<p><b>net share PartageDonn&eacute;es=c:\Donn&eacute;es/remark:&quot;Pour le d&eacute;partement&nbsp;123.&quot;</b></p>
+
+
+
+<p>Pour mettre fin au partage du dossier PartageDonn&eacute;es cr&eacute;&eacute; par l'exemple pr&eacute;c&eacute;dent, tapez&nbsp;:</p>
+
+<p><b>net share PartageDonn&eacute;es /delete</b></p>
+
+
+
+<p>Pour partager le r&eacute;pertoire C:\Liste images d'un ordinateur avec le nom de partage Liste, tapez&nbsp;:</p>
+
+<p><b>net share liste=&quot;c:\liste images&quot;</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../file_srv/file_srv_topnode.htm">Dossiers partagés</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+
+ 

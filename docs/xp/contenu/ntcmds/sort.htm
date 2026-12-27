@@ -1,0 +1,306 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Sort</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Sort</h1>
+
+
+
+<p>Lit les données d'entrée, les trie et affiche les résultats à l'écran ou les envoie dans un fichier ou à un autre périphérique.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>sort</b> <wbr>[<b>/r</b>] <wbr>[<b>/+</b><i>n</i>] <wbr>[<b>/m</b> <i>KiloOctets</i>] <wbr>[<b>/l</b> <i>locale</i>] <wbr>[<b>/rec</b> <i>caractères</i>] <wbr>[[<i>Lecteur1<b>:</b></i>][<i>Chemin1</i>]<i>NomFichier1</i>] <wbr>[<b>/t</b> [<i>Lecteur2<b>:</b></i>][<i>Chemin2</i>]] <wbr>[<b>/o</b> [<i>Lecteur3<b>:</b></i>][<i>Chemin3</i>]<i>NomFichier3</i>]</nobr></p>
+
+
+
+<p><nobr>[<i>Commande</i> |] <b>sort</b> [<b>/r</b>] <wbr>[<b>/+</b><i>n</i>] <wbr>[<b>/m</b> <i>KiloOctets</i>] <wbr>[<b>/l</b> <i>locale</i>] <wbr>[<b>/rec</b> <i>caractères</i>] <wbr>[[<i>Lecteur1<b>:</b></i>][<i>Chemin1</i>]<i>NomFichier1</i>][<b>/t</b> [<i>Lecteur2<b>:</b></i>][<i>Chemin2</i>]] <wbr>[<b>/o</b> [<i>Lecteur3<b>:</b></i>][<i>Chemin3</i>]<i>NomFichier3</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/r</b></dt>
+
+
+
+	<dd>Inverse l'ordre de tri (trie les données de Z à A, puis de 9 à 0).</dd>
+
+
+
+	<dt><b>/+</b><i>n</i></dt>
+
+
+
+	<dd>Indique le numéro de position du caractère, <i>n</i>, auquel la commande <b>sort</b> commence chaque comparaison.</dd>
+
+	
+
+	<dt><b>/m</b> <i>KiloOctets</i></dt>
+
+
+
+	<dd>Indique le volume de mémoire principale à utiliser pour le tri, en kilo-octets (ko).</dd>
+
+
+
+	<dt><b>/l</b> <i>locale</i></dt>
+
+
+
+	<dd>Ignore l'ordre de tri des caractères défini par les paramètres régionaux par défaut du système, c'est-à-dire la langue et le pays/région sélectionnés lors de l'installation.</dd>
+
+	
+
+	<dt><b>/rec</b> <i>caractères</i></dt>
+
+
+
+	<dd>Indique le nombre maximal de caractères dans un enregistrement ou une ligne du fichier d'entrée (la valeur par défaut est 4&nbsp;096 et la valeur maximale, 65&nbsp;535).</dd>
+
+
+
+	<dt>[<i>Lecteur1<b>:</b></i>][<i>Chemin1</i>]<i>NomFichier1</i></dt>
+
+
+
+	<dd>Désigne le fichier à trier. Si aucun nom de fichier n'est spécifié, c'est l'entrée standard qui est triée. La désignation du fichier d'entrée est plus rapide que sa redirection en entrée standard.</dd>
+
+	
+
+	<dt><b>/t</b> [<i>Lecteur2<b>:</b></i>][<i>Chemin2</i>]</dt>
+
+
+
+	<dd>Indique le chemin du répertoire qui doit contenir le résultat de la commande <b>sort</b> si la mémoire principale est insuffisante. Par défaut, c'est le répertoire temporaire du système qui est utilisé.</dd>
+
+
+
+	<dt><b>/o</b> [<i>Lecteur3<b>:</b></i>][<i>Chemin3</i>]<i>NomFichier3</i></dt>
+
+
+
+	<dd>Indique le fichier devant contenir l'entrée triée. Si aucun fichier n'est spécifié, les données sont écrites vers la sortie standard. La désignation du fichier de sortie est plus rapide que la redirection de la sortie standard vers le même fichier.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation de l'option de ligne de commandes <b>/+</b><i>n</i>
+
+	<p>L'utilisation de l'option de ligne de commandes <b>/+</b><i>n</i> par exemple <code>/+3</code> indique que chaque comparaison doit commencer au troisième caractère de chaque ligne. Les lignes de moins de <i>n</i> caractères sont assemblées avant les autres lignes. Par défaut, les comparaisons commencent au premier caractère de chaque ligne.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de l'option de ligne de commandes <b>/m</b><i>kilo-octets</i>
+
+	<p>La mémoire minimale utilisée est toujours de 160&nbsp;Ko. Si la taille de la mémoire est spécifiée, le volume exact indiqué (mais 160&nbsp;Ko au minimum) est utilisé pour le tri, quel que soit le volume de mémoire principale disponible.</p>
+
+<p>
+
+Lorsqu'aucune taille n'est spécifiée, la taille maximale par défaut correspond à 90% de la mémoire principale disponible si l'entrée et la sortie sont des fichiers et à 45% dans les autres cas. Le paramètre par défaut offre généralement les meilleures performances.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de l'option de ligne de commandes <b>/l</b><i>locale</i>
+
+	<p>Actuellement, la seule alternative aux paramètres régionaux par défaut est le paramètre régional «&nbsp;C&nbsp;», qui permet un tri plus rapide que le tri au moyen d'un langage naturel et trie les caractères en fonction de leurs codes binaires.</p>
+
+    </li>
+
+	<li>
+
+	Spécification d'une source
+
+	<p>Excepté si vous indiquez le paramètre <i>Commande</i> ou <i>NomFichier</i>, la commande <b>sort</b> agit comme un filtre et reçoit ses données du dispositif d'entrée standard (généralement du clavier, d'un signe | ou d'un fichier).</p>
+
+	</li>
+
+	<li>
+
+	Utilisation des symboles de redirection avec la commande sort
+
+	<p>Vous pouvez utiliser la barre verticale (|) pour diriger les données vers la commande <b>sort</b> à partir d'une autre commande ou pour diriger le résultat du tri vers une autre commande (par exemple, vers la commande <b>more</b> pour afficher des informations écran par écran). L'utilisation du signe inférieur à (&lt;) ou supérieur à (&gt;) pour spécifier le fichier d'entrée ou de sortie peut ne pas être efficace. Spécifiez plutôt directement le fichier d'entrée (comme défini dans la syntaxe de la commande) et désignez le fichier de sortie avec le paramètre <b>/o</b>. Cette méthode peut s'avérer beaucoup plus rapide, en particulier avec les fichiers volumineux.</p>
+
+	</li>
+
+	<li>
+
+	Majuscules/minuscules
+
+	<p>La commande <b>sort</b> ne différencie pas les majuscules et les minuscules.</p>
+
+	</li>
+
+	<li>
+
+	Taille limite des fichiers
+
+	<p>Il n'existe pas de taille limite pour les fichiers traités par la commande <b>sort</b>. </p>
+
+	</li>
+
+	<li>Séquence d'assemblage
+
+	<p>Le programme de tri utilise la table de séquences d'assemblage qui correspond aux paramètres de la page de codes et du code pays/région. Les caractères supérieurs au code ASCII&nbsp;127 sont triés sur la base des informations stockées dans le fichier Country.sys ou dans un autre fichier désigné par la commande <b>country</b> dans votre fichier Config.nt. </p>
+
+	</li>
+
+	<li>
+
+	Utilisation de la mémoire
+
+	<p>Si la mémoire peut contenir le résultat du tri, qu'il s'agisse de la mémoire maximale ou de la mémoire spécifiée par le paramètre <b>/m</b>, le tri est effectué en une seule opération. Si cela n'est pas le cas, le tri est effectué en deux passes, et de façon telle que le volume de mémoire utilisé pour l'opération de tri et celui utilisé pour l'opération de fusion sont égaux. Quand deux passes sont effectuées, les données triées partiellement sont stockées dans un fichier temporaire sur le disque. Si la mémoire est insuffisante pour exécuter le tri en deux passes, une erreur d'exécution se produit. Si l'option de ligne de commandes <b>/m</b> est utilisée pour spécifier un volume de mémoire supérieur à celui réellement disponible, les performances risquent de se dégrader ou il se peut qu'une erreur d'exécution survienne.
+
+</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+<b>Tri d'un fichier</b></p>
+
+<p>
+
+La commande ci-dessous lit le fichier Dépenses.txt, trie les données selon l'ordre inverse et affiche le résultat à l'écran&nbsp;: </p>
+
+<p>
+
+<code>sort /r depenses.txt </code></p>
+
+<p>
+
+<b>Tri du résultat d'une commande</b></p>
+
+<p>
+
+Pour rechercher le texte «&nbsp;Jean&nbsp;» dans un fichier volumineux nommé Maillist.txt et trier les résultats de la recherche, utilisez le symbole (|) pour diriger le résultat de la commande <b>find</b> vers la commande <b>sort</b>, comme ci-dessous&nbsp;: </p>
+
+<p>
+
+<code>find &quot;Jean&quot; maillist.txt | sort</code></p>
+
+<p>
+
+La commande produit une liste triée des lignes qui contiennent le texte recherché. </p>
+
+<p>
+
+<b>Tri des entrées clavier</b></p>
+
+<p>
+
+Pour trier les entrées clavier et afficher le résultat par ordre alphabétique à l'écran, vous pouvez d'abord utiliser la commande <b>sort</b> sans paramètres, comme suit&nbsp;: </p>
+
+<code>sort </code>
+
+<p>
+
+Tapez ensuite le texte à trier, en appuyant sur ENTRÉE à la fin de chaque ligne. Une fois le texte tapé, appuyez sur CTRL+Z, puis sur ENTRÉE. La commande <b>sort</b> affiche alors le texte que vous venez de taper, trié par ordre alphabétique. </p>
+
+<p>Vous pouvez aussi rediriger vers un fichier les entrées clavier triées. Pour plus d'informations, cliquez sur <b>redirect</b> dans Rubriques connexes.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="country.htm">Country</a></li><li><a href="redirection.htm">Utilisation d&#x27;opérateurs de redirection des commandes</a></li><li><a href="find.htm">Find</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

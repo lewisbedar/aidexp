@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Accès réseau&nbsp;: Permet la traduction de noms/SID anonymes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Accès réseau&nbsp;: Permet la traduction de noms/SID anonymes</h1>
+
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+<h2>Description</h2>
+
+<p>Détermine si un utilisateur anonyme peut demander des attributs d'identificateur de sécurité (SID, <i>Security Identifier</i>) pour un autre utilisateur.</p>
+<p>Si cette stratégie est activée, un utilisateur ayant connaissance du SID d'un administrateur peut contacter un ordinateur pour lequel cette stratégie a été activée et utiliser le SID pour obtenir le nom de l'administrateur.</p>
+
+<p><b>Valeur par défaut&nbsp;:</b></p>
+<ul>
+    <li>Désactivé sur les stations de travail.</li>
+    <li>Activé sur les serveurs.</li>
+</ul>
+
+<p><p class="important">Important</p>
+
+<ul>
+
+    <li>
+
+La modification de ce paramètre peut avoir une incidence sur la compatibilité des clients, services et applications. Pour obtenir des informations de compatibilité sur ce paramètre, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=24276" title="http://www.microsoft.com/" target="_blank" rel="noopener">Accès réseau&nbsp;: Permet la traduction de noms/SID anonymes</a> <span class="printOnly">(http://go.microsoft.com/fwlink/?LinkId=24276)</span> sur le site Web de Microsoft.
+
+      </li>
+
+</ul></p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>Pour les comptes de domaine, il peut y avoir seulement une stratégie de compte. La stratégie de compte doit être définie dans la stratégie du domaine par défaut et elle est appliquée par les contrôleurs de domaine qui constituent le domaine. Un contrôleur de domaine obtient la stratégie de compte de l'objet de stratégie de groupe (GPO, <i>Group Policy Object</i>) de la stratégie du domaine par défaut, même si une stratégie de compte différente est appliquée à l'unité d'organisation qui contient le contrôleur de domaine. Par défaut, les stations de travail et les serveurs qui sont liés au domaine (c'est-à-dire les ordinateurs membres) reçoivent également la même stratégie de compte pour leurs comptes locaux. Cependant, les stratégies de compte local pour les ordinateurs membres peuvent être différentes de la stratégie de compte du domaine en ce qu'elles définissent une stratégie de compte pour l'unité d'organisation qui contient les ordinateurs membres. Les paramètres Kerberos ne sont pas appliqués aux ordinateurs membres.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>

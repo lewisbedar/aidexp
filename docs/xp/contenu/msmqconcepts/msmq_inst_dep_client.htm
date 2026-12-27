@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Installer des clients d&eacute;pendants</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour installer des clients d&eacute;pendants</p>
+
+<ol><a name="OL_758334452"></a>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Ajout/suppression de programmes</a> dans le Panneau de configuration.
+</li>
+
+<li>Cliquez sur <b>Ajouter/supprimer des composants <noloc>Windows</noloc></b>.</li>
+
+<li>Dans l'Assistant Composants <noloc>Windows</noloc>, activez la case &agrave; cocher <b>Message Queuing</b> puis cliquez sur <b>D&eacute;tails</b>.</li>
+
+<li>Dans la page <b>Message&nbsp;Queuing</b>, d&eacute;sactivez les cases &agrave; cocher <b>Int&eacute;gration Active Directory</b>, <b>D&eacute;clencheurs</b> et <b>Prise en charge de HTTP MSMQ</b>. Activez la case &agrave; cocher <b>Commun</b>, puis cliquez sur <b>D&eacute;tails</b>.</li>
+
+<li>D&eacute;sactivez la case &agrave; cocher <b>Stockage local</b>, cliquez sur <b>OK</b> &agrave; deux reprises, puis cliquez sur <b>Suivant</b>.</li>
+
+<li>Si le syst&egrave;me vous le demande, tapez le nom&nbsp;DNS ou&nbsp;NetBIOS d'un serveur de prise en charge sur le site local.</li>
+
+<li>Lorsque vous &ecirc;tes invit&eacute; &agrave; red&eacute;marrer votre ordinateur, cliquez sur <b>Oui</b> pour terminer l'installation.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_758335540"></a>
+<li>Pour ouvrir le composant Ajouter ou supprimer des programmes, cliquez sur <b>D&eacute;marrer</b> et pointez sur <b>Param&egrave;tres</b>. Cliquez ensuite sur <b>Panneau de configuration</b>, puis double-cliquez sur <b>Ajouter ou supprimer des programmes</b>.</li>
+
+<li>Les sous-composants suivants sont s&eacute;lectionn&eacute;s par d&eacute;faut pour les ordinateurs <nobr>32&nbsp;bits</nobr>&nbsp;: Principal, Stockage local, Int&eacute;gration Active Directory, D&eacute;clencheurs, et Prise en charge de HTTP MSMQ. Lorsque vous cr&eacute;ez un client d&eacute;pendant, vous installez uniquement le sous-composant principal.</li>
+
+<li>Tout serveur Message Queuing qui fonctionne dans un mode de domaine avec au moins une fonctionnalit&eacute; cliente ind&eacute;pendante peut &ecirc;tre utilis&eacute; comme serveur de prise en charge pour un client d&eacute;pendant. Le programme d'installation essaie automatiquement de trouver un serveur Message Queuing de ce type dans le m&ecirc;me site ou dans un site voisin. Si le serveur ne peut pas &ecirc;tre localis&eacute;, le programme d'installation vous demande d'indiquer le nom d'un serveur. Si le serveur sp&eacute;cifi&eacute; n'est pas disponible, le programme d'installation affiche un message stipulant qu'il n'est pas possible d'acc&eacute;der au serveur. Vous pouvez sp&eacute;cifier un autre serveur Message&nbsp;Queuing ou cliquer sur <b>Annuler</b>. Si vous cliquez sur <b>Annuler</b>, l'installation sera cependant effectu&eacute;e. Lorsque vous utilisez cette fonctionnalit&eacute;, vous pouvez installer un client d&eacute;pendant avant d'installer son serveur Message Queuing de prise en charge.</li>
+
+<li>Pour activer un serveur Message Queuing sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> afin qu'il agisse comme serveur de prise en charge pour un client d&eacute;pendant, vous devez suivre la proc&eacute;dure suivante pour modifier la configuration de la s&eacute;curit&eacute; du coordinateur DTC (Distributed Transaction Coordinator) <noloc>Microsoft</noloc>&nbsp;:
+<ol>
+<li>Arr&ecirc;tez tous les services Message Queuing.</li>
+<li>Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Services de composants</a>.</li>
+<li>Dans l'arborescence de la console, cliquez sur <b>Services de composants</b>.</li>
+<li>Dans la barre d'outils, cliquez sur le bouton <img src="../msmq/config_msdtc.gif" alt="Configurer mon ordinateur">.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Poste de travail</b>, cliquez sur l'onglet <b>MSDTC</b>.</li>
+<li>Sur la page <b>MSDTC</b>, cliquez sur <b>Arr&ecirc;ter</b> pour arr&ecirc;ter le coordinateur DTC (Distributed Transaction Coordinator) <noloc>Microsoft</noloc>, puis cliquez sur <b>Configuration de la s&eacute;curit&eacute;</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Configuration de la s&eacute;curit&eacute;</b>, activez les cases &agrave; cocher <b>Acc&egrave;s r&eacute;seau DTC</b> et <b>Transactions r&eacute;seau</b>, puis cliquez sur <b>OK</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>Poste de travail</b>, cliquez sur <b>D&eacute;marrer</b> pour red&eacute;marrer DTC, puis cliquez sur <b>OK</b>.</li>
+<li>Red&eacute;marrez les services Message&nbsp;Queuing qui ont &eacute;t&eacute; interrompus &agrave; l'&eacute;tape&nbsp;1.</li></ol>
+
+<li>Les clients d&eacute;pendants ne peuvent pas &ecirc;tre install&eacute;s sur les ordinateurs fonctionnant en mode groupe de travail, ni sur les ordinateurs <nobr>64&nbsp;bits</nobr>.</li>
+
+<li>Les nouvelles fonctionnalit&eacute;s Message Queuing de <noloc>Windows&nbsp;XP</noloc>, telles que le transport HTTP, les d&eacute;clencheurs Message Queuing, et l'envoi de messages &agrave; plusieurs destinations, ne sont pas disponibles aux clients d&eacute;pendants. Par cons&eacute;quent, les listes de distribution, les noms de formats &agrave; plusieurs &eacute;l&eacute;ments et la messagerie multidiffusion ne sont pas pris en charge pour les clients d&eacute;pendants.</li>
+
+<li>Les clients d&eacute;pendants ne seront plus g&eacute;r&eacute;s dans les versions ult&eacute;rieures de Message&nbsp;Queuing.</li>
+
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts3_5.htm">Installation de nouveaux clients Message Queuing</a></li><li><a href="sag_msmqconcepts3_1.htm">Vue d&#x27;ensemble de l&#x27;installation pour Message Queuing</a></li></ul>
+</p>
+
+</body>
+</html>

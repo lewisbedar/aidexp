@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Tscon</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Tscon</h1>
+
+
+
+<p>Permet la connexion à une autre session.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tscon</b> <wbr>{<i>IDSession</i> | <i>NomSession</i>}  <wbr>[<b>/dest:</b><i>NomSession</i>] <wbr>[<b>/password:</b><i>pw</i>]<wbr> [<b>/v</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>IDSession</i></dt>
+
+<dd>ID de la session à laquelle vous souhaitez vous connecter. Si vous utilisez le paramètre facultatif <b>/dest:</b>:<i>NomSession</i>, vous devez spécifier l'ID de la session à laquelle vous souhaitez vous connecter.</dd>
+
+
+
+<dt><i>NomSession</i></dt>
+
+<dd>Nom de la session à laquelle vous souhaitez vous connecter.</dd>
+
+
+
+<dt><b>/dest:</b><i>NomSession</i></dt>
+
+<dd>Indique le nom de la session en cours. Cette session est déconnectée lorsque vous vous connectez à la nouvelle session.</dd>
+
+
+
+<dt><b>/password:</b><i>MotDePasse</i></dt>
+
+<dd>Mot de passe de l'utilisateur propriétaire de la session à laquelle vous souhaitez vous connecter. Ce mot de passe est obligatoire lorsque l'utilisateur qui se connecte n'est pas le propriétaire de la session.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+<dd>Affiche des informations sur les actions en cours d'exécution.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+    Vous devez posséder l'autorisation Contrôle total ou être autorisé à accéder à Connect pour vous connecter à une autre session.
+
+    </li>
+
+    <li>
+
+    Le paramètre <b>/dest:</b><i>NomSession</i> permet de connecter la session d'un utilisateur à une autre session.
+
+    </li>
+
+    <li>
+
+    Si vous ne spécifiez pas de mot de passe pour le paramètre <i>MotDePasse</i>, et que la session cible appartient à un autre utilisateur que l'utilisateur en cours, la commande <b>tscon</b> échoue.
+
+    </li>
+
+    <li>
+
+    Vous ne pouvez pas vous connecter à la session de la console.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour vous connecter à la session&nbsp;12 sur le serveur Terminal Server en cours et vous déconnecter de la session en cours, tapez&nbsp;:</p>
+
+<p><b>tscon 12</b></p>
+
+<p>Pour vous connecter à la session&nbsp;23 sur le serveur Terminal Server en cours, à l'aide du mot de passe «&nbsp;monmot&nbsp;», et vous déconnecter de la session en cours, tapez&nbsp;:</p>
+
+<p><b>tscon 23 /password:monmot</b></p>
+
+<p>Pour connecter la session nommée TERM03 à la session nommée TERM05, et pour déconnecter la session TERM05, si elle est encore connectée, tapez&nbsp;: </p>
+
+<p><b>tscon TERM03 /v /dest:TERM05</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+

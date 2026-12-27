@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Envoyer un message de console à tous les ordinateurs connectés</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour envoyer un message de console à tous les ordinateurs connectés</p>
+
+<p><a class="deplier" href="#">Utiliser l'outil Gestion de l'ordinateur</a></p>
+
+<div class="expand">	
+<ol>
+	<li><noloc><span class="reuse" id="para13">XOX</span></noloc></li>
+	<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Dossiers partagés</b>, choisissez <b>Toutes les tâches</b>, puis cliquez sur <b>Envoyer un message de console</b>.</li>
+	<li>Tapez le message à envoyer dans la zone <b>Message</b>.</li>
+	<li>Cliquez sur <b>Ajouter</b>, tapez les noms des ordinateurs destinataires dans la zone <b>Destinataires</b>, puis cliquez sur <b>OK</b>.</li>
+	<li>Cliquez sur <b>Envoyer</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+	<li>Si certains destinataires ne reçoivent pas le message, les noms de leurs ordinateurs sont conservés dans la liste <b>Destinataires</b> de la boîte de dialogue <b>Envoyer un message de console</b>. Assurez-vous que les noms des ordinateurs sont corrects et que les ordinateurs sont disponibles, puis renvoyez le message.</li>
+	<li>Lorsque l'utilitaire d'envoi de messages de console est lancé à partir de la racine de la console dans l'outil Gestion de l'ordinateur, la liste des destinataires contient uniquement le nom de l'ordinateur que vous gérez. Lorsqu'il est lancé à partir de la racine de la console dans Dossiers partagés ou Services, la liste des destinataires contient les noms de tous les ordinateurs qui ont des sessions ouvertes avec l'ordinateur que vous gérez.</li>
+	<li>Pour plus d'informations sur l'utilisation de l'outil Gestion de l'ordinateur, consultez Rubriques connexes.</li>
+</ul>
+
+</div>
+
+
+<p><a class="deplier" href="#">Utiliser une ligne de commande</a></p>
+
+<div class="expand">	
+<ul>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez&nbsp;:
+	<p><b>net send</b> <b>/users</b> <i>message</i></p>
+	</li>
+</ul>
+
+<table width="90%">
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>net send</b></td>
+<td>Envoie des messages à d'autres utilisateurs, ordinateurs ou messageries sur le réseau. Pour recevoir des messages, le service Affichage des messages doit être en cours d'exécution.</td>
+</tr>
+<tr>
+<td><b>/users</b></td>
+<td>Envoie le message à tous les utilisateurs connectés au serveur.</td>
+</tr><tr>
+<td><i>message</i></td>
+<td>Message à envoyer.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>net help send</b></p>
+</li>
+</ul>
+
+</div>
+
+<p class="important">Important</p>
+<ul>
+    <li>Faites attention lorsque vous envoyez un message de console à tous les ordinateurs connectés. La liste de distribution peut être très longue.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+	<li>Pour recevoir des messages de console, le service Affichage des messages doit être en cours d'exécution sur l'ordinateur destinataire.</li>
+	<li>Si le pare-feu Windows est activé sur l'ordinateur du destinataire, il se peut que le message de console reste bloqué.
+	</li>
+	<li>Les destinataires sont identifiés par le nom de leur ordinateur. Si un utilisateur est connecté à plusieurs ordinateurs, seul l'ordinateur dont le nom figure dans la liste des destinataires recevra le message.</li>
+	<li>Les messages envoyés ne sont pas sauvegardés.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmsg_send_message_compmgmt.htm">Envoyer un message de console à un ordinateur que vous gérez</a></li><li><a href="cmsg_overview_01.htm">Vue d&#x27;ensemble de l&#x27;utilitaire d&#x27;envoi de messages de console</a></li><li><a href="../ntcmds/net_send.htm">Net send</a></li><li><a href="../compmgmt/compmgmt_topnode.htm">Gestion de l&#x27;ordinateur</a></li></ul></p>
+
+
+</body>
+</html>

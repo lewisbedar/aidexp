@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Op&eacute;rateurs Contains et Equals</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_62">Op&eacute;rateurs Contains et Equals</a></h1>
+<p>L'op&eacute;rateur <b>CONTAINS</b> permet de rechercher un mot ou une expression dans une propri&eacute;t&eacute; donn&eacute;e. Si aucun op&eacute;rateur n'est indiqu&eacute;, <b>CONTAINS</b> est choisi automatiquement.</p>
+<p>Les requ&ecirc;tes suivantes sont &eacute;quivalentes&nbsp;:</p>
+<p class="indent2"><code> @DocTitle "le chien rouge"<br> @DocTitle Contains "le chien rouge"</code></p>
+<p>Le tableau ci-dessous illustre l'usage de l'op&eacute;rateur <b>CONTAINS</b> sous les formes longue et courte.</p>
+<table>
+<tr>
+<th>Forme longue</th>
+<th>Forme courte</th>
+</tr>
+<tr>
+<td>{prop name=DocTitle} Contains {phrase}le chien rouge{/phrase}{/prop}</td>
+<td>@DocTitle"le chien rouge"</td>
+</tr>
+</table>
+<p>Un document dot&eacute; de la valeur de propri&eacute;t&eacute; <b>Title</b> &laquo;&nbsp;Un journ&eacute;e avec le chien rouge&nbsp;&raquo; remplit les conditions de ces deux requ&ecirc;tes.</p>
+<p>L'op&eacute;rateur <b>EQUALS</b> indique que la valeur de la propri&eacute;t&eacute; doit co&iuml;ncider exactement avec le mot ou l'expression stipul&eacute;s dans la requ&ecirc;te. La forme longue de cet op&eacute;rateur est <b>EQUALS</b>. La forme courte est le signe &eacute;gal (<b>=</b>).</p>
+<p>Exemple&nbsp;:</p>
+<p class="indent2"><code>@DocTitle = "le chien rouge"</code>
+</p>
+<p>Seul un document dans lequel la valeur de la propri&eacute;t&eacute; <b>Title</b> est &laquo;&nbsp;le chien rouge&nbsp;&raquo; r&eacute;pond &agrave; cette requ&ecirc;te. Le service d'indexation ne renverra pas le document intitul&eacute; &laquo;&nbsp;Une journ&eacute;e avec le chien rouge&nbsp;&raquo; dans la mesure o&ugrave; ce titre comporte des mots ne figurant pas dans la requ&ecirc;te.</p>
+<p class="note">Remarques</p>
+<ul>
+<li> Pour effectuer une recherche sur les mots &laquo;&nbsp;contains&nbsp;&raquo; ou &laquo;&nbsp;equals&nbsp;&raquo;, vous devez utiliser des guillemets (" ").
+</li>
+<li> Dans le service d'indexation, la requ&ecirc;te <b>@contents&nbsp;=&nbsp;text</b> est incorrecte.
+</li>
+</ul>
+<p>Pour plus d'informations sur les requ&ecirc;tes, consultez <a id="specLoc" href="ismain-concepts_60.htm">R&egrave;gles g&eacute;n&eacute;rales relatives aux requ&ecirc;tes</a>.</p>
+</body>
+</html>

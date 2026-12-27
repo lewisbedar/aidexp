@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Pond&eacute;ration des termes</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_56">Pond&eacute;ration des termes</a></h1>
+<p>Vous avez la possibilit&eacute; de pond&eacute;rer des termes en fonction de leur importance relative &agrave; l'aide de la <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, un ou plusieurs termes qui identifient un élément dans une requête, par exemple un poids, une expression, une propriété ou une expression régulière. Par exemple, la balise {prop name=créé} spécifie la propriété &lt;b&gt;Créé&lt;/b&gt; dans une requête.">balise</a> <b>{weight}</b> pour modifier le classement des r&eacute;sultats. Cette balise se place avant le terme de la requ&ecirc;te et ne comporte pas de balise de fermeture.</p>
+<p class="indent2"><b> {weight value = n} terme de la requ&ecirc;te</b>
+</p>
+<p>Le param&egrave;tre <b>value</b> permet de d&eacute;finir le poids relatif attribu&eacute; au terme. Cette valeur peut varier de 0,0 &agrave; 1,0.</p>
+<p>Voyons l'exemple de requ&ecirc;te pond&eacute;r&eacute;e suivant&nbsp;:</p>
+<p class="indent2"><b> {weight value=.250}chien AND {weight value=.500}chat AND {weight value=1.000}cheval</b>
+</p>
+<p>Les documents contenant le mot &laquo;&nbsp;cheval&nbsp;&raquo; obtiennent un rang plus &eacute;lev&eacute; que ceux o&ugrave; figure le mot &laquo;&nbsp;chat&nbsp;&raquo;, lesquels sont &agrave; leur tour class&eacute;s plus haut que ceux qui pr&eacute;sentent le mot &laquo;&nbsp;chien&nbsp;&raquo;.</p>
+<p>Si vous ne d&eacute;finissez aucun facteur de pond&eacute;ration, le service d'indexation utilise la valeur 1,0 par d&eacute;faut. Il n'existe pas de forme courte de l'expression permettant de d&eacute;finir le facteur de pond&eacute;ration et aucune balise de fermeture n'est exig&eacute;e ni sp&eacute;cifi&eacute;e.</p>
+</body>
+</html>

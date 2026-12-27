@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Passer à un affichage différent de l'affichage de courbe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<a name="Change_Valbar"></a> <a name="Change_Legend"></a>
+
+<p class="PROCLABEL"><a name="nt_sysmon_generalproperties2">Pour passer à un affichage différent de l'affichage de courbe</a></p>
+
+
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+
+
+<li>Dans la barre d'outils, cliquez sur le bouton <img src="../ntart/s08ag_mpconcepts.gif" alt="Afficher l&#x27;histogramme "> pour passer au mode d'affichage graphique à barres ou sur le bouton <img src="../ntart/s09ag_mpconcepts.gif" alt="Afficher le rapport"> pour passer au mode d'affichage de rapport.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Vous pouvez aussi modifier le type d'affichage en changeant la valeur de la zone <b>Affichage</b> sous l'onglet <b>Général</b> de la boîte de dialogue <b>Propriétés du Moniteur système</b>.</li>
+
+<li>
+
+Les données du compteur et les propriétés du chemin d'accès s'affichent différemment dans un rapport du Moniteur système et dans une courbe. Dans l'affichage de rapport, les informations sont affichées dans des colonnes dans lesquelles les noms de compteurs et les valeurs de données sont groupés en fonction des objets de performance qui leur sont associés, avec des colonnes séparées pour chaque instance et ses données. 
+
+<p>
+
+Les valeurs trouvées sur la barre des valeurs d'une courbe ne sont pas incluses. À l'aide de l'onglet <b>Général</b> de la boîte de dialogue <b>Propriétés de Moniteur système</b>, vous pouvez choisir une seule valeur à afficher dans le rapport&nbsp;: dernière (valeur par défaut), actuelle, moyenne, minimale ou maximale. La valeur par défaut pour les rapports est actuelle pour l'activité en cours, ou moyenne pour l'activité enregistrée dans le journal.</p></li>
+
+<li>Si vous choisissez des statistiques moyennes, minimales ou maximales dans l'affichage de rapport, les statistiques sont calculées à chaque intervalle d'échantillonnage. Cela engendre des délais de performance supplémentaires.</li>
+
+<li>Dans l'affichage d'histogramme, les courbes sont remplacées par des barres. Le reste de l'affichage est identique à l'affichage de courbe.
+
+</li>
+
+<li>Si elle a été sélectionnée, la barre d'outils reste visible pour tous les affichages.</li>
+
+<li>Par défaut, les valeurs des données sont affichées sans virgules de séparation. Pour afficher les valeurs des données avec la virgule comme séparation des milliers, c'est-à-dire le format (000,000), utilisez l'Éditeur du Registre pour créer une valeur DWORD appelée DisplayThousandsSeparator sous la sous-clé  <b>HKEY_CURRENT_USER\Software\Microsoft\SystemMonitor</b> et définissez sa valeur sur 1.</li>
+
+
+
+<li>Par défaut, si la plage de données pour la période d'échantillonnage est suffisamment large, l'affichage de courbe du Moniteur système présente la valeur minimale et la valeur maximale du point de données sous forme de ligne verticale.  Pour afficher uniquement les valeurs moyennes, utilisez l'Éditeur du Registre pour créer une valeur DWORD appelée DisplaySingleLogSampleValue sous la sous-clé <b>HKEY_CURRENT_USER\Software\Microsoft\SystemMonitor</b> et définissez sa valeur sur 1.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_sysmon_addcounters.htm">Ajouter des compteurs au Moniteur système</a></li><li><a href="nt_sysmon_delete_counters.htm">Supprimer des compteurs du Moniteur système</a></li><li><a href="nt_sysmon_change_props.htm">Aide-mémoire sur les paramètres du Moniteur système</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

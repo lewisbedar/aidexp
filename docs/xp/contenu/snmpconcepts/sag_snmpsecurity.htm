@@ -1,0 +1,59 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Propriétés de sécurité SNMP</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_98721608"></a>Propriétés de sécurité SNMP</h1>
+
+<p>Le protocole SNMP (Simple Network Management Protocol) offre une sécurité via l'utilisation de noms de communautés et d'interruptions d'authentification. Vous pouvez restreindre les communications SNMP de l'agent, en ne l'autorisant à communiquer qu'avec une liste spécifique de systèmes de gestion SNMP. </p>
+
+<p>Vous pouvez configurer la sécurité SNMP dans <b>Propriétés de service SNMP</b> sous l'onglet <b>Sécurité</b>. </p>
+
+<p>Les options suivantes peuvent être configurées pour activer la sécurité SNMP&nbsp;:</p>
+<ul>
+<li><b>Noms de communautés acceptés</b>. Le service nécessite au moins un nom de communauté par défaut. <i>Publique</i> est le nom de communauté courant, universellement accepté par toutes les implémentations SNMP. Vous pouvez ajouter plusieurs noms de communautés, et supprimer ou modifier le nom de communauté par défaut. Les noms de communautés configurés ici sont utilisés dans les destinations des interruptions. Si une requête SNMP est reçue de la part d'une communauté ne figurant pas sur cette liste, une interruption d'authentification est générée.</li>
+
+<li><b>Droits</b>. Un niveau d'autorisation peut être sélectionné, pour déterminer le mode de traitement des requêtes d'une communauté spécifique par l'agent SNMP. Par exemple, vous pouvez configurer le niveau d'autorisation pour empêcher l'agent SNMP de traiter les requêtes d'une communauté spécifique.</li>
+
+<li><b>Accepter les paquets SNMP provenant de n'importe quel hôte</b>. Dans cette situation, l'hôte source et la liste des hôtes acceptables représentent respectivement le système de gestion SNMP source et la liste des systèmes de gestion acceptables. Aucun paquet SNMP n'est rejeté en fonction du nom ou de l'adresse de l'hôte source, ou de la liste des hôtes acceptables. Cette option est activée par défaut.</li>
+
+<li><b>Accepter les paquets SNMP provenant de ces hôtes</b>. Dans cette situation, la liste des hôtes acceptables représente les systèmes de gestion SNMP acceptables. Lorsque cette case à cocher est activée, seuls les paquets SNMP reçus des hôtes de la liste sont acceptés. Dans le cas contraire, le message SNMP est rejeté et une interruption d'authentification est envoyée. Cette sélection offre une meilleure sécurité que l'utilisation d'un nom de communauté, lequel peut contenir de nombreux hôtes. </li>
+
+<li><b>Envoyer une interruption d'authentification</b>. Le processus d'authentification consiste à vérifier la validité du nom ou de l'adresse d'un hôte. Lorsque l'agent SNMP reçoit une requête contenant un nom de communauté incorrect, ou envoyée par un membre ne figurant pas sur la liste des hôtes acceptables, l'agent envoie un message d'interruption d'authentification à une ou plusieurs destinations des interruptions (systèmes de gestion), en indiquant l'échec de l'authentification. Cette option est activée par défaut.</li>
+</ul>
+
+<p>Pour plus d'informations sur la configuration de la sécurité SNMP, consultez <a id="specLoc" href="snmp_security_config.htm#a_snmp_security_config">Pour configurer la sécurité</a>.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>
+      Si vous supprimez tous les noms de communautés y compris le nom par défaut <i>Publique</i>, SNMP ne répond à aucun des noms de communautés présentés.
+    </li>
+	<li>Les paramètres par défaut de l'onglet Sécurité sont un nom de communauté, <i>Publique</i>, et <b>Accepter les paquets SNMP provenant de n'importe quel hôte</b>. Pour renforcer la sécurité, vous devez changer ces paramètres par un nom de communauté spécifique de votre choix et <b>Accepter les paquets SNMP provenant de ces hôtes</b>, avec la liste des hôtes. Ces paramètres doivent être surveillés et mis à jour en permanence.</li>
+</ul>
+
+</body>
+</html>
+
+
+ 

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Impersonation Level</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_impersonation_level"></a>Niveau d'emprunt d'identité</h2>
+
+<p>L'emprunt d'identité correspond au processus par lequel un serveur effectue un appel au nom d'un client et présente l'identité ainsi que les informations d'identification du client à la place de ses propres informations lorsque l'appel est effectué. L'emprunt d'identité ne peut avoir lieu que lorsque le client accorde de manière explicite au serveur l'autorisation d'utiliser son identité.</p>
+
+<p>Le paramètre de niveau d'emprunt d'identité est utilisé par le client pour accorder au serveur un niveau spécifique d'autorité pour exécuter des actions en son nom. Le niveau de confiance le plus élevé est requis pour que le serveur emprunte l'identité du client sur le réseau. L'emprunt d'identité local correspond à l'<i>emprunt d'identité de niveau Emprunter</i> <i>l'identité</i>&nbsp;; l'emprunt d'identité sur le réseau correspond à l'<i>emprunt d'identité de niveau Délégué</i>, ou <i>délégation</i>. Pour effectuer une délégation, le serveur doit être exécuté sous une identité marquée comme étant «&nbsp;Approuvé pour la délégation&nbsp;» dans Active Directory. Pour accorder l'autorité de niveau Délégué, le client ne doit pas porter le marquage «&nbsp;Le compte est sensible et ne peut pas être délégué&nbsp;» dans Active Directory. (Pour plus d'informations sur les identités et la délégation, consultez <a href="adsecureconcepts_5xtl.htm">Identité de l'application</a>).</p>
+
+<p>L'outil d'administration Services de composants vous permet de modifier le paramètre à l'échelle de l'ordinateur pour le niveau d'emprunt d'identité. Ce paramètre à l'échelle de l'ordinateur est utilisé lorsqu'un client COM sur l'ordinateur ne spécifie pas par programme de niveau d'emprunt d'identité. Le paramètre par défaut pour le niveau d'emprunt d'identité à l'échelle de l'ordinateur est <b>Identifier</b>.</p>
+
+<p>Pour obtenir des instructions pas à pas, consultez <a href="adcom_059o.htm">Définition du niveau d'emprunt d'identité à l'échelle de l'ordinateur</a>.</p>
+
+<p>Ces niveaux, s'étendant de l'attribution de l'autorité la plus basse à la plus élevée, sont décrits dans le tableau suivant.</p>
+<table>
+
+<tr valign="top">
+<td class="label" width="20%"><b>Niveau</b></td>
+<td class="label" width="80%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="20%"><b>Anonyme</b></td>
+<td width="80%">Le client est anonyme pour le serveur. Le serveur peut emprunter l'identité du client, mais le jeton d'emprunt d'identité (informations d'identification locales) ne contient aucune information concernant le client.</td>
+</tr>
+
+<tr valign="top">
+<td width="20%"><b>Identifier</b></td>
+<td width="80%">Le serveur peut obtenir l'identité du client et peut emprunter l'identité du client pour procéder à des vérifications de liste de contrôle d'accès.</td>
+</tr>
+
+<tr valign="top">
+<td width="20%"><b>Emprunter l'identité</b></td>
+<td width="80%">Le serveur peut emprunter l'identité du client lorsqu'il agit en son nom, mais certaines restrictions sont imposées. Le serveur peut accéder aux ressources sur le même ordinateur que le client. Si le serveur se trouve sur le même ordinateur que le client, il peut accéder aux ressources réseau, comme le client. Si le serveur constitue un ordinateur distinct du client, il peut accéder uniquement aux ressources qui se trouvent sur le même ordinateur que le serveur.</td>
+</tr>
+
+<tr valign="top">
+<td width="20%"><b>Délégué</b></td>
+<td width="80%">Le serveur peut emprunter l'identité du client lorsqu'il agit en son nom, qu'il se trouve ou non sur le même ordinateur que le client. Au cours de l'emprunt d'identité, les informations d'identification du client (celles à validité locale et à validité réseau) peuvent être transmises à un nombre quelconque d'ordinateurs.</td>
+</tr>
+</table>
+<br>
+</body>
+</html>

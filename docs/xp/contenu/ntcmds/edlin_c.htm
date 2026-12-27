@@ -1,0 +1,229 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: c (copy)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: c (copy)</h1>
+
+
+
+<p>Copie un bloc de lignes successives vers un ou plusieurs emplacements au sein du fichier en mémoire. Vous pouvez copier ce bloc autant de fois que nécessaire.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>ligne1</i>]<b>,</b>[<i>ligne2</i>]<b>,</b><i>ligne3</i><b>,</b>[<i>compte</i>]<b>c</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne1</i></dt>
+
+
+
+	<dd>Spécifie la première ligne à copier.</dd>
+
+
+
+	<dt><i>ligne2</i></dt>
+
+
+
+	<dd>Spécifie la dernière ligne à copier.</dd>
+
+	
+
+	<dt><i>ligne3</i></dt>
+
+
+
+	<dd>Important.  Spécifie la ligne de destination avant laquelle vous voulez insérer le bloc de lignes spécifié.</dd>
+
+	
+
+	<dt><i>compte</i></dt>
+
+
+
+	<dd>Spécifie le nombre de fois que vous voulez copier le bloc de lignes.</dd>
+
+	
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+    <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    Omission de valeurs de paramètres
+
+	<p>
+
+Si vous omettez <i>ligne1</i> ou <i>ligne2</i>, Edlin.exe copie uniquement la ligne en cours. Vous devez inclure les virgules dans la ligne de commande, même si vous omettez l'un des paramètres, ou les deux, et vous devez spécifier le numéro de la ligne de destination.</p>
+
+<p>
+
+Si vous omettez le paramètre <i>compte</i>, Edlin.exe copie les lignes une seule fois. </p>
+
+	</li>
+
+	<li>
+
+	Renumérotation des lignes
+
+	<p>Une fois que Edlin.exe a copié les lignes, vous pouvez utiliser la sous-commande <b>l</b> (list) à l'invite * pour visualiser les lignes correctement renumérotées. </p>
+
+    </li>
+
+	<li>
+
+	Chevauchement de numéros de lignes
+
+	<p>
+
+La ligne spécifiée comme paramètre <i>ligne3</i> ne peut pas faire partie du bloc à copier. Si les numéros de lignes se chevauchent de cette manière, Edlin.exe ne peut pas terminer la copie et affiche le message suivant&nbsp;: </p>
+
+<p>
+
+<code>Erreur d'entrée </code></p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour copier une fois les lignes 1 à 5, en commençant à la ligne 6, tapez&nbsp;: </p>
+
+<p>
+
+<b>1,5,6c </b></p>
+
+<p>
+
+Les lignes 6 à 10 deviennent identiques aux lignes 1 à 5.</p>
+
+<p>
+
+Pour copier la ligne courante dans la ligne 5, tapez&nbsp;: </p>
+
+<p>
+
+<b>,,5c </b></p>
+
+
+
+<p>
+
+Pour voir le message d'erreur qui apparaît si les numéros de ligne se chevauchent, tapez&nbsp;: </p>
+
+<p>
+
+<b>3,20,15c </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

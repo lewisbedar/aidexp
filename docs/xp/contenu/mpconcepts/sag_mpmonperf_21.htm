@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Analyse de l'activité réseau</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_mpmonperf_unpl">Analyse de l'activité réseau</a></h1>
+
+<p>
+
+L'analyse du réseau consiste généralement à observer l'utilisation des ressources du serveur et à mesurer le trafic réseau global. Grâce au Moniteur système, vous pouvez gérer ces deux activités, bien que l'analyse approfondie du trafic passe par l'utilisation du Moniteur réseau.</p>
+
+<p>
+
+Commencez par effectuer le suivi des compteurs décrits dans la rubrique
+
+
+
+<a id="specLoc" href="sag_mpmonperf_10.htm">Définition d'une configuration d'analyse</a> pour observer l'utilisation des ressources sur votre serveur. Pour vous concentrer sur l'utilisation des ressources liée au réseau, ajoutez les compteurs qui correspondent aux différentes couches de votre configuration réseau. Des valeurs de compteur réseau anormales traduisent souvent des problèmes liés à la mémoire, au processeur ou aux disques d'un serveur. C'est pourquoi, le meilleur moyen d'analyser un serveur est d'observer les compteurs réseau en conjonction avec les compteurs Processeur\%&nbsp;Temps processeur, Disque physique\%&nbsp;Temps du disque et Mémoire\Pages/s.</p>
+
+<p>
+
+Par exemple, si une augmentation spectaculaire de la valeur Pages/s s'accompagne d'une baisse de la valeur Total des octets/s traitée par un serveur, il est probable que l'ordinateur manque de mémoire physique pour des opérations réseau. La plupart des ressources réseau, notamment les cartes réseau et les logiciels de protocole, utilisent de la mémoire non paginée. Une pagination excessive de l'ordinateur peut résulter d'une attribution à des activités réseau de la plus grande partie de sa mémoire physique, ce qui ne réserve qu'une petite quantité de mémoire aux processus utilisant la mémoire paginée. Pour contrôler cette situation, recherchez dans le journal des événements du système de l'ordinateur si des entrées indiquent que celui-ci a manqué de mémoire, paginée ou non.</p>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>
+
+Le système d'exploitation définit automatiquement une limite par défaut pour la mémoire en pool non paginée pouvant être allouée. Cette valeur par défaut correspond approximativement à&nbsp;80&nbsp;% de la mémoire installée. Si le système atteint cette limite à la suite de l'activité réseau, des problèmes sont à prévoir. Pour modifier cette limite, modifiez le Registre sous&nbsp;:
+
+<p class="indent">
+
+HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\LanmanServer<wbr>\MaxNonpagedMemoryUsage</p>
+
+
+
+<p>Pour plus d'informations sur la modification du Registre, consultez l'<a id="specLoc" href="../regedit/regedit_overview.htm">Aide de l'Éditeur du Registre</a>.</p>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>
+
+Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, sauvegardez toutes les données importantes de votre ordinateur.
+
+    </li>
+
+</ul></li></ul>
+
+<p>
+
+Si vous activez le Moniteur réseau, vous pouvez utiliser des objets liés au réseau avec le Moniteur système afin d'analyser les performances globales du réseau. Pour obtenir des informations sur l'analyse du trafic réseau global, consultez
+
+
+
+<a id="specLoc" href="#overall_traffic">Analyse du trafic réseau global</a>.</p>
+
+
+
+<h2><a name="H2_106448574">Observation du débit dans les couches réseau</a></h2>
+
+<p>
+
+L'étude des performances du réseau comprend l'analyse de l'activité des différentes couches réseau&nbsp;:</p>
+
+<ul>
+
+<li>
+
+<b>Couche de liaison de données.</b> Elle comprend la carte réseau. Utilisez les compteurs de l'objet Interface réseau&nbsp;: <ul><li>Nombre total d'octets/s</li><li>Nombre d'octets envoyés/s</li><li>Nombre d'octets reçus/s</li></ul></li>
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+Si vous utilisez des cartes réseau détectées par support, <noloc>Windows&nbsp;XP</noloc> affiche une icône dans la barre des tâches dès que la carte se déconnecte du support réseau. Étant donné que le pilote prenant en charge la carte continue de fonctionner lorsqu'il n'y a plus de trafic, les ressources systèmes sont sollicitées en permanence, ce qui pèse lourdement sur les performances.  Il est donc important de régler le problème des cartes déconnectées dès que le système les détecte. Dès que l'icône apparaît, vérifiez la connexion de la carte. Reconnectez-la, si nécessaire ; sinon, désactivez ou supprimez la carte pour éviter de perdre des ressources.
+
+    </li>
+
+</ul>
+
+
+
+<li>
+
+<b>Couche réseau.</b> Utilisez les compteurs de l'objet IP :<ul><li>Datagrammes transmis/s</li><li>Datagrammes reçus/s</li><li>Datagrammes/s</li><li>Datagrammes envoyés/s</li></ul></li>
+
+
+
+<li><b>Couche de transport.</b> Varie selon le protocole réseau en cours d'utilisation. Pour TCP/IP, utilisez les compteurs de l'objet TCP&nbsp;:
+
+
+
+<ul><li>Segments reçus/s</li><li>Segments retransmis/s</li><li>Segments/s</li><li>Segments envoyés/s</li></ul>
+
+
+
+<p>Si le taux de retransmission est élevé, il se peut qu'il y ait un problème matériel.</p>
+
+<p>
+
+Les compteurs des objets ICMP et UDP sont également fournis et sont utiles pour une analyse plus approfondie des transmissions réseau TCP/IP. L'objet de performance ICMP est constitué de compteurs qui mesurent les taux auxquels les messages ICMP (Internet Control Message Protocol) sont envoyés et reçus à l'aide du protocole ICMP. Il comprend aussi des compteurs qui analysent les erreurs de protocole ICMP. L'objet de performance UDP est constitué de compteurs qui mesurent les taux auxquels les datagrammes UDP (User Data Protocol) sont envoyés et reçus à l'aide du protocole UDP. Il comprend des compteurs qui analysent les erreurs de protocole UDP. </p>
+
+
+
+<p>
+
+Si vous utilisez le protocole NWLink, trois objets sont disponibles&nbsp;: IPX NWLink et NetBIOS NWLink pour les ordinateurs qui communiquent grâce au protocole IPX&nbsp;; et SPX NWLink pour les ordinateurs qui se connectent à l'aide du protocole SPX. Notez que les compteurs liés à des trames pour ces objets ne transmettent que des zéros.</p></li>
+
+<li><b>Couche Présentation/programme.</b> Utilisez les compteurs de l'objet Serveur si vous analysez un serveur ou les compteurs de l'objet Redirecteur si vous analysez l'ordinateur client d'un utilisateur. (Certains processus de couche de programme, tels que les serveurs Web, peuvent avoir leurs propres compteurs d'objets que vous utilisez pour analyser les transmissions au sein de cette couche.)
+
+<p>
+
+Les compteurs de l'objet Redirecteur collectent des données concernant les demandes transmises par le service Station de travail&nbsp;; les compteurs de l'objet Serveur collectent des données concernant les demandes reçues et interprétées par le service Serveur.</p>
+
+<p>
+
+Incluez au minimum le compteur Nombre total d'octets/s à la fois pour l'objet Redirecteur (pour les ordinateurs clients que vous analysez) et pour l'objet Serveur (pour les ordinateurs serveurs).</p>
+
+<p>
+
+Chacun de ces objets fournit plusieurs autres compteurs que vous pouvez analyser si vous suspectez des problèmes avec le service Station de travail ou Serveur&nbsp;:</p>
+
+<ul>
+
+<li>Redicteur\Commandes en cours</li>
+
+<li>Redirecteur\Erreurs réseau/s</li>
+
+<li>Redirecteur\Lectures refusées/s</li>
+
+<li>Redirecteur\Écritures refusées/s</li>
+
+<li>Redirecteur\Sessions en attente sur serveur</li>
+
+<li>Serveur\Sessions fermées suite à une erreur</li>
+
+<li>Serveur\Pénuries d'éléments de travail</li>
+
+<li>Serveur\Réserve maxi. paginée</li>
+
+<li>Serveur\Échecs du pool non paginé</li>
+
+</ul>
+
+<p>Si la valeur du compteur Pénuries d'éléments de travail augmente, vous devez modifier les valeurs du Registre pour <b>InitWorkItems</b> ou <b>MaxWorkItems</b> sous HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\LanmanServer.</p>
+
+<p>Le compteur Sessions fermées suite à une erreur, signale les déconnexions automatiques ainsi que les sessions fermées suite à une erreur. Pour avoir une valeur plus précise pour les sessions fermées suite à une erreur, obtenez la valeur de Sessions fermées pour inactivité et réduisez d'autant la valeur Sessions fermées suite à une erreur. Consultez
+
+
+
+<a id="specLoc" href="sag_mpmonperf_33.htm">Ressources</a> pour plus d'informations.</p>
+
+</li></ul>
+
+<h2><a name="overall_traffic">Analyse du trafic réseau global</a></h2>
+
+<p>
+
+
+
+Si le trafic réseau excède la capacité du réseau local (LAN, <i>Local Area Network</i>), les performances sont généralement altérées sur l'ensemble du réseau. Pour éviter cette situation, il est important d'analyser les niveaux de trafic sur l'ensemble du réseau, en particulier si celui-ci comporte des passerelles et des routeurs  Pour analyser le trafic réseau, veuillez installer le Moniteur réseau.</p>
+
+<p>
+
+Pour obtenir des informations sur le Moniteur réseau, consultez l'<a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Aide du Moniteur réseau</a>.</p>
+
+</body>
+
+</html>
+
+
+
+
+

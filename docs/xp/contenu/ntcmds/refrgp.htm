@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Gpupdate</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Gpupdate</h1>
+
+
+
+<p>Permet d'actualiser les paramètres de stratégie de groupe locaux et Active Directory, y compris les paramètres de sécurité. Cette commande remplace l'option désormais caduque <b>/refreshpolicy</b> de la commande <b>secedit</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>gpupdate</b> [<b>/target:</b>{<b>ordinateur</b>|<b>utilisateur</b>}] [<b>/force</b>] [<b>/wait:</b><i>valeur</i>] [<b>/logoff</b>] [<b>/boot</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/target:</b>{<b>ordinateur</b>|<b>utilisateur</b>}</dt>
+
+
+
+	<dd>Permet de traiter uniquement les paramètres de l'<i>ordinateur</i> ou les paramètres de l'<i>utilisateur</i> courant. Par défaut, sont traités à la fois les paramètres de l'ordinateur et de l'utilisateur.</dd>
+
+
+
+	<dt><b>/force</b></dt>
+
+
+
+	<dd>Permet à la fonction d'actualisation d'ignorer toutes les optimisations et de réappliquer tous les paramètres.</dd>
+
+	
+
+	<dt><b>/wait:</b><i>valeur</i></dt>
+
+
+
+	<dd>Indique le nombre de secondes pendant lequel la stratégie en cours attend avant de prendre fin. La valeur par défaut est 600 secondes. <i>0</i> signifie «&nbsp;aucune attente&nbsp;»&nbsp;; <i>-1</i> signifie «&nbsp;attente indéfinie&nbsp;».</dd>
+
+
+
+	<dt><b>/logoff</b></dt>
+
+
+
+	<dd>Permet de mettre fin à la session une fois l'actualisation terminée. Ce paramètre est obligatoire pour les extensions de stratégies de groupe côté client qui ne sont pas exécutées dans le cadre d'un cycle d'actualisation en arrière-plan mais qui sont appliquées lorsque l'utilisateur ouvre une session, telles que les stratégies d'installation de logiciel et de redirection de dossier traitées au niveau de l'utilisateur. Cette option est sans effet si, parmi les extensions appelées, aucune ne demande à l'utilisateur de mettre fin à la session ouverte.</dd>
+
+	
+
+	<dt><b>/boot</b></dt>
+
+
+
+	<dd>Permet de redémarrer l'ordinateur une fois l'actualisation terminée. Ce paramètre est obligatoire pour les extensions de stratégies de groupe côté client qui ne sont pas exécutées dans le cadre d'un cycle d'actualisation en arrière-plan mais qui sont appliquées au démarrage de l'ordinateur, telles que les stratégies d'installation de logiciel traitées au niveau de l'ordinateur. Cette option est sans effet si, parmi les extensions appelées, aucune n'exige le redémarrage de l'ordinateur.</dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>Si vous faites une erreur de syntaxe, un résumé s'affiche. Sa présentation est identique à celle de la présente rubrique d'aide.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>Les exemples suivants illustrent la façon d'utiliser la commande <b>gpupdate</b>&nbsp;:</p>
+
+<p><b>gpupdate</b></p>
+
+<p><b>gpupdate /target:ordinateur</b></p>
+
+<p><b>gpupdate /force /wait:</b>100</p>
+
+<p><b>gpupdate /boot</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../spconcepts/sag_sptopnode.htm">Stratégie de groupe</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>

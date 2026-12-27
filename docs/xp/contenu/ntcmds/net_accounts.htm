@@ -1,0 +1,249 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net accounts</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net accounts</h1>
+
+
+
+<p>Met &agrave; jour la base de donn&eacute;es des comptes d'utilisateurs et modifie les param&egrave;tres de mot de passe et d'ouverture de session exig&eacute;s pour tous les comptes. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net accounts</b> <wbr>[<b>/forcelogoff:</b>{<i>minutes</i> | <b>no</b>}] <wbr>[<b>/minpwlen:</b><i>longueur</i>] <wbr>[<b>/maxpwage:</b>{<i>jours</i>| <b>unlimited</b>}] <wbr>[<b>/minpwage:</b><i>jours</i>] <wbr>[<b>/uniquepw:</b><i>nombre</i>] <wbr>[<b>/domain</b>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><b>/forcelogoff:</b>{<i>minutes</i> | <b>no</b>}</dt>
+
+
+
+	<dd>D&eacute;finit le d&eacute;lai (en minutes) devant s'&eacute;couler avant que ne soit ferm&eacute;e la session d'un utilisateur sur un serveur lorsque le compte d'utilisateur ou le temps d'ouverture de session valide expire. La valeur par d&eacute;faut, <b>no</b>, emp&ecirc;che que les utilisateurs soient forc&eacute;s de fermer la session.</dd>
+
+
+
+	<dt><b>/minpwlen:</b><i>longueur</i></dt>
+
+
+
+	<dd>Fixe le nombre minimal de caract&egrave;res pour le mot de passe d'un compte d'utilisateur. Les valeurs peuvent &ecirc;tre comprises dans une plage allant de 0 &agrave; 127&nbsp;caract&egrave;res et la longueur par d&eacute;faut est de 6&nbsp;caract&egrave;res.</dd>
+
+	
+
+	<dt><b>/maxpwage</b>{<i>jours</i> | <b>unlimited</b>}</dt>
+
+
+
+	<dd>Fixe la dur&eacute;e maximale de validit&eacute; (en jours) du mot de passe d'un compte d'utilisateur. Avec la valeur <b>unlimited</b>, il n'y a pas de dur&eacute;e maximale. L'option de ligne de commande <b>/maxpwage</b> doit avoir une valeur sup&eacute;rieure &agrave; celle de <b>/minpwage</b>. Les valeurs peuvent &ecirc;tre comprises dans une plage allant de 1 &agrave; 49&nbsp;710 jours (<b>unlimited</b> &eacute;tant &eacute;gal &agrave; 49&nbsp;710&nbsp;jours), et la valeur par d&eacute;faut est 90&nbsp;jours.</dd>
+
+	
+
+	<dt><b>/minpwage:</b><i>jours</i></dt>
+
+
+
+	<dd>Fixe le d&eacute;lai minimal (en jours) devant s'&eacute;couler avant qu'un utilisateur puisse changer le mot de passe. La valeur par d&eacute;faut est de z&eacute;ro jour, qui ne d&eacute;finit aucune dur&eacute;e minimale. Les valeurs peuvent &ecirc;tre comprises dans une plage allant de 0 &agrave; 49&nbsp;710&nbsp;jours.</dd>
+
+	
+
+	<dt><b>/uniquepw:</b><i>nombre</i></dt>
+
+
+
+	<dd>Interdit &agrave; un utilisateur de reprendre le m&ecirc;me mot de passe au cours d'un <i>nombre</i> de changements de mot de passe sp&eacute;cifi&eacute;. Les valeurs sont comprises dans une plage allant de 0 &agrave; 24 changements de mot de passe et la valeur par d&eacute;faut est de 5 changements de mot de passe.</dd>
+
+		
+
+	<dt><b>/domain</b></dt>
+
+
+
+	<dd>Ex&eacute;cute l'op&eacute;ration sur le contr&ocirc;leur principal de domaine du domaine en cours. Sinon, l'op&eacute;ration est effectu&eacute;e sur l'ordinateur local.</dd>
+
+
+
+<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Le service Ouverture de session r&eacute;seau doit &ecirc;tre en cours d'ex&eacute;cution sur l'ordinateur pour lequel vous d&eacute;sirez modifier les param&egrave;tres de compte.  Utilis&eacute;e sans param&egrave;tre, la commande <b>net accounts</b> affiche les param&egrave;tres en cours relatifs au mot de passe, aux conditions d'ouverture de session et aux informations sur le domaine.</li>
+
+	<li>
+
+	Vous devez effectuer les t&acirc;ches suivantes avant de pouvoir utiliser la commande <b>net accounts</b>&nbsp;:
+
+<ul>
+
+    <li>
+
+    cr&eacute;er des comptes d'utilisateur,  en utilisant le Gestionnaire des utilisateurs ou <b>net user</b>&nbsp;;
+
+    </li>
+
+    <li>
+
+    ex&eacute;cuter le service Ouverture de session r&eacute;seau sur tous les serveurs qui v&eacute;rifient les ouvertures de session dans le domaine (ce service d&eacute;marra automatiquement au d&eacute;marrage du syst&egrave;me).
+
+    </li>
+
+</ul>
+
+	</li>
+
+    <li>
+
+    Lorsque vous utilisez <b>/forcelogoff:</b><i>minutes</i>, un avertissement est &eacute;mis quelques minutes avant que les utilisateurs ne soient oblig&eacute;s de fermer la session r&eacute;seau. Les utilisateurs sont &eacute;galement avertis au cas o&ugrave; des fichiers seraient ouverts. Quand <i>minutes</i> est inf&eacute;rieur &agrave; 2, le syst&egrave;me avertit les utilisateurs pour qu'il ferme imm&eacute;diatement sa session r&eacute;seau.
+
+    </li>
+
+   </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher les param&egrave;tres en cours, les exigences relatives au mot de passe et le r&ocirc;le de serveur pour un serveur, tapez&nbsp;:</p>
+
+<p>
+
+<b>net accounts</b></p>
+
+<p>
+
+Pour que les mots de passe d'un compte d'utilisateur aient une longueur minimale de 7 caract&egrave;res, tapez&nbsp;:</p>
+
+<p>
+
+<b>net accounts /minpwlen:7</b></p>
+
+<p>
+
+Pour indiquer que les utilisateurs peuvent r&eacute;utiliser un mot de passe uniquement apr&egrave;s le cinqui&egrave;me changement de mot de passe, tapez&nbsp;:</p>
+
+<p>
+
+<b>net accounts /uniquepw:5</b></p>
+
+<p>
+
+Pour emp&ecirc;cher les utilisateurs de changer de mot de passe &agrave; intervalles de moins de 7 jours, pour les forcer &agrave; changer de mot de passe tous les 30 jours et pour les forcer &agrave; fermer la session apr&egrave;s l'expiration du temps d'ouverture de session en les avertissant 5 minutes &agrave; l'avance, tapez&nbsp;: </p>
+
+<p>
+
+<b>net accounts /minpwage:7 /maxpwage:30 /forcelogoff:5</b></p>
+
+<p>
+
+Pour garantir que les param&egrave;tres pr&eacute;c&eacute;dents prennent effet pour le domaine dans lequel l'ordinateur a ouvert une session, tapez&nbsp;: </p>
+
+<p>
+
+<b>net accounts /minpwage:7 /maxpwage:30 /domain</b></p>
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

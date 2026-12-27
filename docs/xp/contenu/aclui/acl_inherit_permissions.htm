@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Influence de l'héritage sur les autorisations de fichier et de dossier</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<a name="acl_inherit_permissions"></a><h1>Influence de l'héritage sur les autorisations de fichier et de dossier</h1>
+
+
+
+<p> Une fois définies les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> sur un dossier <a class="glossaire" role="button" tabindex="0" title="L&#x27;objet dans lequel réside un autre objet. Un objet parent implique une relation. Un dossier, par exemple, est un objet parent dans lequel réside un fichier (objet enfant). Un objet peut être tout à la fois parent et enfant. Un sous-dossier, par exemple, qui contient des fichiers est à la fois l&#x27;enfant du dossier parent et le dossier parent des fichiers.">parent</a>, tous les fichiers et sous-dossiers créés dans le dossier héritent de ces autorisations. Si vous ne souhaitez pas qu'ils héritent des autorisations, sélectionnez <b>Ce dossier seulement</b> dans <b>Appliquer à</b> lors de la définition des autorisations spéciales du dossier parent. Pour empêcher qu'uniquement certains fichiers ou sous-dossiers héritent des autorisations, cliquez avec le bouton droit sur le fichier ou le sous-dossier concerné, cliquez successivement sur <b>Propriétés</b>, sur l'onglet <b>Sécurité</b> et sur <b>Avancé</b>, puis désactivez la case à cocher <b>Hérite de l'objet parent les entrées d'autorisation qui s'appliquent aux objets enfants. Cela inclut les objets dont les entrées sont spécifiquement définies ici.</b> .</p>
+
+
+
+<p>Si les cases à cocher sont grisées, le fichier ou le dossier a hérité les autorisations du dossier parent. Les modifications des autorisations héritées peuvent s'effectuer de trois manières&nbsp;:
+
+
+
+<ul>
+
+<li>Exécutez les modifications sur le dossier parent, à la suite de quoi le fichier ou le dossier hériteront de ces autorisations. </li>
+
+
+
+<li>Sélectionnez l'autorisation opposée (<b>Autoriser</b> ou <b>Refuser</b>) pour substituer l'autorisation héritée.</li>
+
+
+
+<li>Désactivez la case à cocher <b>Hérite de l'objet parent les entrées d'autorisation qui s'appliquent aux objets enfants. Cela inclut les objets dont les entrées sont spécifiquement définies ici.</b> . Vous pouvez à présent modifier les autorisations ou supprimer l'utilisateur ou le groupe de la liste des autorisations. Toutefois, le fichier ou le dossier n'héritera plus des autorisations du dossier parent.</li>
+
+</ul>
+
+</p>
+
+
+
+
+
+<p>Dans la plupart des cas, <b>Refuser</b> remplace <b>Autoriser</b> sauf si un dossier hérite de paramètres contradictoires en provenance de parents différents.  Dans ce cas, le paramètre hérité du parent le plus proche de l'objet dans le sous-arbre a la priorité. </p>
+
+
+
+<p>Seules les autorisations héritables sont héritées par les objets enfants.  Lorsque vous définissez les autorisations sur l'objet parent, vous pouvez décider si les dossiers ou sous-dossiers peuvent hériter de ces autorisations à l'aide de <b>Appliquer à</b>. Pour plus d'informations, consultez <a id="specLoc" href="acl_applyonto_permissions.htm">Sélection de l'emplacement où doivent être appliquées les autorisations</a>.</p>
+
+
+
+    <p>
+
+      Vous pouvez également toujours connaître les autorisations qu'un utilisateur ou un groupe possède sur un objet à l'aide des <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">autorisations effectives</a>.
+
+    </p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="acl_set_permissions.htm">Définir, afficher, modifier ou supprimer des autorisations de fichier et de dossier</a></li><li><a href="acl_applyonto_permissions.htm">Sélection de l&#x27;emplacement où doivent être appliquées les autorisations</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+

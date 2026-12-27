@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Définir les méthodes d'authentification IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel"><a name="a_ipsec_authentication">Pour définir les méthodes d'authentification IPSec</a></p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, double-cliquez sur la stratégie à modifier.</li>
+<li>Double-cliquez sur la règle à modifier.</li>
+<li>Sous l'onglet <b>Méthodes d'authentification</b>, cliquez sur <b>Ajouter</b>. Ou, si vous reconfigurez une méthode d'authentification existante, cliquez sur celle-ci, puis sur <b>Modifier</b>.</li>
+<li>Méthodes d'authentification&nbsp;:</li>
+<ul>
+<li>Cliquez sur <b>Authentification Active Directory par défaut (Protocole Kerberos V5)</b> afin d'utiliser le protocole de sécurité Kerberos&nbsp;V5 pour les services d'authentification, si cette règle s'applique aux ordinateurs validés par un domaine Windows&nbsp;2000 Active Directory ou par un domaine Active Directory approuvé.</li>
+
+<li>Pour utiliser un certificat de clé publique pour les services d'authentification, cliquez sur <b>Utiliser un certificat émis par cette Autorité de certification</b>, puis sur <b>Parcourir</b> pour sélectionner une Autorité de certification racine.</li>
+
+<li>Pour spécifier votre propre clé à utiliser pour l'authentification, cliquez sur <b>Utiliser cette chaîne pour protéger l'échange de clés (clé pré-partagée)</b>.</li>
+</ul>
+</ol>
+<p class="important">Important</p>
+<ul>
+    <li>
+La valeur de la clé pré-partagée est stockée dans la stratégie IPSec dans un format lisible. Par défaut, la stratégie IPSec stockée dans Active Directory peut être lue par n'importe quel utilisateur authentifié, mais elle ne peut être modifiée que par les administrateurs d'annuaires. Par conséquent, il n'est pas recommandé de spécifier une valeur de clé d'authentification dans une stratégie basée sur des annuaires. Utilisez les clés d'authentification uniquement lorsque la stratégie IPSec est stockée et gérée localement sur l'ordinateur auquel elle s'applique. Le composant logiciel enfichable Stratégies de sécurité IP doit être exécuté sur un contrôleur de domaine pour gérer la stratégie IPSec stockée dans Active Directory de façon sécurisée.
+    </li>
+</ul>
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>La méthode d'authentification <b>Authentification Active Directory par défaut (Protocole Kerberos V5)</b> n'est pas prise en charge par les ordinateurs Windows&nbsp;XP Édition familiale.</li>
+<li>Si vous décidez d'utiliser un certificat pour l'authentification, vous devez sélectionner une Autorité de certification (le plus souvent, l'autorité racine du certificat d'ordinateur installé). Ce champ doit être renseigné.</li>
+<li>Dans le cas de l'authentification par clé pré-partagée, chacun des homologues IPSec doit utiliser la même clé pré-partagée, faute de quoi l'authentification échoue.</li>
+<li>Pour supprimer la méthode sélectionnée, cliquez sur <b>Supprimer</b>.</li>
+<li>Pour déplacer la méthode sélectionnée d'un niveau vers le haut, cliquez sur <b>Monter</b>. Répétez cette procédure jusqu'à ce que la méthode présente le niveau de priorité souhaité.</li>
+<li>Pour déplacer la méthode sélectionnée d'un niveau vers le bas, cliquez sur <b>Descendre</b>. Répétez cette procédure jusqu'à ce que la méthode présente le niveau de priorité souhaité.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+<li>Si les filtres de plusieurs règles s'appliquent au trafic entre deux mêmes adresses&nbsp;IP, la liste des méthodes d'authentification doit être identique pour ces deux règles. Sinon, les demandes de sécurité envoyées par la première règle risquent de correspondre au filtre de la seconde règle, malgré la différence de leur méthode d'authentification. Dans ce cas, la négociation échouera. Lorsqu'une règle a établi avec succès une association de sécurité de mode principal entre deux adresses&nbsp;IP, les autres règles chargées de filtrer un type de trafic différent ne renégocient pas l'authentification ni la clé principale (association de sécurité de mode principal). En revanche, ces autres règles utilisent la même association de sécurité de mode principal pour négocier la sécurité (algorithmes et clés de session) du trafic correspondant à leurs filtres.</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_sec_pol_create.htm">Ajouter ou modifier des stratégies IPSec</a></li><li><a href="sag_ipsecauthenticte.htm">Méthodes d&#x27;authentification</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 

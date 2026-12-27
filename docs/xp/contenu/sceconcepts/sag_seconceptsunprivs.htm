@@ -1,0 +1,423 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+<title>Privilèges</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Privilèges</h1>
+
+<p>
+
+Pour faciliter l&rsquo;administration des comptes d&rsquo;utilisateur, les <a class="glossaire" role="button" tabindex="0" title="Droit d&#x27;un utilisateur d&#x27;effectuer une tâche spécifique, qui affecte généralement l&#x27;ensemble du système informatique plutôt qu&#x27;un objet particulier. Les privilèges sont attribués par les administrateurs à des utilisateurs ou groupes d&#x27;utilisateurs particuliers dans le cadre de la configuration des paramètres de sécurité de l&#x27;ordinateur.">privilèges</a> doivent être attribués à des comptes de groupes plutôt qu&rsquo;à des comptes d&rsquo;utilisateurs individuels. Lorsque vous affectez des privilèges à un compte de groupe, tous les membres de ce groupe en bénéficient. Il est bien plus facile d&rsquo;administrer les privilèges de cette façon que d&rsquo;affecter des privilèges individuels à chaque compte d&rsquo;utilisateur créé.
+
+</p>
+
+<p>
+
+Le tableau suivant dresse la liste des privilèges pouvant être accordés à un utilisateur et en donne la description.</p> 
+
+<table>
+
+<tr>
+
+<th>Privilège</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>Agir en tant que partie du système d'exploitation</td>
+
+<td><p>Permet à un processus de s'authentifier comme un utilisateur et d'obtenir ainsi l'accès aux ressources auxquelles peut accéder un utilisateur. Seuls les services d&rsquo;authentification de bas niveau ont besoin de ce privilège. Notez que la possibilité d'accès ne se limite pas aux accès associés à l'utilisateur par défaut ; le processus appelant peut demander que des privilèges supplémentaires arbitraires soient ajoutés au jeton d'accès.  Le processus appelant peut aussi créer un jeton d'accès qui ne fournit pas d'identité principale pour le suivi des événements dans le journal d'audit.</p>
+
+<p>
+
+Les processus nécessitant ce privilège doivent utiliser un compte l&rsquo;incluant déjà, c&rsquo;est-à-dire un compte LocalSystem, plutôt qu&rsquo;un compte d'utilisateur séparé auquel le privilège a été affecté spécialement. </p>
+
+<p><b>Paramètres par défaut</b> : Aucun.<br></p></td>
+
+</tr>
+
+<tr>
+
+<td>Ajouter des stations de travail au domaine</td>
+
+<td><p>Permet à l&rsquo;utilisateur d&rsquo;ajouter un ordinateur à un domaine spécifique. Pour que le privilège prenne effet, il doit être attribué à l'utilisateur en tant que partir de la Stratégie des contrôleurs de domaine par défaut pour le domaine. Un utilisateur bénéficiant de ce privilège peut ajouter jusqu'à 10 stations de travail au domaine. </p>
+
+<p>
+
+Les utilisateurs peuvent également être autorisés à joindre un ordinateur à un domaine en leur attribuant l'autorisation Créer des objets Ordinateur pour une unité d'organisation ou pour le conteneur Ordinateurs dans Active Directory. Les utilisateurs qui bénéficient de l'autorisation Créer des objets Ordinateur peuvent ajouter un nombre illimité d'ordinateurs au domaine, qu'ils aient ou non été affecté du privilège <i>Ajouter des stations de travail au domaine</i>.</p>
+
+<p><b>Paramètres par défaut</b> : Aucun.<br></p></td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Ajuster les quotas de mémoire pour un processus</td>
+
+<td>Détermine les comptes pouvant utiliser un processus bénéficiant d'un accès Propriété d'écriture sur un autre processus pour augmenter le quota de processeurs attribué à l'autre processus.
+
+
+
+<p>Ce droit utilisateur est défini dans l'objet Stratégie de groupe du contrôleur de domaine par défaut (GPO) et dans la stratégie de sécurité locale des stations de travail et des serveurs.</p>
+
+
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p>
+
+
+
+
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Sauvegarder des fichiers et des répertoires</td>
+
+<td><p>Permet à l&rsquo;utilisateur de contourner les autorisations sur les fichiers et les répertoires pour sauvegarder le système. Le privilège est sélectionné uniquement lorsqu'une application tente un accès via l'interface de programmation d'applications (API) de sauvegarde NTFS. Sinon, les autorisations normales sur les fichiers et les répertoires s'appliquent. </p>
+
+<p><b>Paramètres par défaut</b> : Administrateurs et Opérateurs de sauvegarde.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Outrepasser le contrôle de parcours</td>
+
+<td><p>Autorise l'utilisateur à passer par les dossiers pour lesquels il ne bénéficie sinon d'aucun accès, lorsqu'il parcourt le chemin d'accès à un objet dans le système de fichiers NTFS ou dans le registre. Ce privilège n'autorise pas l'utilisateur à afficher la liste du contenu d'un dossier ; il l'autorise uniquement à traverser ses répertoires.</p>
+
+<p><b>Paramètres par défaut</b> : Administrateurs, Opérateurs de sauvegarde, Utilisateurs avec pouvoir, Utilisateurs et Tout le monde sur les serveurs et les stations de travail membres. Sur les contrôleurs de domaine, ce privilège est attribué aux Administrateurs, aux Utilisateurs authentifiés et à Tout le monde.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Modifier l'heure système</td>
+
+<td><p>Permet à l'utilisateur de définir l'heure de l&rsquo;horloge interne de l'ordinateur.</p>
+
+<p><b>Paramètres par défaut</b> : Administrateurs, Utilisateurs avec pouvoir, LocalService et NetworkService sur les serveurs et les stations de travail membres. Sur les contrôleurs de domaine, ce privilège est attribué aux Administrateurs, aux Opérateurs de serveur, à LocalService et à NetworkService.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Créer un objet-jeton</td>
+
+<td><p>Permet à un processus de créer un jeton et de s&rsquo;en servir pour accéder aux ressources locales lorsqu&rsquo;il utilise NtCreateToken() ou une autre API de création de jeton.</p>
+
+<p>
+
+Les processus nécessitant ce privilège doivent utiliser un compte l&rsquo;incluant déjà, c&rsquo;est-à-dire un compte LocalSystem, plutôt qu&rsquo;un compte d'utilisateur séparé auquel le privilège aurait été affecté spécialement.</p>
+
+<p><b>Paramètres par défaut</b> : Aucun.<br>
+
+</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Créer un fichier paginé</td>
+
+<td><p>Permet à l&rsquo;utilisateur de créer un fichier paginé et d&rsquo;en modifier la taille. Pour ce faire, il faut spécifier la taille d'un fichier de pagination pour un lecteur particulier sous <b>Options de performances</b>,  sous l'onglet <b>Avancées</b> des <b>Propriétés système</b>.</p>
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p></td>
+
+</tr>
+
+<tr>
+
+<td>Créer des objets partagés permanents</td>
+
+<td><p>Autorise un processus à créer un objet répertoire dans le gestionnaire d'objets de Windows XP Professionnel. Ce privilège est utile pour les composants en mode noyau qui étendent l'espace de nom de l'objet. Les composants qui s'exécutent en mode noyau bénéficiant déjà de ce privilège de manière intrinsèque, il n'est pas nécessaire de le leur attribuer.</p>
+
+<p><b>Paramètres par défaut</b> : Aucun.<br></p> </td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Déboguer des programmes</td>
+
+<td>Permet d&rsquo;associer un débogueur à un processus quelconque. Ce privilège fournit un accès puissant aux composants sensibles et critiques du système d'exploitation.
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p></td>
+
+</tr>
+
+<tr>
+
+<td>Permet d'approuver des comptes d'ordinateur et d'utilisateur pour la délégation</td>
+
+<td>Autorise l'utilisateur à modifier la valeur de Approuvé pour la délégation sur un objet utilisateur ou ordinateur dans Active Directory.  L'utilisateur ou l'ordinateur qui bénéficie de ce privilège doit également avoir un accès en écriture aux indicateurs de contrôle de compte sur l'objet. La délégation de l'authentification est une fonctionnalité utilisée par des applications client/serveur à plusieurs niveaux. Elle autorise un service frontal à utiliser les informations d'identification d'un client pour s'authentifier auprès d'un service principal. Pour que cela soit possible, le client et le serveur doivent être exécutés sous des comptes approuvés pour la délégation. Une utilisation incorrecte de ce privilège ou du paramètre Approuvé pour la délégation peut rendre le réseau vulnérable aux attaques complexes sur un système qui utilise des programmes du type Cheval de Troie ; ceux-ci empruntent l'identité de clients entrants pour utiliser leurs informations d'identification de sorte à accéder aux ressources réseau.
+
+<p><b>Paramètres par défaut</b> : Ce privilège n'est pas affecté à tout le membre sur les serveurs et les stations de travail membres, étant donné qu'il ne signifie rien dans ces contextes. Sur les contrôleurs de domaine, il est attribué par défaut aux Administrateurs.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Forcer l'arrêt à partir d'un système distant</td>
+
+<td>Permet à un utilisateur d&rsquo;arrêter un ordinateur à partir d&rsquo;un emplacement distant sur le réseau. Voir aussi le privilège Arrêter le système.
+
+<p><b>Paramètres par défaut</b> : Administrateurs sur les serveurs et les stations de travail membres. Sur les contrôleurs de domaine, il est attribué aux Administrateurs et aux Opérateurs de serveur.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Générer des audits de sécurité</td>
+
+<td>Autorise un processus à générer des entrées dans le journal de sécurité. Le journal de sécurité sert à suivre les accès non autorisés au système. Voir aussi le privilège <b>Gérer le journal d'audit et de sécurité</b>.
+
+<p><b>Paramètres par défaut</b> : LocalService et NetworkService. </p></td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Augmenter la priorité de planification</td>
+
+<td>Autorise un processus bénéficiant de l'accès de propriété en écriture à un autre processus à augmenter la priorité d'exécution de l'autre processus. Un utilisateur bénéficiant de ce privilège peut modifier la priorité de planification d'un processus dans le Gestionnaire des tâches.
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p>
+
+
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Charger et décharger les pilotes de périphérique</td>
+
+<td>Permet à un utilisateur d&rsquo;installer et de désinstaller des pilotes de périphériques Plug-and-Play. Ce privilège n'affecte pas la capacité d'installer des pilotes pour les périphériques qui ne sont pas Plug-and-Play. Seuls les Administrateurs peuvent installer les pilotes de périphériques non Plug-and-Play.
+
+<p><b>Paramètres par défaut</b> : Administrateurs Il est recommandé de ne pas attribuer ce privilège aux autres utilisateurs. Les pilotes de périphériques s'exécutent en tant que programmes dignes de confiance (ou hautement privilégiés). Un utilisateur bénéficiant du privilège Charger et décharger les pilotes de périphérique risquerait de l'utiliser de manière incorrecte par inadvertance, en installant un code nuisible se faisant passer pour un pilote de périphérique. Les administrateurs sont supposés exercer ce privilège de manière plus attentive et installer uniquement des pilotes comportant des signatures numériques vérifiées.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Verrouiller des pages mémoire</td>
+
+<td>Autorise un processus à conserver des données en mémoire physique, évitant ainsi au système de paginer les données sur la mémoire virtuelle du disque.  L'attribution de ce privilège peut entraîner une dégradation importante des performances du système.
+
+<p><b>Paramètres par défaut</b> : Attribué à personne. Certains processus système bénéficient de ce privilège de manière intrinsèque.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Gérer le journal d'audit et de la sécurité</td>
+
+<td>Permet à un utilisateur de spécifier les options d&rsquo;audit de l&rsquo;accès à des objets tels que des fichiers, des objets Active Directory et des clés de Registre, c&rsquo;est-à-dire des ressources individuelles. L'audit d'accès aux objets n'est actuellement pas effectué, sauf si vous l'avez activé dans Stratégie d'audit (sous Paramètres de sécurité, Stratégies locales). Un utilisateur disposant de ce privilège peut également consulter et supprimer le journal de sécurité à partir de l&rsquo;Observateur d&rsquo;événements.
+
+<p>
+
+Un utilisateur disposant de ce privilège peut également consulter et supprimer le journal de sécurité à partir de l&rsquo;Observateur d&rsquo;événements.</p>
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Modifier les valeurs d'env. de microprogrammation</td>
+
+<td>Autorise la modification des variables d'environnement système par un processus via une API ou par un utilisateur via les Propriétés système.
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Optimiser un processus</td>
+
+<td>Autorise un utilisateur à exécuter les outils d'analyse des performances de Windows XP Professionnel pour analyser la performance des processus non système. 
+
+<p><b>Paramètres par défaut</b> : Administrateurs et Utilisateurs avec pouvoir sur les serveurs et les stations de travail membres. Sur les contrôleurs de domaine, il est attribué uniquement aux Administrateurs.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Régler les performances système</td>
+
+<td>Autorise un utilisateur à exécuter les outils d'analyse des performances pour analyser la performance des processus système.  
+
+<p><b>Paramètres par défaut</b> : Administrateurs</p></td>
+
+</tr>
+
+<tr>
+
+<td>Retirer l'ordinateur de la station d'accueil</td>
+
+<td>Autorise l'utilisateur d'un ordinateur portable à le déconnecter de la station d'accueil en cliquant sur <b>Éjecter le PC</b> dans le menu <b>Démarrer</b>.
+
+<p><b>Paramètres par défaut</b> : Administrateurs, Utilisateurs avec pouvoir et Utilisateurs.</p></td>
+
+</tr>
+
+<tr>
+
+<td>Remplacer un jeton au niveau du processus</td>
+
+<td>Détermine les comptes utilisateur pouvant initialiser un processus pour remplacer le jeton par défaut associé à un sous-processus démarré.
+
+
+
+<p>Ce droit utilisateur est défini dans l'objet Stratégie de groupe du contrôleur de domaine par défaut et dans la stratégie de sécurité locale des stations de travail et des serveurs.</p>
+
+
+
+<p><b>Paramètres par défaut</b> : Local Service et Network Service. </p></td>
+
+</tr>
+
+<tr>
+
+<td>Restaurer des fichiers et des répertoires</td>
+
+<td>Autorise un utilisateur à se soustraire aux autorisations sur les fichiers et les répertoires lors de la restauration de fichiers et de répertoire sauvegardés et à définir une entité de sécurité valide comme propriétaire d'un objet. Voir aussi le privilège <i>Sauvegarder des fichiers et des répertoires</i>.
+
+<p><b>Paramètres par défaut</b> : Administrateurs et Opérateurs de sauvegarde. </p></td>
+
+</tr>
+
+<tr>
+
+<td>Arrêter le système</td>
+
+<td>Permet à un utilisateur d&rsquo;arrêter l&rsquo;ordinateur local.
+
+ <p><b>Paramètres par défaut</b> : Administrateurs, Opérateurs de sauvegarde, Utilisateurs avec pouvoir et Utilisateurs sur stations de travail. Sur les serveurs membres, ce privilège est attribué aux Administrateurs, aux Utilisateurs avec pouvoir et aux Opérateurs de sauvegarde. Sur les contrôleurs de domaine, il est attribué aux Administrateurs, aux Opérateurs de compte, aux Opérateurs de sauvegarde, aux Opérateurs d'impression et aux Opérateurs de serveur.</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Synchroniser les données du service d'annuaire</td>
+
+<td>Autorise un processus à fournit les services de synchronisation d'annuaire. Ce privilège concerne uniquement les contrôleurs de domaine.
+
+ <p><b>Paramètres par défaut</b> : Aucun.<br></p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Prendre possession des fichiers ou d'autres objets</td>
+
+<td>Autorise un utilisateur à prendre possession d'un objet sécurisable dans le système, notamment des objets Active Directory, des fichiers et dossiers NTFS, des imprimantes, des clés de registre, des services, des processus et des threads.
+
+ <p><b>Paramètres par défaut</b> : Administrateurs</p>
+
+</td>
+
+</tr>
+
+
+
+</table>
+
+
+
+<p>
+
+Certains privilèges peuvent remplacer les autorisations définies sur un objet. Par exemple, un utilisateur qui a ouvert une session sur un compte de domaine en tant que membre d'un groupe Opérateurs de sauvegarde a le droit d'effectuer des tâches de sauvegarde pour tous les serveurs du domaine. Cependant, il doit être en mesure de lire tous les fichiers situés sur ces serveurs, y compris les fichiers dont les propriétaires ont défini des autorisations refusant le droit d'accès à tous les utilisateurs et ce, même s'ils appartiennent au groupe Opérateurs de sauvegarde. Dans ce cas, le droit d'effectuer une sauvegarde a la priorité sur toutes les autorisations définies pour les fichiers et les répertoires.</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_seconceptsunlogrights.htm">Droits d&#x27;ouverture de session</a></li><li><a href="../spolsconcepts/uratopnode.htm">Attribution des droits utilisateur</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+ 

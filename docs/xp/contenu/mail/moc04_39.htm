@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Configuration de l'option d'authentification des messages sortants</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_configuringoutgoingsiteauthentication"></a> Configuration de l'option d'authentification des messages sortants</h3>
+<p>
+Vous pouvez configurer le serveur virtuel SMTP pour qu'il fournisse les r&eacute;f&eacute;rences d'authentification requises par un serveur en r&eacute;ception. Il existe trois options d'authentification&nbsp;: anonyme, de base (texte en clair) et par authentification int&eacute;gr&eacute;e Windows. L'option anonyme ne requiert aucune authentification. L'option d'authentification en texte clair permet de transmettre le nom de compte et le mot du passe du serveur auquel vous vous connectez sous la forme de texte en clair. L'option authentification int&eacute;gr&eacute;e Windows n&eacute;cessite l'utilisation d'un nom de compte et d'un mot de passe Windows.</p>
+<p>
+Il est possible de d&eacute;sactiver cette option pour un domaine distant sp&eacute;cifique. Ainsi, vous pouvez d&eacute;finir le niveau d'authentification du serveur virtuel afin qu'il g&egrave;re la plupart des transmissions, tout en autorisant des exceptions pour certaines adresses. Le tableau suivant contient plusieurs exemples de configurations. 
+</p>
+<b>Remarque</b>&nbsp;&nbsp;&nbsp;Pour plus d'informations sur le cryptage des messages sortants, voir <a href="moc04_24.htm">Demande de cryptage TLS</a>.
+<p><table>
+<tr>
+<th valign="bottom">Transmissions SMTP</th>
+<th valign="bottom">Option d'authentification</th>
+</tr>
+<tr>
+<td>
+Les messages sont g&eacute;n&eacute;ralement envoy&eacute;s &agrave; plusieurs adresses.</td>
+<td>
+D&eacute;sactivez l'authentification pour le serveur virtuel SMTP. Lorsqu'un message n'a pu &ecirc;tre remis en raison des conditions d'authentification requises, ajoutez un nom de domaine distant &agrave; l'adresse. S&eacute;lectionnez pour le domaine un niveau d'authentification identique &agrave; celui requis par le serveur.</td>
+</tr>
+<tr>
+<td>
+Les messages sont g&eacute;n&eacute;ralement envoy&eacute;s &agrave; une seule adresse, qui n&eacute;cessite l'authentification.</td>
+<td>
+D&eacute;terminez le niveau d'authentification requis pour la connexion. S&eacute;lectionnez le m&ecirc;me niveau d'authentification pour le serveur virtuel SMTP. Si vous souhaitez ensuite envoyer des messages &agrave; d'autres adresses, configurez des domaines distants et s&eacute;lectionnez d'autres options d'authentification. Si vous sp&eacute;cifiez cette m&ecirc;me option, le nom de compte utilis&eacute; est probablement celui qui d&eacute;signe le serveur configur&eacute; comme l'h&ocirc;te actif.</td>
+</tr>
+</table></p>
+<h3>Pour d&eacute;sactiver l'authentification pour les messages sortants</h3>
+<ol>
+
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.</li>
+<li>
+Cliquez sur <b>Connexions anonymes</b>.</li>
+<li>
+D&eacute;sactivez ensuite toutes les autres options.</li>
+</ol>
+<h3>Pour activer l'authentification de base pour les messages sortants</h3>
+<ol>
+
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.</li>
+<li>
+Cliquez sur <b>Authentification de base</b>.</li>
+<li>
+Dans <b>Nom d'utilisateur</b> et <b>Mot de passe</b>, tapez le nom de compte et le mot de passe qui vous permettront d'acc&eacute;der &agrave; l'ordinateur auquel vous vous connectez.</li>
+</ol>
+<h3>Pour activer l'authentification int&eacute;gr&eacute;e Windows pour les messages sortants</h3>
+<ol>
+
+<li>
+Sous l'onglet <b>G&eacute;n&eacute;ral</b>, cliquez sur <b>S&eacute;curit&eacute; sortante</b> pour afficher la bo&icirc;te de dialogue <b>S&eacute;curit&eacute; sortante</b>.</li>
+<li>
+Cliquez sur <b>Authentification int&eacute;gr&eacute;e Windows</b>.</li>
+<li>
+Dans <b>Compte</b> et <b>Mot de passe</b>, tapez le nom de compte et le mot de passe qui vous permettront d'acc&eacute;der &agrave; l'ordinateur auquel vous vous connectez.</li>
+</ol>
+</body>
+</html>
+ 

@@ -1,0 +1,59 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Communication sécurisée dans un domaine</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecintranet">Communication sécurisée dans un domaine</a></h1>
+
+<p>Avant l'arrivée d'IPSec, la confidentialité des données des différents services d'une entreprise manipulant des informations hautement sensibles supposait une séparation physique entre le réseau du service et celui du reste de l'entreprise. Des contrôles d'accès étaient associés aux ressources de données critiques afin de déterminer quels utilisateurs disposaient des autorisations requises pour afficher ou modifier ces données. Cependant, les données étaient envoyées sur le réseau sous la forme de texte en clair. Par exemple, pour empêcher que les données du service chargé des paies soient interceptées et consultées sur le réseau de l'entreprise, les ordinateurs de ce service étaient implantés sur un réseau physique distinct, non connecté au réseau de l'entreprise. En l'absence de moyen de transfert physique des données entre le réseau du service chargé des paies et celui du reste de l'entreprise, les attaques par renifleur menées par des utilisateurs du réseau de l'entreprise n'étaient pas possibles.</p>
+
+<p>Aujourd'hui, grâce à la combinaison de contrôles d'accès puissants sur les données et de la confidentialité des données assurée par IPSec, les services qui manipulent des données sensibles peuvent être connectés physiquement au réseau de l'entreprise.</p>
+
+<p>L'illustration suivante montre un domaine constitué d'ordinateurs dans une entreprise. La plupart des clients intranet n'ont pas besoin de communiquer de manière sécurisée. Toutefois, un groupe de serveurs du réseau stocke des informations hautement sensibles, auxquelles certains clients intranet doivent accéder.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Sécurité du domaine avec IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s13ag_ipsecconcepts.gif"></span>
+
+<p>Tous les ordinateurs possèdent un compte dans une unité d'organisation ou un domaine Active Directory. Pour des raisons de sécurité, ils sont regroupés dans des unités d'organisation Active Directory. Ceci permet une attribution appropriée des stratégies IPSec, selon les fonctions respectives des ordinateurs&nbsp;:</p>
+
+<ul>
+<li>Les serveurs qui stockent et échangent des informations hautement sensibles appartiennent à l'unité d'organisation Serveurs les plus sécurisés. </li>
+<li>Les autres serveurs qui peuvent utiliser des communications non sécurisées (même si la sécurisation est préférable) pour l'échange de données avec des ordinateurs du domaine n'utilisant pas IPSec appartiennent à l'unité d'organisation Serveurs sécurisés.</li>
+<li>Les clients qui établissent des communications sécurisées avec les serveurs les plus sécurisés et répondent lorsque de telles communications sont requises par les serveurs sécurisés appartiennent à l'unité d'organisation Clients.</li>
+</ul>
+
+<p>Lorsque vous regroupez des ordinateurs dans des unités d'organisation, vous pouvez attribuer des stratégies IPSec uniquement aux ordinateurs qui requièrent IPSec. Cela vous permet également d'attribuer le degré de sécurité approprié, évitant ainsi le niveau d'utilisation des ressources requis par une sécurité excessive. Dans ce scénario, Active Directory stocke les stratégies IPSec pour tous les ordinateurs. </p>
+
+<p>Une sécurité renforcée entre les clients et le contrôleur de domaine est inutile, puisque les échanges authentifiés par Kerberos entre ces machines sont déjà cryptés et que la transmission de la stratégie IPSec d'Active Directory aux ordinateurs membres est protégée par la sécurité LDAP de Windows. </p>
+
+<p>IPSec doit être combiné à la sécurité par contrôle d'accès. Les autorisations utilisateur sont toujours requises pour protéger l'accès aux partages de fichiers disponibles sur l'un des ordinateurs des unités d'organisation Serveurs les plus sécurisés ou Serveurs sécurisés. IPSec sécurise le trafic au niveau du réseau de sorte que les intrus ne puissent ni interpréter, ni modifier les données.</p>
+
+
+</body>
+</html>
+
+ 

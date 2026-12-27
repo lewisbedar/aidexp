@@ -1,0 +1,5360 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Netsh pour DHCP</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Commandes Netsh pour DHCP</h1>
+
+
+
+<p>Les commandes Netsh pour DHCP offre un outil de ligne de commande utile à l'administration des serveurs DHCP et fournit une solution alternative équivalente à la gestion sur console. Elles sont utiles dans les cas suivants&nbsp;:</p>
+
+<ul>
+
+	<li>
+
+	Lorsque vous gérez des serveurs DHCP sur des réseaux étendus (WAN), vous pouvez utiliser ces commandes en mode interactif à l'invite de commandes Netsh pour une meilleure gestion sur des liaisons de réseau de faible débit.
+
+	</li>
+
+	<li>
+
+	Lorsque vous gérez un grand nombre de serveurs DHCP, vous pouvez utiliser ces commandes en mode batch à l'invite de commande Netsh pour créer des scripts et automatiser les tâches d'administration récurrentes qui doivent être effectuées sur tous les serveurs DHCP.
+
+	</li>
+
+</ul>
+
+
+
+<p>Les commandes suivantes sont disponibles à l'invite de commande Netsh (par comparaison avec l'invite de commande <noloc>Windows&nbsp;XP</noloc>). Vous ne pouvez pas les exécuter localement sur <noloc>Windows&nbsp;XP&nbsp;Professional</noloc> ou <noloc>Windows&nbsp;XP&nbsp;Home&nbsp;Edition</noloc>. Pour exécuter ces commandes Netsh sur un serveur Windows&nbsp;2000&nbsp;à distance, utilisez d'abord la Connexion au Bureau à distance pour vous connecter à un serveur Windows&nbsp;2000&nbsp;sur lequel est exécuté Terminal Server. Quelques différences fonctionnelles entre les commandes de contexte Netsh peuvent apparaître sur Windows&nbsp;2000 et <noloc>Windows&nbsp;XP</noloc>. Pour plus d'informations sur l'utilisation des commandes Netsh fournies pour DHCP, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utiliser les outils de ligne de commande DHCP</a>.</p>
+
+
+
+
+
+
+
+<p>Pour obtenir un exemple d'utilisation des commandes Netsh pour DHCP dans des fichiers batch et des scripts, consultez <a id="specLoc" href="netsh_dhcp_example.htm">Exemple Netsh DHCP</a>.</p>
+
+
+
+<p>Pour plus d'informations sur les commandes Netsh, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilitaire de ligne de commande Netsh</a>.</p>
+
+
+
+<p>Pour plus d'informations sur <b>netsh</b>, consultez <a id="specLoc" href="netsh.htm">Utilisation de Netsh</a>.</p>
+
+ 
+
+
+
+<h2>Netsh DHCP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles à l'invite de commande <b>dhcp&gt;</b> ayant pour racine l'environnement <b>netsh</b>.</p>
+
+
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">add server</a></p>
+
+<div class="expand">
+
+<p>Ajoute un serveur DHCP à la liste des serveurs autorisés dans Active Directory.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add</b> <b>server</b> <i>DNSServeur</i> <i>IPServeur</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>DNSServeur</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le serveur DHCP à ajouter et identifie le serveur selon le nom du domaine DNS.</dd>
+
+
+
+	<dt><i>IPServeur</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le serveur DHCP à ajouter et identifie le serveur selon l'adresse IP.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>
+
+Dans l'exemple ci-dessous, la commande ajoute un serveur avec le nom DNS dhcpsrv1.exemple.microsoft.com et l'adresse IP 10.2.2.2 à la liste des serveurs autorisés dans Active Directory.</p>
+
+<p><b>add server dhcpsrv1.exemple.microsoft.com 10.2.2.2</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete server</a></p>
+
+<div class="expand">
+
+<p>Supprime un serveur DHCP de la liste des serveurs autorisés dans Active Directory.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete</b> <b>server</b> <i>DNSServeur</i> <i>IPServeur</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>DNSServeur</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le serveur DHCP à supprimer et  identifie le serveur selon le nom du domaine DNS.</dd>
+
+
+
+	<dt><i>IPServeur</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le serveur DHCP à supprimer et  identifie le serveur selon l'adresse IP.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>
+
+Dans l'exemple ci-dessous, la commande supprime le serveur avec le nom DNS dhcpsrv1.exemple.microsoft.com et l'adresse IP 10.2.2.2 de la liste des serveurs autorisés dans Active Directory.. </p>
+
+<p><b>delete server dhcpsrv1.exemple.microsoft.com 10.2.2.2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">dump </a></p>
+
+<div class="expand">
+
+	<p>Exporte la configuration d'un serveur DHCP vers la fenêtre d'invite de commande ou dans un fichier texte. Si aucun paramètre n'est utilisé, la commande exporte la configuration du serveur local vers la fenêtre d'invite de commande.</p>
+
+	
+
+	<h3>Syntaxe</h3>
+
+	
+
+	<p><nobr>[{<b>\\</b><i>NomServeur</i> | <i>AdresseIP</i>}] <wbr><b>dump &gt;</b> <wbr>[<i>NomFichier</i>]</nobr></p>
+
+	
+
+	<h3>Paramètres</h3>
+
+	
+
+	<dl>
+
+		<dt>[{<b>\\</b><i>NomServeur</i> | <i>AdresseIP</i>}]  </dt>
+
+	
+
+		<dd>Spécifie le nom du serveur DHCP à distance (non local) à partir duquel vous souhaitez exporter la configuration et  identifie le serveur selon son nom ou son adresse IP. Si ce paramètre n'est pas spécifié, c'est la configuration du serveur local qui est exportée.</dd>
+
+
+
+		<dt><i>NomFichier</i></dt>
+
+	
+
+		<dd>Spécifie le nom du fichier de destination vers lequel vous souhaitez exporter la configuration du serveur DHCP. Si ce paramètre n'est pas spécifié, la configuration du serveur DHCP est exportée vers la fenêtre d'invite de commande. </dd>
+
+	</dl>
+
+	
+
+	<h3>Remarques</h3>
+
+	<ul>
+
+	    	<li>Cette commande exporte la configuration DHCP sous forme de texte dans la fenêtre d'invite de commande. Il est également possible de copier ou de rediriger le texte en question dans un fichier pour consultation ultérieure dans un éditeur de texte. Une fois la sortie fichier créée, vous pouvez utiliser la commande <b>exec</b> pour exécuter le fichier de sortie afin de configurer un autre serveur DHCP.</li>
+
+		<li>Avant d'exécuter la commande <b>dump</b> sur le serveur source, rapprochez toutes les étendues et corrigez toutes les incohérences relevées.</li>
+
+		<li>La commande suivante permet d'exporter la configuration actuelle du serveur DHCP local (serveur source) vers un fichier texte intitulé <i>dhcpcfg.dmp</i>. Ce dernier peut ensuite être copié sur un nouveau serveur DHCP (serveur de destination) et utilisé pour recréer la configuration source sur le serveur de destination. 
+
+		<p><b>dump &gt; dhcpcfg.dmp</b></p></li>
+
+		
+
+		<li>Avant d'utiliser la commande <b>exec</b> pour exécuter un fichier d'exportation sur le serveur de destination, effectuez les opérations suivantes :
+
+		<ol>
+
+			<li>Fermez la console DHCP sur le serveur de destination. Ne la rouvrez qu'à la fin de l'exécution de la commande <b>exec</b>.</li>
+
+			<li>Supprimez toutes les définitions d'options par défaut et toute classe utilisateur et fournisseur présente sur le serveur de destination.</li>
+
+		</ol> </li> 
+
+		<li>Les exemples ci-dessous démontrent comment utiliser les commandes Netsh <b>delete optiondef</b> et <b>del class</b> pour mener à bien cette suppression. Vous pouvez exécuter les commandes suivantes à l'invite de commande <b>dhcp server&gt;</b> ayant pour racine l'environnement <b>netsh</b>.
+
+			<ul>
+
+				<li><b>delete optiondef 01</b></li>
+
+				<li><b>delete optiondef 76</b></li>
+
+				<li><b>del class &quot;Routage par défaut et classe d'accès à distance&quot;</b></li>
+
+				<li><b>del class &quot;Classe BOOTP par défaut&quot;</b></li>
+
+				<li><b>del class &quot;Options Microsoft Windows&nbsp;2000&quot;</b></li>
+
+				<li><b>del class &quot;Options Microsoft Windows&nbsp;98&quot;</b></li>
+
+				<li><b>del class &quot;Options Microsoft&quot;</b></li></ul>
+
+			<li>Sur le serveur de destination, la commande <b>exec</b> permet de charger et d'exécuter la configuration enregistrée :<p><b>netsh exec dhcpcfg.dmp</b></p></li>
+
+<li>Aprés avoir utilisé la commande <b>exec</b> pour charger le fichier d'exportation, rapprochez à nouveau toutes les étendues. Utilisez ensuite la commande <b>net stop dhcpserver</b> pour arrêter le service Serveur DHCP et la commande <b>net start dhcpserver</b> pour le relancer  afin que les modifications de la base de données soient validées.</li>
+
+</li>
+
+</ul>
+
+		
+
+<h3>Exemples</h3>
+
+
+
+<p>Dans le premier exemple, la commande exporte la configuration du serveur DHCP \\DHCP-A vers un fichier texte intitulé dhcpcfg.dmp.</p>
+
+<p>Dans le deuxième exemple, la commande exporte la configuration du serveur DHCP 10.0.0.1 vers un fichier texte intitulé dhcpcfg.dmp.</p>
+
+<p>Dans le troisième exemple, la commande exporte la configuration du serveur DHCP local vers un fichier texte intitulé dhcpcfg.dmp.</p>
+
+
+
+<p><b>\\DHCP-A dump &gt; dhcpcfg.dmp</b></p> 		
+
+<p><b>10.0.0.1 dump &gt; dhcpcfg.dmp</b></p> 
+
+<p><b>dump &gt; dhcpcfg.dmp</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">serveur</a></p>
+
+<div class="expand">
+
+
+
+<p>Déplace le contexte de la ligne de commande Netsh DHCP actuelle vers un serveur DHCP différent. Si aucun paramètre n'est utilisé, la commande <b>server</b> déplace le contexte de la ligne de commande actuelle vers l'ordinateur local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>server</b> [{<b>\\</b><i>NomServeur</i> | <i>IPServeur</i>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>\\</b><i>NomServeur</i> | <i>IPServeur</i>}</dt>
+
+
+
+	<dd>Spécifie le serveur DHCP vers lequel vous souhaitez déplacer le contexte de la ligne de commande actuelle et  identifie le serveur selon son nom NetBIOS ou son adresse IP.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande remplace le contexte de la ligne de commande Netsh DHCP par le serveur DHCP intitulé \\DHCP-SRV1.</p>
+
+<p>Dans le deuxième exemple, la commande remplace le contexte de la ligne de commande Netsh DHCP par l'adresse IP 10.0.0.1 du serveur DHCP.</p>
+
+<p><b>server \\DHCP-SRV1</b></p> 
+
+<p><b>server 10.0.0.1</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show server</a></p>
+
+<div class="expand">
+
+<p>Affiche une liste des serveurs autorisés dans Active Directory.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show</b> <b>server</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<p>Aucun</p>
+
+</div>
+
+
+
+<h2>Serveur Netsh DHCP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles à l'invite de commande <b>dhcp&gt;</b> ayant pour racine l'environnement <b>netsh</b>.</p>
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">add class</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une classe au serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr>add class <i>NomClasse</i> [<i>CommentaireClasse</i>] [<i>Données</i>] [[<b>IsVendor=</b>]{<b>0</b> | <b>1</b>}] [[<b>IsBinary=</b>]{<b>B</b> | <b>b</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomClasse</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de la classe à créer.</dd>
+
+
+
+	<dt><i>CommentaireClasse</i></dt>
+
+
+
+	<dd>Spécifie le commentaire à associer avec la classe.</dd>
+
+	
+
+	<dt><i>Données</i></dt>
+
+
+
+	<dd>Spécifie les données de la classe au format ASCII ou binaire selon le paramètre <b>IsBinary</b> défini. Si ce paramètre n'est pas spécifié, les données sont par défaut lues au format ASCII.</dd>
+
+
+
+	<dt>[<b>IsVendor=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Indique si la classe à ajouter est une classe utilisateur ou une classe fournisseur : <b>0</b> - Classe utilisateur (valeur par défaut), <b>1</b> - Classe fournisseur.</dd>
+
+	
+
+	<dt>[<b>IsBinary=</b>]{<b>B</b> | <b>b</b>}</dt>
+
+
+
+	<dd>Indique si les données de la classe sont au format binaire. Si ce paramètre n'est pas spécifié, les données sont par défaut lues au format ASCII.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande crée une classe fournisseur intitulée MaClasse avec un commentaire ClasseTest et des données DonnéesTestPourMaClasse au format ASCII.</p>
+
+<p>Dans le deuxième exemple, la commande crée une classe utilisateur intitulée MaClasseUtilisateur avec des données binaires 4345335532 (ASCII-CE3U2).</p>
+
+<p>Le troisième exemple offre une solution de syntaxe de commande en remplacement éventuel du deuxième exemple.</p>  
+
+<p><b>add class MaClasse ClasseTest DonnéesTestPourMaClasse1</b></p> 
+
+<p><b>add class MaClasseUtilisateur ClasseTest1 4345335532 B</b></p> 
+
+<p><b>add class MaClasseUtilisateur ClasseTest1 4345335532 0 b</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add mscope</a></p>
+
+<div class="expand">
+
+<p>Ajoute une étendue de multidiffusion au serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add mscope</b> <i>NomÉtendueM</i> [<i>CommentaireÉtendueM</i>] [<i>TTL</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomÉtendueM</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de l'étendue de multidiffusion à ajouter.</dd>
+
+
+
+	<dt><i>CommentaireMscope</i></dt>
+
+
+
+	<dd>Fournit une description de l'étendue de multidiffusion actuelle.</dd>
+
+	
+
+	<dt><i>TTL</i></dt>
+
+
+
+	<dd>Spécifie la valeur de durée de vie (TTL) de l'étendue de multidiffusion. La valeur correcte pour ce champ doit être comprise entre 1 et 255 ; la valeur par défaut est 32.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande crée une étendue de multidiffusion intitulée MonÉtendueMultidiffusion avec un commentaire MonÉtendueMultidiffusionTest et une valeur de durée de vie définie à 40.</p>
+
+<p><b>add mscope &quot;MonÉtendueMultidiffusion&quot; MonÉtendueMultidiffusionTest 40</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add optiondef</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une nouvelle définition d'option au serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add optiondef</b> <wbr><i>CodeOption</i> <wbr><i>NomOption</i> <wbr>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>} <wbr>[[<b>IsArray=</b>]{<b>0</b> | <b>1</b>}] <wbr>[<b>vendor=</b><i>ClasseFournisseur</i>] <wbr>[<b>comment=</b><i>CommentaireOption</i>] <wbr>[<i>ValeurDéfaut</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le type d'option à définir et  l'identifie avec un code d'option unique. Pour la valeur du code, choisissez un nombre compris entre 0 et 255.</dd>
+
+
+
+	<dt><i>NomOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom du type d'option. </dd>
+
+	
+
+	<dt>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>}</dt>
+
+
+
+	<dd>Obligatoire. Indique le type de données de l'option. </dd>
+
+
+
+	<dt>[<b>IsArray=</b>]{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Indique si le type de données est tableau ou non-tableau : <b>0</b> - Unaire ou non-tableau (valeur par défaut), <b>1</b> - Tableau.</dd>
+
+	
+
+	<dt><b>vendor=</b><i>ClasseFournisseur</i></dt>
+
+
+
+	<dd>Spécifie la classe fournisseur de l'option. Si ce paramètre n'est pas spécifié, la classe fournisseur par défaut (classe des options DHCP standard) est utilisée.</dd>
+
+
+
+	<dt><b>comment=</b><i>CommentaireOption</i></dt>
+
+
+
+	<dd>Spécifie un commentaire à ajouter à la nouvelle définition de type d'option. Si ce paramètre n'est pas spécifié, la valeur par défaut est NULL.</dd>
+
+	
+
+	<dt><i>ValeurDéfaut</i></dt>
+
+
+
+	<dd>Spécifie une valeur par défaut à utiliser pour ce type d'option (si aucune valeur n'est autrement définie).</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    La valeur <b>IsArray</b> doit être définie à <b>0</b> pour les options de type STRING.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit un nouveau type d'option intitulé CheminExtensions avec le code 18 et un type de données STRING et l'associe à la classe d'options DHCP standard en lui attribuant par défaut la valeur c:\temp. </p>
+
+<p>Dans les deuxième et troisième exemples, la commande définit un nouveau type d'option intitulé OptionTest avec le code 231 et le type de données IPADDRESS. Dans le deuxième exemple, l'option est définie pour fournir une adresse IP unique. Les valeurs IsArray et <i>ValeurDéfaut</i> ne sont pas nécessaires car les valeurs par défaut conviennent. Dans le troisième exemple, les paramètres <i>ValeurDéfaut</i> et IsArray sont nécessaires pour créer un tableau contenant les valeurs d'adresse IP 10.1.1.1, 10.1.1.2 et 10.1.1.3. </p>
+
+<p><b>add optiondef 18 CheminExtensions STRING 0 c:\temp</b></p>
+
+
+
+<p><b>add optiondef 231 OptionTest IPADDRESS</b> </p>
+
+
+
+<p><b>add optiondef 231 OptionTest IPADDRESS 1 vendor=MaClasseFournisseur 10.1.1.1 10.1.1.2 10.1.1.3</b> </p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une étendue au serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add scope</b> <wbr><i>AdresseÉtendue</i> <wbr><i>MasqueSousRéseau</i> <wbr><i>NomÉtendue</i> <wbr>[<i>CommentaireÉtendue</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>AdresseÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'étendue à ajouter et l'identifie selon le numéro du réseau IP.</dd>
+
+
+
+	<dt><i>MasqueSousRéseau</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le masque de sous-réseau de l'étendue à ajouter.</dd>
+
+	
+
+	<dt><i>NomÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie un nom identifiant l'étendue.</dd>
+
+
+
+	<dt><i>CommentaireÉtendue</i></dt>
+
+
+
+	<dd>Spécifie un commentaire associé à l'étendue.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute une étendue au serveur DHCP spécifié avec l'adresse 10.2.2.0, le masque de sous-réseau 255.255.255.0, le nom MonÉtendue et le commentaire associé MonCommentaire.</p>
+
+<p><b>add scope 10.2.2.0 255.255.255.0 MonÉtendue MonCommentaire</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete class</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une classe du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr>delete class <i>Nom</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>Nom</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la classe utilisateur ou fournisseur à supprimer.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime la classe intitulée MaClasse.</p>
+
+<p><b>delete class MaClasse</b></p>  
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete mscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une étendue de multidiffusion du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete mscope</b> <i>NomÉtendueM</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomÉtendueM</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'étendue de multidiffusion à supprimer. <i>NomÉtendueM</i> tient compte de la casse.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime l'étendue de multidiffusion MonÉtendueMultidiffusion du serveur DHCP actuellement spécifié.</p>
+
+<p><b>delete mscope MonÉtendueMultidiffusion</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete optiondef</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime un type d'option défini du serveur DHCP spécifié. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete optiondef</b> <i>CodeOption</i> [[<b>vendor=</b>]<i>NomFournisseur</i>] </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'identificateur unique du type d'option à supprimer.</dd>
+
+
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Spécifie le nom de la classe fournisseur auquel le type d'option est associé. Si ce paramètre n'est pas spécifié, la définition du type d'option est supprimée de la classe spécifique non-fournisseur des options DHCP standard.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette option s'applique uniquement aux serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime un type d'option avec le code 18 de la classe des options DHCP standard.</p>
+
+<p><b>delete optiondef 18</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime la valeur actuelle du type d'option spécifié pour le serveur DHCP actuel.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete optionvalue</b> <wbr><i>CodeOption</i> <wbr>[[<b>vendor=</b>]<i>ClasseFournisseur</i>] <wbr>[[<b>user=</b>]<i>ClasseUtilisateur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'identificateur unique de l'option de serveur globale avec une valeur à supprimer.</dd>
+
+
+
+	<dt><b>vendor=</b><i>ClasseFournisseur</i></dt>
+
+
+
+	<dd>Spécifie le nom de la classe fournisseur auquel le type d'option est associé. Si la balise n'est pas fournie, le paramètre global <i>NomFournisseur</i> défini par <b>set vendorclass</b> est utilisé. Si la balise est utilisée mais qu'aucune valeur n'est spécifiée, aucune classe fournisseur n'est alors utilisée. Ce paramètre est disponible uniquement pour les ordinateurs exécutant Windows&nbsp;2000 Server.</dd>
+
+	
+
+	<dt><b>user=</b><i>ClasseUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie le nom de la classe utilisateur auquel le type d'option est associé. Si la balise n'est pas fournie, le paramètre global <i>NomUtilisateur</i> défini par <b>set userclass</b> est utilisé Si la balise est utilisée mais qu'aucune valeur n'est spécifiée, aucune classe utilisateur n'est alors utilisée. Ce paramètre est disponible uniquement pour les ordinateurs exécutant Windows&nbsp;2000 Server.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime la valeur actuelle du type d'option avec le code 18.</p>
+
+<p><b>delete optionvalue 18</b> </p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une étendue du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete scope</b> <i>AdresseÉtendue</i> {<b>DHCPNOFORCE</b> | <b>DHCPFULLFORCE</b>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>AdresseÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse de l'étendue à supprimer.</dd>
+
+
+
+	<dt>{<b>DHCPNOFORCE</b> | <b>DHCPFULLFORCE</b>}</dt>
+
+
+
+	<dd>Obligatoire. Indique la force avec laquelle l'étendue est supprimée : <b>DHCPNOFORCE</b> supprime l'étendue si aucun client actif n'y figure, <b>DHCPFULLFORCE</b> supprime l'étendue même si des clients actifs y figurent.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande force la suppression de l'étendue 10.2.2.0 du serveur DHCP et ignore tous les avertissements émis.</p>
+
+<p><b>delete scope 10.2.2.0 dhcpfullforce</b> </p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete superscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une super-étendue du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete superscope</b> <i>NomSuperscope</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomSuperÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de la super-étendue à supprimer.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Vous pouvez définir la super-étendue à partir du contexte de l'étendue à l'aide de la commande <b>set superscope</b>.
+
+    </li>
+
+<li>Le nom de la super-étendue tient compte de la casse.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime la super-étendue intitulée MaSuperÉtendue du serveur DHCP spécifié.</p>
+
+<p><b>delete superscope &quot;Mon Superscope&quot;</b></p>
+
+</div>
+
+<p><a class="deplier" href="#">export</a></p>
+
+<div class="expand">
+
+
+
+<p>Exporte la configuration du service DHCP dans un fichier.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>export</b> [<i>Chemin</i>]<i>NomFichier</i> {<b>all</b> | <i>ListeScope</i>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>[<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie, par son nom, le fichier dans lequel la configuration DHCP sera stockée. Si le chemin, le nom de fichier, ou les deux contiennent des espaces, des guillemets doivent être utilisés.</dd>
+
+	
+
+	<dt>{<b>all</b> | <i>ListeScope</i>}</dt>
+
+
+
+	<dd>Obligatoire. Spécifie quelles étendues vous voulez exporter. Le paramètre <b>all</b> exporte toutes les étendues. Le paramètres <i>ListeEtendue</i> exporte les étendues qui correspondent aux adresses IP que vous listez.  Chaque adresse IP de la liste doit être séparée par des espaces.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>Cette commande ne fonctionne que sur le serveur local.</li>
+
+	<li>Pendant que la commande <b>export</b> est exécutée, le service DHCP est arrêté et ne répond pas aux clients DHCP qui recherchent de nouveaux bails ou des renouvellements de bail .</li>
+
+<li>Si le service DHCP a un grand nombre d'étendues ou un grand nombre de baux d'adresses client, l'exécution de cette commande peut prendre un certain temps.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, cette commande exporte la configuration du service DHCP complet dans le fichier c:\temp\dhcpdb.</p>
+
+<p>Dans le second exemple, cette commande exporte la configuration DHCP pour les étendues 10.0.0.0 et 192.168.0.0 dans le fichier c:\temp\dhcpdb.</p>
+
+<p>Dans le troisième exemple, cette commande exporte la configuration du service DHCP complet dans le fichier C:\My Folder\Dhcp Configuration. Remarque&nbsp;: le chemin d'accès et le nom de fichier contiennent des espaces&nbsp;; c'est pourquoi des guillemets sont utilisés.</p>
+
+<p><b>export c:\temp\dhcpdb all</b></p>
+
+<p><b>export c:\temp\dhcpdb 10.0.0.0 192.168.0.0</b></p>
+
+<p><b>export &quot;C:\My Folder\Dhcp Configuration&quot; all</b></p>
+
+
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">import</a></p>
+
+<div class="expand">
+
+
+
+<p>Importe une configuration de service DHCP à partir d'un fichier vers le service local.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>import</b> [<i>Chemin</i>]<i>NomFichier</i> {<b>all</b> | <i>ListeScope</i>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>[<i>Chemin</i>] <i>NomFichier</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie, par son nom, le fichier à partir duquel la configuration DHCP sera importée. Si le chemin, le nom de fichier, ou les deux contiennent des espaces, des guillemets doivent être utilisés.</dd>
+
+	
+
+	<dt>{<b>all</b> | <i>ListeScope</i>}</dt>
+
+
+
+	<dd>Obligatoire. Spécifie quelles étendues vous voulez importer. Le paramètre <b>all</b> permet d'importer toutes les étendues représentées dans le fichier que vous spécifiez. Le paramètre <i>ListeEtendue</i> permet d'importer les étendues qui correspondent aux adresses IP que vous listez. Chaque adresse IP de la liste doit être séparée par des espaces.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>Cette commande ne fonctionne que sur le serveur local.</li>
+
+	<li>Pendant que la commande <b>import</b> est exécutée, le service DHCP est arrêté et ne répond pas aux clients DHCP qui recherchent de nouveaux baux ou des renouvellements de bail .</li>
+
+<li>Si le service DHCP a un grand nombre d'étendues ou un grand nombre de baux d'adresses client, l'exécution de cette commande peut prendre un certain temps.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, cette commande importe la configuration du service DHCP complet à partir du fichier c:\temp\dhcpdb.</p>
+
+
+
+<p>Dans le second exemple, cette commande importe la configuration DHCP pour les étendues 10.0.0.0 et 192.168.0.0 à partir du fichier c:\temp\dhcpdb.</p>
+
+<p>Dans le troisième exemple, cette commande importe la configuration du service DHCP complet dans le fichier C:\My Folder\Dhcp Configuration. Remarque&nbsp;: le chemin d'accès et le nom de fichier contiennent des espaces&nbsp;; c'est pourquoi des guillemets sont utilisés.</p>
+
+<p><b>import c:\temp\dhcpdb all</b></p>
+
+<p><b>import c:\temp\dhcpdb 10.0.0.0 192.168.0.0</b></p>
+
+<p><b>import &quot;C:\My Folder\Dhcp Configuration&quot; all</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">initiate auth</a></p>
+
+<div class="expand">
+
+
+
+<p>Active l'autorisation du serveur DHCP spécifié dans Active Directory.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>initiate auth</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<p>Aucun</p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">mscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Bascule le contexte de commande vers une étendue de multidiffusion DHCP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>mscope</b> <i>NomÉtendueM</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomÉtendueM</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de l'étendue de multidiffusion vers laquelle le contexte de commande est basculé.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande vous permet d'utiliser une des commandes d'étendue de multidiffusion DHCP sur l'étendue de multidiffusion DHCP spécifiée. Les opérations ultérieures seront effectuées sur cette étendue de multidiffusion sur le serveur spécifié.
+
+    </li>
+
+<li>Le nom de l'étendue de multidiffusion tient compte de la casse.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande bascule le contexte de commande vers une étendue de multidiffusion intitulée MonÉtendueMultidiffusion.</p>
+
+<p><b>mscope &quot;MonÉtendueMultidiffusion&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Bascule le contexte de commande vers une étendue DHCP.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>scope</b> <i>AdresseIPÉtendue</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>AdresseIPÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'étendue vers laquelle basculer le contexte de commande et  l'identifie selon l'adresse IP du réseau ou du sous-réseau.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande vous permet d'utiliser une des commandes d'étendue DHCP disponibles dans l'étendue de multidiffusion DHCP spécifiée. Les opérations ultérieures seront effectuées sur cette étendue sur le serveur spécifié.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande bascule le contexte de commande vers l'étendue dont l'adresse IP est 10.0.0.0.</p>
+
+<p><b>scope 10.0.0.0</b></p>
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">set auditlog</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit les paramètres de chemin d'accès du journal d'audit pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set auditlog</b> <i>NouveauCheminAudit</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauCheminAudit</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie pour le serveur DHCP un dossier local à utiliser lors du stockage des fichiers journaux d'audit.  Un chemin de dossier valide est nécessaire et le dossier doit résider localement sur le serveur DHCP où le chemin est défini.
+
+</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Après avoir exécuté cette commande, vous devez arrêter et redémarrer le service DHCP pour que cette modification soit prise en compte.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit le serveur DHCP pour stocker des fichiers journaux d'audit dans le répertoire c:\Journaux.</p>
+
+<p><b>set auditlog c:\Journaux </b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databasebackupinterval</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit l'intervalle de sauvegarde pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databasebackupinterval</b> <i>NouvelIntervalle</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouvelIntervalle</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'intervalle de sauvegarde en minutes.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit à 1440 minutes (24 heures) l'intervalle de sauvegarde de la base de données du serveur DHCP spécifié.</p>
+
+<p><b>set databasebackupinterval 1440</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databasebackuppath</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le chemin de sauvegarde de la base de données du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databasebackuppath</b> <i>NouveauCheminSauvegarde</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauCheminSauvegarde</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie pour le serveur DHCP un dossier local à utiliser lors du stockage des fichiers journaux d'audit.  Un chemin de dossier valide est nécessaire et le dossier doit résider localement sur le serveur DHCP où le chemin est défini.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit c:\winnnt\dhcp\backup comme chemin de sauvegarde de la base de données.</p>
+
+<p><b>set databasebackuppath c:\winnt\dhcp\backup</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databasecleanupinterval</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit l'intervalle de nettoyage de la base de données du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databasecleanupinterval</b> <i>NouvelIntervalle</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouvelIntervalle</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'intervalle de nettoyage de la base de données en minutes.</dd>
+
+</dl>
+
+
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit l'intervalle de nettoyage de la base de données à 10 080 minutes (tous les sept jours).</p>
+
+<p><b>set databasecleanupinterval 10080</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databaseloggingflag</a></p>
+
+<div class="expand">
+
+
+
+<p>Active ou désactive l'indicateur de journalisation de la base de données du serveur DHCP spécifié. Si aucun paramètre n'est utilisé, la commande désactive l'indicateur de journalisation de la base de données.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databaseloggingflag</b> [{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd> Indique le paramètre d'indicateur de journalisation de la base de données : <b>0</b> désactive l'indicateur (valeur par défaut), <b>1</b> active l'indicateur.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande désactive l'indicateur de journalisation de la base de données du serveur DHCP actuellement spécifié.</p>
+
+<p><b>set databaseloggingflag 0</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databasename</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le nom du fichier base de données du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databasename</b> <i>NouveauNomFichier</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauNomFichier</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie un nouveau nom pour le fichier base de données du serveur DHCP.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Vous devez arrêter, puis redémarrer le service Serveur DHCP pour que cette modification soit prise en compte.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit newdatabase.mdb comme nom de fichier base de données du serveur DHCP.</p>
+
+<p><b>set databasename newdatabase.mdb</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databasepath</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le chemin du fichier base de données du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databasepath</b> <i>NouveauChemin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauChemin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le chemin du fichier base de données DHCP.</dd>
+
+
+
+	 
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Vous devez arrêter, puis redémarrer le service Serveur DHCP pour que cette modification soit prise en compte.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit c:\winnt\dhcp comme chemin du fichier base de données du serveur DHCP.</p>
+
+<p><b>set databasepath c:\winnt\dhcp</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set databaserestoreflag</a></p>
+
+<div class="expand">
+
+
+
+<p>Active ou désactive l'indicateur de restauration de la base de données du serveur DHCP spécifié. Si aucun paramètre n'est utilisé, la commande désactive l'indicateur de restauration de la base de données.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set databaserestoreflag</b> [{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Indique le paramètre d'indicateur de restauration de la base de données : <b>0</b> désactive l'indicateur (valeur par défaut), <b>1</b> active l'indicateur.</dd>
+
+
+
+	 
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande désactive l'indicateur de restauration de la base de données du serveur DHCP actuellement spécifié. </p>
+
+<p><b>set databaserestoreflag 1</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set detectconflictretry</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le nombre de tentatives de détection de conflit pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set detectconflictretry</b> <i>NombreTentatives</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NombreTentatives</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nombre de tentatives de détection de conflit que le serveur DHCP doit effectuer pour une adresse IP d'étendue avant de l'allouer à un client.</dd>
+
+
+
+	 
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Le nombre maximal de <i>NouvelleTentatives</i> autorisées est cinq. Toutes les valeurs supérieures à cinq seront par défaut ramenées à cinq.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit le serveur DHCP afin qu'il tente à quatre reprises de détecter un éventuel conflit pour une adresse IP d'étendue avant de l'utiliser dans un nouveau bail d'adresse.</p>
+
+<p><b>set detectconflictretry 4</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set dnsconfig</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la configuration de la mise à jour DNS dynamique pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set dnsconfig</b> [<b>Enable=</b>]{<b>0</b>|<b>1</b>} [[<b>Update=</b>]{<b>0</b>|<b>1</b>}] [[<b>Lookup=</b>]{<b>0</b>|<b>1</b>}] [[<b>NonDyn=</b>]{<b>0</b>|<b>1</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>[<b>Enable=</b>]{<b>0</b>|<b>1</b>}</dt>
+
+
+
+	<dd>Obligatoire. Indique s'il faut activer ou désactiver les mises à jour dynamiques des informations du client DNS : <b>0</b> désactive les mises à jour dynamiques des informations du client DNS, <b>1</b> active les mises à jour dynamiques des informations du client DNS</dd>
+
+
+
+	<dt>[<b>Update=</b>]{<b>0</b>|<b>1</b>}</dt>
+
+
+
+	<dd>Indique le type de mise à jour à rechercher : <b>0</b> désactive les mises à jour selon la demande du client, <b>1</b> met à jour les recherches de nom directes et inversées.</dd>
+
+	
+
+	<dt>[<b>Lookup=</b>]{<b>0</b>|<b>1</b>}</dt>
+
+
+
+	<dd>Indique s'il faut activer ou désactiver la recherche directe de clients lorsque des baux expirent : <b>0</b> désactive la recherche directe, <b>1</b> active la recherche directe.</dd>
+
+	
+
+	<dt>[<b>NonDyn=</b>]{<b>0</b>|<b>1</b>}</dt>
+
+
+
+	<dd>Indique s'il faut mettre à jour les informations DNS pour les clients qui ne prennent pas en charge les mises à jour dynamiques : <b>0</b> désactive les mises à jour pour les clients qui ne prennent pas en charge les mises à jour dynamiques, <b>1</b> active ces mises à jour.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande est uniquement prise en charge pour les serveurs DHCP exécutant Windows&nbsp;2000 Server. 
+
+    </li>
+
+	<li>
+
+	Le serveur DNS préféré configuré (propriétés TCP/IP du serveur DHCP) est mis à jour avec les enregistrements du client DHCP lorsque les mises à jour dynamiques sont activées. Si ce serveur n'est pas disponible sur le réseau, c'est le serveur DNS auxiliaire qui est mis à jour.
+
+	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande permet d'activer la mise à jour dynamique des informations DNS par le serveur DHCP et de toujours configurer les mises à jour pour des recherches directes et inversées à la fois. Dans cet exemple, il est également possible de désactiver l'option permettant de lancer une recherche directe lorsque des baux expirent et d'activer les mises à jour de clients non dynamiques.</p>
+
+<p><b>set dnsconfig 1 1 0 1</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la valeur d'une option de serveur DHCP à appliquer à toutes les étendues définies sur le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set optionvalue</b> <i>CodeOption</i> {<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>} [[<b>user=</b>]<i>NomUtilisateur</i>] [[<b>vendor=</b>]<i>NomFournisseur</i>] [<i>ValeurOption</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'identifica	teur unique pour le type d'option dont la valeur doit être définie.</dd>
+
+
+
+	<dt>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>}</dt>
+
+
+
+	<dd>Obligatoire. Spécifie le type de données pour le type d'option dont la valeur doit être définie. </dd>
+
+	
+
+	<dt>[<b>user=</b>]<i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Définit le nom de la classe utilisateur à laquelle cette commande doit s'appliquer. Si ce paramètre n'est pas spécifié, la classe utilisateur par défaut est utilisée.</dd>
+
+	
+
+	<dt>[<b>vendor=</b>]<i>NomFournisseur</i></dt>
+
+
+
+	<dd>Définit le nom de la classe fournisseur à laquelle cette commande doit s'appliquer. Si ce paramètre n'est pas spécifié, la classe des options DHCP standard est utilisée.</dd>
+
+	
+
+	<dt>[<i>ValeurOption</i>]</dt>
+
+
+
+	<dd> Spécifie la nouvelle valeur par défaut du serveur pour le type d'option identifié par le paramètre <i>CodeOption</i>. Cette valeur doit correspondre au type de données associé.</dd>
+
+	
+
+	 
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.</li> 
+
+<li>Pour modifier les paramètres par défaut actuels d'une classe non spécifiée, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit la valeur du code d'option 003 pour afficher deux adresses IP du routeur : 10.1.1.1 et 10.1.1.2.</p>
+
+<p>Dans le deuxième exemple, la commande détaille mieux encore le premier exemple et définit la valeur spécifiée à appliquer uniquement aux clients de l'étendue identifiés comme membres de la classe fournisseur Fournisseur1. Pour que cet exemple puisse s'appliquer, cette classe doit déjà être définie sur le serveur, de même que le type d'option spécifié pour son usage.</p>
+
+<p><b>set optionvalue 003 IPADDRESS 10.1.1.1 10.1.1.2</b></p>
+
+<p><b>set optionvalue 003 IPADDRESS vendor=Fournisseur1 10.1.1.1 10.1.1.2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set server</a></p>
+
+<div class="expand">
+
+
+
+<p>Remplace le contexte de la ligne de commande Netsh par le serveur spécifié. Si aucun paramètre n'est utilisé, le serveur local est utilisé.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set server</b> <wbr>[{<i>IPServeur</i> | <b>\\</b><i>DNSServeur</i>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<i>IPServeur</i> | <b>\\</b><i>DNSServeur</i>}</dt>
+
+
+
+	<dd>Spécifie l'adresse IP ou le nom DNS du serveur DHCP spécifié.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Lorsque vous utilisez cette commande et remplacez le contexte de la ligne de commande Netsh par un autre serveur, toutes les opérations de commande ultérieures sont effectuées sur le serveur spécifié. Pour les effectuer sur un autre serveur, vous devez réexécuter cette commande à l'aide de l'adresse IP ou du nom DNS du nouveau serveur.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande bascule le contexte de la ligne de commande du serveur DHCP vers le serveur à l'adresse IP 10.1.1.1</p>
+
+<p><b>set server 10.1.1.1</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set userclass</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le nom de la classe utilisateur actuelle. Si aucun paramètre n'est utilisé, la classe utilisateur actuelle reprend sa valeur par défaut.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set userclass</b> [<i>ClasseUtilisateur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>ClasseUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie le nom de la classe utilisateur du serveur DHCP actuellement spécifié.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande est disponible uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit MaClasseUtilisateur comme nom de la classe utilisateur.</p>
+
+<p>Dans le deuxième exemple, la commande redéfinit la classe utilisateur actuelle à sa valeur par défaut.</p>
+
+<p><b>set userclass MaClasseUtilisateur</b></p>
+
+<p><b>set userclass</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set vendorclass</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le nom de la classe fournisseur actuelle. Si aucun paramètre n'est utilisé, la classe fournisseur actuelle reprend sa valeur de classe par défaut (classe des options DHCP standard).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set vendorclass</b> [<i>ClasseFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>ClasseFournisseur</i></dt>
+
+
+
+	<dd>Spécifie le nom de la classe fournisseur du serveur actuellement spécifié.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande est disponible uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit MaClasseFournisseur comme nom de la classe fournisseur.</p>
+
+<p>Dans le deuxième exemple, la commande redéfinit la classe fournisseur actuelle à sa valeur de classe par défaut (classe des options DHCP standard).</p>
+
+<p><b>set vendorclass MaClasseFournisseur</b></p>
+
+<p><b>set vendorclass</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show all</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les informations de configuration et d'état du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show all</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+     Cette commande répertorie toutes les informations détaillées sur la configuration et l'état du serveur DHCP actuellement spécifié, notamment les informations MIB (Management Information Base) qui y sont stockées.
+
+    </li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show auditlog</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les informations du journal d'audit du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show auditlog</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show bindings</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations sur les liaisons du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show bindings</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<p>Aucun</p>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li> Cette commande affiche les informations relatives aux liaisons du serveur DHCP actuel et indique quelles connexions actives du réseau, configurées avec des adresses IP statiques, sont activées ou désactivées afin de servir les clients DHCP présents sur votre réseau.</li>
+
+    <li> Le service DHCP désactive automatiquement les connexions réseau recevant dynamiquement de liaisons de services leur configuration d'adresse IP. Il s'agit du comportement par défaut.
+
+    </li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show class</a></p>
+
+<div class="expand">
+
+
+
+<p>Énumère et affiche toutes les informations sur les classes du serveur DHCP spécifié. Cela comprend à la fois les informations de classe utilisateur et fournisseur.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show class</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show detectconflictretry</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche le nombre configuré de tentatives de détection de conflit sur le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show detectconflictretry</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande affiche le nombre actuel de tentatives PING effectuées pour essayer de détecter des conflits d'adresses pour les adresses IP de l'étendue distribuées par le serveur.
+
+    </li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show dnsconfig</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche la configuration de la mise à jour DNS dynamique pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show dnsconfig</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Si la configuration DNS n'a été ni activée ni définie, vous pouvez utiliser la console DNS ou la commande <b>set dnsconfig</b> pour configurer ces paramètres. 
+
+    </li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show mibinfo</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations MIB (Management Information Base) pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show mibinfo</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<p>Aucun</p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show mscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les informations sur les étendues de multidiffusion pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show mscope</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show optiondef</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche tous les types d'options définis et disponibles à utiliser sur le serveur DHCP spécifié. Si aucun paramètre n'est utilisé, toutes les options s'affichent.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show optiondef</b> [<b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Indique quels types d'options définis ou disponibles doivent être affichés. Si ce paramètre n'est pas spécifié, la valeur <i>NomFournisseur</i> utilisée par défaut est la classe fournisseur actuellement définie pour le serveur DHCP.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Vous pouvez redéfinir cette classe fournisseur par défaut à l'aide de la commande <b>set vendorclass</b>.</li>
+
+<li>Le paramètre <i>NomFournisseur</i> s'applique uniquement aux serveurs DHCP exécutant Windows&nbsp;2000 Server. 
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+
+
+<p>Dans le premier exemple, la commande affiche tous les types d'options définis pour la classe fournisseur actuelle.</p>
+
+<p>Dans le deuxième exemple, la commande affiche les types d'options définis et disponibles pour une utilisation avec la classe spécifiée Fournisseur1.</p>
+
+<p><b>show optiondef</b></p>
+
+<p><b>show optiondef vendor=Fournisseur1</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les valeurs d'options disponibles actuellement définies pour le serveur DHCP spécifié. Si aucun paramètre n'est utilisée, toutes les valeurs d'options s'affichent, y compris les valeurs utilisées à la fois pour les classes utilisateur et les classes fournisseur.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show optionvalue</b> <wbr>[<b>user=</b><i>NomUtilisateur</i> | <b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie les valeurs par défaut définies pour les types d'options disponibles pour une utilisation avec la classe utilisateur actuelle. </dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Spécifie les valeurs par défaut définies pour les types d'options disponibles pour une utilisation avec la classe fournisseur actuelle.  </dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les paramètres <b>user=</b><i>NomUtilisateur</i> et <b>vendor=</b><i>NomFournisseur</i> sont uniquement disponibles pour les serveurs DHCP exécutant Windows&nbsp;2000 Server. 
+
+    </li>
+
+	<li>
+
+	Si vous définissez des valeurs pour <i>NomUtilisateur</i> ou <i>NomFournisseur</i>, leurs balises respectives (<b>user=</b> ou <b>vendor=</b>) sont obligatoires. Si elles ne sont pas fournies, la classe utilisateur actuelle (précédemment définie à l'aide de la commande <b>set userclass</b>) est utiliseé par défaut.
+
+	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande affiche tous les types d'options disponibles disposant de valeurs définies sur le serveur DHCP actuellement spécifié.</p>
+
+<p><b>show optionvalue</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les informations sur les étendues du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show scope</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show server</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations sur le serveur DHCP spécifié, y compris le nom complet du domaine et l'adresse IP du serveur.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show server</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show dbproperties</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations de configuration de la base de données du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show dbproperties</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+	<ul>
+
+		<li>Cette commande affiche les informations de configuration de la base de données suivantes :
+
+			<ul>
+
+			<li>DatabaseName</li>
+
+			<li>DatabasePath</li>
+
+			<li>DatabaseBackupPath</li>
+
+			<li>DatabaseBackupInterval</li>
+
+			<li>DatabaseLoggingFlag</li>
+
+			<li>DatabaseRestoreFlag</li>
+
+			<li>DatabaseCleanupInterval</li>
+
+			</ul>
+
+	</li></ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show serverstatus</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations d'état du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show serverstatus</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>L'exemple ci-dessous montre le type d'informations d'état qu'affiche cette commande&nbsp;:
+
+<p><code>Attributs du serveur - serveur traitant les clients :TRUE</code></p>
+
+<p><code>Attributs du serveur - prise en charge BootP dynamique activée :TRUE</code></p>
+
+<p><code>Attributs du serveur - serveur DHCP faisant partie du DS :TRUE</code></p>
+
+<p><code>Attributs du serveur - serveur DHCP reconnaissant les liaisons :TRUE</code></p>
+
+<p><code>Attributs du serveur - droits administratifs :TRUE</code></p>
+
+</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show userclass</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche le paramètre actuel de classe utilisateur pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show userclass</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>L'exemple ci-dessous montre le type d'informations de paramètres qu'affiche cette commande&nbsp;:
+
+	<p><code>Le nom de classe actuel défini pour le serveur dhcpsrv1.exemple.microsoft.com est Aucun.</code></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show vendorclass</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche le paramètre actuel de classe fournisseur pour le serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show vendorclass</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>L'exemple ci-dessous montre le type d'informations de paramètres qu'affiche cette commande&nbsp;:
+
+<p><code>Le nom de fournisseur actuel défini pour le serveur dhcpsrv1.exemple.microsoft.com est Aucun.</code></p></li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show version</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations sur la version actuelle du serveur DHCP spécifié.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show version</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+<li>L'exemple ci-dessous montre le type d'informations de version qu'affiche cette commande&nbsp;:
+
+<p><code>La version du serveur DHCP 192.168.0.100 est 5.6.</code></p></li>
+
+</ul>
+
+
+
+
+
+</div>
+
+
+
+<h2>Étendue du serveur Netsh DHCP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles à l'invite de commande <b>dhcp server scope&gt;</b> ayant pour racine l'environnement <b>netsh</b>.</p>
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">add excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une plage d'adresses à exclure de la distribution dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add excluderange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage d'exclusion.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage d'exclusion.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande exclut les adresses IP de la plage 10.2.2.10 à 10.2.2.20 de la distribution au sein de l'étendue.</p>
+
+<p><b>add excluderange 10,2.2.10 10,2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une plage d'adresses IP à l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add iprange</b> <i>IPDébut</i> <i>IPFin</i> [{<b>DHCP</b> | <b>BOOTP</b> | <b>BOTH</b>}] [<i>MaxBootP</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage.</dd>
+
+	
+
+	<dt>{<b>DHCP</b> | <b>BOOTP</b> | <b>BOTH</b>}</dt>
+
+
+
+	<dd>Spécifie le type de client à servir dans cette étendue et cette plage IP. Le paramètre <b>DHCP</b> est utilisé par défaut.</dd>
+
+
+
+	<dt><i>MaxBootP</i></dt>
+
+
+
+	<dd>Spécifie le nombre maximal de clients BOOTP.</dd>
+
+	
+
+	 
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Le paramètre <i>MaxBootP</i> est utile uniquement si <i>TypeClient</i> est défini pour prendre en charge les clients de type BOOTP pour l'étendue. Si une option de ligne de commande facultative est utilisée, toutes les options de la ligne de commande (obligatoires comme facultatives) placées avant celle-ci doivent être fournies dans l'ordre approprié.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute des clients DHCP contenus dans les plages d'adresses IP 10.2.2.10 à 10.2.2.20 à la plage de distribution dans l'étendue.</p>
+
+<p><b>add iprange 10,2.2.10 10,2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add reservedip</a></p>
+
+<div class="expand">
+
+
+
+<p>Réserve une adresse IP destinée à une adresse MAC (Media Access Control) spécifiée dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add reservedip</b> <i>IPRéservée</i> <i>AdresseMAC</i> [<i>NomClient</i>] [<i>CommentaireClient</i>] [{<b>DHCP</b> | <b>BOOTP</b> | <b>BOTH</b>}] </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPRéservée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP à réserver.</dd>
+
+
+
+	<dt><i>AdresseMAC</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse de matériel physique ou MAC (Media Access Control) à associer à l'adresse IP réservée.</dd>
+
+	
+
+	<dt><i>NomClient</i></dt>
+
+
+
+	<dd>Spécifie un nom de client à associer à cette entrée de client réservée. Si ce paramètre n'est pas spécifié, aucun nom de client n'est associé à cette entrée.</dd>
+
+
+
+	<dt><i>CommentaireClient</i></dt>
+
+
+
+	<dd>Spécifie un commentaire client à associer à cette entrée de client réservée. Si ce paramètre n'est pas spécifié, aucun commentaire client n'est associé à cette entrée.</dd>
+
+	
+
+	<dt>{<b>DHCP</b> | <b>BOOTP</b> | <b>BOTH</b>}</dt>
+
+
+
+	<dd>Spécifie le type de client à associer à cette entrée de client réservée.  Le paramètre <b>DHCP</b> est utilisé par défaut.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Si une option de ligne de commande facultative est utilisée, toutes les options de la ligne de commande (obligatoires comme facultatives) placées avant celle-ci doivent être fournies dans l'ordre approprié.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande réserve l'adresse IP 10.2.2.32 pour l'utiliser avec le client DHCP dont l'adresse MAC identifiée lors de l'obtention d'un bail dans l'étendue actuelle est 08-00-2b-30-36-9b.</p>
+
+<p><b>add reservedip 10.2.2.32 08002b30369B</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une plage d'adresses IP précédemment exclues de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete excluderange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage d'exclusion.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage d'exclusion.</dd>
+
+	
+
+	 
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime de l'étendue actuelle la plage d'exclusion qui commence par l'adresse IP 10.2.1.5 et termine par l'adresse IP 10.2.1.10.</p>
+
+<p><b>delete excluderange 10,20,1.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une plage d'adresses IP de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete iprange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage à supprimer.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage à supprimer.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime de l'étendue actuelle les adresses IP contenues dans la plage 10.2.1.5 à 10.2.1.10.</p>
+
+<p><b>delete iprange 10,20,1.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime ou efface la valeur affectée à une option d'étendue dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete optionvalue</b> <wbr><i>CodeOption</i> <wbr>[<b>user=</b><i>NomUtilisateur</i>] <wbr>[<b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'identificateur unique de l'option dont la valeur est à supprimer.</dd>
+
+
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie la classe utilisateur de laquelle vous souhaitez supprimer la valeur d'option actuellement définie. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée. </dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Spécifie la classe fournisseur de laquelle vous souhaitez supprimer la valeur d'option actuellement définie. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur actuelle par défaut qui est utilisée.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+<li>Si vous spécifiez une classe utilisateur, une classe fournisseur, ou les deux, la commande supprime la valeur d'option définie uniquement des clients de l'étendue identifiés comme membres de la ou les classes spécifiées.</li>
+
+	<li>
+
+	Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+ 	</li>
+
+
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande supprime de l'étendue actuelle la valeur d'option actuellement définie pour le code d'option 18.</p>
+
+<p>Dans le deuxième exemple, la commande supprime de la classe fournisseur MaClasseFournisseur la valeur d'option actuellement définie pour le code d'option 18.</p>
+
+<p><b>delete optionvalue 18</b></p>
+
+<p><b>delete optionvalue 18 vendor=&quot;MaClasseFournisseur&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete reservedip</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime la réservation d'une adresse IP de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete reservedip</b> <wbr><i>IPRéservée</i> <wbr><i>AdresseMAC</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPRéservée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la réservation de l'adresse IP à supprimer de l'étendue actuelle.</dd>
+
+
+
+	<dt><i>AdresseMAC</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la chaîne d'adresse MAC (Media Access Control) ou de matériel physique pour laquelle l'adresse IP a été réservée.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime  de l'étendue actuelle la réservation d'adresse IP 10.2.1.32 pour l'adresse MAC 08002B30369B.</p>
+
+<p><b>delete reservedip 10.2.1.32 08002B30369B</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete reservedoptionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une valeur d'option actuellement attribuée à un client réservé dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete reservedoptionvalue</b> <i>IPRéservée</i> <i>CodeOption</i> [<b>User=</b><i>NomUtilisateur</i>] [<b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPRéservée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP du client réservé.</dd>
+
+
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le code unique du type d'option actuellement attribué au client réservé.</dd>
+
+	
+
+	<dt><b>User=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie la classe utilisateur de laquelle vous souhaitez supprimer la valeur d'option. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée.</dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Spécifie la classe fournisseur de laquelle vous souhaitez supprimer la valeur d'option. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur actuelle qui est utilisée.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server. </li>
+
+<li>Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime de l'étendue actuelle la valeur actuellement définie de l'option identifiée par le code 18 pour l'adresse IP réservée 10.2.2.32.</p>
+
+<p><b>delete reservedoptionvalue 10.2.2.32 18</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">initiate reconcile</a></p>
+
+<div class="expand">
+
+
+
+<p>Vérifie et rapproche l'étendue actuelle. Si aucun paramètre n'est utilisé, la commande vérifie les étendues, recherche les incohérences éventuelles mais ne résout pas celles qu'elle trouve dans la base de données.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>initiate reconcile</b> [<b>fix</b>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>[<b>fix</b>]</dt>
+
+
+
+	<dd>Indique que la commande va résoudre, dans la mesure du possible, toutes les incohérences trouvées dans la base de données.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande vérifie les étendues et recherche les incohérences.</p>
+
+<p>Dans le deuxième exemple, la commande vérifie les étendues, recherche les incohérences et résout celles qu'elle trouve.</p>
+
+<p><b>initiate reconcile</b></p>
+
+<p><b>initiate reconcile fix</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set comment</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le commentaire pour l'étendue actuelle. Si aucun paramètre n'est utilisé, <b>set comment</b> supprime la commande actuelle.</p>
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set comment</b> [<i>NouveauCommentaire</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>[<i>NouveauCommentaire</i>]</dt>
+
+
+
+	<dd>Spécifie une nouvelle châine de commentaire ou une chaîne modifiée pour l'étendue actuelle.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit une chaîne de commentaire dépourvue d'espaces.</p>
+
+<p>Dans le deuxième exemple, la commande définit une chaîne de commentaire comprenant des espaces.</p>
+
+<p><b>set comment NouveauCommentaireSansEspace</b></p>
+
+<p><b>set comment &quot;Nouveau Commentaire Avec Espaces&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set name</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le nom de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set name</b> <i>NouveauNom</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauNom</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nouveau nom de l'étendue.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit un nom dépourvu d'espaces.</p>
+
+<p>Dans le deuxième exemple, la commande définit un nom comprenant des espaces.</p>
+
+<p><b>set name NouveauNomSansEspace</b></p>
+
+<p><b>set name &quot;Nouveau Nom Avec Espaces&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit une valeur d'option pour l'étendue actuelle.</p>
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set optionvalue</b> <wbr><i>CodeOption</i> <wbr>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>} <wbr>[<b>user=</b><i>NomUtilisateur</i>] <wbr>[<b>vendor=</b><i>NomFournisseur</i>] <wbr><i>ValeurOption</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le code du type d'option dont la valeur doit être définie.</dd>
+
+
+
+	<dt>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>}</dt>
+
+
+
+	<dd>Obligatoire. Spécifie le type de données du type d'option dont la valeur doit être définie. </dd>
+
+	
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie la classe utilisateur. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée. </dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Spécifie la classe fournisseur. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur par défaut qui est utilisée.</dd>
+
+	
+
+	<dt><i>ValeurOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la valeur attribuée au type d'option spécifié dans <i>CodeOption</i>. Si le type d'option prend en charge un tableau contenant plus d'une châine numérique unique ou une valeur d'adresse IP, fournissez les valeurs supplémentaires, dans l'ordre de votre choix, à la fin de la commande ; chaque valeur doit être séparée par un espace.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server. </li> <li>Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande définit la valeur du code d'option 003 pour répertorier les deux adresses IP du routeur (10.1.1.1 et 10.1.1.2).</p>
+
+<p>Dans le deuxième exemple, la commande définit la valeur spécifiée dans le premier exemple pour l'appliquer uniquement aux clients de l'étendue identifiés comme membres de la classe fournisseur Fournisseur1 (classe précédemment définie sur le serveur avec ce type d'option spécifié pour son utilisation).</p>
+
+<p><b>set optionvalue 003 IPADDRESS 10.1.1.1 10.1.1.2</b></p>
+
+<p><b>set optionvalue 003 IPADDRESS vendor=Fournisseur1 10.1.1.1 10.1.1.2 </b></p> 
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set reservedoptionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la valeur d'une option pour la réservation d'une adresse IP dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set reservedoptionvalue</b> <i>IPRéservée</i> <i>CodeOption</i> {<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>} [<b>user=</b><i>NomUtilisateur</i>] [<b>vendor=</b><i>NomFournisseur</i>] <i>ValeurOption</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPRéservée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP réservée dont la valeur d'option doit être définie.</dd>
+
+
+
+	<dt> <i>CodeOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le code du type d'option dont la valeur doit être définie.</dd>
+
+	
+
+	<dt>{<b>BYTE</b> | <b>WORD</b> | <b>DWORD</b> | <b>STRING</b> | <b>IPADDRESS</b>}</dt>
+
+
+
+	<dd>Obligatoire. Spécifie le type de données du type d'option dont la valeur doit être définie.</dd>
+
+
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Spécifie la classe utilisateur actuelle par défaut ou la classe spécifiée sous <i>NomUtilisateur</i>. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée.</dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd> Spécifie la classe fournisseur actuelle par défaut ou la classe spécifiée sous <i>NomFournisseur</i>. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur actuelle par défaut qui est utilisée.</dd>
+
+
+
+	<dt><i>ValeurOption</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la valeur attribuée au type d'option spécifié dans <i>CodeOption</i>. Si le type d'option prend en charge un tableau contenant plus d'une châine numérique unique ou une valeur d'adresse IP, fournissez les valeurs supplémentaires, dans l'ordre de votre choix, à la fin de la commande ; chaque valeur doit être séparée par un espace.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.</li> <li>Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit la valeur de l'option du routeur (code 003) pour l'adresse IP 10.1.1.50 du client réservé dans l'étendue actuelle afin de définir les adresses IP 10.1.1.1 et 10.1.1.2 pour ses routeurs configurés (passerelles par défaut).</p>
+
+<p><b>set reservedoptionvalue 10.1.1.50 003 IPADDRESS 10.1.1.1 10.1.1.2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit l'étendue à utiliser pour toute opération ultérieure.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set scope</b> <i>AdresseÉtendue</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>AdresseÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP de l'étendue à utiliser lors d'opérations de commandes ultérieures.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit l'adresse IP 10.2.2.0 comme étendue actuelle pour les opérations ultérieures.</p>
+
+<p><b>set scope 10.2.2.0</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set state</a></p>
+
+<div class="expand">
+
+
+
+<p>Active ou désactive l'état de l'étendue actuelle. Si aucun paramètre n'est utilisé, la commande active l'étendue.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set state</b> [{<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt> {<b>0</b> | <b>1</b> | <b>2</b> | <b>3</b>}</dt>
+
+
+
+	<dd>Indique l'état de l'étendue : <b>0</b> désactive l'étendue, <b>1</b> active l'étendue (comportement par défaut), <b>2</b> désactive l'étendue et la marque comme «&nbsp;commutée&nbsp;», <b>3</b> active l'étendue et la marque comme «&nbsp;commutée&nbsp;».</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les valeurs <b>2</b> et <b>3</b> sont généralement utilisées sur des réseaux commutés ou sur des réseaux dans lesquels plusieurs réseaux logiques sont hébergés sur un seul réseau physique.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande active une étendue.</p>
+
+<p>Dans le deuxième exemple, la commande désactive une étendue.</p>
+
+<p><b>set state 1</b></p>
+
+<p><b>set state 0</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set superscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la super-étendue à utiliser dans les opérations ultérieures.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set superscope</b> <i>NomSuperÉtendue</i> {<b>0</b> | <b>1</b>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NomSuperÉtendue</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de la super-étendue à inclure dans l'étendue actuelle. Le paramètre <i>NomSuperÉtendue</i> tient compte de la casse.</dd>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+	<dd>Obligatoire. Indique s'il faut activer ou désactiver l'état de la super-étendue : <b>0</b> désactive la super-étendue, <b>1</b> active la super-étendue. </dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute l'étendue actuelle à la super-étendue MaSuperÉtendue et active cette dernière.</p>
+
+<p><b>set superscope MaSuperÉtendue 1</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show clients</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche tous les clients de version 4 disponibles pour l'étendue actuelle. Si aucun paramètre n'est utilisé, cette commande affiche pour chaque client les informations suivantes&nbsp;: adresse IP, masque de sous-réseau, identificateur unique, expiration du bail et type de données. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show clients</b> <wbr>[{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Indique le niveau de détail des données en sortie&nbsp;: <b>0</b> affiche pour chaque client les informations suivantes : adresse IP, masque de sous-réseau, identificateur unique, expiration du bail et type de données (par défaut) ; <b>1</b> affiche toutes les informations fournies par la valeur <b>0</b> ainsi que le nom complet du domaine de chaque client.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Pour afficher correctement les données en sortie de cette commande, augmentez la largeur de la fenêtre de commande jusqu'à 95 caractères au moins.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show clientsv5</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche tous les clients de version 5 disponibles pour l'étendue actuelle. Si aucun paramètre n'est utilisé, cette commande affiche pour chaque client les informations suivantes&nbsp;: adresse IP, masque de sous-réseau, identificateur unique, expiration du bail et type de données.  </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show clientsv5</b> <wbr>[{<b>0</b> | <b>1</b>}]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Indique le niveau de détail des données en sortie&nbsp;: <b>0</b> affiche pour chaque client les informations suivantes : adresse IP, masque de sous-réseau, identificateur unique, expiration du bail et type de données (par défaut) ; <b>1</b> affiche toutes les informations fournies par la valeur <b>0</b> ainsi que le nom complet du domaine de chaque client.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Pour afficher correctement les données en sortie de cette commande, augmentez la largeur de la fenêtre de commande jusqu'à 95 caractères au moins.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les plages d'exclusion actuellement définies pour les adresses IP de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show excluderange</b> </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Utilisez d'autres commandes de niveau d'étendue pour ajouter et supprimer des plages d'exclusion.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les plages d'adresses disponibles dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show iprange</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show optionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les valeurs d'options définies pour l'étendue actuelle. Si aucun paramètre n'est utilisé, cette commande utilise les classes utilisateur et fournisseur actuelles par défaut.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show optionvalue</b> <wbr>[<b>user=</b><i>NomUtilisateur</i>] <wbr>[<b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Indique que les options définies pour la classe utilisateur spécifiée s'affichent. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée.</dd>
+
+
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Indique que les options définies pour la classe fournisseur spécifiée s'affichent. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur actuelle par défaut qui est utilisée.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+	<li>
+
+	Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande affiche toutes les options et les valeurs définies pour la classe Ma Classe Utilisateur définie par l'utilisateur dans l'étendue actuelle.</p>
+
+<p><b>show optionvalue user=&quot;Ma Classe Utilisateur&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show reservedip</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les adresses IP actuellement réservées pour l'étendue en cours.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show reservedip</b> </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show reservedoptionvalue</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les valeurs d'options actuellement définies pour une adresse IP de client réservée dans l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show reservedoptionvalue</b> <wbr><i>IPRéservée</i> <wbr>[<b>user=</b><i>NomUtilisateur</i>] <wbr>[<b>vendor=</b><i>NomFournisseur</i>]</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><wbr><i>IPRéservée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la réservation de l'adresse IP pour laquelle les options actuellement attribuées doivent s'afficher.</dd>
+
+
+
+	<dt><b>user=</b><i>NomUtilisateur</i></dt>
+
+
+
+	<dd>Indique que les options définies pour la classe utilisateur spécifiée s'affichent. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe utilisateur actuelle par défaut qui est utilisée.</dd>
+
+	
+
+	<dt><b>vendor=</b><i>NomFournisseur</i></dt>
+
+
+
+	<dd>Indique que les options définies pour la classe fournisseur spécifiée s'affichent. Si la balise est fournie alors qu'aucune valeur n'est spécifiée, c'est la classe fournisseur actuelle par défaut qui est utilisée.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Les classes fournisseur et utilisateur sont prises en charge uniquement pour les serveurs DHCP exécutant Windows&nbsp;2000 Server.
+
+    </li>
+
+	<li>
+
+	Pour modifier les paramètres par défaut actuels d'une classe non spécifiée utilisée avec cette commande, utilisez la commande <b>set userclass</b> ou <b>set vendorclass</b>.
+
+	</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande affiche les valeurs d'options définies pour l'adresse IP réservée 10.2.2.100 dans l'étendue actuelle.</p>
+
+<p><b>show reservedoptionvalue 10.2.2.100</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show scope</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations de l'étendue actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show scope</b> </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show state</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche l'état de l'étendue actuelle (actif ou inactif).</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show state</b> </nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<h2>Étendue de multidiffusion du serveur Netsh DHCP</h2>
+
+
+
+<p>Les commandes suivantes sont disponibles à l'invite de commande <b>dhcp server mscope&gt;</b> ayant pour racine l'environnement <b>netsh</b>.</p>
+
+<p>Pour afficher la syntaxe d'une commande, sélectionnez-la&nbsp;:</p>
+
+<p><a class="deplier" href="#">add excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une plage d'adresses exclues à l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add excluderange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage d'exclusion.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage d'exclusion.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    La plage d'exclusion doit être une sous-plage de la plage d'adresses globale de l'étendue.
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute une plage d'exclusion commençant à 224.2.2.10 et se terminant à 224.2.2.20 à la plage de distribution de l'étendue de multidiffusion actuelle.</p>
+
+<p><b>add excluderange 224.2.2.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">add iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Ajoute une plage d'adresses IP à l'étendue de multidiffusion 	actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>add iprange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    La plage doit être comprise dans l'intervalle admis pour les adresses IP de multidiffusion (de 224.0.0.0 à 239.255.255.255).
+
+    </li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute la plage d'adresse IP 224.2.2.10 à 224.2.2.20 à la plage de distribution de l'étendue de multidiffusion.</p>
+
+<p><b>add iprange 224.2.2.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une plage d'exclusion d'adresses IP précédemment exclues dans l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete excluderange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage d'exclusion.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage d'exclusion.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande supprime une exclusion de l'étendue de multidiffusion dans une plage d'adresses IP commençant à  224.2.2.10 et se terminant à 224.2.2.20.</p>
+
+<p><b>delete excluderange 224.2.2.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">delete iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Supprime une plage d'adresses IP de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>delete iprange</b> <i>IPDébut</i> <i>IPFin</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>IPDébut</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui commence la plage à supprimer.</dd>
+
+
+
+	<dt><i>IPFin</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie l'adresse IP qui termine la plage à supprimer.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande ajoute la plage d'adresses IP 224.2.2.10 à 224.2.2.20 à la plage globale de toute l'étendue de multidiffusion.</p>
+
+<p><b>delete iprange 224.2.2.10 224.2.2.20</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">initiate reconcile</a></p>
+
+<div class="expand">
+
+
+
+<p>Vérifie et rapproche l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>initiate reconcile</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Cette commande vérifie l'intégrité de l'étendue de multidiffusion actuelle en comparant le contenu de la base de données du serveur avec une copie mise en miroir des mêmes informations dans le registre Windows. Si le système détecte des incohérences, elles sont automatiquement résolues sur la base de ces informations dupliquées du Registre.  Toute incohérence trouvée fait automatiquement l'objet d'une tentative de résolution.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set comment</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit le commentaire de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set comment</b> <i>NouveauCommentaire</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauCommentaire</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nouveau commentaire ou le commentaire révisé de l'étendue de multidiffusion.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande modifie le commentaire de l'étendue de multidiffusion et le remplace par un nouveau commentaire dépourvu d'espaces.</p>
+
+<p>Dans le deuxième exemple, la commande modifie le commentaire de l'étendue de multidiffusion et le remplace par un nouveau commentaire comprenant des espaces.</p>
+
+<p><b>set comment NouveauCommentaireSansEspace</b></p>
+
+<p><b>set comment &quot;Nouveau Commentaire Avec Espaces&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set lease</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la durée de bail des adresses IP de l'étendue de multidiffusion.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set lease</b> <i>Durée</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>Durée</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la durée du bail des clients de l'étendue de multidiffusion. La valeur <b>-1</b> permet de définir le bail de l'adresse IP pour une durée illimitée ou infinie.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit la durée du bail des clients de l'étendue de multidiffusion à 691 200 secondes (huit jours).</p>
+
+<p><b>set lease 691200</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set mscope</a></p>
+
+<div class="expand">	
+
+
+
+<p>Définit l'étendue de multidiffusion à utiliser dans les opérations ultérieures.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set mscope</b> <i>NouveauNom</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauNom</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie le nom de l'étendue de multidiffusion supposée remplacer le contexte de la commande. Le paramètre <i>NouveauNom</i> tient compte de la casse.</dd>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+	<ul>
+
+		<li>Cette commande modifie le contexte de l'invite de commande <b>netsh dhcp server mscope&gt;</b> en remplaçant une étendue de multidiffusion par une autre.</li>
+
+<li>Elle ne permet pas de renommer l'étendue de multidiffusion actuelle. Pour changer le nom de l'étendue, utilisez la commande <b>set name</b>.</li>
+
+</ul>
+
+
+
+<h3>Exemples</h3>
+
+<p> Dans le premier exemple, la commande remplace le contexte de commande par une étendue de multidiffusion intitulée MonÉtendueMultidiffusion. Notez que le nom de l'étendue de multidiffusion ne contient aucun espace.</p>
+
+<p> Dans le deuxième exemple, la commande remplace le contexte de commande par une étendue de multidiffusion intitulée Mon Étendue Multidiffusion. Notez que, dans ce cas, le nom de l'étendue de multidiffusion contient des espaces.</p>
+
+
+
+<p><b>set mscope MonÉtendueMultidiffusion</b></p>
+
+<p><b>set mscope &quot;Mon Étendue Multidiffusion&quot;</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set name</a></p>
+
+<div class="expand">
+
+
+
+<p>Modifie le nom de l'étendue de multidiffusion actuelle. </p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set name</b> <i>NouveauNom</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>NouveauNom</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie un nouveau nom pour l'étendue de multidiffusion actuelle.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p> Dans le premier exemple, la commande définit pour l'étendue de multidiffusion actuelle un nouveau nom dépourvu d'espaces.</p>
+
+<p> Dans le deuxième exemple, la commande définit pour l'étendue de multidiffusion actuelle un nouveau nom comprenant des espaces.</p>
+
+
+
+<p><b>set name NouveauNomSansEspace </b></p>
+
+<p><b>set name &quot;Nouveau Nom Avec Espaces&quot; </b></p>
+
+
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set state</a></p>
+
+<div class="expand">
+
+
+
+<p>Active ou désactive l'état de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set state</b> {<b>0</b> | <b>1</b>}</nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt>{<b>0</b> | <b>1</b>}</dt>
+
+
+
+	<dd>Obligatoire. Définit l'état de l'étendue de multidiffusion actuelle : <b>0</b> désactive l'étendue de multidiffusion actuelle, <b>1</b> l'active.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans le premier exemple, la commande active l'étendue de multidiffusion actuelle.</p>
+
+<p>Dans le deuxième exemple, la commande désactive l'étendue de multidiffusion actuelle.</p>
+
+<p><b>set state 1</b></p>
+
+<p><b>set state 0</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set ttl</a></p>
+
+<div class="expand">
+
+
+
+<p>Définit la durée de vie (TTL) de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>set ttl</b> <i>TTL</i></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+	<dt><i>TTL</i></dt>
+
+
+
+	<dd>Obligatoire. Spécifie la valeur de durée de vie (TTL). La valeur correcte pour ce paramètre doit être un nombre compris entre 1 et 255.</dd>
+
+</dl>
+
+
+
+<h3>Exemples</h3>
+
+<p>Dans l'exemple ci-dessous, la commande définit la valeur de durée de vie de l'étendue de multidiffusion actuelle à 32.</p>
+
+<p><b>set ttl 32</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show clients</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche tous les clients disponibles pour l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show clients</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Pour afficher correctement les données en sortie de cette commande, augmentez la largeur de la fenêtre de commande jusqu'à 95 caractères au moins.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show excluderange</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les plages d'adresses IP actuellement exclues de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show excluderange</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+
+
+<h3>Remarques</h3>
+
+<ul>
+
+    <li>
+
+    Si aucune plage d'exclusion n'a été au préalable définie pour l'étendue, cette commande génère une liste vide.
+
+    </li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show iprange</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche toutes les plages d'adresses IP disponibles pour l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show iprange</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show lease</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les paramètres actuels de durée de bail pour l'étendue de multidiffusion en cours.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show lease</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show mibinfo</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations MIB (Management Information Base) de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show mibinfo</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show mscope</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche les informations de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show mscope</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show state</a></p>
+
+<div class="expand">
+
+
+
+<p>Affiche l'état de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show state</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">show ttl</a></p>
+
+<div class="expand">	
+
+<p>Affiche la durée de vie (TTL) de l'étendue de multidiffusion actuelle.</p>
+
+
+
+<h3>Syntaxe</h3>
+
+
+
+<p><nobr><b>show ttl</b></nobr></p>
+
+
+
+<h3>Paramètres</h3>
+
+
+
+<dl>
+
+<dt>Aucun</dt>
+
+</dl>
+
+</div>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+

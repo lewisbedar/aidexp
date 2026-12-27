@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Controlling COM+ Application Operation</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_controlling_com__application_operation"></a>Contrôle du fonctionnement d'une application COM+</h1>
+
+<p>Un administrateur système peut utiliser l'outil d'administration Services de composants pour arrêter ou démarrer rapidement des applications serveur COM+. L'administrateur peut également utiliser cet outil pour activer et désactiver aisément des applications bibliothèque ou serveur COM+, ou pour suspendre et reprendre sans difficulté des applications serveur COM+.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;La fonctionnalité de suspension et de reprise s'applique uniquement à un processus serveur COM+ particulier. La fonctionnalité de désactivation et d'activation s'applique à la fois aux applications bibliothèque COM+ et serveur COM+. </p>
+
+<p><b>Arrêt et démarrage d'applications serveur COM+</b></p>
+
+<p>Un administrateur doit arrêter une application serveur COM+ uniquement si le processus doit être arrêté dans son intégralité. Sinon, l'utilisation de la fonctionnalité d'arrêt ne s'avère pas efficace pour gérer des applications. S'il existe des références interprocessus ou entre ordinateurs à des objets lors de l'arrêt du processus, des erreurs inattendues risquent de se produire au niveau des programmes appelants. En outre, après qu'une application est arrêtée, l'activation suivante la redémarre simplement.</p>
+
+<p>Pour éviter ces erreurs d'arrêt, un administrateur peut désactiver une application COM+, suspendre une application serveur COM+ ou utiliser le <a href="adprocessrecycling_8spz.htm">recyclage d'application</a>, qui permet d'arrêter l'application tout en continuant de traiter les objets existants. </p>
+
+<p>Pour obtenir des instructions pas à pas, consultez <a href="adpausedisable_3tdf.htm">Arrêt et démarrage d'applications serveur COM+</a>.</p>
+
+<p><b>Paramétrage de l'arrêt du processus serveur</b></p>
+
+<p>Un administrateur peut configurer un processus serveur de manière qu'il s'arrête après être resté inactif pendant un certain temps. Il s'agit d'un moyen utile pour libérer automatiquement des ressources qui ne sont plus nécessaires.</p>
+
+<p>Pour obtenir des instructions pas à pas, consultez <a href="adpausedisable_5d4e.htm">Paramétrage de l'arrêt du processus serveur</a>.</p>
+
+<p><b>Désactivation et activation d'applications COM+</b></p>
+
+<p>La fonctionnalité de désactivation et d'activation dans COM+ permet à un administrateur d'arrêter une application bibliothèque ou serveur jusqu'à nouvel ordre. La désactivation d'une application COM+ empêche la production d'erreurs qui surviendraient en utilisant la méthode d'arrêt lorsque vous devez installer de nouveaux logiciels ou applications, mettre à niveau des applications ou installer du nouveau matériel. </p>
+
+<p>Lorsqu'une application est désactivée, les activations de composants dans l'application sont refusées. Même si l'ordinateur est redémarré, les activations continuent d'être refusées, car le système se souvient de l'état désactivé de l'application, stocké dans la base de données de configuration COM+. Les activations sont traitées uniquement après l'activation de l'application par un administrateur. </p>
+
+<p>Un administrateur peut installer de nouvelles applications en mode désactivé au lieu d'utiliser l'arrêt. L'installation d'applications en mode désactivé empêche les applications d'accepter des activations et de s'exécuter lors du processus d'installation. Une fois que toutes les applications sont installées, vous pouvez activer les applications. </p>
+
+<p>Lors de la mise à niveau d'applications bibliothèque COM+, leur désactivation s'avère plus avantageuse que leur arrêt. Par exemple, si un courtier souhaite publier une nouvelle version de son application de commerce, celle-ci peut être désactivée sans interrompre les échanges commerciaux en cours. Les Services de composants génèrent un message indiquant que l'application est désactivée, et l'application peut ensuite informer les clients que les activités commerciales sont temporairement désactivées. Une fois les activités commerciales existantes terminées, l'administrateur système peut arrêter l'application, remplacer le fichier DLL, puis activer l'application. L'administrateur peut aussi, si nécessaire, ajouter du nouveau matériel, puis configurer l'application, sans craindre l'arrivée d'activations entrantes. Enfin, l'administrateur peut redémarrer le serveur de base de données dont dépend l'application tandis que cette dernière est désactivée. </p>
+
+<p>Pour obtenir des instructions pas à pas, consultez <a href="adpausedisable_3cab.htm">Désactivation et activation d'applications COM+</a>.</p>
+
+<p><b>Suspension et reprise de processus d'applications serveur COM+</b></p>
+
+<p>En arrêtant temporairement l'acceptation d'activations par les applications serveur COM+, la fonctionnalité de suspension et de reprise de l'application serveur permet d'effectuer aisément un débogage de l'application. Si un administrateur remarque une anomalie avec un service d'objet sur un client, par exemple, il peut désactiver l'application endommagée. Si un administrateur s'aperçoit qu'un des processus serveur qui traite cette application semble être défectueux, il peut suspendre le processus serveur et réactiver l'application. Les activations sont alors routées vers les autres serveurs et l'administrateur peut conserver le processus défectueux pour effectuer le débogage. </p>
+
+<p>La fonctionnalité de suspension et de reprise de l'application serveur peut également être utilisée pour le recyclage de l'Écouteur Queued Components. Si une application COM+ en file d'attente est démarrée mais que son écouteur ne l'est pas, vous pouvez activer l'Écouteur Queued Components, suspendre l'application puis la reprendre&nbsp;; l'Écouteur Queued Components démarre alors. De la même façon, vous pouvez désactiver l'Écouteur Queued Components, puis suspendre et reprendre l'application&nbsp;; l'Écouteur Queued Components s'arrête une fois que les messages dont le traitement avait déjà commencé sont traités. Pour plus d'informations sur le service COM+ Queued Components, consultez <a href="adqc_035f.htm">Administration de Queued Components</a>.</p>
+
+<p>Lorsque vous suspendez un processus d'application serveur, il refuse toute activation ultérieure et continue à traiter les appels de méthode sur les objets qui ont déjà été créés. Cependant, l'activité qui a été interrompue n'est pas stockée dans la base de données de configuration&nbsp;; par conséquent, si vous redémarrez l'ordinateur avant d'enregistrer les modifications, tout changement apporté à la base de données durant l'état suspendu est supprimé.</p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;La fonctionnalité de suspension et de reprise de l'application serveur est spécifique au processus. En d'autres termes, si un ordinateur est redémarré ou si un autre serveur implémentant l'application est créé, toutes les activations envoyées au serveur sont traitées, ce qui peut engendrer des erreurs supplémentaires. Les classes COM ajoutées à une application COM+ et à des applications bibliothèque COM+ ne prennent pas en charge la fonctionnalité de suspension et de reprise de l'application serveur. </p>
+
+<p>Pour obtenir des instructions pas à pas, consultez <a href="adpausedisable_2z8z.htm">Suspension et reprise de processus d'applications serveur COM+</a>.</p>
+<br>
+</body>
+</html>

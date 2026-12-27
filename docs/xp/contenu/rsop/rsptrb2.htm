@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Regroupement d'informations</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Regroupement d'informations</h1>
+
+	<p><a class="deplier" href="#">Le jeu de stratégie résultant n'affiche pas le chemin d'un script.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;un script est stocké dans un objet Stratégie de groupe sans mention explicite du chemin.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;le nom du script affiché dans le jeu de stratégie résultant est le nom de l'objet Stratégie de groupe, suivi du nom du script. Pour localiser le script et afficher son chemin, ouvrez Stratégie de groupe, sélectionnez l'objet Stratégie de groupe concerné et recherchez Configuration ordinateur ou Configuration utilisateur dans les dossiers Scripts sous Paramètres Windows. </p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="../spconcepts/scripts.htm">Scripts</a>.</p>
+	</div>
+
+
+<p><a class="deplier" href="#">Le jeu de stratégie résultant n'affiche pas d'heure d'exécution pour les scripts.</a></p>
+
+	<div class="expand">
+
+
+   <p><b>Cause&nbsp;:</b>&nbsp;&nbsp;le jeu de stratégie résultant affiche une heure d'exécution vierge pour l'un des deux raisons suivantes&nbsp;:
+   <ol>
+    <li>L'exécution d'un script a échoué. Si tel est le cas, le journal d'événement de l'application contient une entrée dans laquelle figurent le nom du script et la raison de l'échec.
+    </li>
+    <li>Le script n'a pas encore été exécuté.
+    </li>
+</ol>
+   </p>
+</div>
+
+<p><a class="deplier" href="#">Un message «&nbsp;Accès refusé&nbsp;» s'affiche en permanence.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;la personne qui exécute la requête n'a pas accès au compte conteneur/utilisateur ou conteneur/ordinateur, ou à aucun des deux comptes.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;demandez à une personne exerçant l'autorité du jeu de stratégie résultant sur l'objet concerné de déléguer cette autorité à la personne qui exécute la requête. </p>
+
+	</div>
+
+<p><a class="deplier" href="#">Lorsque la case à cocher «&nbsp;Afficher tous les objets Stratégie de groupe et le statut du filtrage&nbsp;» est activée, un groupe de nombres est associé au nom de l'objet Stratégie de groupe et son état a pour valeur «&nbsp;Désactivé&nbsp;». </a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;un objet Stratégie de groupe auquel une liaison avait été établie à partir de ce conteneur a été supprimé mais la liaison existe toujours.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;supprimez la liaison à l'objet Stratégie de groupe du conteneur interrogé. </p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="rspht16.htm">Pour afficher la liste de tous les objets Stratégie de groupe associés à une requête de jeu de stratégie résultant</a>.</p>
+	</div>
+
+	<p><a class="deplier" href="#">Les données RSoP ne peuvent pas être extraites sur le réseau à partir des clients Windows&nbsp;XP Service Pack&nbsp;2.</a></p>
+
+	<div class="expand">
+	<p><b>Cause&nbsp;:</b> &nbsp;&nbsp;dans Microsoft Windows&nbsp;XP Service Pack&nbsp;2, la fonctionnalité de Pare-feu Windows est activée par défaut. Les demandes entrantes sur les ports non ouverts sont bloquées par le pare-feu Windows. Ce blocage a une incidence sur l'utilisation du jeu de stratégie résultant sur le réseau. Les demandes qui proviennent de l'ordinateur local ne sont pas affectées.
+	</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp; vous devez ouvrir des ports spécifiques via le pare-feu afin que le jeu de stratégie résultant fonctionne.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp; <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkID=24842" title="http://www.microsoft.com/" target="_blank" rel="noopener">Changes to Functionality in Microsoft Windows&nbsp;XP Service Pack&nbsp;2</a><span class="printOnly"> (http://www.microsoft.com/)</span>.</p>
+	</div>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="rsptrb1.htm">Messages d'erreur du jeu de stratégie résultant</a>.</p>
+
+
+</body>
+</html>

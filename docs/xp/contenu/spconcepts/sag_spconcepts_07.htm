@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Priorité de la stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+
+<a name="wr_sag_SPconcepts_07">Priorité de la stratégie de groupe</a> </h1>
+<p>
+Vous pouvez appliquer une <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> Active Directory en liant les <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe</a> aux objets <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> (des <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">sites</a>, des <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaines</a> ou des <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unités d'organisation</a>). Les paramètres Stratégie de groupe de Configuration utilisateur s'appliquent aux utilisateurs, ceux de la Configuration ordinateur aux ordinateurs. Les emplacements des comptes d'utilisateur et d'ordinateur dans Active Directory déterminent quels objets Stratégie de groupe sont utilisés pour la stratégie à fournir. Il est important de noter que, bien que certains paramètres appartiennent à l'interface utilisateur (par exemple, le fichier bitmap d'arrière-plan ou l'aptitude à utiliser la commande <b>Exécuter</b> du menu <b>Démarrer</b>), ils peuvent également s'appliquer à des ordinateurs. </p>
+
+<p>La Stratégie de groupe est cumulative. Les conteneurs des services de répertoires enfant héritent de la Stratégie de groupe des conteneurs parent et les stratégies de groupe sont traitées dans l'ordre suivant&nbsp;: local, site, domaine, puis la série d'unités d'organisation successives, de l'unité la plus élevée (la plus éloignée du compte d'utilisateur ou du compte d'ordinateur) à l'unité la plus basse de la hiérarchie (celle qui contient en fait le compte d'utilisateur ou le compte d'ordinateur). Cela signifie que si vous liez un objet Stratégie de groupe à un conteneur parent de haut niveau (domaine ou unité d'organisation), cet objet s'applique à tous les sous-conteneurs du conteneur parent, c'est-à-dire aux objets utilisateur et ordinateur que contient chacun de ces conteneurs enfant. En revanche, si vous décidez clairement d'activer et de désactiver certains paramètres Stratégie de groupe dans un autre objet Stratégie de groupe lié à un conteneur enfant, les paramètres de l'objet Stratégie de groupe de ce dernier remplacent ceux de l'objet du conteneur parent.</p>
+
+<p>Vous pouvez imposer l'application de la Stratégie de groupe à des conteneurs de répertoires enfant, en définissant la liaison de l'objet Stratégie de groupe à <b>Ne pas passer outre</b>. Vous pouvez également empêcher que l'héritage de la Stratégie de groupe ne provienne des conteneurs de répertoires parent en appliquant l'option <b>Bloquer l'héritage de stratégies</b> à un domaine ou à une unité d'organisation. </p>
+
+<p class="important">Important</p>
+<ul>
+    <li>
+Les options <b>Ne pas passer outre</b> et <b>Bloquer l'héritage de stratégies</b> sont des options avancées et ne sont pas conseillées pour un usage fortuit car elles modifient le comportement par défaut de l'héritage de stratégies comme le décrit le paragraphe précédent, ce qui peut gêner la résolution de problèmes.
+    </li>
+</ul>
+ 
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+En cas de situation conflictuelle, les paramètres de stratégie de groupe l'emportent sur les paramètres du profil de l'utilisateur.
+    </li>
+
+</ul>
+
+
+<p>Cette section aborde les sujets suivants&nbsp;:</p>
+<ul>
+<li><a id="specloc" href="orderofevents.htm">Ordre des événements lors du démarrage et de l'ouverture de session</a></li>
+<li><a id="specloc" href="orderuser.htm">Ordre de traitement des paramètres</a></li>
+<li><a id="specloc" href="ordercomputer.htm">Rôle des applications dans la priorité de la stratégie de groupe</a></li>
+</ul>
+
+</body>
+</html>
+
+
+
+

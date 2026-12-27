@@ -1,0 +1,60 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Authentification</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_CMcertsAuth">Authentification</a></h1>
+
+<p>L'authentification est une phase cruciale pour la sécurisation de la communication. Les utilisateurs doivent pouvoir prouver leur identité à leurs partenaires de communication et doivent également pouvoir vérifier l'identité des autres utilisateurs. L'authentification de l'identité sur un réseau est une opération complexe, car les parties qui communiquent ne se rencontrent pas physiquement lors de la communication. Un utilisateur malveillant peut ainsi intercepter des messages ou emprunter l'identité d'une autre personne ou entité.</p>
+
+<p>Le <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> numérique est une information d'identification courante qui permet de vérifier l'identité d'un utilisateur. Les certificats reposent sur les techniques cryptographiques pour résoudre le problème de l'absence de contact physique entre les parties qui communiquent. Ces techniques limitent les possibilités d'interception, de modification ou de contrefaçon d'un message par une personne malveillante. Elles rendent difficile toute modification d'un certificat. Par conséquent, il est difficile d'usurper l'identité d'un utilisateur.
+</p>
+<p>
+Les données d'un certificat incluent la clé cryptographique publique contenue dans la paire de clés privée/publique du détenteur du certificat. Un message signé avec la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> de l'expéditeur peut être authentifié par le destinataire à l'aide de la <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> de l'expéditeur. Cette clé se trouve sur la copie du certificat de l'expéditeur. La vérification d'une signature à l'aide d'une clé publique d'un certificat consiste à prouver que la signature a été produite à l'aide de la clé privée du détenteur du certificat. Si l'expéditeur du message a été vigilant et a gardé sa clé privée secrète, le destinataire peut être confiant quant à son identité.
+</p>
+
+<p>Quelques méthodes d'authentification à l'aide de certificats sont décrites ci-dessous&nbsp;:</p>
+<ul>
+<li>
+Authentification d'un utilisateur sur un site Web sécurisé via le protocole <a class="glossaire" role="button" tabindex="0" title="Protocole standard utilisé pour sécuriser les communications Web sur les intranets et l&#x27;Internet. Il permet aux clients d&#x27;authentifier les serveurs et, facultativement, aux serveurs d&#x27;authentifier les clients. Il garantit également la sécurité du canal par cryptage des communications. TLS est la version la plus récente et la plus sécurisée du protocole SSL.">TLS (Transport Layer Security)</a> ou <a class="glossaire" role="button" tabindex="0" title="Standard ouvert proposé pour l&#x27;établissement d&#x27;un canal de communication sécurisé permettant d&#x27;éviter l&#x27;interception d&#x27;informations critiques comme les numéros de carte de crédit. Il permet principalement de sécuriser les transactions financières électroniques sur le World Wide Web, bien qu&#x27;il fonctionne aussi avec d&#x27;autres services Internet.">SSL (Secure Sockets Layer)</a>.
+</li>
+<li>
+Authentification d'un serveur pour un utilisateur via le protocole TLS.
+</li>
+<li>
+Ouverture d'une session sur un domaine <noloc>Windows&nbsp;2000</noloc>. (Ne s'applique pas à Windows&nbsp;XP Édition Personnelle)
+</li>
+</ul>
+
+<p>
+Pour plus d'informations sur l'authentification et les certificats, consultez <a id="specLoc" href="sag_cmintrocerts.htm">Vue d'ensemble des certificats</a> et <a id="specLoc" href="sag_cm_pkiref.htm">Ressources : Infrastructure de clé publique</a>.
+</p>
+
+</body>
+</html>
+
+
+
+
+ 

@@ -1,0 +1,116 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fonctionnalités du protocole IPv6</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Fonctionnalités du protocole IPv6</h1>
+
+<p>Le protocole IPv6 présente les caractéristiques suivantes&nbsp;:</p>
+
+<ul>
+<li>
+Nouveau format d'en-tête
+</li>
+<li>
+Espace d'adressage étendu
+</li>
+<li>
+Infrastructure de routage et d'adressage efficace et hiérarchique
+</li>
+<li>
+Configuration d'adresse sans état et à mémoire d'état
+</li>
+<li>
+Sécurité intégrée
+</li>
+<li>
+Meilleure prise en charge de la qualité de service (QoS)
+</li>
+<li>
+Nouveau protocole dédié à l'interaction des nœuds voisins
+</li>
+<li>
+Extensibilité
+</li>
+</ul>
+
+<p>Les sections suivantes décrivent chacune de ces nouvelles caractéristiques.</p>
+
+<h2>Nouveau format d'en-tête</h2>
+
+<p>Le nouveau format de l'en-tête IPv6 permet de réduire au minimum la charge inhérente à celui-ci. En effet, les champs non essentiels et les champs d'option sont relégués dans les en-têtes d'extension situés après l'en-tête IPv6. Ainsi optimisé, l'en-tête IPv6 permet d'améliorer le traitement opéré par les routeurs intermédiaires.</p>
+
+<p>Les en-têtes IPv4 et IPv6 ne peuvent pas interagir et le protocole IPv6 n'offre pas de compatibilité amont avec le protocole IPv4. Les deux protocoles IPv4 et IPv6 doivent être implémentés dans un hôte ou routeur pour que celui-ci puisse reconnaître et traiter les deux formats d'en-tête. Bien que les adresses IPv6 soient quatre fois plus longues que les adresses IPv4, le nouvel en-tête IPv6 est seulement deux fois plus long que l'en-tête IPv4.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_ip.htm">IPv6 (Internet&nbsp;Protocol version&nbsp;6)</a>.</p>
+
+<h2>Espace d'adressage étendu</h2>
+
+<p>Les adresses IPv6 source et de destination présentent une longueur de 128&nbsp;bits (16&nbsp;octets). Bien que 128&nbsp;bits autorisent plus de 3,4×10<sup>38</sup> combinaisons, l'espace d'adressage étendu du protocole IPv6 a été conçu pour permettre plusieurs niveaux d'organisation de sous-réseau et d'allocation d'adresses entre la structure dorsale d'Internet et les différents sous-réseaux d'une entreprise.</p>
+
+<p>Bien que seul un faible pourcentage d'adresses possibles soit actuellement alloué en faveur des hôtes, de nombreuses adresses sont disponibles pour un usage futur. La disponibilité d'un nombre beaucoup plus important d'adresses permet de s'affranchir de techniques de gestion d'adresses, telles que le déploiement de convertisseurs d'adresses réseau. </p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr_node.htm">Adressage IPv6</a>.</p>
+
+<h2>Infrastructure de routage et d'adressage efficace et hiérarchique</h2>
+
+<p>Les adresses globales IPv6 utilisées sur la partie IPv6 d'Internet sont conçues pour créer une infrastructure de routage efficace, hiérarchique et synthétisable s'accommodant de la présence courante de plusieurs niveaux de fournisseurs de services Internet. Sur Internet IPv6, les routeurs dorsaux possèdent des tables de routage beaucoup plus petites. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr3.htm">Adresses IPv6 monodiffusion</a>.</p>
+
+<h2>Configuration d'adresse sans état et à mémoire d'état</h2>
+
+<p>Pour simplifier la configuration des hôtes, IPv6 prend en charge la configuration d'adresse à mémoire d'état, telle que celle appliquée en présence d'un serveur DHCP, et la configuration d'adresse sans état (appliquée en l'absence de serveur DHCP). Grâce à la configuration d'adresse sans état, les hôtes d'une liaison se configurent automatiquement eux-mêmes à partir des adresses IPv6 de la liaison (adresses lien-local) et des adresses dérivées de préfixes annoncés par les routeurs locaux. Même en l'absence d'un routeur, les hôtes appartenant à la même liaison peuvent automatiquement se configurer eux-mêmes à partir des adresses lien-local et communiquer sans nécessiter de configuration manuelle.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</p>
+
+
+<h2>Sécurité intégrée</h2>
+
+<p>La prise en charge d'IPSec par le protocole IPv6 est nécessaire obligatoire. Cette obligation permet d'apporter une solution normalisée aux contraintes de sécurité réseau et autorise l'interaction entre différentes implémentations IPv6.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_ovr_secfeatures.htm">Fonctionnalités liées à la sécurité</a>.</p>
+
+<h2>Meilleure prise en charge de la qualité de service (QoS)</h2>
+
+<p>De nouveaux champs dans l'en-tête IPv6 définissent le traitement et l'identification du trafic. L'identification du trafic, au moyen du champ Flow Label de l'en-tête IPv6, permet aux routeurs d'identifier et de traiter de façon adéquate les paquets d'un flux. Un flux est une série de paquets transitant entre une source et une destination. Étant donné que le trafic est identifié dans l'en-tête IPv6, la qualité de service (QoS) peut être facilement traitée, même si la charge utile des paquets est cryptée avec IPSec.</p>
+
+<h2>Nouveau protocole dédié à l'interaction des nœuds voisins</h2>
+
+<p>Le protocole de découverte du voisinage du protocole IPv6 est une série de messages ICMPv6 (Internet Control Message Protocol pour IPv6) qui gèrent l'interaction des nœuds voisins (nœuds qui appartiennent à la même liaison). Ce protocole remplace les messages ARP (Address Resolution Protocol), ICMPv4 Router Discovery et ICMPv4 Redirect par des messages multidiffusion et monodiffusion efficaces et apporte des fonctionnalités supplémentaires.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nd.htm">ND (Neighbor Discovery)</a>.</p>
+
+<h2>Extensibilité</h2>
+
+<p>IPv6 peut accepter de nouvelles fonctionnalités grâce à l'ajout d'en-têtes d'extension après l'en-tête IPv6. À la différence de l'en-tête IPv4, qui ne prend en charge que 40 octets d'options, la taille des en-têtes d'extension IPv6 est uniquement limitée par la taille du paquet IPv6.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+
+
+

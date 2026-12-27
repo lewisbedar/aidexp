@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Check Transaction Time-Out</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_check_transaction_timeout"></a>Vérification du délai d'expiration de transaction</h2>
+
+<p>Si vous recevez une erreur «&nbsp;Échec d'inscription&nbsp;», il se peut que la transaction du composant ait été annulée en raison de l'expiration du délai de la transaction avant la fin de l'inscription de la base de données. Vous pouvez augmenter la valeur du délai d'expiration de transaction par l'intermédiaire de l'outil d'administration Services de composants.</p>
+
+<p><b>Pour vérifier le délai d'expiration de transaction</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'ordinateur sur lequel la transaction a été engagée, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'ordinateur, cliquez sur l'onglet <b>Options</b>.<br><br></li>
+
+	<li>Sous <b>Délai d'expiration de transaction</b>, dans la zone de texte <b>Délai d'expiration de transaction (secondes)</b>, entrez la valeur du délai d'expiration en secondes.
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Vous pouvez spécifier n'importe quelle valeur comprise entre 0 et 3&nbsp;600 secondes (1&nbsp;heure). La valeur 0 empêche l'expiration des transactions. Il peut s'avérer nécessaire de faire des tests avec différentes valeurs afin de déterminer le délai d'expiration adapté à votre système.</p></li>
+
+	<li>Cliquez sur <b>Appliquer</b>.<br><br></li>
+
+	<li>Cliquez sur l'onglet <b>MSDTC</b>, puis sous <b>État de contrôle du service pour DTC</b>, cliquez sur le bouton <b>Arrêter</b> afin d'arrêter DTC. <br><br></li>
+
+	<li>Cliquez sur le bouton <b>Démarrer</b> afin d'appliquer le nouveau paramètre de délai d'expiration de transaction.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

@@ -1,0 +1,221 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: [ligne]</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: [ligne]</h1>
+
+
+
+<p>Affiche la ligne de texte que vous spécifiez.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>ligne</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne</i></dt>
+
+
+
+	<dd>Spécifie le numéro de la ligne que Edlin.exe doit afficher. Pour voir le numéro et le texte de la ligne en cours, appuyez sur ENTRÉE.</dd>
+
+
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>edlin</b>.</dd></dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+ <li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+   <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    Quand vous tapez un numéro de ligne comme commande, Edlin.exe affiche deux lignes. La première ligne contient le numéro spécifié et le texte qui lui est associé. La seconde ligne contient à nouveau le numéro, suivi du point d'insertion. Le texte de la première ligne de l'affichage sert de modèle à la seconde ligne. Sur la seconde ligne de l'affichage, vous pouvez appuyer sur la touche ENTRÉE pour annuler la commande sans modifier le texte, taper du texte de remplacement ou modifier la ligne de texte. Après modification d'une ligne, appuyez sur ENTRÉE pour enregistrer les changements en mémoire. 
+
+<p class="warning">Avertissement</p> 
+
+<ul>
+
+<li>Si vous appuyez sur ENTRÉE quand le point d'insertion se trouve au milieu d'une ligne, Edlin.exe efface la partie de la ligne entre le point d'insertion et la fin de la ligne.</li> 
+
+</ul>
+
+<p>
+
+Pour plus d'informations sur l'enregistrement sur disque du fichier modifié à partir de la mémoire à l'aide des sous-commandes <b>e</b> (End) ou <b>w</b> (Write), consultez Rubriques connexes.</p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans cet exemple, le fichier ci-après est en mémoire et prêt à être édité. Lorsque vous utilisez la sous-commande <b>l </b> (liste) à l'invite *, Edlin.exe affiche le contenu du fichier. </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre potentiel. </code></p>
+
+<p>
+
+Pour modifier la ligne 6, tapez&nbsp;:</p>
+
+
+
+<p><b>6</b></p>
+
+
+
+<p>Edlin.exe affiche les deux lignes suivantes&nbsp;: </p>
+
+<p>
+
+<code>6:*convaincu par votre potentiel. <br> 6:*_ </code></p>
+
+<p>
+
+La première ligne contient le numéro de ligne spécifié et le texte qui lui est associé. La seconde ligne contient à nouveau le numéro, suivi du point d'insertion. </p>
+
+<p>
+
+Pour insérer le mot &quot;remarquable&quot; avant le mot &quot;potentiel&quot; dans l'exemple précédent, spécifiez que Edlin.exe affiche à nouveau une portion de la première ligne, en commençant à la position du point d'insertion sur la deuxième ligne. Appuyez d'abord sur F2, puis tapez <b>p</b>. Edlin.exe affiche la partie de la ligne jusqu'au premier &ldquo;p&rdquo; (ligne 6), sans l'inclure, comme suit&nbsp;: </p>
+
+<p>
+
+<code>6:*convaincu _ </code></p>
+
+<p>
+
+Appuyez sur F2, puis tapez à nouveau <b>p</b>. Edlin.exe affiche la partie de la ligne jusqu'au &ldquo;p&rdquo; (ligne 6) suivant, sans l'inclure, comme suit&nbsp;: </p>
+
+<p>
+
+<code>6:*convaincu par votre _ </code></p>
+
+<p>
+
+Appuyez sur la touche INSERTION, tapez <b>remarquable</b>, appuyez sur ESPACE., puis appuyez sur F3. Edlin.exe affiche la ligne modifiée, comme suit&nbsp;: </p>
+
+<p>
+
+<code>6:*convaincu par votre remarquable potentiel._ </code></p>
+
+<p>
+
+Appuyez sur ENTRÉE pour valider la modification. </p>
+
+<p>
+
+À l'invite *, tapez la sous-commande <b>l</b> (list) pour afficher le fichier modifié. Edlin.exe affiche le résultat suivant&nbsp;: </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6:*convaincu par votre remarquable potentiel. </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="edlin_w.htm">Edlin : w (write)</a></li><li><a href="edlin_e.htm">Edlin : e (end)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

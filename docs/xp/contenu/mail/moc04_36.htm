@@ -1,0 +1,47 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>D&eacute;finition d'un nom de domaine complet</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_fqdn"></a>D&eacute;finition d'un nom de domaine complet</h3>
+<p>
+Le Syst&egrave;me de nom de domaine (DNS, Domain Name System) doit pouvoir interpr&eacute;ter un nom de domaine de messagerie. La r&eacute;solution des noms de domaines de messagerie s'effectue &agrave; l'aide de deux types d'enregistrements DNS.  G&eacute;n&eacute;ralement, un enregistrement <b>MX</b> (Mail eXchanger) est d&eacute;fini afin d'associer un domaine de messagerie au <b>nom de domaine complet</b> d'un ou de plusieurs serveurs virtuels SMTP de ce domaine.  Chaque serveur SMTP r&eacute;f&eacute;renc&eacute; dans l'enregistrement MX doit comporter un enregistrement d'<b>adresse</b> (A).  Cet enregistrement mappe un nom de domaine complet donn&eacute; sur l'adresse IP du serveur.</p>
+<p>
+Vous pouvez d&eacute;finir uniquement un enregistrement d'adresse pour un domaine de messagerie. Dans ce cas, cet enregistrement mappe le domaine &agrave; l'adresse IP ou aux adresses IP du ou des serveurs virtuels SMTP de ce domaine. Il est toutefois recommand&eacute;, au lieu de se contenter de l'enregistrement d'adresse, d'ajouter un enregistrement MX car ce dernier permet &agrave; l'administrateur SMTP d'indiquer une liste tri&eacute;e de serveurs &agrave; utiliser pour les clients qui envoient des messages au domaine de messagerie en question. Le service SMTP Microsoft recherche toujours un enregistrement MX avant de revenir &agrave; l'enregistrement d'adresse, c'est pourquoi le fait de d&eacute;finir des enregistrements MX sur votre serveur virtuel permet d'optimiser les performances. De plus, dans certains cas, l'enregistrement d'adresse est utilis&eacute; &agrave; d'autres fins, notamment pour le protocole HTTP, tandis qu'en g&eacute;n&eacute;ral, l'enregistrement MX est exclusivement r&eacute;serv&eacute; au protocole SMTP. A titre d'exemple, l'enregistrement MX permet &agrave; un serveur de g&eacute;rer http://microsoft.com (les clients HTTP utilisent l'enregistrement d'adresse) et &agrave; un autre de g&eacute;rer utilisateur@microsoft.com (les clients SMTP utilisent l'enregistrement MX).</p>
+<p>
+Le service SMTP Microsoft comprend deux options de d&eacute;finition du nom de domaine complet. Vous pouvez utiliser le nom indiqu&eacute; sous l'onglet <b>Identification r&eacute;seau</b> de la bo&icirc;te de dialogue Propri&eacute;t&eacute;s Syst&egrave;me du Panneau de configuration ou d&eacute;finir un nom de domaine complet unique pour le serveur virtuel SMTP que vous configurez.</p>
+<p>
+Au d&eacute;marrage, le nom indiqu&eacute; sous l'onglet <b>Identification r&eacute;seau</b> de la bo&icirc;te de dialogue Propri&eacute;t&eacute;s Syst&egrave;me est automatiquement utilis&eacute; comme nom de domaine complet. Si vous modifiez ce nom (soit manuellement, soit en rejoignant un domaine Windows&nbsp;2000), le nouveau nom est automatiquement utilis&eacute; comme nom de domaine complet lors du red&eacute;marrage suivant du serveur. Pour mettre &agrave; jour le nom de domaine complet du serveur virtuel, aucune proc&eacute;dure n'est requise.</p>
+<p>
+Pour d&eacute;sactiver l'utilisation automatique des noms de domaine et d'ordinateur indiqu&eacute;s sous l'onglet <b>Identification r&eacute;seau</b>, modifiez le nom de domaine complet dans la bo&icirc;te de dialogue <b>Options de remise avanc&eacute;es</b>, accessible au moyen de l'onglet <b>Remise</b>. Le service SMTP Microsoft peut ensuite utiliser le nom ainsi indiqu&eacute; en lieu et place de celui de l'onglet <b>Identification r&eacute;seau</b>.
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Remise</b>, cliquez sur <b>Options avanc&eacute;es</b> pour afficher la bo&icirc;te de dialogue <b>Options de remise avanc&eacute;es</b>.</li> 
+<li>
+Dans <b>Nom de domaine complet</b>, tapez le nom appropri&eacute;. </li>
+</ol></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 

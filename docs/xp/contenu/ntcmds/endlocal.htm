@@ -1,0 +1,177 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Endlocal</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Endlocal</h1>
+
+
+
+<p>Met fin à la localisation des modifications d'environnement dans un fichier de commandes, en rétablissant les valeurs des variables d'environnement avant la commande concordante <b>setlocal</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>endlocal</b></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li> Vous devez utiliser <b>endlocal</b> dans un script ou un fichier de commandes. Si vous utilisez <b>endlocal</b> en dehors d'un script ou un fichier de commandes, il est sans effet.</li>
+
+    <li>
+
+	Il existe une commande <b>endlocal</b> implicite à la fin d'un fichier de commandes.
+
+	</li>
+
+	<li>
+
+    Si les extensions de commande sont activées (ce qui est le cas par défaut), la commande <b>endlocal</b> rétablit l'état des extensions de commande (c'est-à-dire activé ou désactivé) en vigueur avant l'exécution de la commande <b>setlocal</b> correspondante.  Pour plus d'informations sur l'activation et la désactivation d'extensions de commandes, consultez <b>cmd</b> dans Rubriques connexes.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Vous pouvez localiser des variables d'environnement dans un fichier de commandes. Exemple&nbsp;:</p>
+
+
+
+<code><p>@echo off</p>
+
+<p>
+
+rem Ce programme lance le programme de commandes superapp sur le réseau,</p>
+
+<p>
+
+rem dirige la sortie d'un fichier et affiche le fichier</p>
+
+<p>
+
+rem dans le Bloc-notes.</p>
+
+<p>
+
+setlocal</p>
+
+<p>
+
+path=g:\programs\superapp;%path%</p>
+
+<p>
+
+call superapp&gt;c:\superapp.out</p>
+
+<p>
+
+endlocal</p>
+
+<p>
+
+start notepad c:\superapp.out</p></code>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

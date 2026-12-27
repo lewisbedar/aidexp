@@ -1,0 +1,289 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Start</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Start</h1>
+
+
+
+<p>Ouvre une fenêtre d'invite de commandes distincte pour exécuter une commande ou un programme déterminé.  Utilisée sans paramètres, la commande <b>start</b> ouvre une seconde fenêtre d'invite de commandes.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>start</b> [<b>&quot;</b><i>titre</i><b>&quot;</b>] <wbr>[<b>/d</b><i>Chemin</i>] <wbr>[<b>/i</b>] <wbr>[<b>/min</b>] <wbr>[<b>/max</b>] <wbr>[{<b>/separate</b> | <b>/shared</b>}] <wbr>[{<b>/low</b> | <b>/normal</b> | <b>/high</b> | <b>/realtime</b> | <b>/abovenormal</b> | <b>belownormal</b>}] <wbr>[/<b>wait</b>] <wbr>[<b>/b</b>] <wbr>[<i>NomFichier</i>] <wbr>[<i>paramètres</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>&quot;</b><i>titre</i><b>&quot;</b></dt>
+
+
+
+	<dd>Spécifie le titre à afficher dans la barre de titre de la fenêtre d'invite de commandes.</dd>
+
+	
+
+	<dt><b>/d</b><i>Chemin</i></dt>
+
+
+
+	<dd>Spécifie le répertoire de démarrage.</dd>
+
+	
+
+	<dt><b>/i</b></dt>
+
+
+
+	<dd>Passe l'environnement de démarrage Cmd.exe à la nouvelle fenêtre d'invite de commandes.</dd>
+
+	
+
+	<dt><b>/min</b></dt>
+
+
+
+	<dd>Démarre une nouvelle fenêtre d'invite de commandes réduite à une icône.</dd>
+
+	
+
+	<dt><b>/max</b></dt>
+
+
+
+	<dd>Démarre une nouvelle fenêtre d'invite de commandes en plein écran.</dd>
+
+	
+
+	<dt><b>/separate</b></dt>
+
+
+
+	<dd>Démarre les applications 16&nbsp;bits dans un espace mémoire distinct.</dd>
+
+	
+
+	<dt><b>/shared</b></dt>
+
+
+
+	<dd>Démarre les applications 16&nbsp;bits dans un espace mémoire partagé.</dd>
+
+	
+
+	<dt><b>/low</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité inactive.</dd>
+
+	
+
+	<dt><b>/normal</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité normale.</dd>
+
+	
+
+	<dt><b>/high</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité haute.</dd>
+
+	
+
+	<dt><b>/realtime</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité temps réel.</dd>
+
+	
+
+	<dt><b>/abovenormal</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité supérieure à la normale.</dd>
+
+	
+
+	<dt><b>/belownormal</b></dt>
+
+
+
+	<dd>Démarre une application dans la classe de priorité inférieure à la normale.</dd>
+
+	
+
+	<dt><b>/wait</b></dt>
+
+
+
+	<dd>Démarre une application et attend qu'elle se termine.</dd>
+
+	
+
+	<dt><b>/b</b></dt>
+
+
+
+	<dd>Démarre une application sans ouvrir une nouvelle fenêtre d'invite de commandes. L'effet de la combinaison de touches CTRL+C est ignoré si l'application n'active pas le traitement de CTRL+C. Pour interrompre l'application, utilisez CTRL+ATTN.</dd>
+
+	
+
+	<dt><i>NomFichier</i></dt>
+
+
+
+	<dd>Désigne la commande ou le programme à démarrer.</dd>
+
+	
+
+	<dt><i>Paramètres</i></dt>
+
+
+
+	<dd>Spécifie les paramètres à passer à la commande ou au programme.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+Les fichiers non exécutables peuvent être appelés par l'intermédiaire de leur association de fichier en tapant le nom du fichier comme commande. Pour plus d'informations sur la création de ces associations dans un script de commandes en utilisant les commandes <b>assoc</b> et <b>ftype</b>, consultez Rubriques connexes.
+
+    </li>
+
+    <li>
+
+    Lorsque vous exécutez une commande dont le premier mot clé est la chaîne «&nbsp;CMD&nbsp;» dépourvue d'extension ou de qualificateur de chemin d'accès, «&nbsp;CMD&nbsp;» est remplacée par la valeur de la variable COMSPEC. Cela évite aux utilisateurs de devoir choisir <b>cmd</b> dans le répertoire en cours.
+
+	</li>
+
+    <li>
+
+    Lorsque vous exécutez une application 32&nbsp;bits a interface graphique, la commande <b>cmd</b> n'attend pas que l'application se ferme pour afficher de nouveau l'invite de commandes. Ceci ne se produit pas si vous exécutez l'application à partir d'un script de commandes.
+
+	</li>
+
+	<li>
+
+	Lorsque vous exécutez une commande dont le premier mot clé ne contient pas d'extension, Cmd.exe utilise la valeur de la variable d'environnement PATHEXT pour déterminer quelles extensions rechercher et dans quel ordre. La valeur par défaut de la variable PATHEXT est&nbsp;:  .COM;.EXE;.BAT;.CMD. La syntaxe est identique à celle de la variable PATH et les différents éléments sont séparés par des points-virgules.	</li>
+
+	<li>
+
+	Lorsque vous recherchez un exécutable et qu'aucune extension ne correspond à votre recherche, la commande <b>start</b> lance la recherche sur les noms des répertoires. Si tel est le cas, <b>start</b> ouvre l'Explorateur dans le répertoire trouvé. 
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour démarrer le programme MonApp à l'invite de commandes et continuer à utiliser la fenêtre d'invite de commandes actuellement ouverte, tapez&nbsp;:</p>
+
+<p>
+
+<b>start monapp</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="assoc.htm">Assoc</a></li><li><a href="ftype.htm">Ftype</a></li><li><a href="cmd.htm">Cmd</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Expand</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<a name="bootcons_expand"></a>
+
+<h1>Expand</h1>
+
+<p>
+
+Extrait un fichier d'un fichier compressé. Utilisez cette commande pour extraire un fichier de pilote d'un fichier CAB ou d'un fichier compressé.</p>
+
+<p>La commande <b>expand</b> assortie des paramètres répertoriés ci-après n'est disponible que si vous utilisez la <a class="glossaire" role="button" tabindex="0" title="Interface de ligne de commande qui propose un jeu restreint de commandes d&#x27;administration utiles pour réparer un ordinateur.">console de récupération</a>. La commande <b>expand</b> associée à des paramètres différents est disponible à partir de l'invite de commandes.</p>
+
+<p>
+
+<b>expand</b> <i>source</i> [<b>/F:</b><i>specfich</i>}] [<i>destination</i>] [<b>/d</b>] [<b>/y</b>]</p>
+
+<p>
+
+<b>Paramètres</b></p>
+
+
+
+<p><i>source</i></p>
+
+<p>
+
+Spécifie le fichier à développer. Utilisez ce paramètre si le fichier source contient un seul fichier. <i>Source</i> peut se composer d'une lettre de lecteur et du signe deux-points, d'un nom de répertoire, d'un nom de fichier ou d'une combinaison de ces éléments. Vous ne pouvez pas utiliser de caractères génériques.</p>
+
+<p>
+
+<b>/f:</b><i>specfich</i></p>
+
+<p>
+
+Si la source contient plus d'un fichier, ce paramètre spécifie le nom du fichier à extraire. Vous pouvez utiliser des caractères génériques pour les fichiers que vous souhaitez extraire.</p>
+
+<p>
+
+<i>destination</i></p>
+
+<p>
+
+Indique le répertoire de destination et/ou le nom du fichier extrait.</p>
+
+<p>
+
+<b>/d</b></p>
+
+<p>
+
+Répertorie les fichiers contenus dans le fichier CAB sans le développer ni en extraire les fichiers.</p>
+
+<p>
+
+<b>/y</b></p>
+
+<p>
+
+Supprime l'invite de remplacement lors du développement ou de l'extraction des fichiers.</p>
+
+
+
+
+
+<p><b>Exemples</b></p>
+
+<p>L'exemple suivant extrait le fichier Msgame.sys du fichier CAB Drivers situé sur un CD-ROM d'installation et le copie dans C:\Windows\System\Drivers&nbsp;:</p>
+
+<p><b>expand d:\i386\driver.cab /f:msgame.sys c:\Windows\system\drivers</b></p> 
+
+<p>L'exemple suivant développe le fichier compressé Access.cp_&nbsp;:</p>
+
+<p><b>expand d:\i386\acces.cp_ c:\Windows\system32\access.cpl</b></p>
+
+<p>L'exemple suivant répertorie tous les fichiers contenus dans le fichier CAB Driver situé sur le CD-ROM d'installation&nbsp;:</p>
+
+<p><b>expand /d d:\i386\driver.cab</b></p>
+
+<p class="important">Important</p>
+
+<ul>
+
+    <li>
+
+Le fichier driver.cab, qui contient la plupart des pilotes fourni par Windows, comprend des centaines de fichiers. Le développement de tous les fichiers de ce fichier CAB sur votre disque dur va prendre du temps et beaucoup d'espace disque. Il est recommandé de n'extraire que le fichier dont vous avez besoin. 
+
+    </li>
+
+	</ul>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+Si la destination n'est pas spécifiée, le fichier est copié dans le répertoire en cours.
+
+    </li>
+
+    <li>
+
+Vous ne pouvez pas spécifier comme destination un média amovible tel qu'une disquette ou un <nobr>CD-ROM</nobr>.
+
+    </li>
+
+</ul> 
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="recovery_console_overview.htm">Vue d&#x27;ensemble de la console de récupération</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

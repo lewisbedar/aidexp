@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: reparsepoint</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: reparsepoint</h1>
+
+<p>Généralement utilisé par les personnels de support technique. Interroge ou supprime des points d'analyse, autrement dit des objets du système de fichiers NTFS qui possèdent un attribut définissable contenant des données contrôlées par l'utilisateur, et qui permettent d'étendre les fonctionnalités du sous-système d'entrée/sortie (E/S). Les points d'analyse sont utilisés comme points de jonction de répertoires et comme points de montage de volumes. Ils sont également utilisés par les pilotes de filtre du système de fichiers pour marquer certains fichiers propres à ce pilote.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil reparsepoint</b> [<b>query</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil reparsepoint</b> [<b>delete</b>] <i>Chemin</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>query</b></dt>
+
+<dd>Extrait les données de point d'analyse associées au fichier ou au répertoire identifié par le handle spécifié.</dd>
+
+
+
+<dt><b>delete</b></dt>
+
+<dd>Supprime un point d'analyse du fichier ou du répertoire identifié par le handle spécifié, mais ne supprime pas ce fichier ou ce répertoire.
+
+
+
+<p class="warning">Avertissement</p>
+
+<ul>
+
+<li><b>fsutil reparsepoint delete</b> ne supprime que le fichier, pas ses points d'analyse. Ceci peut entraîner des problèmes d'ouverture de fichier dans les processus ou les services qui tentent cette opération.</li>
+
+</ul>
+
+</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Sur un volume <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, un fichier ou un répertoire peut contenir un point d'analyse, lequel représente un ensemble de données définies par l'utilisateur. Le format de ces données est compréhensible par le programme chargé de les stocker, ainsi que par un filtre de système de fichiers, que vous installez pour l'interprétation des données et le traitement du fichier. Lorsqu'un programme définit un point d'analyse, il stocke les données correspondantes, ainsi qu'une balise d'analyse, qui identifie de manière unique les données stockées. Lorsque le système de fichiers ouvre un fichier contenant un point d'analyse, il essaie de trouver le filtre de système de fichiers associé au format de données identifié par la balise d'analyse. Si le filtre de système de fichiers est trouvé, celui-ci traite le fichier en fonction des données d'analyse. En l'absence de filtre de système de fichiers, l'opération d'ouverture du fichier échoue.
+
+
+
+<p>Par exemple, les points d'analyse permettent d'implémenter les liens NTFS et le stockage étendu. Le stockage étendu utilise un ensemble de règles définies par l'administrateur pour déplacer les fichiers peu utilisés vers des périphériques de stockage à long terme, tels que des bandes ou des CD-ROM. Il utilise les points d'analyse pour stocker les informations relatives au fichier présent dans le système de fichiers. Ces informations sont stockées dans un fichier stub contenant un point d'analyse dont les données pointent vers le périphérique où se trouve le fichier effectif. Le filtre de système de fichiers peut utiliser ces informations pour extraire le fichier.</p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour extraire les données de point d'analyse associées à C:\Serveur, tapez&nbsp;:</p>
+
+<p><b>fsutil reparsepoint query C:\Serveur</b></p>
+
+
+
+<p>Pour supprimer un point d'analyse du fichier ou répertoire spécifié, utilisez le format suivant&nbsp;:</p>
+
+<p><b>fsutil reparsepoint delete C:\Serveur</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

@@ -1,0 +1,105 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+
+<title>Attribution d'une stratégie IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_25530348"></a><a name="a_sag_IPSecpkc">Attribution d'une stratégie IPSec</a></h1>
+
+<p>Vous pouvez créer et modifier une stratégie IPSec à l'aide du composant logiciel enfichable Stratégies de sécurité IP de la console MMC (Microsoft Management Console). Ce composant permet de gérer la stratégie de manière centralisée (pour les clients Active Directory), en local (sur l'ordinateur où s'exécute le composant logiciel enfichable) ou à distance pour un ordinateur ou un domaine. La console personnalisée peut alors être enregistrée de sorte que vous puissiez la réutiliser à tout moment. Pour plus d'informations, consultez <a id="specLoc" href="ipsec_start_snap-in.htm">Pour démarrer le composant logiciel enfichable Stratégies de sécurité IP</a>.</p>
+
+<p class="note">Remarque</p>
+<ul>
+<li>
+Vous pouvez attribuer une stratégie IPSec à un ordinateur, mais pas à un domaine Active Directory. Pour attribuer une stratégie IPSec dans Active Directory, vous devez recourir à une stratégie de groupe. Pour plus d'informations, consultez <a id="specLoc" href="ipsec_sec_pol_assign_domain_policy.htm">Pour attribuer une stratégie IPSec ou supprimer son attribution dans une stratégie de groupe</a>.
+</li>
+</ul>
+
+<p>Vous pouvez utiliser le composant logiciel enfichable Stratégies de sécurité IP pour gérer les stratégies d'un domaine et de l'ordinateur local. </p> 
+
+<h2><a name="H2_358268273">Stratégies stockées dans Active Directory</a></h2>
+
+<p>Un objet Stratégie de groupe définit les paramètres d'accès, de configuration et d'utilisation des comptes et des ressources. Les stratégies IPSec peuvent être attribuées à l'objet Stratégie de groupe d'un site, d'un domaine ou d'une unité d'organisation. Lorsque la stratégie IPSec est appliquée à l'un des objets Stratégie de groupe de l'objet Active Directory, elle s'étend à tout compte d'ordinateur affecté par cet objet Stratégie de groupe. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble d'Active Directory</a>.</p>
+
+<p>Lors de l'attribution d'une stratégie IPSec dans Active Directory, tenez compte des éléments suivants&nbsp;:</p>
+<ul>
+
+<li>Toutes les stratégies IPSec peuvent être attribuées à n'importe quel niveau de la hiérarchie Active Directory. Cependant, chaque niveau spécifique d'Active Directory ne peut recevoir qu'une seule stratégie IPSec.</li>
+
+<li>Les stratégies IPSec qui sont configurées et appliquées au domaine sont prioritaires par rapport à la stratégie IPSec locale active lorsque cet ordinateur est membre du domaine.</li>
+
+<li>Les stratégies IPSec attribuées à une unité d'organisation Active Directory sont prioritaires sur une stratégie attribuée au niveau du domaine, pour tout ordinateur membre de cette unité d'organisation.</li>
+
+<li>Une unité d'organisation hérite de la stratégie de son unité d'organisation parente, sauf si l'héritage des stratégies a été bloqué explicitement ou lorsqu'une stratégie lui est attribuée explicitement.</li>
+
+<li>Les stratégies IPSec d'unités d'organisation différentes ne sont jamais fusionnées.</li>
+
+<li>Attribuez toujours les stratégies au niveau le plus élevé possible de la hiérarchie Active Directory, afin de réduire les tâches de configuration et d'administration requises.</li>
+
+<li>Une stratégie IPSec peut rester active, même après la suppression de l'objet Stratégie de groupe auquel elle est attribuée. Vous devez par conséquent supprimer l'attribution de la stratégie IPSec avant de supprimer l'objet qui la représente. Pour éviter tout problème, procédez comme suit&nbsp;:</li>
+
+<ol>
+<li>
+Supprimez l'attribution de la stratégie IPSec dans l'objet Stratégie de groupe.
+</li>
+<li>
+Attendez 24&nbsp;heures, pour être certain que la modification a été propagée.
+</li>
+<li>
+Supprimez l'objet Stratégie de groupe.
+</li>
+</ol>
+
+<p>Si vous supprimez l'objet Stratégie de groupe sans respecter cette procédure, les ordinateurs qui figurent dans le conteneur Active Directory auquel est attribuée la stratégie IPSec risquent de considérer que celle-ci est impossible à localiser et de continuer à utiliser une copie en cache.</p>
+
+
+<li>La sauvegarde et la restauration de la stratégie de groupe dans Active Directory doit également inclure les stratégies IPSec, par souci de cohérence.</li>
+
+</ul>
+
+<p>L'Agent de stratégie IPSec d'un ordinateur Windows&nbsp;XP Professionnel interroge Active Directory afin d'obtenir les éventuelles mises à jour de la stratégie IPSec attribuée. Cette interrogation ne détecte pas une modification au niveau de l'appartenance à un domaine ou à une unité d'organisation, ni l'attribution ou la suppression de l'attribution d'une nouvelle stratégie. Ces événements sont détectés lorsque le service Winlogon procède à des interrogations (par défaut, toutes les 90&nbsp;minutes) au sujet d'éventuelles modifications apportées à la stratégie de groupe. Le service Winlogon découvre ces changements et avertit l'Agent de stratégie IPSec&nbsp;; les modifications sont appliquées ensuite.</p>
+ 
+
+<p>Pour plus d'informations sur l'attribution d'une stratégie IPSec à des objets d'Active Directory, consultez <a id="specLoc" href="ipsec_sec_pol_assign_domain_policy.htm">Pour attribuer une stratégie IPSec ou supprimer son attribution dans une stratégie de groupe</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+L'intégration de stratégies IPSec à Active Directory qui est décrite ici ne s'applique pas aux ordinateurs Windows&nbsp;XP Édition familiale.
+</li>
+<li>Vous ne pouvez pas administrer une stratégie IPSec basée sur Active Directory à partir d'un ordinateur Windows&nbsp;XP Édition familiale.</li>
+</ul>
+
+<h2><a name="H2_358270529">Stratégie de l'ordinateur local</a></h2>
+
+<p>Chaque ordinateur <noloc>Windows&nbsp;XP</noloc> ne possède qu'un seul objet Stratégie de groupe local, souvent appelé stratégie de l'ordinateur local. Grâce à cet objet Stratégie de groupe local, les paramètres relatifs à la stratégie de groupe peuvent être conservés sur des ordinateurs individuels, que ces derniers fassent ou non partie d'un domaine Active Directory. L'objet Stratégie de groupe local peut être remplacé par des objets Stratégie de groupe associés à des sites, des domaines ou des unités d'organisation de l'environnement Active Directory. Sur un réseau dépourvu de domaine Active Directory (sans contrôleur de domaine Windows&nbsp;2000), les paramètres de l'objet Stratégie de groupe local déterminent le comportement d'IPSec puisqu'ils ne sont pas remplacés par d'autres objets Stratégie de groupe.</p>
+
+<p>Pour plus d'informations sur l'attribution d'une stratégie IPSec en local, consultez <a id="specLoc" href="ipsec_pol_activate.htm">Pour attribuer une stratégie IPSec à un ordinateur ou supprimer cette attribution</a>.</p>
+
+<p>Pour plus d'informations sur la Stratégie de groupe, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble de la stratégie de groupe</a>.</p>
+
+</body>
+</html>
+
+ 

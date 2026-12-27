@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Espaces de nom et classes d'alias</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1><a name="Aliases_Defaults">Espaces de nom et classes d'alias</a></h1>
+
+
+
+<p>Les alias par défaut de la ligne de commande WMI figurent dans l'espace de nom root\Cli. Vous pouvez ajouter des alias dans cet espace de nom ou en définir dans d'autres espaces de nom. Si vous définissez des alias dans d'autres espaces de nom, vous devez utiliser l'option <b>/ROLE</b> pour spécifier ces espaces de nom avec la ligne de commande WMI.</p>
+
+
+
+<h2>MSFT_CliAlias</h2>
+
+
+
+<p>La classe principale du schéma est MSFT_CliAlias. Les instances de cette classe sont des alias. Une instance MSFT_CliAlias présente les propriétés suivantes&nbsp;:</p>
+
+<ul>
+
+    <li>
+
+    FriendlyName&nbsp;: nom de l'alias. Ce nom doit être unique.
+
+    </li>
+
+    <li>
+
+    Description&nbsp;: description de l'alias. Cette description s'affiche lorsque la syntaxe <b>/?</b> est saisie à partir de la ligne de commande WMI.
+
+    </li>
+
+    <li>
+
+    Formats&nbsp;: liste contenant le nom et une liste de propriétés (objets de la classe MSFT_CliProperty) à afficher pour chacun des formats. Tous les formats sont des objets de la classe MSFT_CliFormat.
+
+    </li>
+
+    <li>
+
+    Verbs&nbsp;: liste contenant les différents comportements disponibles par le biais de l'alias considéré. Les comportements se présentent sous deux formes&nbsp;: 
+
+	<ul>
+
+    	<li>
+
+	    les verbes standard, directement pris en charge par l'utilitaire&nbsp;;
+
+	    </li>
+
+	    <li>
+
+	    les verbes utilisateur, qui doivent correspondre à une méthode définie pour la cible de l'alias.
+
+    	</li>
+
+	</ul>
+
+	Tous les verbes sont des objets de la classe MSFT_CliVerb.
+
+    </li>
+
+    <li>
+
+    Qualifiers&nbsp;: liste dont les qualificateurs sont quasiment identiques aux qualificateurs WMI. Tous les qualificateurs sont des objets de la classe MSFT_Qualifier.
+
+    </li>
+
+    <li>
+
+    Target&nbsp;: expression WQL, sans clause WHERE, qui indique la classe et les propriétés de celle-ci auxquelles l'alias s'applique.
+
+    </li>
+
+    <li>
+
+    PWhereclause&nbsp;: clause WHERE facultative qui restreint la cible. Elle peut contenir des valeurs de substitution qui sont les paramètres de l'alias. Les valeurs de substitution sont indiquées par <b>#</b>. Si plusieurs paramètres sont requis, chacun est affecté du marqueur #.
+
+    </li>
+
+    <li>
+
+    Connection&nbsp;: informations détaillées indiquant les ordinateurs auxquels se connecter, la stratégie de sécurité à utiliser, etc. Si aucune connexion n'est spécifiée, les ordinateurs devant être utilisés sont indiqués par la valeur de <b>/NODE</b> et l'espace de nom correspond à la valeur de <b>/NAMESPACE</b>. Si aucun nom d'utilisateur et mot de passe ne sont fournis, les valeurs de <b>/USER</b> et de <b>/PASSWORD</b> sont utilisées (si elles sont disponibles, sinon c'est le compte d'utilisateur qui est utilisé). Connection est un objet de la classe MSFT_CliConnection.
+
+    </li>
+
+</ul>
+
+
+
+<h2>Classes des propriétés MSFT_CliAlias</h2>
+
+
+
+Les classes suivantes permettent de définir les objets utilisés dans les propriétés de la classe MSFT_CliAlias.
+
+
+
+<h3>MSFT_CliFormat</h3>
+
+Utilisée dans les alias.
+
+ 
+
+<p>La classe MSFT_CliFormat définit un format nommé qui détermine l'ensemble de propriétés que doit afficher l'utilitaire lorsque la commande <b>LIST</b> est utilisée. Chaque instance de MSFT_CliFormat possède un nom, une liste de propriétés et une propriété Format qui contient le nom d'une feuille de style (fichier XSL) à utiliser pour la mise en forme de l'affichage des propriétés. </p>
+
+
+
+<h3>MSFT_CliProperty</h3>
+
+Utilisée dans les formats.
+
+ 
+
+<p>Chaque instance de MSFT_CliFormat contient une liste d'instances de MSFT_CliProperty. Les instances de la classe MSFT_CliProperty définissent l'ensemble de propriétés à afficher pour un format donné. Chaque instance de MSFT_CliProperty possède une dérivation qui peut être une constante, le nom d'une propriété ou une commande <b>GET</b> de la ligne de commande WMI. Chaque instance de MSFT_CliProperty possède également une description localisée.</p>
+
+
+
+<p>Les formats sont associés à un fichier XSL spécifique par la propriété NAME de l'objet format. FULL, BRIEF et INSTANCE correspondent à des fichiers XSL particuliers et NAME peut désigner le nom d'un fichier XSL personnalisé.
+
+</p>
+
+<h3>MSFT_CliVerb</h3>
+
+Utilisée dans les alias.
+
+ 
+
+<p>Les instances de la classe MSFT_CliVerb représentent les verbes définis pour l'alias. Les verbes sont des verbes standard (<b>GET</b>, <b>LIST</b>, <b>CALL</b> et <b>SET</b>) ou définis par l'utilisateur. Des descriptions et des utilisations sont associées aux verbes standard, mais pas de paramètres.</p>
+
+
+
+
+
+<h3>MSFT_CliParam</h3>
+
+Utilisée dans les verbes.
+
+ 
+
+<h3>MSFT_CliQualifier</h3>
+
+Utilisée dans les alias et dans les verbes. Les qualificateurs de la ligne de commande WMI remplissent les mêmes fonctions que les qualificateurs WMI.
+
+  
+
+<h3>MSFT_CliConnection</h3>
+
+Utilisée dans les alias.
+
+ 
+
+<h2>Autres classes d'alias</h2>
+
+
+
+Les classes suivantes sont utilisées avec les fonctionnalités de la ligne de commande WMI qui n'impliquent pas la classe MSFT_CliAlias.
+
+
+
+<h3>MSFT_CliTranslateTable</h3>
+
+Utilisée avec les options de verbe <b>GET /TRANSLATE</b> et <b>LIST /TRANSLATE</b>. La seule table de traduction fournie avec la ligne de commande WMI est BasicXml.
+
+
+
+<h3>MSFT_CliTranslateTableEntry</h3>
+
+Utilisée dans la table de traduction.
+
+
+
+<h3>MSFT_CliSeeAlso</h3>
+
+<p>L'association MSFT_CliSeeAlso établit une relation entre un alias et tous les alias ayant un rapport fonctionnel avec celui-ci. Vous pouvez étendre le schéma d'alias afin de classer et de parcourir les alias de différentes façons.</p>
+
+
+
+<p>La prochaine version de cette aide comprendra des informations plus détaillées sur cette classe.</p>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+    Lorsque vous explorez les espaces de nom des rôles à l'aide d'outils de navigation WMI (tels que CIM Studio), seules les classes MSFT_CliAlias et MSFT_CliTranslateTable présentent des instances. Leurs propriétés peuvent comprendre des objets des autres classes, mais celles-ci ne possèdent pas d'instances propres. CliSeeAlso peut également faire exception à cette règle.
+
+    </li>
+
+    <li>
+
+    Par conséquent, lorsque vous créez des alias, vous créez essentiellement des instances dans la classe MSFT_CliAlias. Vous créez des instances des autres classes en tant que propriétés de la classe MSFT_CliAlias ou de ses propriétés.
+
+    </li>
+
+</ul>
+
+</body>
+
+</html>
+
+
+

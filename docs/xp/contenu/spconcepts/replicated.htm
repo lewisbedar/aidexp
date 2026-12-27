@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Stratégie de groupe dans des environnements répliqués</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_52299363"></a>Stratégie de groupe dans des environnements répliqués</h1>
+
+<p>Dans un domaine contenant plusieurs contrôleurs de domaine, les informations <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> mettent un certain temps à se propager d'un contrôleur à un autre. Cette rubrique décrit le mécanisme de <a class="glossaire" role="button" tabindex="0" title="Processus de copie des données d&#x27;un magasin de données ou d&#x27;un système de fichiers sur plusieurs ordinateurs afin de synchroniser les données. Active Directory assure une réplication multimaître du répertoire entres les contrôleurs de domaine d&#x27;un domaine donné. Les réplicas du répertoire sur chaque contrôleur de domaine sont inscriptibles. Cela permet d&#x27;appliquer les mises à jour à n&#x27;importe quel réplica d&#x27;un domaine donné. Le service de réplication copie automatiquement les modifications d&#x27;un réplica donné sur tous les autres réplicas.">réplication</a> tel qu'il s'applique à la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>.</p>
+
+
+<p>Par défaut, les <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objets Stratégie de groupe</a> sont créés ou modifiés uniquement sur le contrôleur de domaine détenant le jeton maître d'opérations de l'émulateur du <a class="glossaire" role="button" tabindex="0" title="Dans un domaine Windows NT Server 4.0 ou version antérieure, l&#x27;ordinateur qui exécute Windows NT Server, qui authentifie les ouvertures de session sur le domaine et maintient la base de données d&#x27;annuaire pour un domaine. Le contrôleur principal de domaine gère les modifications apportées aux comptes de tous les ordinateurs d&#x27;un domaine. Il est le seul ordinateur à recevoir directement ces modifications. Un domaine ne peut posséder qu&#x27;un seul contrôleur principal de domaine. Dans cette version de Windows, un des contrôleurs de domaune dans chaque domaine est identifié comme contrôleur de domaine principal pour des raisons de compatibilité avec Windows NT 4.0 et les versions antérieures de Windows NT.">contrôleur de domaine principal (PDC)</a>. Ce jeton se déplace d'un contrôleur de domaine à un autre au fur et à mesure que les informations Active Directory sont répliquées pour garantir une synchronisation constante des contrôleurs de domaine. </p>
+
+<p>Pour qu'un objet Stratégie de groupe puisse être lié à une unité d'organisation, cette dernière doit être répliquée sur le contrôleur de domaine détenant le jeton&nbsp;; les paramètres Stratégie de groupe peuvent alors être appliqués. Un administrateur qui utilise <a class="glossaire" role="button" tabindex="0" title="Outil d&#x27;administration conçu pour exécuter des tâches d&#x27;administration journalières d&#x27;Active Directory. Il s&#x27;agit notamment de créer, supprimer, modifier, déplacer et définir des autorisations pour les objets stockés dans l&#x27;annuaire. Il s&#x27;agit notamment des objets suivants : unités organisationnelles, utilisateurs, contacts, groupes, ordinateurs, imprimantes et objets de fichiers partagés.">Utilisateurs et ordinateurs Active Directory</a> peut créer une <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a> sur n'importe quel contrôleur de domaine.</p>
+
+<p>Ces considérations prennent toute leur importance lorsque les liaisons intra-domaine sont lentes.</p>
+
+<h2><a name="H2_52300482"></a>Options s'appliquant à la sélection d'un contrôleur de domaine</h2>
+
+<p>Lorsque vous cliquez sur le nom de l'objet Stratégie de groupe dans l'arborescence de la console Stratégie de groupe (Stratégie <i>Nom de l'objet Stratégie de groupe</i> [<i>nom_contrôleur_domaine.nom_domaine</i>]), le menu <b>Affichage</b> contient une commande appelée <b>Options du contrôleur de domaine</b>. Cette option appelle la boîte de dialogue <b>Options pour la sélection du contrôleur de domaine</b> dans laquelle vous pouvez spécifier le contrôleur de domaine à utiliser pour modifier la Stratégie de groupe. Les options de la boîte de dialogue sont les suivantes :
+</p>
+<ul>
+<li><b>Celui avec le jeton maître d'opérations pour l'émulateur PDC&nbsp;:</b> Il s'agit de l'option par défaut, à utiliser de préférence, car elle est la plus fiable en matière de sécurité des données.</li>
+<li><b>Celui utilisé par les composants logiciels enfichables d'Active Directory&nbsp;:</b> Cette option utilise le même contrôleur de domaine que l'utilitaire à partir duquel la console Stratégie de groupe a été lancée, si vous avez utilisé cette méthode pour démarrer la Stratégie de groupe. </li>
+<li><b>Utiliser tout contrôleur de domaine disponible&nbsp;:</b> Cette option permet au composant logiciel enfichable Stratégie de groupe de choisir un contrôleur de domaine disponible. Il s'agit de l'option la plus aléatoire, puisqu'en théorie, plusieurs administrateurs différents peuvent modifier le même objet Stratégie de groupe simultanément, avec des résultats indéterminés. D'un autre côté, si vous utilisez cette option, il est probable qu'un contrôleur de domaine soit sélectionné sur le site local. Si un seul administrateur peut gérer la Stratégie de groupe d'un vaste domaine composé de plusieurs sites, le gain en performances peut être intéressant.</li>
+</ul>
+
+<h2><a name="H2_52301824"></a>Sélection d'un contrôleur de domaine par la Stratégie de groupe</h2>
+<p>Outre l'option <b>Options du contrôleur de domaine</b>, il existe également un paramètre Stratégie de groupe permettant de sélectionner un contrôleur de domaine. Il fait partie du modèle d'administration System.adm, chargé par défaut dans la console Stratégie de groupe.</p>
+
+Ce paramètre de stratégie de groupe se trouve dans la console Stratégie de groupe.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+
+			<li class="branch">Configuration utilisateur</li>
+
+			<li class="branch">Modèles d'administration</li>
+
+			<li class="branch">Système</li>
+
+			<li class="branch">Stratégie de groupe</li>
+
+		</ul>
+	</div>
+
+Dans le volet d'informations, double-cliquez sur <b>Sélection du contrôleur de domaine de la stratégie de groupe</b>, puis sélectionnez le paramètre souhaité dans la liste déroulante.
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="slowlinks.htm">Stratégie de groupe sur des liaisons lentes</a>, <a id="specLoc" href="sites.htm">Stratégie de groupe sur des sites</a> et <a id="specloc" href="gpe_resources.htm">Ressources</a>.</p>
+
+</body>
+</html>
+
+
+

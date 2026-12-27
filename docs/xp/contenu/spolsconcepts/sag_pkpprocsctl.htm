@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Créer une liste de certificats de confiance pour un objet Stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<p class="proclabel">Pour créer une liste de certificats de confiance pour un objet Stratégie de groupe</p>
+<ol>
+<li>
+Ouvrez une session sur un domaine pour lequel vous disposez de privilèges d'administration pour gérer l'objet Stratégie de groupe que voulez modifier.</li>
+<li>
+Ouvrez l'objet Stratégie de groupe que vous souhaitez modifier.</li>
+
+<li>Dans l'arborescence de la console, cliquez sur <b>Approbation de l'entreprise</b>.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet de stratégie</i></li>
+
+			<li class="branch">Configuration ordinateur</li> 
+
+			<li class="branch">Paramètres Windows</li> 
+	
+			<li class="branch">Paramètres de sécurité</li>
+
+			<li class="branch">Stratégies de clé publique</li> 
+
+			<li class="branch">Approbation de l'entreprise</li>
+		</ul>
+	</div>
+	</li>
+
+<li>
+Dans le menu <b>Action</b>, pointez sur <b>Nouveau</b> puis cliquez sur <b>Liste de certificats de confiance</b>. L'Assistant Liste de certificats de confiance démarre. Suivez les étapes de l'Assistant pour créer une liste de certificats de confiance pour l'objet de stratégie de groupe.
+</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour ouvrir un objet Stratégie de groupe, consultez Rubriques connexes.
+</li>
+<li>
+Pour utiliser cette procédure, vous devez disposer de privilèges d'administration pour l'objet Stratégie de groupe.
+</li>
+<li>
+   Cette procédure ne s'applique pas aux objets de stratégie locale.
+    </li>
+<li><p>Pour utiliser l'Assistant Liste de certificats de confiance, vous avez besoin des informations suivantes&nbsp;:</p>
+<ul>
+<li>
+Les objectifs des certificats pour cette <a class="glossaire" role="button" tabindex="0" title="Liste signée de certificats émis par des Autorités de certification racine qu&#x27;un administrateur estime dignes de confiance pour des rôles désignés, tels que l&#x27;authentification du client ou la messagerie électronique sécurisée.">liste de certificats de confiance (CTL)</a>. Pour plus d'informations sur les objectifs des listes des certificats de confiance, consultez <a id="specLoc" href="sag_pkpusectl.htm">Utilisation de la stratégie d'approbation d'entreprise</a>.</li>
+<li>
+Les certificats que vous voulez ajouter à la liste des certificats de confiance. Vous pouvez ajouter des certificats depuis le magasin de certificats de l'ordinateur local ou depuis un fichier. Les formats de fichiers acceptés à partir desquels vous pouvez importer un certificat sont&nbsp;: fichier de <a class="glossaire" role="button" tabindex="0" title="Version 3 de la recommandation X.509 de l&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; relative à la syntaxe et au format des certificats. Il s&#x27;agit du format standard des certificats utilisés par les processus de Windows XP. &lt;p&gt;Un certificat X.509 comprend la clé publique et des informations sur la personne ou l&#x27;entité à laquelle le certificat est délivré, des informations relatives au certificat, ainsi que des informations facultatives sur l&#x27;Autorité de certification qui délivre le certificat.&lt;/p&gt;">certificat X.509v3</a> (.cer, .crt), fichier <a class="glossaire" role="button" tabindex="0" title="Standard de syntaxe de message cryptographique. Il s&#x27;agit d&#x27;une syntaxe générale, développée et gérée par RSA Data Security, Inc., pour les données auxquelles la cryptographie peut être appliquée, notamment les signatures numériques et le cryptage. Fournit également une syntaxe pour la dissémination des certificats ou des listes de révocation de certificats.">PKCS&nbsp;#7</a> (.spc, .p7b) ou fichier Magasin de certificats sérialisés Microsoft (.sst).</li>
+<li>
+Un certificat destiné à la Signature de liste d'approbation et la clé privée qui y est associée dans votre magasin de certificats personnel. Pour des instructions générales sur la façon de demander un certificat, consultez <a id="specLoc" href="../cmconcepts/sag_cmprocsreqcert.htm">Demander un certificat</a>.</li>
+<li>
+Facultativement, vous pouvez entrer une URL de service d'horodatage pour horodater la liste de certificats de confiance.</li>
+</ul>
+</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_pkpunctl.htm">Stratégie d&#x27;approbation d&#x27;entreprise</a></li><li><a href="sag_pkpusectl.htm">Utilisation de la stratégie d&#x27;approbation d&#x27;entreprise</a></li><li><a href="../spconcepts/gpedit_start.htm">Méthodes disponibles pour ouvrir le composant logiciel enfichable Stratégie de groupe.</a></li><li><a href="../spconcepts/gpedit_startfromds.htm">Ouvrir une stratégie de groupe à partir de Utilisateurs et ordinateurs Active Directory</a></li><li><a href="../spconcepts/gpedit_startfromadsitemgr.htm">Ouvrir une stratégie de groupe à partir de Sites et services Active Directory</a></li><li><a href="../spconcepts/gpedit_startstandalone.htm">Ouvrir une stratégie de groupe en tant que composant logiciel enfichable MMC autonome</a></li><li><a href="../mmc/mmc_author_tree_add_extension.htm">Ajouter un composant logiciel enfichable d&#x27;extension à une console MMC</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+
+</body>
+</html>
+
+
+
+ 

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Paramètre Intervalle maximal de tentatives de découverte de contrôleur de domaine initial pour les appelants en arrière plan</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Paramètre Intervalle maximal de tentatives de découverte de contrôleur de domaine initial pour les appelants en arrière plan</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session réseau\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Lorsque les applications effectuant des recherches périodiques de contrôleurs de domaine ne peuvent pas trouver de contrôleur de domaine, la valeur définie dans ce paramètre détermine l'intervalle maximal entre tentatives autorisé.</p><p>Par exemple, les intervalles entre tentatives peuvent être définis à 10 minutes, puis 20 minutes et ensuite 40 minutes, but lorsque l'intervalle atteint la valeur définie dans ce paramètre, cette valeur devient l'intervalle entre tentatives pour toutes les tentatives suivantes jusqu'à ce que la valeur définie dans le paramètre Tentative finale de découverte de contrôleur de domaine est atteinte.</p><p>La valeur par défaut pour ce paramètre est 60 minutes (60*60). La valeur maximale pour ce paramètre est 49 jours (0x4294967). La valeur minimale pour ce paramètre est 0.</p><p>Si la valeur pour ce paramètre est inférieure à la valeur spécifiée pour le paramètre Tentative initiale de découverte de contrôleur de domaine, le paramètre Tentative initiale de découverte de contrôleur de domaine est utilisé.</p><p>Avertissement : si la valeur pour ce paramètre est trop grande, un client peut utiliser des périodes de recherche de contrôleur de domaine trop importante.</p><p>Si la valeur pour ce paramètre est trop petite et que le contrôleur de domaine n'est pas disponible, les tentatives fréquentes peuvent produire un trafic réseau excessif.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+<title>Installation de plusieurs systèmes d'exploitation sur votre ordinateur</title>
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="dual_booting">Installation de plusieurs systèmes d'exploitation sur votre ordinateur</a>
+</h1>
+
+<p>Vous pouvez installer plusieurs systèmes d'exploitation sur votre ordinateur et choisir, à chaque démarrage, celui que vous voulez utiliser. On parle alors souvent de configuration à <a class="glossaire" role="button" tabindex="0" title="Configuration d&#x27;ordinateur capable de démarrer deux systèmes d&#x27;exploitation différents.">double amorçage</a> ou à <a class="glossaire" role="button" tabindex="0" title="Configuration d&#x27;ordinateur qui exécute deux systèmes d&#x27;exploitation ou davantage.">amorçage multiple</a>. <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> prend en charge l'amorçage multiple avec <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;3.1</noloc>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;NT&nbsp;3.51</noloc>, <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<h2>Volumes de disque et format de disque</h2>
+
+<p>Chaque système d'exploitation doit être installé sur un <a class="glossaire" role="button" tabindex="0" title="Zone de stockage d&#x27;un disque dur. Un volume est formaté conformément à un système de fichiers (notamment FAT ou NTFS) et se voit attribuer une lettre de lecteur. Vous pouvez aussi afficher le contenu d&#x27;un volume en cliquant sur son icône dans l&#x27;Explorateur Windows ou Poste de travail. Un disque dur peut comporter plusieurs volumes et les volumes peuvent s&#x27;étendre de manière fractionnée sur plusieurs disques.">volume</a> distinct de votre ordinateur. De plus, le <a class="glossaire" role="button" tabindex="0" title="Volume qui contient le système d&#x27;exploitation Windows et ses fichiers de prise en charge. Le volume d&#x27;amorçage peut être le même que le volume système (mais pas nécessairement).">volume d'amorçage</a> doit être formaté avec le <a class="glossaire" role="button" tabindex="0" title="Dans un système d&#x27;exploitation, structure d&#x27;ensemble au sein de laquelle les fichiers sont nommés, stockés et organisés. NTFS, FAT et FAT32 sont des types de systèmes de fichiers.">système de fichiers</a> adéquat. Si vous n'avez qu'un seul volume, vous devez repartitionner et reformater votre disque dur afin que chaque installation puisse conserver ses propres informations de configuration et fichiers.</p>
+
+<p>Si vous souhaitez installer <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> avec <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> ou <noloc>Windows&nbsp;2000</noloc>, le volume d'amorçage doit être formaté avec le système de fichiers <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a> et non <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, car <noloc>Windows&nbsp;95</noloc> et <noloc>Windows&nbsp;98</noloc> doivent être installés sur le volume d'amorçage lorsque plusieurs systèmes d'exploitation sont installés et FAT est le seul système de fichiers pris en charge par ces systèmes. <noloc>Windows&nbsp;95&nbsp;OSR2</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> prennent en charge les volumes FAT32.</p>
+
+<p>Toutefois, si vous formatez un volume <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> avec un système de fichiers autre que NTFS, vous perdez toutes les fonctionnalités spécifiques à NTFS. Vous perdez ainsi certaines fonctionnalités de <span class="reuse" id="windowsxp">XOX</span> telles que la sécurité du système de fichiers, les paramètres du système de fichiers de cryptage (EFS), les quotas de disque et le stockage étendu. De même, <noloc>Windows&nbsp;95</noloc> et <noloc>Windows&nbsp;98</noloc> ne peuvent pas reconnaître une partition NTFS et l'identifient comme partition inconnue. Par conséquent, si vous formatez une partition <noloc>Windows&nbsp;98</noloc> avec FAT et une partition <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> avec NTFS, vous ne pourrez pas accéder aux fichiers de la partition NTFS pendant l'exécution de <noloc>Windows&nbsp;98</noloc>, ni même les voir.</p> 
+<table width="100%">
+<tr>
+<th>Système d'exploitation</th>
+<th>Système de fichiers pris en charge</th>
+</tr>
+<tr>
+<td><nobr>MS-DOS</nobr></td>
+<td>FAT</td>
+</tr>
+<tr>
+<td><noloc>Windows&nbsp;3.1</noloc></td>
+<td>FAT</td>
+</tr>
+<tr>
+<td><noloc>Windows&nbsp;95</noloc></td>
+<td>FAT</td>
+</tr>
+<tr>
+<td><noloc>Windows&nbsp;95&nbsp;OSR2</noloc></td>
+<td>FAT, FAT32</td>
+</tr>
+<tr>
+<td><noloc>Windows&nbsp;98</noloc></td>
+<td>FAT, FAT32</td>
+</tr>
+<tr>
+<td><noloc>Windows&nbsp;2000</noloc></td>
+<td>FAT32, NTFS</td>
+</tr>
+<tr>
+<td><noloc><span class="reuse" id="windowsxp">XOX</span></noloc></td>
+<td>FAT32, NTFS</td>
+</tr>
+</table>
+
+<p><a class="deplier" href="#">Comment créer un système à amorçage multiple comprenant <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc></a></p>
+
+<div class="expand">
+
+<p>Vous risquerez moins de rencontrer des problèmes d'installation d'un système à amorçage multiple comprenant <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> si vous installez ces systèmes d'exploitation dans l'ordre suivant&nbsp;: <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, puis <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</p>
+
+<p>Si <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> est installé sur un volume formaté avec FAT, et que vous avez un autre volume disponible formaté avec FAT ou FAT32, vous pouvez installer <noloc>Windows&nbsp;98</noloc> sur le volume libre sans reformater votre disque dur.</p>
+
+<p>Après avoir vérifié que votre disque dur est formaté avec le système de fichiers correct, effectuez l'une des actions suivantes&nbsp;:</p>
+
+<ul>
+<li>Si vous souhaitez un système à amorçage multiple comprenant <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, installez <nobr>MS-DOS</nobr>, puis <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, puis <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+<li>Si vous souhaitez un système à double amorçage comprenant seulement <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, installez <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, puis installez <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+</ul>
+
+<p class="important">Important</p>
+
+<p>Avant de créer une configuration à amorçage multiple comprenant <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> et un autre système d'exploitation, comme <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, prenez les précautions suivantes&nbsp;:</p>
+
+<ul>
+<li>Chaque système d'exploitation doit être installé sur un volume distinct. <noloc>Microsoft</noloc> ne prend pas en charge l'installation de plusieurs systèmes d'exploitation sur le même volume.</li>
+<li>Si nous n'avez qu'un seul volume, vous devez reformater et repartitionner votre disque dur de manière à définir plusieurs volumes avant de commencer à créer une configuration à amorçage multiple, sauf si vous installez simplement une autre copie de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+<li>Vous ne pouvez pas installer à la fois <noloc>Windows&nbsp;95</noloc> et <noloc>Windows&nbsp;98</noloc> dans une configuration à amorçage multiple. <noloc>Windows&nbsp;98</noloc> est une mise à niveau de <noloc>Windows&nbsp;95</noloc> et essaiera de ce fait d'utiliser le même fichier d'amorçage.</li>
+<li>Vous devez installer <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> après <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> afin d'empêcher <nobr>MS-DOS</nobr> ou <noloc>Windows&nbsp;95</noloc> de remplacer le secteur d'amorçage et les fichiers de démarrage de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+<li>Il est déconseillé d'installer <span class="reuse" id="windowsxp">XOX</span>  sur un disque compressé, si celui-ci n'a pas été compressé à l'aide de l'utilitaire de compression NTFS.</li>
+<li>Vous devez utiliser un nom d'ordinateur différent pour chaque système d'exploitation si l'ordinateur fait partie d'un <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a> Windows&nbsp;2000 ou <span class="reuse" id="windowsxp">XOX</span> sécurisé.</li>
+</ul>
+</div>
+
+<p><a class="deplier" href="#">Comment créer un système à amorçage multiple comprenant Windows&nbsp;NT&nbsp;4.0 et <span class="reuse" id="windowsxp">XOX</span></a></p>
+
+<div class="expand">
+
+<p>L'utilisation d'un système à amorçage multiple comprenant Windows&nbsp;NT&nbsp;4.0 et <span class="reuse" id="windowsxp">XOX</span>  n'est pas recommandée comme solution à long terme. La mise à jour NTFS du Service Pack&nbsp;4 pour Windows&nbsp;NT&nbsp;4.0 n'est fournie que pour vous permettre d'évaluer <span class="reuse" id="windowsxp">XOX</span> en vue d'une mise à niveau.
+</p>
+
+<p>Après avoir vérifié que votre disque dur est formaté avec le système de fichiers correct, installez Windows&nbsp;NT&nbsp;4.0, puis <span class="reuse" id="windowsxp">XOX</span>.</p>
+
+<p class="important">Important</p>
+
+<p>Avant de créer une configuration à amorçage multiple comprenant <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> et un autre système d'exploitation, comme <nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>, prenez les précautions suivantes&nbsp;:</p>
+
+<ul>
+<li>Chaque système d'exploitation doit être installé sur un volume distinct. <noloc>Microsoft</noloc> ne prend pas en charge l'installation de plusieurs systèmes d'exploitation sur le même volume.</li>
+<li>Si nous n'avez qu'un seul volume, vous devez reformater et repartitionner votre disque dur de manière à définir plusieurs volumes avant de commencer à créer une configuration à amorçage multiple, sauf si vous installez simplement une autre copie de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+<li>Si vous souhaitez installer une combinaison de systèmes d'exploitation comprenant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> avec <noloc>Windows</noloc>&nbsp;2000 ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> comme seul système d'exploitation installé, vous devez vérifier que le Service Pack&nbsp;4 de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> est installé. <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> mettra automatiquement à niveau les partitions NTFS qu'il trouve sur votre système vers la version de NTFS utilisée dans Windows&nbsp;2000 et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Cependant, Windows &nbsp;NT&nbsp;4.0 exige que le Service Pack&nbsp;4 soit capable de lire et d'écrire des fichiers sur un volume formaté avec la version de NTFS utilisée dans Windows&nbsp;2000 et <span class="reuse" id="windowsxp">XOX</span>.</li>
+<li>Il est déconseillé d'installer <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> sur un disque compressé, si celui-ci n'a pas été compressé à l'aide de l'utilitaire de compression NTFS.</li>
+<li>Vous devez utiliser un nom d'ordinateur différent pour chaque système d'exploitation si l'ordinateur fait partie d'un <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a> Windows&nbsp;2000 ou <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> sécurisé.</li>
+</ul>
+</div>
+<h2>Installation de programmes sur plusieurs systèmes d'exploitation</h2>
+
+<p>Vous devez traiter chaque système d'exploitation comme une entité distincte. Tous les programmes et les pilotes que vous voulez utiliser doivent être installés séparément pour chaque système d'exploitation sous lequel vous allez les utiliser. Par exemple, si vous souhaitez utiliser <noloc>Microsoft Word</noloc> sur le même ordinateur sous <noloc>Windows&nbsp;98</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>, vous devez démarrer <noloc>Windows&nbsp;98</noloc> et installer <noloc>Microsoft Word</noloc>. Ensuite, vous devez redémarrer l'ordinateur, en exécutant cette fois <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> et installer de nouveau <noloc>Microsoft Word</noloc>.</p>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>Si plusieurs systèmes d'exploitation sont installés sur votre ordinateur, vous pouvez définir celui que vous voulez utiliser par défaut au démarrage de votre ordinateur. <noloc><span class="reuse" id="para4">XOX</span></noloc></li>
+<li><noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc> peuvent reconfigurer les paramètres matériels lors de leur première utilisation. Vous risquez alors de rencontrer des problèmes de configuration au démarrage de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="../sysdm/sysdm_advancd_startrecover_default_os.htm">Spécifier le système d&#x27;exploitation par défaut pour le démarrage</a></li><li><a href="../sysdm/code_signing.htm">Signature du pilote pour Windows</a></li></ul></p>
+
+</body>
+</html>
+

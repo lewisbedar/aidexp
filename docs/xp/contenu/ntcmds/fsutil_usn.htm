@@ -1,0 +1,279 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: usn</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: usn</h1>
+
+<p>Généralement utilisé par les personnels de support technique. Gère le journal de modification des numéros de séquence de mise à jour, qui fournit un enregistrement persistant de toutes les modifications apportées aux fichiers du volume. Au fur et à mesure que des fichiers, répertoires et autres objets <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> sont ajoutés, supprimés et modifiés, NTFS entre un enregistrement dans le journal de modification USN pour chaque volume de l'ordinateur. Chaque enregistrement indique le type de modification et l'objet modifié. Les nouveaux enregistrements sont ajoutés à la fin du flux.</p>
+
+
+
+<p>Les programmes peuvent consulter le journal de modification USN pour déterminer toutes les modifications apportées à un ensemble de fichiers. Le journal de modification USN est beaucoup plus efficace qu'une vérification des horodateurs ou l'inscription aux notifications des fichiers. Le journal de modification USN est activé et utilisé par le service d'indexation, le service de réplication de fichiers (FRS), le service d'installation à distance (RIS) et le stockage étendu.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil usn</b> [<b>createjournal</b>] <i>TailleMaximale</i> <i>DeltaAllocation</i> <i>CheminVolume</i></nobr></p>
+
+<p><nobr><b>fsutil usn</b> [<b>deletejournal</b>] <i>indicateurs</i> <i>CheminVolume</i></nobr></p>
+
+<p><nobr><b>fsutil usn</b> [<b>enumdata</b>] <i>RéfFichier</i> <i>UsnInférieur</i> <i>UsnSupérieur</i> <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil usn</b> [<b>queryjournal</b>] <i>CheminVolume</i></nobr></p>
+
+<p><nobr><b>fsutil usn</b> [<b>readdata</b>] <i>Chemin</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>createjournal</b></dt>
+
+<dd>Crée un journal de modification USN. </dd>
+
+
+
+<dt><b>m=</b><i>TailleMaximale</i></dt>
+
+<dd>Spécifie la taille maximale, en octets, allouée par NTFS au journal de modification. </dd>
+
+
+
+
+
+<dt><b>a=</b><i>DeltaAllocation</i></dt>
+
+<dd>Spécifie la taille, en octets, de l'allocation de mémoire ajoutée à la fin et supprimée au début du journal de modification. </dd>
+
+
+
+
+
+<dt><i>CheminVolume</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+
+
+<dt><b>deletejournal</b></dt>
+
+<dd>Supprime ou désactive un journal de modification USN actif. </dd>
+
+
+
+
+
+<dt><i>indicateurs</i></dt>
+
+<dd>/D: Désactive un journal de modification USN actif et renvoie un contrôle d'E/S pendant la désactivation du journal de modification.</dd>
+
+<dd>/N: Désactive un journal de modification USN actif et renvoie un contrôle d'E/S uniquement après la désactivation du journal de modification.</dd>
+
+
+
+<dt><i>CheminVolume</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><b>enumdata</b></dt>
+
+<dd>Énumère et affiche la liste des entrées du journal de modification entre deux limites spécifiées.</dd>
+
+
+
+<dt><i>RéfFichier</i></dt>
+
+<dd>Position ordinale dans les fichiers du volume à laquelle l'énumération doit commencer.</dd>
+
+
+
+<dt><i>UsnInférieur</i></dt>
+
+<dd>Limite inférieure de la plage de valeurs USN utilisée pour filtrer les enregistrements renvoyés. Seuls les enregistrements dont l'USN du dernier journal de modification est compris entre les valeurs membres <b>UsnInférieur</b> et <b>UsnSupérieur</b> sont renvoyés.</dd>
+
+
+
+<dt><i>UsnSupérieur</i></dt>
+
+<dd>Limite supérieure de la plage de valeurs USN utilisée pour filtrer les fichiers renvoyés.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><b>queryjournal</b></dt>
+
+<dd>Interroge les données USN d'un volume pour rassembler des informations sur le journal de modification en cours, ses enregistrements et sa capacité.</dd>
+
+
+
+<dt><i>CheminVolume</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><b>readdata</b></dt>
+
+<dd>Lit les données USN d'un fichier.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation de <b>createjournal</b>
+
+
+
+<p>Si un journal de modification existe déjà sur un volume, le paramètre <b>createjournal</b> met à jour les paramètres <i>TailleMaximale</i> et <i>DeltaAllocation</i> du journal de modification. Cela vous permet d'étendre le nombre d'enregistrements gérés par un journal actif sans devoir le désactiver. Si vous spécifiez zéro pour <i>TailleMaximale</i> et <i>DeltaAllocation</i>, le système choisit une valeur par défaut basée sur la taille du volume. </p></li>
+
+
+
+<li>Utilisation de <b>m=</b><i>TailleMaximale</i>
+
+
+
+<p>La taille du journal de modification peut s'accroître au-delà de cette valeur cible, mais le journal de modification est tronqué au prochain point de contrôle NTFS à une valeur inférieure. NTFS examine le journal de modification et le réduit lorsque sa taille dépasse la valeur de <i>TailleMaximale</i> ajoutée à la valeur de <i>DeltaAllocation</i>. Aux points de contrôle NTFS, le système d'exploitation écrit des enregistrements dans le fichier journal NTFS qui permettent à NTFS de déterminer le traitement nécessaire lors de la récupération d'une défaillance. </p></li>
+
+
+
+<li>Utilisation de <b>a=</b><i>DeltaAllocation</i>
+
+
+
+<p>La taille du journal de modification peut s'accroître au-delà de la somme des valeurs de <i>TailleMaximale</i> et <i>DeltaAllocation</i> avant d'être réduite.</p></li>
+
+
+
+<li>
+
+Utilisation de <b>deletejournal</b>
+
+
+
+<p>La suppression ou la désactivation d'un journal actif est souvent une opération fastidieuse, car le système doit accéder à tous les enregistrements de la ta	ble de fichiers maîtres (MFT) et attribuer la valeur zéro au dernier attribut USN. Ce processus peut durer plusieurs minutes et se poursuivre après le redémarrage du système, si nécessaire. Durant ce processus, le journal de modification n'est pas considéré comme étant actif, ni comme étant désactivé. Pendant que le système désactive le journal, son accès est impossible&nbsp;; par conséquent, toutes les opérations du journal renvoient des erreurs. Vous devez faire preuve de prudence lorsque vous désactivez un journal actif, car cette opération affecte négativement les autres applications qui utilisent le journal.</p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour créer un journal de modification USN sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil usn createjournal m=1000 a=100 C:</b></p>
+
+
+
+<p>Pour supprimer un journal de modification USN actif sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil usn deletejournal /D C:</b></p>
+
+
+
+<p>Pour énumérer et afficher la liste des entrées du journal de modification entre deux limites spécifiées sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil usn enumdata 1 0 1 C:</b></p>
+
+
+
+<p>Pour interroger les données USN d'un volume sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil usn queryjournal C:</b></p>
+
+
+
+<p>Pour lire les données USN d'un fichier dans le dossier temporaire du lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil usn readdata C:\Temp\exemple.txt</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

@@ -1,0 +1,90 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Pilote IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Pilote IPSec</h1>
+
+
+<p>Comme le montre l'illustration suivante, le pilote IPSec reçoit la liste de filtres IP active de l'Agent de stratégie IPSec, puis tente de mettre en parallèle tous les paquets entrants et sortants avec les filtres de la liste.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pilote IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s04ag_ipsecconcepts.gif"></span>
+
+<p>Si un paquet correspond à un filtre, il applique l'action de filtrage. Si, en revanche, un paquet ne correspond à aucun filtre, il est renvoyé sans modification au pilote TCP/IP en vue de sa réception ou de sa transmission.</p>
+
+<p>Si l'action de filtrage autorise la transmission, le paquet est reçu ou envoyé sans modifications. Si l'action empêche la transmission, le paquet est rejeté. Si l'action nécessite la négociation de la sécurité, des associations de sécurité (SA, <i>Security Association</i>) de mode principal et de mode rapide sont négociées.</p>
+
+<p>L'association de sécurité de mode rapide négociée et les clés sont utilisées pour le traitement du trafic entrant et sortant. Le pilote IPSec stocke toutes les associations de sécurité de mode rapide actuelles dans une base de données. Il utilise le champ contenant l'index des paramètres de sécurité (SPI, <i>Security Parameters Index</i>) pour faire correspondre l'association de sécurité appropriée au paquet approprié.</p>
+
+<p>Lorsqu'un paquet&nbsp;IP sortant correspond à la liste de filtres&nbsp;IP alors qu'une action stipule la négociation de la sécurité, le pilote IPSec place le paquet en file d'attente, puis avertit IKE (Internet Key Exchange), qui démarre les négociations de sécurité avec l'adresse IP de destination du paquet.  Si plusieurs paquets sortants envoyés à la même destination correspondent au même filtre avant qu'IKE ne termine la négociation, seul le dernier paquet envoyé est enregistré. </p>
+
+<p>Dès qu'une négociation a réussi, le pilote IPSec de l'ordinateur expéditeur&nbsp;:</p>
+<ol>
+<li>
+reçoit d'IKE l'association de sécurité contenant la clé de session&nbsp;;
+</li>
+<li>
+localise l'association de sécurité sortante dans sa base de données et insère le SPI de l'association de sécurité dans l'en-tête AH ou ESP&nbsp;;
+</li>
+<li>
+signe les paquets (et les crypte si la confidentialité est exigée)&nbsp;;
+</li>
+<li>
+envoie les paquets à la couche IP, qui les transmet à l'ordinateur de destination.
+</li>
+</ol>
+
+<p>Si la négociation échoue, le pilote IPSec rejette le paquet.</p>
+
+<p>Lorsqu'un paquet entrant sécurisé par IPSec correspond à la liste de filtres IP, le pilote IPSec de l'ordinateur récepteur&nbsp;:</p>
+<ol>
+<li>
+reçoit d'IKE la clé de session, l'association de sécurité et le SPI&nbsp;;
+</li>
+<li>
+localise l'association de sécurité entrante dans sa base de données d'après l'adresse de destination et le SPI&nbsp;;
+</li>
+<li>
+contrôle la signature et, au besoin, décrypte les paquets&nbsp;;
+</li>
+<li>
+fait correspondre le paquet IP au filtre pour s'assurer qu'aucun trafic différent de ce qui a été décidé durant la négociation n'est reçu&nbsp;;
+</li>
+<li>
+envoie les paquets au pilote TCP/IP qui les transmet à l'application réceptrice.
+</li>
+</ol>
+
+<p>Lorsqu'un paquet IP non sécurisé est reçu, le pilote IPSec le compare à tous les filtres de la liste de filtres. Si une correspondance existe et que l'action de filtrage associée au filtre nécessite une sécurité&nbsp;IP ou refuse le paquet, ce dernier est rejeté.</p>
+
+<p>Le pilote IPSec compare d'abord tous les paquets entrants non sécurisés à la liste de filtres qui spécifient des tunnels IPSec, puis il compare le paquet à tous les filtres qui spécifient des filtres (de transport) de bout en bout. Le pilote IPSec ne filtre pas certains types de paquets IP. Pour plus d'informations, consultez <a id="specLoc" href="ipsec_filter-spec_create.htm">Pour ajouter ou modifier des filtres IPSec</a>.</p>
+
+</body>
+</html>
+
+ 

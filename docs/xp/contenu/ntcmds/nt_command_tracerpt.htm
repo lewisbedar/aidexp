@@ -1,0 +1,352 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tracerpt</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Tracerpt</h1>
+
+
+
+<p>Traite les journaux de suivi d'événements ou les données en temps réel des fournisseurs de suivi d'événements instrumentés et vous permet de générer des rapports d'analyse de suivi ainsi que des fichiers&nbsp;<b>CSV</b> (délimités par des virgules) pour les événements générés.</p>
+
+ 
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tracerpt</b> [<i>NomFichier</i> [<i>nomfichier ...</i>]] [<b>-o</b>  [<i>NomFichier</i>]]</nobr> [<b>-report</b> [<i>NomFichier</i>]] [<b>-rt</b> <i>nom_session</i> [<i>nom_session ...</i>]] [<b>-summary</b> [<i>NomFichier</i>]] [<b>-config</b> [<i>NomFichier</i>]</p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>NomFichier</i> [<i>nomfichier ...</i>]</dt>
+
+
+
+<dd>Spécifie le nom du fichier de la session de suivi d'événements. Vous pouvez indiquer plusieurs fichiers.</dd>
+
+
+
+<dt><b>-o</b> [<i>NomFichier</i>]</dt>
+
+
+
+<dd>Spécifie le nom du fichier <b>CSV</b> (délimité par des virgules). Si aucun fichier n'est spécifié, le fichier par défaut est <i>dumpfile.csv</i>, et non <i>summary.txt</i>.</dd>
+
+
+
+<dt><b>-report</b> [<i>NomFichier</i>]</dt>
+
+
+
+<dd>Spécifie le nom du fichier de rapport de sortie. Le fichier par défaut est <i>workload.txt</i>.</dd>
+
+
+
+<dt><b>-rt</b> <i>nom_session</i> [<i>nom_session ...</i>]</dt>
+
+
+
+<dd>Obtient des données de la source de données en temps réel. Pour utiliser cette option, incluez la session de suivi d'événements.</dd>
+
+
+
+<dt><b>-summary</b> <i>Nom_fichier</i></dt>
+
+
+
+<dd>Spécifie le nom du fichier de résumé de sortie. Le fichier par défaut est <i>summary.txt</i>.</dd>
+
+
+
+<dt><b>-config</b> <i>Nom_fichier</i></dt>
+
+
+
+<dd>Spécifie le chemin d'accès du fichier de paramètres contenant les paramètres de la ligne de commande. Utilisez ce paramètre pour entrer les options de ligne de commande dans un fichier.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>
+
+Affichage des fichiers <i>dumpfile.csv</i> dans Microsoft&nbsp;Excel
+
+<p>Lorsque vous ouvrez le format <i>dumpfile.csv</i> dans Microsoft&nbsp;Excel, vous pouvez visualiser les événements dans l'ordre chronologique. 
+
+
+
+Ces fichiers incluent des enregistrements <nobr>d'en-tête</nobr> suivis par du texte délimité par des virgules.
+
+ Ces champs <nobr>d'en-tête</nobr> sont répertoriés ci-dessous&nbsp;:</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Champ</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>TID</td>
+
+<td>Identificateur de thread</td>
+
+</tr>
+
+<tr>
+
+<td>Temps horloge</td>
+
+<td>Espace réservé événement</td>
+
+</tr>
+
+<tr>
+
+<td>Kernel (ms)</td>
+
+<td>Temps processeur en mode kernel</td>
+
+</tr>
+
+<tr>
+
+<td>Utilisateur (ms)</td>
+
+<td>Temps processeur en mode utilisateur</td>
+
+</tr><tr>
+
+<td>Données utilisateur</td>
+
+<td>Variable de données d'en-tête basée sur la structure&nbsp;MOF (Managed Object Format)</td>
+
+</tr><tr>
+
+<td>IID</td>
+
+<td>ID d'instance</td>
+
+</tr><tr>
+
+<td>PIID</td>
+
+<td>ID d'instance parent</td>
+
+</tr>
+
+</table>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-report</b>
+
+<p>Pour utiliser l'option report, vous devez inclure un fichier «&nbsp;suivi Windows kernel&nbsp;» et tous les autres fichiers de suivi d'événements dans votre ligne de commande. En l'absence de ces éléments dans la ligne de commande, vous recevrez un message d'erreur.</p>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-summary</b>
+
+<p>Lorsque vous utilisez l'option <b>-summary</b>, le fichier suivant est généré&nbsp;:</p>
+
+<table width="100%">
+
+<tr>
+
+<td>Fichiers traités</td>
+
+<td>liste des fichiers</td>
+
+</tr>
+
+<tr>
+
+<td>Mémoires tampons totales traitées</td>
+
+<td>N</td>
+
+</tr>
+
+<tr>
+
+<td>Événements totaux traités</td>
+
+<td>N</td>
+
+</tr>
+
+<tr>
+
+<td>Événements totaux perdus</td>
+
+<td>N</td>
+
+</tr>
+
+<tr>
+
+<td>Heure de démarrage</td>
+
+<td>jj MMM aaaa    hh:mm:ss.ttt</td>
+
+</tr>
+
+<tr>
+
+<td>Heure de fin</td>
+
+<td>jj MMM aaaa    hh:mm:ss.ttt</td>
+
+</tr>
+
+<tr>
+
+<td>Temps écoulé</td>
+
+<td>N sec</td>
+
+</tr>
+
+</table>
+
+</li>
+
+<li>
+
+Utilisation de l'option <b>-config</b>
+
+<p>Le contenu du fichier de paramètres utilisé avec l'option <b>-config</b> doit avoir le format suivant&nbsp;:</p>
+
+<p>[<i>option_commande</i>]</p>
+
+<p><i>valeur</i></p>
+
+où <i>option_commande</i> est une option de la ligne de commande et <i>valeur</i> spécifie sa valeur. Par exemple&nbsp;:
+
+<p>[o]</p>
+
+<p>output.txt</p>
+
+<p>[report]</p>
+
+<p>report.txt</p>
+
+<p>[summary]</p>
+
+<p>summary.txt</p>
+
+</li>
+
+
+
+<li>
+
+<p>Pour plus d'informations sur l'incorporation de <b>Tracerpt</b> dans vos scripts <a class="glossaire" role="button" tabindex="0" title="Infrastructure de gestion qui, dans Windows, prend en charge la surveillance et le contrôle des ressources du système par l&#x27;intermédiaire d&#x27;un jeu commun d&#x27;interfaces, et qui fournit un modèle de fonctionnement, de configuration et d&#x27;état de Windows qui se caractérise par sa cohérence et son organisation logique.">Windows Management Instrumentation (WMI)</a>, reportez-vous à l'analyse et aux journaux de scripts à l'adresse <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=257" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web des kits de ressources Microsoft <noloc>Windows</noloc></a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+</li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_command_logman.htm">Logman</a></li><li><a href="nt_command_typeperf.htm">Typeperf</a></li><li><a href="nt_command_relog.htm">Relog</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

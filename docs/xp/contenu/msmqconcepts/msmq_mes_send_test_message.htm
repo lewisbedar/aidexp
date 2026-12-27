@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Envoyer des messages de test</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour envoyer des messages de test</p>
+<ol><a name="OL_759460800"></a>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>MSMQ</b>.<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>
+			<li class="branch"><i>VotreOrdinateurSource</i></li>
+			<li class="branch">msmq</li>
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+<li>Sur la page <b>Diagnostics</b>, cliquez sur <b>Envoyer un test</b>.
+</li>
+
+<li>Dans <b>File d'attente de destination</b>, cliquez sur la file d'attente de test appropri&eacute;e, puis cliquez sur <b>Envoyer</b>. Pour cr&eacute;er une nouvelle file d'attente &agrave; laquelle envoyer des messages de test, cliquez sur <b>Nouvelle file d'attente</b>, tapez le chemin complet de la file d'attente (par exemple <i>OrdinateurDestination</i>\<i>FileDestination</i>), cliquez sur <b>OK</b>, puis sur <b>Envoyer</b>.</li>
+
+</ol>
+<p class="note">Remarques</p>
+<ul><a name="UL_759461886"></a>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal Server sur un contr&ocirc;leur de domaine ou un serveur membre <noloc>Windows&nbsp;2000</noloc> disposant du composant logiciel enfichable. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory n'est pas livr&eacute; avec <noloc>Windows&nbsp;XP</noloc> Professionnel et ne peut pas &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel &agrave; partir de l'installation des Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+
+<li>L'ordinateur dont vous s&eacute;lectionnez l'objet msmq est l'ordinateur source utilis&eacute; pour envoyer un message de test.</li>
+  
+<li>Vous pouvez envoyer des messages de test uniquement vers les files d'attente de test. Toutes les files d'attente de test sont des files d'attente publiques et poss&egrave;dent un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, identificateur global unique (GUID, Globally Unique Identifier) spécifié par l&#x27;application qui a créé la file d&#x27;attente.">ID de type de file</a> &eacute;gal &agrave; {55EE8F33-CCE9-11CF-B108-0020AFD61CE9}.</li>
+
+<li>Vous ne pouvez pas utiliser une file d'attente transactionnelle comme file d'attente de test. Seuls les messages transactionnels peuvent &ecirc;tre envoy&eacute;s aux files d'attente transactionnelles et les messages de test ne sont pas transactionnels. De m&ecirc;me, vous ne pouvez pas changer l'ID de type d'une file d'attente qui n&eacute;cessite une authentification par rapport &agrave; celui d'une file d'attente de test et envoyer des messages de test &agrave; cette file d'attente car ces messages ne seront pas remis (sauf si la file d'attente est situ&eacute;e sur l'ordinateur source).</li>
+
+<li>&Eacute;tant donn&eacute; que tous les messages de test sont envoy&eacute;s avec l'indicateur de suivi du routage de messages activ&eacute;, si le suivi du routage de messages est activ&eacute; sur l'ordinateur source et que la file d'attente de test se trouve sur un autre ordinateur, l'itin&eacute;raire de ces messages de test est suivi et des messages de rapport sont envoy&eacute;s vers la file d'attente de rapports de l'ordinateur source. Pour plus d'informations sur la fa&ccedil;on dont le suivi de l'itin&eacute;raire des messages est activ&eacute;, consultez la section Rubriques connexes.</li>
+
+<li>Vous pouvez v&eacute;rifier que les messages de test envoy&eacute;s arrivent effectivement dans la file d'attente de destination en affichant les propri&eacute;t&eacute;s des messages de la file d'attente de destination ou en affichant le contenu de la file d'attente de rapports sur l'ordinateur source si le suivi du routage de messages est activ&eacute;. Pour plus d'informations sur l'affichage des propri&eacute;t&eacute;s des messages contenus dans une file d'attente particuli&egrave;re, consultez la section Rubriques connexes.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts4_8.htm">Administration des messages pour Message Queuing</a></li><li><a href="msmq_mes_view_props.htm">Afficher les propriétés des messages</a></li><li><a href="msmq_mes_enable_message_tracking.htm">Activer le suivi du routage des messages</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul>
+</p>
+
+</body>
+</html>
+

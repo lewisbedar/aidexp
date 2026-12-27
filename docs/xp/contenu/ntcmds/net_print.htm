@@ -1,0 +1,277 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net print</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Net print</h1>
+
+
+
+<p>Affiche des informations sur une file d'attente d'impression sp&eacute;cifique, sur toutes les files d'attente d'impression h&eacute;berg&eacute;es par un serveur d'impression sp&eacute;cifique ou sur un travail d'impression sp&eacute;cifique, ou bien contr&ocirc;le un travail d'impression sp&eacute;cifique. Utilis&eacute;e sans param&egrave;tre, la commande <b>net print</b> affiche une aide au niveau de la ligne de commande sur la commande <b>net print</b>.</p>
+
+
+
+<p><a class="deplier" href="#">Pour afficher des informations sur une file d'attente d'impression sp&eacute;cifi&eacute;e ou sur toutes les files d'attente d'impression h&eacute;berg&eacute;es par un serveur d'impression sp&eacute;cifique</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net print</b> <b>\\</b><i>nom_ordinateur</i>[<b>\</b><i>nom_file_attente</i>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><b>\\</b><i>nom_ordinateur</i></dt>
+
+
+
+	<dd>Obligatoire. D&eacute;signe par son nom l'ordinateur qui h&eacute;berge la file d'attente d'impression sur laquelle vous souhaitez obtenir des informations.</dd>
+
+
+
+	<dt><b>\</b><i>nom_file_attente</i></dt>
+
+
+
+	<dd>D&eacute;signe par son nom la file d'attente d'impression sur laquelle vous souhaitez obtenir des informations. Si vous indiquez un ordinateur mais pas une file d'attente, la commande affiche des informations sur toutes les files d'attente d'impression h&eacute;berg&eacute;es par le serveur d'impression sp&eacute;cifi&eacute;.</dd>
+
+
+
+	<dt><b>net help net print</b></dt>
+
+
+
+	<dd>Affiche l'aide relative &agrave; la commande <b>net print</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+
+
+<ul>
+
+<li>La commande <b>net print</b> affiche plusieurs types d'informations sur les files d'attente d'impression. Voici un exemple de rapport g&eacute;n&eacute;r&eacute; pour toutes les files d'attente d'impression pr&eacute;sentes sur le serveur Production&nbsp;:
+
+<p>
+
+<pre>Files d'impression sur \\PRODUCTION</pre></p>
+
+<p>
+
+<pre>
+
+Nom             Num&eacute;ro de travail      Taille      &Eacute;tat<br>
+
+---------------------------------------------------------<br>
+
+File LASER       1 travail               *File active*<br>
+
+     UTILISATEUR1          84        0      Mise en file d'attente</pre></p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour afficher le contenu de la file d'attente d'impression Dotmatrix sur l'ordinateur \\Production, tapez&nbsp;: </p>
+
+<p><b>net print \\production\dotmatrix</b></p>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher des informations sur un travail d'impression sp&eacute;cifi&eacute; ou le contr&ocirc;ler</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net print </b>[<b>\\</b><i>nom_ordinateur</i>] <wbr><i>num&eacute;ro_travail</i> [{<b>/hold</b> | <b>/release</b> | <b>/delete</b>}]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+<dl>
+
+	<dt><b>\\</b><i>nom_ordinateur</i></dt>
+
+
+
+	<dd>D&eacute;signe par son nom l'ordinateur qui h&eacute;berge le travail d'impression que vous voulez contr&ocirc;ler. Omettre le nom d'ordinateur revient &agrave; sp&eacute;cifier le nom de l'ordinateur local.</dd>
+
+
+
+	<dt><i>num&eacute;ro_travail</i></dt>
+
+
+
+	<dd>Obligatoire. Indique le num&eacute;ro du travail d'impression que vous souhaitez contr&ocirc;ler. Ce num&eacute;ro est affect&eacute; par l'ordinateur h&eacute;bergeant la file d'attente d'impression auquel est envoy&eacute; le travail. D&egrave;s qu'un num&eacute;ro a &eacute;t&eacute; affect&eacute; &agrave; un travail par un ordinateur, il ne peut plus &ecirc;tre attribu&eacute; &agrave; un autre travail de n'importe quelle file d'attente h&eacute;berg&eacute;e par ce m&ecirc;me ordinateur.</dd>
+
+
+
+	<dt>{<b>/hold</b> | <b>/release</b> | <b>/delete</b>}</dt>
+
+
+
+	<dd>Indique l'action &agrave; ex&eacute;cuter sur le travail d'impression. Le param&egrave;tre <b>/hold</b> diff&egrave;re le travail, ce qui permet &agrave; d'autres travaux de le court-circuiter jusqu'&agrave; ce qu'il soit lib&eacute;r&eacute;. Quant au param&egrave;tre <b>/release</b>, il lib&egrave;re un travail d'impression ayant &eacute;t&eacute; diff&eacute;r&eacute;. Enfin, le param&egrave;tre <b>/delete</b> supprime un travail d'impression d'une file d'attente d'impression. Si vous indiquez un num&eacute;ro de travail sans pr&eacute;ciser d'action, la commande affiche des informations sur le travail d'impression en question.</dd>
+
+
+
+	<dt><b>net help net print</b></dt>
+
+
+
+	<dd>Affiche l'aide relative &agrave; la commande <b>net print</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Voici un exemple de rapport g&eacute;n&eacute;r&eacute; pour un travail d'impression&nbsp;:
+
+<p><pre>Travail n&ordm;            35<br>
+
+&Eacute;tat           En attente<br>
+
+Taille             3096<br>
+
+Note<br>
+
+Propri&eacute;taire  UTILISATEUR2<br>
+
+Notifier           UTILISATEUR2<br>
+
+Type de donn&eacute;es du travail<br>
+
+Param&egrave;tres du travail <br>
+
+Infos suppl&eacute;mentaires</pre></p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour obtenir des informations sur le travail num&eacute;ro&nbsp;35 sur l'ordinateur \\Production, tapez&nbsp;: </p>
+
+<p><b>net print \\production 35</b></p>
+
+<p>Pour diff&eacute;rer travail num&eacute;ro&nbsp;263 sur l'ordinateur \\Production, tapez&nbsp;: </p>
+
+<p><b>net print \\production 263 /hold</b></p>
+
+<p>Pour lib&eacute;rer le travail num&eacute;ro&nbsp;263 sur l'ordinateur \\Production, tapez&nbsp;: </p>
+
+<p><b>net print \\production 263 /release</b></p>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 

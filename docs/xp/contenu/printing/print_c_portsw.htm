@@ -1,0 +1,74 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Choix et configuration d'un port</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="print_c_portsW">Choix et configuration d'un port</a></h1>
+
+<p>Le terme moniteur d'impression fait référence à deux types de moniteurs d'impression&nbsp;: les moniteurs de langage et les moniteurs de port. Un moniteur de langage est nécessaire pour la prise en charge de l'impression bidirectionnelle, qui implique une communication dans les deux sens entre l'imprimante et le <a class="glossaire" role="button" tabindex="0" title="Logiciel qui accepte un document envoyé à une imprimante par un utilisateur et le stocke sur disque ou dans la mémoire jusqu&#x27;à ce que l&#x27;imprimante soit prête à le reproduire. Cette collection de bibliothèques de liaison dynamique (DLL) reçoit, traite, planifie et distribue les documents à imprimer. Le terme &lt;i&gt;spouler&lt;/i&gt; est la traduction française de l&#x27;anglais « spooler » qui n&#x27;est autre que l&#x27;acronyme de &lt;i&gt;simultaneous print operations on line&lt;/i&gt; (opérations d&#x27;impression simultanées en ligne).">spouleur</a> qui s'exécute sur le <a class="glossaire" role="button" tabindex="0" title="Ordinateur réservé à la gestion des imprimantes sur un réseau. Le serveur d&#x27;impression peut être un ordinateur quelconque du réseau.">serveur d'impression</a>. Le spouleur peut alors accéder aux informations de configuration et d'état de l'imprimante. Le moniteur de port contrôle le <a class="glossaire" role="button" tabindex="0" title="Canal de transfert des données entre un périphérique et le microprocesseur. Le microprocesseur considère le port comme une ou plusieurs adresses mémoire qu&#x27;il peut utiliser pour envoyer ou recevoir des données.">port d'E/S</a> vers l'imprimante. Un port d'imprimante est l'interface par laquelle une imprimante communique avec l'ordinateur. Vous pouvez ajouter des ports d'imprimante lorsque vous ajoutez une imprimante (en utilisant l'Assistant Ajout d'imprimante), sous l'onglet <b>Ports</b> de la page de propriétés de l'imprimante ou au moyen de la page de propriétés du serveur d'impression.</p>
+
+<p>Si l'imprimante est connectée physiquement au serveur d'impression, sélectionnez le port local approprié. Les ports LPT1 à LPT3 représentent des ports parallèles&nbsp;; les ports COM1 à COM4 représentent des <a class="glossaire" role="button" tabindex="0" title="Interface d&#x27;ordinateur qui permet la transmission asynchrone de caractères de données un bit à la fois. Appelé également port de communication ou port COM.">ports série</a>. Lorsqu'un <a class="glossaire" role="button" tabindex="0" title="Ordinateur ou programme qui se connecte à un autre ordinateur ou programme, ou qui sollicite des services de celui-ci. Le client peut aussi être le logiciel qui permet à l&#x27;ordinateur ou au programme d&#x27;établir la connexion. &lt;p&gt;Dans un réseau local (LAN) ou sur Internet, ordinateur qui utilise les ressources réseau partagées fournies par un autre ordinateur (appelé serveur).&lt;/p&gt;">client</a> envoie une impression à un port d'imprimante portant la mention FILE, il lui est demandé de fournir le nom du fichier. Si vous décidez d'ajouter un nouveau port local, vous pouvez entrer l'un des éléments suivants&nbsp;:</p>
+<ul>
+<li>Un nom de fichier, comme <i>C:\Dir\Filename</i>. Tous les travaux envoyés à ce port sont enregistrés dans le fichier nommé, et chaque nouveau travail remplace le précédent.</li>
+<li>Le nom de partage d'une imprimante, comme <i>\\Server\Printer</i> (les URL ne sont pas acceptées). Les travaux envoyés à ce port sont transférés par le redirecteur de réseau au partage nommé.</li>
+<li>NUL. Cette entrée indique le port "&nbsp;null&nbsp;", que vous pouvez utiliser pour vérifier si les clients du réseau peuvent envoyer des travaux. Les travaux envoyés au port NUL sont supprimés pour éviter de gâcher du papier ou de retarder les véritables travaux d'impression.</li>
+<li>IR. Ce port est destiné à la connexion à des imprimantes activées par infrarouge, conformes aux normes <a class="glossaire" role="button" tabindex="0" title="Organisation industrielle de constructeurs d&#x27;ordinateurs, de composants et de matériels de télécommunication qui définit les normes de communication infrarouge entre les ordinateurs et les périphériques, notamment les imprimantes.">IrDA (Infrared Data Association)</a>. Si votre matériel ne prend pas en charge la transmission infrarouge, le port IR ne figure pas sous l'onglet <b>Ports</b>.</li>
+</ul>
+
+<p>Certains ports n'apparaissent pas sous l'onglet <b>Ports</b> tant qu'une imprimante nécessitant leur utilisation n'est pas installée. Les imprimantes <a class="glossaire" role="button" tabindex="0" title="Bus externe qui prend en charge l&#x27;installation Plug-and-Play. Avec un bus USB, vous pouvez connecter et déconnecter des unités sans arrêter ou redémarrer votre ordinateur. Sur un même port USB, vous pouvez connecter jusqu&#x27;à 127 unités périphériques, dont des haut-parleurs, des téléphones, des lecteurs de CD-ROM, des manettes de jeu, des lecteurs de bandes, des claviers, des scanneurs et des appareils photo. En général, un port USB se trouve à l&#x27;arrière de l&#x27;ordinateur à proximité du port série ou du port parallèle.">USB</a> et <a class="glossaire" role="button" tabindex="0" title="Norme relative aux périphériques série haute vitesse, notamment les appareils de copie audio numériques et vidéo numériques.">IEEE&nbsp;1394</a> sont compatibles Plug-and-Play&nbsp;; lorsque vous connectez une telle imprimante sur le port physique correct (USB ou IEEE&nbsp;1394), le moniteur de port correspondant est automatiquement installé. <noloc>Windows</noloc> détecte ensuite le périphérique et affiche à l'écran sa configuration, que vous êtes invité à approuver. Il peut être nécessaire d'insérer un <nobr>CD-ROM</nobr> contenant des fichiers de pilote, comme indiqué dans <a id="specLoc" href="print_add_local_port.htm">Pour ajouter un port local</a>.</p>
+
+
+<p>Si l'imprimante est directement connectée au réseau, ajoutez un port lorsque l'Assistant Ajout d'imprimante demande le choix d'un port. Le tableau suivant présente les options possibles pour un port et explique dans quelles conditions celui-ci est disponible. Pour ajouter un port, vous devez disposer de privilèges d'<a class="glossaire" role="button" tabindex="0" title="Pour Windows XP Professionnel, une personne responsable de la configuration et la gestion des contrôleurs de domaine ou des ordinateurs locaux et de leurs comptes de groupes ou d&#x27;utilisateurs, qui attribue les mots de passe et les autorisations, et aide les utilisateurs à résoudre leurs problèmes de réseau. Les administrateurs sont membres du groupe Administrateurs et possèdent le contrôle total sur le domaine ou l&#x27;ordinateur. &lt;p&gt;Pour Windows XP Édition Familiale, une personne qui peut appliquer des modifications à l&#x27;ordinateur au niveau du système, installer des logiciels et accéder à tous les fichiers de l&#x27;ordinateur. Une personne possédant un compte d&#x27;administrateur dispose d&#x27;un accès total à tous les comptes utilisateur de l&#x27;ordinateur.&lt;/p&gt;">administrateur</a> ou d'utilisateur avec pouvoir, et du privilège de chargement/déchargement des pilotes de périphérique.</p>
+
+<table>
+<tr>
+<th>Port supplémentaire</th>
+<th>Permet aux clients d'imprimer sur</th>
+<th>Disponible</th>
+</tr>
+<tr>
+<td>Port local</td>
+<td> Imprimantes connectées à un port parallèle, un port série, un nom de fichier spécifique, un nom UNC (Universal Naming Convention), ou au port NUL.</td>
+<td>Par défaut</td>
+</tr>
+<tr>
+<td>Port standard TCP/IP</td>
+<td>Imprimantes TCP/IP connectées directement au réseau</td>
+<td>Par défaut</td>
+</tr>
+<tr>
+<td>Port LPR</td>
+<td>Imprimantes TCP/IP connectées à un serveur UNIX (ou VAX)</td>
+<td>Lors de l'installation des services d'impression pour UNIX</td>
+</tr>
+</table>
+
+<p class="note">Remarque</p>
+
+<ul>
+<li>Il se peut que le port nécessaire n'apparaisse pas dans l'Assistant si le protocole ou les services de réseau nécessaires ne sont pas installés. <noloc><span class="reuse" id="para4">XOX</span></noloc></li></ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="print_add_local_port.htm">Ajouter un port local</a></li><li><a href="print_add_tcpip_port.htm">Ajouter un port TCP/IP standard</a></li><li><a href="print_add_lpr_port.htm">Ajouter un port LPR</a></li><li><a href="../netcfg/howto_add_component.htm">Ajouter un composant réseau</a></li></ul></p>
+</body>
+</html>
+ 

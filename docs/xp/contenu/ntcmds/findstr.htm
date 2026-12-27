@@ -1,0 +1,463 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Findstr</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Findstr</h1>
+
+
+
+<p>Recherche de structures de texte dans des fichiers à l'aide d'expressions régulières.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>findstr</b> <wbr>[<b>/b</b>] <wbr>[<b>/e</b>] <wbr>[<b>/l</b>] <wbr>[<b>/r</b>] <wbr>[<b>/s</b>] <wbr>[<b>/i</b>] <wbr>[<b>/x</b>] <wbr>[<b>/v</b>] <wbr>[<b>/n</b>] <wbr>[<b>/m</b>] <wbr>[<b>/o</b>] <wbr>[<b>/p</b>] <wbr>[<b>/offline</b>] <wbr>[<b>/g:</b><i>fichier</i>] <wbr>[<b>/f:</b><i>fichier</i>] <wbr>[<b>/c:</b><i>chaîne</i>] <wbr>[<b>/d:</b><i>dirlist</i>] <wbr>[<b>/a:</b><i>AttributCouleur</i>] <wbr>[<i>chaînes</i>] <wbr>[[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomFichier</i> [...]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/b</b></dt>
+
+
+
+	<dd>Ne reconnaît un modèle qu'au début d'une ligne.</dd>
+
+
+
+	<dt><b>/e</b></dt>
+
+
+
+	<dd>Ne reconnaît un modèle qu'à la fin d'une ligne.</dd>
+
+	
+
+	<dt><b>/l</b></dt>
+
+
+
+	<dd>Utilise les chaînes de recherche littéralement.</dd>
+
+	
+
+	<dt><b>/r</b></dt>
+
+
+
+	<dd>Utilise les chaînes de recherche comme expressions régulières. <b>Findstr</b> interprète tous les métacaractères comme des expressions régulières sauf si vous utilisez <b>/l</b>.</dd>
+
+	
+
+	<dt><b>/s</b></dt>
+
+
+
+	<dd>Recherche les fichiers concordants dans le répertoire en cours ainsi que dans tous ses sous-répertoires.</dd>
+
+	
+
+	<dt><b>/i</b></dt>
+
+
+
+	<dd>Imprime les lignes qui correspondent exactement.</dd>
+
+	
+
+	<dt><b>/x</b></dt>
+
+
+
+	<dd>Imprime les lignes qui correspondent exactement.</dd>
+
+	
+
+	<dt><b>/v</b></dt>
+
+
+
+	<dd>Imprime uniquement les lignes qui ne contiennent pas de correspondance.</dd>
+
+	
+
+	<dt><b>/n</b></dt>
+
+
+
+	<dd>Imprime le numéro de ligne devant chaque ligne qui correspond.</dd>
+
+	
+
+	<dt><b>/m</b></dt>
+
+
+
+	<dd>Imprime uniquement le nom de fichier si un fichier contient une correspondance.</dd>
+
+	
+
+	<dt><b>/o</b></dt>
+
+
+
+	<dd>Imprime le décalage devant chaque ligne correspondante.</dd>
+
+	
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Omet les fichiers contenant des caractères non imprimables.</dd>
+
+	
+
+	<dt><b>/offline</b></dt>
+
+
+
+	<dd>Traite les fichiers avec l'attribut hors-connexion défini.</dd>
+
+	
+
+	<dt><b>/f:</b><i>fichier</i></dt>
+
+
+
+	<dd>Lit la liste des fichiers à partir du fichier spécifié.</dd>
+
+	
+
+	<dt><b>/c:</b><i>chaîne</i></dt>
+
+
+
+	<dd>Utilise le texte spécifié comme chaîne de recherche littérale.</dd>
+
+	
+
+	<dt><b>/g:</b><i>fichier</i></dt>
+
+
+
+	<dd>Obtient les chaînes de recherche à partir du fichier spécifié.</dd>
+
+	
+
+	<dt><b>/d:</b><i>liste_répertoire</i></dt>
+
+
+
+	<dd>Effectue la recherche dans une liste de répertoires séparés par des virgules.</dd>
+
+	
+
+	<dt><b>/a:</b><i>AttributCouleur</i></dt>
+
+
+
+	<dd>Spécifie des attributs de couleur avec deux chiffres hexadécimaux.</dd>
+
+	
+
+	<dt><i>chaînes</i></dt>
+
+
+
+	<dd>Texte spécifié à rechercher dans <i>NomFichier</i>.</dd>
+
+	
+
+	<dt>[<i>Lecteur</i><b>:</b>][<i>Chemin</i>] <i>NomDeFichier</i> [...]</dt>
+
+
+
+	<dd>Spécifie le fichier ou les fichiers dans lesquels sera effectuée la recherche.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide dans l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation d'expression régulières avec <b>findstr</b>
+
+	<p><b>Findstr</b> est capable de trouver le texte exact recherché dans n'importe quel(s) fichier(s) ASCII. Il arrive cependant que vous ne disposiez que d'une partie de l'information recherchée ou que vous vouliez trouver une plus grande plage d'informations. Dans ces cas, <b>findstr</b> dispose d'une fonctionnalité puissante lui permettant de chercher des modèles de texte au moyen d'expressions régulières.</p>
+
+<p>
+
+On appelle expression régulière la notation utilisée pour définir des modèles de texte, par opposition aux chaînes exactes de caractères. La notation utilise des caractères littéraux et des méta-caractères. Chaque caractère qui n'a pas de signification particulière dans la syntaxe de l'expression régulière est un caractère littéral qui correspond à une occurrence quelconque de ce caractère. Les lettres et les nombres sont ainsi des caractères littéraux. Un méta-caractère est un symbole doté d'un sens particulier (opérateur ou séparateur) dans la syntaxe de l'expression régulière. </p>
+
+
+
+<p>Le tableau suivant répertorie les métacaractères acceptés par <b>findstr</b>.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Caractère</th>
+
+<th>Valeur</th>
+
+</tr>
+
+<tr>
+
+<td>.</td>
+
+<td>Caractère générique&nbsp;: n'importe quel caractère</td>
+
+</tr>
+
+<tr>
+
+<td>*</td>
+
+<td>Répétition&nbsp;: zéro occurrence ou plus du caractère précédent ou de la classe</td>
+
+</tr>
+
+<tr>
+
+<td>^</td>
+
+<td>Position sur la ligne&nbsp;: début de la ligne</td>
+
+</tr>
+
+<tr>
+
+<td>$</td>
+
+<td>Position sur la ligne&nbsp;: fin de la ligne</td>
+
+</tr>
+
+<tr>
+
+<td>[<i>classe</i>]</td>
+
+<td>Classe de caractère&nbsp;: n'importe quel caractère du jeu</td>
+
+</tr>
+
+<tr>
+
+<td>[^<i>classe</i>]</td>
+
+<td>Classe inverse : n'importe quel caractère ne figurant pas dans le jeu</td>
+
+</tr>
+
+<tr>
+
+<td>[<i>x</i>-<i>y</i>]</td>
+
+<td>Plage&nbsp;: n'importe quels caractères de la plage spécifiée</td>
+
+</tr>
+
+<tr>
+
+<td>\<i>x</i></td>
+
+<td>Échappement&nbsp;: utilisation littérale du méta-caractère <i>x</i></td>
+
+</tr>
+
+<tr>
+
+<td>\&lt;<i>xyz</i></td>
+
+<td>Position dans le mot&nbsp;: début du mot</td>
+
+</tr>
+
+<tr>
+
+<td><i>xyz\&gt;</i></td>
+
+<td>Position dans le mot&nbsp;: fin du mot</td>
+
+</tr>
+
+</table>
+
+<p>
+
+Les caractères spéciaux de la syntaxe de l'expression régulière sont le plus performants lorsque vous les utilisez ensemble. Par exemple, la combinaison suivante du caractère générique (.) et du caractère de répétition (*) correspondent à n'importe quelle chaîne de caractères&nbsp;:</p>
+
+<p>
+
+<b>.*</b></p>
+
+<p>
+
+Utilisez l'expression suivante en tant que partie d'une expression plus grande qui correspond à une chaîne qui commence par «&nbsp;b&nbsp;» et se termine par «&nbsp;ing&nbsp;»&nbsp;:</p>
+
+<p>
+
+<b>b.*ent</b></p>
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Utilisez des espaces pour séparer plusieurs chaînes de rechercher sauf si l'argument est précédé de <b>/c</b>. Pour rechercher «&nbsp;bonne&nbsp;» ou «&nbsp;nuit&nbsp;» dans le fichier x.y, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr &quot;bonne nuit&quot; x.y</b></p>
+
+<p>Pour rechercher «&nbsp;bonne nuit » dans le fichier x.y, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr /c:&quot;bonne nuit&quot; x.y'</b></p>
+
+
+
+<p>
+
+Pour trouver toutes les occurrences du mot Windows (avec la majuscule W) dans le fichier Devis.txt, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr Windows devis.txt</b></p>
+
+<p>
+
+Pour chercher le mot Windows, sans distinguer la casse, dans tous les fichiers du répertoire en cours et de tous les sous-répertoires, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr /s /i Windows *.*</b></p>
+
+<p>
+
+Pour trouver toutes les occurrences des lignes contenant le mot STOP, précédé par un nombre quelconque d'espaces (comme dans une boucle de programme informatique, par exemple) et pour inclure le numéro de ligne où se trouve chaque occurrence trouvée, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr /b /n /c:&quot; *STOP&quot; *.bas</b></p>
+
+<p>
+
+Si vous souhaitez chercher différents éléments dans le même jeu de fichiers, créez un fichier texte contenant chaque critère de recherche sur une nouvelle ligne. Vous pouvez également indiquer les fichiers exacts que vous souhaitez rechercher dans un fichier texte. Pour utiliser les critères de recherche dans le fichier Trouver.txt, rechercher les fichiers indiqués dans ListeFich.txt, puis stocker les résultats dans le fichier Result.fin, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr /g:finddata.txt /f:filelist.txt &gt; results.out</b></p>
+
+<p>
+
+Supposons que vous souhaitiez trouver tous les fichiers du répertoire en cours et tous les sous-répertoires contenant le mot ordinateur, sans distinction de la casse. Pour obtenir la liste de tous les fichiers contenant le mot ordinateur, tapez&nbsp;:</p>
+
+<p>
+
+<b>findstr /s /i /m &quot;\&lt;ordinateur\&gt;&quot; *.*</b></p>
+
+<p>
+
+Supposons maintenant que vous souhaitiez trouver non seulement le mot &ldquo;&nbsp;ordinateur&nbsp;&rdquo;, mais également n'importe quel mot commençant par les lettres ordi, tels que &ldquo;&nbsp;ordinal&nbsp;&rdquo; et &ldquo;&nbsp;ordinaire&nbsp;&rdquo;. ; comme suit&nbsp;:</p>
+
+<p>
+
+<b>findstr /s /i /m &quot;\&lt;ordi.*&quot; *.*</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>

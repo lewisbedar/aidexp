@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Toujours utiliser les fichiers ADM locaux pour l'Éditeur d'objet stratégie de groupe</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Toujours utiliser les fichiers ADM locaux pour l'Éditeur d'objet stratégie de groupe</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Stratégie de groupe\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Toujours utiliser les fichiers ADM locaux pour le composant logiciel enfichable Stratégie de groupe.</p><p>Par défaut, lorsque vous modifiez un objet Stratégie de groupe à l'aide du composant logiciel enfichable Éditeur d'objet stratégie de groupe, les fichiers ADM sont chargés à partir de l'objet Stratégie de groupe vers le composant logiciel enfichable Éditeur d'objet stratégie de groupe. Vous pouvez ainsi utiliser la version des fichiers ADM utilisés pour créer l'objet Stratégie de groupe tout en modifiant celui-ci.</p><p>Le comportement suivant se produit :</p><p>-  Si vous avez créé l'objet Stratégie de groupe avec, par exemple, un système anglais, cet objet contient les fichiers ADM anglais.</p><p>-  Si vous modifiez par la suite cet objet sur un système de langue différente, vous obtenez les fichiers ADM anglais tels qu'ils figuraient dans l'objet Stratégie de groupe.</p><p>Vous pouvez modifier ce comportement en utilisant ce paramètre.</p><p>Si vous l'activez, le composant logiciel enfichable Éditeur d'objet stratégie de groupe utilise toujours les fichiers ADM locaux dans votre répertoire %windir%\inf lors de la modification des objets Stratégie de groupe.</p><p>Le comportement suivant se produit :</p><p>-  Si vous avez créé l'objet Stratégie de groupe avec un système anglais, puis le modifiez avec un système japonais, le composant logiciel enfichable Éditeur d'objet stratégie de groupe utilise les fichiers ADM japonais locaux et le texte s'affiche en japonais sous Modèles d'administration.</p><p>Si vous désactivez ou ne configurez pas ce paramètre, le composant logiciel enfichable Éditeur d'objet stratégie de groupe charge toujours tous les fichiers ADM à partir de l'objet Stratégie de groupe réel.</p><p>Remarque : si les fichiers ADM requis ne sont pas tous disponibles localement dans votre répertoire %windir%\inf, vous pouvez ne pas être en mesure d'afficher tous les paramètres configurés dans l'objet Stratégie de groupe que vous modifiez.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>COM Security Settings</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_com_security_settings"></a>Paramètres de sécurité COM</h1>
+
+<p>Les applications COM (par exemple Microsoft&reg; Word) utilisent un certain nombre de propriétés de configuration de la sécurité&nbsp;: niveau d'authentification, niveau d'emprunt d'identité, autorisations d'accès, autorisations d'exécution et autorisations de configuration. Ces propriétés disposent de paramètres définis à l'échelle de l'ordinateur, qu'une application peut utiliser par défaut. Vous avez également la possibilité de configurer spécifiquement les propriétés de sécurité COM pour une application donnée. Si une application ne possède pas de paramètres de sécurité spécifiques, elle utilise les paramètres de sécurité définis à l'échelle de l'ordinateur. Une stratégie de restriction à l'échelle de l'ordinateur spécifie un niveau de sécurité minimal qui ne peut être remplacé ni par des paramètres de sécurité spécifiques à l'application, ni par des paramètres de sécurité définis à l'échelle de l'ordinateur.</p>
+
+<p>Bien qu'il ne soit généralement pas nécessaire de modifier des paramètres, les besoins de sécurité de certaines applications ou certains systèmes peuvent contraindre à des modifications. Vous pouvez modifier les paramètres de sécurité définis pour une application&nbsp;COM spécifique, les paramètres de sécurité à l'échelle de l'ordinateur et la stratégie de restriction à l'échelle de l'ordinateur à l'aide de l'outil d'administration Services de composants.</p>
+
+<p><b>Paramètres de sécurité à l'échelle de l'ordinateur</b></p>
+
+<p>Pour chaque propriété de sécurité COM, une application COM peut utiliser le paramètre défini à l'échelle de l'ordinateur ou un paramètre personnalisé. Lorsqu'une application dispose de paramètres de sécurité personnalisés, les paramètres à l'échelle de l'ordinateur sont ignorés. En revanche, si elle ne dispose pas de ses propres paramètres, les paramètres à l'échelle de l'ordinateur sont utilisés.</p>
+
+<p>Si les valeurs par défaut ne répondent pas aux exigences de sécurité des applications de votre système, vous pouvez utiliser l'outil d'administration Services de composants pour modifier les paramètres de sécurité à l'échelle de l'ordinateur. Cependant, vous devez garder à l'esprit que la modification des paramètres à l'échelle de l'ordinateur affecte chaque application COM qui ne possède pas de configuration personnalisée.</p>
+
+<p>Si vous voulez utiliser les paramètres par défaut à l'échelle de l'ordinateur, aucune opération n'est nécessaire. COM utilise automatiquement les valeurs par défaut suivantes pour les paramètres de sécurité à l'échelle de l'ordinateur&nbsp;:
+
+<ul type="disc">
+	<li>la valeur <b>Connecter</b> pour le niveau d'authentification&nbsp;;<br><br></li>
+
+	<li>la valeur <b>Identifier</b> pour le niveau d'emprunt d'identité&nbsp;;<br><br></li>
+
+	<li>les autorisations d'accès accordant des autorisations à l'identité de serveur et au système local&nbsp;;<br><br></li>
+
+	<li>un nom principal basé sur le nom de l'utilisateur et le mot de passe&nbsp;;<br><br></li>
+
+	<li>un fournisseur de service de sécurité déterminé par COM comme étant le mieux adapté à l'environnement&nbsp;; dans Microsoft Windows&reg;&nbsp;2000, Windows&nbsp;XP et Windows&nbsp;Server&nbsp;2003, il s'agit de Kerberos ou de NTLMSSP.</li>
+</ul>
+
+<p>Pour obtenir des informations de base et sur les tâches concernant le paramétrage des niveaux de sécurité dans COM, consultez les rubriques décrites dans le tableau suivant.</p>
+<table>
+
+<tr valign="top">
+<td class="label" width="31%"><b>Rubrique</b></td>
+<td class="label" width="69%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="31%"><a href="adcom_5wdo.htm">Niveau d'authentification</a></td>
+<td width="69%">Propose une vue d'ensemble des niveaux auxquels le client et le serveur utilisent des informations d'identification pour vérifier chacun l'identité de l'autre et au moyen desquels ils vérifient et cryptent des données échangées entre eux.</td>
+</tr>
+
+<tr valign="top">
+<td width="31%"><a href="adcom_1lt8.htm">Niveau d'emprunt d'identité</a></td>
+<td width="69%">Présente les niveaux par le biais desquels un serveur effectue un appel au nom d'un client et présente l'identité ainsi que les informations d'identification du client à la place de ses propres informations lorsque l'appel est effectué.</td>
+</tr>
+
+<tr valign="top">
+<td width="31%"><a href="adcom_14ab.htm">Autorisations d'accès</a></td>
+<td width="69%">Présente les autorisations spécifiant une liste d'utilisateurs auxquels l'accès aux applications COM est accordé ou refusé.</td>
+</tr>
+
+<tr valign="top">
+<td width="31%"><a href="adcom_2p6b.htm">Autorisations d'exécution et d'activation</a></td>
+<td width="69%">Propose une vue d'ensemble des autorisations spécifiant une liste d'utilisateurs auxquels l'autorisation de démarrer ou d'utiliser les applications COM est accordée ou refusée.</td>
+</tr>
+
+<tr valign="top">
+<td width="31%"><a href="adcom_6gh3.htm">Suivi de référence</a></td>
+<td width="69%">Présente une technologie utilisée par COM pour effectuer des vérifications de sécurité supplémentaires en vue d'authentifier les appels de compteur de référence et pour effectuer le suivi d'informations supplémentaires en vue d'empêcher la libération avant terme, accidentelle ou intentionnelle, d'objets.</td>
+</tr>
+</table>
+<br>
+</body>
+</html>

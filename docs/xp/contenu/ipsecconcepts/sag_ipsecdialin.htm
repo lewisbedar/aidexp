@@ -1,0 +1,121 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Communications à distance</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecdialin">Communications à distance</a></h1>
+
+<p>Il existe deux méthodes pour permettre une communication à distance sécurisée&nbsp;:</p>
+
+<ul>
+<li>
+par la combinaison de L2TP (Layer Two Tunneling Protocol) et d'IPSec (L2TP/IPSec), L2TP étant utilisé pour transférer les données via un tunnel sur un réseau partagé ou public comme Internet et le protocole IPSec ESP (Encapsulating Security Payload), pour crypter les données&nbsp;;
+</li>
+<li>
+au moyen de tunnels IPSec. 
+</li>
+</ul> 
+
+<h2><a name="H2_358266666">Clients d'accès distant avec L2TP/IPSec</a></h2>
+
+<p>La sécurisation des communications entre les clients distants et le réseau d'une entreprise via Internet est souvent requise. Le client distant peut être un représentant commercial en déplacement fréquent ou un employé qui travaille à partir de son domicile.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Clients d'accès distant utilisant L2TP et IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s11ag_ipsecconcepts.gif"></span>
+
+<p>Dans cette illustration, la passerelle d'accès distant est un serveur qui assure la sécurité dans la zone frontalière de l'intranet de l'entreprise. Le client distant représente un utilisateur itinérant qui doit accéder régulièrement aux ressources et aux informations présentes sur le réseau. Un fournisseur de services Internet sert ici d'exemple pour illustrer le trajet qu'emprunte la communication lorsque le client accède à Internet par l'intermédiaire de ce type de fournisseur. Le protocole L2TP est combiné à IPSec pour permettre, de manière simple et efficace, de construire le tunnel et de protéger les données sur Internet.</p>
+
+<h2><a name="H2_358267736">Connexion de succursales avec L2TP/IPSec</a></h2>
+
+<p>Une grande entreprise dispose généralement de nombreux sites qui doivent communiquer&nbsp;; par exemple, le siège établi à Paris et une succursale commerciale à Genève. Dans ce type de situation, le protocole L2TP est combiné à IPSec pour établir la connexion de réseau privé virtuel (VPN, <i>Virtual Private Network</i>) et protéger les données entre les sites.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion VPN routeur à routeur L2TP/IPSec</a></span>
+
+<span class="printonly"><img src="../ntart/s07ag_ipsecconcepts.gif"></span>
+
+<p>Dans cet exemple, les routeurs Windows&nbsp;2000 assurent la sécurité aux frontières du réseau. Les routeurs peuvent utiliser une ligne spécialisée, d'accès à distance ou un autre type de connexion Internet. Le tunnel L2TP et IPSec ne relie que les routeurs et assure une communication sécurisée via Internet.</p>
+
+<p>Pour plus d'informations sur la configuration d'une connexion VPN routeur à routeur utilisant L2TP, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Déploiement de connexions VPN routeur à routeur</a>.</p>
+
+<h2><a name="H2_358268630">Sécurisation de la communication à distance pour L2TP/IPSec</a></h2>
+
+<p>Les connexions L2TP/IPSec ne nécessitent pas la configuration de stratégies IPSec. Elle exige en revanche la configuration des propriétés de sécurité des connexions VPN. Lorsque la sécurité est configurée soit pour une connexion VPN dans le dossier Connexions réseau, soit pour une interface de numérotation à la demande dans Routage et accès distant&nbsp;:</p>
+
+<ul>
+<li>Les listes de filtres, actions de filtrage et règles requises sont créées dynamiquement pendant toute la durée de la connexion par les composants VPN du client ou du serveur VPN de l'Agent de stratégie IPSec.</li>
+
+<li>L'authentification IPSec nécessite soit un certificat d'ordinateur, soit une clé pré-partagée.</li>
+
+<li>Les paramètres d'échange de clés par défaut sont appliqués.</li>
+</ul>
+
+<p>Le niveau de sécurité IP utilisé pour la durée de la connexion dépend des paramètres de sécurité du client VPN et du serveur VPN.</p>
+
+<p>Sur le client VPN, les sélections possibles pour le cryptage d'une connexion VPN dans Connexions réseau sont les suivantes&nbsp;:</p>
+
+<ul>
+<li><b>Aucun cryptage</b>. Le protocole AH (Authentication Header) est utilisé.</li>
+
+<li><b>Cryptage optionnel</b>. Si l'autre ordinateur demande ou exige une communication sécurisée, IPSec propose des niveaux de sécurité allant de ESP/3DES à AH/MD5.</li>
+<p>L'option Session de clé principale PFS (Perfect Forward Secrecy) n'est pas activée, à moins que l'autre ordinateur ne le demande. Si la sécurité ESP ne peut pas être négociée, c'est AH qui est utilisé.</p>
+
+<li><b>Cryptage requis</b>. L'ordinateur exige la communication sécurisée. La sécurité proposée est la même que <b>Cryptage optionnel</b>, excepté que le cryptage ESP est exigé.</li>
+
+<li><b>Niveau de cryptage maximal</b>. L'ordinateur exige des communications sécurisées et le cryptage ESP avec algorithme 3DES.</li>
+
+</ul>
+
+<p>Sur un serveur VPN Windows&nbsp;2000, les sélections disponibles pour le cryptage des connexions VPN (dans les paramètres de profil de la stratégie d'accès distant qui correspond à la tentative de connexion VPN) sont les suivantes&nbsp;:</p>
+
+<ul>
+<li>
+<b>Aucun cryptage</b>. Le protocole AH (Authentication Header) est utilisé.
+</li>
+<li>
+<b>De base</b>. Le cryptage ESP et DES 56&nbsp;bits sont utilisés.
+</li>
+<li>
+<b>Cryptage renforcé</b>. Le cryptage ESP et DES 56&nbsp;bits sont utilisés.
+</li>
+<li>
+<b>Maximal</b>. Le cryptage ESP et 3DES (Triple DES) sont utilisés.
+</li>
+</ul>
+
+<p>Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Stratégies d'accès distant</a>.</p>
+
+<h2>Utilisation de tunnels IPSec</h2>
+
+<p>
+Une autre méthode pour sécuriser la connexion entre deux routeurs via Internet consiste à utiliser le tunneling IPSec. Le tunneling IPSec peut être employé si l'un des routeurs ne prend pas en charge les connexions L2TP/IPSec.
+</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsec_und11.htm">Mode de tunnel</a> et <a id="specLoc" href="sag_ipsectunnelui.htm">Point de terminaison du tunnel</a>.</p>
+
+</body>
+</html>
+ 

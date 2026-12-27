@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>R&eacute;solution des probl&egrave;mes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1><a name="HyperTerminal"></a>R&eacute;solution des probl&egrave;mes</h1>
+
+
+
+<p class="uatshoot">Quel est le probl&egrave;me rencontr&eacute;&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous voulez utiliser HyperTerminal comme votre application Telnet par d&eacute;faut, mais le syst&egrave;me ne vous permet pas de d&eacute;finir cette option lorsque vous ouvrez HyperTerminal</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Lorsque la bo&icirc;te de dialogue vous demandant si vous voulez utiliser HyperTerminal comme votre client Telnet par d&eacute;faut est apparue pour la premi&egrave;re fois, vous avez r&eacute;pondu <b>Non</b> et s&eacute;lectionn&eacute; <b>Ne plus poser cette question</b></p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;	Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">&Eacute;diteur du Registre</a>. Dans l'&Eacute;diteur du Registre, recherchez la cl&eacute; de Registre suivante et donnez-lui la valeur&nbsp;1&nbsp;:</p>
+
+<p><b>HKEY_LOCAL_USER\Software\Microsoft\HyperTerminal\Telnet&nbsp; Check</b>.</p>
+
+
+
+<p>Apr&egrave;s avoir modifi&eacute; cette valeur, lors du prochain d&eacute;marrage d'HyperTerminal, la bo&icirc;te de dialogue appara&icirc;tra et vous demandera si vous voulez utiliser HyperTerminal comme votre application Telnet par d&eacute;faut.</p>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li> <noloc><span class="reuse" id="regedit">XOX</span></noloc>
+
+    </li>
+
+
+
+</ul>
+
+
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li> Une modification incorrecte du Registre peut endommager gravement votre syst&egrave;me. Avant de modifier le Registre, veillez &agrave; sauvegarder toutes les donn&eacute;es importantes pr&eacute;sentes sur votre ordinateur. Vous pouvez &eacute;galement utiliser l'option de d&eacute;marrage <b>Derni&egrave;re bonne configuration connue</b> si des probl&egrave;mes surviennent apr&egrave;s la mise en place de modifications manuelles.
+
+</li>
+
+</ul>
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">La taille de l'&eacute;cran du terminal ne varie pas lorsque vous maximisez HyperTerminal en plein &eacute;cran</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La taille de l'&eacute;cran du terminal d'HyperTerminal est d&eacute;termin&eacute;e par la taille de la police utilis&eacute;e. Quelle que soit la police s&eacute;lectionn&eacute;e, l'&eacute;cran d'HyperTerminal affiche 24&nbsp;lignes de 80 (ou 132) caract&egrave;res. </p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans le menu <b>Affichage</b> d'HyperTerminal, s&eacute;lectionnez <b>Police</b>. Si vous voulez un &eacute;cran de terminal plus large, s&eacute;lectionnez une taille de police plus importante. Si vous voulez un &eacute;cran de terminal plus petit, s&eacute;lectionnez une taille de police plus faible.</p> </div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les informations que vous tapez n'apparaissent pas sur l'&eacute;cran du terminal d'HyperTerminal</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'&eacute;cran du terminal affiche les informations envoy&eacute;es de l'ordinateur distant et pas les informations introduites sur votre ordinateur local. Pour que vous puissiez voir ce que vous tapez, il faut que l'ordinateur distant soit configur&eacute; pour permettre l'&eacute;cho des donn&eacute;es introduites. Il se peut &eacute;galement que vous constatiez un d&eacute;lai entre le moment o&ugrave; vous tapez les informations et celui o&ugrave; elles apparaissent sur l'&eacute;cran de votre terminal.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Assurez-vous que la connexion avec l'ordinateur distant fonctionne correctement et que l'ordinateur distant est configur&eacute; pour permettre l'&eacute;cho des donn&eacute;es introduites par l'utilisateur.</p> </div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les caract&egrave;res ANSI ne s'affichent pas correctement</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous n'utilisez pas la police Terminal.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans le menu <b>Affichage</b> d'HyperTerminal, s&eacute;lectionnez <b>Police</b>. Cliquez sur <b>Terminal</b> et choisissez <b>OK</b>. </p> </div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">HyperTerminal ne recompose pas le num&eacute;ro lorsque la ligne est occup&eacute;e</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Il se peut que l'option <b>Rappeler si occup&eacute;</b> ne soit pas s&eacute;lectionn&eacute;e</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans le menu <b>Fichier</b> d'HyperTerminal, s&eacute;lectionnez <b>Propri&eacute;t&eacute;s</b>. S&eacute;lectionnez l'onglet <b>Connexion &agrave;</b> et v&eacute;rifiez que l'option <b>Rappeler si occup&eacute;</b> est s&eacute;lectionn&eacute;e.</p> </div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Apr&egrave;s la connexion &agrave; un ordinateur distant, l'&eacute;cran du terminal affiche des informations d&eacute;nu&eacute;es de sens</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous n'avez pas s&eacute;lectionn&eacute; le type d'&eacute;mulation de terminal correct.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Dans le menu <b>Fichier</b> d'HyperTerminal, s&eacute;lectionnez <b>Propri&eacute;t&eacute;s</b>. S&eacute;lectionnez l'onglet <b>Param&egrave;tres</b>. Dans la zone de liste d&eacute;roulante <b>&Eacute;mulation</b>, choisissez le type de terminal de l'ordinateur distant. Si le type de terminal de l'ordinateur distant ne figure pas dans la zone de liste d&eacute;roulante, cela signifie qu'il n'est pas pris en charge par HyperTerminal.</p> </div>
+
+	</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous ne pouvez pas effacer les caract&egrave;res pr&eacute;sents sur l'&eacute;cran du terminal</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'ordinateur distant auquel vous &ecirc;tes connect&eacute; contr&ocirc;le les caract&egrave;res affich&eacute;s sur l'&eacute;cran de votre terminal. L'ordinateur distant s'attend &agrave; ce que le curseur se trouve &agrave; des positions sp&eacute;cifiques sur l'&eacute;cran en fonction des donn&eacute;es qu'il a d&eacute;j&agrave; envoy&eacute;es &agrave; l'&eacute;cran. Si vous modifiez localement cet &eacute;cran, vous risquez d'interrompre l'interaction avec l'ordinateur distant d'une mani&egrave;re que l'ordinateur h&ocirc;te ne peut pas pr&eacute;voir ou contr&ocirc;ler. Par cons&eacute;quent, HyperTerminal ne vous permet pas de supprimer les caract&egrave;res affich&eacute;s &agrave; l'&eacute;cran</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Non applicable</p> </div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous ne pouvez pas utiliser CTRL+V pour coller des donn&eacute;es sur l'&eacute;cran du terminal</a></p>
+
+
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Si l'option <b>Touches de terminal</b> est s&eacute;lectionn&eacute;e dans les propri&eacute;t&eacute;s de cette connexion, le fait d'appuyer sur CTRL+V envoie la s&eacute;quence d'&eacute;chappement de l'&eacute;mulateur. De nombreux ordinateurs h&ocirc;tes utilisent CTRL+V pour parcourir leurs syst&egrave;mes.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vous pouvez modifier ce param&egrave;tre en <b>Touches Windows</b> et CTRL+V fonctionnera correctement. Pour cela, dans le menu <b>Fichier</b> d'HyperTerminal, cliquez sur <b>Propri&eacute;t&eacute;s</b>. Cliquez sur l'onglet <b>Param&egrave;tres</b>, puis sur la case d'option <b>Touches Windows</b>.</p>
+
+
+
+<p class="important">Important</p>
+
+<ul>
+
+    <li> Lorsque vous utilisez le param&egrave;tre <b>Touches Windows</b>, toutes les touches de fonction, les touches fl&eacute;ch&eacute;es et les touches de contr&ocirc;le sont trait&eacute;es localement. Nous vous recommandons d'utiliser le param&egrave;tre <b>Touches de terminal</b>, puis d'utiliser les menus pour coller vos donn&eacute;es.
+
+    </li>
+
+</ul>
+
+
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+
+
+<p> Pour plus d'informations sur ces rubriques, consultez le forum aux questions d'HyperTerminal sur le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkId=225" title="Lien vers le FAQ du produit : HyperTerminal" target="_blank" rel="noopener">site Web Hilgraeve</a></p>
+
+
+
+<p><noloc><span class="reuse" id="para5">XOX</span></noloc></p>
+
+
+
+</body>
+
+</html>
+

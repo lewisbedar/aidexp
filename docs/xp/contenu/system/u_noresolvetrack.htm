@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Ne pas utiliser la méthode basée sur le suivi pour déterminer les raccourcis de l'environnement</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Ne pas utiliser la méthode basée sur le suivi pour déterminer les raccourcis de l'environnement</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows 2000</h2>
+<h2>Emplacement&nbsp;: Configuration utilisateur\Menu Démarrer et Barre des tâches\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Empêche le système d'utiliser les fonctionnalités de suivi NTFS pour résoudre un raccourci.</p><p>Par défaut, quand le système ne parvient pas à trouver le fichier cible pour un raccourci (.lnk), il recherche dans tous les chemins d'accès associés au raccourci. Si le fichier cible est situé sur une partition NTFS, le système utilise l'ID de fichier cible pour trouver un chemin d'accès. Si le chemin résultant est incorrect, le système effectue une recherche complète du lecteur cible pour essayer de trouver le fichier.</p><p>Si vous activez ce paramètre, le système n'essaie pas de déterminer l'emplacement du fichier en utilisant son ID de fichier. Il ignore cette étape et commence une recherche complète sur le lecteur spécifié dans le chemin d'accès cible.</p><p>Remarque : ce paramètre ne s'applique qu'aux fichiers cibles sur des partitions NTFS. Les partitions FAT ne disposent pas de cette fonctionnalité de suivi et de recherche par ID.</p><p>Consultez également les paramètres Ne pas rechercher les raccourcis de l'environnement lors de l'exploration et Ne pas utiliser la méthode basée sur la recherche pour déterminer les raccourcis du Bureau.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le bouton Avancé n'est pas disponible</a>.</p>
+
+
+
+	<div class="expand">
+
+<p><b>Cause&nbsp;:</b> Le système de fichiers de cryptage (EFS, Encrypting File System) ne fonctionne que sur des fichiers et dossiers situés sur des volumes du système de fichiers NTFS. Si le dossier ou fichier que vous essayez de crypter se trouve sur un volume FAT ou FAT32, le bouton Avancé n'apparaît pas dans les propriétés de ce dossier ou fichier.</p>
+
+<p>
+
+<b>Solution&nbsp;:</b></p>
+
+<ul>
+
+<li>
+
+Convertissez le volume en volume NTFS à l'aide de l'utilitaire de conversion.</li>
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez&nbsp;: <br><b>convert <i>lecteur</i> /fs:ntfs</b> <br>où <i>lecteur</i> représente la lettre du lecteur concerné.</li>
+
+</ol>
+
+</ul>
+
+
+
+<p><b>Voir aussi&nbsp;:</b> <a id="specLoc" href="../ntcmds/convert.htm">convert</a>.</p>
+
+
+
+
+
+
+
+</div>
+
+	</td>
+
+	</tr>
+
+
+
+	
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le message «&nbsp;La stratégie de récupération configurée pour ce système contient un certificat de récupération non valide&nbsp;» ou «&nbsp;ERROR_BAD_RECOVERY_POLICY&nbsp;» s'affiche lors du cryptage d'un fichier</a>.</p>
+
+
+
+	<div class="expand">
+
+<p><b>Cause&nbsp;:</b> La stratégie de récupération du système de fichiers de cryptage implémentée sur cet ordinateur contient un ou plusieurs certificats d'agent de récupération EFS obsolètes.  Ces certificats ne peuvent pas être utilisés.</p>
+
+<p><b>Solution&nbsp;:</b></p>
+
+<ul>
+
+<li>
+
+Renouvelez les certificats existants ou générez de nouveaux certificats pour les agents de récupération EFS puis réappliquez la stratégie d'agent de récupération avec ces certificats. </li>
+
+</ul>
+
+ 
+
+<p><b>Voir aussi&nbsp;:</b> <a id="specLoc" href="../cmconcepts/sag_cmreqcerts.htm">Demande de certificats</a> ou <a id="specLoc" href="../cmconcepts/sag_cmrenewcerts.htm">Renouvellement des certificats</a>.</p>
+
+
+
+</div>
+
+	</td>
+
+	</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le message «&nbsp;Accès refusé&nbsp;» s'affiche lors de l'ouverture d'un fichier crypté</a>.</p>
+
+
+
+	<div class="expand">
+
+<p><b>Cause&nbsp;:</b> Le fichier a été crypté par le système de fichiers de cryptage à partir d'un certificat de clé publique et la clé privée associée à ce certificat n'est pas disponible sur cet ordinateur.</p>
+
+<p><b>Solution&nbsp;:</b></p>
+
+<ul>
+
+<li>Recherchez la clé privée du certificat approprié puis importez-la sur cet ordinateur à l'aide du composant logiciel enfichable Certificats.</li>
+
+</ul>
+
+ 
+
+<p><b>Voir aussi&nbsp;:</b> <a id="specLoc" href="../cmconcepts/sag_cmprocsimport.htm">Pour importer un certificat</a> et «&nbsp;Encrypting File System (Système de fichiers de cryptage)&nbsp;» sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=177" title="http://www.microsoft.com/" target="_blank" rel="noopener">site Web des Kits de ressources Microsoft</a>.<span class="printOnly">(http://www.microsoft.com/)</span></p>
+
+
+
+</div>
+
+	</td>
+
+	</tr>
+
+	
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le message «&nbsp;Clé non valide pour l'utilisation dans l'état spécifié&nbsp;» s'affiche lors du cryptage d'un fichier sur un ordinateur distant</a>.</p>
+
+
+
+	<div class="expand">
+
+<p><b>Cause&nbsp;:</b> Les deux ordinateurs doivent résider dans le même domaine Active Directory pour que le système de fichiers de cryptage puisse être utilisé sur des partages distants. En outre, l'ordinateur distant doit être approuvé pour la délégation dans le domaine Active Directory.</p>
+
+<p><b>Solution&nbsp;:</b></p>
+
+<ul>
+
+<li>Reliez les deux ordinateurs au même domaine Active Directory et approuvez l'ordinateur distant pour la délégation.</li>
+
+</ul>
+
+ 
+
+<p><b>Voir aussi&nbsp;:</b> <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour se joindre à un domaine</a> et <a id="specLoc" href="sag_seprocsefsremote.htm">Pour indiquer un serveur distant pour le cryptage de fichier</a>.</p>
+
+
+
+</div>
+
+</td>
+
+</tr>
+
+	
+
+</table>
+
+
+
+</body>
+
+</html>
+

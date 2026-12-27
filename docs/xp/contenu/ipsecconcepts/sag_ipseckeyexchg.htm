@@ -1,0 +1,58 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Paramètres d'échange de clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSeckeyexchg">Paramètres d'échange de clés</a></h1>
+
+<p>La puissance des clés qui protègent l'échange de clés est renforcée par les fonctions suivantes&nbsp;:</p>
+
+<h2><a name="H2_358267078">Durée de vie des clés</a></h2>
+
+<p>Les paramètres de durée de vie déterminent le moment où une clé est générée. À chaque fois que la durée de vie d'une clé parvient à échéance, l'association de sécurité correspondante est également renégociée. Le processus de génération de nouvelles clés à des intervalles donnés est appelé «&nbsp;régénération dynamique des clés&nbsp;» ou «&nbsp;régénération de clés&nbsp;». Les durées de vie vous permettent de forcer la génération d'une nouvelle clé (régénération) au terme d'un intervalle donné. Par exemple, si la communication dure 100 minutes et que vous définissez une durée de vie des clés de 10 minutes, 10 clés seront générées durant l'échange (une toutes les 10 minutes). L'utilisation de plusieurs clés vous permet de vous assurer que la communication ne sera pas compromise dans son ensemble si un intrus obtient la clé d'accès à une partie de la communication. La régénération de clés automatique est définie par défaut. Vous pouvez remplacer les valeurs par défaut et spécifier une durée de vie de clé principale en minutes ou par le nombre de clés de session, ou bien activer une clé principale PFS (Perfect Forward Secrecy).</p>
+
+<p>La plus grande prudence est recommandée lorsque vous définissez diverses durées de vie de clés, car ces durées déterminent aussi la durée de vie de l'association de sécurité. Par exemple, la configuration d'une durée de vie de clé principale de 8&nbsp;heures (480&nbsp;minutes) et d'une durée de vie de clé de session (définie dans une action de filtrage) de 2&nbsp;heures peut entraîner la mise en place d'une association de sécurité du mode rapide pendant approximativement 2&nbsp;heures après l'expiration de l'association de sécurité du mode principal. Cet événement est susceptible de se produire si la nouvelle association du mode rapide est générée juste avant que l'association de sécurité du mode principal n'expire.</p>
+
+<ul>
+<li><b>Limite de la clé de session</b></li>
+
+<p>La génération répétée d'une même clé principale peut finir par compromettre cette clé. Par exemple, si Alice, sur l'ordinateur&nbsp;A, envoie un message à Robert, sur l'ordinateur&nbsp;B, et quelques minutes plus tard lui envoie un autre message, le même élément de clé principale peut être réutilisé étant donné qu'une association de sécurité a récemment été établie avec cet ordinateur. Pour limiter le nombre de réutilisations, vous pouvez définir une limite de clé de session.</p>
+
+<p>Si vous décidez d'activer une clé principale PFS (Perfect Forward Secrecy), la limite de clé de session sera fixée à&nbsp;1. La clé principale PFS oblige à une régénération de clé à chaque fois. Si vous spécifiez une durée de vie de la clé principale en minutes, ainsi qu'une limite de clé de session, le premier intervalle atteint entraînera la génération d'une nouvelle clé. </p>
+
+<li><b>Clé principale PFS (Perfect Forward Secrecy)</b></li>
+
+<p>La clé principale PFS (Perfect Forward Secrecy) détermine comment une nouvelle clé de session est générée. L'activation d'une clé principale PFS assure que le support de gestion de clés principales ne peut pas être utilisé pour générer plus d'une clé de session.</p>
+
+<p>Une clé principale PFS doit être utilisée avec précaution car elle requiert une réauthentification et peut influer sur les performances. Il n'est pas nécessaire que cette option soit activée sur les deux homologues.</p>
+</ul>
+<p>Pour plus d'informations sur la configuration des méthodes et des paramètres d'échange de clés, consultez <a id="specLoc" href="ipsec_key_exchange.htm">Pour configurer l'échange de clés</a> et <a id="specLoc" href="ipsec_key_exchange_sm.htm">Pour créer des méthodes de sécurité pour l'échange de clés</a>.</p>
+
+</body>
+</html>
+
+
+ 

@@ -1,0 +1,73 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>La table de routage IPv6</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>La table de routage IPv6</h1>
+
+<p>Chaque ordinateur qui exécute IPv6 détermine comment transmettre les paquets à partir du contenu de la table de routage IPv6. Pour afficher la table de routage IPv6 d'un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>, tapez <b>ipv6 rt</b> à l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</p>
+
+<p>Les entrées de la table de routage IPv6 sont les suivantes&nbsp;:</p>
+<ul>
+<li>
+Un préfixe d'adresse
+</li>
+<li>
+L'interface par laquelle sont envoyés les paquets correspondant au préfixe d'adresse
+</li>
+<li>
+Une adresse de transmission ou de tronçon suivant
+</li>
+<li>
+Une valeur de préférence permettant de sélectionner un itinéraire parmi ceux portant le même préfixe
+</li>
+<li>
+La durée de vie de l'itinéraire
+</li>
+<li>
+L'indication selon laquelle l'itinéraire est ou non publié (révélé dans une annonce de routage)
+</li>
+<li>
+Le mode de vieillissement de l'itinéraire
+</li>
+<li>
+Le type d'itinéraire
+</li>
+</ul>
+
+<p>La table de routage IPv6 est élaborée automatiquement à partir de la configuration IPv6 en cours de l'ordinateur. Lors de la transmission de paquets IPv6, l'ordinateur recherche dans la table de routage l'entrée qui correspond le plus à l'adresse IPv6 de destination. Aucun itinéraire n'est affiché pour le préfixe lien-local (FE80::/64).</p>
+
+<p>L'itinéraire par défaut (itinéraire portant le préfixe ::/0) est généralement utilisé pour transmettre un paquet IPv6 à un routeur par défaut sur la liaison locale. Étant donné que le routeur faisant office de routeur par défaut contient les informations sur les préfixes réseau des autres sous-réseaux IPv6 du réseau d'interconnexion IPv6, il transmet le paquet aux autres routeurs jusqu'à sa livraison à son point de destination.</p>
+
+<p>Pour plus d'informations sur la gestion des itinéraires IPv6, consultez <a id="specLoc" href="sag_ip_v6_pro_routenode.htm">Gérer les itinéraires</a>.</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+

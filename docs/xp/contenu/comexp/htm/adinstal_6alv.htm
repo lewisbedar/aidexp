@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Exporting COM+ Application Proxies</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_exporting_com_application_proxies"></a>Exportation de proxy d'application COM+</h1>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour exporter un proxy d'application COM+. Une fois que le proxy est installé sur les ordinateurs clients, les applications clientes peuvent utiliser les informations du proxy pour rechercher, via DCOM, une application serveur COM+ s'exécutant sur un ordinateur de production et y accéder.</p>
+
+<p class="indent"><b>Important</b>&nbsp;&nbsp;&nbsp;Si l'ID de classe (CLSID), l'identificateur de bibliothèque de types (TypeLibId) ou l'identificateur d'interface (IID) d'un composant change après l'exportation d'une application, vous devez exporter de nouveau le proxy d'application et le réinstaller sur les ordinateurs clients. </p>
+
+<p><b>Pour exporter un proxy d'application COM+</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'application, puis cliquez sur <b>Exporter</b>.<br><br></li>
+
+	<li>Dans la première boîte de dialogue de l'<b>Assistant Exportation d'applications COM+</b>, cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue <b>Informations sur l'exportation d'applications</b>, entrez le chemin d'accès complet du fichier de proxy d'application à créer ou cliquez sur <b>Parcourir</b> pour rechercher un fichier ou un répertoire existant.<br><br></li>
+
+	<li>Sous <b>Exporter en tant que</b>, cliquez sur <b>Proxy d'application&nbsp;:</b> <b>installation sur d'autres ordinateurs pour permettre l'accès à cet ordinateur</b>, puis cliquez sur <b>Suivant</b>.<br><br></li>
+
+	<li>Dans la dernière boîte de dialogue, cliquez sur <b>Terminer</b>.</li>
+</ol>
+
+<p>Par défaut, le fichier de proxy d'application inclut des informations sur le serveur distant, qui pointent vers l'ordinateur serveur à partir duquel le proxy d'application a été exporté. Si vous exportez un proxy d'application à partir d'un serveur virtuel, le proxy d'application utilise par défaut comme nom de serveur distant le nœud physique sur lequel se trouvait le serveur virtuel lors de l'exportation. Vous pouvez utiliser l'outil d'administration Services de composants pour modifier le nom du serveur distant par défaut. </p>
+
+<p>Le nom du serveur distant par défaut d'un fichier de proxy d'application peut également être remplacé au moment de l'installation. Pour plus d'informations, consultez <a href="adinstal_6w4z.htm">Installation de proxy d'application COM+</a>.</p>
+
+<p><b>Pour spécifier un autre serveur distant utilisé par les proxy d'application</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'ordinateur à partir duquel vous exportez les applications, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'ordinateur, cliquez sur l'onglet <b>Options</b>.<br><br></li>
+
+	<li>Sous <b>Exporter</b>, dans la zone <b>Numéro RSN du proxy de l'application</b>, entrez le nom de l'ordinateur serveur distant que les proxy d'application utiliseront.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

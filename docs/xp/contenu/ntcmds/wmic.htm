@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de l'utilitaire de ligne de commandes WMIC de Windows</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Utilisation de l'utilitaire de ligne de commandes WMIC de Windows</h1>
+
+
+
+<p>L'utilitaire WMIC (Windows Management Instrumentation Command-line) est une interface de ligne de commandes et de script qui simplifie l'utilisation de l'outil WMI (Windows Management Instrumentation, Infrastructure de gestion Windows) et des systèmes gérés via WMI.</p>
+
+
+
+<p>L'utilisation de l'utilitaire WMIC est basée sur des alias. Grâce à l'utilisation d'alias, les données principales fournies par WMI peuvent être utilisées sans qu'il soit nécessaire de comprendre les concepts spécifiques à WMI. Les données WMI ainsi que de nombreuses fonctionnalités WMI sont également accessibles via WMI sans passer par les alias.</p>
+
+
+
+<p>La liste des alias disponibles peut être obtenue en utilisant l'aide WMIC <b>/?</b> . Le système d'aide de WMIC est un système progressif. Vous pouvez utiliser l'option <b>/?</b> à n'importe quel moment et à n'importe quel niveau pour prendre connaissance des options disponibles dans le contexte actuel. L'option <b>/?</b> permet d'afficher la liste des alias actuellement disponibles ainsi que des commutateurs globaux, c'est-à-dire des commutateurs qui s'appliquent à WMIC en général. Pour obtenir la liste des verbes et des commutateurs disponibles pour un alias, tapez le nom de l'alias suivi de <b>?</b>. Pour obtenir la liste des paramètres disponibles pour un verbe en particulier, tapez le nom de l'alias, le verbe, puis <b>?</b>.</p>
+
+
+
+<p>Par exemple, il est possible de connaître les processus en cours d'exécution sur le système courant à partir de l'alias PROCESS. Pour afficher la liste de tous les processus actuellement en cours d'exécution sur un ordinateur, tapez <b>PROCESS</b> dans l'utilitaire WMIC. Pour lister un processus spécifique, tapez une commande telle que <b>PROCESS WHERE (Description=&quot;explorer.exe&quot;)</b>. Pour obtenir les propriétés spécifiques d'un processus, tapez une commande telle que <b>PROCESS GET Name, Handle, PageFaults</b>.</p>
+
+
+
+<p>Si vous n'utilisez pas d'alias, vous pouvez utiliser les mêmes options avec la commande <b>CLASS</b>. Par exemple, <b>CLASS Win32_Process GET Name, Handle, PageFaults</b>. Toutefois, vous devez déterminer le nom de la classe à partir d'autres sources. Pour effectuer une action équivalente à celle possible avec la clause alias <b>Where</b>, vous devez utiliser la commande <b>PATH Win32_Process.Description=&quot;explorer.exe&quot;</b>.</p>
+
+
+
+<p>Pour plus d'informations sur l'utilisation et l'extension de l'utilitaire WMIC, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Ligne de commande WMI</a> dans l'aide de <noloc>Windows&nbsp;XP</noloc>. Cette aide contient des informations sur l'utilisation de WMIC dans des fichiers de commandes, pour la création de rapports avec des ordinateurs distants et plusieurs ordinateurs, ainsi que pour la gestion du système.</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Commande</th>
+
+<th>Résultat</th>
+
+</tr>
+
+<tr>
+
+<td><b>/?</b></td>
+
+<td>Affiche l'aide.</td>
+
+</tr>
+
+<tr>
+
+<td><b>CLASS</b></td>
+
+<td>Permet de quitter le mode d'alias par défaut de WMIC pour accéder directement aux classes du schéma WMI</td>
+
+</tr>
+
+<tr>
+
+<td><b>PATH</b></td>
+
+<td>Permet de quitter le mode d'alias par défaut de WMIC pour accéder directement aux instances du schéma WMI</td>
+
+</tr>
+
+<tr>
+
+<td><b>CONTEXT</b></td>
+
+<td>Permet d'afficher les valeurs en cours de tous les commutateurs globaux.</td>
+
+</tr>
+
+<tr>
+
+<td><b>QUIT</b></td>
+
+<td>Permet de quitter WMIC.</td>
+
+</tr>
+
+<tr>
+
+<td><b>EXIT</b></td>
+
+<td>Permet de quitter WMIC.</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+

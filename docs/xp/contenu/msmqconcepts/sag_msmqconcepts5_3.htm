@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Audit d'accès pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758328303">Audit d'accès pour Message Queuing</a></h1>
+
+<p>Vous pouvez utiliser l'audit d'accès pour enregistrer les utilisateurs qui essaient d'accès aux objets Message Queuing, le type d'opération essayé et si cet accès a réussi ou échoué. Le descripteur de sécurité pour un objet indique les différents événements d'accès à auditer pour l'objet. Cette partie du descripteur de sécurité est connue sous le nom de liste SACL (system access control list). Plus particulièrement, une liste SACL indique les éléments suivants&nbsp;:</p>
+<ul>
+<li>Les utilisateurs ou les groupes à auditer lors de l'accès à l'objet.</li>
+<li>Les événements d'accès à auditer pour chaque utilisateur ou groupe.</li>
+<li>Un attribut Succès ou Echec pour chaque événement d'accès, basé sur les autorisations accordées à chaque utilisateur ou groupe dans la liste DACL (discretionary access control list) de l'objet.</li>
+</ul>
+
+<p>Pour plus d'informations sur l'audit sur <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez «&nbsp;Audit des événements de sécurité » dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p>Le journal de sécurité enregistre les opérations auditées, appelées <i>messages d'audit</i>, que vous pouvez afficher à l'aide de l'Observateur d'événements. Pour plus d'informations sur l'Observateur d'événements, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Observateur d'événements</a>.</p>
+
+<h2><a name="wr_settingtheauditpolicy">Configuration de l'audit d'accès</a></h2>
+
+<p>Avant d'implémenter l'audit d'accès, vous devez établir une stratégie d'audit. Une stratégie d'audit indique les catégories des événements liés à la sécurité que vous souhaitez auditer. Lorsque vous établissez une stratégie d'audit pour un serveur Message Queuing, l'autorisation <b>Gestion d'audit et du journal de sécurité</b> doit être accordée au serveur Message Queuing qui effectuera l'opération d'audit. Pour plus d'informations sur l'établissement d'une stratégie d'audit, consultez «&nbsp;Établir une stratégie d'audit&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p>Ensuite, vous sélectionnez la catégorie d'accès de l'objet et définissez les options d'audit pour les différents objets. Une fois la catégorie d'accès de l'objet définie, vous pouvez utiliser la page <b>Propriétés</b> pour des objets Message Queuing individuels afin d'auditer les succès ou les échecs pour les autorisations accordées à chaque utilisateur ou groupe. Pour plus d'informations sur la définition des options d'audit pour un objet Ordinateur (msmq) ou File d'attente, consultez <a id="specLoc" href="msmq_sec_set_access_control.htm">Auditer l'accès aux objets Ordinateur et File d'attente</a>. Pour plus d'informations sur la définition des options d'audit pour un objet Lien de routage, consultez <a id="specLoc" href="msmq_sec_add_auditing_sitelink.htm">Auditer l'accès aux objets Lien de routage</a>.</p>
+
+<p>Si les options d'audit sont indiquées pour un objet Message Queuing mais qu'une stratégie d'audit n'a pas été établie sur le serveur Message Queuing qui exécute l'opération, un message d'audit n'est pas créé.</p>
+
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+Vous pouvez recevoir un message d'erreur indiquant que l'audit d'accès n'est pas activé. Cela indique que l'audit d'accès est désactivé ou qu'aucune stratégie d'audit n'a été établie sur l'ordinateur que vous utilisez&nbsp;; cela ne signifie pas que l'audit d'accès n'est pas activé que l'ordinateur pour lequel vous essayez d'auditer l'accès.
+    </li>
+</ul>
+
+<p></p>
+
+<p></p>
+
+<h2><a name="wr_auditlogmessages">Messages d'audit</a></h2>
+
+<p>Les messages d'audit sont créés dans le journal de sécurité sur l'ordinateur qui exécute l'opération, qui n'est pas nécessairement l'ordinateur qui est <i>propriétaire</i> de l'objet. C'est pourquoi, les messages d'audit pour un unique objet Message Queuing peuvent être dispersés sur le réseau. Par exemple, dans cette illustration, si la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke les messages d&#x27;essai envoyés.">file d'attente de test</a> située sur le client&nbsp;1 du site San Francisco est supprimé par le client&nbsp;2 du site Seattle, le message d'audit est créé sur le serveur&nbsp;2 du site Seattle.</p>
+
+<span class="webonly">
+<a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Illustration de la création des messages d'audit</a>
+</span>
+
+<span class="printonly">
+<img src="../msmq/s12ag_msmqconcept5_3.gif">
+</span>
+
+<p>Lorsque vous accédez à une file d'attente, le message d'audit pour cette opération est toujours créé sur l'ordinateur sur lequel la file d'attente réside. Dans la mesure où toutes les opérations, à l'exception de Recevoir le message et Lire le message, sont effectuées par un serveur Message Queuing, les messages d'audit sont créés sur le serveur Message Queuing qui a réalisé l'opération.  Les messages d'audit sont créés lorsque vous accédez à une file d'attente et non chaque fois qu'un message est reçu ou envoyé. </p>
+
+<a name="UL_758331408"></a>
+<p>Chaque message d'audit utilise une entrée <b>Open</b> et une entrée <b>Close</b> dans le journal de sécurité. Lorsque vous accédez à une file d'attente pour une opération Recevoir le message ou Lire le message, l'entrée d'audit <b>Close</b> est écrite immédiatement dans le journal après que l'entrée <b>Open</b> est écrite dans le journal.</p>
+
+</body>
+</html>
+

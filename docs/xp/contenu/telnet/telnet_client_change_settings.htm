@@ -1,0 +1,220 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css"> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Commandes Telnet </title>
+
+	
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Commandes Telnet </h1>
+
+
+
+<p>L'invite de commandes du client Telnet accepte les commandes suivantes&nbsp;:</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>open</b></td>
+
+<td>Utilisez <b>open hostname portnumber</b> pour établir une connexion Telnet vers un hôte.</td>
+
+</tr>
+
+<tr>
+
+<td><b>close</b></td>
+
+<td>Utilisez la commande <b>close</b> pour fermer une connexion Telnet existante.</td>
+
+</tr>
+
+<tr>
+
+<td><b>display</b></td>
+
+<td>Utilisez la commande <b>display</b> pour afficher les paramètres en cours du client Telnet.
+
+<p>La commande <b>display</b> affiche la liste des paramètres d'opération en cours. Si vous êtes dans une session Telnet (connecté à un serveur Telnet), vous pouvez modifier les paramètres en appuyant sur <nobr>CTRL+]</nobr>. Cela permet de sortir de la session Telnet. (Pour retourner dans la session Telnet, appuyez sur ENTRÉE.) Les paramètres d'opération suivants sont disponibles&nbsp;:</p>
+
+
+
+<ul>
+
+	<li><b>WILL AUTH </b>(Authentification <a class="glossaire" role="button" tabindex="0" title="Lot de sécurité qui permet l&#x27;authentification entre clients et serveurs.">NTLM</a>)</li>
+
+	<li><b>WONT AUTH</b></li>
+
+	<li><b>WILL TERM TYPE</b></li>
+
+	<li><b>WONT TERM TYPE</b></li>
+
+	<li><b>LOCALECHO off</b></li>
+
+	<li><b>LOCALECHO on</b></li>
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>quit</b></td>
+
+<td>Utilisez la commande <b>quit</b> pour quitter Telnet.</td>
+
+</tr>
+
+<tr>
+
+<td><b>set</b></td>
+
+<td>Utilisez la commande <b>set</b> pour définir le type de terminal de la connexion, activer l'écho local, définir l'authentification NTLM, le caractère d'échappement et l'enregistrement dans un journal.
+
+<ul><p class="indent"></p>
+
+	<li><b>SET NTLM</b> permet d'activer NTLM.</li>
+
+	<p>Si vous utilisez l'authentification NTLM, le nom d'ouverture de session et le mot de passe ne vous sont pas demandés lors d'une connexion depuis un ordinateur distant.</p>
+
+	<li><b>SET LOCALECHO</b> permet d'activer l'écho local.</li>
+
+	<li><b>SET TERM {ANSI|VT100|VT52|VTNT}</b> définit le type de terminal approprié.</li>
+
+
+
+<p>Utilisez le type de terminal VT100 si vous exécutez des applications de ligne de commande normales. Utilisez le type de terminal VTNT si vous exécutez des applications de ligne de commande avancées, par exemple <b>edit</b>.</p>
+
+
+
+<li><b>ESCAPE</b> <i>Caractère</i> définit la séquence de clé à utiliser pour basculer entre le mode session et le mode commande. Par exemple, pour définir <nobr>CTRL+P</nobr> comme caractère d'échappement, tapez <b>set escape</b>, appuyez sur <nobr>CTRL+P</nobr>, puis sur ENTRÉE.</li>
+
+	<li><b>LOGFILE</b> <i>NomFichier</i> définit le fichier à utiliser pour l'enregistrement dans un journal de l'activité Telnet. Le fichier journal doit être situé sur votre ordinateur local.</li>
+
+
+
+<p>La journalisation commence automatiquement dès l'activation de cette option.</p>
+
+	<li><b>LOGGING</b> permet d'activer la journalisation.</li>
+
+
+
+<p>Si aucun fichier journal n'est défini, un message d'erreur s'affiche.</p>
+
+
+
+</ul>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><b>unset</b></td>
+
+<td>Utilisez <b>unset</b> pour désactiver l'écho local ou définir l'authentification à l'aide d'une invite d'ouverture de session et un mot de passe.
+
+<p class="indent"><ul>
+
+	<li><b>UNSET NLM</b> permet de désactiver NLM.</li>
+
+	<li><b><b>SET LOCALECHO</b></b> permet de désactiver l'écho local.</li>
+
+	</ul>
+
+</p></td>
+
+</tr>
+
+<tr>
+
+<td><b>status</b></td>
+
+<td>Utilisez la commande <b>status</b> pour déterminer si le client Telnet est connecté.</td>
+
+</tr>
+
+<tr>
+
+<td><b>CTRL+]</b></td>
+
+<td>Appuyez sur CTRL+] pour accéder à l'invite de commandes Telnet à partir d'une session connectée.</td>
+
+</tr>
+
+<tr>
+
+<td><b>enter</b></td>
+
+<td>Utilisez la commande <b>enter</b> à partir de l'invite de commandes pour accéder à la session connectée (si elle existe).</td>
+
+</tr>
+
+<tr>
+
+<td><b>?/help</b></td>
+
+<td>Imprime les informations d'aide.</td>
+
+</tr>
+
+</table>
+
+Pour plus d'informations sur les commandes du client et du serveur Telnet, consultez&nbsp;: <a id="specLoc" href="../ntcmds/telnet_commands.htm">Telnet</a>
+
+	
+
+</body>
+
+</html>
+

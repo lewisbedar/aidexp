@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="ltr">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p>
+<h1><a name="odbcjetdefining_text_format"></a>Boîte de dialogue Définition du format Texte</h1>
+<p>
+Utilisez la boîte de dialogue <b>Définition du format Texte</b> pour définir le format des colonnes d'un fichier sélectionné et pour spécifier le schéma de chaque table de données. La boîte de dialogue <b>Définition du format Texte </b>contient entre autres les commandes suivantes&nbsp;:</p>
+<table border="1" cellpadding="5" frame="below" rules="rows">
+<tr valign="top">
+<td width="27%"><b>Ajouter</b></td>
+<td width="73%">Ajoute une colonne avec les valeurs des champs <b>Type de données</b>, <b>Nom</b> et <b>Largeur</b>.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Caractères</b></td>
+<td width="73%"><b>ANSI</b> ou <b>OEM</b>. <b>OEM</b> spécifie un jeu de caractères non ANSI et est la valeur par défaut si le format de l'élément sélectionné dans la liste <b>Tables</b> n'a pas été défini.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Nom de colonne en en-tête</b></td>
+<td width="73%">Spécifie si les colonnes de la première ligne de la table sélectionnée seront utilisées comme noms de colonnes. La valeur par défaut est FALSE (désactivé) si le format de l'élément sélectionné dans la liste <b>Tables</b> n'a pas été défini.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Colonnes</b></td>
+<td width="73%">Répertorie les noms de chaque colonne de la table sélectionnée dans la liste <b>Tables</b> et reflète l'ordre des colonnes dans la table. </td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Type de données</b></td>
+<td width="73%">Peut prendre les valeurs suivantes&nbsp;: BIT, BYTE, char, CURRENCY, date, float, integer, longchar, short ou single. Pour les types de données date, utilisez «&nbsp;jj-mmm-aa&nbsp;», «&nbsp;mm-jj-aa&nbsp;», «&nbsp;mmm-jj-aa&nbsp;», «&nbsp;aaaa-mm-jj&nbsp;» ou «&nbsp;aaaa-mmm-jj&nbsp;». («&nbsp;mm&nbsp;» représente les mois sous forme de nombres, tandis que «&nbsp;mmm&nbsp;» les représente sous forme de lettres.)</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Délimiteur</b></td>
+<td width="73%">Le caractère délimiteur par défaut à utiliser pour séparer les colonnes. Un seul caractère, les guillemets ne pouvant pas être utilisés ("). Activé lorsque l'option <b>Personnalisé</b> est sélectionnée dans la zone <b>Format</b>.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Format</b></td>
+<td width="73%">Délimité ou longueur fixe. Si le format est délimité, cette option indique le type de délimiteur utilisé&nbsp;: virgule (CSV), tabulation ou caractère spécial (personnalisé). La valeur par défaut est <b>Délimitation CSV</b> si le format de l'élément sélectionné dans la liste <b>Tables</b> n'a pas été défini.<p>
+Si le <b>Format</b> est de longueur fixe et que l'option <b>Nom de colonne en en-tête</b> est sélectionnée, les éléments de la première ligne doivent être séparés par des virgules.</p>
+</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Deviner</b></td>
+<td width="73%">Cliquez pour générer le type de données, le nom et la largeur des colonnes de la table sélectionnée en analysant le contenu de la table en fonction de l'option sélectionnée dans la zone de liste <b>Format</b>. Activé lorsque le format de la table est délimité. Les colonnes précédemment définies dans la liste <b>Colonnes</b> sont effacées et remplacées par de nouvelles entrées. Si l'option <b>Nom de colonne en en-tête</b> n'est pas sélectionnée, les noms des colonnes sont générés au format «&nbsp;F1&nbsp;», «&nbsp;F2&nbsp;», etc. <p>
+Cette fonctionnalité ne s'applique qu'aux colonnes inférieures à 64&nbsp;513&nbsp;octets.</p>
+</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Modifier</b></td>
+<td width="73%">Cliquez pour modifier la colonne sélectionnée avec les valeurs des champs <b>Type de données</b>, <b>Nom</b> et <b>Largeur</b>.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Nom</b></td>
+<td width="73%">Le nom de la colonne sélectionnée. Utilisez cette option pour spécifier un nouveau nom pour une colonne existante ou pour une nouvelle colonne.<p>
+Si l'option <b>Nom de colonne en en-tête</b> est sélectionnée, le nom de colonne affiché est ignoré.</p>
+</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Supprimer</b></td>
+<td width="73%">Supprime la colonne sélectionnée.</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Lignes à balayer</b></td>
+<td width="73%">Le nombre de lignes que le programme d'installation ou le pilote analysera lors de la définition des colonnes et des types de données des colonnes. La valeur par défaut est de 25 si le format de l'élément sélectionné dans la liste <b>Tables</b> n'a pas été défini, mais ce peut être un nombre compris entre 1 et&nbsp;32767. </td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Tables</b></td>
+<td width="73%">Répertorie tous les fichiers qui correspondent à la liste des extensions spécifiée dans le répertoire sélectionné dans la boîte de dialogue <b>Installation ODBC pour des fichiers Texte</b>.<p>
+Lorsque l'option <b>&lt;par défaut&gt;</b> est sélectionnée, la liste <b>Colonnes </b>est désactivée.</p>
+</td>
+</tr>
+<tr valign="top">
+<td width="27%"><b>Largeur</b></td>
+<td width="73%">La valeur peut être modifiée pour les colonnes CHAR ou LONGCHAR. Pour les autres types de données, l'option <b>Largeur</b> est désactivée et aucune valeur ne s'affiche. La valeur par défaut est 1 si le format de l'élément sélectionné dans la liste <b>Tables</b> n'a pas été défini. </td>
+</tr>
+</table><br>
+</body>
+</html>

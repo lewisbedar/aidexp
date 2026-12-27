@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Cryptage pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758329020">Cryptage pour Message Queuing</a></h1>
+
+<p>Dans le cadre de Message Queuing, le cryptage est le processus de codage et de décodage des messages, permettant que les messages ne soient pas lus ou utilisés par des personnes non autorisées. Message Queuing implémente le cryptage des messages à l'aide d'algorithmes de cryptage de clé symétrique et asymétrique (publique/privée). L'implémentation du cryptage utilisée est basée sur l'interface <a class="glossaire" role="button" tabindex="0" title="Interface de programmation d&#x27;application (API, Application Programming Interface) fournie dans Microsoft Windows. CryptoAPI fournit un jeu de fonctions qui permettent aux applications de crypter ou de signer numériquement des données, de manière souple, tout en assurant la protection des données sensibles de la clé privée de l&#x27;utilisateur. Les opérations cryptographiques proprement dites sont exécutées par des modules indépendants désignés sous le nom de fournisseurs de services cryptographiques (CSP, Cryptographic Service Providers).">CryptoAPI</a> (<noloc>Microsoft</noloc> Cryptographic Application Program Interface) qui utilise un <a class="glossaire" role="button" tabindex="0" title="Code qui exécute les services d&#x27;authentification, de codage et de cryptage auxquels les applications Windows accèdent par l&#x27;intermédiaire de CryptoAPI. Un fournisseur de services cryptographiques est chargé de créer les clés, de les détruire et de les utiliser pour diverses opérations cryptographiques. Chaque fournisseur de service cryptographique fournit une mise en oeuvre différente de CryptoAPI. Certains proposent des algorithmes cryptographiques plus puissants tandis que d&#x27;autres contiennent des composants matériels, notamment des cartes à puce.">fournisseur de services cryptographiques</a> installé sur l'ordinateur. </p>
+
+<p>L'utilisation du cryptage de message est facultative. Les applications Message Queuing ne sont pas obligées d'utiliser le cryptage lors de l'envoi ou de la réception des messages. Il est à noter que l'utilisation du cryptage du message ralentit le transfert des messages. Cependant lorsqu'il est utilisé, les applications Message Queuing qui envoient ou reçoivent les messages cryptés doivent utiliser le fournisseur de services cryptographiques installé par défaut avec <noloc>Windows&nbsp;XP</noloc>, qui est nécessaire pour l'authentification et le cryptage.  Pour plus d'informations sur l'authentification des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_4.htm">Authentification pour Message Queuing</a>.</p>
+
+<p>Bien que d'autres fournisseurs de services cryptographiques puissent être utilisés pour le cryptage des données qui n'utilisent pas Message Queuing, le fournisseur de services cryptographiques fourni avec <noloc>Windows&nbsp;XP</noloc> doit être utilisé pour les applications Message Queuing qui envoient ou reçoivent des messages cryptés. Les applications non-Message Queuing peuvent continuer à utiliser d'autres fournisseurs de services cryptographiques pour le cryptage.</p>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_758334763"></a>
+
+<li>La version américaine de <noloc>Windows&nbsp;2000</noloc> prend en charge le cryptage 128&nbsp;bits en plus du cryptage 40&nbsp;bits, cependant les versions non américaines de <noloc>Windows&nbsp;2000</noloc> ne prennent pas en charge le cryptage 128&nbsp;bits. Dans la version américaine, le fournisseur de services cryptographiques 128&nbsp;bits est appelé <noloc>Microsoft</noloc> Enhanced Cryptographic Service Provider.</li>
+</ul>
+
+<h2><a name="wr_howencryptingworks">Fonctionnement du cryptage des messages</a></h2>
+
+<p>Les messages sont cryptés par le service Message Queuing sur l'ordinateur source et décryptés par le service Message Queuing sur l'ordinateur de destination. Les messages décryptés sont stockés dans la file de destination en texte brut. Étant donné que des <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> appropriées sont nécessaires à un utilisateur pour accéder à l'ordinateur et à la file de destination, les messages en texte clair sur l'ordinateur de destination ne posent pas un problème de sécurité. Le cryptage des messages est conçu pour empêcher l'affichage non autorisé des messages en transit.</p>
+
+<p>Lorsque le cryptage des messages est utilisé, les performances sont réduites mais moins que par l'utilisation de l'authentification des messages. La baisse des performances qui résulte du cryptage est plus importante lorsque vous envoyez des messages cryptés à plusieurs ordinateurs différents. Cependant, lorsque vous envoyez plusieurs messages au même ordinateur de destination, seul l'envoi du premier message dure plus longtemps que d'habitude.</p>
+
+<p>Pour savoir pourquoi le débit des messages est réduit, il est important de comprendre le mécanisme de cryptage utilisé par Message Queuing. Sur l'ordinateur source, Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Crée une clé secrète.</li>
+<li>Crypte le corps du message à l'aide de cette clé secrète.</li> 
+<li>Crypte la clé secrète à l'aide de la <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> de l'ordinateur de destination.</li>
+<li>Attache la clé secrète cryptée au message crypté.</li>
+</ol>
+
+<p>Sur l'ordinateur de destination, Message Queuing effectue les actions suivantes&nbsp;:</p>
+<ol>
+<li>Décrypte la clé secrète à l'aide de sa <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> (de la paire de clés).</li> 
+<li>Décrypte le corps du message à l'aide de cette clé secrète.</li>
+</ol>
+
+<p>Les clés secrètes peuvent être utilisées pour le cryptage et le décryptage, c'est pourquoi elles sont appelées symétriques. Les clés publiques peuvent être utilisées uniquement pour le cryptage, tandis que les clés privées peuvent être utilisées uniquement pour le décryptage. </p>
+
+<p>Le cryptage de clé asymétrique entraîne une surcharge supérieure au cryptage de clé symétrique. L'envoi du premier message subit davantage de surcharge car la clé secrète est cryptée avec la clé publique de l'ordinateur de destination. Par défaut, Message Queuing stocke la clé secrète cryptée sur l'ordinateur source pendant 10&nbsp;minutes. Si vous envoyez des messages supplémentaires vers le même ordinateur dans l'intervalle de 10&nbsp;minutes après avoir envoyé le premier message, Message Queuing réutilise la même clé secrète. C'est pourquoi la surcharge pour chaque message suivant correspond uniquement à la surcharge nécessaire pour crypter le corps du message à l'aide de la clé privée. Dans ce cas, Message Queuing n'a pas besoin de recrypter la clé secrète avec la clé publique de l'ordinateur de destination. Les mêmes résultats de performance sont obtenus sur l'ordinateur de destination. Après avoir reçu le premier message, Message Queuing décrypte la clé secrète à l'aide de sa propre clé privée. Message Queuing stocke ensuite la clé secrète décryptée et peut la réutiliser ultérieurement pour les messages suivants sans surcharge supplémentaire.</p>
+
+<p>Vous pouvez indiquer si une file d'attente accepte les messages cryptés, les messages non cryptés ou les deux en sélectionnant le <i>niveau de confidentialité</i> pour la file d'attente. Si le niveau de confidentialité a la valeur <b>Aucun</b>, la file d'attente accepte uniquement les messages non cryptés. Si le niveau de confidentialité a la valeur <b>Corps</b>, la file d'attente accepte uniquement les messages cryptés. Si le niveau de confidentialité a la valeur <b>Facultatif</b>, la file d'attente accepte les messages non cryptés et les messages cryptés. Vous pouvez contrôler si un message envoyé à la file d'attente est crypté ou non crypté à l'aide des Utilisateurs et ordinateurs Active Directory (ou avec un programme en contrôlant la propriété du message PROPID_M_PRIV_LEVEL).</p>
+
+<p>Pour plus d'informations sur la définition de la confidentialité d'une file d'attente, consultez&nbsp;<a id="specLoc" href="msmq_que_set_queue_encrypt_message.htm">Modifier le niveau de confidentialité des files d'attente</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Les messages cryptés envoyés aux <a class="glossaire" role="button" tabindex="0" title="Ordinateur qui utilise un autre système de mise en file d&#x27;attente des messages mais qui, par l&#x27;intermédiaire de l&#x27;application Connecteur, peut échanger des messages avec des ordinateurs qui exécutent Message Queuing.">ordinateurs étrangers</a> restent cryptés sur le serveur Message Queuing intermédiaire exécutant l'<a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, application qui permet aux ordinateurs Message Queuing de communiquer avec des ordinateurs qui utilisent d&#x27;autres systèmes de messagerie.">application de connexion</a>. L'application de connexion peut transférer les messages cryptés à l'ordinateur étranger ou peut décrypter les messages avant de les transférer.</li>
+
+<li>Étant donné que le cryptage implique d'interroger Active Directory, il ne peut pas être utilisé en mode de groupe de travail ou en mode hors connexion.</li>
+</ul>
+<p></p>  
+
+<h2><a name="wr_renewingcryptographickeys">Clés de cryptage</a></h2>
+
+<p>Les paires de clés de cryptage publique/privée pour un ordinateur sont créées pour vous durant lors du programme d'installation de Message Queuing et peuvent être renouvelées dans la boîte de dialogue <b>Propriétés de Message Queuing</b> que vous pouvez ouvrir dans le composant logiciel enfichable Gestion de l'ordinateur. Tous les ordinateurs Message Queuing à l'exception des <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">clients dépendants</a> utilisent les clés de cryptage.</p>
+
+<p>Pour plus d'informations sur les clés de cryptage dans <noloc>Windows&nbsp;XP</noloc> Professionnel, consultez «&nbsp;Génération de clés de cryptage et requêtes de certificats&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server.</p>
+
+<p>Le renouvellement d'une clé de cryptage est une fonctionnalité de sécurité de Message Queuing. Il est recommandé de renouveler régulièrement les clés de cryptage, par exemple une fois par an. Vous devez également renouveler vos clés de cryptage chaque fois que vous pensez qu'elles ont été falsifiées. En particulier, cela réduira les risques de falsification de votre clé privée.</p>
+
+<p>Lorsque vous renouvelez les clés de cryptage pour un ordinateur Message Queuing, les messages qui ont été cryptés avec les précédentes clés publiques ne peuvent plus être décryptés. Cela se produit uniquement tant que les nouvelles clés publiques ne sont pas répliquées dans Active Directory vers tous les serveurs <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">Message Queuing</a> et que l'ordinateur source n'a pas encore commencé à utiliser les nouvelles clés publiques.</p>
+
+<p>Pour plus d'informations sur le renouvellement de vos clés de cryptage, consultez&nbsp;<a id="specLoc" href="msmq_sec_renew_encryption_key.htm">Renouveler les clés de cryptage pour Message Queuing</a>.</p>
+
+</body>
+</html>
+
+

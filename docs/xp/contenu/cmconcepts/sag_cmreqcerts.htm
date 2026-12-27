@@ -1,0 +1,80 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Demande de certificats</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="a_sag_CMreqCerts">Demande de certificats</a></h1>
+
+<p>
+Les demandes de <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificat</a> doivent être effectuées par l'utilisateur, l'ordinateur ou le service qui a accès à la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> associée à la <a class="glossaire" role="button" tabindex="0" title="Moitié non secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés publiques sont généralement utilisées pour crypter une clé de session, vérifier une signature numérique ou crypter des données qui peuvent être décryptées avec la clé publique correspondante.">clé publique</a> qui fera partie du certificat. Selon les stratégies de clé publique définies par votre administrateur système, les machines et les services peuvent demander des certificats automatiquement sans aucune intervention de l'utilisateur. En outre, les administrateurs peuvent demander des certificats d'utilisateur de carte à puce et des certificats de carte à puce pour ouvrir une session sur le système au nom d'autres utilisateurs à l'aide de leur certificat Agent d'inscription.</p>
+
+<p>Pour demander explicitement des certificats dans Windows, vous pouvez procéder des deux manières suivantes&nbsp;:</p> 
+<h2><a name="H2_357960502">Demander des certificats à l&rsquo;aide de l&rsquo;Assistant Demande de certificat</a></h2>
+<p>
+Lorsque vous demandez des certificats auprès d'une <a class="glossaire" role="button" tabindex="0" title="Entité chargée d&#x27;établir et de se porter garante de l&#x27;authenticité des clés publiques appartenant aux utilisateurs (entités finales) ou à d&#x27;autres Autorités de certification. Parmi les activités d&#x27;une Autorité de certification, citons la liaison des clés publiques aux noms uniques au moyen de certificats signés, la gestion des numéros de série des certificats et la révocation de ceux-ci.">autorité de certification</a> d'entreprise Windows, vous pouvez utiliser l'Assistant Demande de certificat inclus dans le composant logiciel enfichable Certificats. Celui-ci vous guide tout au long des étapes suivantes&nbsp;:</p>
+<ul>
+<li>Sélection de l'autorité de certification à laquelle vous souhaitez soumettre la demande.
+<p>
+Seules les autorités de certification d'entreprise disponibles dans votre domaine Windows peuvent émettre des certificats à l'aide de l'Assistant Demande de certificat.
+</p>
+</li>
+<li>Sélection du <a class="glossaire" role="button" tabindex="0" title="Construction Windows qui profile les certificats (c&#x27;est-à-dire, qu&#x27;il préspécifie le format et le contenu) en fonction de leur utilisation prévue. Lors d&#x27;une demande de certificat à une Autorité de certification d&#x27;entreprise Windows, les demandeurs de certificat peuvent, en fonction de leurs droits d&#x27;accès, faire un choix parmi plusieurs types de certificats basés sur des modèles de certificat, tels qu&#x27;&lt;i&gt;Utilisateur&lt;/i&gt; et &lt;i&gt;Signature du code&lt;/i&gt;.">modèle de certificat</a> approprié à utiliser pour le nouveau certificat.
+<p>Les modèles de certificat sont des configurations prédéfinies qui contiennent les paramètres courants des demandes de certificats. Ils décrivent le rôle auquel est destiné le certificat demandé. La liste des modèles de certificats disponibles est déterminée en fonction des types de certificats que l'autorité de certification est habilitée à émettre et des droits d'accès au modèle de certificat qui vous ont été accordés par l'administrateur système.
+</p>
+</li>
+<li>(Facultatif) Activation de la fonction <b>Options avancées</b> dans l'Assistant Demande de certificat afin de sélectionner le <a class="glossaire" role="button" tabindex="0" title="Code qui exécute les services d&#x27;authentification, de codage et de cryptage auxquels les applications Windows accèdent par l&#x27;intermédiaire de CryptoAPI. Un fournisseur de services cryptographiques est chargé de créer les clés, de les détruire et de les utiliser pour diverses opérations cryptographiques. Chaque fournisseur de service cryptographique fournit une mise en oeuvre différente de CryptoAPI. Certains proposent des algorithmes cryptographiques plus puissants tandis que d&#x27;autres contiennent des composants matériels, notamment des cartes à puce.">cryptographic service provider (CSP)</a> pour la paire de clés associée à la demande de certificat.
+</li>
+</ul>
+<p>
+Seules les clés privées associées aux certificats <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">EFS (Encrypting File System)</a> basique et Agent de récupération EFS sont marquées comme étant disponibles pour l'exportation lorsque vous utilisez l'Assistant Demande de certificat. Si vous voulez demander un autre type de certificat et marquer sa clé privée comme étant disponible pour l'exportation vers un fichier PKCS&nbsp;#12, vous devez utiliser la page <b>Demande avancée</b> dans les pages Web des services de certificats Windows.
+</p>
+<p>
+Pour obtenir des instructions sur le démarrage et l'utilisation de l'Assistant Demande de certificat, consultez <a id="specLoc" href="sag_cmprocsreqcert.htm">Pour demander un certificat</a>.</p>
+<p>
+L'Assistant Demande de certificat vous permet également de demander un nouveau certificat auprès d'une autorité de certification d'entreprise en utilisant une paire de clés existante déjà associée à un autre certificat. Consultez <a id="specLoc" href="sag_cmprocsreqcertsamekey.htm">Pour demander un certificat avec la même clé</a>.
+</p>
+
+<h2><a name="H2_357963211">Demander des certificats à partir des pages Web des services de certificats Windows</a></h2>
+
+<p>Chaque autorité de certification installée sur un serveur a des pages Web auxquelles les utilisateurs ont accès pour soumettre des demandes de certificats avancées et de base. Par défaut, ces pages sont situées à l'adresse <nobr>http:\\<i>nom_serveur</i>\certsrv</nobr>, où <i>nom_serveur</i> est le nom du serveur hébergeant l'autorité de certification.
+</p>
+<p>
+Lorsque vous demandez des certificats auprès d'une autorité de certification autonome Windows, vous devez utiliser les pages Web des services de certificats. Les pages Web vous permettent également de demander des certificats auprès d'autorités de certification d'entreprise Windows si vous voulez définir des fonctionnalités de demande facultatives qui ne sont pas disponibles dans l'Assistant Demande de certificat, notammant le marquage des clés comme étant exportables, la définition de la longueur des clés, la sélection de l'<a class="glossaire" role="button" tabindex="0" title="Algorithme utilisé pour obtenir une valeur de hachage de certains éléments de données, notamment une clé de session ou de message. Un bon algorithme de hachage possède une qualité qui fait que toute modification des données d&#x27;entrée peut entraîner la modification de chaque bit de la valeur de hachage résultante. Pour cette raison, les hachages sont utiles dans la détection des modifications apportées à un grand objet de données, notamment un message. En outre, un bon algorithme de hachage rend impossible la construction, par calculs, de deux entrées indépendantes qui possèdent le même hachage. Les algorithmes de hachage habituels sont MD2, MD4, MD5, et SHA-1. L&#x27;algorithme de hachage est aussi appelé fonction de hachage.">algorithme de hachage</a> ou l'enregistrement de la demande dans un fichier PKCS&nbsp;#10.
+</p>
+<p>Pour plus d'informations sur l'utilisation des pages Web des services de certificats, consultez <a id="specLoc" href="sag_csw_usingpages.htm">Utilisation des pages Web des services de certificats</a>.</p>
+<h2><a name="H2_357964382">Traitement des demandes de certificats</a></h2>
+<p>
+Lorsque vous soumettez une demande de certificat à une autorité de certification d'entreprise Windows, elle est traitée immédiatement, par opposition aux demandes définies comme «&nbsp;en attente&nbsp;». La demande de certificat échoue ou aboutit immédiatement. En cas de succès, le certificat est émis et vous êtes invité à l'installer.
+</p>
+<p>
+Lorsque vous soumettez une demande de certificat à une autorité de certification autonome Windows, elle est traitée immédiatement ou, par défaut, est considérée comme en attente jusqu'à ce que l'administrateur de l'autorité de certification l'approuve ou la rejette. Dans le cas d'une demande en attente, le demandeur du certificat devra utiliser les pages Web des services de certificats pour vérifier l'état des certificats en attente. Consultez <a id="specLoc" href="sag_cswprocs_pending.htm">Pour vérifier une demande de certificat en attente</a>.
+</p>
+<p>Pour plus d'informations sur les certificats et les autorités de certification, consultez <a id="specLoc" href="sag_cmcertscas.htm">Certificats et autorités de certification</a>.</p>
+
+</body>
+</html>
+
+
+
+
+ 

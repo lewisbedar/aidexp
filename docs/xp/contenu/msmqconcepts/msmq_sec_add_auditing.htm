@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Auditer l'acc&egrave;s aux objets Ordinateur et File d'attente</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="proclabel">Pour auditer l'acc&egrave;s aux objets Ordinateur et File d'attente</p>
+
+<ol><a name="OL_759464981"></a>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+
+<li>Dans le menu <b>Affichage</b>, cliquez sur <b>Utilisateurs, groupes et ordinateurs en tant que conteneurs</b>, puis sur <b>Fonctionnalit&eacute;s avanc&eacute;es</b>.</li>
+
+<li>Pour auditer l'acc&egrave;s &agrave; un ordinateur (un objet msmq), dans l'arborescence de la console, cliquez avec le bouton droit sur <b>msmq</b>.</li>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>  
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>  
+			<li class="branch"><i>VotreOrdinateur</i></li>
+			<li class="branch">msmq</li> 
+		</ul>
+	</div></ol>
+
+<p>Ou, pour auditer l'acc&egrave;s &agrave; une file d'attente, cliquez avec le bouton droit sur celle en question.</p>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+			<li class="branch"><i>VotreDomaine</i></li>  
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>  
+			<li class="branch"><i>VotreOrdinateur</i></li>
+			<li class="branch">msmq</li> 
+			<li class="branch"><i>VotreDossierDeFileD'attente</i> (Files d'attente priv&eacute;es pour une file d'attente priv&eacute;e)</li>
+			<li class="branch"><i>VotreFileD'attente</i></li>
+		</ul>
+	</div></ol>
+
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>.
+
+<li>Dans la page <b>S&eacute;curit&eacute;</b>, cliquez sur <b>Avanc&eacute;</b>.</li>
+<li>Dans la page <b>Audit</b> de la bo&icirc;te de dialogue <b>Param&egrave;tres de s&eacute;curit&eacute; avanc&eacute;s</b>, cliquez sur <b>Ajouter</b>.</li>
+<li>Dans la bo&icirc;te de dialogue <b>S&eacute;lectionner un utilisateur, un ordinateur ou un groupe</b>, dans la zone <b>Nom</b>, cliquez sur un utilisateur ou un groupe pour lequel vous voulez auditer l'acc&egrave;s, puis cliquez sur <b>OK</b>.
+</li>
+<li>Dans la bo&icirc;te de dialogue <b>Entr&eacute;e d'audit</b>, sous <b>Appliquer &agrave;</b>, s&eacute;lectionnez les objets pour lesquels l'acc&egrave;s utilisateur fera l'objet d'un audit&nbsp;; ensuite, sous <b>Acc&egrave;s</b>, activez les cases &agrave; cocher appropri&eacute;es situ&eacute;es &agrave; c&ocirc;t&eacute; des entr&eacute;es concern&eacute;es, puis cliquez sur <b>OK</b>. Pour effacer toutes les entr&eacute;es d'audit, cliquez sur <b>Effacer tout</b>, puis cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_759465657"></a>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP Professional</noloc> pour acc&eacute;der aux services Terminal server sur un contr&ocirc;leur de domaine <noloc>Windows&nbsp;2000</noloc> ou un serveur membre disposant du composant logiciel enfichable. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory n'est pas fourni avec <noloc>Windows&nbsp;XP Professional</noloc> et ne peut &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP Professional</noloc> en installant les Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques&nbsp;connexes.</li>
+<li> Les informations g&eacute;n&eacute;r&eacute;es par un audit sont stock&eacute;es dans le journal de s&eacute;curit&eacute;. Pour plus d'informations sur l'utilisation de l'Observateur&nbsp;d'&eacute;v&eacute;nements pour afficher les informations contenues dans le journal de s&eacute;curit&eacute;, consultez la section Rubriques&nbsp;connexes.</li>
+<li>Cette proc&eacute;dure ne peut &ecirc;tre utilis&eacute;e pour auditer l'acc&egrave;s &agrave; une file d'attente priv&eacute;e sur un ordinateur distant.</li>
+<li>Avant d'effectuer cette t&acirc;che, vous devez tout d'abord activer l'audit d'acc&egrave;s en &eacute;tablissant une strat&eacute;gie d'audit pour l'ordinateur local.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="sag_msmqconcepts5_3.htm">Audit d&#x27;accès pour Message Queuing</a></li><li><a href="msmq_mon_view_events.htm">Afficher les événements Message Queuing</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul>
+</p>
+
+</body>
+</html>
+

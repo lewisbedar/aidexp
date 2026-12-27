@@ -1,0 +1,261 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: s (search)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: s (search)</h1>
+
+
+
+<p>Recherche la chaîne que vous spécifiez.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>ligne1</i>][,<i>ligne2</i>][<b>?</b>]<b>s</b>[<i>chaîne</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne1</i></dt>
+
+
+
+	<dd>Spécifie la première ligne à rechercher.</dd>
+
+
+
+	<dt><i>ligne2</i></dt>
+
+
+
+	<dd>Spécifie la dernière ligne à rechercher.</dd>
+
+	
+
+	<dt><b>?</b></dt>
+
+
+
+	<dd> Envoie un message de confirmation lorsque Edlin.exe trouve la première occurrence de la chaîne spécifiée dans <i>chaîne1</i>.</dd>
+
+	
+
+	<dt><i>chaîne</i></dt>
+
+
+
+	<dd>Spécifie la chaîne à rechercher. N'insérez pas d'espace avant ce paramètre sur la ligne de commande, à moins que l'espace ne fasse partie du texte recherché.</dd>
+
+		
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+ <li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+   <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    Edlin.exe affiche la première ligne contenant une occurrence de la chaîne. Lorsque la première occurrence a été trouvée, la recherche s'arrête et la ligne qui contient <i>chaîne</i> devient la ligne courante.
+
+    </li>
+
+    <li>
+
+    Omission de paramètres
+
+	<p>
+
+Si vous omettez <i>ligne1</i>, Edlin.exe commence la recherche sur la ligne qui suit la ligne en cours. Si vous omettez <i>ligne2</i>, Edlin.exe arrête la recherche à la fin du fichier. </p>
+
+<p>
+
+Si vous omettez <i>chaîne</i>, Edlin.exe utilise la dernière valeur employée des deux valeurs ci-dessous&nbsp;: la valeur spécifiée pour <i>chaîne</i> la dernière fois que vous avez utilisé <b>s</b> ou la valeur spécifiée pour <i>chaîne1</i> la dernière fois que vous avez employé <b>r</b> au cours de cette session. Si vous omettez <i>chaîne</i> et si vous n'avez pas utilisé les sous-commandes <b>s</b> ou <b>r</b> pendant la session en cours, la sous-commande <b>s </b> s'arrête instantanément. </p>
+
+    </li>
+
+	<li>
+
+	Utilisation du paramètre  <b>?</b>
+
+	<p>
+
+Si vous incluez <b>?</b> dans votre commande, Edlin.exe affiche la ligne contenant la première occurrence de la chaîne de caractères spécifiée pour <i>chaîne</i> et vous demande une confirmation en affichant le message suivant&nbsp;: </p>
+
+<p>
+
+<code>O.K.? _ </code></p>
+
+<p>
+
+Si vous appuyez sur O ou sur ENTRÉE, la ligne affichée avant le message devient la ligne en cours et la recherche s'arrête. Si vous appuyez sur N, la recherche continue jusqu'à l'occurrence suivante ou jusqu'à ce que Edlin.exe affiche le message suivant, indiquant que la recherche a été effectuée dans toutes les lignes&nbsp;: </p>
+
+<p>
+
+<code>Introuvable </code></p>
+
+	</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Dans cet exemple, le fichier ci-après est en mémoire et prêt à être édité. Lorsque vous utilisez la sous-commande <b>l </b> (liste) à l'invite *, Edlin.exe affiche le contenu du fichier. </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre remarquable potentiel. <br> 7: <br> 8: Je pense que vous collaborerez avec plaisir avec <br> 9: Mme Lang au nouveau projet. N'hésitez <br> 10: pas à me contacter<br> 11: si je peux vous aider. <br> 12: <br> 13: Bien à vous, <br> 14: <br> 15: S.L. Martin, président </code></p>
+
+<p>
+
+Pour rechercher la première occurrence du mot &quot;au&quot; dans les lignes 2 à 12, tapez&nbsp;: </p>
+
+<p>
+
+<b>2,12sau </b></p>
+
+<p>
+
+Edlin.exe affiche la ligne suivante&nbsp;: </p>
+
+<p>
+
+<code>4: au poste d'ingénieur </code></p>
+
+<p>
+
+Pour afficher la ligne contenant la première occurrence de &quot;au&quot; et recevoir un message de confirmation, tapez&nbsp;: </p>
+
+<p>
+
+<b>1,?sau </b></p>
+
+<p>
+
+Edlin.exe affiche les lignes suivantes&nbsp;: </p>
+
+<p>
+
+<code>4: au poste d'ingénieur <br> O.K.? _ </code></p>
+
+<p>
+
+Si vous appuyez sur une touche autre que O ou ENTRÉE, la recherche continue. Pour cet exemple, appuyez sur N, comme suit&nbsp;: </p>
+
+<p>
+
+<code>O.K.?</code> <b>n</b> </p>
+
+<p>
+
+Edlin.exe continue la recherche et affiche les lignes suivantes&nbsp;: </p>
+
+<p>
+
+<code>8: Je pense que vous collaborerez avec plaisir avec  Mme Lang au nouveau projet. <br> O.K.? _ </code></p>
+
+<p>
+
+Appuyez sur O pour arrêter la recherche. </p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="edlin_r.htm">Edlin : r (replace)</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

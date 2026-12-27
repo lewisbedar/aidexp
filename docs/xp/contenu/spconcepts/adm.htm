@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Modèles d'administration</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+ 
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="H1_52296376"></a>Modèles d'administration</h1>
+
+<p>Plusieurs fichiers .adm sont inclus avec Windows. Il s'agit de fichiers texte, appelés Modèles d'administration, qui fournissent des informations de stratégie sur les éléments situés dans le dossier Modèles d'administration dans l'<a class="glossaire" role="button" tabindex="0" title="Volet gauche d&#x27;une console MMC (Microsoft Management Console) qui affiche les éléments contenus dans la console. Par défaut, il s&#x27;agit du volet gauche d&#x27;une fenêtre de la console, mais il peut être masqué. Les éléments de l&#x27;arborescence de la console ainsi que leur organisation hiérarchique déterminent les possibilités d&#x27;une console.">arborescence de la console</a> du <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composant logiciel enfichable</a> <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a>.</p>
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch"><i>Nom de l'objet Stratégie de groupe</i></li>
+			<li class="branch">Configuration ordinateur (ou Configuration utilisateur)</li> 
+			<li class="branch">Modèles d'administration</li>
+		</ul>
+	</div>
+	<p>Pour plus d'informations sur les fichiers .adm, consultez <a id="specLoc" href="gpe_shippedadms.htm">Fichiers .adm inclus dans Windows</a>.</p>
+
+	<h2>Fichiers .adm</h2>
+<p>Un fichier .adm consiste en une hiérarchie de catégories et de sous-catégories permettant de définir l'apparence des paramètres de stratégie. Il fournit également les informations suivantes :</p>
+<ul>
+<li>
+Emplacements du <a class="glossaire" role="button" tabindex="0" title="Emplacement de base de données destiné aux informations relatives à la configuration d&#x27;un ordinateur. Le Registre contient des informations auxquelles Windows se réfère en permanence, notamment : &lt;ul&gt; &lt;li&gt;les profils de chacun des utilisateur ;&lt;/li&gt; &lt;li&gt;les programmes installés sur l&#x27;ordinateur et les types de documents que chacun peut créer ;&lt;/li&gt; &lt;li&gt;les paramètres des propriétés des dossiers et des icônes de programme ;&lt;/li&gt; &lt;li&gt;le matériel présent sur le système ;&lt;/li&gt; &lt;li&gt;les ports en cours d&#x27;utilisation.&lt;/li&gt; &lt;/ul&gt; &lt;p&gt;Le Registre est organisé de manière hiérarchique sous la forme d&#x27;une arborescence et est constitué de clés et de sous-clés, de ruches et de rubriques valuées.&lt;/p&gt;">Registre</a> correspondant à chaque paramètre.
+</li> 
+<li>
+Options ou restrictions (en valeurs) associées à chaque paramètre.
+</li> 
+<li>
+Valeur par défaut de nombreux paramètres. 
+</li>
+<li>
+Définition de la fonction de chaque paramètre.
+</li>
+<li>
+Versions de Windows prenant en charge chaque paramètre.
+</li>
+</ul>
+<p>Les modèles d'administration de la Stratégie de groupe contiennent toutes les informations relatives aux stratégies concernant le Registre. Les configurations des utilisateurs sont enregistrées dans <b>HKEY_CURRENT_USER</b> (HKCU) et celles de l'ordinateur dans <b>HKEY_LOCAL_MACHINE</b> (HKLM). HKCU et HKLM stockent chacun les informations du Registre propres à la Stratégie de groupe sous \Software\Policies ou sous \Software\Microsoft\Windows\CurrentVersion\Policies. Par conséquent, il existe quatre emplacements dans le Registre qui contiennent les paramètres de Registre de la Stratégie de groupe.</p>
+ 
+<p>Les modèles d'administration offrent les nouvelles fonctionnalités suivantes&nbsp;:
+<ul>
+<li>Une description de chaque paramètre de stratégie des Modèles d'administration figure dans l'aide en ligne. Le tableau ci-dessous contient des liens aux rubriques d'aide suivantes :
+<table>
+<tr>
+<th>Modèle d'administration</th>
+<th>Description</th>
+<th>Aide des paramètres de stratégie des Modèles d'administration</th>
+</tr>
+<tr>
+<td>System.adm</td>
+<td>Installé dans la Stratégie de groupe par défaut&nbsp;; pour les clients Windows&nbsp;2000 et Windows&nbsp;XP.</td>
+<td><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres système</a></td>
+</tr>
+<tr>
+<td>Inetres.adm</td>
+<td>Installé dans la Stratégie de groupe par défaut&nbsp;; stratégies Internet Explorer pour les clients Windows&nbsp;2000 et Windows&nbsp;XP.</td>
+<td><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres Internet Explorer</a></td>
+</tr>
+
+
+<tr>
+<td>Wmplayer.adm</td>
+<td>Paramètres du Lecteur Windows Media&nbsp;; pour les clients Windows&nbsp;2000 et Windows&nbsp;XP.</td>
+<td><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres du Lecteur Windows Media</a></td>
+</tr>
+
+
+<tr>
+<td>Conf.adm</td>
+<td>Paramètres NetMeeting&nbsp;; pour les clients Windows&nbsp;2000 et Windows&nbsp;XP.</td>
+<td><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres NetMeeting</a></td>
+</tr>
+
+</table>
+
+</li>
+<li>Un mot clé <b>pris en charge</b> dans les fichiers .adm qui vous indique quelles versions de Windows sont prises en charge en tant que clients du paramètre. Pour plus d'informations sur le mot clé <b>pris en charge</b>, consultez <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=205" title="http://www.microsoft.com/" target="_blank" rel="noopener">Implémentation d'une stratégie reposant sur le Registre</a><span class="printOnly">(http://www.microsoft.com/)</span> sur le site Web de Microsoft.</li>
+<li>Un <b>affichage Web</b> qui montre les explications Windows&nbsp;2000 de chaque paramètre et les nouvelles informations prises en charge. Pour obtenir des informations sur l'utilisation de l'affichage Web, consultez <a id="specloc" href="gpe_useui.htm">Pour utiliser l'affichage proposé par les modèles d'administration</a>.</li>
+<li>La possibilité de filtrer les paramètres au sein de l'affichage pour éviter un encombrement trop important de l'écran lors de l'utilisation des modèles d'administration. Pour obtenir des informations sur l'utilisation de cette nouvelle fonctionnalité, consultez <a id="specloc" href="gpe_filterui.htm">Pour filtrer l'affichage proposé par les modèles d'administration</a>.</li>
+</ul>
+</p>
+
+<p>Si vous prévoyez de créer des entrées pour les Modèles d'administration, vous devez, pour remplir l'<a class="glossaire" role="button" tabindex="0" title="Ensemble de noms uniques de ressources ou d&#x27;éléments utilisés dans un environnement informatique partagé. &lt;p&gt;Dans le cas de la console MMC (Microsoft Management Console), l&#x27;espace de noms est représenté par l&#x27;arborescence de la console qui affiche l&#x27;ensemble des composants logiciels enfichables et des ressources accessibles à une console.&lt;/p&gt; &lt;p&gt;Dans le cas de DNS (Domain Name System), l&#x27;espace de noms est constitué par la structure verticale ou hiérarchique de l&#x27;arborescence des noms de domaine. Par exemple, chaque étiquette de domaine, notamment &lt;i&gt;host1&lt;/i&gt; ou &lt;i&gt;exemple&lt;/i&gt;, utilisée dans un nom de domaine complet, par exemple &lt;i&gt;host1.exemple.microsoft.com&lt;/i&gt;, indique une branche de l&#x27;arborescence de l&#x27;espace de noms de domaine.&lt;/p&gt;">espace de noms</a>, respecter les conventions d'affectation de noms suivantes, également utilisées dans le Registre&nbsp;:<br> \<i>NomSociété</i>\<i>produit</i>\<i>version</i> (ou \<i>NomSociété</i>\<i>produit&amp;version</i>) <br>Par exemple, les paramètres du système d'exploitation Windows se trouvent sous \Microsoft\Windows.</p>
+
+
+<p>Pour plus d'informations sur l'ajout d'un fichier .adm, consultez <a id="specLoc" href="gptext_addtemplate.htm">Pour ajouter ou supprimer un modèle d'administration (fichier .adm)</a>.</p>
+
+<h2><a name="H2_52298015"></a>Fichiers registry.pol</h2>
+<p>Les extensions des Modèles d'administration de la Stratégie de groupe enregistrent des informations dans des fichiers Registry.pol. Ces fichiers contiennent les paramètres personnalisés du Registre que vous demandez à appliquer (avec la Stratégie de groupe) à la partie ordinateur ou utilisateur du Registre. </p>
+<ul><li>Un des fichiers Registry.pol, stocké dans le dossier GPT\Machine, contient les paramètres à appliquer à la clé de Registre <b>HKEY_LOCAL_MACHINE</b>. </li>
+<li>L'autre fichier Registry.pol, stocké dans le sous-répertoire GPT\User, contient les paramètres de la clé <b>HKEY_CURRENT_USER</b>.</li> </ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p>
+<ul>
+<li><a id="specloc" href="gpe_useui.htm">Pour utiliser l'affichage proposé par les modèles d'administration</a></li>
+<li><a id="specLoc" href="adminad.htm">Rôle des modèles d'administration</a></li>
+
+
+</ul>
+
+</body>
+</html>
+
+
+
+

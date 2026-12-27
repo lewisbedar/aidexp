@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes de Déclencheurs Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body><div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="Troubleshootingtriggers"></a>Résolution des problèmes de Déclencheurs Message Queuing</h1>
+
+<p>Cette rubrique décrit les problèmes d'utilisation de Déclencheurs Message Queuing les plus communs.</p>
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+<table class="uatshoot">
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le service Déclencheurs Message Queuing ne démarre pas</a></p>
+
+	<div class="expand">
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Déclencheurs Message Queuing a été configuré de manière à s'exécuter sous un compte d'utilisateur de domaine sans les autorisations d'administration appropriées.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Configurez le service Déclencheurs Message Queuing de manière à s'exécuter sous le compte LocalSystem par défaut, qui possède les autorisations nécessaires pour exécuter le service Déclencheurs Message Queuing, ou accordez-vous les autorisations nécessaires.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Déclencheurs Message Queuing s'est interrompu à la suite d'une défaillance. Les composants COM (Component Object Model) du processus qui ont été invoqués peuvent connaître des défaillances et entraîner une panne du service Déclencheurs Message Queuing.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Corrigez les conditions qui ont provoqué la défaillance des composants COM, puis redémarrez le service Déclencheurs Message Queuing. </p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Déclencheurs Message Queuing ne répond pas. Cela peut se produire si l'action invoquée (et le composant EXE ou COM associé) est bloquée.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Attendez que le composant bloqué reprenne son fonctionnement.</p>
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Un déclencheur est défini mais il ne semble pas se déclencher</a></p>
+
+	<div class="expand">
+	<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le déclencheur est actuellement désactivé.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que le déclencheur est activé.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="msmq_trig_rule_prop.htm">Afficher ou modifier les propriétés des déclencheurs et les règles des déclencheurs</a></p>	
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le compte sous lequel s'exécute le service Déclencheurs Message Queuing ne dispose pas de l'autorisation Peek Message pour la file d'attente analysée ou, si le type de traitement des messages du déclencheur est «&nbsp;récupération&nbsp;» ou «&nbsp;récupération transactionnelle&nbsp;», le compte ne dispose pas de l'autorisation de réception des messages pour cette file d'attente.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Modifier les autorisations pour la ou les files d'attente, puis redémarrez le service Déclencheurs Message Queuing.</p>
+	<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="msmq_sec_set_access_control.htm">Définir des autorisations pour les objets Ordinateur et File d'attente</a></p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Déclencheurs Message Queuing n'est pas en cours d'exécution.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que le service est démarré.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Le service Déclencheurs Message Queuing a été interrompu.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que ce service n'est pas en état de pause.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;La première règle créée et affectée au premier déclencheur d'une file d'attente est appliquée aux messages se trouvant déjà dans la file d'attente au lieu d'être appliquée aux messages arrivant dans la file d'attente une fois la règle affectée.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez quel message est en cours de traitement par Déclencheurs Message Queuing.</p>
+<br>
+<p><b>Explication&nbsp;:</b>&nbsp;&nbsp;Les conditions du déclencheur ne sont pas toutes remplies. Si une seule condition du déclencheur n'est pas remplie (est évaluée comme fausse), le déclencheur ne réagit pas.</p>
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que toutes les conditions de la règle sont remplies (évaluées comme vraies).</p>
+	</div>
+	</td>
+</tr>
+<tr>
+	<td>
+	<p><a class="deplier" href="#">Le traitement des messages par le service Déclencheurs Message Queuing ralentit disproportionnellement à mesure que les messages arrivent dans une file d'attente analysée.</a></p>
+
+	<div class="expand">
+	<p>Ce comportement est normal lorsque le service Déclencheurs Message Queuing traite de grandes quantités de messages. Cette situation se produit lorsque le nombre maximum de threads est atteint. Vous pouvez accélérer le traitement des messages en augmentant le nombre maximum de threads autorisé.</p>
+	</div>
+	</td>
+</tr>
+</table>
+
+</body>
+</html>
+
+

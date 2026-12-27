@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: behavior</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: behavior</h1>
+
+<p>Interroge les paramètres en cours pour la génération de noms de fichiers de 8.3 caractères, l'autorisation d'utiliser des caractères étendus dans les noms de fichiers de 8.3 caractères sur les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>, la mise à jour de l'horodateur de dernier accès sur les volumes NTFS, l'obtention de la fréquence d'écriture des événements de quotas dans le journal système ainsi que la taille de la zone <a class="glossaire" role="button" tabindex="0" title="Fichier système NTFS de volumes formatés pour NTFS, qui contient des informations relatives à chaque fichier et dossier du volume. La table de fichiers principale (MFT) est le premier fichier d&#x27;un volume NTFS.">table de fichiers maîtres (MFT)</a>. Active ou désactive l'utilisation des noms de fichiers de 8.3 caractères, pour autoriser les caractères étendus dans les noms de fichiers de 8.3 caractères et mettre à jour l'horodateur de dernier accès sur les volumes NTFS. Permet de modifier la fréquence à laquelle les événements de quotas sont écrits dans le journal système, ainsi que l'espace disque réservé à la zone MFT.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil behavior query</b> {<b>disable8dot3</b>|<b>allowextchar</b>|<b>disablelastaccess</b>|<b>quotanotify</b>|<b>mftzone</b>}</nobr></p>
+
+
+
+<p><nobr><b>fsutil behavior set</b> [{<b>disable8dot3</b> {<b>1</b>|<b>0</b>}|<b>allowextchar</b> {<b>1</b>|<b>0</b>}|<b>disablelastaccess</b> {<b>1</b>|<b>0</b>}|<b>quotanotify</b> <i>fréquence</i>|<b>mftzone</b> <i>valeur</i>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><b>query</b></dt>
+
+<dd>Interroge les paramètres du mode de système de fichiers.</dd>
+
+
+
+<dt><b>set</b></dt>
+
+<dd>Modifie les paramètres du mode de système de fichiers.</dd>
+
+
+
+<dt><b>disable8dot3</b> {<b>1</b>|<b>0</b>}</dt>
+
+<dd>Désactive la création de noms de fichiers de 8.3 caractères sur les volumes formatés <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a> et <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</dd>
+
+
+
+<dt><b>allowextchar</b> {<b>1</b>|<b>0</b>}</dt>
+
+<dd>Détermine si les caractères du jeu de caractères étendus, y compris les signes diacritiques, peuvent être utilisés dans les noms de fichiers courts au format 8.3 sur les volumes NTFS.</dd>
+
+
+
+<dt><b>disablelastaccess</b> {<b>1</b>|<b>0</b>}</dt>
+
+<dd>Détermine si NTFS met à jour l'horodateur de dernier accès pour chaque répertoire lorsque celui-ci est listé sur un volume NTFS.</dd>
+
+
+
+<dt><b>quotanotify</b> <i>fréquence</i></dt>
+
+<dd>Configure la fréquence à laquelle les violations de quotas NTFS sont signalées dans le journal système. Entrez une valeur comprise entre 0 et 4294967295 secondes pour indiquer la fréquence à laquelle les violations de quotas sont écrites dans le journal système. La valeur par défaut est de 1&nbsp;heure (3600&nbsp;secondes).</dd>
+
+
+
+<dt><b>mftzone</b> <i>valeur</i></dt>
+
+<dd>La zone table de fichiers maîtres (MFT) est un espace réservé qui permet à MFT de s'étendre autant que nécessaire, afin d'empêcher la fragmentation de MFT. Définissez la <i>valeur</i> entre 1 (par défaut) et 4 (maximum). La <i>valeur</i> est exprimée en huitièmes de disque.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>La sous-commande <b>behavior</b> écrit les modifications dans le Registre, par conséquent, vous devez redémarrer l'ordinateur pour que ces modifications soient prises en compte.</li>
+
+
+
+<li>Utilisation de <b>disable8dot3</b> {<b>1</b>|<b>0</b>}
+
+
+
+<p>Lorsque <b>disable8dot3</b> est défini avec la valeur <b>0</b>, chaque fois que vous créez un fichier avec un nom de fichier long, NTFS crée une seconde entrée de fichier comportant un nom de fichier de 8.3 caractères. Lorsque NTFS crée des fichiers dans un dossier, il doit rechercher les noms de fichiers de 8.3 caractères associés aux noms de fichiers longs.</p>
+
+
+
+<p>Ce paramètre met à jour la clé de Registre <b>HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\NtfsDisable8dot3NameCreation</b>.</p></li>
+
+
+
+<li>Utilisation de <b>allowextchar</b> {<b>1</b>|<b>0</b>}
+
+
+
+<p>Ce paramètre met à jour la clé de Registre <b>HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\NtfsAllowExtendedCharacterIn8dot3Name</b>.</p></li>
+
+
+
+<li>Utilisation de <b>disablelastaccess</b> {<b>1</b>|<b>0</b>}
+
+
+
+<p>Le paramètre <b>disablelastaccess</b> permet de réduire l'impact de journalisation de la mise à jour de l'horodateur de dernier accès sur les dossiers et répertoires. La désactivation de l'heure de dernier accès améliore la vitesse d'accès aux dossiers et fichiers.</p>
+
+
+
+<p>Chaque fichier ou dossier présent sur un volume NTFS contient un attribut appelé Heure de dernier accès. Cet attribut définit l'heure du dernier accès au fichier ou dossier, par exemple, lorsqu'un utilisateur affiche une liste de dossiers, ajoute des fichiers à un dossier, lit ou modifie un fichier. Les informations les plus récentes sur l'heure de dernier accès sont stockées en mémoire et écrites sur le disque à deux emplacements différents. Le premier emplacement est représenté par l'attribut du fichier, qui fait partie de son enregistrement MFT. Le second emplacement est représenté par l'index du répertoire contenant le fichier.</p>
+
+
+
+<p>L'heure de dernier accès sur le disque n'est pas toujours actualisée. Ce décalage se produit lorsque NTFS met du temps à écrire l'heure de dernier accès sur le disque parce que des utilisateurs ou des programmes effectuent des opérations en lecture seule sur un fichier ou un dossier, par exemple, afficher le contenu du dossier ou lire (mais pas modifier) un fichier du dossier. Si l'heure de dernier accès est actualisée sur le disque pour les opérations de lecture, toutes les opérations de lecture deviennent des opérations d'écriture, ce qui a un impact sur les performances de NTFS.</p>
+
+
+
+<p>Remarquez que les requêtes d'heure de dernier accès portant sur des fichiers restent précises même si toutes les valeurs sur disque ne sont pas actualisées. NTFS renvoie le résultat approprié lors des requêtes, car la valeur précise est stockée en mémoire.</p>
+
+
+
+<p>NTFS met généralement à jour l'attribut d'un fichier sur le disque lorsque la valeur actuellement en mémoire de l'heure de dernier accès diffère de plus d'une heure de l'heure de dernier accès stockée sur disque, ou lorsque toutes les références au fichier en mémoire ont disparu, quelle que soit la valeur la plus récente. Par exemple, si la valeur actuelle de l'heure de dernier accès à un fichier est 13:00, et que vous lisez le fichier à 13:30, NTFS ne met pas à jour l'heure de dernier accès. Si vous lisez de nouveau le fichier à 14:00, NTFS met à jour l'heure de dernier accès dans l'attribut du fichier pour refléter la valeur 14:00 car l'attribut du fichier affiche 13:00 alors que l'heure de dernier accès stockée en mémoire affiche 14:00.</p>
+
+
+
+<p>NTFS met à jour l'index du répertoire contenant le fichier lorsqu'il met à jour l'heure de dernier accès au fichier&nbsp;; en outre, il détecte que l'heure de dernier accès au fichier diffère de plus d'une heure de l'heure de dernier accès stockée dans l'index du répertoire. Cette mise à jour se produit généralement après qu'un programme a fermé le handle permettant d'accéder à un fichier du répertoire. Si l'utilisateur conserve le handle ouvert pendant une période étendue, un décalage se produit avant que la modification ne s'affiche dans l'entrée d'index du répertoire.</p>
+
+
+
+<p>Remarquez qu'une heure représente le délai de report maximal utilisé par NTFS pour mettre à jour l'heure de dernier accès sur le disque. Si NTFS doit mettre à jour d'autres attributs du fichier tels que l'heure de dernière modification, et qu'une mise à jour de l'heure de dernier accès est en attente, NTFS met à jour l'heure de dernier accès en même temps que les autres mises à jour sans provoquer d'impact supplémentaire sur les performances.</p>
+
+
+
+<p>Remarquez que l'utilisation du paramètre <b>disablelastaccess</b> peut affecter des programmes tels que la sauvegarde et le stockage étendu qui reposent sur cette fonctionnalité.</p>
+
+
+
+<p>Ce paramètre met à jour la clé de Registre <b>HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\NtfsDisableLastAccessUpdate</b>.</p></li>
+
+
+
+<li>Utilisation de <b>mftzone</b> <i>valeur</i>
+
+
+
+<p>La <i>valeur</i> est une approximation de la taille initiale de MFT ajoutée à celle de la zone MFT d'un nouveau volume, et est définie lors du montage de chaque système de fichiers. Au fur et à mesure de l'utilisation de l'espace sur le volume, NTFS ajuste l'espace réservé à la croissance ultérieure de MFT. Si la zone MFT est déjà grande, la taille totale de la zone MFT n'est pas réservée à nouveau. Étant donné que la zone MFT est basée sur la plage contiguë située après la fin de MFT, elle se réduit proportionnellement à l'espace utilisé.</p>
+
+
+
+<p>Le système de fichiers ne redétermine pas l'emplacement de la zone MFT tant que la zone MFT actuelle n'est pas complètement utilisée. Cette situation ne se produit pas sur un système ordinaire.</p></li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

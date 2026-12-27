@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Protection par clés</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Protection par clés</h1>
+
+<p>Les fonctionnalités suivantes améliorent les nombres premiers de base (support de gestion de clés) et la puissance des clés de session et principale. </p>
+
+<h2>Durée de vie des clés</h2>
+
+<p>La durée de vie d'une clé détermine le moment où une nouvelle clé est générée, et non la manière dont elle est générée. Aussi appelée régénération de clés ou régénération dynamique des clés, elle permet de forcer la création d'une nouvelle clé à intervalles spécifiques. Par exemple, pour mener à bien une communication qui dure 10&nbsp;000 secondes avec une durée de vie des clés définie de 1&nbsp;000&nbsp;secondes, 10&nbsp;clés sont générées. Ceci garantit que, même si un intrus parvient à déchiffrer une partie de la communication, le reste demeure protégé. Vous pouvez spécifier la durée de vie des clés de session et des clés principales. Chaque fois que la durée de vie d'une clé arrive à terme, l'association de sécurité correspondante est également renégociée. En outre, la clé est actualisée ou régénérée. Le volume de données traité par chaque clé ne doit pas dépasser 100&nbsp;mégaoctets. Vous pouvez consulter les directives actuelles en matière de sécurité et de cryptage pour garantir une protection adéquate du type des données transférées.</p>
+
+<h2>Limite d'actualisation de la clé de session</h2>
+
+<p>La régénération répétée d'une clé de session risque de compromettre le secret partagé Diffie-Hellman. C'est pour cette raison qu'une limite d'actualisation des clés de session est mise en œuvre.</p>
+
+<p>Par exemple, Alice utilise l'ordinateur&nbsp;A pour envoyer un premier message à Robert sur l'ordinateur&nbsp;B, puis un second quelques minutes plus tard. Le même support de gestion des clés de session peut être réutilisé car une association de sécurité a récemment été établie. Pour limiter le nombre de réutilisations, définissez une valeur faible comme limite d'actualisation de la clé de session.</p>
+
+<p>Si vous avez activé la clé principale PFS (Perfect Forward Secrecy), la limite d'actualisation de la clé de session n'est pas utilisée. Cela équivaut à paramétrer cette limite sur la valeur&nbsp;1. Si vous définissez à la fois la durée de vie de la clé principale et la limite d'actualisation de la clé de session, une nouvelle clé est générée dès que l'une de ces deux limites est atteinte. Par défaut, la stratégie IPSec ne prescrit aucune limite d'actualisation de la clé de session.</p>
+
+<h2>Groupes Diffie-Hellman</h2>
+
+<p>Les groupes Diffie-Hellman permettent de déterminer la longueur des nombres premiers de base (support de gestion des clés) utilisés durant l'échange Diffie-Hellman. La puissance de toute clé issue d'un tel échange dépend, en partie, de la puissance du groupe Diffie-Hellman sur lequel sont basés les nombres premiers.</p>
+
+<p>Chaque groupe Diffie-Hellman définit la longueur du support de gestion de clés à utiliser. Le groupe 2 (moyen) est plus puissant que le groupe 1 (faible). Le groupe&nbsp;1 protège 768&nbsp;bits de support de gestion de clés, tandis que le groupe 2 en protège 1&nbsp;024&nbsp;bits. Si vous choisissez un groupe supérieur, la clé résultante déterminée à partir d'un échange Diffie-Hellman est plus longue et, donc, plus difficile à deviner par les intrus. </p>
+
+<p>IKE négocie le groupe spécifique à utiliser, en s'assurant qu'aucun échec de négociation ne puisse résulter de groupes Diffie-Hellman non concordants entre les deux homologues.</p>
+
+<p>Si la session de clé principale PFS (Perfect Forward Secrecy) est activée, une nouvelle clé Diffie-Hellman est négociée lors de la première négociation d'association de sécurité de mode rapide. Cette nouvelle clé Diffie-Hellman supprime la dépendance de la clé de session par rapport à l'échange Diffie-Hellman effectué pour la clé principale. </p>
+
+<p>Si la session de clé principale PFS (Perfect Forward Secrecy) est utilisée par l'initiateur, elle ne doit pas obligatoirement l'être par le répondeur. Si, par contre, elle est utilisée par le répondeur, mais pas par l'initiateur, la négociation échoue.</p>
+
+<p>Le groupe Diffie-Hellman est le même pour les négociations d'associations de sécurité de mode rapide et de mode principal. Si la session de clé principale PFS (Perfect Forward Secrecy) est activée, bien que le groupe Diffie-Hellman soit défini dans le cadre de la négociation d'association de sécurité de mode principal, elle porte sur toutes les régénérations de clés durant l'établissement de la clé de session.</p>
+
+<h2>PFS (Perfect Forward Secrecy)</h2>
+
+<p>Contrairement à la durée de vie des clés, PFS (Perfect Forward Secrecy) détermine la manière dont une nouvelle clé est générée, et non à quel moment. Plus précisément, PFS garantit qu'au cas où une clé spécifique serait compromise, seules les données que cette dernière protège seraient accessibles, et pas nécessairement l'ensemble de la communication. Pour cela, PFS empêche qu'une clé utilisée pour protéger une transmission, dans un mode comme dans l'autre, puisse être employée pour générer d'autres clés. De plus, si la clé utilisée a été construite à partir d'un support de gestion des clés spécifique, ce dernier ne pourra pas servir à générer d'autres clés. </p>
+
+<p>La clé principale PFS (Perfect Forward Secrecy) nécessite une nouvelle authentification et une sollicitation intensive des ressources. Si vous l'activez, IKE doit authentifier une nouvelle fois les identités, ce qui accroît le temps système utilisé sur les contrôleurs de domaine si Kerberos&nbsp;V5 est employé pour l'authentification. Une nouvelle négociation de mode principal est exigée pour chaque négociation de mode rapide effectuée.</p>
+
+<p>La session de clé principale PFS (Perfect Forward Secrecy) ne requiert pas forcément de nouvelle authentification et sollicite moins de ressources. Elle implique un échange Diffie-Hellman pour la génération d'un nouveau support de gestion des clés. Elle nécessite seulement quatre messages, mais pas d'authentification.</p>
+
+<p>PFS ne doit pas être activé sur les deux homologues, car il ne fait pas partie de la négociation de l'association de sécurité. Si PFS est requis par le répondeur et que l'association de sécurité de mode rapide de l'expéditeur expire, le répondeur rejette tout simplement le message de l'expéditeur et exige une nouvelle négociation. L'expéditeur force l'expiration de l'association de sécurité de mode principal et renégocie celle-ci. PFS peut être défini individuellement pour la clé de session et la clé principale.</p>
+
+
+</body>
+</html>
+
+ 

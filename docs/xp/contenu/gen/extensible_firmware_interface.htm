@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>EFI (Extensible Firmware Interface)</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="Extensible_Firmware_Interface">EFI (Extensible Firmware Interface)</a></h1>
+
+
+
+<p>L'EFI (Extensible Firmware Interface) est un nouveau type d'interface utilis&eacute; entre le microprogramme, le mat&eacute;riel et le syst&egrave;me d'exploitation d'un ordinateur. Les ordinateurs &eacute;quip&eacute;s de processeurs de la famille Intel <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a> utilisent l'EFI pour d&eacute;marrer et charger <noloc>Windows&nbsp;XP Édition 64 bits</noloc>. Le r&ocirc;le de l'EFI pour les ordinateurs &eacute;quip&eacute;s de processeurs Itanium est identique &agrave; celui du <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type x86, ensemble des principales routines logicielles qui testent le matériel au démarrage, démarrent le système d&#x27;exploitation et prennent en charge le transfert des données entre les périphériques. Le BIOS est stocké dans une mémoire morte (MEM) afin de pouvoir être exécuté au moment de la mise sous tension de l&#x27;ordinateur. Bien qu&#x27;il revête une importance critique au niveau des performances, le BIOS est généralement invisible aux yeux des utilisateurs de l&#x27;ordinateur.">BIOS</a> pour les ordinateurs de type <a class="glossaire" role="button" tabindex="0" title="Fait référence aux microprocesseurs qui possèdent ou émulent l&#x27;architecture 32 bits d&#x27;Intel.">x86</a>, mais il offre des possibilit&eacute;s &eacute;tendues comme&nbsp;:</p>
+
+<ul>
+
+<li>d&eacute;marrer de mani&egrave;re coh&eacute;rente n'importe quel syst&egrave;me d'exploitation compatible&nbsp;;</li>
+
+<li>ajouter ais&eacute;ment des lecteurs EFI pour de nouveaux p&eacute;riph&eacute;riques amor&ccedil;ables sans devoir mettre &agrave; jour le microprogramme de l'ordinateur.</li>
+
+</ul>
+
+
+
+<p>Avec EFI, un ordinateur &eacute;quip&eacute; d'un processeur Itanium peut poss&eacute;der des disques durs avec &agrave; la fois le style de partitionnement <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GUID partition table (GPT)</a> et le style de partitionnement <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">master boot record (MBR)</a>. Toutefois, pour permettre &agrave; EFI de d&eacute;marrer et charger <noloc>Windows&nbsp;XP Édition 64 bits</noloc>, le syst&egrave;me d'exploitation doit r&eacute;sider sur un disque GPT. Dans un environnement mixte de disques GPT et MBR, les disques MBR servent uniquement au stockage des donn&eacute;es.</p>
+
+
+
+<p>Chaque ordinateur &eacute;quip&eacute; d'un processeur Itanium doit poss&eacute;der un disque GPT avec une partition syst&egrave;me EFI. &Agrave; l'instar du volume syst&egrave;me des ordinateurs &eacute;quip&eacute;s de processeurs x86, la partition syst&egrave;me EFI contient le chargeur du syst&egrave;me d'exploitation, les pilotes et les autres fichiers n&eacute;cessaires au d&eacute;marrage de <noloc>Windows&nbsp;XP Édition 64 bits</noloc>. Dans les ordinateurs qui contiennent uniquement un disque GPT, la partition syst&egrave;me EFI est la premi&egrave;re partition du disque.</p>
+
+
+
+<p>La partition syst&egrave;me EFI est au format FAT et contient un r&eacute;pertoire EFI &agrave; l'emplacement du r&eacute;pertoire racine. <noloc>Windows&nbsp;XP Édition 64 bits</noloc> cr&eacute;e un sous-r&eacute;pertoire appel&eacute; \Microsoft\Winnt50. D'autres sous-r&eacute;pertoires cr&eacute;&eacute;s par des fournisseurs de syst&egrave;mes d'exploitation, des OEM, des fournisseurs de BIOS et d'autres fournisseurs d'outils peuvent &eacute;galement &ecirc;tre pr&eacute;sents. Le sous-r&eacute;pertoire \Msutil contient des utilitaires utilis&eacute;s par le microprogramme d'EFI et le syst&egrave;me d'exploitation. Ces utilitaires ainsi que le contenu de la partition syst&egrave;me EFI sont accessibles &agrave; l'aide du Gestionnaire d'amor&ccedil;age du microprogramme d'EFI. L'acc&egrave;s au contenu du sous-r&eacute;pertoire \Microsoft\Winnt50 est r&eacute;serv&eacute; uniquement &agrave; des techniciens d'assistance agr&eacute;&eacute;s.</p>
+
+
+
+<p>Pour plus d'informations sur GPT, consultez <a id="specLoc" href="guid_partition_table.htm">Table de partition GUID</a>. Pour plus d'informations sur EFI, consultez la documentation du constructeur fournie avec votre ordinateur, ou le <a id="3PartyUrl" href="http://go.microsoft.com/fwlink/?LinkID=127" title="Lien vers le site Web Intel" target="_blank" rel="noopener">site Web Intel</a>.</p>
+
+<p><noloc><span class="reuse" id="para5">XOX</span></noloc></p>
+
+
+
+</body>
+
+</html>
+
+
+

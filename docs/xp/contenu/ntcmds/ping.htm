@@ -1,0 +1,291 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ping</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Ping</h1>
+
+
+
+<p>Vérifie la connectivité IP à un autre ordinateur TCP/IP en envoyant des messages Requête d'écho&nbsp;ICMP (Internet&nbsp;Control&nbsp;Message&nbsp;Protocol). Le reçu des messages Réponse à écho correspondants s'affiche, ainsi que les temps des parcours circulaires. Ping est la principale commande TCP/IP utilisée pour résoudre les problèmes de connectivité, d'accessibilité et de résolution de nom. Utilisée sans paramètres, la commande <b>ping</b> affiche l'aide.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>ping</b> <wbr>[<b>-t</b>] <wbr>[<b>-a</b>] <wbr>[<b>-n</b> <i>Nombre</i>] <wbr>[<b>-l </b><i>Taille</i>] <wbr>[<b>-f</b>] <wbr>[<b>-i</b> <i>TTL</i>] <wbr>[<b>-v</b> <i>TOS</i>] <wbr>[<b>-r</b> <i>Nombre</i>] <wbr>[<b>-s</b> <i>Nombre</i>] <wbr>[{<b>-j</b> <i>ListeHôte</i> | <b>-k </b><i>ListeHôte</i>}] <wbr>[<b>-w</b> <i>DélaiAttente</i>] [<i>NomCible</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-t</b></dt>
+
+
+
+	<dd>Spécifie que la commande ping continue d'envoyer des messages Requête d'écho à la destination jusqu'à son interruption. Pour interrompre la commande et afficher les statistiques, appuyez sur CTRL-Pause. Pour interrompre la commande et quitter ping, appuyez sur&nbsp;CTRL-C.</dd>
+
+
+
+	<dt><b>-a</b></dt>
+
+
+
+	<dd>Spécifie que la résolution de nom inversé est effectuée sur l'adresse&nbsp;IP de destination. Si la résolution de nom est effectuée correctement, la commande ping affiche le nom d'hôte correspondant.</dd>
+
+	
+
+	<dt><b>-n</b> <i>Nombre</i></dt>
+
+
+
+	<dd>Spécifie le nombre de messages Requête d'écho envoyés. La valeur par défaut est&nbsp;4.</dd>
+
+
+
+	<dt><b>-l </b><i>Taille</i></dt>
+
+
+
+	<dd>Spécifie la longueur, en octets, du champ Données dans les messages de Requête d'écho envoyés. La valeur par défaut est&nbsp;32. La <i>taille</i> maximale est 65&nbsp;527.</dd>
+
+	
+
+	<dt><b>-f</b></dt>
+
+
+
+	<dd>Spécifie que les messages Requête d'écho sont envoyés sans l'indicateur Ne pas fragmenter dans l'en-tête&nbsp;IP définie à&nbsp;1. Le message Requête d'écho ne peut pas être fragmenté par les routeurs dans le chemin de la destination. Ce paramètre est utile pour résoudre les problèmes de chemin PMTU (Maximum&nbsp;Transmission&nbsp;Unit).</dd>
+
+
+
+	<dt><b>-i </b><i>TTL</i></dt>
+
+
+
+	<dd>Spécifie la valeur du champ TTL dans l'en-tête IP des messages Requête d'écho envoyés. La valeur par défaut est la valeur&nbsp;TTL par défaut de l'hôte. Pour les hôtes <noloc>Windows&nbsp;XP</noloc>, cette valeur est&nbsp;en général&nbsp;128. La valeur <i>TTL</i> maximale est&nbsp;255.</dd>
+
+	
+
+	<dt><b>-v</b> <i>TOS</i></dt>
+
+
+
+	<dd>Spécifie la valeur du champ Type de Service&nbsp;(TOS) dans l'en-tête IP des messages Requête d'écho envoyés. La valeur par défaut est&nbsp;0. <i>TOS</i> est spécifié en tant que valeur décimale de 0 à&nbsp;255.</dd>
+
+
+
+	<dt><b>-r</b> <i>Nombre</i></dt>
+
+
+
+	<dd>Spécifie que l'option Itinéraire d'enregistrement dans l'en-tête&nbsp;IP permet d'enregistrer le chemin pris par le message Requête d'écho et le message Réponse à Écho correspondant. Chaque tronçon dans le chemin utilise une entrée dans l'option Itinéraire d'enregistrement. Si possible, spécifiez un <i>Nombre</i> qui est égal ou supérieur au nombre de tronçons entre la source et la destination. Le <i>Nombre</i> doit être au minimum 1 et au maximum&nbsp;9.</dd>
+
+	
+
+	<dt><b>-s</b> <i>Nombre</i></dt>
+
+
+
+	<dd>Spécifie que l'option Internet Timestamp dans l'en-tête&nbsp;IP permet d'enregistrer l'heure d'arrivée du message Requête d'écho et du message Réponse&nbsp;à Écho correspondant pour chaque tronçon. Le <i>Nombre</i> doit être au minimum 1 et au maximum&nbsp;4.</dd>
+
+
+
+	<dt><b>-j</b> <i>ListeHôte</i></dt>
+
+
+
+	<dd>Spécifie que les messages Requête d'écho utilisent l'option Itinéraire source libre dans l'en-tête&nbsp;IP avec le groupe de destinations intermédiaires spécifiées dans <i>ListeHôte</i>. Avec l'itinéraire source libre, les destinations intermédiaires successives peuvent être séparées par un ou plusieurs routeurs. Le nombre maximal d'adresses ou de noms dans la liste hôte est&nbsp;9. La liste hôte est une série d'adresses&nbsp;IP (en notation décimale à points) séparées par des espaces.</dd>
+
+	
+
+	<dt><b>-k</b> <i>ListeHôte</i></dt>
+
+
+
+	<dd>Spécifie que les messages Requête d'écho utilisent l'option Itinéraire source strict dans l'en-tête&nbsp;IP avec le groupe de destinations intermédiaires spécifiées dans <i>ListeHôte</i>.  Avec l'itinéraire source strict, la destination intermédiaire suivante doit être directement accessible (elle doit être un voisin sur une interface du routeur). Le nombre maximal d'adresses ou de noms dans la liste hôte est&nbsp;9. La liste hôte est une série d'adresses&nbsp;IP (en notation décimale à points) séparées par des espaces.</dd>
+
+
+
+	<dt><b>-w</b> <i>DélaiAttente</i></dt>
+
+
+
+	<dd>Spécifie la durée d'attente, en millisecondes, avant que le message Réponse à écho correspondant à un message Requête d'écho donné soit reçu. Si le message Requête d'écho n'est pas reçu au cours du délai d'attente, le message d'erreur «&nbsp;Délai d'attente de la demande dépassé&nbsp;» s'affiche. Le délai d'attente par défaut est&nbsp; 4000 (4&nbsp;secondes).</dd>
+
+	
+
+	<dt><i>NomCible</i></dt>
+
+
+
+	<dd>Spécifie la destination, identifiée soit par l'adresse IP soit par le nom d'hôte.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+Vous pouvez exécuter la commande <b>ping</b> pour tester le nom d'ordinateur et l'adresse&nbsp;IP de l'ordinateur. Si le test de l'adresse IP réussit mais pas le nom d'ordinateur, vous êtes peut-être confronté à un problème de résolution de nom. Dans ce cas, assurez-vous que le nom d'ordinateur que vous spécifiez peut être résolu par le biais du fichier local Hôte. Pour ce faire, utilisez les techniques de requêtes&nbsp;DNS (Domain&nbsp;Name&nbsp;System) ou de résolution de nom&nbsp;NetBIOS.
+
+    </li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>TCP/IP&nbsp;(Internet&nbsp;Protocol)</b> est installé en tant que composant dans les propriétés d'une carte réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+    </ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+L'exemple suivant présente la sortie de la commande <b>ping</b>&nbsp;:</p>
+
+<p>
+
+<code>C:\&gt;ping exemple.microsoft.com</code></p>
+
+<p>
+
+<code>Commande Ping exemple.microsoft.com [192.168.239.132] avec 32 octets de données&nbsp;:</code></p>
+
+<p>
+
+<code>Réponse de 192.168.239.132&nbsp;: octets=32 temps=101ms TTL=124</code></p>
+
+<p>
+
+<code>Réponse de 192.168.239.132&nbsp;: octets=32 temps=100ms TTL=124</code></p>
+
+<p>
+
+<code>Réponse de 192.168.239.132&nbsp;: octets=32 temps=120ms TTL=124</code></p>
+
+<p>
+
+<code>Réponse de 192.168.239.132&nbsp;: octets=32 temps=120ms TTL=124</code></p>
+
+
+
+<p>Pour exécuter la commande Ping sur la destination 10.0.99.221 et résoudre 10.0.99.221 à son nom d'hôte, tapez&nbsp;:</p>
+
+<p><b>ping -a 10.0.99.221</b></p>
+
+
+
+<p>Pour exécuter la commande ping sur la destination 10.0.99.221 avec 10 messages Requête d'écho, chacun ayant un champ Données de 1000&nbsp;octets, tapez&nbsp;:</p>
+
+<p><b>ping -n 10 -l 1000 10.0.99.221</b></p>
+
+
+
+<p>Pour exécuter la commande Ping sur la destination 10.0.99.221 et enregistrer l'itinéraire de 4 tronçons, tapez&nbsp;:</p>
+
+<p><b>ping -r 4 10.0.99.221</b></p>
+
+
+
+<p>Pour exécuter la commande ping sur la destination 10.0.99.221 et spécifier l'itinéraire source libre de 10.12.0.1-10.29.3.1-10.1.44.1, tapez&nbsp;:</p>
+
+<p><b>ping -j 10.12.0.1 10.29.3.1 10.1.44.1 10.0.99.221</b></p>
+
+
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+ 

@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="H1_758324953"></a>Vue d'ensemble de Message Queuing</h1>
+
+<p>Message Queuing (également appelé MSMQ) est une infrastructure de messagerie et un outil de développement pour la création d'applications de messagerie distribuées pour les systèmes d'exploitation <noloc>Microsoft</noloc>&nbsp;<noloc>Windows</noloc>. Les applications développées pour Message Queuing envoient des messages vers des files d'attente, qui sont des emplacements de stockage temporaires, à partir desquels les messages peuvent être transmis vers leur destination finale lorsque les conditions sont remplies. Ces applications peuvent communiquer sur des réseaux hétérogènes et envoyer des messages entre des ordinateurs qui peuvent être temporairement incapables de se connecter entre eux. Message Queuing garantit la remise des messages, l'efficacité de leur routage et leur sécurité. Il gère l'envoi de messages au sein de transactions et le traitement en fonction de la priorité. Les logiciels qui disposent de ces fonctionnalités sont souvent appelés logiciels de mise en file d'attente de messages, logiciels d'envoi en différé ou middleware orienté message.</p>
+
+<p>Avec Message Queuing, les utilisateurs finaux peuvent communiquer sur des réseaux et des ordinateurs hors connexion, quel que soit l'état du réseau et des ordinateurs. Les administrateurs système peuvent utiliser Message Queuing pour gérer de fa&ccedil;on efficace des réseaux d'ordinateurs et de files d'attente de messages complexes et étendus. Par l'intermédiaire de Message&nbsp;Queuing, les décisionnaires SIG obtiennent des communications plus fiables et une utilisation plus efficace des ressources du réseau. Les développeurs peuvent se concentrer sur la logique professionnelle plutôt que sur les problèmes réseau, car Message&nbsp;Queuing fournit des communications réseau garanties.</p>
+
+<p>Message Queuing est très utile aux administrateurs système (pour l'installation et la gestion de l'infrastructure) et aux développeurs de logiciels (pour la création d'applications de messagerie). Cette documentation est rédigée pour les administrateurs système et n'aborde pas le développement d'applications&nbsp;; elle traite uniquement de l'infrastructure et des fonctionnalités fournies par les outils d'administration et l'interface utilisateur de Message&nbsp;Queuing. Pour plus d'informations sur le développement d'applications Message&nbsp;Queuing, vous devez vous procurer le kit de développement Message&nbsp;Queuing&nbsp;(SDK), qui fait partie du <noloc>Microsoft</noloc>&nbsp;Platform&nbsp;SDK dans MSDN&nbsp;Library (<noloc>Microsoft</noloc>&nbsp;Developer&nbsp;Network). Pour plus d'informations sur l'accès à Message&nbsp;Queuing&nbsp;SDK, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts_other_info.htm#wr_msmqsdk"><noloc>Microsoft</noloc> Platform Software Development Kit</a>.</p>
+
+<p>Lorsque cela est nécessaire et pour plus de clarté, cette documentation fait la différence entre les fonctionnalités de l'interface utilisateur et des outils d'adminstration de Message&nbsp;Queuing et les fonctionnalités obtenues par programmation en utilisant des applications Message&nbsp;Queuing.</p>
+
+<p>La version actuelle de Message&nbsp;Queuing inclut de nombreuses modifications terminologiques et administratives par rapport aux versions précédentes. Si vous effectuez une mise à niveau à partir d'une version précédente, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts3_3.htm">Vue d'ensemble de la mise à niveau pour Message Queuing</a> pour obtenir une liste des modifications.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Dans les versions antérieures, (pour <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;95</noloc> et <noloc>Windows&nbsp;98</noloc>), Message&nbsp;Queuing s'appelait <noloc>Microsoft</noloc>&nbsp;Message&nbsp;Queuing&nbsp;Server, ou MSMQ&nbsp;1.0. La version actuelle de Message&nbsp;Queuing repose sur les concepts et la technologie&nbsp;MSMQ d'origine et est enrichie de nombreuses nouvelles fonctionnalités&nbsp;; elle est officiellement appelée Message&nbsp;Queuing&nbsp;3.0.</li>
+
+<li>Dans cette documentation, le nom officiel actuel <i>Message Queuing</i> est utilisé comme terme générique pour toutes les versions. Ceci ne constitue pas une incitation à ne plus utiliser le terme courant <i>MSMQ</i>. Celui-ci est largement employé par les utilisateurs des versions antérieures et dans les sources externes, et il est bon que les utilisateurs connaissent les deux termes.</li>
+
+<li>Parallèlement, la version pour <noloc>Windows&nbsp;2000</noloc> est officiellement appelée Message&nbsp;Queuing&nbsp;2.0 et elle est souvent nommée MSMQ&nbsp;2.0 dans la documentation externe et d'autres sources externes.</li>
+</ul>
+
+<h2><a name="wr_supportedfeatures">Résumé des fonctionnalités</a></h2>
+
+<p>Vous trouverez ci-après un résumé des principales fonctionnalités de Message&nbsp;Queuing. Les nouvelles fonctionnalités pour <noloc>Windows&nbsp;XP</noloc> ainsi que les fonctionnalités héritées des versions précédentes sont présentées.</p>
+
+
+<h3><a name="wr_newfeatures">Nouvelles fonctionnalités</a></h3>
+<ul><a name="UL_758331378"></a>
+
+<li><b>Déclencheurs.</b> Déclencheurs Message Queuing est à présent un composant du produit de base, plutôt qu'un module <nobr>complémentaire</nobr>. Ce composant propose un système qui associe l'arrivée de chaque message entrant dans la file d'attente à une réponse qui dépend du contenu du message, et qui peut appeler un composant&nbsp;COM ou un programme exécutable autonome. Des règles d'entreprise peuvent être définies et appelées en réponse à ces messages sans aucune programmation supplémentaire. Pour plus d'informations sur cette fonctionnalité, consultez <a id="specLoc" href="sag_msmqconcepts_trig.htm">Déclencheurs Message Queuing</a>.</li>
+
+<li><b>Envoi de messages à plusieurs destinations.</b> Les clients sont en mesure d'envoyer le même message à plusieurs files d'attente de destinataires. Les listes des files d'attente de destination peuvent être spécifiées explicitement par le biais des objets groupe de distribution (listes de distribution) dans Active&nbsp;Directory, ainsi que sous forme de noms de format à plusieurs éléments. Une prise en charge qui garantit que les messages envoyés aux listes de distribution et les noms de format à plusieurs éléments atteignent les files d'attente sur les ordinateurs antérieurs à <noloc>Windows&nbsp;XP</noloc> est offerte dans cette version. De plus, la remise des messages aux destinations de multidiffusion IP via le protocole&nbsp;PGM est gérée. Pour plus d'informations sur ces fonctionnalités, consultez <a id="specLoc" href="sag_msmqconcepts_multiple_dest.htm">Envoi de messages à plusieurs destinations</a>.</li>
+
+<li><b>Remise de messages via le transport HTTP.</b> Le protocole&nbsp;SRMP (SOAP Reliable Messaging Protocol), un protocole de messagerie basé sur XML, a été développé afin de permettre la remise des messages avec une excellente qualité de service &laquo;&nbsp;high-QoS&nbsp;&raquo;. Les noms de format directs, publics et privés des files d'attente de réponse ou d'administration peuvent être inclus dans les messages envoyés via le transport&nbsp;HTTP. De la même manière, les noms des files d'attente de réponse ou d'admnistration au format&nbsp;HTTP peuvent être inclus dans les messages envoyés via le transport ordinaire (non&nbsp;HTTP). Pour plus d'informations sur ces fonctionnalités, consultez <a id="specLoc" href="sag_msmqconcepts_http.htm">Remise des messages via le transport&nbsp;HTTP</a>. Pour plus d'informations sur les noms de format, consultez <a id="specLoc" href="sag_msmqconcepts_queue_names.htm#wr_formatnames">Noms de format</a>.</li>
+
+<li><b>Intégration Active Directory.</b> Intégration du service d'annuaire Active Directory et son extension pour stocker toutes les informations relatives à la configuration, à l'état et à la sécurité. Les clients Message&nbsp;Queuing utilisent maintenant le protocole LDAP (Lightweight&nbsp;Directory&nbsp;Access&nbsp;Protocol) pour accéder aux contrôleurs de domaine et aux serveurs de Catalogue global pour les informations spécifiques à Message&nbsp;Queuing dans Active&nbsp;Directory, directement sans l'assistance d'un serveur Message Queuing sur un contrôleur de domaine.</li>
+
+<li><b>Prise en charge de <noloc>Microsoft</noloc> Management Console (MMC).</b> Message Queuing est désormais administré à l'aide de composants logiciels enfichables hébergés dans une console <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;">MMC</a>. Les tâches d'administration auparavant effectuées dans le Panneau de configuration sont à présent effectuées dans les composants logiciels enfichables. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts_mappingui.htm">Nouvelles méthodes pour effectcuer des tâches courantes</a>.</li>
+
+<li><b>Recherche de messages.</b> Message Queuing permet désormais de lire ou d'extraire un message donné sans utiliser les curseurs pour se déplacer dans la file d'attente jusqu'à ce que le message recherché soit trouvé. Cette fonctionnalité repose sur un identificateur de recherche <nobr>64 bits</nobr> qui est affecté à chaque message lors de son placement dans une file d'attente de destination. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_messagelookup">Recherche de message</a>.</li>
+</ul>
+
+<h3><a name="wr_legacyfeatures">Fonctionnalités héritées</a></h3>
+<ul>
+<li><b>Fonctionnement en mode mixte</b>. Message Queuing peut fonctionner dans des environnements de domaine en <i>mode mixte</i>, ce qui signifie que les serveurs de contrôleurs MSMQ&nbsp;1.0 s'exécutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> peuvent communiquer de fa&ccedil;on transparente avec un serveur Message&nbsp;Queuing qui fonctionne sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>.</li>
+
+<li><b>Intégration aux systèmes de sécurité <noloc>Windows</noloc></b>. Message Queuing prend toujours en charge la confidentialité et la sécurité par le biais du contrôle d'accès, de l'audit d'accès, du cryptage et de l'authentification des messages. Les nouvelles fonctionnalités de sécurité de <noloc>Windows&nbsp;2000</noloc> sont également exploitées, comme le protocole de sécurité&nbsp;V5 <a class="glossaire" role="button" tabindex="0" title="Mécanisme d&#x27;authentification utilisé pour vérifier l&#x27;identifité d&#x27;un utilisateur ou d&#x27;un hôte. Le protocole d&#x27;authentification Kerberos V5 est le service d&#x27;authentification par défaut de Windows 2000. Les services IPSec (Internet Protocol security) et QoS Admission Control Service utilisent le protocole Kerberos pour l&#x27;authentification.">Kerberos</a>, pour l'authentification des serveurs. De plus, la version américaine de Message Queuing prend désormais en charge le cryptage <nobr>128-bit</nobr> ainsi que le cryptage <nobr>40-bit</nobr>. De même, seuls les utilisateurs disposant des autorisations appropriées et exécutant des applications Message&nbsp;Queuing localement sont autorisés à créer des files d'attente. Pour plus d'informations sur la sécurité, consultez <a id="specLoc" href="sag_msmqconcepts5_1.htm">Vue d'ensemble de la sécurité pour Message Queuing</a>.</li>
+
+<li><b>Prise en charge des groupes de travail</b>. Message Queuing peut être installé et exécuté sur des ordinateurs appartenant à un groupe de travail <noloc>Windows&nbsp;XP</noloc>, plutôt qu'à un domaine. Qui plus est, un ordinateur sur lequel Message&nbsp;Queuing est installé dans un groupe de travail peut rejoindre un domaine ultérieurement puis être séparé de nouveau de ce domaine. Pour plus d'informations sur l'appartenance à un groupe de travail ou à un domaine, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm">Topologie réseau de Message Queuing</a> et <a id="specLoc" href="sag_msmqconcepts4_6.htm#wr_workgroupconsiderations">Jonction d'un domaine à partir d'un groupe de travail</a>.</li>
+
+<li><b>Prise en charge des clusters active/active</b>. Message Queuing prend intégralement en charge le modèle active/active dans un cluster serveur, ce qui signifie que Message&nbsp;Queuing peut être exécuté simultanément sur tous les n&oelig;uds dans un cluster serveur.</li>
+
+<li><b>Prise en charge de <noloc>Windows</noloc>&nbsp;CE.</b> Une version spéciale d'un client Message&nbsp;Queuing est préinstallée sur les ordinateurs de poche et les agendas de poche qui exécutent le système d'exploitation <noloc>Windows</noloc>&nbsp;CE&nbsp;3.0 (ou une version ultérieure).</li>
+
+<li><b>Sauvegarde et restauration de messages.</b> Les fichiers de stockage de messages, les fichiers journaux, les fichiers journaux des transactions et les paramètres du Registre peuvent être sauvegardés et restaurés en cas de défaillance de l'ordinateur. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts4_8.htm#wr_messagebackupandrestoreutility">Sauvegarde et restauration de messages</a>.</li>
+
+<li><b>Priorité des messages</b>. La définition de priorités pour les messages permet d'envoyer des messages urgents ou importants avant des messages moins importants, afin de garantir un temps de réponse plus rapide pour les applications essentielles que pour les applications moins importantes. Pour plus d'informations sur l'envoi de messages avec des priorités différentes, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_Messageroutingpriority">Priorité des messages</a>.</li>
+ 
+<li><b>Remise des messages garantie</b>. Les messages peuvent être stockés dans une file d'attente sur un disque puis transférés ultérieurement pour garantir la remise.</li>
+
+<li><b>Envoi de messages dans des transactions</b>. En utilisant les fonctionnalités transactionnelles, vous pouvez regrouper plusieurs actions liées dans une seule transaction, vous assurer que les messages sont remis dans l'ordre et une seule fois et confirmer que ces messages ont été correctement extraits de la file d'attente de destination. Pour plus d'informations sur l'envoi de messages dans des transactions, consultez <a id="specLoc" href="sag_msmqconcepts1_4.htm#wr_transactionalmessaging">Messagerie transactionnelle</a>.</li>
+
+<li><b>Création de files d'attente dynamiques</b>. Vous pouvez créer des files d'attente ou modifier les propriétés des files d'attente rapidement, sans aucune incidence sur les applications de messagerie.</li>
+
+<li><b>Routage des messages</b>. Message Queuing permet le routage des messages en fonction de la topologie physique du réseau, des besoins en <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, fonctionnalité qui réduit habituellement la bande passante réseau au sein d&#x27;un site ainsi que le nombre de sessions entre les sites. La concentration des sessions est possible grâce à des serveurs Message Queuing spécialement configurés à cet effet et disposant de services de routage.">concentration de session</a> et de la connectivité de transport. La concentration de session facilite l'utilisation efficace des liaisons de communication lentes. Pour plus d'informations à ce sujet, consultez <a id="specLoc" href="sag_msmqconcepts1_2.htm">Routage de messages</a>.</li>
+
+<li><b>Intégration entre différentes plates-formes</b>. Message Queuing peut être utilisé sur un large éventail de plates-formes grâce aux produits de connectivité fournis par d'autres fabricants. Pour plus d'informations sur la messagerie sur différentes plates-formes, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm#wr_foreignsites">Prise en charge entre plateformes et connectivité aux ordinateurs étrangers</a>.</li>
+</ul>
+
+
+<p>Ces fonctionnalités permettent à Message Queuing d'implémenter des systèmes client-serveur semi-indépendants (par exemple des applications de commande-saisie, de comptabilité et d'inventaire), le traitement par lots, des systèmes client-serveur resposant sur des files d'attente (accès aux ressources sur la base premier arrivé, premier servi) et de migrer à partir de systèmes hérités.</p>
+
+<h2><a name="wr_messagequeuingvsemail">Message Queuing par rapport au courrier électronique</a></h2>
+
+<p>Message Queuing n'est pas une application de messagerie, et son rôle est différent dans votre société. Message Queuing déplace des données entre des <i>applications</i>, en utilisant un système de files d'attente distribuées sur plusieurs ordinateurs. À l'inverse, la messagerie est une application qui permet la communication entre des <i>personnes</i> en utilisant un bureau de poste central et des dossiers de courrier.</p>
+
+<p>Message Queuing peut cependant être un complément des applications de courrier électronique en permettant à plusieurs clients de communiquer entre eux.</p>
+
+<p>Il existe certaines similarités importantes avec la messagerie, entre autres&nbsp;:</p>
+
+<ul><a name="UL_758327841"></a>
+<li>Aucune de ces technologies ne nécessite la présence des destinataires au moment de l'envoi des messages. Ces deux technologies stockent les messages, puis les transfèrent lorsque le destinataire est disponible.</li>
+   
+<li>Les deux types de messages indiquent l'adresse de l'expéditeur et du destinataire.</li>
+</ul>
+  
+<p>Il existe certaines différences importantes par rapport à la messagerie, entre autres&nbsp;:</p>
+<ul><a name="UL_758328723"></a>
+<li>L'expéditeur et le destinataire de Message Queuing sont des applications, alors que l'expéditeur et le destinataire d'un courrier électronique sont des personnes.</li>
+
+<li>Le corps du message Message&nbsp;Queuing est composé de données binaires, qui ne sont interprétées que par les applications qui traitent le message. Le corps du message d'un courrier électronique est composé de texte mis en forme, interprété par la personne qui le lit.</li>
+
+<li>Une application Message Queuing ne nécessite pas un ordinateur en ligne pour l'envoi des messages. Un courrier électronique nécessite une connexion à un serveur ou à un bureau de poste pour envoyer des messages.</li>
+   
+<li>Message Queuing est optimisé pour fournir un débit très rapide par rapport aux applications de messagerie.</li>
+
+<li>Message Queuing permet la priorité des messages, la remise garantie des messages et les accusés de réception des messages.</li>
+
+<li>Message Queuing fournit des options pour la remise des messages en mémoire, sur le disque ou transactionnelle.</li>
+</ul>   
+
+</body>
+</html>
+

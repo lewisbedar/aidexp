@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configurer TCP/IP pour utiliser DNS</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_UseDnsConfig">Pour configurer TCP/IP pour utiliser DNS</a></p>
+
+
+
+<ol>
+
+<li>
+
+Ouvrez les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions r&eacute;seau</a>.</li>
+
+<li>Cliquez avec le bouton droit sur la connexion r&eacute;seau &agrave; configurer, puis cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sous l'onglet <b>G&eacute;n&eacute;ral</b> (pour une connexion au r&eacute;seau local) ou <b>Gestion de r&eacute;seau</b> (pour toutes les autres connexions), cliquez sur <b>Protocole Internet (TCP/IP)</b>, puis sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Pour obtenir des adresses de <a class="glossaire" role="button" tabindex="0" title="Service qui maintient les informations à propos d&#x27;une partie de la base de données DNS (Domain Name System) et répond aux requêtes DNS pour les résoudre. Un ordinateur exécutant ce service est également appelé serveur DNS.">serveurs DNS</a> &agrave; partir d'un serveur DHCP, cliquez sur <b>Obtenir les adresses des serveurs DNS automatiquement</b>.</li>
+
+<li>Pour configurer des adresses de serveurs DNS manuellement, cliquez sur <b>Utiliser l'adresse de serveur DNS suivante</b> et, dans les champs <b>Serveur DNS pr&eacute;f&eacute;r&eacute;</b> et <b>Serveur DNS auxiliaire</b>, tapez les adresses IP des serveurs DNS principal et secondaire.</li>
+
+<li>Pour configurer des propri&eacute;t&eacute;s DNS &eacute;tendues, cliquez sur <b>Avanc&eacute;</b>, puis cliquez sur l'onglet DNS et effectuez une ou plusieurs des actions suivantes&nbsp;:</li>
+
+<ul>
+
+<li>
+
+Pour configurer l'<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a> d'un serveur DNS suppl&eacute;mentaire&nbsp;:
+
+<ol>
+
+<li>Sous <b>Adresses des serveurs DNS, dans l'ordre d'utilisation</b>, cliquez sur <b>Ajouter</b>.</li>
+
+<li>Dans la zone <b>Serveur DNS TCP/IP</b>, tapez l'adresse IP du serveur DNS, puis cliquez sur <b>Ajouter</b>.</li>
+
+</ol>
+
+</li>
+
+<li>
+
+Pour modifier le comportement de la r&eacute;solution de noms DNS non qualifi&eacute;s, effectuez les actions suivantes&nbsp;:
+
+<ul>
+
+<li>Pour r&eacute;soudre un nom non qualifi&eacute; en ajoutant le suffixe DNS principal et le suffixe DNS de chaque connexion (s'il est configur&eacute;), cliquez sur <b>Ajouter des suffixes DNS principaux et sp&eacute;cifiques aux connexions</b>. Si vous souhaitez en outre rechercher les suffixes parents du suffixe DNS principal jusqu'au domaine de second niveau, activez la case &agrave; cocher <b>Ajouter des suffixes parents du suffixe DNS principal</b>.</li>
+
+<li>Pour r&eacute;soudre un nom non qualifi&eacute; en ajoutant les suffixes &agrave; partir d'une liste de suffixes configur&eacute;s, cliquez sur <b>Ajouter ces suffixes DNS (dans l'ordre)</b>, puis sur <b>Ajouter</b> pour ajouter les suffixes &agrave; la liste.</li>
+
+</ul>
+
+<li>
+
+Pour configurer un suffixe DNS sp&eacute;cifique &agrave; la connexion, tapez le suffixe DNS dans <b>Suffixe DNS pour cette connexion</b>.
+
+</li>
+
+<li>
+
+Pour modifier le comportement de mise &agrave; jour dynamique du syst&egrave;me DNS, effectuez les actions suivantes&nbsp;:
+
+<ul>
+
+<li>
+
+Pour utiliser une mise &agrave; jour dynamique du syst&egrave;me DNS pour inscrire les adresses IP de cette connexion et le nom de domaine principal de l'ordinateur, activez la case &agrave; cocher <b>Enregistrer les adresses de cette connexion dans le syst&egrave;me DNS</b>. Cette option est activ&eacute;e par d&eacute;faut. Le nom de domaine principal de l'ordinateur correspond au suffixe DNS principal ajout&eacute; au nom d'ordinateur&nbsp;; il s'affiche sous la forme du nom complet de l'ordinateur sous l'onglet <b>Nom de l'ordinateur</b> (disponible dans l'option Syst&egrave;me du Panneau de configuration).
+
+</li>
+
+<li>
+
+Pour utiliser une mise &agrave; jour dynamique du syst&egrave;me DNS pour inscrire les adresses IP de cette connexion et le nom de domaine sp&eacute;cifique &agrave; cette connexion, activez la case &agrave; cocher <b>Utiliser le suffixe DNS de cette connexion pour l'enregistrement DNS</b>. Cette option est d&eacute;sactiv&eacute;e par d&eacute;faut. Le nom de domaine sp&eacute;cifique &agrave; la connexion est le suffixe DNS qui correspond &agrave; la connexion et qui est ajout&eacute; au nom d'ordinateur.
+
+</li>
+
+</ul>
+
+</li>
+
+</li>
+
+</ul>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li>
+
+<noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+
+<li>
+
+<noloc><span class="reuse" id="para10">XOX</span></noloc>
+
+</li>
+
+<li>Pour d&eacute;sactiver compl&egrave;tement la mise &agrave; jour dynamique du syst&egrave;me DNS pour tous les noms figurant sur l'ordinateur, d&eacute;sactivez les cases &agrave; cocher <b>Enregistrer les adresses de cette connexion dans le syst&egrave;me DNS</b> et <b>Utiliser le suffixe DNS de cette connexion pour l'enregistrement DNS</b> pour toutes les connexions des Connexions r&eacute;seau.</li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_manualconfig.htm">Configurer TCP/IP pour l&#x27;adressage statique</a></li><li><a href="sag_tcpip_pro_usewinsconfig.htm">Configurer TCP/IP pour utiliser WINS</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

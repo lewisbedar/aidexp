@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Requ&ecirc;tes d'espace vectoriel</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_52">Requ&ecirc;tes d'espace vectoriel</a></h1>
+<p>Les requ&ecirc;tes d'espace vectoriel renvoient les documents qui correspondent &agrave; une liste de mots et d'expressions. Les documents renvoy&eacute;s ne satisfont pas forc&eacute;ment &agrave; tous les termes de la requ&ecirc;te. Le rang de chaque document indique le degr&eacute; de correspondance avec la requ&ecirc;te.</p>
+<p>Vous pouvez imputer des facteurs de pond&eacute;ration afin d'exercer un contr&ocirc;le sur l'importance relative des termes dans la classification des r&eacute;sultats. Ce poids peut varier entre 0,0 et 1,0. Par exemple, dans la requ&ecirc;te d'espace vectoriel
+<b>ampoule, &eacute;lectrique</b>,
+les deux termes ont le m&ecirc;me poids dans le classement des r&eacute;sultats. Dans le formulaire de requ&ecirc;te 
+<b>{weight value=.3} ampoule, {weight value=.1} &eacute;lectrique, <br>{weight value=.6} "ampoule &eacute;lectrique</b>,
+le terme &laquo;&nbsp;ampoule&nbsp;&raquo; est trois fois plus important que le terme &laquo;&nbsp;&eacute;lectrique&nbsp;&raquo; et l'expression &laquo;&nbsp;ampoule &eacute;lectrique&nbsp;&raquo; est deux fois plus importante que le terme &laquo;&nbsp;ampoule&nbsp;&raquo;. Si aucun facteur de pond&eacute;ration n'est d&eacute;fini, le service d'indexation attribue un poids par d&eacute;faut de 1,0. Pour plus d'informations concernant la pond&eacute;ration de termes, consultez <a id="specLoc" href="ismain-concepts_56.htm">Pond&eacute;ration des termes</a>. </p>
+<p>Des exemples de requ&ecirc;tes vectorielles figurent dans le tableau ci-dessous. </p>
+<table>
+<tr>
+<th>Pour rechercher</th>
+<th>Exemple</th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>Des documents contenant des mots sp&eacute;cifiques</td>
+<td><b>ampoule, &eacute;lectrique</b></td>
+<td>Documents contenant un des mots cherch&eacute;s ou les deux. Les documents o&ugrave; figurent les deux mots obtiennent un rang plus &eacute;lev&eacute; que ceux qui n'en contiennent qu'un.</td>
+</tr>
+<tr>
+<td>Documents contenant des pr&eacute;fixes, des mots et des expressions</td>
+<td><b>invent*, {weight value=.3} ampoule, {weight value=.1} &eacute;lectrique, {weight value=.6} "ampoule &eacute;lectrique"</b></td>
+<td>Documents contenant des mots dont le pr&eacute;fixe est &laquo;&nbsp;invent&nbsp;&raquo;, les mots &laquo;&nbsp;ampoule&nbsp;&raquo;, &laquo;&nbsp;&eacute;lectrique&nbsp;&raquo; et l'expression &laquo;&nbsp;ampoule &eacute;lectrique&nbsp;&raquo;. Les documents contenant le mot &laquo;&nbsp;ampoule&nbsp;&raquo; obtiennent un rang plus &eacute;lev&eacute; que ceux o&ugrave; figure le mot &laquo;&nbsp;&eacute;lectrique&nbsp;&raquo; mais moins que les documents comprenant l'expression &laquo;&nbsp;ampoule &eacute;lectrique&nbsp;&raquo;.</td>
+</tr>
+</table>
+<p>Exemple de requ&ecirc;te d'espace vectoriel exprim&eacute;e en forme longue&nbsp;:</p>
+<p class="indent2"><b> {vector RankMethod = max} {ve} {weight value=.250}classe {ve} {weight value=.500}occurrence {ve} {weight value=1.000}curseur {/vector}</b>
+</p>
+<p>Les requ&ecirc;tes d'espace vectoriel ne comportent pas de forme courte.</p>
+<p>Le param&egrave;tre <i>RankMethod</i> indique l'algorithme de classement utilis&eacute; par le service d'indexation pour &eacute;valuer le rang d'une correspondance &agrave; la requ&ecirc;te. Les sp&eacute;cifications de vecteurs doivent se terminer par la balise <b>{/vector}</b>.</p>
+<p>La balise <b>{ve}</b> (<i>vector element</i>, &eacute;l&eacute;ment de vecteur) signifie que la sp&eacute;cification de vecteur suivante constitue un &eacute;l&eacute;ment de la requ&ecirc;te vectorielle. Tout le texte qui suit la balise <b>{ve}</b> jusqu'&agrave; la balise <b>{ve}</b> suivante est interpr&eacute;t&eacute; comme une requ&ecirc;te. La balise <b>{ve}</b> ne comporte pas de balise de fermeture.</p>
+<p>Exemple&nbsp;:</p>
+<p class="indent2"><b> {vector RankMethod = "Jaccard"} {ve} {weight value=0.200} @contents CONTAINS "imprimantes" OR {coerce} "pilote d'imprimante" {ve} {prop name=DocTitle} {freetext} imprimante Hewlett Packard HP Laser Jet {/freetext}{/prop} {ve} @contents d&eacute;pan** {/vector}.</b>
+</p>
+<ul><li><a id="specLoc" href="ismain-concepts_56.htm">Pond&eacute;ration des termes</a></li></ul>
+</body>
+</html>

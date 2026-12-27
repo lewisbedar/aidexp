@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: objectid</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: objectid</h1>
+
+<p>Généralement utilisé par les personnels de support technique. Gère les identificateurs d'objets (également appelés OID), qui sont des objets internes utilisés par le service Client de suivi de lien distribué (DLT) et le service de réplication de fichiers (FRS) pour effectuer le suivi d'autres objets tels que les fichiers, répertoires et liens. Les identificateurs d'objets sont invisibles pour la plupart des programmes et ne doivent jamais être modifiés.</p>
+
+
+
+<p class="warning">Avertissement</p>
+
+<ul>
+
+<li>Vous ne devez pas supprimer, définir ou modifier de quelque manière que ce soit un identificateur d'objet. La suppression ou la définition d'un identificateur d'objet peut entraîner la perte de données de quelques portions d'un fichier ou de volumes entiers de données. En outre, vous risquez d'endommager sérieusement le service Client de suivi de lien distribué (DLT) et le service de réplication de fichiers (FRS).</li>
+
+</ul>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil objectid</b> [<b>create</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil objectid</b> [<b>delete</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil objectid</b> [<b>query</b>] <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil objectid</b> [<b>set</b>] <i>IDObjet</i> <i>IDVolumeParent</i> <i>IDObjetParent</i> <i>IDDomaine</i> <i>Chemin</i></nobr></p>
+
+
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>create</b></dt>
+
+<dd>Crée un identificateur d'objet si le fichier n'en possède pas déjà&nbsp;; est équivalent à <b>query</b>.</dd>
+
+
+
+<dt><b>delete</b></dt>
+
+<dd>Supprime un identificateur d'objet.</dd>
+
+
+
+<dt><b>query</b></dt>
+
+<dd>Interroge un identificateur d'objet.</dd>
+
+	
+
+<dt><b>set</b></dt>
+
+<dd>Définit un identificateur d'objet.</dd>
+
+
+
+<dt><i>IDObjet</i></dt>
+
+<dd>Identificateur hexadécimal de fichier de 16 octets, qui offre la garantie d'être unique sur un volume. Il est utilisé par le service Client de suivi de lien distribué (DLT) et le service de réplication de fichiers (FRS) pour identifier les fichiers. Tout fichier possédant un <i>IDObjet</i> possède également un <i>IDVolumeParent</i>, un <i>IDObjetParent</i> et un <i>IDDomaine</i>. Lorsque vous déplacez un fichier, l'<i>IDObjet</i> peut varier, mais l'<i>IDVolumeParent</i> et l'<i>IDObjetParent</i> restent les mêmes, ce qui permet à <noloc>Windows&nbsp;XP</noloc> de toujours retrouver un fichier, quel que soit son emplacement.</dd>
+
+
+
+<dt><i>IDVolumeParent</i></dt>
+
+<dd>Identificateur hexadécimal de 16 octets qui indique le volume où se trouvait le fichier lorsqu'il a obtenu un <i>IDObjet</i> pour la première fois. Cette valeur est utilisée par le service client DLT.</dd>
+
+
+
+<dt><i>IDObjetParent</i></dt>
+
+<dd>Identificateur hexadécimal de 16 octets qui indique l'<i>IDObjet</i> d'origine du fichier (remarquez que l'<i>IDObjet</i> peut varier lorsqu'un fichier est déplacé). Cette valeur est utilisée par le service client DLT.</dd>
+
+
+
+<dt><i>IDDomaine</i></dt>
+
+<dd>Identificateur de domaine hexadécimal de 16 octets. Cette valeur n'est pas utilisée actuellement et doit être définie à l'aide de zéros.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour créer un identificateur d'objet, tapez&nbsp;:</p>
+
+<p><b>fsutil objectid create C:\Temp\Exemple.txt</b></p>
+
+
+
+<p>Pour supprimer un identificateur d'objet, tapez&nbsp;:</p>
+
+<p><b>fsutil objectid delete C:\Temp\Exemple.txt</b></p>
+
+
+
+<p>Pour interroger un identificateur d'objet, tapez&nbsp;:</p>
+
+<p><b>fsutil objectid get C:\Temp\Exemple.txt</b></p>
+
+
+
+<p>Pour définir un identificateur d'objet, tapez&nbsp;:</p>
+
+<p><b><nobr>fsutil objectid set 40dff02fc9b4d4118f120090273fa9fc f86ad6865fe8d21183910008c709d19e 40dff02fc9b4d4118f120090273fa9fc 00000000000000000000000000000000 C:\Temp\Exemple.txt</nobr></b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_file.htm">Fsutil: file</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

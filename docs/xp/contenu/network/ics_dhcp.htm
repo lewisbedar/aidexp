@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Utilisation de DHCP avec le partage de connexion Internet</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="ics_dhcp">Utilisation de DHCP avec le partage de connexion Internet</a>
+</h1>
+
+<p><a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> requiert que chaque ordinateur du réseau ait un numéro unique appelé <a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a>. Si votre ordinateur est équipé de deux <a class="glossaire" role="button" tabindex="0" title="Périphérique qui connecte votre ordinateur à un réseau. Ce périphérique est appelé carte d&#x27;adaptateur ou carte d&#x27;interface réseau.">cartes réseau</a>, chacune d'elles doit avoir une adresse IP différente. Par exemple, quand vous vous connectez à Internet, votre modem <a class="glossaire" role="button" tabindex="0" title="Ligne de communication spéciale qui utilise la technologie de modulation pour maximiser le volume de données pouvant être envoyé sur des fils de cuivre. La ligne d&#x27;abonné numérique (DSL, Digital Subscriber Line) est utilisée pour les connexions entre les stations de communication téléphoniques et un abonné plutôt qu&#x27;entre stations de commutation.">DSL</a> ou votre <a class="glossaire" role="button" tabindex="0" title="Périphérique qui active une connexion large bande à Internet en utilisant l&#x27;infrastructure de la télévision par câble. Les vitesses d&#x27;accès sont très variables, mais le débit maximum est de 10 Mbits/s (10 millions de bits par seconde).">modem câble</a> va avoir une adresse IP différente de celle de la carte réseau connectée à votre réseau domestique ou de petite entreprise.</p>
+
+<p>Les numéros IP sont hiérarchiques. Un numéro appelé <a class="glossaire" role="button" tabindex="0" title="Valeur à 32 bits permettant au destinataire d&#x27;un paquet IP de distinguer les parties ID réseau et ID d&#x27;hôte dans l&#x27;adresse IP. En règle générale, les masques de sous-réseau utilisent le format 255.x.x.x.">masque de sous-réseau</a> est associé à l'adresse IP pour permettre la segmentation d'un réseau de grande taille en plusieurs réseaux plus petits. Il est important que vous vous souveniez de l'ensemble des numéros utilisés dans votre réseau domestique.</p>
+
+<p>Il existe des groupes d'adresses IP spécialement réservés pour les réseaux de petite taille. L'un de ces groupes est utilisé par les passerelles résidentielles et par le partage de connexion Internet (ICS) - 192.168.0.x où <i>x</i> représente un nombre compris entre 0 et 255.</p>
+
+<p>Ces nombres sont utilisés avec un masque de sous-réseau égal à 255.255.255.0. Ce sous-réseau particulier est connu sous le nom de sous-réseau de classe C. </p>
+
+<p>La bonne compréhension du schéma d'adressage IP et son utilisation appropriée peut se révéler difficile. Les passerelles résidentielles et le partage de connexion Internet (ICS) automatisent la tâche de numérotation IP pour les ordinateurs clients ICS sur votre réseau à l'aide du service <a class="glossaire" role="button" tabindex="0" title="Protocole de service TCP/IP qui offre une configuration louée dynamique d&#x27;adresses IP hôte et qui distribue d&#x27;autres paramètres de configuration aux clients réseau admissibles. DHCP fournit une configuration de réseau TCP/IP sûre, fiable et simple, qui évite les conflits d&#x27;adresse et permet de continuer à utiliser des adresses IP par clients sur le réseau. &lt;p&gt;DHCP utilise un modèle client/serveur dans lequel le serveur DHCP assure la gestion centralisée des adresses IP utilisées sur le réseau. Les clients qui prennent en charge DHCP peuvent ensuite demander et obtenir la location d&#x27;une adresse IP auprès d&#x27;un serveur DHCP dans le cadre de leur procédure d&#x27;amorçage réseau.&lt;/p&gt;">DHCP</a> (Dynamic Host Configuration Protocol). Le service DHCP permet à la passerelle résidentielle ou à l'ordinateur hôte ICS d'assigner automatiquement des adresses IP aux ordinateurs clients. Par défaut, lorsqu'une passerelle résidentielle ou ICS est installé, le service DHCP attribue des adresses aux ordinateurs du réseau.</p>
+
+<p>Votre fournisseur de services Internet (<a class="glossaire" role="button" tabindex="0" title="Société qui permet à des personnes ou des entreprises d&#x27;accéder à Internet et au World Wide Web. Un fournisseur de services Internet fournit un numéro de téléphone, un nom d&#x27;utilisateur, un mot de passe et d&#x27;autres informations de connexion permettant aux utilisateurs de connecter leur ordinateur aux ordinateurs du fournisseur de services. En règle générale, un fournisseur de services Internet applique un tarif de connexion mensuel ou horaire.">ISP</a>, <i>Internet service provider</i>) peut utiliser un service DHCP pour attribuer à votre ordinateur une adresse IP quand vous vous connectez à Internet. Cette adresse est généralement appelée adresse IP dynamique. Chaque fois que votre ordinateur se connecte à Internet, un numéro différent mais unique lui est attribué.</p>
+
+<p>Quand vous installez ICS, en supposant que vous avez deux cartes réseau dans l'ordinateur, une pour le périphérique qui vous connecte à Internet et une autre pour vous connecter à votre réseau domestique ou de petite entreprise, l'adresse IP 192.168.0.1 est attribuée à la carte réseau connectée à votre réseau domestique. Elle est attribuée de façon permanente et s'appelle&nbsp;adresse IP statique parce qu'elle ne change pas. Ensuite, le service DHCP est chargé dans la mémoire, de sorte que des adresses IP peuvent être attribuées aux ordinateurs du réseau.</p>
+
+<p>Chaque ordinateur client doit demander une adresse. Il est important que l'ordinateur hôte ICS fonctionne en permanence ou soit démarré avant de démarrer les autres ordinateurs de votre réseau. Dans le cas contraire, les ordinateurs clients ne pourront pas obtenir leur adresse IP. </p>
+
+<p class="note">Remarque</p>
+
+<ul>
+	
+	<li>Il est probable que votre ISP facture différemment cette connexion de plusieurs ordinateurs via une seule connexion à Internet. Consultez votre fournisseur de services Internet pour plus de détails.
+	</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="../netcfg/hnw_understanding_bridge.htm">Vue d&#x27;ensemble du pont réseau</a></li><li><a href="hnw_private_public_interface.htm">Connexions réseau publiques et privées</a></li><li><a href="hnw_host_computer.htm">Choix de l&#x27;ordinateur hôte du partage de connexion Internet</a></li></ul></p>
+
+</body>
+</html>

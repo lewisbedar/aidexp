@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Créer un journal de suivi</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsofot Windows"></span></div>
+
+
+
+<p class="ProcLabel">Pour créer un journal de suivi</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+	<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+	<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>, puis cliquez sur <b>Journaux de suivi</b>.
+
+<p>Tous les journaux éventuels existants s'affichent sous forme de liste dans le volet d'informations. Une icône verte indique que les journaux sont en cours d'exécution, tandis que l'icône rouge indique ceux qui ont été arrêtés.</p></li>
+
+	<li>Cliquez avec le bouton droit sur une zone vide du volet d'informations et cliquez sur <b>Nouveaux paramètres de journal</b>.</li>
+
+	<li>Dans la zone <b>Nom</b>, tapez le nom du journal de suivi à créer, puis cliquez sur <b>OK</b>.
+
+<p>Par défaut, le fichier journal se crée dans le dossier PerfLogs du répertoire racine de votre lecteur système, un numéro de séquence s'ajoute au nom de fichier que vous avez entré et le fichier de suivi séquentiel porte l'extension .etl.  Utilisez les onglets <b>Fichiers journaux</b> et <b>Avancé</b> pour modifier ces paramètres ou définir d'autres paramètres pour votre journal. Pour définir les fournisseurs et les événements à inscrire dans le journal, utilisez l'onglet <b>Général</b>. Pour spécifier le moment où l'inscription dans le journal doit avoir lieu, utilisez l'onglet <b>Planification</b>.</p></li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+
+
+<li>La zone de texte <b>Exécuter en tant que</b> et le bouton <b>Mot de passe</b> permettent également de spécifier le nom du compte d'ouverture de session du service des journaux et des alertes de l'Analyseur de performances.  Vous pouvez accéder à toutes ces fonctionnalités sous l'onglet <b>Général</b>.</li>
+
+
+
+<li>Pour enregistrer les paramètres d'un fichier journal, cliquez avec le bouton droit sur le fichier dans le volet d'informations, puis cliquez sur <b>Enregistrer les paramètres sous</b>. Vous pouvez ensuite spécifier un fichier .htm dans lequel enregistrer les paramètres. Pour réutiliser les paramètres enregistrés d'un nouveau journal, cliquez avec le bouton droit dans le volet d'informations, puis cliquez sur <b>Nouveaux paramètres de journal à partir de</b>.</li>
+
+</ul>
+
+
+
+
+
+</div>
+
+
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+	
+
+<li>Pour créer un journal de suivi, tapez : 
+
+	<p><b>Logman</b> <b>create</b> <i>suivi</i> <i>nom_collection</i></p>
+
+	 </li>
+
+</ol>
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>create</b> <i>suivi</i></td>
+
+<td>Crée une requête de collection de journaux de suivi.</td>
+
+</tr>
+
+<tr>
+
+<td><i>nom_collection</i></td>
+
+<td>Spécifie le nom de la requête de collection.</td>
+
+</tr>
+
+</table>
+
+
+
+<p>Par exemple, pour créer un journal de suivi nommé journal_perf, tapez :</p>
+
+<p class="indent"><b>logman create journal_perf suivi</b></p>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_sysmon_savehtml.htm">Enregistrer les données de courbe en tant que page HTML</a></li><li><a href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d&#x27;un journal</a></li><li><a href="nt_smlogcfg_tracegenl.htm">Définir les fournisseurs et les événements du journal de suivi</a></li><li><a href="nt_smlogcfg_changelogs.htm">Afficher ou modifier les propriétés d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_tracebuffer.htm">Définir les tampons du journal de suivi</a></li><li><a href="nt_smlogcfg_window.htm">Interface des Journaux et alertes de l&#x27;Analyseur de performances</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+</body>
+
+</html>

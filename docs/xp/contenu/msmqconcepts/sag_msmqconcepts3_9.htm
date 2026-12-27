@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Configuration requise et considérations concernant la mise à niveau de Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1>Configuration requise et considérations concernant la mise à niveau de Message Queuing</h1>
+
+<p>Cette rubrique décrit les paramètres de configuration et les considérations à prendre en compte pour entreprendre une mise à niveau à partir de MSMQ&nbsp;1.0 exécuté sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> et <noloc>Windows&nbsp;95</noloc>, ou à partir de Message Queuing&nbsp;2.0, qui s'exécute sur <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<p>Sur les ordinateurs <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc> et <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, à l'exception des serveurs de contrôleurs MSMQ&nbsp;1.0, ainsi que sur les clients <noloc>Windows&nbsp;2000</noloc> et <noloc>Windows Me</noloc>, le logiciel Message Queuing est automatiquement mis à niveau au cours de l'installation de <noloc>Windows&nbsp;XP</noloc>.</p>
+
+<h2><a name="wr_subcomponents">Considérations relatives aux sous-composants</a></h2>
+
+<p>Dans tout mise à niveau, le programme d'installation essaie de reproduire la fonctionnalité Message Queuing de l'ordinateur original en installant les sous-composants applicables. Le tableau suivant décrit les sous-composants Message Queuing qui sont installés au cours des mises à niveau des ordinateurs <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et <noloc>Windows&nbsp;2000</noloc> en ordinateurs <noloc>Windows&nbsp;XP Professionnel</noloc>:
+
+<table>
+<tr>
+<th>Nom du sous-composant</th>
+<th>Description</th>
+<th>Types d'ordinateurs sur lesquels il est installé au cours de mises à niveau à partir de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc></th>
+<th>Types d'ordinateurs sur lesquels il est installé au cours de mises à niveau à partir de <noloc>Windows&nbsp;2000</noloc></th>
+</tr>
+<tr>
+<td>Noyau</td>
+<td>exécute les opérations d'installation essentielles&nbsp;: crée et définit les clés de registre et fournit la fonctionnalité de client dépendant</td>
+<td>tout ordinateur sur lequel est installé MSMQ&nbsp;1.0</td>
+<td>tout ordinateur sur lequel est installé Message Queuing&nbsp;2.0</td>
+</tr>
+<tr>
+<td>Stockage local</td>
+<td>installe le service Message Queuing et fournit la fonctionnalité de client indépendant</td>
+<td>tout client indépendant MSMQ&nbsp;1.0</td>
+<td>tout client indépendant Message Queuing&nbsp;2.0</td>
+</tr>
+<tr>
+<td>Intégration Active Directory</td>
+<td>crée un objet msmq et (au besoin) un objet MSMQ Setting dans Active Directory, assurant ainsi l'intégration avec Active Directory dès que l'ordinateur appartient à un domaine</td>
+<td>tout ordinateur sur lequel est installé MSMQ&nbsp;1.0</td>
+<td>tout ordinateur sur lequel la sous-clé de registre <b>AlwaysWithoutDS</b> est égale à 0 ou n'existe pas</td>
+</tr>
+<tr>
+<td>Déclencheurs</td>
+<td>installe le service Déclencheurs Message Queuing</td>
+<td>aucun</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td>Prise en charge HTTP par MSMQ</td>
+<td>crée une extension IIS pour Message Queuing (MSMQ)</td>
+<td>aucun</td>
+<td>aucun</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Le logiciel Message Queuing n'est pas mis à niveau au cours d'une mise à niveau en <noloc>Windows&nbsp;XP</noloc> Édition Personnelle.</li>
+<li>La sous-clé <b>AlwaysWithoutDS</b> est stockée dans la clé de registre <b>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSMQ\Parameters\Setup</b>.</li>
+<li>Le module complémentaire Déclencheurs Message Queuing n'est pas supprimé au cours des mises à niveau. Après une mise à niveau, il peut être désinstallé, puis le sous-composant Déclencheurs installé en exécutant <b>Ajouter ou supprimer des programmes</b> puis en sélectionnant <b>Déclencheurs</b> dans l'Assistant Composant de <noloc>Windows</noloc>.</li>
+</ul>
+
+<p>Après avoir effectué une mise à niveau en <noloc>Windows&nbsp;XP</noloc>, vous pouvez supprimer ou ajouter certains sous-composants en exécutant <b>Ajouter ou supprimer des programmes</b> et en activant ou en désactivant les cases à cocher des sous-composants voulus dans l'Assistant Composants de <noloc>Windows</noloc>. Pour plus d'informations sur les sous-composants Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts3_1.htm#subcomponentinstall">Sous-composants pour l'installation de Message Queuing</a>.</p>
+
+<h2><a name="wr_upgraderestrictions">Restrictions relatives à la mise à niveau</a></h2>
+
+<p>Outre les restrictions relatives à l'installation décrites dans la vue d'ensemble, la liste suivante répertorie les restrictions qui doivent être appliquées&nbsp;:</p>
+
+<ul>
+<li>Vous ne pouvez plus créer de sites MSMQ si un serveur Message Queuing est en cours d'exécution dans votre forêt.</li>
+<li>Vous ne pouvez plus créer de réseaux connectés standard si un serveur Message Queuing est en cours d'exécution dans votre forêt. Cependant, vous pouvez toujours créer des réseaux connectés étrangers.</li>
+</ul>
+
+<h2><a name="wr_directoryservices">Considérations relatives au service d'annuaire</a></h2>
+
+<p>MSMQ&nbsp;1.0 utilisait une base de données <noloc>Microsoft</noloc> SQL Server, appelée base de données MQIS, pour maintenir les informations de configuration pour les ordinateurs, files d'attente et utilisateurs MSMQ. Chaque serveur de contrôleurs MSMQ&nbsp;1.0 contenait une copie de la base de données MQIS, qui avait été répliquée entre les serveurs de contrôleurs à l'aide d'un algorithme dédié.</p>
+
+<p>Message Queuing utilise désormais le service Active Directory pour stocker les informations de configuration et ne peut pas utiliser la base de données MQIS. Lorsqu'un serveur de contrôleurs MSMQ&nbsp;1.0 est mis à niveau, les informations stockées dans la base de données MQIS sont automatiquement converties et stockées dans Active Directory.</p>
+
+<p>Dans un environnement en mode mixte, où l'on trouve au moins un serveur de contrôleurs MSMQ 1.0 et au moins un contrôleur de domaine TAGWindows 2000TAG configuré en serveur de catalogue global et hébergeant un serveur Message Queuing, la réplication des données s'effectue dans les deux directions entre vos serveurs de contrôleurs MSMQ&nbsp;1.0 et les serveurs Message Queuing, quel que soit l'endroit où le changement de configuration a été initié.</p>
+
+<p>L'Assistant de restauration de MSMQ MQIS (disponible avec <noloc>Windows</noloc>&nbsp;NT Service Pack&nbsp;4) peut être utilisé pour restaurer la base de données MQIS à la place d'un serveur de contrôleurs MSMQ&nbsp;1.0 défaillant. Une base de données MQIS peut être restaurée uniquement à partir d'un autre PSC ou à partir d'un BSC sur un site qui contient un PSC. Une base de données MQIS ne peut pas être restaurée à partir d'un serveur de contrôleurs MSMQ&nbsp;1.0 mis à niveau (qui utilise désormais Active Directory). Dans un environnement en mode mixte, il est prudent de disposer d'au moins deux serveurs de contrôleurs, chacun d'eux pouvant service de source pour restaurer la base de données sur l'autre. Lorsque cela n'est plus possible, il est nécessaire de mettre à niveau tous les PSC restants.</p> 
+
+<p>Message Queuing est désormais géré à l'aide des <a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">composants logiciels enfichables</a> <a class="glossaire" role="button" tabindex="0" title="Cadre d&#x27;hébergement des outils d&#x27;administration, appelés consoles. Une console peut contenir des outils, des dossiers ou d&#x27;autres conteneurs, des pages World Wide Web et d&#x27;autres éléments d&#x27;administration. Tous ces éléments sont affichés dans le volet gauche de la console, dans ce qu&#x27;il est convenu d&#x27;appeler l&#x27;arborescence de la console. Une console possède une ou plusieurs fenêtres qui affichent des représentations de l&#x27;arborescence de la console. &lt;p&gt;La fenêtre MMC principale regroupe les commandes et les outils des consoles de création. Les fonctionnalités de création de la console MMC et de l&#x27;arborescence de la console proprement dite peuvent être masquées lorsqu&#x27;une console est en mode Utilisateur.&lt;/p&gt;"><noloc>Microsoft</noloc> Management Console (MMC)</a>. Toutefois, un PSC MSMQ&nbsp;1.0 restant dans un environnement en mode mixte exécute tous les changements aux objets qu'il possède, quel que soit l'endroit où les changements sont initiés. Par conséquent, un objet pour un site MSMQ&nbsp;1.0 qui est créé ou modifié à l'aide de ces composants logiciels enfichables nécessite que les changements soient exécutés sur le PSC MSMQ&nbsp;1.0 qui est le <i>propriétaire</i> de l'objet. Cela signifie que le PSC applicable doit être en ligne lors d'une tentative de modification de l'objet à partir d'un composant logiciel enfichable dans les cas où l'ordinateur client exécutant le composant logiciel enfichable est en communication avec un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> ou avec un autre serveur MQIS <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>. Les modifications sont ensuite répliquées dans l'intégralité de votre forêt <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<h2><a name="wr_connectednetworkconsiderations">Considérations relatives aux réseaux connectés</a></h2>
+
+<p>MSMQ&nbsp;1.0 utilisait le concept de réseaux connectés pour lequel deux ordinateurs pouvaient communiquer directement. Les progrès des réseaux de communication, l'introduction des réseaux privés virtuels et le dynamisme des protocoles Internet ont rendu l'utilisation des réseaux connectés obsolète. C'est pourquoi, Message Queuing ne prend plus en charge les réseaux connectés.</p>
+
+<p>Si votre société n'utilise pas la connectivité directe entre les ordinateurs clients et que vous utilisiez précédemment les réseaux connectés pour définir la topologie de la connectivité, vous devez configurer votre réseau pendant ou après le processus de migration. L'établissement de <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, lien de communication établi entre des sites Windows pour le routage des messages. Des serveurs Message Queuing spécialement configurés et disposant de services de routage sont utilisés pour créer un lien de routage entre les sites.">liens de routage</a> entre les sites peut fournir le même degré de connectivité que celui obtenu à l'aide des réseaux connectés. Cela permettra de s'assurer que tous les messages sont routés vers leur destination.</p>
+<p>Pour plus d'informations sur la création de liens de routage, consultez <a id="specLoc" href="msmq_net_add_site_link.htm">Création de liens de routage</a>.</p>
+
+<p>Vous trouverez ci-dessous des descriptions de scénarios standard de réseau connecté avec la façon de configurer votre réseau après la migration&nbsp;:</p>
+<ul>
+<li><b>Tous les ordinateurs de votre société utilisent les protocoles IP et IPX.</b> Aucune configuration n'est nécessaire de votre part. Les messages seront routés à l'aide du protocole IP.</li>
+
+<li><b>Certains ordinateurs de votre organisation utilisent uniquement le protocole IPX et d'autres utilisent uniquement le protocole IP.</b> Le service Message Queuing ne prend plus en charge le protocole IPX. Par conséquent, vous devez ajouter le protocole IP aux serveurs qui n'utilisent que le protocole IPX.</li>
+
+<li><b>Votre société utilise plusieurs réseaux IP déconnectés.</b> Il est conseillé d'ajouter des routeurs ou d'utiliser l'accès distant pour fournir la connectivité. Vous pouvez également configurer des réseaux IP déconnectés en tant que sites <noloc>Windows&nbsp;2000</noloc> séparés.</li>
+
+<li><b>Votre société utilise des <a class="glossaire" role="button" tabindex="0" title="Ordinateur qui utilise un autre système de mise en file d&#x27;attente des messages mais qui, par l&#x27;intermédiaire de l&#x27;application Connecteur, peut échanger des messages avec des ordinateurs qui exécutent Message Queuing.">ordinateurs étrangers</a> pour la messagerie.</b> En règle générale, les ordinateurs étrangers sont configurés pour transférer les messages vers un serveur Message Queuing dans un site qui n'est pas étranger et qui exécute une <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, application qui permet aux ordinateurs Message Queuing de communiquer avec des ordinateurs qui utilisent d&#x27;autres systèmes de messagerie.">application connecteur</a>. Un serveur Message Queuing de ce type peut également être utilisé comme le serveur de routage en entrée/en sortie pour les ordinateurs étrangers du site. Il est conseillé de placer ces serveurs Message Queuing et tous les ordinateurs étrangers dans un seul site étranger et de créer des liens de routage vers ce site.</li>
+</ul>
+
+<h2><a name="wr_administrativetoolconsiderations">Considérations relatives aux outils d'administration</a></h2>
+
+<p>L'explorateur MSMQ était l'outil d'administration utilisé pour gérer les objets MSMQ sur les ordinateurs MSMQ&nbsp;1.0, et l'utilitaire Message Queuing du Panneau de configuration servait pour certaines tâches administratives dans <noloc>Windows&nbsp;2000</noloc>. Ces outils ne sont plus utilisés et l'explorateur MSMQ ne s'exécute pas sur un ordinateur <noloc>Windows&nbsp;XP</noloc>. Message Queuing est désormais géré à l'aide des composants logiciels enfichables Gestion de l'ordinateur, Utilisateurs et ordinateurs Active Directory et Sites et services Active Directory des consoles MMC.</p>
+
+<p>Dans un environnement en mode mixte, le contrôleur principal d'entreprise (PEC) de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> a été mis à niveau en un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> configuré en serveur de catalogue global, et les autres serveurs comprennent au moins un serveur MQIS <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et des ordinateurs <noloc>Windows&nbsp;2000</noloc>. Cet environnement demeure jusqu'à la fin du processus de migration et de mise à niveau de tous les serveurs MQIS <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> de l'entreprise. Si un client Message Queuing exécutant <noloc>Windows&nbsp;XP</noloc> communique avec un serveur MQIS <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> dans un environnement de ce type, les composants logiciels enfichables MMC peuvent être utilisés sur l'ordinateur <noloc>Windows&nbsp;XP</noloc> pour accéder aux informations relatives à la configuration MSMQ stockée sur le serveur MQIS <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et pour consulter les propriétés de tous les objets MSMQ sur cet ordinateur. Toutefois, dans ce cas, le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory ne montre pas les autorisations associées à ces objets dans la page de sécurité. Ces autorisations peuvent être consultées soit dans le composant logiciel enfichable Gestion de l'ordinateur, soit localement sur le serveur MSMQ&nbsp;1.0 à l'aide de l'explorateur MSMQ.</p>
+
+<p>Un client MSMQ&nbsp;1.0 restant dans un environnement mixte ou dans un environnement <noloc>Windows&nbsp;2000</noloc> utilise l'explorateur MSMQ pour gérer ses objets et afficher les objets sur d'autres ordinateurs.</p> 
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+Aucun outil ne vous permet de gérer une entreprise MSMQ&nbsp;1.0 à partir d'un ordinateur <noloc>Windows&nbsp;XP</noloc>.
+    </li>
+</ul>
+
+
+</body>
+</html>

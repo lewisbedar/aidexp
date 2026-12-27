@@ -1,0 +1,401 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prnport.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prnport.vbs</h1>
+
+
+
+<p>Crée, supprime et répertorie les ports d'imprimante TCP/IP. Affiche et modifie également la configuration des ports. Si vous utilisez la commande <b>prnport.vbs</b> sans paramètre, elle affiche l'aide pour la commande <b>prnport.vbs</b>.</p>
+
+
+
+<p><a class="deplier" href="#">Pour créer un port d'imprimante TCP/IP standard</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnport.vbs</b> <b>-a</b> <b>-r</b> <i>NomPort</i> [<b>-s</b> <i>OrdinateurDistant</i>] <wbr><b>-h</b> <i>AdresseIP</i> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] [<b>-o</b> {<b>raw</b> <b>-n</b> <i>NuméroPort</i> | <b>lpr</b>}] [<b>-q</b> <i>NomFileAttente</i>]<wbr> [<b>-m</b>{<b>e</b> | <b>d</b>}] [<b>-i</b> <i>NomIndex</i>] [<b>-y</b> <i>NomCommunauté</i>] [<b>-2</b>{<b>e</b> | <b>d</b>}] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-a</b></dt>
+
+<dd>Requis. Spécifie que vous voulez créer un port d'imprimante TCP/IP standard.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Requis. Spécifie le port auquel l'imprimante est connectée.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd> Spécifie le nom de l'ordinateur distant auquel vous voulez ajouter le port. Si vous ne spécifiez aucun ordinateur, le port est ajouté à l'ordinateur local.</dd>
+
+<dt><b>-h</b> <i>AdresseIP</i></dt>
+
+<dd>Requis. Spécifie l'adresse IP que vous voulez affecter au port.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur sur lequel vous voulez créer un port d'imprimante TCP/IP standard, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-o</b> {<b>raw</b> <b>-n</b> <i>NuméroPort</i> | <b>lpr</b>}</dt>
+
+<dd>Spécifie le protocole que le port utilise&nbsp;: TCP en tant que tel ou TCP LPR. Si vous utilisez TCP en tant que tel, ce paramètre spécifie le numéro de port d'un port d'imprimante TCP en tant que tel. Par défaut, ce numéro de port est&nbsp;9100. Pour plus d'informations, consultez la section Rubriques connexes. La plupart des imprimantes utilisent TCP en tant que tel. Sur les réseaux UNIX, les imprimantes utilisent souvent TCP LPR. Pour plus d'informations sur TCP en tant que tel, consultez la section Rubriques connexes. Pour plus d'informations sur TCP LPR, consultez la norme RFC&nbsp;1179 sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=568" title="lien vers le site Web RFC Editor " target="_blank" rel="noopener">site Web RFC Editor</a>.</dd>
+
+<dt><b>-q</b> <i>NomFileAttente</i></dt>
+
+<dd>Spécifie le nom de la file d'attente d'un port TCP en tant que tel.</dd>
+
+<dt><b>-m</b>{<b>e</b> | <b>d</b>} </dt>
+
+<dd>Spécifie si SNMP est activé. Le paramètre <b>e</b> active&nbsp;SNMP. Le paramètre <b>d</b> désactive&nbsp;SNMP.</dd>
+
+<dt><b>-i</b> <i>NomIndex</i> </dt>
+
+<dd>Spécifie l'index SNMP, si SNMP est activé. Pour plus d'informations, consultez la norme RFC&nbsp;1759 sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=569" title="lien vers le site Web RFC Editor " target="_blank" rel="noopener">site Web RFC Editor</a>.</dd>
+
+<dt><b>-y</b> <i>NomCommunauté</i></dt>
+
+<dd>Spécifie le nom de la communauté SNMP, si SNMP est activé. Pour plus d'informations, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-2</b>{<b>e</b> | <b>d</b>}</dt>
+
+<dd>Spécifie si les spoules doubles (également appelés respooling) sont activés pour les ports TCP LPR. Les spoules doubles sont nécessaires car TCP LPR doit inclure un nombre d'octets exact dans le fichier de contrôle envoyé à l'imprimante, mais le protocole ne peut pas obtenir ce nombre du fournisseur d'impression local. Par conséquent, lorsqu'un fichier est envoyé vers une file d'attente d'impression&nbsp;TCP&nbsp;LPR, il est également envoyé en tant que fichier temporaire dans le répertoire&nbsp;system32. TCP LPR détermine la taille du fichier temporaire et envoie la taille au serveur qui exécute&nbsp;LPD. Le paramètre&nbsp;<b>e</b> active&nbsp;les spoules doubles. Le paramètre <b>d</b> désactive&nbsp;les spoules doubles. </dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si vous voulez modifier la configuration d'un port d'imprimante TCP/IP standard après l'avoir créé, vous pouvez utiliser la commande <b>cscript prnport.vbs</b> avec le paramètre <b>-t</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par&nbsp;exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+<li><noloc><span class="reuse" id="para5">XOX</span></noloc></li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour supprimer un port d'imprimante TCP/IP standard</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnport.vbs</b> <b>-d</b> <b>-r</b> <i>NomPort</i> [<b>-s</b> <i>OrdinateurDistant</i>] <wbr>[<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-d</b></dt>
+
+<dd>Requis. Spécifie que vous voulez supprimer un port d'imprimante TCP/IP standard.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Requis. Spécifie le port d'imprimante TCP/IP standard que vous voulez supprimer.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd> Spécifie le nom de l'ordinateur distant pour lequel vous voulez supprimer le port. Si vous ne spécifiez aucun ordinateur, le port est supprimé de l'ordinateur local.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur sur lequel vous voulez supprimer un port d'imprimante TCP/IP standard, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd> 
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par&nbsp;exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour supprimer le port d'imprimante TCP/IP standard  nommé IP_192.168.12.128 de l'ordinateur distant nommé&nbsp;ServeurHR, tapez&nbsp;:</p>
+
+<p><b>cscript prnport.vbs -d -r IP_192.168.12.128 -s ServeurHR</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour répertorier tous les ports d'imprimante TCP/IP standard sur un ordinateur</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnport.vbs</b> <b>-l</b> [<b>-s</b> <i>OrdinateurDistant</i>] <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>]  </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-l</b></dt>
+
+<dd>Requis. Spécifie que vous voulez répertorier tous les ports d'imprimante TCP/IP standard sur un ordinateur.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant dont vous voulez répertorier les ports. Si vous ne spécifiez aucun ordinateur, les ports sur l'ordinateur local sont répertoriés.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur pour lequel vous voulez répertorier tous les ports d'imprimante&nbsp;TCP/IP standard, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par&nbsp;exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour répertorier tous les ports d'imprimante TCP/IP standard sur l'ordinateur distant nommé ServeurHR, tapez&nbsp;:</p>
+
+<p><b>cscript prnport.vbs -l -s ServeurHR</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour afficher la configuration d'un port d'imprimante TCP/IP standard</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnport.vbs</b> <b>-g</b> <b>-r</b> <i>NomPort</i> [<b>-s</b> <i>OrdinateurDistant</i>] <wbr>[<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-g</b></dt>
+
+<dd>Requis. Spécifie que vous voulez afficher la configuration d'un port d'imprimante TCP/IP standard.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Requis. Spécifie le port dont vous voulez afficher la configuration.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd> Spécifie le nom de l'ordinateur distant qui héberge le port dont vous voulez afficher la configuration. Si vous ne spécifiez aucun ordinateur, les informations sont affichées pour le port avec sa configuration sur l'ordinateur local.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur qui héberge le port dont vous voulez afficher la configuration, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par&nbsp;exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour configurer un port d'imprimante TCP/IP standard</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prnport.vbs</b> <b>-t</b> <b>-r</b> <i>NomPort</i> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> [<b>-o</b> {<b>raw</b> <b>-n</b> <i>NuméroPort</i> | <b>lpr</b>}] [<b>-h</b> <i>AdresseIP</i>] [<b>-q</b> <i>NomFileAttente</i>]<wbr> [<b>-m</b>{<b>e</b> | <b>d</b>}] [<b>-i</b> <i>NomIndex</i>] [<b>-y</b> <i>NomCommunauté</i>] [<b>-2</b>{<b>e</b> | <b>d</b>}] <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-t</b></dt>
+
+<dd>Requis. Spécifie que vous voulez configurer un port d'imprimante TCP/IP standard.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Requis. Spécifie le port auquel l'imprimante est connectée.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant sur lequel vous voulez configurer le port. Si vous ne spécifiez aucun ordinateur, le port est configuré sur l'ordinateur local.</dd>
+
+<dt><b>-o</b> {<b>raw</b> <b>-n</b> <i>NuméroPort</i> | <b>lpr</b>} </dt>
+
+<dd> Spécifie le protocole que le port utilise&nbsp;: TCP en tant que tel ou TCP LPR. Si vous utilisez TCP&nbsp;en tant que tel, spécifie le numéro de port d'un port d'imprimante TCP en tant que tel. Par défaut, le numéro de port est&nbsp;9100. Pour plus d'informations, consultez la section Rubriques connexes. La plupart des imprimantes utilisent TCP en tant que tel. Sur le réseaux UNIX, les ports d'imprimante utilisent souvent TCP&nbsp;LPR. Pour plus d'informations sur TCP en tant que tel, consultez la section Rubriques connexes. Pour plus d'informations sur&nbsp;TCP&nbsp;LPR, consultez la norme RFC&nbsp;1179 sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=568" title="lien vers le site Web RFC Editor" target="_blank" rel="noopener">site Web RFC Editor</a>.</dd>
+
+<dt><b>-h</b> <i>AdresseIP</i></dt>
+
+<dd>Spécifie l'adresse IP de l'imprimante pour laquelle vous voulez configurer le port.</dd>
+
+<dt><b>-q</b> <i>NomFileAttente</i></dt>
+
+<dd>Spécifie le nom de la file d'attente pour un port TCP en tant que tel.</dd>
+
+<dt><b>-m</b>{<b>e</b> | <b>d</b>} </dt>
+
+<dd>Spécifie si SNMP est activé. Le paramètre <b>e</b> active SNMP. Le paramètre <b>d</b> désactive SNMP.</dd>
+
+<dt><b>-i</b> <i>NomIndex</i> </dt>
+
+<dd>Spécifie l'index SNMP si SNMP est activé. Pour plus d'informations, consultez la norme RFC&nbsp;1759 sur le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=569" title="lien vers le site Web RFC Editor" target="_blank" rel="noopener">site Web RFC Editor</a>.</dd>
+
+<dt><b>-y</b> <i>NomCommunauté</i></dt>
+
+<dd>Spécifie le nom de la communauté SNMP si SNMP est activé. Pour plus d'informations, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-2</b>{<b>e</b> | <b>d</b>}</dt>
+
+<dd>Spécifie si les spoules doubles (également appelés respooling) sont activés pour les ports&nbsp;TCP LPR. Les spoules doubles sont nécessaires car TCP LPR doit inclure un nombre d'octets exact dans le fichier de contrôle envoyé à l'imprimante, mais le protocole ne peut pas obtenir ce nombre du fournisseur d'impression local. Par conséquent, lorsqu'un fichier est envoyé à une file d'attente d'impression TCP&nbsp;LPR, il est également envoyé en tant que fichier temporaire dans le répertoire system32. TCP LPR détermine la taille du fichier temporaire et envoie la taille au serveur qui exécute&nbsp;LPD. Le paramètre <b>e</b> active les spoules doubles. Le paramètre <b>d</b> désactive les spoules doubles. </dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations pour la connexion à l'ordinateur sur lequel vous voulez configurer un port, en utilisant les services&nbsp;WMI (Windows Management Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd> 
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par&nbsp;exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+<li><noloc><span class="reuse" id="para5">XOX</span></noloc></li>
+
+</ul>
+
+</div>
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prncnfg.htm">Prncnfg.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prnmngr.htm">Prnmngr.vbs</a></li><li><a href="prndrvr.htm">Prndrvr.vbs</a></li><li><a href="prnqctl.htm">Prnqctl.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="cscript_overview.htm">Utilisation de l&#x27;environnement d&#x27;exécution de script par commande (CScript.exe)</a></li><li><a href="../snmpconcepts/sag_snmpcommunity.htm">Définition des communautés</a></li><li><a href="../newfeat1/windows_wmi_overview.htm">Vue d&#x27;ensemble de l&#x27;infrastructure WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 

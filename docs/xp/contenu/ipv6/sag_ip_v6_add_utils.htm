@@ -1,0 +1,565 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilitaires IPv6</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Utilitaires IPv6</h1>
+
+<p>Les modifications apportées à la configuration ne sont pas définitives et sont perdues si vous relancez ou redémarrez l'ordinateur. Vous pouvez enregistrer les modifications de la configuration en les écrivant sous la forme de lignes de commande dans un fichier de script de commandes (.cmd) que vous pouvez exécuter après le redémarrage de votre ordinateur ou du protocole IPv6. La fonctionnalité Tâches planifiées du Panneau de configuration vous permet d'exécuter le fichier .cmd au démarrage de l'ordinateur et, ce faisant, d'appliquer automatiquement les modifications de la configuration.</p>
+
+<h2>Ipv6.exe</h2>
+
+<p>La configuration du protocole IPv6 est effectuée à l'aide de l'utilitaire Ipv6.exe, qui permet d'interroger et de configurer les interfaces, les adresses, les caches et les itinéraires.</p>
+
+<p>Ipv6.exe possède de nombreuses commandes, chacune dotée de son propre jeu de paramètres.</p>
+
+<ul>
+
+<li><b>ipv6 install</b></li>
+<p>Installe le protocole IPv6 en tant que protocole réseau des connexions au réseau local. Une fois installé, il n'apparaît plus dans la liste des composants associés aux propriétés d'une connexion dans Connexions réseau. Tapez <b>ipv6 if</b> à l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a> pour déterminer si le protocole IPv6 est installé.</p>
+
+<li><b>ipv6 uninstall</b></li>
+<p>Supprime le protocole IPv6 en tant que protocole réseau pour les connexions au réseau local.</p>
+
+<li><b>ipv6</b> [<b>-v</b>] <b>if</b> [<i>IndexIf</i>]</li>
+<p>Affiche des informations sur les interfaces. Si un numéro d'index d'interface est spécifié, les informations affichées ne concernent que cette interface. Sinon, elles portent sur toutes les interfaces. Le résultat de la commande comprend l'adresse de la couche liaison de l'interface et la liste des adresses IPv6 affectées à l'interface. Il comprend également l'unité de transmission maximale actuelle de l'interface et celle qu'elle peut effectivement prendre en charge. Le paramètre <b>-v</b> permet d'afficher des informations supplémentaires sur l'interface.</p>
+<p>L'interface&nbsp;1 est une pseudo-interface utilisée pour le bouclage (pseudo-interface de bouclage). L'interface&nbsp;2 est une pseudo-interface utilisée pour le tunneling automatique (pseudo-interface de tunneling automatique). L'interface&nbsp;3 est généralement une pseudo-interface utilisée pour le tunneling 6to4 (pseudo-interface de tunneling 6to4). Les autres interfaces sont numérotées de façon séquentielle au fur et à mesure de leur création. Cet ordre varie d'un ordinateur à l'autre.</p>
+<p>Si l'adresse de la couche liaison présente la forme <i>aa-bb-cc-dd-ee-ff</i>, elle désigne une interface FDDI (Fiber Distributed Data Interface) ou Ethernet.</p>
+
+<p>Les pseudo-interfaces de bouclage, de tunneling automatique et de tunneling 6to4 n'utilisent pas la fonctionnalité de découverte du voisinage IPv6.</p>
+
+<li><b>ipv6 ifcr v6v4</b> <i>V4Src</i> <i>V4Dst</i> [<b>nd</b>] [<b>pmld</b>]</li>
+<p>
+Crée une interface de tunnel IPv6 sur IPv4 configurée à partir des adresses IPv4 source et destination spécifiées. L'option <b>nd</b> active la découverte du voisinage dans le tunnel afin de permettre l'émission et la réception des messages d'annonce de routeurs. L'option <b>pmld</b> active des messages MLD (Multicast Listener Discovery) périodiques si le noeud situé à l'extrémité du tunnel utilise celui-ci comme liaison NBMA (Nonbroadcast Multiple Access).
+</p>
+
+<li><b>ipv6 ifcr 6over4</b> <i>V4Src</i></li>
+<p>
+Crée une interface de type 6over4 à partir de l'adresse source IPv4 spécifiée. Pour plus d'informations sur 6over4, consultez le document RFC 2529.
+</p>
+
+<li><b>ipv6 ifc</b> <i>IndexIf</i> {[<b>forwards</b>] | [<b>-forwards</b>]} {[<b>advertises</b>] | [<b>-advertises</b>]} [<b>mtu</b> <i>#octets</i>] [<b>site</b> <i>IdentificateurSite</i>]</li>
+
+<p>Contrôle les attributs de l'interface. Lorsque l'interface est une interface de transmission, elle transmet des paquets dont l'adresse de destination ne lui est pas affectée. Lorsque l'interface est une interface d'annonce, elle émet des annonces de routeurs. Ces attributs peuvent être contrôlés indépendamment. Une interface soit envoie des sollicitations de routeurs et reçoit des annonces de routeurs, soit reçoit des sollicitations de routeurs et envoie des annonces de routeur.</p>
+<p>Étant donné que les pseudo-interfaces de bouclage et de tunneling automatique n'utilisent pas la découverte du voisinage, elles ne peuvent pas être configurées de manière à envoyer des annonces de routeurs.</p>
+<p>Vous pouvez utiliser les formes abrégées <b>forw</b> et <b>adv</b> des options <b>forwards</b> et <b>advertises</b>.</p>
+<p>Vous pouvez définir l'unité de transmission maximale de l'interface. La nouvelle unité de transmission maximale doit être inférieure ou égale à l'unité de transmission maximale (réelle) de la liaison (telle que spécifiée par <b>ipv6 if</b>) et supérieure ou égale à l'unité de transmission maximale IPv6 (1280&nbsp;octets).</p>
+<p>Vous pouvez également modifier l'identificateur de site d'une interface. Les identificateurs de site sont utilisés dans le champ <b>sin6_scope_id</b> des adresses site-local.</p>
+
+<li><b>ipv6 ifd</b> <i>IndexIf</i></li>
+<p>Supprime une interface. Les pseudo-interfaces de bouclage et de tunneling automatique ne peuvent pas être supprimées.</p>
+
+<li><b>ipv6 adu</b> <i>IndexIf</i><b>/</b><i>Adresse</i> [<b>life</b> <i>DuréeVieValide</i>[<b>/</b><i>DuréeViePréférée</i>]] [<b>anycast</b>] [<b>unicast</b>]</li>
+<p>Ajoute ou supprime sur une interface une affectation d'adresse monodiffusion ou diffusion aléatoire (l'option «&nbsp;unicast&nbsp;» est appliquée par défaut si l'option «&nbsp;anycast&nbsp;» n'est pas spécifiée).</p>
+<p>Si la durée de vie n'est pas spécifiée, elle est infinie. Si seule une durée de vie valide est spécifiée, la durée de vie préférée est égale à la durée de vie valide. Vous pouvez spécifier une durée de vie infinie ou une durée de vie spécifique en secondes. La durée de vie préférée doit être inférieure ou égale à la durée de vie valide. La spécification d'une durée de vie égale à zéro génère la suppression de l'adresse.</p>
+<p>Vous pouvez exprimer l'option <b>lifetime</b> par sa forme abrégée <b>life</b>.</p>
+<p>Pour toute adresse diffusion aléatoire, les seules valeurs de durée de vie valides sont zéro et infini.</p>
+
+<li><b>ipv6 nc</b> [<i>IndexIf</i> [<i>Adresse</i>]]</li>
+<p>Affiche le contenu du cache de voisinage. Si le numéro d'une interface est spécifié, seul le contenu du cache de voisinage de cette interface est affiché. Sinon, le contenu de tous les caches de voisinage de l'interface est affiché. Si vous spécifiez une interface, vous pouvez indiquer une adresse IPv6 affichant uniquement l'entrée cache unique de voisinage.</p>
+<p>L'interface, l'adresse IPv6, l'adresse de la couche liaison et l'état d'accessibilité de chaque entrée du cache de voisinage sont affichés.</p>
+
+<li><b>ipv6 ncf</b> [<i>IndexIf</i> [<i>Adresse</i>]]</li>
+<p>Supprime les entrées du cache de voisinage spécifiées. Seules les entrées du cache de voisinage dépourvues de références sont supprimées. Étant donné que les entrées du cache d'itinéraire font référence aux entrées du cache de voisinage, il est recommandé d'exécuter d'abord la commande <b>ipv6 rcf</b>. Les entrées de la table de routage peuvent également faire référence à celles du cache de voisinage.</p>
+
+<li><b>ipv6 rc</b> [<i>IndexIf</i> [<i>Adresse</i>]]</li>
+<p>Affiche le contenu du cache d'itinéraire. Le cache d'itinéraire désigne dans le protocole IPv6 le cache de destination de <noloc>Windows&nbsp;XP</noloc>. Si une interface et une adresse sont spécifiées, l'entrée du cache d'itinéraire utilisée pour atteindre l'adresse par le biais de l'interface est affichée. Sinon, toutes les entrées du cache d'itinéraire sont affichées.</p>
+<p>Pour chaque entrée du cache d'itinéraire, l'adresse IPv6 et l'adresse actuelle du voisin et l'interface du saut suivant sont affichées. L'adresse source préférée à utiliser avec cette destination, l'unité de transmission maximale de chemin actuelle permettant d'atteindre cette destination par le biais de l'interface et l'indication selon laquelle l'entrée est ou non une entrée du cache d'itinéraire propre à l'interface sont également affichées. Si une adresse temporaire est associée à cette adresse de destination, elle est également affichée.</p>
+<p>Une adresse de destination peut compter plusieurs entrées dans le cache d'itinéraire (autant que d'interfaces sortantes). Toutefois, elle ne peut détenir qu'une entrée non spécifique à l'interface dans le cache d'itinéraire. Une entrée propre à l'interface n'est utilisée dans le cache d'itinéraire que si l'application spécifie cette interface sortante.</p>
+
+<li><b>ipv6 rcf</b> [<i>IndexIf</i> [<i>Adresse</i>]]</li>
+<p>Supprime les entrées du cache d'itinéraire spécifiées.</p>
+
+<li><b>ipv6 bc</b></li>
+<p>Affiche le contenu du cache de liaison, qui contient les liaisons entre les adresses principales et les adresses temporaires pour la version mobile du protocole IPv6.</p>
+
+<p>L'adresse principale, l'adresse temporaire ainsi que le numéro de séquence et la durée de vie sont affichés pour chaque liaison.</p>
+
+<li><b>ipv6</b> [<b>-v</b>] <b>rt</b></li>
+<p>Affiche le contenu actuel de la table de routage.</p>
+<p>Pour chaque entrée de la table de routage, le préfixe de l'itinéraire, une interface de liaison ou le voisin de saut suivant d'une interface, une valeur de préférence (si possible faible) et une durée de vie en secondes sont affichés. Utilisez le paramètre <b>-v</b> pour afficher d'autres entrées de la table de routage système.</p>
+<p>Les entrées de la table de routage peuvent également contenir des attributs de publication et de vieillissement. Par défaut, elles vieillissent (la durée de vie diminue) et ne sont pas publiées (non utilisées dans l'élaboration d'annonces de routeurs).</p>
+<p>Sur les hôtes, les entrées de la table de routage sont normalement automatiquement configurées à partir des annonces de routeurs.</p>
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_routing_table.htm">la table de routage IPv6</a>.</p>
+
+<li><b>ipv6 rtu</b> <i>Préfixe</i> <i>IndexIf</i>[<b>/</b><i>Adresse</i>] [<b>life</b> <i>Valide</i>[<b>/</b><i>Préférée</i>]] [<b>preference</b> <i>P</i>] [<b>publish</b>] [<b>age</b>] [<b>spl</b> <i>LongueurPréfixeSite</i>]</li>
+
+<p>Ajoute ou supprime un itinéraire dans la table de routage. Le préfixe de l'itinéraire est obligatoire. Les préfixes de liaison requièrent une interface. Les préfixes hors liaison requièrent une interface et une adresse de saut suivant. L'itinéraire peut avoir une durée de vie en secondes (infinie par défaut) et une préférence (zéro par défaut, si possible). La spécification d'une durée de vie égale à zéro génère la suppression de l'itinéraire.</p>
+<p>Si l'itinéraire est spécifié en tant qu'itinéraire publié (utilisé dans l'élaboration des annonces de routeurs), par défaut, il ne vieillit pas. La durée de vie de l'itinéraire ne diminue pas et est donc infinie. Lorsque l'itinéraire figure dans les messages d'annonce de routeurs, la durée de vie est utilisée. Vous avez également la possibilité de spécifier un itinéraire en tant qu'itinéraire publié qui vieillit. Un itinéraire non publié vieillit toujours par défaut.</p>
+<p>Le paramètre <b>spl</b> permet d'associer une longueur de préfixe de site à l'itinéraire. La longueur de préfixe de site est uniquement utilisée lors de l'envoi d'annonces de routeurs.</p>
+<p>Vous pouvez exprimer les options <b>lifetime</b>, <b>preference</b> et <b>publish</b> par leur forme abrégée respective <b>life</b>, <b>pref</b> et <b>pub</b>.</p>
+
+
+<li><b>ipv6 spt</b></li>
+<p>Affiche le contenu de la table des préfixes de site.</p>
+<p>Le préfixe, l'interface à laquelle le préfixe de site s'applique et la durée de vie du préfixe (en secondes) sont affichés pour chaque préfixe de site.</p>
+<p>Les préfixes de site sont normalement configurés automatiquement à partir des annonces de routeurs. Utilisés avec la fonction <b>getaddrinfo()</b>, ils permettent de filtrer les adresses site-local inappropriées.</p>
+
+<li><b>ipv6 spu</b> <i>Préfixe</i> <i>IndexIf</i> [<b>life</b> <i>L</i>]</li>
+<p>Ajoute, supprime ou met à jour un préfixe dans la table des préfixes de site.</p>
+<p>Le préfixe et le numéro d'interface sont obligatoires. La durée de vie (en secondes) du préfixe de site est infinie par défaut lorsqu'elle n'est pas spécifiée. La spécification d'une durée de vie égale à zéro génère la suppression du préfixe de site.</p>
+<p>Cette commande n'est pas requise pour la configuration standard des hôtes ou des routeurs.</p>
+
+<li><b>ipv6 gp</b></li>
+<p>
+Affiche les valeurs des paramètres globaux du protocole IPv6.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu DefaultCurHopLimit</b> <i>Sauts</i></li>
+<p>
+Définit la valeur du champ Limite sauts dans l'en-tête du protocole IPv6 pour les paquets envoyés par le noeud. La valeur par défaut est&nbsp;128. Cette valeur peut être modifiée par des applications ou des messages d'annonce de routeurs. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu UseAnonymousAddresses</b> [<b>yes</b>|<b>no</b>|<b>always</b>|<i>Compteur</i>]</li>
+<p>
+Détermine si des adresses anonymes sont utilisées. La valeur par défaut est <b>yes</b>. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu MaxAnonDADAttempts</b> <i>Nombre</i></li>
+<p>
+Définit le nombre de vérifications de l'unicité d'une adresse anonyme. Le nombre de tentatives par défaut est 5. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu MaxAnonLifetime</b> <i>Valide</i>[/<i>Préférée</i>]</li>
+<p>
+Définit les durées de vie valide et préférée des adresses anonymes. La durée de vie valide par défaut est 7&nbsp;jours. La durée de vie préférée par défaut est 1&nbsp;jour. L'option <b>-p</b> permet d'enregistrer ces paramètres dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu AnonRegenerateTime</b> <i>Durée</i></li>
+<p>
+Définit la durée (en secondes) impartie pour la génération d'une nouvelle adresse anonyme. La valeur par défaut est de 5 secondes. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu MaxAnonRandomTime</b> <i>Durée</i></li>
+<p>
+Définit la durée en minutes de la période aléatoire maximale de génération d'adresse anonyme. Cette durée correspond à la période au terme de laquelle une adresse anonyme peut générer une nouvelle adresse anonyme. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> choisit aléatoirement une durée entre les valeurs AnonRandomTime et MaxAnonRandomTime. L'échelonnement aléatoire de la régénération des adresses anonymes protège le trafic réseau si de nombreuses adresses anonymes deviennent non valides simultanément. La valeur par défaut est 10 minutes. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu AnonRandomTime</b> <i>Durée</i></li>
+<p>
+Définit la durée en secondes de la période aléatoire minimale de génération d'adresse anonyme. La valeur par défaut est de 0 secondes. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu NeighborCacheLimit</b> <i>Nombre</i></li>
+<p>
+Définit le nombre maximal d'entrées dans le cache de voisinage de chaque interface. La valeur par défaut est 8&nbsp;entrées. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6</b> [<b>-p</b>] <b>gpu RouteCacheLimit</b> <i>Nombre</i></li>
+<p>
+Définit le nombre maximal d'entrées dans le cache d'itinéraire de chaque interface. La valeur par défaut est 32&nbsp;entrées. L'option <b>-p</b> permet d'enregistrer le paramètre dans le registre.
+</p>
+
+<li><b>ipv6 ppt</b></li>
+<p>
+Affiche la table des stratégies de préfixe. Cette table permet de spécifier les stratégies de sélection des adresses source et de destination. 
+</p>
+
+<li><b>ipv6 ppu</b> <i>Préfixe</i> <b>precedence</b> <i>ValeurPriorité</i> <b>srclabel</b> <i>ValeurÉtiquetteSource</i> [<b>dstlabel</b> <i>ValeurÉtiquetteDestination</i>]</li>
+<p>
+Met à jour la table des stratégies de préfixe à partir d'une stratégie qui spécifie la préférence, une valeur d'étiquette source (<i>ValeurÉtiquetteSource</i>), et une valeur d'étiquette de destination (<i>ValeurÉtiquetteDestination</i>). Les entrées de la table des stratégies de préfixe peuvent modifier la façon dont les adresses source et de destination sont sélectionnées. Pour plus d'informations, consultez le document d'assistance en ligne «&nbsp;Default Address Selection for IPv6&nbsp;».
+</p>
+
+<li><b>ipv6 renew</b> [<i>IndexIf</i>]</li>
+<p>
+Renouvelle la configuration IPv6 pour toutes les interfaces. Si un numéro d'index d'interface est spécifié, seule la configuration de l'interface concernée est renouvelée. Pour un hôte, les adresses automatiquement configurées sont actualisées par l'émission de messages de sollicitation de routeurs sur les interfaces appropriées. Les adresses sont reconfigurées à partir des messages d'annonce de routeurs reçus. Pour un routeur, les messages de multidiffusion d'annonce de routeurs sont envoyés sur toutes les interfaces appropriées.
+</p>
+
+</ul>
+
+
+<h2>Ipsec6.exe</h2>
+
+<p>L'utilitaire Ipsec6.exe vous permet de configurer les associations de sécurité et les stratégies IPSec.</p>
+
+<p>Ipsec6.exe possède plusieurs commandes, chacune dotée de son propre jeu de paramètres.</p>
+
+<ul>
+
+<li><b>ipsec6 sp</b> [<i>Interface</i>]</li>
+
+<p>Affiche les stratégies de sécurité actives. Peut également afficher les stratégies de sécurité actives d'une interface spécifique.</p>
+
+<li><b>ipsec6 sa</b></li>
+<p>Affiche les associations de sécurité actives.</p>
+
+<li><b>ipsec6 l</b> <i>NomFichierSansExtension</i> </li>
+<p>Charge les stratégies de sécurité à partir de <i>NomFichier</i>.spd et les associations de sécurité à partir de <i>NomFichier</i>.sad.</p>
+
+<li><b>ipsec6 s</b> <i>NomFichierSansExtension</i> </li>
+<p>Enregistre les stratégies de sécurité actuelles dans <i>NomFichier</i>.spd et les associations de sécurité actuelles dans <i>NomFichier</i>.sad. Cette commande vous permet de créer des fichiers afin de configurer les stratégies de sécurité et les associations de sécurité. En l'absence de stratégie ou d'association de sécurité, cette commande crée <i>NomFichier</i>.spd pour les stratégies de sécurité et <i>NomFichier</i>.sad pour les associations de sécurité. Vous pouvez utiliser ces fichiers comme modèles de configuration des stratégies et associations de sécurité en les modifiant avec un éditeur de texte.</p>
+
+<li><b>ipsec6 d</b> [<b>sp</b> | <b>sa</b>] [<i>Index</i>]</li>
+<p>Supprime les stratégies de sécurité (utilisation du paramètre <b>sp</b>) ou les associations de sécurité (utilisation du paramètre <b>sa</b>) de la liste des stratégies et associations de sécurité actives sur la base du numéro d'index spécifié. Vous pouvez utiliser <b>ipsec6 sp</b> ou <b>ipsec6 sa</b> pour afficher le numéro d'index.</p>
+
+<li><b>ipsec6 m</b> [<b>on</b> | <b>off</b>]</li>
+<p>Spécifie si les mises à jour de liaison utilisées pour les protocoles IPv6 mobiles sont protégés par la sécurité IP. Cette protection est activée par défaut.</p>
+</ul>
+
+
+<h2>Ping6.exe</h2>
+
+<p>L'utilitaire Ping6.exe vous permet d'envoyer des messages de demande d'écho ICMPv6 afin d'effectuer des diagnostics réseau et de tester l'accessibilité d'une destination spécifique.</p>
+
+<p>Ping6.exe présente la syntaxe suivante&nbsp;:</p>
+
+<p><b>ping6</b> [<b>-t</b>] [<b>-a</b>] [<b>-n</b> <i>Nombre</i>] [<b>-l</b> <i>Taille</i>] [<b>-w</b> <i>Expiration</i>] [<b>-s</b> <i>AdrSrc</i>] [<b>-r</b>] {<i>Nom</i>|<i>Dest</i>[<b>%</b><i>IDÉtendue</i>]}</p>
+
+<p>où</p>
+<ul>
+<li>
+<b>-t</b> adresse des commandes ping à l'ordinateur spécifié jusqu'à ce que l'utilitaire Ping6 soit interrompu.
+</li>
+<li>
+<b>-a</b> résout les adresses en noms d'ordinateur.
+</li>
+<li>
+<b>-n</b> envoie le nombre de messages de demande d'écho spécifié dans <i>Nombre</i>. La valeur par défaut est 4.
+</li>
+<li>
+<b>-l</b> envoie les messages de demande d'écho qui contiennent la quantité de données spécifiée par <i>Taille</i>. La valeur par défaut est 32&nbsp;octets, la valeur maximale 65&nbsp;527&nbsp;octets.
+</li>
+<li>
+<b>-w</b> spécifie un délai en millisecondes. La valeur par défaut est 4000.
+</li>
+<li>
+<b>-s</b> spécifie l'adresse source figurant dans les messages de demande d'écho. Ce paramètre est requis pour les adresses lien-local.
+</li>
+<li>
+<b>-r</b> stipule l'utilisation de l'en-tête d'extension du routage IPv6 pour envoyer un message de demande d'écho à l'hôte local, la destination faisant office de destination intermédiaire.
+</li>
+<li>
+<i>Nom</i> spécifie le nom de la destination.
+</li>
+<li>
+<i>Dest</i> spécifie l'adresse de destination.
+</li>
+<li>
+<i>IDÉtendue</i> spécifie l'étendue ou la zone de la destination des messages de demande d'écho. Pour les adresses lien-local, <i>IDÉtendue</i> est égal à l'index d'interface, obtenu au moyen de la commande <b>ipv6 if</b>. Pour les adresses site-local, <i>IDÉtendue</i> est égal au numéro de site, obtenu au moyen de la commande <b>ipv6 if</b>. Si un seul site est utilisé, aucun identificateur d'étendue pour les adresses site-local n'est requis. <i>IDÉtendue</i> n'est pas requis lorsque la destination est une adresse globale.
+</li>
+</ul>
+
+<h2>Tracert6.exe</h2>
+
+<p>Vous pouvez recourir à l'utilitaire Tracert6.exe pour envoyer des messages de demande d'écho ICMPv6 afin de découvrir et d'afficher le chemin entre l'hôte émetteur et une destination.</p>
+
+<p>Tracert6.exe présente la syntaxe suivante&nbsp;:</p>
+
+<p><b>tracert6</b> [<b>-d</b>] [<b>-h</b> <i>NombreMaximalSauts</i>] [<b>-w</b> <i>Délai</i>] [<b>-s</b> <i>AdrSrc</i>] [<b>-r</b>] {<i>Nom</i>|<i>Dest</i>[<b>%</b><i>IDÉtendue</i>]}</p>
+
+<p>où</p>
+<ul>
+<li>
+<b>-d</b> empêche l'exécution d'une requête DNS indirecte sur chaque adresse de routeur intermédiaire.
+</li>
+<li>
+<b>-h</b> spécifie le nombre maximal de sauts que peuvent parcourir les paquets tracert pour atteindre la destination.
+</li>
+<li>
+<b>-w</b> spécifie un délai en millisecondes. La valeur par défaut est 4000.
+</li>
+<li>
+<b>-s</b> spécifie l'adresse source figurant dans les messages de demande d'écho.
+</li>
+<li>
+<b>-r</b> stipule l'utilisation de l'en-tête d'extension du routage IPv6 pour envoyer un message de demande d'écho à l'hôte local, la destination faisant office de destination intermédiaire.
+</li>
+<li>
+<i>Nom</i> spécifie le nom de la destination.
+</li>
+<li>
+<i>Dest</i> spécifie l'adresse de destination.
+</li>
+<li>
+<i>IDÉtendue</i> spécifie l'étendue ou la zone de la destination des messages de demande d'écho. Pour les adresses lien-local, <i>IDÉtendue</i> est égal à l'index d'interface, obtenu au moyen de la commande <b>ipv6 if</b>. Pour les adresses site-local, <i>IDÉtendue</i> est égal au numéro de site, obtenu au moyen de la commande <b>ipv6 if</b>. Si un seul site est utilisé, aucun identificateur d'étendue pour les adresses site-local n'est requis. <i>IDÉtendue</i> n'est pas requis lorsque la destination est une adresse globale.
+</li>
+
+
+</ul>
+
+<h2>Interface netsh IPv6 6to4</h2>
+
+
+<p>Vous pouvez utiliser les commandes ci-dessous dans le contexte de l'<b>interface netsh IPv6 6to4</b> pour configurer le comportement ou afficher la configuration du service 6to4 sur un hôte 6to4 ou un routeur 6to4. Pour plus d'informations sur l'utilisation du service 6to4, consultez <a id="specLoc" href="sag_ip_v6_imp_conf2.htm">Trafic IPv6 entre nœuds dans des sites différents par Internet (6to4)</a>.</p>
+
+<p>Pour plus d'informations sur Netsh, consultez <a id="specLoc" href="../ntcmds/netsh.htm">Utilisation des commandes Netsh</a>.</p>
+
+
+<p><a class="deplier" href="#">set interface</a></p>
+
+<div class="expand">
+<p>Configure le service 6to4 sur une interface.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>set interface</b> [<b>name=</b>] <i>NomInterface</i> [[<b>routing=</b>] <b>enabled</b>|<b>disabled</b>|<b>default</b>]</p>
+
+<h3>Paramètres</h3>
+
+<dl>
+	<dt><b>name =</b> <i>NomInterface</i></dt>
+
+	<dd>Requis. Spécifie le nom de l'interface pour laquelle vous souhaitez configurer le service 6to4. Le paramètre <i>NomInterface</i> doit correspondre au nom de l'interface spécifiée dans Connexions réseau. Si le paramètre <i>NomInterface</i> contient des espaces, il doit être exprimé entre guillemets.</dd>
+
+	<dt><b>routing=</b> <b>enabled</b>|<b>disabled</b>|<b>default</b></dt>
+
+	<dd>Spécifie si la transmission des paquets 6to4 reçus sur l'interface est activée, désactivée ou définie d'après sa valeur par défaut.</dd>
+	<dt><b>/?</b></dt>
+	<dd>Affiche l'aide à l'invite de commandes.</dd>
+</dl>
+
+<h3>Notes</h3>
+<ul>
+    <li>
+    Cette commande active, désactive ou définit à sa valeur par défaut le comportement de routage du service 6to4 sur une interface spécifiée.
+    </li>
+	<li>
+	La valeur par défaut du paramètre <b>routing=</b> est <b>enabled</b>, ce qui active le routage sur les interfaces privées si le partage de connexion Internet (ICS) est utilisé.
+	</li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">show interface</a></p>
+
+<div class="expand">
+<p>Affiche la configuration du routage du service 6to4 sur toutes les interfaces ou sur une interface spécifiée.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>show interface</b> [[<b>name=</b>] <i>NomInterface</i>]</p>
+
+<h3>Paramètres</h3>
+
+<dl>
+	<dt><b>name =</b> <i>NomInterface</i></dt>
+
+	<dd>Spécifie le nom de l'interface pour laquelle vous souhaitez afficher la configuration du service 6to4. Le paramètre <i>NomInterface</i> doit correspondre au nom de l'interface spécifiée dans Connexions réseau. Si le paramètre <i>NomInterface</i> contient des espaces, il doit être exprimé entre guillemets.</dd>
+
+	<dt><b>/?</b></dt>
+	<dd>Affiche l'aide à l'invite de commandes.</dd>
+</dl>
+
+<h3>Notes</h3>
+<ul>
+    <li>
+    Si aucun nom d'interface n'est spécifié, la configuration 6to4 de toutes les interfaces est affichée.
+    </li>
+</ul>
+
+</div>
+
+
+<p><a class="deplier" href="#">set relay</a></p>
+
+<div class="expand">
+<p>Configure le nom du routeur relais 6to4 du service 6to4. En outre, spécifie la fréquence de résolution du nom et l'état du composant relais du service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>set relay</b> [[<b>name=</b>] <i>NomDNSRelais</i>|<b>default</b>] [[<b>state=</b>] <b>enabled</b>|<b>disabled</b>|<b>automatic</b>|<b>default</b>] [[<b>interval=</b>] <i>IntervalleRés</i>|<b>default</b>]</p>
+
+<h3>Paramètres</h3>
+
+<dl>
+	<dt><b>name=</b> <i>NomDNSRelais</i>|<b>default</b></dt>
+
+	<dd>Spécifie le nom de domaine complet (FQDN, Fully Qualified Domain Name) d'un routeur relais 6to4 sur Internet IPv4 (<i>NomDNSRelais</i>) ou applique au nom de relais sa valeur par défaut 6to4.ipv6.microsoft.com (<b>default</b>).</dd>
+
+	<dt><b>state=</b> <b>enabled</b>|<b>disabled</b>|<b>automatic</b>|<b>default</b></dt>
+
+	<dd>Spécifie que l'état du composant relais du service 6to4 est activé, désactivé, automatiquement activé si une adresse IPv4 publique est configurée ou défini d'après sa valeur par défaut.</dd>
+
+	<dt><b>interval=</b> <i>IntervalleRés</i>|<b>default</b></dt>
+
+	<dd>Spécifie la fréquence de résolution en minutes du nom du routeur relais (<i>IntervalleRés</i>) ou applique à l'intervalle de résolution sa valeur par défaut de 1440 minutes (<b>default</b>).</dd>
+
+	<dt><b>/?</b></dt>
+	<dd>Affiche l'aide à l'invite de commandes.</dd>
+</dl>
+
+<h3>Notes</h3>
+<ul>
+    <li>
+    Le routeur relais 6to4 est un routeur qui fournit un point d'accès entre Internet IPv4 et 6bone (portion IPv6 native d'Internet). Pour accéder aux ressources 6bone d'un routeur 6to4, le routeur 6to4 encapsule le trafic 6to4 avec un en-tête IPv4 et l'envoie à l'adresse IPv4 du routeur relais 6to4. Le routeur relais 6to4 retire l'en-tête IPv4 et transmet le trafic à 6bone. En sens inverse, le routeur relais 6to4 encapsule le trafic IPv6 et l'envoie au routeur 6to4 situé sur le site de l'hôte 6to4.
+    </li>
+	<li>
+	Le nom par défaut du routeur relais 6to4 est 6to4.ipv6.microsoft.com.
+	</li>
+	<li>
+	L'état par défaut est <b>automatic</b>, ce qui active la transmission du trafic IPv6 natif au routeur relais lorsqu'une adresse IPv4 publique est affectée à une interface quelconque.
+	</li>
+	<li>
+	L'intervalle de résolution par défaut est 1440 minutes (une par jour).
+	</li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">show relay</a></p>
+
+<div class="expand">
+<p>Affiche la configuration du routeur relais du service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>show relay</b></p>
+
+
+</div>
+
+<p><a class="deplier" href="#">set routing</a></p>
+
+<div class="expand">
+<p>Définit l'état de routage et l'inclusion de préfixes d'adresses site-local dans les annonces de routeurs envoyées par le routeur 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>set routing</b> [[<b>routing=</b>] <b>enabled</b>|<b>disabled</b>|<b>automatic</b>|<b>default</b>] [[<b>sitelocals=</b>] <b>enabled</b>|<b>disabled</b>|<b>default</b>]</p>
+
+<h3>Paramètres</h3>
+
+<dl>
+	<dt><b>routing=</b> <b>enabled</b>|<b>disabled</b>|<b>automatic</b>|<b>default</b></dt>
+
+	<dd>Spécifie que l'état de routage d'un routeur 6to4 est activé, désactivé, automatiquement activé si le partage de connexion Internet (ICS) est activé ou défini d'après sa valeur par défaut.</dd>
+
+	<dt><b>sitelocals=</b> <b>enabled</b>|<b>disabled</b>|<b>default</b></dt>
+
+	<dd>Spécifie que l'annonce de préfixes d'adresses site-local outre celle des préfixes d'adresses 6to4 est activée, désactivée ou définie d'après sa valeur par défaut.</dd>
+
+	<dt><b>/?</b></dt>
+	<dd>Affiche l'aide à l'invite de commandes.</dd>
+</dl>
+
+
+<h3>Notes</h3>
+<ul>
+    <li>
+    La valeur par défaut du paramètre <b>routing=</b> est <b>automatic</b>, ce qui active le routage sur les interfaces privées si le partage de connexion Internet (ICS) est utilisé.
+    </li>
+    <li>
+    La valeur par défaut du paramètre <b>sitelocals=</b> est <b>enabled</b>, ce qui active l'annonce des préfixes site-local lorsque des adresses site-local sont configurées sur des interfaces privées.
+    </li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">show routing</a></p>
+
+<div class="expand">
+<p>Affiche la configuration du routage du service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>show routing</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">set state</a></p>
+
+<div class="expand">
+<p>Configure l'état du service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>set state</b> [[<b>state=</b>] <b>enabled</b>|<b>disabled</b>|<b>default</b>] [[<b>undoonstop=</b>] <b>enabled</b>|<b>disabled</b>|<b>default</b>] [[<b>6over4=</b>] <b>enabled</b>|<b>disabled</b>|<b>default</b>]</p>
+
+<h3>Paramètres</h3>
+
+<dl>
+	<dt><b>state=</b> <b>enabled</b>|<b>disabled</b>|<b>default</b></dt>
+
+	<dd>Spécifie que l'état du service 6to4 est activé, désactivé ou défini d'après sa valeur par défaut.</dd>
+
+	<dt><b>undoonstop=</b> <b>enabled</b>|<b>disabled</b>|<b>default</b></dt>
+
+	<dd>Spécifie que la réinitialisation à l'arrêt du service 6to4 de toute la configuration automatique qu'il a effectuée est activée, désactivée ou définie d'après sa valeur par défaut.</dd>
+
+	<dt><b>6over4=</b> <b>enabled</b>|<b>disabled</b>|<b>default</b></dt>
+
+	<dd>Spécifie que la création d'interfaces de diffusion de type 6over4 pour chaque adresse IPv4 configurée est activée, désactivée ou définie d'après sa valeur par défaut.</dd>
+
+	<dt><b>/?</b></dt>
+	<dd>Affiche l'aide à l'invite de commandes.</dd>
+</dl>
+
+
+
+<h3>Notes</h3>
+<ul>
+    <li>
+    La valeur par défaut du paramètre <b>state=</b> est <b>enabled</b> (activation du service 6to4).
+    </li>
+    <li>
+    La valeur par défaut du paramètre <b>undoonstop=</b> est <b>enabled</b> (réinitialisation à l'arrêt du service 6to4 de toute la configuration automatique qu'il a effectuée).
+    </li>
+    <li>
+    La valeur par défaut du paramètre <b>6over4=</b> est <b>disabled</b> (aucune création d'interfaces de diffusion de type 6over4 correspondant aux adresses IPv4 configurées). 
+    </li>
+</ul>
+
+</div>
+
+
+<p><a class="deplier" href="#">show state</a></p>
+
+<div class="expand">
+<p>Affiche l'état du service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>show state</b></p>
+
+</div>
+
+
+<p><a class="deplier" href="#">reset</a></p>
+
+<div class="expand">
+<p>Réinitialise le service 6to4.</p>
+
+<h3>Syntaxe</h3>
+
+<p><b>reset</b></p>
+
+</div>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+
+</body>
+</html>
+ 

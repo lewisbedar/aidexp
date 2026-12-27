@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #3a6ea5; font: 13px Tahoma, Verdana, sans-serif; }
+button, input { font: inherit; }
+a { color: #003399; }
+#bandeau { margin: 0; padding: 5px 12px; color: #fff; font-size: 12px; }
+#bandeau a { margin-left: 10px; color: #fff; }
+#fenetre { flex: 1; min-height: 0; margin: 0 12px 12px; display: flex; flex-direction: column; border: 3px solid #0831d9; border-top: 0; border-radius: 8px 8px 0 0; overflow: hidden; background: #fff; }
+#titre { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 4px 10px; color: #fff; font: bold 14px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px #0f1089; background: linear-gradient(#0997ff, #0053ee 12%, #0050ee 40%, #06f 88%, #003dd7); }
+#titre button { width: 24px; height: 24px; padding: 0; color: #fff; border: 1px solid #fff; border-radius: 3px; background: #2a6cf0; cursor: pointer; }
+#barre { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; }
+#barre a, #barre button { padding: 4px 8px; color: #000; text-decoration: none; background: none; border: 1px solid transparent; border-radius: 3px; cursor: pointer; }
+#barre a:hover, #barre button:hover:enabled { background: #fff; border-color: #aca899; }
+#barre button:disabled { color: #767676; cursor: default; }
+#recherche { display: flex; align-items: center; gap: 6px; padding: 8px 12px; color: #fff; background: linear-gradient(90deg, #5a7edc, #3b5fc4); }
+#recherche input { width: 210px; min-width: 0; padding: 3px 5px; border: 1px solid #003399; }
+#recherche button { color: #fff; background: #2f8a2f; border: 1px solid #fff; border-radius: 3px; cursor: pointer; }
+#recherche strong { margin-left: auto; font: italic bold 18px "Franklin Gothic Medium", "Trebuchet MS", sans-serif; }
+main { flex: 1; min-height: 0; display: flex; }
+#volet { width: 290px; flex: none; overflow: auto; padding: 10px; background: #d6dff7; border-right: 1px solid #6b8ad8; }
+#volet h2 { margin: 0 0 8px; font-size: 13px; color: #003399; }
+#volet ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+#volet > ul { padding: 0; }
+#volet li { margin: 4px 0; overflow-wrap: anywhere; }
+#volet summary { cursor: pointer; }
+#volet a { text-decoration: none; }
+#volet a:hover { text-decoration: underline; }
+#volet a[aria-current] { padding: 1px 3px; color: #fff; background: #316ac5; }
+#volet input { width: 100%; margin-bottom: 8px; }
+#volet .actif > summary, #volet .actif { font-weight: bold; }
+#volet .actif > ul { font-weight: normal; }
+#volet .plus { margin-top: 14px; padding-top: 10px; border-top: 1px solid #6b8ad8; }
+#page { flex: 1; min-width: 0; overflow: auto; padding: 20px 28px; }
+#page h1 { margin: 0 0 14px; font: 20px "Franklin Gothic Medium", "Trebuchet MS", sans-serif; color: #003399; }
+#page h2 { margin: 18px 0 6px; font-size: 13px; color: #003399; border-bottom: 1px solid #aab8dd; }
+#page ul { margin: 0; padding: 0; list-style: none; }
+#page li { padding: 4px 0; }
+.sans-lien { color: #666; cursor: help; }
+#groupes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px 30px; }
+.groupe { min-height: 48px; padding-left: 60px; background: no-repeat 0 0; }
+.groupe a { font-weight: bold; text-decoration: none; }
+.groupe a:hover { text-decoration: underline; }
+#article { flex: 1; min-width: 0; border: 0; background: #fff; }
+/* Windows Me */
+[data-version=me] body { background: #008080; }
+[data-version=me] #fenetre { border: 2px outset #d4d0c8; border-radius: 0; }
+[data-version=me] #titre { font: bold 12px Tahoma, sans-serif; text-shadow: none; background: linear-gradient(90deg, #0a246a, #a6caf0); }
+[data-version=me] #titre button { color: #000; background: #d4d0c8; border: 2px outset #fff; border-radius: 0; }
+[data-version=me] #barre { background: #d4d0c8; }
+[data-version=me] #recherche { color: #000; background: linear-gradient(90deg, #fff, #73c360); }
+[data-version=me] #recherche strong { font: bold 18px "Trebuchet MS", Tahoma, sans-serif; }
+[data-version=me] #volet { background: #ffffcc; border-color: #f0c04a; }
+[data-version=me] #volet .plus { border-color: #f0c04a; }
+[data-version=me] #page { font-family: Verdana, Tahoma, sans-serif; }
+[data-version=me] #page.accueil { background: url(../me/images/topright.jpg) no-repeat right top, url(../me/images/lowerright.jpg) no-repeat right bottom, #fff; padding-top: 130px; }
+[data-version=me] #page h1 { font: bold 16px "Trebuchet MS", Tahoma, sans-serif; color: #000; }
+[data-version=me] .groupe { padding-left: 0; }
+:focus-visible { outline: 2px solid #ff9a00; }
+@media (max-width: 700px) {
+  #fenetre { margin: 0; }
+  main { flex-direction: column; }
+  #volet { width: auto; max-height: 40%; border-right: 0; border-bottom: 1px solid #6b8ad8; }
+  #recherche strong { display: none; }
+  #recherche input { flex: 1; }
+}

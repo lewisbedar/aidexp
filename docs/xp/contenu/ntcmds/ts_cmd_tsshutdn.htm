@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Tsshutdn</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1><a name="ts_cmd_tsshutdn">Tsshutdn</a></h1>
+
+
+
+<p>Permet à un administrateur de fermer ou de redémarrer à distance un serveur Terminal Server. Vous avez également la possibilité d'éteindre le serveur si l'ordinateur prend en charge le contrôle logiciel du courant alternatif.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>tsshutdn</b> <wbr>[<i>TempsAttente</i>] <wbr>[<b>/server:</b><i>NomServeur</i>] <wbr>[<b>/reboot</b>] <wbr>[<b>/powerdown</b>] <wbr>[<b>/delay:</b><i>DélaiFermetureSession</i>] <wbr>[<b>/v</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>TempsAttente</i></dt>
+
+<dd>Après avoir averti les utilisateurs, indique une durée (en secondes) d'attente avant de fermer les sessions de tous les utilisateurs. La valeur par défaut est 60 secondes.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Indique le serveur Terminal Server à arrêter. Si ce paramètre n'est pas indiqué, c'est le serveur Terminal Server en cours qui est arrêté.</dd>
+
+
+
+<dt><b>/reboot</b></dt>
+
+<dd>Redémarre le serveur Terminal Server après la fermeture des sessions utilisateur.</dd>
+
+
+
+<dt><b>/powerdown</b></dt>
+
+<dd>Éteint le serveur Terminal Server si l'ordinateur prend en charge le contrôle logiciel du courant alternatif.</dd>
+
+
+
+<dt><b>/delay:</b><i>DélaiFermetureSession</i></dt>
+
+<dd>Après avoir fermé les sessions de tous les utilisateurs, indique la durée d'attente (en secondes) avant la fermeture de tous les processus et l'arrêt du serveur Terminal Server. La valeur par défaut est 30 secondes.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+<dd>Affiche des informations sur les actions en cours d'exécution.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+    Vous devez disposer de privilèges d'administrateur pour exécuter la commande <b>tsshutdn</b>.
+
+    </li>
+
+	<li>Il est déconseillé d'utiliser la commande <b>Arrêter</b> du menu <b>Démarrer</b> pour éteindre un serveur Terminal Server. Cette méthode met fin aux sessions des utilisateurs sans les avertir.
+
+	</li>
+
+    <li>
+
+    Toutes les sessions connectées reçoivent un avertissement indiquant qu'elles vont bientôt être fermées. Dans les sessions où des fichiers d'application sont ouverts, l'utilisateur est invité à enregistrer ces fichiers. Après le lancement de la commande de fermeture de session, <b>tsshutdn</b> attend une durée déterminée (par défaut, elle est de 30&nbsp;secondes et est définie à l'aide de <b>/delay</b>), avant de mettre fin à tous les processus.
+
+    </li>
+
+    <li>
+
+    <b>Tsshutdn</b> ne redémarre pas le serveur Terminal Server, excepté si l'option <b>/reboot</b> est spécifiée.
+
+    </li>	
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

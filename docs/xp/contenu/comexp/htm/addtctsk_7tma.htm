@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Configuring the Default Transaction Coordinator</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_configuring_the_default_coordinator"></a>Configuration du coordinateur de transactions par défaut</h2>
+
+<p>Par défaut, chaque système utilise son gestionnaire de transactions DTC local lors du démarrage et de la coordination de transactions. Cependant, vous pouvez configurer votre ordinateur pour utiliser le gestionnaire de transactions DTC d'un autre système en tant que coordinateur de transactions par défaut. Le gestionnaire de transactions DTC du système spécifié est utilisé comme coordinateur de transactions chaque fois qu'un client du système local engage une transaction DTC et que ce client ne spécifie pas explicitement de coordinateur de transactions. Le coordinateur de transactions par défaut coordonne toutes les transactions engagées par COM+. Le coordinateur de transactions par défaut sert également de coordinateur de transactions pour tous les gestionnaires de ressources du système local inscrits dans des transactions DTC.</p>
+
+<p>Le système que vous sélectionnez comme coordinateur par défaut doit être fiable. La connexion réseau au système coordinateur par défaut doit également être fiable. Si tel n'est pas le cas, le fait de spécifier un coordinateur par défaut risque de réduire la disponibilité de DTC sur votre système local. Un cluster Windows&nbsp;Server&nbsp;2003 qui exécute le service de cluster constitue un bon choix pour servir de coordinateur par défaut. Lorsque vous configurez un cluster Windows&nbsp;Server&nbsp;2003 qui exécute le service de cluster en tant que coordinateur par défaut, vous pouvez spécifier le nom de n'importe quel serveur virtuel s'exécutant sur le cluster.</p>
+
+<p>Pour configurer le coordinateur de transactions par défaut, vous devez disposer de privilèges d'administrateur sur le système local ainsi que sur le système que vous désignez comme coordinateur de transactions par défaut. Le système DTC local peut ainsi extraire les informations appropriées du registre système sur le système coordinateur de transactions par défaut.</p>
+
+<p><b>Pour désigner un système distant comme coordinateur de transactions par défaut</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'ordinateur dont vous voulez modifier les paramètres de coordinateur de transactions, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'ordinateur, cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Désactivez la case à cocher <b>Utiliser un coordinateur local</b>.<br><br></li>
+
+	<li>Dans la zone de texte <b>Hôte distant</b>, entrez le nom du système distant. Si vous n'êtes pas certain du nom exact, cliquez sur <b>Sélectionner</b> pour afficher la liste de tous les ordinateurs du réseau, puis sélectionnez l'ordinateur de votre choix dans cette liste.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+
+<p><b>Pour désigner le système local comme coordinateur de transactions par défaut</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, cliquez avec le bouton droit sur l'ordinateur que vous voulez désigner comme coordinateur de transactions par défaut, puis cliquez sur <b>Propriétés</b>.<br><br></li>
+
+	<li>Dans la boîte de dialogue des propriétés de l'ordinateur, cliquez sur l'onglet <b>MSDTC</b>.<br><br></li>
+
+	<li>Activez la case à cocher <b>Utiliser un coordinateur local</b>.<br><br></li>
+
+	<li>Cliquez sur <b>OK</b>.</li>
+</ol>
+<br>
+</body>
+</html>

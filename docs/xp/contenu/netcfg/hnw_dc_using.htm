@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Utilisation du contrôle et de la découverte de passerelle Internet</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Utilisation du contrôle et de la découverte de passerelle Internet</h1>
+
+<p> Si votre réseau domestique utilise une passerelle Internet, vous pouvez utiliser le contrôle et la découverte de passerelle Internet (IGDDC, <i>Internet Gateway Device Discovery and Control</i>) pour surveiller et configurer la connexion Internet du périphérique à partir de n'importe quel ordinateur connecté à votre réseau domestique qui exécute Windows. </p>
+
+<p>IGDDC fonctionne avec les passerelles résidentielles, les stations de base sans fil Wi-Fi et les ordinateurs configurés pour le partage de connexion Internet (ICS).</p>
+
+<h2> Icône de la passerelle Internet </h2>
+
+<p>Si votre réseau domestique utilise une passerelle Internet, IGDDC ajoute une icône dans le dossier Connexions réseau ou dans le groupe de programmes Communications, selon la version de Windows installée sur votre ordinateur. L'icône affiche le nom et l'état de la connexion Internet de votre périphérique et les contrôles pour configurer le périphérique.</p>
+
+<p>Lorsqu'une passerelle Internet est découverte, l'icône s'affiche automatiquement sur votre ordinateur. Dans <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc>, l'icône apparaît dans le dossier Connexions réseau, sous Passerelle Internet. Sur les ordinateurs exécutant Windows 98 et Windows Millennium Edition, une icône apparaît dans le groupe de programmes Communications et dans la barre des tâches. </p>
+
+<p>Si l'icône ne s'affiche pas sur votre ordinateur, assurez-vous que : </p>
+<ul><li>votre ordinateur est physiquement connecté au réseau ;</li>
+<li>votre signal sans fil est correct (pour afficher la force du signal, cliquez avec le bouton droit sur l'icône du réseau sans fil dans la barre des tâches) ;</li>
+<li>votre passerelle Internet ou l'ordinateur connecté directement à Internet (l'ordinateur hôte ICS) est configuré correctement et est connecté au réseau ;</li>
+<li>Si le pare-feu Windows est activé, les ports de l'infrastructure UPnP sont ouverts. Pour plus d'informations, consultez <a id="specLoc" href="hnw_enable_upnp.htm">Activer la fonctionnalité réseau UPnP</a>.</li></ul>
+<p>Si vous avez suivi les étapes ci-dessus et que l'icône ne s'affiche toujours pas, vous pouvez essayer de réparer la connexion réseau de votre ordinateur. La réparation de la connexion force la création de l'icône sur votre ordinateur. Pour plus d'informations, consultez <a id="specLoc" href="hnw_dc_conn_repair.htm">Forcer une carte réseau à obtenir une adresse IP</a>.</p>
+
+<p>Si la connexion Internet partagée est déconnectée, double-cliquez sur l'icône de passerelle Internet pour numéroter la connexion Internet. Si la connexion Internet partagée est connectée, double-cliquez sur l'icône pour ouvrir la fenêtre d'état, dans laquelle vous pouvez voir l'état de la connexion et des statistiques ou désactiver la connexion Internet partagée. Vous pouvez également cliquer avec le bouton droit sur l'icône de la connexion Internet partagée active pour afficher la page Propriétés, qui vous permet d'activer la case à cocher Afficher une icône dans la zone de notification après la connexion ou d'ouvrir la fenêtre d'état. Si la connexion est désactivée, vous pouvez afficher la page Propriétés ou activer la connexion Internet partagée en cliquant avec le bouton droit sur l'icône qui la symbolise. L'activation ou la désactivation de la connexion Internet partagée à partir de n'importe quel ordinateur s'applique à l'ensemble du réseau. </p>
+
+<p>Le tableau ci-dessous présente les types d'informations disponibles dans la fenêtre d'état des ordinateurs qui utilisent IGDDC.</p>
+
+<table>
+<tr>
+	<td>Titre de la fenêtre d'état</td>
+	<td> Affiche le nom de la connexion Internet partagée. Lorsque la passerelle Internet est un ordinateur <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> qui utilise ICS, ce titre s'affiche sous la forme du nom de la connexion d'accès à distance partagée ou de la connexion à grande vitesse et du nom de l'ordinateur hôte ICS, comme indiqué ci-dessous : État de la connexion <i>nom_connexion</i> sur <i>nom_hôte</i>. Par exemple, si votre ordinateur hôte ICS s'appelle Principal et votre connexion Internet partagée s'appelle ICS, le titre de la fenêtre d'état est : État de la connexion ICS sur Principal.</td>
+</tr>
+<tr>
+	<td>État</td>
+	<td>Affiche l'état de la connexion entre la passerelle Internet et le fournisseur de services Internet. Cet état est mis à jour en temps réel afin que les informations fournies sur la connexion Internet partagée soient précises. L'état affiché est toujours l'un des états suivants : 
+
+<ul>
+<li><b>Connecté</b> ou <b>Activé</b>, lorsque la passerelle Internet est connectée au fournisseur de services Internet.</li>
+<li><b>Déconnecté</b> ou <b>Désactivé</b>, lorsque la passerelle Internet n'est pas connectée au fournisseur de services Internet.</li>
+</ul>
+L'état n'apparaît dans la fenêtre d'état que lorsque la connexion Internet partagée est complètement établie ou abandonnée. Lorsque la connexion Internet partagée est une connexion d'accès à distance, une boîte de dialogue apparaît sur l'ordinateur hôte ICS pendant l'établissement de la connexion, que celle-ci émane d'un ordinateur client du réseau ou de l'ordinateur hôte ICS.</td></tr>
+<tr>
+	<td>Durée</td>
+	<td>Affiche la durée de la connexion en cours entre l'ordinateur hôte ICS et le fournisseur de services Internet. La durée exprime le nombre de jours, heures, minutes et secondes écoulés depuis la dernière activation de la connexion. Elle est mise à jour en temps réel.</td>
+</tr>
+<tr>
+<td>Vitesse</td>
+<td> Affiche, en mégabits par seconde (Mbits/s), la vitesse de fonctionnement de la connexion Internet de la passerelle Internet. Il s'agit de la vitesse possible de la passerelle Internet et non la vitesse à laquelle les données sont envoyées de et vers Internet. Les téléchargements, la diffusion de médias en continu et les autres types de transfert de données ne sont pas forcément transmis à la vitesse indiquée.</td>
+</tr>
+<tr>
+<td>Statistiques de la connexion partagée</td>
+<td>Affiche le nombre total d'<a class="glossaire" role="button" tabindex="0" title="Unité de donnée qui contient en règle générale un caractère (lettre, chiffre ou signe de ponctuation). Certains caractères occupent plus d&#x27;un seul octet.">octets</a> ou de <a class="glossaire" role="button" tabindex="0" title="Unité de transmission de la couche réseau du modèle OSI (Open Systems Interconnection) qui est constituée d&#x27;informations binaires représentant des données et d&#x27;un en-tête contenant un numéro d&#x27;identification, les adresses source et destination, ainsi que des données de contrôle d&#x27;erreur.">paquets</a> échangés entre la passerelle Internet et le fournisseur de services Internet. L'affichage des informations en octets ou en paquets dépend du type pris en charge par votre passerelle Internet.</td>
+</tr>
+<tr>
+<td>Poste de travail</td>
+<td>Affiche le nombre total d'octets ou de paquets envoyés ou reçus par le client. Si le client est connecté à Internet, il s'agit du nombre d'octets ou de paquets échangés entre la passerelle Internet et votre ordinateur. Si votre ordinateur est en communication avec d'autres ordinateurs sur un réseau privé, il s'agit du nombre d'octets ou de paquets échangés entre votre ordinateur et les ordinateurs du réseau.</td>
+</tr>
+<tr>
+<td>Bouton Déconnecter</td>
+<td>Permet aux utilisateurs de déconnecter immédiatement une connexion d'accès à distance partagée ou de désactiver la carte publique sur la passerelle Internet. Ce bouton porte la mention <b>Déconnecter</b> si votre connexion Internet partagée est une connexion d'accès à distance, ou <b>Désactiver</b> s'il s'agit d'une connexion à grande vitesse, par exemple de type <a class="glossaire" role="button" tabindex="0" title="Type de connexion à haut débit utilisant les lignes téléphoniques standard. Également appelé connexion à large bande.">DSL</a> ou <a class="glossaire" role="button" tabindex="0" title="Périphérique qui active une connexion large bande à Internet en utilisant l&#x27;infrastructure de la télévision par câble. Les vitesses d&#x27;accès sont très variables, mais le débit maximum est de 10 Mbits/s (10 millions de bits par seconde).">modem câble</a>.</td>
+</tr>
+</table>
+
+<p>Lorsque vous affichez l'onglet <b>Propriétés</b> de l'icône de la connexion Internet partagée, vous pouvez configurer les définitions de services. Le contenu de l'onglet n'a qu'un caractère informatif, hormis le fait qu'il permet d'afficher l'icône de la connexion Internet partagée dans la zone de notification de la barre des tâches. Pour plus d'informations, consultez <a id="specLoc" href="hnw_dc_show_icon.htm"> Afficher les icônes des connexions réseau dans la barre des tâches</a>.</p>
+
+<h2>Afficher l'icône de la connexion Internet partagée dans la zone de notification</h2>
+
+<p> Vous pouvez afficher l'icône de la connexion Internet partagée dans la zone de notification de la barre des tâches. Pour plus d'informations, consultez <a id="specLoc" href="hnw_dc_show_icon.htm"> Afficher les icônes des connexions réseau dans la barre des tâches</a>.</p>
+
+<p>Avec IGDDC, vous pouvez placer le pointeur de la souris sur l'icône afin d'afficher le nom de la connexion Internet partagée et la vitesse de la passerelle Internet.</p> 
+
+<p>Si vous cliquez sur l'icône dans la zone de notification de la barre des tâches, une fenêtre d'état s'ouvre. Cette fenêtre présente des statistiques et permet de déconnecter la connexion Internet partagée d'Internet. Vous pouvez également cliquer avec le bouton droit sur l'icône pour afficher un menu qui permet également de déconnecter la connexion Internet partagée d'Internet.</p>
+
+<p>Pour plus d'informations sur l'utilisation de l'icône de connexion Internet partagée, consultez <a id="specLoc" href="hnw_dc_control_ics_client.htm">Contrôler la connexion Internet partagée </a>, <a id="specLoc" href="hnw_dc_understanding.htm">Utilisation de la fonctionnalité Découverte et contrôle du Partage de connexion Internet</a> et <a id="specLoc" href="hnw_dc_allow_control.htm">Définir des autorisations relatives au contrôle de la connexion Internet partagée</a>.</p>
+
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+    <li>Pour activer IGDDC sur des ordinateurs Windows 98, Windows 98 Deuxième Édition ou Windows Millennium Edition, exécutez l'Assistant Configuration du réseau à partir du CD-DOM ou de la disquette sur ces ordinateurs. Pour plus d'informations sur l'Assistant Configuration du réseau, cliquez sur <b>Rubriques connexes</b>.</li>
+<li>Internet Explorer version 5.01 ou ultérieure doit être installé sur les ordinateurs Windows 98, Windows 98 Deuxième Édition ou Windows Millennium Edition pour que IGDDC fonctionne.</li>
+<li> Si le pare-feu Windows est activé, <b>Infrastructure réseau UPnP</b> doit être sélectionné sous l'onglet <b>Exceptions</b> du pare-feu Windows afin que le contrôle et la découverte de passerelle Internet fonctionne. </li>
+<li> Si l'architecture UPnP n'est pas prise en charge par votre routeur domestique, IGDDC ne fonctionnera pas.</li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="hnw_dc_understanding.htm">Utilisation du partage de connexion Internet avec le contrôle et la découverte de passerelle Internet</a></li><li><a href="hnw_dc_control_ics_client.htm">Contrôler la connexion Internet partagée</a></li><li><a href="../network/hnw_wizard_overvieww.htm">Vue d&#x27;ensemble de l&#x27;Assistant Configuration du réseau</a></li><li><a href="../network/hnw_setupw.htm">Démarrer l&#x27;Assistant Configuration du réseau</a></li><li><a href="../network/ics_othercompw.htm">Configurer d&#x27;autres ordinateurs de votre réseau à l&#x27;aide du CD-ROM</a></li><li><a href="../network/hnw_run_nsw_from_floppy.htm">Configurer les autres ordinateurs de votre réseau avec une disquette</a></li><li><a href="hnw_enable_igddc.htm">Ajouter ou supprimer le client de contrôle et découverte de passerelle Internet</a></li></ul></p>
+
+</body>
+</html>

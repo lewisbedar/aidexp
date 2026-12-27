@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Flattemp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Flattemp</h1>
+
+
+
+<p>Active ou désactive les dossiers temporaires communs. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>flattemp</b> <wbr>{<b>/query</b> | <b>/enable</b> | <b>/disable</b>}</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>/query</b></dt>
+
+<dd>Interroge le paramètre en cours.</dd>
+
+
+
+<dt><b>/enable</b></dt>
+
+<dd>Active les dossiers temporaires communs.</dd>
+
+
+
+<dt><b>/disable</b></dt>
+
+<dd>Désactive les dossiers temporaires communs.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+	Lorsque chaque utilisateur possède un dossier temporaire unique, utilisez <b>flattemp</b> /<b>/enable</b> pour activer les dossiers temporaires communs.
+
+	</li>
+
+	<li>
+
+	La méthode par défaut de création de dossiers temporaires pour plusieurs utilisateurs (dossiers vers lesquels pointent généralement les variables d'environnement TEMP et TMP) consiste à créer des sous-dossiers dans le dossier \Temp, en utilisant l'<i>ID d'ouverture de session</i> comme nom de sous-dossier. Par exemple, si la variable d'environnement TEMP pointe vers C:\Temp, le dossier temporaire affecté à l'<i>ID d'ouverture de session</i>&nbsp;4 de l'utilisateur est C:\Temp\4. En utilisant la commande <b>flattemp</b>, vous pouvez pointer directement vers le dossier \Temp et empêcher la création de sous-dossiers. Ceci est particulièrement utile lorsque vous souhaitez que les dossiers temporaires des utilisateurs soient contenus dans des répertoires de base, sur un lecteur local de serveur Terminal Server ou sur un lecteur de partage réseau. N'utilisez cette commande que lorsque chaque utilisateur dispose d'un dossier temporaire séparé. Pour plus d'informations sur l'utilisation de dossiers temporaires par session, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour utiliser des dossiers temporaires séparés pour chaque session</a>.
+
+	</li>
+
+    <li>
+
+    Vous devez disposer de privilèges d'administrateur pour exécuter la commande <b>flattemp</b>.
+
+    </li>
+
+    <li>
+
+    Des erreurs liées aux applications risquent de se produire si le répertoire temporaire de l'utilisateur se trouve sur un lecteur réseau. Cette situation peut se produire lorsque le partage réseau est momentanément inaccessible. Étant donné que les fichiers temporaires de l'application sont soit inaccessibles soit désynchronisés, le répertoire temporaire réagit comme si le disque s'était arrêté. Il est déconseillé de placer un répertoire temporaire sur un lecteur réseau. Par défaut, il est préférable de conserver les répertoires temporaires sur le disque dur local. Si vous observez, pour certaines applications, un comportement inattendu ou des erreurs liées à l'endommagement du disque, stabilisez votre réseau ou déplacez les répertoires temporaires vers le disque dur local.
+
+    </li>
+
+	<li>
+
+    Les paramètres de la commande <b>flattemp</b> sont ignorés si vous désactivez l'utilisation de dossiers temporaires séparés par session. Cette option est définie dans la configuration des services Terminal Server.
+
+    </li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+

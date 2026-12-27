@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Arp</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Arp</h1>
+
+
+
+<p>Affiche et modifie les entrées du cache ARP (Address Resolution Protocol), qui contient une ou plusieurs tables permettant de stocker les adresses IP et leurs adresses physiques Ethernet ou Token Ring résolues. À chaque carte réseau Ethernet ou Token Ring installée sur l'ordinateur correspond une table distincte. Utilisée sans paramètres, la commande <b>arp</b> affiche de l'aide. </p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>arp</b> <wbr>[<b>-a </b>[<i>AdrInet</i>] [<b>-N</b> <i>AdrIface</i>]] <wbr>[<b>-g </b>[<i>AdrInet</i>] [<b>-N</b> <i>AdrIface</i>]] <wbr>[<b>-d</b> <i>AdrInet</i> [<i>AdrIface</i>]] <wbr>[<b>-s</b> <i>AdrInet AdrEther</i> [<i>AdrIface</i>]]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>-a</b> [<i>AdrInet</i>] [<b>-N</b> <i>AdrIface</i>]</dt>
+
+
+
+	<dd>Affiche les tables en cours du cache ARP de toutes les interfaces. Pour afficher l'entrée du cache ARP d'une adresse IP spécifique, utilisez la syntaxe <b>arp -a</b> en affectant au paramètre <i>AdrInet</i> une adresse IP. Pour afficher la table du cache ARP d'une interface spécifique, utilisez la syntaxe <b>-N</b> <i>AdrIface</i> en affectant au paramètre <i>AdrIface</i> l'adresse IP attribuée à l'interface. Le paramètre <b>-N</b> tient compte de la casse.</dd>
+
+	
+
+	<dt><b>-g</b> [<i>AdrInet</i>] [<b>-N</b> <i>AdrIface</i>]</dt>
+
+
+
+	<dd>Identique à <b>-a</b>.</dd>
+
+
+
+	<dt><b>-d</b> <i>AdrInet</i> [<i>AdrIface</i>]</dt>
+
+
+
+	<dd>Supprime une entrée correspondant à une adresse IP spécifique, représentée par <i>AdrInet</i>. Pour supprimer une entrée dans une table correspondant à une interface spécifique, utilisez le paramètre <i>AdrIface</i>, en lui affectant l'adresse IP attribuée à l'interface. Pour supprimer toutes les entrées, utilisez le caractère générique astérisque (*) à la place de <i>AdrIface</i>.</dd>
+
+		
+
+	<dt><b>-s</b> <i>AdrInet AdrEther</i> [<i>AdrIface</i>]</dt>
+
+
+
+	<dd>Ajoute dans le cache ARP une entrée statique qui résout l'adresse IP <i>AdrInet</i> en l'adresse physique <i>AdrEther</i>. Pour ajouter une entrée statique du cache ARP dans la table d'une interface spécifique, utilisez le paramètre <i>AdrIface</i> en lui affectant une adresse IP attribuée à l'interface.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche de l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+
+
+<ul>
+
+<li>
+
+Les adresses IP de <i>AdrInet</i> et <i>AdrIface</i> sont exprimées en notation décimale à points.
+
+</li>
+
+<li>
+
+L'adresse physique de <i>AdrEther</i> se compose de six octets exprimés en notation hexadécimale et séparés par des traits d'union (par exemple, 00-AA-00-4F-2A-9C).
+
+</li>
+
+<li>
+
+Les entrées ajoutées à l'aide du paramètre <b>-s</b> sont statiques et n'ont pas de durée de vie limitée dans le cache ARP. Elles sont supprimées si le protocole TCP/IP est arrêté et démarré. Pour créer des entrées statiques définitives dans le cache ARP, placez les commandes <b>arp</b> appropriées dans un fichier de commandes et utilisez <b>Tâches planifiées</b> pour exécuter le fichier de commandes au démarrage.
+
+</li>
+
+    <li>
+
+    Cette commande est disponible uniquement si le protocole <b>Internet Protocol (TCP/IP)</b> est installé comme composant dans les propriétés d'un adaptateur réseau dans <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>.  
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher les tables du cache ARP de toutes les interfaces, tapez&nbsp;:</p>
+
+<p><b>arp -a</b></p>
+
+
+
+<p>Pour afficher la table du cache ARP de l'interface dont l'adresse IP est 10.0.0.99, tapez&nbsp;:</p>
+
+<p><b>arp -a -N 10.0.0.99</b></p>
+
+
+
+<p>Pour ajouter dans le cache ARP une entrée statique qui résout l'adresse IP 10.0.0.80 en l'adresse physique 00-AA-00-4F-2A-9C, tapez&nbsp;:</p>
+
+<p><b>arp -s 10.0.0.80 00-AA-00-4F-2A-9C</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="schtasks.htm">Schtasks</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 

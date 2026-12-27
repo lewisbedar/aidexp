@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Assigning a User Account or Group to a Role</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h3><a name="_comad_assigning_a_user_account_or_group_to_a_role"></a>Attribution d'un compte d'utilisateur ou d'un groupe d'utilisateurs à un rôle</h3>
+
+<p>L'outil d'administration Services de composants vous permet de remplir un rôle à l'aide de comptes d'utilisateurs ou de groupes d'utilisateurs. La méthode par défaut pour attribuer un compte d'utilisateur à un rôle consiste à attribuer le compte d'utilisateur à un groupe Microsoft&reg; Windows&reg;, puis à attribuer le groupe au rôle. L'utilisation de groupes Windows pour remplir les rôles facilite la gestion d'une grande quantité d'utilisateurs. Dans l'aide en ligne de l'outil d'administration Gestion de l'ordinateur, consultez la rubrique «&nbsp;Utilisateurs et groupes locaux&nbsp;» pour plus d'informations sur la création d'un groupe Windows ou l'attribution d'un compte d'utilisateur à un groupe Windows. </p>
+
+<p class="indent"><b><b>Remarque&nbsp;&nbsp;&nbsp;</b></b>Pour autoriser les utilisateurs réseau non authentifiés à exécuter une application COM+, les rôles de l'application doivent inclure l'utilisateur Anonyme. Dans Windows&nbsp;Server&nbsp;2003, l'utilisateur Anonyme n'est, par défaut, pas inclus dans le groupe Tout&nbsp;le&nbsp;monde. </p>
+
+<p>Après avoir attribué le compte d'utilisateur au groupe Windows adéquat, suivez les étapes ci-dessous pour attribuer le groupe Windows au rôle.</p>
+
+<p><b>Pour attribuer un groupe Windows à un rôle de sécurité</b>
+
+<ol>
+	<li>Dans l'arborescence de la console de l'outil d'administration Services de composants, recherchez l'application COM+ contenant le rôle auquel vous voulez ajouter le compte d'utilisateur ou le groupe d'utilisateurs. Dans l'arborescence de la console, développez l'affichage jusqu'à ce que les rôles de l'application soient visibles. <br><br></li>
+
+	<li>Recherchez le rôle auquel vous voulez ajouter le compte d'utilisateur ou le groupe d'utilisateurs. 
+<p class="atl"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Si le rôle recherché ne se trouve pas dans le dossier <b>Rôles</b>, cela signifie qu'il n'a pas été ajouté à l'application. Il doit y être ajouté par le développeur avant que vous puissiez attribuer des comptes d'utilisateurs au rôle.</p></li>
+
+	<li>Cliquez avec le bouton droit sur le dossier <b>Utilisateurs</b> du rôle, pointez sur <b>Nouveau</b>, puis cliquez sur Utilisateur. <br><br></li>
+
+	<li>Dans le volet inférieur de la fenêtre <b>Sélectionner les utilisateurs ou les groupes</b>, tapez le nom qualifié complet de l'utilisateur ou du groupe que vous voulez ajouter. Si vous ne connaissez pas son nom, cliquez sur le bouton <b>Avancé</b>, puis sur <b>Rechercher</b> afin d'afficher la liste des utilisateurs et des groupes d'utilisateurs du domaine sélectionné. Sélectionnez un utilisateur ou un groupe dans la liste <b>Nom (RDN)</b>, puis cliquez sur <b>OK</b>.<br><br></li>
+
+	<li>Répétez l'étape&nbsp;4 pour ajouter plusieurs comptes d'utilisateurs ou groupes d'utilisateurs.<br><br></li>
+
+	<li>Lorsque vous avez terminé d'ajouter des comptes d'utilisateurs et des groupes d'utilisateurs au rôle, cliquez sur <b>OK</b>. </li>
+</ol>
+
+<p>Une icône s'affiche dans le dossier <b>Utilisateurs</b> pour chacun des comptes d'utilisateurs ou groupes d'utilisateurs que vous avez attribués au rôle. La nouvelle adhésion aux rôles est prise en compte au prochain démarrage de l'application.</p>
+<br>
+</body>
+</html>

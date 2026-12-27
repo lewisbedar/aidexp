@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de volumes RAID-5</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wr_sag_diskconcepts_18"></a>Utilisation de volumes RAID-5</h1>
+
+
+
+<p>Un volume RAID-5 est un volume à tolérance de pannes dont les données et la <a class="glossaire" role="button" tabindex="0" title="Valeur calculée utilisée pour reconstituer des données après une défaillance. Les volumes RAID-5 agrègent par bande les données et la parité de manière intermittente sur un jeu de disques. En cas de défaillance d&#x27;un disque, certains systèmes d&#x27;exploitation recréent les données sur le disque défaillant à partir des informations de parité et des données des bons disques.">parité</a> sont agrégées par bande de façon intermittente sur trois disques physiques ou davantage. En cas de défaillance d'une partie d'un disque physique, vous pouvez recréer les données qu'elle contenait, à partir de la parité et des données restantes. Les volumes RAID-5 constituent une bonne solution de redondance des données dans le cadre d'un environnement informatique dont l'essentiel des activités consiste à lire des données.</p>
+
+
+
+<p>Les volumes RAID-5 offrent de meilleures performances en lecture que les <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">volumes en miroir</a>. Toutefois, s'il manque un membre (lorsqu'un disque est en panne par exemple), les performances de lecture se dégradent car il est nécessaire de récupérer les données avec les informations de parité. Néanmoins, cette stratégie est préférable aux volumes en miroir dans le cas de programmes nécessitant une redondance des données et utilisés principalement pour des opérations de lecture. Les performances d'écriture sont réduites par le calcul de parité. De plus, une opération d'écriture nécessite trois fois plus de mémoire qu'une opération de lecture lors d'un fonctionnement normal. De plus, en cas de défaillance d'un volume, la lecture requiert au moins trois fois plus de mémoire qu'avant la panne. Ces deux conditions découlent du calcul de parité.</p>
+
+
+
+<p>Les volumes RAID-5 contiennent un bloc de parité par bande. Par conséquent, vous devez utiliser au moins trois disques, au lieu de deux, pour permettre l'enregistrement des informations de parité. Les bandes de parité sont distribuées sur tous les volumes pour équilibrer la charge E/S.</p>
+
+
+
+<p>RAID-5 offre la redondance de données pour le prix d'un seul disque supplémentaire pour le volume. Toutefois, la récupération après défaillance d'un disque d'un volume RAID-5 prend plus de temps qu'avec un volume en miroir. Lorsque vous souhaitez récupérer l'espace d'un volume RAID-5 pour d'autres usages, n'oubliez pas de sauvegarder d'abord les informations qu'il contient si vous souhaitez les réutiliser. Supprimez ensuite le volume.</p>
+
+
+
+<p>Les volumes RAID-5 ne sont pas disponibles sur <noloc><span class="reuse" id="personal">XOX</span></noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc> et ne peuvent pas être mis en miroir ou étendus. Vous pouvez toutefois utiliser un ordinateur exécutant <noloc><span class="reuse" id="pro">XOX</span></noloc> pour créer des volumes RAID-5 sur des ordinateurs distants exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc> ou <noloc>Windows&nbsp;2000 Datacenter Server</noloc>.</p>
+
+
+
+<p>Pour connaître les procédures de création et de réparation des volumes RAID-5, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gérer les volumes RAID-5</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 

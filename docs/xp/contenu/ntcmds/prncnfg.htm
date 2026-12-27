@@ -1,0 +1,351 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Prncnfg.vbs</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Prncnfg.vbs</h1>
+
+
+
+<p>Configure une imprimante ou affiche les informations de configuration d'une imprimante. Utilisée sans paramètres, <b>prncnfg.vbs</b> affiche l'aide de la ligne de commande correspondant à la commande <b>prncnfg.vbs</b>.
+
+</p>
+
+
+
+<p><a class="deplier" href="#">Pour afficher les informations de configuration d'une imprimante</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prncnfg.vbs</b> <b>-g</b> [<b>-s</b> <i>OrdinateurDistant</i>]<wbr> <b>-p</b> <i>NomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-g</b></dt>
+
+<dd>Requis. Spécifie que vous voulez afficher les informations de configuration d'une imprimante.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant qui gère l'imprimante pour laquelle vous voulez afficher les informations. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante pour laquelle vous voulez afficher des informations.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur qui héberge l'imprimante pour laquelle vous voulez afficher des informations, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour afficher les informations de configuration d'une imprimante nommée ImprimanteCouleur_2 dont la file d'impression est hébergée par l'ordinateur distant nommé ServeurHR, tapez&nbsp;:</p>
+
+<p><b>cscript prncnfg.vbs -g -s ServeurHR -p ImprimanteCouleur_2</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour configurer une imprimante</a></p>
+
+<div class="expand">
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prncnfg.vbs</b> <b>-t</b> [<b>-s </b><i>OrdinateurDistant</i>] <b>-p</b> <i>NomImprimante</i> <wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] [<b>-r</b> <i>NomPort</i>]<wbr> [<b>-l</b> <i>Emplacement</i>] [<b>-m</b> <i>Commentaire</i>] <wbr>[<b>-h</b> <i>NomPartage</i>] [<b>-f</b> <i>TexteSéparation</i>] [<b>-y</b> <i>TypeDonnées</i>] <wbr>[<b>-st</b> <i>HeureDébut</i>] [<b>-ut</b> <i>HeureFin</i>] [<b>-o</b> <i>Priorité</i>] [<b>-i</b> <i>PrioritéParDéfaut</i>]<wbr> [{<b>+</b> | <b>-</b>}<b>shared</b>] [{<b>+</b> | <b>-</b>}<b>direct</b>] [{<b>+</b> | <b>-</b>}<b>published</b>] [{<b>+</b> | <b>-</b>}<b>hidden</b>] [{<b>+</b> | <b>-</b>}<b>rawonly</b>] [{<b>+</b> | <b>-</b>}<b>queued</b>]<wbr> [{<b>+</b> | <b>-</b>}<b>keepprintedjobs</b>] [{<b>+</b> | <b>-</b>}<b>workoffline</b>] [{<b>+</b> | <b>-</b>}<b>enabledevq</b>] [{<b>+</b> | <b>-</b>}<b>docompletefirst</b>]<wbr>[{<b>+</b> | <b>-</b>}<b>enablebidi</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-t</b></dt>
+
+<dd>Requis. Spécifie que vous voulez configurer une imprimante.</dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant qui gère l'imprimante que vous voulez configurer. Si vous ne spécifiez aucun ordinateur, l'imprimante est configurée sur l'ordinateur local.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom de l'imprimante que vous voulez configurer.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur sur lequel vous voulez configurer une imprimante, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-r</b> <i>NomPort</i></dt>
+
+<dd>Spécifie le port auquel l'imprimante est connectée. S'il s'agit d'un port parallèle ou série, utilisez l'ID du port (par&nbsp;exemple,&nbsp;LPT1&nbsp;ou&nbsp;COM1). S'il s'agit d'un port TCP/IP, utilisez le nom de port que vous avez spécifié lors de l'ajout du port. 
+
+Pour plus d'informations, consultez la section Rubriques connexes.
+
+</dd>
+
+<dt><b>-l</b> <i>Emplacement</i></dt>
+
+<dd>Spécifie l'emplacement de l'imprimante, tel que «&nbsp;Salle de photocopie&nbsp;».</dd>
+
+<dt><b>-m</b> <i>Commentaire</i></dt>
+
+<dd>Spécifie la chaîne de commentaire.</dd>
+
+<dt><b>-h</b> <i>NomPartage</i></dt>
+
+<dd>Spécifie le nom du partage.</dd>
+
+<dt><b>-f</b> <i>TexteSéparation</i></dt>
+
+<dd>Spécifie un fichier qui contient le texte apparaissant sur la page de séparation.</dd>
+
+<dt><b>-y</b> <i>TypeDonnées</i></dt>
+
+<dd>Spécifie les types de données que l'imprimante peut accepter. Pour plus d'informations sur les types de données, consultez la section Rubriques connexes.</dd>
+
+<dt><b>-st</b> <i>HeureDébut</i></dt>
+
+<dd>Configure l'imprimante pour une disponibilité limitée. Spécifie l'heure après laquelle l'imprimante est disponible. Si vous envoyez un document vers une imprimante lorsque celle-ci n'est pas disponible, le document est retenu (spoulé) jusqu'à ce que l'imprimante soit disponible. Vous devez utiliser une horloge de 24 heures. Par exemple, pour spécifier 11&nbsp;heures du soir, tapez <b>2300</b>.</dd>
+
+<dt><b>-ut</b> <i>HeureFin</i></dt>
+
+<dd>Configure l'imprimante pour une disponibilité limitée. Spécifie l'heure après laquelle l'imprimante n'est plus disponible. Si vous envoyez un document vers une imprimante lorsque celle-ci n'est pas disponible, le document est retenu (spoulé) jusqu'à ce que l'imprimante soit disponible. Vous devez utiliser une horloge de 24 heures. Par exemple, pour spécifier 11&nbsp;heures du soir, tapez <b>2300</b>.</dd>
+
+<dt><b>-o</b> <i>Priorité</i></dt>
+
+<dd>Spécifie une priorité que le spouler utilise pour acheminer les travaux d'impression. Une file d'attente d'impression bénéficiant d'une priorité élevée reçoit tous ses travaux avant les files d'attente dont la priorité est faible.</dd>
+
+<dt><b>-i</b> <i>PrioritéParDéfaut</i> </dt>
+
+<dd>Spécifie la priorité par défaut qui est affecté à chaque tâche d'impression.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>shared</b></dt>
+
+<dd>Spécifie si l'imprimante est partagé sur le réseau.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>direct</b></dt>	
+
+<dd>Spécifie si le document doit être envoyé directement à l'imprimante sans être spoulé.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>published</b></dt>	  
+
+<dd>Spécifie si l'imprimante doit être publiée dans Active Directory. Si vous publiez l'imprimante, d'autres utilisateurs peuvent effectuer une recherche en fonction de son emplacement et des ses fonctions (par exemple impression couleur et agrafage).</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>hidden</b></dt>	  
+
+<dd>Fonction réservée.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>rawonly</b></dt>	  
+
+<dd>Spécifie si seuls les travaux d'impression de données brutes peuvent être envoyés sur cette imprimante.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>queued</b></dt>	  
+
+<dd> Spécifie que l'imprimante ne doit pas commencer l'impression avant que la dernière page du document soit spoulée. Le programme d'impression n'est pas disponible tant que le document n'est pas complètement imprimé. Cependant, l'utilisation de cette option garantit la disponibilité de l'intégralité du document pour l'imprimante. </dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>keepprintedjobs</b></dt>	  
+
+<dd>Spécifie que le spouleur doit conserver les documents une fois qu'ils ont été imprimés. Lorsque vous activez cette option, vous pouvez resoumettre un document à l'imprimante à partir de la file d'attente d'impression au lieu du programme d'impression.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>workoffline</b></dt>	  
+
+<dd>Spécifie que vous devez être en mesure d'envoyer des travaux d'impression à la file d'attente d'impression même si votre ordinateur n'est pas connecté au réseau.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>enabledevq</b></dt>	  
+
+<dd>Spécifie si les travaux d'impression qui ne correspondent pas à la configuration de l'imprimante (par exemple des fichiers PostScript envoyés à des imprimantes non&nbsp;PostScript) doivent être conservés dans la file d'attente au lieu d'être imprimés.</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>docompletefirst</b></dt>	  
+
+<dd>Spécifie si le spouleur doit envoyer à la file d'attente appropriée les travaux d'impression avec une priorité faible qui ont été spoulés avant d'envoyer à la même file d'attente les travaux d'impression avec une priorité élevée qui n'ont pas été spoulés. Si cette option est activée et si aucun document n'a été intégralement spoulé, l'imprimante enverra les documents de taille importante avant d'envoyer les documents de faible taille. Vous devez activer cette option si vous souhaitez optimiser l'efficacité de l'imprimante au dépend de la priorité des travaux d'impression. Si cette option est désactivée, le spouleur envoie toujours les travaux dont la priorité est élevée aux files d'attente d'impression respectives.
+
+</dd>
+
+<dt>{<b>+</b> | <b>-</b>}<b>enablebidi</b></dt>	  
+
+<dd>Spécifie que l'imprimante envoie des informations d'état au spouleur.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script qui est situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour configurer une imprimante appelée ImprimanteCouleur_2 pour que le spouleur de l'ordinateur appelé ServeurHR conserve les travaux d'impression une fois qu'ils ont été imprimés, tapez&nbsp;: </p>
+
+<p><b>cscript prncnfg.vbs -t -s ServeurHR -p ImprimanteCouleur_2 +conservertravauximpression</b></p>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Pour modifier le nom d'une imprimante</a></p>
+
+<div class="expand">
+
+	
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>cscript prncnfg.vbs</b> <b>-x</b><wbr> [<b>-s</b> <i>OrdinateurDistant</i>] <b>-p</b> <i>NomImprimante</i> <b>-z</b> <i>NouveauNomImprimante</i><wbr> [<b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i>] </nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>-x</b></dt>
+
+<dd>Requis. Spécifie que vous voulez changer le nom d'une imprimante. </dd>
+
+<dt><b>-s</b> <i>OrdinateurDistant</i></dt>
+
+<dd>Spécifie le nom de l'ordinateur distant qui gère l'imprimante que vous voulez renommer. Si vous ne spécifiez aucun ordinateur, l'ordinateur local est utilisé.</dd>
+
+<dt><b>-p</b> <i>NomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nom actuel de l'imprimante.</dd>
+
+<dt><b>-z</b> <i>NouveauNomImprimante</i></dt>
+
+<dd>Requis. Spécifie le nouveau nom de l'imprimante.</dd>
+
+<dt><b>-u</b> <i>NomUtilisateur</i> <b>-w</b> <i>Mot de passe</i></dt>
+
+<dd>Spécifie un compte avec des autorisations de connexion à l'ordinateur qui héberge l'imprimante que vous voulez renommer, en utilisant les services WMI (Windows&nbsp;Management&nbsp;Instrumentation). Tous les membres du groupe Administrateurs de cet ordinateur bénéficient de ces autorisations, mais les autorisations peuvent également être octroyées à d'autres utilisateurs. Si vous ne spécifiez aucun compte, vous devez avoir ouvert une session sur un compte bénéficiant de ces autorisations pour que la commande fonctionne. Pour plus d'informations sur WMI, consultez la section Rubriques connexes.</dd>
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+	
+
+<h2>Remarques</h2>
+
+<ul><li>Cette commande lance un script situé dans le répertoire <i>racinesystème</i>\system32. Vous devez taper cette commande à l'invite de commandes en utilisant ce répertoire comme répertoire actuel, ou vous devez taper le chemin d'accès complet à ce répertoire au début de la commande <b>cscript</b>.</li>
+
+<li>Si les informations que vous fournissez contiennent des espaces, insérez le texte entre guillemets (par exemple <b>&quot;</b><i>Nom Ordinateur</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+<h2>Exemple</h2>
+
+<p>Pour remplacer le nom d'une imprimante ImprimanteCouleur_2 par ImprimanteCouleur_3 sur l'ordinateur distant appelé ServeurHR, tapez&nbsp;:</p>
+
+<p><b>cscript prncnfg.vbs -x -s ServeurHR-p ImprimanteCouleur_2 -z ImprimanteCouleur_3</b></p>
+
+</div>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="prndrvr.htm">Prndrvr.vbs</a></li><li><a href="prnjobs.htm">Prnjobs.vbs</a></li><li><a href="prnmngr.htm">Prnmngr.vbs</a></li><li><a href="prnport.htm">Prnport.vbs</a></li><li><a href="prnqctl.htm">Prnqctl.vbs</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="../newfeat1/windows_wmi_overview.htm">Vue d&#x27;ensemble de l&#x27;infrastructure WMI</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+
+ 

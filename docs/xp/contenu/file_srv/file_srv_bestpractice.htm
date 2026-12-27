@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Méthodes conseillées</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1>Méthodes conseillées</h1>
+
+<ul>
+<li><b>Définissez des autorisations à l'aide des autorisations du système de fichiers NTFS ou du contrôle d'accès.</b></li>
+	<p><a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> et le contrôle d'accès offrent une meilleure sécurité que les seules autorisations de dossiers partagés.</p>
+	<p>Pour plus d'informations, consultez&nbsp;:</p>
+	<ul>
+		<li><a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">NTFS</a></li>
+		<li><a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Contrôle d'accès</a></li>
+	</ul>
+	
+<li><b>Attribuez des autorisations à des groupes et non à des comptes d'utilisateurs.</b></li>
+<p>L'affectation d'autorisations à des groupes simplifie la gestion des ressources partagées, car dans ce cas vous ne devez refuser des autorisations que lorsque cela s'avère nécessaire pour remplacer les autorisations déjà appliquées. Dans la plupart des cas, vous devez refuser des autorisations uniquement pour un utilisateur ou un groupe spécifique. Pour refuser tous les accès à une ressource partagée, refusez l'autorisation Contrôle total.</p>
+
+<li><b>Attribuez les autorisations les plus restrictives permettant toujours aux utilisateurs d'effectuer les tâches requises.</b></li>
+	<p>Par exemple, si les utilisateurs ont besoin uniquement de lire des informations dans un dossier, et ne devront jamais supprimer, créer ou modifier des fichiers, attribuez l'autorisation Lecture.</p>
+
+<li><b>Organisez les ressources de telle manière que les objets présentant des exigences de sécurité identiques se trouvent dans un même dossier.</b></li>
+	<p>Par exemple, si les utilisateurs ont besoin de l'autorisation Lecture pour divers dossiers d'applications, stockez ces dossiers d'applications dans un même dossier parent. Puis, partagez le dossier parent plutôt que chaque dossier d'application individuel. Remarquez que si vous devez changer l'emplacement d'une application, vous devez réinstaller celle-ci.</p>
+
+<li><b>Utilisez des noms courts et intuitifs pour les ressources partagées.</b></li>
+	<p>Vous garantissez ainsi l'identification et l'accès faciles des ressources par les utilisateurs et tous les systèmes d'exploitation clients.</p>
+
+<li><b>Afin d'éviter des problèmes liés à l'accès aux ressources réseau, ne refusez pas d'autorisations au groupe Tout le monde.</b></li>
+	<p>Le groupe Tout le monde comprend tous ceux qui ont accès aux ressources réseau, notamment le compte Invité, à l'exception du groupe Ouverture de session anonyme. Pour plus d'informations, consultez&nbsp;:</p>
+	<ul>
+		<li><a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Paramètres de sécurité par défaut</a></li>
+		<li><a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Différences dans les paramètres de sécurité par défaut</a></li>
+	</ul>
+
+<li><b>Lors du partage d'applications, organisez toutes les applications partagées dans un même dossier.</b></li>
+	<p>L'organisation de toutes les applications dans un même dossier partagé simplifie l'administration, car il n'y a alors qu'un seul emplacement d'installation et de mise à niveau des logiciels.</p>
+
+<li><b>Limitez l'appartenance au groupe Administrateurs et accordez-lui l'autorisation Contrôle total.</b></li>
+	<p>Cela permet aux administrateurs de gérer les logiciels d'applications et de contrôler les autorisations des utilisateurs.</p>
+
+<li><b>Limitez les autorisations pour le groupe Tout le monde, qui comprend tous ceux qui ont accès aux ressources réseau, notamment le compte Invité.</b></li>
+	<p>Accordez plutôt l'autorisation Lecture au groupe Utilisateurs, qui comprend uniquement les comptes d'utilisateurs que vous créez.</p>
+
+<li><b>Utilisez des dossiers de données centralisés.</b></li>
+	<p>Les dossiers de données centralisés vous permettent de gérer des ressources et de sauvegarder des données de manière aisée.</p>
+
+<li><b>Utilisez un pare-feu.</b></li>
+	<p>Il est particulièrement important d'utiliser un <a class="glossaire" role="button" tabindex="0" title="Ensemble de matériels et logiciels qui constitue un système de sécurité, en règle générale pour empêcher les accès non autorisés provenant de l&#x27;extérieur sur un réseau interne ou un intranet. Un pare-feu empêche les communications directes entre les ordinateurs du réseau et les ordinateurs externes en faisant passer les communications par un serveur proxy en dehors du réseau. Ce serveur proxy détermine s&#x27;il n&#x27;est pas dangereux de laisser passer un fichier sur le réseau. Un pare-feu est également appelé une passerelle de sécurité.">pare-feu</a> sur les ordinateurs exécutant Windows&nbsp;XP Professionnel et qui ne sont pas joints à un domaine, et sur les ordinateurs exécutant Windows&nbsp;XP Édition familiale, afin d'empêcher l'accès aux ressources partagées via Internet.</p>
+
+<li><b>Accordez des autorisations d'accès par le biais de comptes d'utilisateurs de domaine.</b></li>
+	<p>Accordez l'accès aux ressources partagées par le biais de comptes d'utilisateurs de domaine plutôt que par le biais de comptes d'utilisateurs locaux sur les ordinateurs exécutant Windows&nbsp;XP Professionnel et qui sont connectés à un domaine. Vous centralisez ainsi l'administration des autorisations des ressources partagées.</p>
+ 
+</ul>
+
+</body>
+</html>

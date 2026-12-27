@@ -1,0 +1,147 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Partager un dossier ou un lecteur</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<p class="ProcLabel">Pour partager un dossier ou un lecteur</p>
+
+<p><a class="deplier" href="#">Utilisation de Dossiers partagés</a></p>
+
+<div class="expand">	
+<ol>
+	<li><noloc><span class="reuse" id="para13">XOX</span></noloc></li>
+	<li>Dans l'arborescence de la console, cliquez sur <b>Partages</b>.</li>
+	<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Outils système</li> 
+			<li class="branch">Dossiers partagés</li> 
+			<li class="branch">Partages</li>
+		</ul>
+	</div>
+	<li>Dans le menu <b>Action</b>, cliquez sur <b>Nouveau partage de fichiers</b>.</li>
+	<li>Suivez les étapes définies dans <b>Créer un dossier partagé</b>.
+	<p>Des messages vous invitent à sélectionner un dossier ou un lecteur, taper un nouveau nom de partage et une description de la ressource partagée, et définir des autorisations. Après avoir fourni ces informations, cliquez sur <b>Terminer</b>.</p></li>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+	<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+	<li>Vous devez être un membre du groupe Administrateurs ou Utilisateurs avec pouvoir pour utiliser Dossiers partagés.</li>
+</ul>
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'Explorateur Windows</a></p>
+
+<div class="expand">	
+
+	<p>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>, puis recherchez le dossier ou le lecteur partagé auquel vous voulez ajouter un nouveau nom de partage.</p>
+	
+		<p>Si vous êtes connecté à un domaine, effectuez l'une des actions suivantes&nbsp;:</p>
+		<ol>
+			<li>Cliquez avec le bouton droit sur le dossier ou le lecteur partagé, puis cliquez sur <b>Partage et sécurité</b>.</li>
+			<li>Cliquez sur <b>Partager ce dossier</b>.</li>
+			<li>Choisissez les autres options souhaitées, puis cliquez sur <b>OK</b>.</li>
+		</ol>
+		
+		<p>Si vous n'êtes pas connecté à un domaine ou si vous utilisez Windows&nbsp;XP Édition familiale, effectuez l'une des actions suivantes&nbsp;:</p>
+		<ol>
+			<li>Cliquez avec le bouton droit sur le dossier ou le lecteur partagé, puis cliquez sur <b>Propriétés</b>.</li>
+			<li>Sous l'onglet <b>Partage</b>, cliquez sur <b>Partager ce dossier sur le réseau</b>.</li>
+			<li>Choisissez les autres options souhaitées, puis cliquez sur <b>OK</b>.</li>
+		</ol>
+	
+
+
+
+<p class="note">Remarque</p>
+<ul>
+    <li><noloc><span class="smart" id="para15">XOX</span></noloc></li>
+</ul>
+
+</div>
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+	<li>Tapez la commande&nbsp;:
+	<p><b>net share</b> <i>nom_partage=lecteur:chemin</i></p>
+	 </li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><b>net share</b></td>
+<td>Crée, supprime ou affiche des ressources partagées.</td>
+</tr>
+<tr>
+<td><i>nom_partage=lecteur:chemin</i></td>
+<td>Nom réseau de la ressource partagée et son chemin d'accès absolu.</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>net help share</b></p>
+</li>
+</ul>
+
+</div><p class="note">Remarques</p>
+<ul>
+    <li>Vous pouvez utiliser Dossiers partagés pour gérer les ressources partagées à la fois sur des ordinateurs locaux et distants. L'Explorateur Windows et la ligne de commande vous permettent de gérer des ressources partagées uniquement sur votre ordinateur local.</li>
+	<li>Pour masquer la ressource partagée aux autres utilisateurs, faites suivre le nom de la ressource partagée du caractère <b>$</b>. Les utilisateurs peuvent alors mapper un lecteur vers cette ressource partagée, mais ils ne peuvent pas voir la ressource partagée dans l'Explorateur Windows ou le Poste de travail, ou en utilisant la commande <b>net view</b> sur l'ordinateur distant. Pour plus d'informations sur cette commande, consultez <a id="specLoc" href="../ntcmds/net_view.htm">Net view</a>.</li>
+	<li>Vous devez disposer des autorisations appropriées pour effectuer cette procédure.</li>
+</ul>
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="file_srv_overview.htm">Vue d&#x27;ensemble de Dossiers partagés</a></li><li><a href="../mmc/mmc_topnode.htm">Microsoft Management Console</a></li><li><a href="../ntcmds/net_share.htm">Net share</a></li></ul></p>
+
+
+</body>
+</html>
+
+
+
+
+
+
+ 
+
+ 

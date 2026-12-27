@@ -1,0 +1,215 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv4</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Trafic IPv6 entre nœuds de sous-réseaux différents d'une interconnexion IPv4</h1>
+
+
+<p>
+Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> fournit les méthodes suivantes pour la communication entre les noeuds IPv6 de différents sous-réseaux d'un réseau d'interconnexion IPv4&nbsp;:
+</p>
+
+<ul>
+<li>
+Utilisation d'adresses compatibles IPv4
+</li>
+<li>
+Utilisation d'adresses ISATAP (Intrasite Automatic Tunnel Addressing Protocol)
+</li>
+<li>
+Utilisation de 6over4
+</li>
+<p>6over4 requiert que le réseau d'interconnexion IPv4 soit compatible avec la multidiffusion. Étant donné que la plupart des réseaux IPv4 ne sont pas compatibles avec la multidiffusion, 6over4 est rarement utilisé. Pour plus d'informations sur 6over4, consultez <a id="specLoc" href="sag_ip_v6_ovr_features.htm">Fonctionnalités du protocole IPv6 pour Windows&nbsp;XP</a> et le document RFC&nbsp;2529.</p>
+<li>
+Utilisation de 6to4
+</li>
+<p>Bien que 6to4 soit essentiellement conçu pour permettre la communication entre sites 6to4 compatibles IPv6 distincts, les hôtes 6to4 qui utilisent le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> peuvent également utiliser les adresses 6to4 et le tunneling 6to4 pour communiquer via un intranet IPv4 ou Internet. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf2.htm">Trafic IPv6 entre nœuds dans des sites différents par Internet&nbsp;(6to4)</a>.</p>
+</ul>
+
+<p>
+Dans tous les cas ci-dessus, bien que le trafic IPv6 soit traité comme la charge utile d'un paquet IPv4 (l'infrastructure IPv4 étant considérée comme une couche liaison IPv6), il conserve sa qualité de trafic IPv6. Les applications qui utilisent les adresses associées à ces méthodes recourent aux mêmes fonctions de sockets Windows que si des adresses IPv6 globales et une infrastructure IPv6 étaient utilisées. Vous pouvez utiliser ces méthodes afin de tester les fonctionnalités IPv6 pour vos applications sans déployer de routeurs IPv6 au sein de votre entreprise.
+</p>
+
+
+<h2>Utilisation d'adresses compatibles IPv4</h2>
+
+<p>
+Les adresses compatibles IPv4 dérivées des adresses IPv4 publiques permettent de connecter des sites ou hôtes IPv6 via l'infrastructure Internet IPv4 existante. Lorsque le trafic IPv6 est associé à des adresses compatibles IPv4, il n'est pas nécessaire d'ajouter des routeurs IPv6. Le trafic est encapsulé avec un en-tête IPv4.
+</p>
+
+<p>
+L'illustration suivante montre la configuration de deux noeuds sur des sous-réseaux distincts utilisant des adresses compatibles IPv4 pour communiquer via un routeur IPv4.
+</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation d'adresses compatibles IPv4 pour communiquer via un routeur IPv4</a></span>
+
+<span class="printonly"><img src="../ntart/s16ag_ip6.gif"></span>
+
+<p>
+Par défaut, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> configure automatiquement des adresses compatibles IPv4 pour les adresses IPv4 publiques sur la pseudo-interface de tunneling automatique (ID d'interface&nbsp;2). Une adresse compatible IPv4 prend la forme ::<i>w.x.y.z</i>, où <i>w.x.y.z</i> représente une adresse IPv4 publique affectée à une interface de l'ordinateur. À titre d'exemple, consultez le résultat de la commande <b>ipv6 if</b> dans la rubrique <a id="specLoc" href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a>&nbsp;; En outre, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> crée automatiquement un itinéraire ::/96 qui transmet tout le trafic utilisant des adresses compatibles IPv4 avec la pseudo-interface de tunneling automatique (ID d'interface&nbsp;2). Tout le trafic transmis par cet hôte aux destinations compatibles IPv4 est encapsulé avec un en-tête IPv4.
+</p>
+
+<p>
+Lorsque vous envoyez du trafic à une adresse compatible IPv4, il part d'une adresse compatible IPv4 puis est encapsulé avec un en-tête IPv4. Le champ Protocole de l'en-tête IPv4 a pour valeur 41, indiquant que la charge utile est un paquet IPv6. L'en-tête IPv4 permet au trafic de parcourir une infrastructure IPv4. Les adresses IPv4 incorporées dans les adresses compatibles IPv4 source et de destination d'un en-tête IPv6 deviennent les adresses IPv4 source et de destination dans l'en-tête IPv4.
+</p>
+
+<p>
+Supposons que l'hôte&nbsp;A (configuré avec l'adresse IPv4 131.107.41.17) utilise des adresses compatibles IPv4 pour envoyer du trafic IPv6 à l'hôte&nbsp;B (configuré avec l'adresse IPv4 157.60.15.93). Les adresses source et de destination des en-têtes IPv4 et IPv6 sont répertoriées dans le tableau ci-dessous.
+</p>
+
+<table width="100%">
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+<tr>
+<td>Adresse source dans l'en-tête IPv6</td>
+<td>::131.107.41.17</td>
+</tr>
+<tr>
+<td>Adresse de destination dans l'en-tête IPv6</td>
+<td>::157.60.15.93</td>
+</tr>
+<tr>
+<td>Adresse source dans l'en-tête IPv4</td>
+<td>131.107.41.17</td>
+</tr>
+<tr>
+<td>Adresse de destination dans l'en-tête IPv4</td>
+<td>157.60.15.93</td>
+</tr>
+</table>
+
+<p>
+L'infrastructure de routage IPv4 transmet le paquet depuis l'hôte&nbsp;A vers l'hôte&nbsp;B, en fonction de l'adresse de destination IPv4 157.60.15.93. Une fois reçue par l'hôte&nbsp;B, la charge utile du paquet IPv4 (le paquet IPv6) est transmise au protocole IPv6.
+</p>
+
+<p>
+Pour tester la connectivité, utilisez la commande <b>ping6</b>. Par exemple, vous utiliseriez la syntaxe suivante sur l'hôte&nbsp;A pour adresser une commande ping à l'hôte B à partir de son adresse compatible IPv4&nbsp;:</p>
+
+<p><b>ping6 ::157.60.15.93</b></p>
+
+
+<h2>Utilisation d'adresses ISATAP (Intrasite Automatic Tunnel Addressing Protocol)</h2>
+
+<p>
+Un autre mécanisme d'affectation d'adresses et de tunneling utilisable pour la communication entre noeuds IPv6/IPv4 d'un réseau IPv4 est décrit dans le document d'assistance en ligne «&nbsp;Intra-Site Automatic Tunnel Addressing Protocol (ISATAP)&nbsp;» (draft-ietf-ngtrans-isatap-<i>00</i>.txt). Ces adresses sont appelées adresses ISATAP (Intrasite Automatic Tunnel Addressing Protocol). Elles présentent la forme <i>Préfixe64Bits</i>:200:5EFE:<i>w.x.y.z</i> où&nbsp;:
+</p>
+
+<ul>
+<li>
+la partie <i>Préfixe64Bits</i> représente tout préfixe 64&nbsp;bits valide pour les adresses de monodiffusion IPv6. Cela englobe le préfixe d'adresse lien-local (FE80::/64), les préfixes site-local et les préfixes globaux&nbsp;;  
+</li>
+<li>
+la partie 200:5EFE représente l'identificateur d'interface 64&nbsp;bits global unique résultant de la combinaison de l'identificateur d'unité d'organisation (Organizational Unit Identifier, OUI) affecté à l'IANA (Internet Assigned Numbers Authority) (00-00-5E) et d'un type indiquant une adresse IPv4 incorporée (FE)&nbsp;;
+</li>
+<li>
+la partie <i>w.x.y.z</i> représente toute adresse IPv4 monodiffusion (publique ou privée).
+</li>
+</ul>
+
+<p>À l'image des adresses 6over4, 6to4 et compatibles IPv4, les adresses ISATAP possèdent une adresse IPv4 incorporée permettant de déterminer les adresses IPv4 source ou de destination dans l'en-tête IPv4 lorsque du trafic IPv6 utilisant des adresses ISATAP est envoyé via un réseau IPv4.</p>
+
+<p>Par défaut, le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> configure automatiquement l'adresse ISATAP FE80::200:5EFE:<i>w.x.y.z</i> sur la pseudo-interface de tunneling automatique pour chaque adresse IPv4 affectée au noeud. Cette adresse ISATAP lien-local permet à deux hôtes de communiquer via un réseau IPv4 en utilisant leurs adresses ISATAP mutuelles.</p>
+
+<p>Par exemple, l'hôte&nbsp;A est configuré avec l'adresse IPv4 10.40.1.29 et l'hôte&nbsp;B avec l'adresse IPv4 192.168.41.30. Lorsque le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> est exécuté, l'hôte&nbsp;A est automatiquement configuré à partir de l'adresse ISATAP FE80::200:5EFE:10.40.1.29 et l'hôte&nbsp;B est automatiquement configuré à partir de l'adresse ISATAP FE80::200:5EFE:192.168.41.30. Le tableau suivant répertorie les adresses source et de destination des en-têtes IPv4 et IPv6 impliquées lorsque l'hôte&nbsp;A envoie du trafic IPv6 à l'hôte&nbsp;B en utilisant l'adresse ISATAP de celui-ci&nbsp;:
+</p>
+
+<table width="100%">
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+<tr>
+<td>Adresse source dans l'en-tête IPv6</td>
+<td>FE80::200:5EFE:10.40.1.29</td>
+</tr>
+<tr>
+<td>Adresse de destination dans l'en-tête IPv6</td>
+<td>FE80::200:5EFE:192.168.41.30</td>
+</tr>
+<tr>
+<td>Adresse source dans l'en-tête IPv4</td>
+<td>10.40.1.29</td>
+</tr>
+<tr>
+<td>Adresse de destination dans l'en-tête IPv4</td>
+<td>192.168.41.30</td>
+</tr>
+</table>
+
+<p>Pour tester la connectivité, utilisez la commande <b>ping6</b>. Par exemple, vous utiliseriez la syntaxe suivante sur l'hôte&nbsp;A pour adresser une commande ping à l'hôte&nbsp;B à partir de son adresse ISATAP lien-local&nbsp;:</p>
+
+<p><b>ping6 FE80::200:5EFE:192.168.41.30%2</b></p>
+
+<p>La partie <b>%</b><i>IDÉtendue</i> de la commande permet de spécifier l'index de l'interface à partir de laquelle le trafic est envoyé. Dans ce cas, <b>%2</b> spécifie l'interface&nbsp;2, qui correspond à l'ID d'interface affecté à la pseudo-interface de tunneling automatique sur l'hôte&nbsp;A.</p>
+
+<p>L'utilisation d'adresses ISATAP lien-local permet aux hôtes IPv6/IPv4 d'un intranet IPv4 de communiquer entre eux mais pas avec les hôtes IPv6 situés hors du site. La communication hors site requiert la configuration suivante supplémentaire&nbsp;:</p>
+
+<ul>
+<li>
+Un hôte doit recevoir du routeur situé à la limite du site une annonce contenant un préfixe d'adresse global. Le routeur situé à la limite du site sépare l'intranet d'Internet (ou de 6bone). Il s'agit le plus souvent d'un routeur 6to4 connecté à Internet. Dès réception de l'annonce de routeur, des adresses ISATAP supplémentaires basées sur le préfixe global sont automatiquement ajoutées.
+</li>
+<p>
+Par exemple, si le site est connecté à 6bone et que l'hôte&nbsp;A reçoit le préfixe global 3000::/64 dans une annonce de routeur, l'adresse ISATAP 3000::200:5EFE:10.40.1.29 est automatiquement configurée. Sans préfixe d'adresse global et connexion à 6bone, un site peut utiliser un préfixe d'adresse global 6to4 et se connecter à d'autres sites 6to4, à des hôtes 6to4 et à 6bone en utilisant l'infrastructure Internet IPv4. Si le site utilise le préfixe d'adresse 6to4 2002:836B:1:5::/64 (basé sur l'adresse publique 131.107.0.1 et sur un SLA ID égal à 5), l'adresse ISATAP 2002:836B:1:5:200:5EFE:10.40.1.29 est automatiquement configurée.
+</p>
+<p>
+Toutefois, aucun mécanisme ne prend actuellement en charge la propagation de l'annonce de routeur entre le routeur situé à la limite du site et les hôtes ISATAP via un réseau IPv4.
+</p>
+<p>
+Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> doit être configuré manuellement pour l'adresse ISATAP globale sur la pseudo-interface de tunneling automatique (ID d'interface&nbsp;2) au moyen de la commande <b>ipv6 adu</b>. Dans l'exemple de préfixe 6to4 ci-dessus, la commande à partir de l'hôte&nbsp;A est <b>ipv6 adu 2/2002:836B:1:5:200:5EFE:10.40.1.29</b>. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_conf_manual.htm">Pour configurer le protocole IPv6 avec des adresses manuelles</a>. Le préfixe global 64&nbsp;bits, qui utilise la pseudo-interface de tunneling automatique (ID d'interface&nbsp;2), doit être ajouté manuellement à la table de routage IPv6 au moyen de la commande <b>ipv6 rtu</b>. Dans l'exemple de préfixe 6to4 ci-dessus, la commande à partir de l'hôte&nbsp;A est <b>ipv6 rtu 2002:836B:1:5::/64 2</b>. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Ajouter un itinéraire IPv6</a>.
+</p>
+<li>
+Un hôte doit posséder un itinéraire par défaut pointant vers une adresse ISATAP qui correspond à l'interface intranet du routeur situé à la limite du site.
+</li>
+<p>
+Par exemple, si l'interface intranet du routeur situé à la limite du site est configurée avec l'adresse IPv4 172.16.0.1, l'hôte&nbsp;A doit être configuré avec un itinéraire par défaut (::/0) qui utilise l'adresse ISATAP FE80::200:5EFE:172.16.0.1 comme adresse de tronçon suivant. Tout le trafic IPv6 qui correspond à cet itinéraire par défaut en tant qu'itinéraire le plus proche est ensuite encapsulé et transmis au routeur situé à la limite du site. Le routeur situé à la limite du site transmet ensuite le trafic. Si le routeur situé à la limite du site est un routeur 6to4, il encapsule le trafic IPv6 et le transmet sur Internet.
+</p>
+<p>
+Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> doit être configuré manuellement à l'aide de la commande <b>ipv6 rtu</b> pour obtenir un itinéraire par défaut (::/0) qui utilise la pseudo-interface de tunneling automatique (ID d'interface&nbsp;2) et possède une adresse de tronçon suivant définie d'après une adresse ISATAP correspondant à l'interface intranet du routeur situé à la limite du site. Dans l'exemple ci-dessus, la commande à partir de l'hôte&nbsp;A est <b>ipv6 rtu ::/0 2/FE80::200:5EFE:172.16.0.1</b>. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Ajouter un itinéraire IPv6</a>.
+</p>
+</ul>
+
+<p>Pour plus d'informations sur les configurations, consultez <a id="specLoc" href="sag_ip_v6_imp_conf_node.htm">Configurations IPv6</a>.</p>
+
+<p>Pour plus d'informations sur l'utilisation du protocole IPv6 dans un atelier de test, consultez <a id="specLoc" href="sag_ip_v6_imp_lab_node.htm">Configuration d'un atelier de test IPv6</a>.</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+</body>
+</html>
+ 
+ 

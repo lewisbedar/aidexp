@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Queued Components Administration Concepts</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_queued_components_administration_concepts"></a>Concepts d'administration de Queued Components</h1>
+
+<p>La fonctionnalité COM+ Queued Components permet à une application cliente de demander un service à une application serveur COM+. La demande du client est enregistrée dans une file d'attente sortante, que Message Queuing transmet à la file d'attente de l'application serveur. La demande est stockée dans la file d'attente de l'application serveur jusqu'à ce qu'elle puisse être traitée par cette dernière. L'illustration suivante présente la progression d'une demande Queued Components.</p>
+
+<p><img src="quecomp.gif" alt="" border="0"></p>
+
+<p class="indent"><b><b>Remarque</b></b>&nbsp;&nbsp;&nbsp;Le service Queued Components permet une communication client/serveur asynchrone, transactionnelle et authentifiée. Pour plus d'informations sur le développement de composants en file d'attente, consultez la rubrique «&nbsp;Queued Components&nbsp;» dans la section «&nbsp;Services de composants&nbsp;» dans le Kit de développement de plate-forme Microsoft (Microsoft Platform SDK).</p>
+
+<p>Lorsque vous voulez utiliser le service COM+ Queued Components, votre première tâche d'administration consiste à déterminer les applications serveur COM+ pour lesquelles vous voulez créer des files d'attente. Pour obtenir des instructions sur la création d'une file d'attente d'application, consultez <a href="adqc_76lg.htm">Spécification d'une application COM+ comme étant en file d'attente</a>.</p>
+
+<p>Si vous voulez qu'une application en file d'attente traite en continu les demandes en file d'attente, vous devez aussi activer son écouteur. Vous avez également la possibilité de mettre en file d'attente les demandes dans le temps, puis d'activer l'écouteur uniquement lorsque vous voulez commencer à les traiter. Pour activer l'écouteur d'une application en file d'attente, consultez <a href="adqc_51ki.htm">Activation de l'Écouteur Queued Components</a>.</p>
+
+<p>L'Écouteur Queued Components est multithread, ce qui signifie qu'un grand nombre de ses instances peuvent être exécutées simultanément, afin de faciliter le traitement rapide des demandes en file d'attente. Il se peut que vous constatiez que les instances obtenues de l'application serveur consomment toutes les ressources d'un ordinateur sur lequel vous pensiez que le service présenterait un impact mineur. Vous pouvez également prévoir que le traitement de ces demandes en file d'attente soit la principale fonction de l'ordinateur. Pour contrôler la consommation des ressources engendrée par une application en file d'attente donnée, vous pouvez spécifier le nombre maximal de threads d'écouteur simultanées pouvant traiter des demandes en file d'attente. Pour obtenir des instructions à ce sujet, consultez <a href="adqc_0noz.htm">Spécification du nombre maximal de threads d'écouteur pour une application en file d'attente</a>.</p>
+
+<p>Pour éviter le traitement de demandes provenant de clients non autorisés, vous pouvez exiger que chaque client présente un certificat qui prouve son identité avec chaque demande. Pour obtenir des instructions sur l'implémentation de cette précaution de sécurité, consultez <a href="adqc_7lnp.htm">Spécification du protocole d'authentification</a>. Pour obtenir des instructions sur le renouvellement du certificat d'un client, consultez <a href="adqc_1crp.htm">Renouvellement d'un certificat Message Queuing</a>.</p>
+
+<p>Une demande peut occasionnellement ne pas être traitée, en raison d'un problème avec le serveur ou avec la demande elle-même. Lorsqu'un tel problème se produit, le service Queued Components tente d'exécuter la demande à plusieurs reprises avant de la déplacer vers une file d'attente terminale, où elle demeure jusqu'à ce qu'elle soit remise manuellement en file d'attente. Pour obtenir des instructions sur la remise en file d'attente de demandes, consultez <a href="adqc_2qb6.htm">Utilisation de l'utilitaire de déplacement de messages</a>.</p>
+<br>
+</body>
+</html>

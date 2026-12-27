@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de volumes agrégés par bande</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="sag_diskconcepts_lhgr"></a>Utilisation de volumes agrégés par bande</h1>
+
+
+
+<p>Les volumes agrégés par bande sont créés en combinant les zones d'espace libre de deux ou plusieurs disques, afin de former un seul volume logique. Les volumes agrégés par bande utilisent RAID-0, qui agrège les données réparties sur plusieurs disques. Les volumes agrégés par bande ne peuvent être étendus ou mis en miroir, et n'offrent pas la <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance aux pannes</a>. Si l'un des disques contenant un volume agrégé par bande est défaillant, le volume entier échoue. Pour créer des volumes agrégés par bande, il est préférable d'employer des disques identiques en termes de taille, de modèle et de constructeur.</p>
+
+
+
+<p>Dans un volume agrégé par bande, les données sont divisées en blocs et réparties selon un ordre fixe entre tous les disques du groupe, comme dans un volume fractionné. La mise en agrégat écrit les fichiers sur les disques de sorte que les données soient ajoutées dans les disques à la même vitesse.</p>
+
+
+
+<p>Malgré leur manque de tolérance aux pannes, les volumes agrégés par bande offrent les mêmes performances que toutes les stratégies de gestion des disques de Windows en assurant des performances E/S accrues par la distribution des requêtes E/S entre les disques. Par exemple, les volumes agrégés par bande offrent de meilleures performances dans les situations suivantes&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Lecture ou écriture dans des bases de données volumineuses.</li>
+
+<li>Collecte de données à partir de sources externes à de très hauts débits.</li>
+
+<li>Chargement d'images de programmes, de bibliothèques de liaisons dynamiques (DLL) ou de bibliothèques d'exécution.</li>
+
+</ul>
+
+
+
+<p><nobr>MS-DOS</nobr>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc><span class="reuse" id="personal">XOX</span></noloc> et d'autres systèmes d'exploitation ne disposant pas de la capacité de stockage dynamique sont incapables de reconnaître les volumes agrégés par bande créés par Windows&nbsp;2000 ou <noloc><span class="reuse" id="pro">XOX</span></noloc>. Par conséquent, si vous créez un volume agrégé par bande sur un ordinateur à double amorçage, ce volume devient inutilisable par ces systèmes d'exploitation.</p>
+
+
+
+<p>Pour des instructions de création d'un volume agrégé par bande, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Créer un volume agrégé par bande</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 

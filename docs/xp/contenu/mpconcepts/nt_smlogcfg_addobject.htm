@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Ajouter des objets à un journal</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel">Pour ajouter des objets à un journal</p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez la console <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Performance</a>.</li>
+
+<li>Double-cliquez sur <b>Journaux et alertes de l'Analyseur de performances</b>, puis cliquez sur <b>Journaux de compteur</b> ou sur <b>Alertes</b>.</li>
+
+<li>Dans le volet d'informations, double-cliquez sur le journal ou l'alerte à modifier.</li>
+
+<li>Sous l'onglet <b>Général</b>, cliquez sur <b>Ajouter des objets</b>. Pour chaque objet à ajouter au journal ou à l'alerte, exécutez la procédure ci-dessous&nbsp;:</li>
+
+<ul>
+
+<li>Pour enregistrer dans le journal les objets à partir de l'ordinateur sur lequel sera exécuté le service Journaux et alertes de l'Analyseur de performances, cliquez sur <b>Utiliser les compteurs locaux de l'ordinateur</b>.
+
+<p>Ou, pour enregistrer dans le journal les objets à partir d'un ordinateur spécifique, quel que soit celui sur lequel sera exécuté le service, cliquez sur <b>Choisir les compteurs sur</b> et spécifiez le <a class="glossaire" role="button" tabindex="0" title="Nom complet d&#x27;une ressource sur un réseau. Ce nom est conforme à la syntaxe &lt;i&gt;\\nomserveur\nompartage&lt;/i&gt;, où &lt;i&gt;nomserveur&lt;/i&gt; est le nom du serveur et &lt;i&gt;nompartage&lt;/i&gt; est le nom de la ressource partagée. Les noms UNC des répertoires ou des fichiers peuvent également inclure le chemin du répertoire sous le nom de partage, avec la syntaxe suivante : &lt;br&gt;&lt;/br&gt;\\servername\sharename\répertoire\nomfichier">Universal Naming Convention (UNC) name</a> (par exemple,  \\<i>MonServeurConnexion</i>) de l'ordinateur à analyser.</p></li>
+
+<li>Dans la zone <b>Objet de performance</b>, cliquez sur un objet à analyser.</li>
+
+<li>Cliquez sur <b>Ajouter</b>.</li>
+
+</ul></ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li><noloc><span class="smart" id="performance">XOX</span></noloc></li>
+
+<li>Lors de la création d'une console d'analyse pour l'exportation, veillez à sélectionner <b>Utiliser les objets compteurs de l'ordinateur local</b>. Sinon, les journaux de compteur obtiendront les données de l'ordinateur nommé dans la zone de texte, quel que soit l'endroit où est installé le fichier de la console.
+
+</li>
+
+<li>Pour obtenir la description d'un objet, cliquez sur l'objet dans la zone <b>Compteurs de performance</b>, puis cliquez sur <b>Expliquer</b>.</li>
+
+<li>Lorsque vous spécifiez le nom d'un ordinateur distant dans <b>Sélectionner les objets compteurs de l'ordinateur</b>, seuls le nom de l'ordinateur local et les noms d'ordinateur entrés au cours de la session actuelle du composant Performance sont affichés. Les noms d'ordinateur entrés au cours des sessions précédentes ne figurent pas dans la liste affichée.</li>  
+
+</ul>
+
+
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+
+
+<ol>
+
+  <li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez&nbsp;: <p><b>logman update</b> <i>nom_collection</i> <b>&ndash;c</b> {<i>chemin</i> [<i>chemin...</i>]} | {<b>&ndash;cf</b> <i>NomFichier</i>}</p></li>
+
+</ol>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>update</b>&nbsp;<i>nom_collection</i></td>
+
+<td>Met à jour la requête de collection nommée <i>nom_collection</i>. Pour les collections de compteurs, les modifications de la requête génèrent l'arrêt, puis le redémarrage des collections.</td>
+
+</tr>
+
+
+
+<tr>
+
+<td><b>&ndash;c</b>&nbsp;{<i>chemin</i>&nbsp;[<i>chemin...</i>]}&nbsp;|<br>&nbsp;<b>&ndash;cf</b>&nbsp;<i>{NomFichier</i>}</td>
+
+<td>Spécifie le chemin d'accès des objets de performance à enregistrer (<i>chemin</i>) ou le nom du chemin d'accès du fichier journal qui répertorie ces objets (<b>&ndash;cf</b> <i>NomFichier</i>). Pour afficher plusieurs chemins d'objet, séparez chaque ligne de commande par un espace ou utilisez l'option <b>-cf</b> pour afficher la liste des chemins d'objet dans un fichier d'entrée, ligne par ligne. Pour chaque chemin d'objet, utilisez le format suivant [\\<i>ordinateur</i>]\<i>objet</i>[*]\*] où :
+
+<p><i>Ordinateur</i> est le nom d'ordinateur facultatif ou l'adresse IP (Internet protocol) d'un ordinateur distant. Lorsque le nom d'ordinateur n'est pas indiqué, l'ordinateur local est utilisé par défaut. </p>
+
+<p><i>Objet</i> est l'objet compteur de performance (processus ou mémoire).</p>
+
+</td>
+
+</tr>
+
+
+
+</table>
+
+
+
+Par exemple, pour ajouter l'objet PhysicalDisk à la requête de collection nommée journal_perf sur l'ordinateur \\ORDI1, tapez :
+
+
+
+<p class="indent"><b>logman update journal_perf &ndash;c &quot;\\ORDI1\PhysicalDisk(*)\*&quot;</b></p>
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez :<br>
+
+<p><b>logman /?</b></p>
+
+</li>
+
+</ul>
+
+</div>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_smlogcfg_schedule.htm">Définir les paramètres de démarrage ou d&#x27;arrêt d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d&#x27;un journal</a></li><li><a href="nt_smlogcfg_addcounter.htm">Ajouter des compteurs à un journal</a></li><li><a href="nt_smlogcfg_removecounters.htm">Supprimer des compteurs d&#x27;un journal ou d&#x27;une alerte</a></li><li><a href="../ntcmds/nt_command_logman.htm">Logman</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+

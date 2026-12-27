@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exécution d'une méthode avec WBEMTest</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h2>Exécution d'une méthode avec WBEMTest</h2>
+
+
+
+<p>Vous pouvez exécuter les méthodes de classes ou d'instances de classe à l'aide du bouton <b>Exécuter une méthode</b> de la boîte de dialogue <b>Testeur WMI</b>.</p>
+
+
+
+<p>La procédure suivante indique comment exécuter la méthode <b>Create</b> de la classe <b>Win32_Process</b> du fournisseur Win32.</p>
+
+
+
+<p><b>Pour exécuter une méthode d'une classe d'instance</b></p>
+
+
+
+<ol>
+
+	<li>Cliquez sur <b>Exécuter une méthode</b> dans la boîte de dialogue <b>Testeur WMI</b>. 
+
+<p>La boîte de dialogue <b>Obtenir le chemin d'accès à un objet</b> s'affiche. </p>
+
+</li>
+
+
+
+	<li>Si la méthode que vous exécutez s'applique à une instance de classe spécifique, tapez son chemin d'accès relatif, par exemple, <b>..\Win32_Process\ProcessX.</b></li>
+
+
+
+	<li>Si la méthode s'applique à la classe en général, tapez uniquement le nom de la classe, par exemple, <b>Win32_Process</b>. Cliquez sur <b>OK</b>.</li>
+
+<p>La boîte de dialogue <b>Exécuter une méthode</b> s'affiche.</p>
+
+
+
+
+
+	<li>Dans la liste de la zone <b>Méthode</b>, sélectionnez le nom de la méthode à modifier.</li>
+
+
+
+	<li>Cliquez sur <b>Modifier les paramètres d'entrée</b> pour définir les paramètres d'entrée de la méthode <b>Create</b>. 
+
+<p>La boîte de dialogue <b>Éditeur d'objets</b> s'affiche. La plupart des méthodes requièrent des paramètres d'entrée spécifiques pour être correctement exécutées. Les propriétés que vous devez définir dépendent de la méthode que vous exécutez. Dans cet exemple, pour que la méthode soit exécutée, il suffit uniquement d'affecter au paramètre <i>commandline</i> le nom du processus à créer. </p>
+
+</li>
+
+
+
+	<li>Cliquez sur la propriété <b>CommandLine</b> puis sur <b>Modifier une propriété</b>. 
+
+<p>WBEMTest crée une instance de la classe <b>__Parameters</b> et ouvre la boîte de dialogue <b>Éditeur d'objets</b> de cet objet. Les propriétés de l'objet <b>__Parameters</b> définissent les paramètres d'entrée de la méthode.</p>
+
+</li>
+
+
+
+	<li>Cliquez sur la propriété <b>CommandLine</b> pour la sélectionner.
+
+	<p class="note">Remarque</p>
+
+	<p>Dans cet exemple, une propriété <b>CommandLine</b> existe pour cette classe. Toutefois, de nombreuses classes ne possèdent pas cette propriété.</p></li>
+
+
+
+	<li>Cliquez sur <b>Modifier une propriété</b>. 
+
+<p>La boîte de dialogue <b>Éditeur de propriétés</b> s'affiche.</p>
+
+</li>
+
+
+
+	<li>Sélectionnez le bouton d'option <b>Non nulle</b> et tapez le nom du fichier exécutable à lancer en tant que nouveau processus. 
+
+<p>Par exemple, vous pouvez taper <b>calc.exe</b> si vous souhaitez que le nouveau processus soit la calculatrice Windows.</p> 
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Enregistrer la propriété</b> une fois que vous avez fini de définir les paramètres d'entrée. La boîte de dialogue <b>Exécuter une méthode</b> s'affiche.</li>
+
+
+
+	<li>Cliquez sur <b>Exécuter</b> pour exécuter la méthode. 
+
+<p>Dans cet exemple, une instance de la calculatrice Windows démarre sur votre ordinateur. </p>
+
+</li>
+
+
+
+	<p>Si la méthode est correctement exécutée, une boîte de dialogue affiche le message <b>Méthode exécutée</b>.</p>
+
+
+
+	<li>Cliquez sur <b>Modifier les paramètres de sortie</b> pour afficher les paramètres de sortie de la méthode <b>Create</b>. </li>
+
+</ol>
+
+
+
+<p>L'infrastructure WMI crée une instance de la classe <b>__Parameter</b>, que vous pouvez examiner pour connaître le code issu de la méthode renvoyée. Si l'exécution de la méthode a échoué, vous pouvez déterminer le code d'erreur en examinant la valeur de la propriété <b>ReturnValue </b>. Certaines méthodes renvoient les données en tant que valeurs de propriétés de l'instance <b>__Parameter</b>. La méthode <b>Create</b> renvoie l'identificateur du nouveau processus dans une propriété appelée <b>ProcessId</b>.</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wbemtest_7d4o.htm">Vue d&#x27;ensemble de la boîte de dialogue Testeur WMI</a></li><li><a href="wbemtest_9znc.htm">Boîte de dialogue Obtenir le chemin d&#x27;accès à un objet</a></li><li><a href="wbemtest_70l4.htm">Boîte de dialogue Éditeur d&#x27;objets</a></li><li><a href="wbemtest_5k54.htm">Boîte de dialogue Éditeur de propriétés</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

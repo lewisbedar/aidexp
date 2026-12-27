@@ -1,0 +1,189 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net session</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net session</h1>
+
+
+
+<p>G&egrave;re les connexions &agrave; un serveur. Utilis&eacute;e sans param&egrave;tre, la commande <b>net session</b> affiche des informations sur toutes les sessions actuellement ouvertes sur l'ordinateur local.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net session</b> [<b>\\</b><i>nom_ordinateur</i>] [<b>/delete</b>]</nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><b>\\</b><i>nom_ordinateur</i></dt>
+
+	<dd>Identifie l'ordinateur dont les sessions doivent &ecirc;tre r&eacute;pertori&eacute;es ou d&eacute;connect&eacute;es.</dd>
+
+
+
+	<dt><b>/delete</b></dt>
+
+	<dd>Met fin &agrave; la session de l'ordinateur avec \\<i>nom_ordinateur</i> et ferme tous les fichiers ouverts sur l'ordinateur pendant cette session. Si vous omettez <i>nom_ordinateur</i>, toutes les sessions sur l'ordinateur local sont annul&eacute;es.</dd>
+
+	
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+	<dd>Affiche l'aide de la commande <b>net</b> sp&eacute;cifi&eacute;e.</dd>
+
+ 
+
+</dl>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>L'utilisation de la commande <b>net session</b> peut entra&icirc;ner un perte de donn&eacute;es. Il est sans doute pr&eacute;f&eacute;rable d'avertir les utilisateurs avant de fermer une session.</li>
+
+</ul>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>Vous pouvez &eacute;galement utiliser <b>net sessions</b> ou <b>net sess</b> pour ex&eacute;cuter <b>net session</b>.</li>
+
+    <li>Utilisez la commande <b>net session</b> pour afficher les noms d'ordinateur ou les noms d'utilisateur des utilisateurs qui acc&egrave;dent &agrave; un serveur, pour savoir s'ils ont ouvert des fichiers et pour conna&icirc;tre la dur&eacute;e d'inactivit&eacute; de la session pour chaque utilisateur. 
+
+	<p>Les informations s'affichent dans un format semblable &agrave; celui-ci&nbsp;:</p>
+
+<p>
+
+<pre><code>Ordinateur      Nom d'utilisateur        Type de client  Ouvertures   D&eacute;lai d'inactivit&eacute;<br>
+
+------------------------------------------------------------------------
+
+\\BASSETT     CHRISDR          Windows&nbsp;2000            1     00:00:13
+
+\\SHARONCA    Administrateur    DOS LM 2.1     0     01:05:13</code></pre></p></li>
+
+
+
+	<li>Pour afficher la session d'un utilisateur, ins&eacute;rez <i>nom_ordinateur</i> dans la commande. Les informations relatives &agrave; un seul utilisateur comprennent la liste des ressources partag&eacute;es avec lesquelles l'utilisateur a &eacute;tabli des connexions.</li>
+
+	<li>Une session est enregistr&eacute;e quand un utilisateur client r&eacute;ussit &agrave; contacter un serveur. La session est ouverte quand les deux syst&egrave;mes se trouvent sur le m&ecirc;me r&eacute;seau et que l'utilisateur poss&egrave;de un nom d'utilisateur et un mot de passe accept&eacute;s par le serveur. L'utilisateur d'un client doit ouvrir une session sur le serveur avant de pouvoir utiliser les ressources de ce dernier et la session n'est &eacute;tablie que lorsque l'utilisateur du client se connecte &agrave; une ressource. Un client et un serveur ne poss&egrave;dent qu'une seule session, mais peuvent avoir plusieurs points d'entr&eacute;e ou connexions aux ressources.</li>
+
+	<li>Afin de d&eacute;terminer le temps pendant lequel une session peut rester inactive avant d'&ecirc;tre automatiquement ferm&eacute;e, activez la fonction de <b>d&eacute;connexion automatique</b> au moyen de la commande <b>net config server /autodisconnect</b>. Pour plus d'informations sur <b>net config server</b>, consultez Rubriques connexes. La d&eacute;connexion automatique est transparente &agrave; l'utilisateur, car la session est automatiquement rouverte d&egrave;s que l'utilisateur acc&egrave;de &agrave; nouveau &agrave; la ressource. </li>
+
+	<li>Pour mettre fin &agrave; une session ouverte sur un serveur, utilisez la commande <b>net session</b> <b>\\</b><i>nom_ordinateur</i> <b>/delete</b>.</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour afficher la liste des informations relatives aux sessions &eacute;tablies avec le serveur local, tapez&nbsp;:</p>
+
+<p><b>net session</b></p>
+
+<p>Pour afficher les informations relatives aux sessions du client portant le nom d'ordinateur Dupont, tapez&nbsp;:</p>
+
+<p><b>net session \\dupont</b></p>
+
+<p>Pour mettre fin &agrave; toutes les sessions entre le serveur et les clients qui y sont connect&eacute;s, tapez&nbsp;:</p>
+
+<p><b>net session /delete</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="net_config_server.htm">Net config</a></li><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

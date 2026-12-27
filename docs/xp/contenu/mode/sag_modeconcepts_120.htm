@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+<title>Vue d'ensemble des paramètres matériels</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_modeconcepts_120"></a>Vue d'ensemble des paramètres matériels</h1>
+
+<p>Les paramètres de connexion d'un modem comportent des paramètres matériels qui déterminent la façon dont les données sont envoyées et restituées.</p>
+
+<h2><a name="H2_127817643"></a>Bits de données</h2>
+
+<p>Les bits de données représentent le nombre de bits contenus dans un mot. La plupart des systèmes actuels utilisent huit bits pour représenter un caractère (<a class="glossaire" role="button" tabindex="0" title="Schéma de codage standard de caractères à un octet utilisé pour les données à base de texte. ASCII utilise des combinaisons de nombres 7 bits ou 8 bits désignés pour représenter 128 ou 256 caractères possibles. L&#x27;ASCII Standard utilise 7 bits pour représenter toutes les lettres majuscules et minuscules, les chiffres 0 à 9, les signes de ponctuation et les caractères de contrôle spéciaux utilisés en anglais (États-Unis). La plupart des ordinateurs actuels bâtis autour d&#x27;un processeur x86 prennent en charge l&#x27;utilisation des codes ASCII étendus (« supérieurs »). Les codes ASCII étendus permettent d&#x27;utiliser le huitième bit de chaque caractère pour identifier 128 caractères (symbole) spéciaux supplémentaires, des lettres de langues étrangères ainsi que des symboles graphiques.">ASCII</a> étendu). Très rarement, certains anciens systèmes continuent d'utiliser sept bits.</p>
+
+<h2><a name="H2_127817923"></a>Parité</h2>
+
+<p>La parité permet de contrôler le mode de vérification des erreurs par les modems. Les perturbations d'une ligne téléphonique peuvent introduire des bits supplémentaires lors des transmissions de données. Avec les anciens types de modulation, la parité permet de contrôler ces erreurs. Grâce au contrôle de parité, le modem d'émission ajoute un <i>bit de parité</i> au paquet de données, afin de rendre pair ou impair le nombre de bits "&nbsp;1&nbsp;" du paquet. Le modem de réception totalise le nombre de bits «&nbsp;1&nbsp;»" reçus et accepte, ou rejette le paquet, selon que la somme concorde ou non avec le bit de parité.</p>
+
+<p>Plusieurs paramètres de parité sont disponibles.</p>
+
+<table>
+<tr>
+<th>Définissez ce paramètre</th>
+<th>Pour effectuer cette opération</th>
+</tr>
+<tr>
+<td><b>Pair</b></td>
+<td>Définir le bit de parité à 0 ou 1 pour rendre pair le nombre de bits «&nbsp;1&nbsp;».</td>
+</tr>
+<tr>
+<td><b>Impair</b></td>
+<td>Définir le bit de parité à 0 ou 1 pour rendre impair le nombre de bits «&nbsp;1&nbsp;».</td>
+</tr>
+<tr>
+<td><b>Aucun</b></td>
+<td>Ne pas envoyer de bits de parité.</td>
+</tr>
+<tr>
+<td><b>Marque</b></td>
+<td>Définir constamment le bit de parité à 1.</td>
+</tr>
+<tr>
+<td><b>Espace</b></td>
+<td>Définir constamment le bit de parité à 0.</td>
+</tr>
+</table>
+
+<p>Actuellement, la plupart des connexions par modem utilisent des méthodes de plus en plus fiables et sophistiquées de vérification des erreurs, aussi, le paramètre généralement défini est <b>Aucun</b>.</p>
+
+<h2><a name="H2_127819397"></a>Bits d'arrêt</h2>
+
+<p>Les bits d'arrêt séparent les paquets de données en trames lors des <a class="glossaire" role="button" tabindex="0" title="Type de transmission des données dans lequel les informations sont envoyées et reçues à intervalles irréguliers, caractère par caractère. Dans la mesure où les données sont reçues à intervalles irréguliers, il faut que le modem récepteur soit informé du début et de la fin des bits de données d&#x27;un caractère. Ceci s&#x27;effectue au moyen de bits de départ et d&#x27;arrêt.">communications asynchrones</a>. Ce type de bits indiquent au modem de réception qu'un octet a été envoyé. Les <a class="glossaire" role="button" tabindex="0" title="Ensemble de règles et de conventions relatives à l&#x27;envoi d&#x27;informations sur un réseau. Ces règles régissent le contenu, le format, la synchronisation, la mise en séquence et le contrôle des erreurs des messages échangés entre les périphériques du réseau.">protocoles</a> asynchrones modernes ne requièrent jamais plus d'un bit d'arrêt.</p>
+
+<h2><a name="H2_127819744"></a>Modulation</h2>
+
+<p>Dans les paramètres matériels, la modulation est le protocole utilisé par un modem pour convertir les informations numériques en signaux audio, transmis par une ligne téléphonique classique. Pour que l'échange d'informations puisse s'effectuer, les deux ordinateurs doivent utiliser le même type de modulation.</p>
+
+<p>Vous pouvez modifier le type de modulation de manière à le rendre compatible avec les signaux émis par le modem de l'ordinateur auquel vous essayez de vous connecter. La plupart des modems utilisent une modulation standard. Cependant, si vous rencontrez des problèmes pour vous connecter, essayez de passer à un type de modulation non standard. Cela inclut les protocoles Bell pour les modems plus anciens, et les protocoles propriétaires, tels que le protocole US Robotics HST.</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_modeconcepts_001.htm">Vue d&#x27;ensemble du modem</a></li><li><a href="mode_hardware.htm">Modifier les paramètres matériels</a></li></ul></p>
+
+</body>
+</html>

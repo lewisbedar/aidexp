@@ -1,0 +1,42 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Jeu de stratégie résultant, stratégie de groupe et installation de logiciel</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Jeu de stratégie résultant, stratégie de groupe et installation de logiciel</h1>
+
+<p>Pour utiliser le jeu de stratégie résultant (RSoP, <i>Resultant Set of Policy</i>) efficacement, il est recommandé d'examiner comment la <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Stratégie de groupe</a> stocke les paramètres de <a class="glossaire" role="button" tabindex="0" title="Mécanisme de configuration automatique des paramètres du Bureau définis par l&#x27;utilisateur. Selon le contexte, ceci peut s&#x27;appliquer aux Stratégies de groupe, aux Stratégies système de Windows NT 4.0, ou à un paramètre particulier d&#x27;un objet Stratégie de groupe.">stratégie</a> et comment le processus d'ouverture de session utilise ces paramètres.</p>
+
+<p>La stratégie de groupe détermine comment les programmes, les ressources réseau et le système d'exploitation se comportent vis à vis des utilisateurs et des ordinateurs d'une entreprise. À partir des objets figurant dans <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Active Directory</a>, la stratégie de groupe modifie les valeurs des entrées du <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">registre</a>. Lorsque les utilisateurs démarrent leurs ordinateurs, ceux-ci chargent ces paramètres automatiquement. Lorsque des modifications ne touchant pas le registre sont effectuées, les <i>extensions</i> de la stratégie de groupe convertissent certains types de données et définissent des valeurs pour ceux-ci sur les ordinateurs clients. Ensuite, les ordinateurs écrivent ces paramètres dans la base de données CIMOM (Common Information Management Object Model). Le jeu de stratégie résultant est un moteur de requête qui vérifie les paramètres de stratégie existants d'un objet tels qu'ils sont répertoriés dans la base de données CIMOM. Ensuite, le jeu de stratégie résultant présente ces paramètres sous une forme très similaire à la stratégie de groupe. Ce processus, dans lequel le jeu de stratégie résultant interroge un utilisateur et un ordinateur existants pour indiquer la stratégie existante, est appelé «&nbsp;mode de journalisation&nbsp;». Pour plus d'informations, consultez <a href="rspcon7.htm">Mode de journalisation</a>. </p>
+
+<p>Les extensions des paramètres du logiciel, qui supervisent le service Installation de logiciel, représentent une composante importante de la stratégie de groupe. Lorsque le jeu de stratégie résultant génère un rapport, la partie de la stratégie de groupe qui affiche le service Installation de logiciel indique les applications disponibles pour un utilisateur ou ordinateur donné, ainsi que les modifications de paramètre du logiciel annoncées ou appliquées. En déterminant automatiquement tous les logiciels disponibles pour un utilisateur donné ainsi que les mises à jour et les modifications de configuration, le jeu de stratégie résultant facilite la planification et l'implémentation des scénarios de déploiement.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="rspoverview.htm">Présentation du jeu de stratégie résultant</a>.</p>
+
+</body>
+</html>
+ 

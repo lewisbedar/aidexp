@@ -1,0 +1,618 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Résolution des problèmes</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les valeurs du compteur sont régulièrement égales à zéro.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Le processus en cours d'analyse s'est arrêté et les outils de performance n'ont pas de données le concernant. </p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si vous avez arrêté le processus manuellement, redémarrez-le pour le voir dans le Moniteur système. Sinon, recherchez les entrées simultanées dans l'Observateur d'événements. Il est possible qu'une erreur soit associée à ce processus.</p>
+
+	
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La DLL du compteur a été désactivée après que vous avez sélectionné les compteurs correspondants dans un journal ou dans un affichage. Les outils de performance ne détecteront pas que le compteur a été supprimé ou désactivé, mais ils transmettront les données du compteur sous forme de zéros.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Activez la DLL de compteur correspondante.</p>
+
+	
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous ne possédez pas les autorisations nécessaires sur l'ordinateur qui est en cours d'analyse. Si vous ne bénéficiez pas des autorisations d'accès appropriées pour analyser l'ordinateur, un message d'erreur apparaît lorsque vous tentez de sélectionner le compteur, mais ce dernier reste affiché dans la légende de l'histogramme ou de la courbe sans données, ni ligne de courbe.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Un administrateur doit veiller à ce que votre compte d'utilisateur dispose d'autorisations pour utiliser les outils de performance.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Le Moniteur système affiche des trous dans ses courbes.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La subordination de la collecte de données à une activité de traitement de priorité supérieure peut être à l'origine de ce phénomène sur un système dont la charge est lourde. Lorsque le système dispose des ressources appropriées pour continuer la collecte de données, le tracé de la courbe reprend normalement. Un message s'affiche, décrivant ce phénomène.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Réduisez le délai d'analyse du système.</p>
+
+	
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_mpmonperf_09.htm">Méthodes conseillées</a></p>	
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Les valeurs enregistrées dans un journal n'apparaissent pas dans l'affichage de courbe.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La courbe est limitée à&nbsp;100 échantillons.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Réduisez la période sélectionnée.</p>
+
+	
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="nt_sysmon_workwithlogfiles.htm">Pour utiliser les données inscrites dans le journal</a></p>	
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Des objets, des compteurs ou des instances manquent ou sont invalides.</a></p>
+
+
+
+	<div class="expand">
+
+	
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Les routines de test qui s'exécutent au démarrage de la console Performance ont détecté un problème dans les compteurs installés et les ont désactivés pour éviter qu'ils ralentissent le système. Les objets et les compteurs désactivés ne sont pas affichés dans la boîte de dialogue <b>Ajouter des compteurs</b>.</p>
+
+	
+
+	<p><b>Solution n&deg; 1 :</b>&nbsp;&nbsp;Vous pouvez activer les compteurs désactivés. À l'aide de l'Éditeur du Registre, modifiez la valeur sous <nobr><b>HKEY_LOCAL_MACHINE<wbr>\SYSTEM<wbr>\CurrentControlSet<wbr>\Services<wbr>\</b><i>nom_service</i><b><wbr>\Performance<wbr>\Disable Performance Counters</b></nobr> de <b>1</b> pour désactivé à <b>0</b> pour activé. Notez que les compteurs désactivés après les tests initiaux risquent de contenir des erreurs et par conséquent d&rsquo;entraîner des problèmes sur le système. Pour obtenir des informations sur le débogage des problèmes concernant les DLL des compteurs, consultez le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=295" title="http://www.microsoft.com/" target="_blank" rel="noopener">Microsoft Web site</a><span class="printOnly"> (http://msdn.microsoft.com/)</span>.</p>
+
+
+
+	<p><b>Solution n&deg; 2 :</b>&nbsp;&nbsp;Vous pouvez désactiver la fonction de test automatique de la DLL du compteur ou régler son niveau de test.  À l'aide de l'Éditeur du Registre, recherchez la sous-clé <b>Configuration Flags</b> sous <nobr><b>HKEY_LOCAL_MACHINE<wbr>\Software<wbr>\Microsoft<wbr>\Windows NT<wbr>\</b><b>CurrentVersion</b><b><wbr>\Perflib<wbr></b></nobr> et modifiez la valeur de l'entrée <b>REG_DWORD</b> correspondant à cette sous-clé :</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Valeur REG_DWORD</th>
+
+<th>Niveau de test de performance de la DLL du compteur</th>
+
+</tr>
+
+<tr>
+
+<td>0x00</td>
+
+<td>Vérifier les erreurs d'alignement de tampons et signaler toute erreur critique détectée.</td>
+
+</tr>
+
+<tr>
+
+<td>0x01</td>
+
+<td>Ne pas vérifier les erreurs d'alignement des tampons de données.</td>
+
+</tr>
+
+<tr>
+
+<td>0x02</td>
+
+<td>Ne pas désactiver les DLL lors de la détection d'erreurs. <p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+      Si cette option est utilisée, Windows continuera à écrire des messages dans le journal des événements.
+
+    </li>
+
+</ul></td>
+
+</tr>
+
+<tr>
+
+<td>0x04</td>
+
+<td>Désactiver tous les tests de fonctionnement des compteurs de performance.</td>
+
+</tr>
+
+<tr>
+
+<td>0x08</td>
+
+<td>Autoriser la désactivation des objets de performance s'ils dépassent une valeur d'expiration. 
+
+<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+      Généralement, Windows écrit simplement un message dans le journal des événements.
+
+    </li>
+
+</ul></td>
+
+</tr>
+
+<tr>
+
+<td>0x10</td>
+
+<td>Activer la collection des statistiques de performance et d'erreur pour chaque objet de performance. Il s'agit du paramètre par défaut.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+    <li>
+
+Une modification incorrecte du Registre peut endommager gravement votre système. Avant de modifier le Registre, sauvegardez toutes les données importantes de votre ordinateur.
+
+    </li>
+
+</ul>
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le processus qui démarre les compteurs d'objets ne démarre pas ou n'est pas installé.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez le Gestionnaire des tâches pour vérifier si le processus est en cours d'exécution. Dans l'affirmative, utilisez Exctrlst.exe situé sur le CD compagnon du <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Microsoft <noloc>Windows</noloc> Resource Kit</a> pour vérifier si la DLL du compteur est activée.</p>
+
+	
+
+	
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Les compteurs ne sont pas activés.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Veillez à ce que le service ou la fonctionnalité qui fournit le compteur ait été installée ou configurée.</p>
+
+	
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;La DLL qui installe les compteurs génère des erreurs. Par exemple, si le compteur ne gère pas correctement les fonctions de localisation.</p>
+
+	
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Vérifiez dans l'Observateur d'événements si la DLL du compteur ou l'assistance des données de performances a signalé des erreurs. </p>
+
+	
+
+	
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Vous essayez d'analyser une application&nbsp;16 bits ou <nobr>MS-DOS</nobr>. Seuls les processus&nbsp;32 bits figurent dans la liste des instances. Les processus&nbsp;16 bits actifs s'affichent sous forme de threads s'exécutant dans un processus NTVDM (Windows Virtual DOS Machine).</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Analysez l'application via le processus NTVDM.</p>
+
+	
+
+<p><b>Voir aussi&nbsp;:</b>&nbsp;&nbsp;<a id="specLoc" href="sag_mpmonperf_25.htm">Analyse des programmes hérités</a></p>	
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'instance que vous voulez analyser n'est pas active actuellement. Si vous configurez le Moniteur système pour qu'il collecte des données en temps réel, vous pouvez sélectionner uniquement les instances actives pour la collection des données. (Si les données enregistrées dans le journal sont affichées, vous pouvez sélectionner les instances inactives dont le journal contient des données.) Si vous sélectionnez le processus, puis l'arrêtez après l'avoir sélectionné, il continue à figurer dans la zone de liste mais les données signalées sont affichées sous forme de zéros. </p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Veillez à ce que l'instance soit active.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Lorsque vous analysez des processus portant le même nom, une des instances comporte des valeurs extrêmement élevées, mais pas l'autre.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les outils de performance représentent parfois de manière incorrecte les données correspondant à des instances séparées de processus portant le même nom, en transmettant les valeurs combinées des instances en tant que valeur d'une seule instance.</p>
+
+	
+
+	<p><b>Solution :</b>&nbsp;&nbsp; Utilisez l'index de l'instance pour effectuer le suivi des compteurs Processus\N&deg; du processus et Processus\ID du processus créateur.</p>
+
+	
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Lors de l'analyse de plusieurs threads, si l'une d'elles s'arrête, ses données semblent correspondre à une autre thread.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Cela s'explique par le mode de numérotation des threads. Supposons par exemple que vous analysiez trois threads, portant les numéros&nbsp;0,&nbsp;1 et&nbsp;2. Si la thread&nbsp;0 s'arrête, les threads restantes sont renumérotées. La thread&nbsp;0 d'origine est désormais partie et la thread&nbsp;1 d'origine est renommée&nbsp;0. Par conséquent, les données de la thread&nbsp;0 arrêtée peuvent être transmises avec les données de la thread&nbsp;1 en cours d'exécution, car l'ancienne thread&nbsp;1 est désormais l'ancienne thread&nbsp;0.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Utilisez l'index d'instance avec l'ID de thread pour effectuer le suivi de ces threads.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Un message d'erreur s'affiche si vous essayez d'exporter les données journal vers Microsoft Excel, tandis que le service Journaux et alertes de l'Analyseur de performances collecte activement des données sur ce journal.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Microsoft Excel requiert un accès exclusif au fichier journal. À notre connaissance, les autres programmes n'exigent pas cet accès exclusif&nbsp;;&nbsp;vous pouvez donc en général utiliser les données provenant d'un fichier journal pendant que le service collecte des données sur ce même fichier.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Arrêtez le service Journaux et alertes de l'Analyseur de performances avant d'essayer de l'utiliser avec Microsoft Excel.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous avez perdu la connexion à un ordinateur distant à partir duquel vous enregistriez des données dans un journal et vous ne parvenez pas à reprendre la journalisation.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause:</b>&nbsp;&nbsp;La journalisation des données à partir d'un ordinateur distant requiert l'utilisation du service Registre distant. Si ce service s'arrête à cause d'une panne, par défaut le système le redémarre automatiquement une seule fois.</p>
+
+	
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si le service Registre distant s'arrête plusieurs fois, vous devez le redémarrer manuellement à partir de la deuxième panne. Pour modifier ce comportement par défaut, utilisez la Gestion de l'ordinateur ou les Services (dans le menu <b>Outils d'administration</b>) pour modifier les propriétés pour le service Registre distant.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#"> L'aide du Moniteur système n'apparaît pas lorsque vous cliquez sur <b>Aide</b> ; seul la console Journaux et alertes de l'Analyseur de performances est affiché.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Étant donné que le Moniteur système est conçu comme un contrôle ActiveX, il ne se comporte pas comme les autres programmes. Pa	r exemple, le programme d'Aide du Moniteur système n'est pas disponible lorsque vous cliquez avec le bouton droit sur Moniteur système et que vous cliquez sur <b>Aide</b> dans le menu contextuel.</p>
+
+
+
+	<p><b>Solution:</b>&nbsp;&nbsp;Cliquez sur le bouton <b>?</b> (Aide) dans la barre d'outils du Moniteur système.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Vous ne parvenez pas à enregistrer dans le journal les compteurs de performance à partir d'un ordinateur distant.</a></p>
+
+
+
+	<div class="expand">
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Vous ne bénéficiez peut-être pas de l'autorisation pour afficher les compteurs sur l'ordinateur distant.</p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Demandez à l'administrateur de l'ordinateur distant de vous accorder un accès en lecture à cet ordinateur. </p>
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Vous ne bénéficiez peut-être pas des privilèges appropriés accordés via la Stratégie de groupe. </p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Demandez à l'administrateur de la machine distante de vous accorder l'accès par le biais des stratégies de droits de l'utilisateur suivantes : <b>Régler les performances système</b> et <b>Optimiser un processus</b>. Pour plus d'informations sur la stratégie de groupe, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Stratégie de groupe</a>.</p>
+
+	
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Il est possible que le service Journaux et alertes de l'Analyseur de performances ne dispose pas de l'autorisation pour se connecter à l'ordinateur distant ou pour créer et mettre à jour le fichier journal. </p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Utilisez la zone de texte <b>Exécuter en tant que</b> et le bouton <b>Mot de passe</b> pour spécifier le nom de compte d'ouverture de session nécessaire au service Journaux et alertes de l'Analyseur de performances.  Vous pouvez accéder à toutes ces fonctionnalités dans l'onglet <b>Général</b>.</p>
+
+   	
+
+		<p><b>Cause :</b>&nbsp;&nbsp;Le service Registre distant n'est pas en cours d'exécution sur l'ordinateur distant.</p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Sur l'ordinateur distant, démarrez le service Registre distant.</p>
+
+<ol>
+
+<li>Ouvrez<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion de l'ordinateur</a>.</li>
+
+
+
+<li>Dans l'arborescence de la console, cliquez sur <b>Services</b>.
+
+
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+
+
+	<div class="expand">
+
+		<ul class="navTree">
+
+			<li class="branch">Services et applications</li>
+
+
+
+			<li class="branch">Services</li> 
+
+			
+
+			</ul>
+
+	</div>
+
+	</li>
+
+
+
+<li>Dans le volet d'informations, cliquez sur <b>Service Registre distant</b></li>
+
+
+
+<li>Dans le menu <b>Action</b>, cliquez sur <b>Démarrer</b>.</li>
+
+</ol>
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Il est possible que la limite de la taille de fichier soit insuffisante pour collecter les données demandées. </p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Augmentez la limite de la taille du fichier journal ou définissez la taille du fichier sur la valeur maximale autorisée. Pour plus d'informations, consultez <a id="specLoc" href="nt_smlogcfg_files.htm">Définir les paramètres de fichier d'un journal</a>.</p>
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;Il est possible que l'intervalle de mise à jour du journal soit trop court pour autoriser le serveur à répondre à chaque demande de données périodique. </p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Augmentez l'intervalle de mise à jour du journal. Pour plus d'informations, consultez <a id="specLoc" href="nt_smlogcfg_changelogs.htm">Afficher ou modifier les propriétés d'un journal ou d'une alerte</a>.</p>
+
+
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Suite à l'installation d'une nouvelle application, vos compteurs ne fonctionnent plus et vous souhaitez rétablir les anciens paramètres de compteur.</a></p>
+
+	<div class="expand">
+
+
+
+	<p><b>Cause :</b>&nbsp;&nbsp;À chaque fois que vous installez une nouvelle application qui installe des compteurs de performance sur le système d'exploitation, Windows crée une sauvegarde instantanée des entrées du registre des compteurs de performance avant d'ajouter les fichiers de compteur de performance de l'application.  Cette sauvegarde est enregistrée sous le nom de fichier PerfStringBackup.INI. Lorsque Windows ajoute un fichier de compteur de performance, il remplace la version précédente du fichier PerfStringBackup.INI par le fichier qu'il vient de créer. </p>
+
+
+
+	<p><b>Solution :</b>&nbsp;&nbsp;Restaurez le registre des compteurs de performance à l'état décrit dans le fichier de sauvegarde non endommagé à l'aide de la commande suivante :<br> <br> <b>LODCTR /R:</b><i>NomFichier</i><br> <br> où <i>NomFichier</i> correspond au nom de fichier de l'entrée du registre des compteurs de performance.</p>
+
+	<p class="note">Remarque</p>
+
+<ul>
+
+    <li>
+
+      Pour prendre un instantané à tout moment des paramètres du registre des compteurs de performance, utilisez la commande suivante :<br> <br> <b>LODCTR /S:</b><i>NomFichier</i><br> <br> où <i>NomFichier</i> représente n'importe quel nom. Vous pouvez enregistrer ces fichiers de sauvegarde à l'emplacement de votre choix dans l'ordinateur.   
+
+    </li>
+
+</ul>
+
+	</div>
+
+	</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+

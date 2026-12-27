@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Résolution des problèmes</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Résolution des problèmes</h1>
+
+
+
+<p class="uatshoot">Quels sont les problèmes rencontrés&nbsp;?</p>
+
+
+
+<table class="uatshoot">
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Échec d'ouverture de session&nbsp;: L'utilisateur ne dispose pas du type d'ouverture de session requis sur cet ordinateur.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'utilisateur n'a pas l'autorisation de se connecter localement au serveur Telnet.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que l'utilisateur, ou le groupe auquel il appartient (par exemple le groupe UtilisateursTelnet), est autorisé à ouvrir une session localement. Vérifiez que l'utilisateur, ou le groupe auquel il appartient, n'a pas perdu l'autorisation d'ouvrir une session localement.</p>
+
+	
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Accès refusé&nbsp;: L'utilisateur spécifié n'est pas membre du groupe ClientsTelnet.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Les utilisateurs doivent appartenir au groupe ClientsTelnet pour pouvoir se connecter à Telnet Server.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Ajoutez l'utilisateur au groupe ClientsTelnet.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Échec d'ouverture de session&nbsp;: L'utilisateur doit changer de mot de passe avant d'ouvrir une session pour la première fois.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Le mot de passe de l'utilisateur doit être modifié.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;L'utilisateur doit ouvrir une session directement (en personne) sur l'ordinateur pour pouvoir modifier le mot de passe.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Échec d'ouverture de session&nbsp;: Telnet Server n'autorise que l'authentification NTLM.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Soit le client ne prend pas en charge l'authentification <a class="glossaire" role="button" tabindex="0" title="Lot de sécurité qui permet l&#x27;authentification entre clients et serveurs.">NTLM</a>, soit le client ne prend en charge que l'authentification NTLM, et celle-ci n'est pas activée sur Telnet Server.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Si le client Telnet ne prend pas en charge l'authentification NTLM, utilisez un client qui en soit capable. Si cela n'est pas possible, activez l'authentification <a class="glossaire" role="button" tabindex="0" title="Données qui ne sont pas cryptées.">en clair</a> sur Telnet Server. Pour une sécurité maximale, n'utilisez que des clients Telnet prenant en charge l'authentification NTLM, et activez ce mode d'authentification à la place de l'authentification en clair sur Telnet Server.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Erreur lors de la connexion à localhost&nbsp;: Impossible d'ouvrir une connexion à l'hôte sur le port&nbsp;23.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;Telnet Server n'est pas configuré pour écouter sur le port&nbsp;23 ou il n'a pas démarré.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Vérifiez que Telnet Server a démarré et qu'il est configuré pour écouter sur le port&nbsp;23. Si cela n'est pas possible, spécifiez le port configuré à la suite du nom d'hôte lors de la connexion.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+<tr>
+
+	<td>
+
+	<p><a class="deplier" href="#">Connexion impossible à des lecteurs réseau.</a></p>
+
+	<div class="expand">
+
+	<p><b>Cause&nbsp;:</b>&nbsp;&nbsp;L'authentification NTLM ne permet pas d'accéder aux lecteurs réseau.</p>
+
+	<p><b>Solution&nbsp;:</b>&nbsp;&nbsp;Mappez le réseau vers une lettre de lecteur, en utilisant par exemple la commande <b>net&nbsp;use</b>.</p>
+
+	</div>
+
+	</td>
+
+</tr>
+
+</table>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="telnetserver_und_conceptstopnode.htm">Vue d&#x27;ensemble de Telnet Server</a></li><li><a href="telclient_troubleshooting.htm">Résolution des problèmes</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

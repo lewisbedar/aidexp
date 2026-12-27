@@ -1,0 +1,315 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Edlin&nbsp;: r (replace)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Edlin&nbsp;: r (replace)</h1>
+
+
+
+<p>Recherche un bloc de lignes successives pour une chaîne d'un ou plusieurs caractères spécifiés et remplace chaque occurrence de cette chaîne par une autre chaîne spécifiée.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr>[<i>ligne1</i>]<wbr>[<b>,</b><i>ligne2</i>]<wbr>[<b>?</b>]<b>r</b>[<i>chaîne1</i>]<wbr>[<b>CTRL+Z</b><i> chaîne2</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>ligne1</i></dt>
+
+
+
+	<dd>Spécifie la première ligne dans laquelle vous voulez remplacer la chaîne spécifiée dans <i>chaîne1</i>.</dd>
+
+
+
+	<dt><i>ligne2</i></dt>
+
+
+
+	<dd>Spécifie la dernière ligne dans laquelle vous voulez remplacer la chaîne spécifiée dans <i>chaîne1</i>.</dd>
+
+	
+
+	<dt><b>?</b></dt>
+
+
+
+	<dd>Envoie un message de confirmation avant que Edlin.exe remplace une occurrence de la chaîne spécifiée dans <i>chaîne1</i>.</dd>
+
+	
+
+	<dt><i>chaîne1</i></dt>
+
+
+
+	<dd>Spécifie la chaîne que vous voulez remplacer.</dd>
+
+	
+
+	<dt><b>CTRL+Z</b></dt>
+
+
+
+	<dd>Sépare les valeurs de <i>chaîne1</i> et <i>chaîne2</i>. La seule valeur valide pour ce paramètre est le caractère de fin de fichier (CTRL+Z), qui se présente sous la forme <code>^Z</code>.</dd>
+
+	
+
+	<dt><i>chaîne2</i></dt>
+
+
+
+	<dd>Spécifie la nouvelle chaîne qui doit remplacer chaque occurrence de la chaîne spécifiée dans <i>chaîne1</i>.</dd>
+
+	
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+ <li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+   <li>
+
+    <noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+    </li>
+
+    <li>
+
+    La nouvelle ligne courante est la dernière ligne dans laquelle Edlin.exe remplace <i>chaîne1</i>.
+
+    </li>
+
+    <li>
+
+    Espacement ligne de commande
+
+	<p>
+
+	N'insérez pas d'espace entre <b>r</b> et tout autre paramètre suivant dans la ligne de commande. </p>
+
+    </li>
+
+	<li>
+
+	Omission de paramètres
+
+	<p>
+
+Si vous omettez <i>ligne1</i>, Edlin.exe commence la recherche sur la ligne qui suit la ligne en cours. Si vous omettez <i>ligne2</i>, Edlin.exe arrête la recherche à la fin du fichier ou à la fin du texte actuellement en mémoire. </p>
+
+<p>
+
+Si vous omettez <i>chaîne1</i>, Edlin.exe utilise la dernière valeur employée des deux valeurs ci-dessous&nbsp;: la valeur spécifiée pour le paramètre <i>chaîne1</i> la dernière fois que vous avez utilisé <b>r</b> ou la valeur spécifiée pour la chaîne la dernière fois que vous avez employé <b>s</b> au cours de cette session. Si vous omettez <i>chaîne1</i> et si vous n'avez pas utilisé les sous-commandes <b>r</b> ou <b>s</b> pendant la session d'édition en cours, la sous-commande s'arrête instantanément. </p>
+
+<p>
+
+Si vous omettez <i>chaîne2</i>, Edlin.exe prend la valeur spécifiée la dernière fois que vous avez utilisé la commande <b>r</b> pendant cette session. Si vous omettez <i>chaîne2</i> et que vous n'avez pas encore utilisé la commande <b>r</b> pendant la session en cours, Edlin.exe supprime toutes les occurrences de la chaîne spécifiée dans <i>chaîne1</i>. </p>
+
+	</li>
+
+	<li>
+
+	Utilisation de CTRL+Z
+
+	<p>
+
+Vous devez séparer les valeurs <i>chaîne1</i> et <i>chaîne2</i> à l'aide de CTRL+Z. Si vous omettez <i>chaîne1</i>, vous devez tout de même appuyer sur CTRL+Z pour marquer le début de <i>chaîne2</i>. Lorsque vous appuyez sur CTRL+Z, les caractères suivants apparaissent&nbsp;: </p>
+
+<p>
+
+<code>^Z </code></p>
+
+	</li>
+
+	<li>
+
+	Utilisation du paramètre point d'interrogation (<b>?</b>)
+
+	<p>
+
+Si vous incluez <b>?</b> dans votre commande, Edlin.exe affiche la ligne contenant la première occurrence de la chaîne spécifiée pour <i>chaîne1</i> et vous demande une confirmation en affichant le message suivant&nbsp;: </p>
+
+<p>
+
+<code>O.K.? _ </code></p>
+
+<p>
+
+Si vous appuyez sur O ou sur ENTRÉE, Edlin.exe remplace cette occurrence de <i>chaîne1</i> par la valeur de <i>chaîne2</i>, puis recherche l'occurrence suivante. Si vous appuyez sur N, Edlin.exe ne remplace pas cette occurrence de la valeur de <i>chaîne1</i> et recherche l'occurrence suivante. </p>
+
+<p>
+
+Si vous n'utilisez pas le paramètre <b>? </b> pour confirmer les remplacements à mesure qu'ils se font, Edlin.exe remplace automatiquement toutes les occurrences de <i>chaîne1</i>, puis affiche toutes les lignes qui contiennent un remplacement. Si une ligne contient deux remplacements ou davantage, Edlin.exe affiche la ligne à chaque occurrence. </p>
+
+	</li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour remplacer chaque occurrence de &quot;le mien&quot; par &quot;le nôtre&quot; dans les 20 premières lignes du fichier modifié en mémoire et recevoir un message de confirmation, tapez la commande suivante, mais n'appuyez pas sur ENTRÉE&nbsp;: </p>
+
+<p>
+
+<b><b>1,20?rle mienCTRL+Zle nôtre</b> </b></p>
+
+<p>
+
+CTRL+Z s'affiche comme suit&nbsp;: <code>^Z</code>. La commande s'affiche comme suit&nbsp;: </p>
+
+<p>
+
+<code>1,20?rle mien^Zle nôtre </code></p>
+
+<p>
+
+Dans cet exemple, le fichier ci-après est en mémoire et prêt à être édité. Lorsque vous utilisez la sous-commande <b>l </b> (liste) à l'invite *, Edlin.exe affiche le contenu du fichier. </p><p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre remarquable potentiel. <br> 7: <br> 8: Je pense que vous collaborerez avec plaisir avec <br> 9: Mme Lang au nouveau projet. N'hésitez <br> 10: pas à me contacter<br> 11: si je peux vous aider. <br> 12: <br> 13: Bien à vous, <br> 14: <br> 15: S.L. Martin, président <br> 16: Contoso, Ltd<br> 17: «&nbsp;Le leader mondial de la technologie&nbsp;» </code></p>
+
+<p>
+
+Pour remplacer toutes les occurrences du mot &quot;vous&quot; par les mots &quot;vous cher ami&quot; dans les lignes 5 à 10 sans recevoir de message de confirmation, tapez&nbsp;: </p>
+
+<p>
+
+<b>5,10rvousCTRL+Zvous cher ami </b></p>
+
+<p>
+
+CTRL+Z s'affiche comme suit&nbsp;: <code>^Z</code>. La commande s'affiche comme suit&nbsp;: </p>
+
+<p>
+
+<code>5,10rvous^Zvous cher ami </code></p>
+
+<p>
+
+Étant donné que vous n'avez pas inclus le paramètre <b>?</b>,  Edlin.exe remplace les trois occurrences de &quot;vous&quot; sans afficher de message de confirmation. Quand Edlin.exe a terminé d'exécuter la commande, il affiche les lignes suivantes qui ont été modifiées par les trois remplacements&nbsp;: </p>
+
+<p>
+
+<code>8: Je pense que vous cher ami collaborerez avec plaisir avec <br> 9: si je peux vous cher ami aider. <br> 12: <br> 13: Bien à vous cher ami, <br> 14:</code></p>
+
+<p>
+
+Dans l'exemple précédent, deux remplacements inattendus ont été effectués dans les lignes 8 et 9. Pour éviter ce type de remplacement, ajoutez le paramètre <b>?</b> à la commande. La commande complète s'affiche comme suit&nbsp;: </p>
+
+<p>
+
+<code>5,10?rvous^Zvous cher ami </code></p>
+
+<p>
+
+Edlin.exe vous demande de confirmer le remplacement de chaque occurrence de la chaîne spécifiée dans <i>chaîne1</i>, et n'effectue que les remplacements confirmés, comme le montre l'exemple suivant. </p>
+
+<p>
+
+<code>8: Je pense que vous cher ami collaborerez avec plaisir avec <br> O.K.? n <br> 9: si je peux vous cher ami aider. <br> O.K.? n <br> <br> 12: <br> 13: Bien à vous cher ami, <br> 14: O.K.? o </code></p>
+
+<p>
+
+Lorsque vous utilisez le paramètre <b>?</b>,   Edlin.exe n'affiche pas automatiquement les lignes modifiées à la suite des remplacements confirmés. Si vous tapez la sous-commande <b>l</b> (list) à l'invite *, Edlin.exe affiche le fichier modifié en mémoire comme suit&nbsp;: </p>
+
+<p>
+
+<code> 1: M. Muth&nbsp;: <br> 2: <br> 3: Félicitations pour votre promotion <br> 4: au poste d'ingénieur <br> 5: chimique. Je suis tout à fait <br> 6: convaincu par votre remarquable potentiel. <br> 7: <br> 8: Je pense que vous collaborerez avec plaisir avec <br> 9: Mme Lang au nouveau projet. N'hésitez <br> 10: pas à me faire savoir si sincèrement <br> 11: si je peux vous aider. <br> 12: <br> 13: Bien à vous cher ami, <br> 14: <br> 15: S.L. Martin, président <br> 16: Contoso, Ltd<br> 17: «&nbsp;Le leader mondial de la technologie&nbsp;» </code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="edlin.htm">Edlin</a></li><li><a href="edlin_subcmds.htm">Sous-commandes de Edlin</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

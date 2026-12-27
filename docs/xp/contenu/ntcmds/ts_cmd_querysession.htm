@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Query session (Interroger la session)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Query session (Interroger la session)</h1>
+
+
+
+<p>Affiche des informations sur les sessions d'un serveur Terminal Server. Les informations énumérées concernent non seulement les sessions actives mais également les autres sessions exécutées par le serveur.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>query session</b> <wbr>[{<i>NomSession</i>|<i>NomUtilisateur</i>|<i>IDSession</i>}] <wbr>[<b>/server:</b><i>NomServeur</i>] <wbr>[<b>/mode</b>] <wbr>[<b>/flow</b>] <wbr>[<b>/connect</b>] <wbr>[<b>/counter</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>NomSession</i></dt>
+
+<dd>Nom de la session à interroger.</dd>
+
+
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Nom de l'utilisateur dont vous souhaitez interroger les sessions.</dd>
+
+
+
+<dt><i>IDSession</i></dt>
+
+<dd>ID de la session à interroger.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Identifie le serveur Terminal Server à interroger. Le paramètre par défaut est le serveur actuel.</dd>
+
+
+
+<dt><b>/mode</b></dt>
+
+<dd>Affiche les paramètres de la ligne en cours.</dd>
+
+
+
+<dt><b>/flow</b></dt>
+
+<dd>Affiche les paramètres de contrôle de flux en cours.</dd>
+
+
+
+<dt><b>/connect</b></dt>
+
+<dd>Affiche les paramètres de connexion en cours.</dd>
+
+
+
+<dt><b>/counter</b></dt>
+
+<dd>Affiche les informations en cours sur les compteurs, notamment le nombre total de sessions créées, déconnectées et reconnectées.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+    Un utilisateur peut toujours interroger la session à laquelle il est actuellement connecté. Pour interroger les autres sessions, l'utilisateur doit être autorisé à accéder à Query Information.
+
+    </li>
+
+    <li>
+
+    Si vous n'indiquez pas de session avec le paramètre <i>NomSession</i>, <i>NomUtilisateur</i> ou <i>IDSession</i>, la commande <b>query session</b> affiche des informations sur toutes les sessions actives dans le système.
+
+    </li>
+
+    <li>
+
+    Lorsque la commande <b>query session</b> renvoie des informations, le symbole supérieur à (&gt;) s'affiche devant la session en cours.
+
+    </li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+<p>
+
+Pour afficher des informations sur toutes les sessions actives du serveur SERVEUR2, tapez&nbsp;:</p>
+
+<p><b>query session /server:SERVEUR2</b></p>
+
+<p>Pour afficher des informations sur la session active MODEM02, tapez&nbsp;:</p>
+
+<p><b>query session MODEM02</b></p>
+
+
+
+<p>Voici un exemple de résultat de la commande query session&nbsp;:</p>
+
+<pre><code>C:\&gt;query session
+
+ NOMSESSION    NOMUTILISATEUR  ID ÉTAT  TYPE  PÉRIPHÉRIQUE
+
+&gt;console       administrateur   0 active wdcon
+
+ rdp-tcp#1      client1         1 active wdtshare
+
+ rdp-tcp                        2 écoute wdtshare
+
+                                4 inactive
+
+                                5 inactive</code></pre>
+
+
+
+<p>Le symbole supérieur à (&gt;) indique la session en cours. <b>NOMSESSION</b> indique le nom affecté à la session. <b>NOMUTILISATEUR</b> indique le nom de l'utilisateur connecté à la session. <b>ÉTAT</b> fournit des informations sur l'état de la session en cours. <b>TYPE</b> indique le type de la session. <b>PÉRIPHÉRIQUE</b>, qui n'est pas présent pour les sessions sur la console ou connectées au réseau, correspond au nom du périphérique attribué à la session. Le commentaire qui suit les informations de session provient du profil de la session.</p>
+
+<p>Les sessions dont l'état initial est DISABLED (désactivé) ne s'affichent pas dans le résultat de la commande query session tant qu'elles ne sont pas activées.</p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

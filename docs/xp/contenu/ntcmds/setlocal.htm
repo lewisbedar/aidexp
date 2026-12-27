@@ -1,0 +1,237 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Setlocal</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Setlocal</h1>
+
+
+
+<p>Permet de démarrer la localisation des variables d'environnement dans un fichier de commandes.  La localisation se poursuit jusqu'à ce qu'une commande <b>endlocal</b> concordante soit trouvée ou que la fin du fichier de commandes soit atteinte.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>setlocal</b> {<b>enableextension</b> | <b>disableextensions</b>} <wbr>{<b>enabledelayedexpansion</b> | <b>disabledelayedexpansion</b>}<wbr></nobr></p>
+
+
+
+<h2>Arguments</h2>
+
+
+
+<dl>
+
+	<dt><b>enableextension</b></dt>
+
+
+
+	<dd>Cet argument active les extensions de commandes jusqu'à ce que la commande <b>endlocal</b> correspondante soit rencontrée, quelle que soit sa valeur avant l'exécution de la commande <b>setlocal</b>. </dd>
+
+
+
+	<dt><b>disableextensions</b></dt>
+
+
+
+	<dd>Cet argument désactive les extensions de commandes jusqu'à ce que la commande <b>endlocal</b> correspondante soit rencontrée, quelle que soit sa valeur avant l'exécution de la commande <b>setlocal</b>.</dd>
+
+	
+
+	<dt><b>enabledelayedexpansion</b></dt>
+
+
+
+	<dd>Cet argument active l'expansion retardée des variables d'environnement jusqu'à ce que la commande <b>endlocal</b> correspondante soit rencontrée, quelle que soit sa valeur avant l'exécution de la commande <b>setlocal</b>.</dd>
+
+	
+
+	<dt><b>disabledelayedexpansion</b></dt>
+
+
+
+	<dd>Cet argument désactive l'expansion retardée des variables d'environnement jusqu'à ce que la commande <b>endlocal</b> correspondante soit rencontrée, quelle que soit sa valeur avant l'exécution de la commande <b>setlocal</b>.</dd>
+
+
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>Utilisation de l'option <b>setlocal</b>
+
+<p>L'utilisation de la commande <b>setlocal</b>, indépendamment d'un fichier de commandes ou de scripts, n'a aucun effet.</p></li>
+
+    <li>
+
+    Modification des variables d'environnement
+
+	<p>Utilisez la commande <b>setlocal</b> pour modifier les variables d'environnement lorsque vous exécutez un fichier de commandes. Les modifications d'environnement apportées après l'exécution de la commande <b>setlocal</b> sont appliquées localement au fichier de commandes. L'exécutable Cmd.exe permet de rétablir les paramètres précédents lorsqu'une commande <b>endlocal</b> est rencontrée ou lorsque la fin du fichier de commandes est atteinte.</p>
+
+    </li>
+
+    <li>
+
+    Un programme de commandes peut contenir plusieurs commandes <b>setlocal</b> ou <b>endlocal</b> (des commandes imbriquées).
+
+	</li>
+
+	<li>
+
+	Test des extensions de commandes dans des fichiers de commandes
+
+	<p>
+
+La commande <b>setlocal</b> permet de définir la variable ERRORLEVEL. Si vous transmettez la commande {<b>enableextension</b> | <b>disableextensions</b>} ou {<b>enabledelayedexpansion</b> | <b>disabledelayedexpansion</b>}, la variable ERRORLEVEL prend la valeur zéro (0). Dans le cas contraire, elle prend la valeur un (1). Vous pouvez utiliser cette commande dans des scripts de commandes pour déterminer si les extensions sont disponibles, comme dans l'exemple ci-dessous&nbsp;:</p>
+
+<pre><code>    verify other 2&gt;nul
+
+    setlocal enableextensions
+
+    if errorlevel 1 echo Impossible d'activer les extensions</code></pre>
+
+<p>
+
+Étant donné que la commande <b>cmd</b> ne permet pas de définir la variable ERRORLEVEL lorsque les extensions de commandes sont désactivées, la commande <b>verify</b> affecte à la variable ERRORLEVEL une valeur différente de zéro lorsque vous l'utilisez avec un argument non autorisé. Par ailleurs, si vous utilisez la commande <b>setlocal</b> avec les arguments {<b>enableextension</b> | <b>disableextensions</b>} ou {<b>enabledelayedexpansion</b> | <b>disabledelayedexpansion</b>} et que la variable ERRORLEVEL ne prend pas la valeur un (1), les extensions de commandes ne sont pas disponibles.</p>
+
+<p>
+
+Pour plus d'informations sur l'activation et la désactivation des extensions de commandes, cliquez sur <b>cmd</b> dans Rubriques connexes.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour commencer la localisation des variables d'environnement dans un fichier de commandes, tapez&nbsp;:</p>
+
+<p><pre><code>  rem *******Début du commentaire**************
+
+  rem Ce programme lance le programme de commandes superapp sur le réseau,
+
+  rem dirige le résultat obtenu en sortie vers un fichier et affiche le contenu du fichier
+
+  rem dans le Bloc-notes.
+
+  rem *******Fin du commentaire**************
+
+      @echo off
+
+      setlocal
+
+      path=g:\programs\superapp;%path%
+
+      call superapp&gt;c:\superapp.out
+
+      endlocal
+
+      start notepad c:\superapp.out</code></pre></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="cmd.htm">Cmd</a></li><li><a href="set.htm">Set</a></li><li><a href="endlocal.htm">Endlocal</a></li><li><a href="verify.htm">Verify</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

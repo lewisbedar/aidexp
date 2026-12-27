@@ -1,0 +1,226 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exemple Netsh DHCP</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Exemple Netsh DHCP</h1>
+
+
+
+<p>Vous pouvez utiliser les commandes Netsh pour DHCP (Dynamic Host Configuration Protocol) dans des fichiers batch et d'autres scripts pour automatiser des tâches.  Le modèle de fichier batch ci-dessous démontre comment utiliser ces commandes pour réaliser un nombre varié de tâches liées les unes aux autres.</p>
+
+
+
+<p>Dans le cadre de cet exemple de procédure, DHCP-01 est un serveur DHCP dont l'adresse IP est 192.168.0.2.  La procédure ajoute une nouvelle étendue à DHCP-01 intitulée MonÉtendue, une adresse IP 192.168.10.0, un masque de sous-réseau 255.255.255.0 et un commentaire NouvelleÉtendue. Elle configure ensuite l'étendue avec une plage d'adresses (de 192.168.10.1 à 192.168.10.254), une plage d'exclusion (de 192.168.10.1 à 192.168.10.25) et des adresses IP du routeur (option DHCP 003). L'étendue est alors définie à un état actif.</p>
+
+
+
+<p>
+
+Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Configuration des étendues</a>, <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Configuration des options</a> et <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">options DHCP</a>.
+
+</p>
+
+<p>
+
+Pour obtenir plus d'informations ainsi qu'une liste des commandes Netsh pour DHCP, consultez <a id="specLoc" href="netsh_dhcp.htm">Commandes Netsh pour DHCP</a>.
+
+</p>
+
+
+
+<p>Dans cet exemple de procédure, les lignes qui contiennent les commentaires sont précédées des trois premières lettres (rem) du mot «&nbsp;remarque&nbsp;». Netsh ignore les commentaires.</p>
+
+
+
+<pre><code>
+
+rem un serveur DHCP :
+
+rem (DHCP-01) 192.168.0.2
+
+
+
+rem 1. Connexion à (DHCP-01) et ajout de l'étendue MonÉtendue avec l'adresse IP 192.168.10.0,
+
+rem 1.1  le masque de sous-réseau 255.255.255.0 et le commentaire NouvelleÉtendue.
+
+netsh dhcp server 192.168.0.2 add scope 192.168.10.0 255.255.255.0 MonÉtendue NouvelleÉtendue
+
+
+
+rem 2. Connexion à (DHCP-01 MonÉtendue) et ajout de la plage d'adresses 192.168.10.1 à 192.168.10.254 pour distribution
+
+rem 2.1  et de la valeur TypeClient par défaut de DHCP.
+
+netsh dhcp server 192.168.0.2 scope 192.168.10.0 add iprange 192.168.10.1 192.168.10.254
+
+
+
+rem 3. Connexion à (DHCP-01 MonÉtendue) et ajout de la plage d'exclusion IP 192.168.10.1 à 192.168.100.25
+
+rem 3.1  et de la valeur TypeClient par défaut de DHCP.
+
+netsh dhcp server 192.168.0.2 scope 192.168.10.0 add excluderange 192.168.10.1 192.168.10.25
+
+
+
+rem 4. Connexion à (DHCP-01 MonÉtendue) et définition de la valeur de code d'option 003
+
+rem 4.1   pour répertorier les deux adresses IP du routeur (10.1.1.1 et 10.1.1.2).
+
+netsh dhcp server 192.168.0.2 scope 192.168.10.0 set optionvalue 003 IPADDRESS 10.1.1.1 10.1.1.2
+
+
+
+rem 5.  Connexion à (DHCP-01 MonÉtendue) et définition de l'état de l'étendue à actif.
+
+netsh dhcp server 192.168.0.2 scope 192.168.10.0 set state 1
+
+
+
+rem 6. Fin du modèle de fichier batch.
+
+
+
+</code></pre>
+
+
+
+<p>Le tableau ci-dessous répertorie les commandes <b>netsh dhcp</b> utilisées dans ce modèle de procédure.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>server</b></td>
+
+<td>Bascule le contexte actuel de ligne de commande DHCP vers le serveur identifié par son nom ou son adresse IP.</td>
+
+</tr>
+
+<tr>
+
+<td><b>add scope</b></td>
+
+<td>Ajoute une nouvelle étendue au serveur DHCP spécifié.</td>
+
+</tr>
+
+<tr>
+
+<td><b>scope</b></td>
+
+<td>Bascule le contexte de commande vers l'étendue DHCP identifiée par son adresse IP.</td>
+
+</tr>
+
+<tr>
+
+<td><b>add iprange</b></td>
+
+<td>Ajoute une plage d'adresses IP à l'étendue actuelle.</td>
+
+</tr>
+
+<tr>
+
+<td><b>add excluderange</b></td>
+
+<td>Ajoute une plage d'adresses exclues à l'étendue actuelle.</td>
+
+</tr>
+
+<tr>
+
+<td><b>set optionvalue</b></td>
+
+<td>Définit une valeur d'option pour l'étendue actuelle.</td>
+
+</tr>
+
+<tr>
+
+<td><b>set state</b></td>
+
+<td>Active ou désactive l'état de l'étendue actuelle.</td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

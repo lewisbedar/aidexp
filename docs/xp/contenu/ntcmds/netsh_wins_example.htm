@@ -1,0 +1,188 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exemple Netsh WINS</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+
+
+<body> <div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Exemple Netsh WINS</h1>
+
+
+
+<p>Vous pouvez utiliser les commandes Netsh pour WINS (Windows Internet Name Service) dans des fichiers de commandes et autres scripts afin d'automatiser des t&acirc;ches.  L'exemple suivant de fichier de commandes illustre l'utilisation des commandes Netsh pour WINS en vue d'ex&eacute;cuter diverses t&acirc;ches.</p>
+
+
+
+<p>Dans cet exemple de proc&eacute;dure, WINS-A est un serveur WINS d'adresse IP 192.168.125.30 et WINS-B est un serveur WINS d'adresse IP 192.168.0.189.  La proc&eacute;dure ajoute un enregistrement de nom dynamique avec l'adresse IP 192.168.0.205, MON_ENREGISTREMENT [04h], &agrave; WINS-A, d&eacute;finit WINS-B en tant que partenaire de r&eacute;plication par &eacute;mission/collecte de WINS-A, se connecte &agrave; WINS-B, puis d&eacute;finit WINS-A en tant que partenaire de r&eacute;plication par &eacute;mission/collecte de WINS-B. Ensuite, la proc&eacute;dure initie une r&eacute;plication par &eacute;mission de WINS-A vers WINS-B, puis se connecte &agrave; WINS-B pour v&eacute;rifier que le nouvel enregistrement, MON_ENREGISTREMENT, a &eacute;t&eacute; r&eacute;pliqu&eacute; avec succ&egrave;s.</p>
+
+
+
+<p> Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Réplication WINS</a>, <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Informations de référence sur les noms NetBIOS</a> et <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Configurer la réplication</a>.</p>
+
+
+
+<p>Pour obtenir la liste compl&egrave;te des commandes Netsh pour WINS, consultez <a id="specLoc" href="netsh_wins.htm">Commandes Netsh pour WINS</a>.
+
+</p>
+
+
+
+<p>Dans l'exemple de proc&eacute;dure suivant, les lignes qui contiennent des commentaires sont pr&eacute;c&eacute;d&eacute;es des trois premi&egrave;res lettres (rem) du mot &laquo;&nbsp;remarque&nbsp;&raquo;. Netsh ignore les commentaires.</p>
+
+
+
+<pre><code>
+
+rem deux serveurs WINS&nbsp;:
+
+rem (WINS-A) 192.168.125.30
+
+rem (WINS-B) 192.168.0.189
+
+
+
+rem 1. Se connecte &agrave; (WINS-A) et ajoute le nom dynamique MON_ENREGISTREMENT [04h] &agrave; la base de donn&eacute;es (WINS-A).
+
+netsh wins server 192.168.125.30 add name Name=MON_ENREGISTREMENT EndChar=04 IP={192.168.0.205}
+
+
+
+rem 2. Se connecte &agrave; (WINS-A) et d&eacute;finit (WINS-B) en tant que partenaire de r&eacute;plication par &eacute;mission/collecte de (WINS-A).
+
+netsh wins server 192.168.125.30 add partner Server=192.168.0.189 Type=2
+
+
+
+rem 3. Se connecte &agrave; (WINS-B) et d&eacute;finit (WINS-A) en tant que partenaire de r&eacute;plication par &eacute;mission/collecte de (WINS-B).
+
+netsh wins server 192.168.0.189 add partner Server=192.168.125.30 Type=2
+
+
+
+rem 4. Se reconnecte &agrave; (WINS-A) et initie une r&eacute;plication par &eacute;mission vers (WINS-B).
+
+netsh wins server 192.168.125.30 init push Server=192.168.0.189 PropReq=0
+
+
+
+rem 5. Se connecte &agrave; (WINS-B) et v&eacute;rifie que l'enregistrement MON_ENREGISTREMENT [04h] a &eacute;t&eacute; r&eacute;pliqu&eacute; avec succ&egrave;s.
+
+netsh wins server 192.168.0.189 show name Name=MON_ENREGISTREMENT EndChar=04
+
+
+
+rem 6. Fin de l'exemple de fichier de commandes.
+
+
+
+</code></pre>
+
+
+
+<p>Le tableau suivant indique les commandes <b>netsh wins</b> qui sont utilis&eacute;es dans cet exemple de proc&eacute;dure.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Commande</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>server</b></td>
+
+<td>Bascule le contexte actuel de ligne de commandes WINS vers le serveur indiqu&eacute; par son nom ou son adresse IP.</td>
+
+</tr>
+
+<tr>
+
+<td><b>add name</b></td>
+
+<td>Inscrit un nom sur le serveur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>add partner</b></td>
+
+<td>Ajoute un partenaire de r&eacute;plication sur le serveur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>init push</b></td>
+
+<td>Initie et envoie un d&eacute;clencheur d'&eacute;mission vers un serveur WINS.</td>
+
+</tr>
+
+<tr>
+
+<td><b>show name</b></td>
+
+<td>Affiche des informations d&eacute;taill&eacute;es concernant un enregistrement sp&eacute;cifique de la base de donn&eacute;es du serveur WINS.</td>
+
+</tr>
+
+</table>
+
+</body>
+
+</html>
+
+
+

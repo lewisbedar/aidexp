@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Types de stockage et styles de partition</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wr_sag_diskconcepts_04A">Types de stockage et styles de partition</a></h1>
+
+
+
+<p><noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="pro">XOX</span></noloc> offrent deux types de stockage de disque&nbsp;: les disques de base et les disques dynamiques.</p>
+
+
+
+<h3>Disques de base</h3>
+
+
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel peuvent accéder MS-DOS et tous les systèmes d&#x27;exploitation Windows. Les disques de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Si vous souhaitez créer des partitions fractionnées sur plusieurs disques, vous devez d&#x27;abord convertir le disque de base en disque dynamique grâce au composant Gestion des disques ou à l&#x27;utilitaire de ligne de commande Diskpart.exe.">disque de base</a> est un disque physique qui contient des partitions principales, des partitions étendues ou des lecteurs logiques. Vous ne pouvez effectuer les tâches suivantes que sur un disque de base&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Créer et supprimer des <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez créer sur les disques de base. Une partition principale est une partie de l&#x27;espace disque physique qui fonctionne comme un disque physiquement indépendant. Sur les disques MBR (Master Boot Record) de base, vous pouvez créer jusqu&#x27;à quatre partitions principales ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques. Sur les disques GPT de base, vous pouvez créer jusqu&#x27;à 128 partitions principales. Les partitions principales sont également appelées volumes.">partitions principales</a> et des <a class="glossaire" role="button" tabindex="0" title="Type de partition que vous pouvez uniquement créer sur les disques d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) de base. Utilisez une partition étendue si vous souhaitez disposer de plus de quatre volumes sur votre disque MBR de base. Contrairement aux partitions principales, vous ne formatez pas une partition étendue avec un système de fichiers en lui attribuant ensuite une lettre de lecteur. Il faut à la place créer un ou plusieurs lecteurs logiques au sein de la partition étendue. Après avoir créé un lecteur logique, vous le formatez et lui assignez une lettre de lecteur. Les disques MBR de base peuvent contenir jusqu&#x27;à quatre partitions principales, ou trois partitions principales et une partition étendue avec plusieurs lecteurs logiques.">partitions étendues</a>.</li>
+
+<li>Créer et supprimer des <a class="glossaire" role="button" tabindex="0" title="Volume que vous créez au sein d&#x27;une partition étendue sur un disque MBR (Master Boot Record) de base. Les lecteurs logiques sont identiques aux partitions principales, à ceci près que vous êtes limité à quatre partitions principales par disque, tandis que vous vous créer autant de lecteurs logiques que vous voulez par disque. Un lecteur logique peut être formaté et une lettre de lecteur peut lui être assignée.">lecteurs logiques</a> sur une partition étendue.</li>
+
+<li>Formater une partition et la rendre <a class="glossaire" role="button" tabindex="0" title="Partition à partir de laquelle démarre un ordinateur de type x86. La partition active doit être une partition principale d&#x27;un disque de base. Si vous utilisez exclusivement Windows, la partition active peut être la même que celle du volume système.">actif</a>.</li>
+
+<li>Vérifier les propriétés du disque telles que la capacité, l'espace libre disponible et l'état en cours.</li>
+
+<li>Afficher les propriétés de volume et de partition telles que la taille, l'affectation des lettres aux lecteurs, le nom, le type et le système de fichiers.</li>
+
+<li>Établir des affectations de lettre de lecteur pour les volumes ou les partitions, les périphériques de stockage optique (par exemple <nobr>CD-ROM</nobr>), et les lecteurs amovibles.</li>
+
+<li>Établir le partage des disques et les paramétrages de sécurité pour les volumes et les partitions formatées en <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</li>
+
+<li>Convertir un disque de base en disque dynamique</li>
+
+</ul>
+
+
+
+<p>Pour plus d'informations sur la conversion d'un disque de base en disque dynamique, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Conversion d'un disque de base en disque dynamique</a>.</p>
+
+
+
+<p>Pour plus d'informations sur les disques et les volumes de base, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Disques et volumes de base</a>.</p>
+
+
+
+<h3>Disques dynamiques</h3>
+
+
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a> offrent des fonctionnalités que ne possèdent pas les disques de base, telles que la capacité de créer des volumes fractionnés sur plusieurs disques (volumes fractionnés et volumes agrégés en bande), ou la capacité de créer des volumes tolérants aux pannes (volumes en miroir et RAID-5). Sur les disques dynamiques, tous les volumes sont des volumes dynamiques. Vous ne pouvez effectuer les tâches suivantes que sur un disque dynamique&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Créer et supprimer des volumes <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">simples</a>, <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué d&#x27;espace disque réparti sur plusieurs disques physiques. Vous pouvez augmenter la taille d&#x27;un volume fractionné en l&#x27;étendant sur des disques dynamiques supplémentaires. Vous pouvez créer des volumes fractionnés uniquement sur des disques dynamiques. Les volumes fractionnés ne sont pas tolérants aux pannes et ne peuvent pas être mis en miroir.">fractionnés</a>, <a class="glossaire" role="button" tabindex="0" title="Volume qui stocke les données sous la forme d&#x27;agrégats par bande sur deux disques physiques ou davantage. Les données d&#x27;un volume agrégé par bande sont allouées de manière alternative et régulière (par bande) à ces disques. Les volumes agrégés par bande possèdent les meilleures performances de tous les volumes disponibles dans Windows 2000, mais n&#x27;offrent pas la tolérance de pannes. Si un disque d&#x27;un volume agrégé par bande connaît une défaillance, les données de la totalité du volume sont perdues. Vous pouvez créer des volumes agrégés par bande uniquement sur des disques dynamiques. Les volumes agrégés par bande ne peuvent pas être étendus ou mis en miroir.">agrégés par bande</a>, <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">en miroir</a>, et de type <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes dont les données et la parité sont agrégées par bande de façon intermittente sur trois disques physiques ou davantage. La parité est une valeur calculée qui permet de reconstituer des données après une défaillance. Si une partie d&#x27;un disque physique présente une défaillance, Windows restaure les données de la partie endommagée grâce aux données restantes et au contrôle de parité. Vous ne pouvez créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; que sur des disques dynamiques et il n&#x27;est pas possible de créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; étendus ou en miroir.">RAID-5</a>.</li>
+
+<li>Étendre un volume simple ou fractionné.</li>
+
+<li>Supprimer le miroir d'un volume ou fractionner le volume en deux volumes.</li>
+
+<li>Réparer des volumes en miroir ou RAID-5.</li>
+
+<li>Réactiver un disque manquant ou hors connexion.</li>
+
+<li>Vérifier les propriétés du disque telles que la capacité, l'espace libre disponible et l'état en cours.</li>
+
+<li>Afficher les propriétés de volume et de partition telles que la taille, l'affectation des lettres aux lecteurs, le nom, le type et le système de fichiers.</li>
+
+<li>Établir des affectations de lettre de lecteur pour les volumes ou les partitions, les périphériques de stockage optique (par exemple <nobr>CD-ROM</nobr>), et les lecteurs amovibles.</li>
+
+<li>Établir le partage des disques et les paramétrages de sécurité pour les volumes et les partitions formatées en NTFS.</li>
+
+<li>Convertir un disque dynamique en disque de base.</li>
+
+</ul>
+
+
+
+<p>Pour plus d'informations sur les disques et les volumes dynamiques, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Disques et volumes dynamiques</a>.</p>
+
+
+
+<h2>Styles de partition</h2>
+
+
+
+<p>Le style de partition fait référence à la méthode que <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> utilise pour organiser les partitions sur le disque. Tous les ordinateurs x86 utilise un style de partition appelé <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a>. MBR contient une table de partition qui décrit l'emplacement des partitions sur le disque. Étant donné que MBR est le seul style de partition disponible sur les ordinateurs x86, vous n'avez pas besoin de choisir ce style qui est utilisé automatiquement.</p>
+
+
+
+<p>Les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a> exécutant <noloc><span class="reuse" id="windowsxp">XOX</span> 64-Bit Edition</noloc> utilisent un nouveau style de partition appelé <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Il y a des différences entre les styles de partition GPT et MBR, mais la plupart des tâches relatives aux disques sont identiques. Les disques de base et les disques dynamiques fonctionnent de la même manière que dans <noloc>Windows&nbsp;2000</noloc>, et ces types de stockage sont disponibles sur des disques qui utilisent un style de partition ou un autre. Pour plus d'informations sur les disques GPT, consultez <a id="specLoc" href="../gen/guid_partition_table.htm">GPT (GUID partition table)</a>.</p>
+
+
+
+<p>Les ordinateurs exécutant <noloc><span class="reuse" id="windowsxp">XOX</span> 64-Bit Edition</noloc> nécessitent un disque GPT qui contient une partition Système EFI (Extensible Firmware Interface) et les fichiers nécessaires au démarrage de l'ordinateur. Vous pouvez également installer des disques MBR sur les systèmes Itanium, mais vous ne pouvez pas déma	rrer un système à partir de ces disques. Pour plus d'informations sur les partitions EFI (Extensible Firmware Interface) et Système EFI, consultez <a id="specLoc" href="../gen/extensible_firmware_interface.htm">EFI (Extensible Firmware Interface)</a>.</p>
+
+
+
+<p>Pour faire plus facilement la distinction entre les disques qui utilisent les styles de partition MBR et GPT, Gestion des disques libelle les disques qui utilisent le style de partition MBR comme des disques MBR, et les disques qui utilisent le style de partition à table de partition GUID comme des disques GPT.</p>
+
+
+
+<p>Le tableau suivant décrit les types de stockage et les styles de partition dans <noloc>Windows&nbsp;2000</noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>&nbsp;:</p>
+
+
+
+<table width="100%">
+
+<tr>
+
+<th rowspan="2">Système d'exploitation</th>
+
+<th colspan="3">Types de stockage</th>
+
+<th colspan="2">Styles de partition</th>
+
+</tr>
+
+<tr>
+
+<th>Volumes de base</th>
+
+<th>Volumes dynamiques simples, fractionnés et agrégés</th>
+
+<th>Volumes dynamiques en miroir et RAID-5</th>
+
+<th>Disques MBR</th>
+
+<th>Disques GPT</th>
+
+</tr>
+
+<tr>
+
+<td><noloc><span class="reuse" id="personal">XOX</span></noloc></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+<td>&nbsp;</td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><noloc><span class="reuse" id="pro">XOX</span></noloc></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><noloc>Windows&nbsp;2000 Server</noloc></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><noloc>Windows&nbsp;2000 Advanced Server</noloc></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><noloc>Windows&nbsp;2000 Datacenter Server</noloc></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+</tr>
+
+<tr>
+
+<td><noloc><span class="reuse" id="windowsxp">XOX</span> 64-Bit Edition</noloc></td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+<td>&nbsp;</td>
+
+<td><center>X</center></td>
+
+<td><center>X</center></td>
+
+</tr>
+
+</table>
+
+
+
+</body>
+
+</html>
+
+ 
+

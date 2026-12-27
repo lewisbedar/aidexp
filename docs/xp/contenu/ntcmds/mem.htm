@@ -1,0 +1,308 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Mem</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Mem</h1>
+
+
+
+<p>Affiche des informations concernant les zones de mémoire allouées, les zones de mémoire libres et les programmes actuellement chargés en mémoire dans le sous-système <nobr>MS-DOS</nobr>.  Utilisée sans paramètres, la commande <b>mem</b> affiche l'état de la mémoire utilisée et disponible du sous-système <nobr>MS-DOS</nobr>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>mem</b> [{<b>/program</b> | <b>/debug</b> | <b>/classify</b>}]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/program</b></dt>
+
+
+
+	<dd>Affiche l'état des programmes actuellement chargés en mémoire. </dd>
+
+
+
+	<dt><b>/debug</b></dt>
+
+
+
+	<dd>Affiche l'état des programmes actuellement chargés et des pilotes internes, ainsi que d'autres informations de programmation. </dd>
+
+	
+
+	<dt><b>/classify</b></dt>
+
+
+
+	<dd>Affiche l'état des programmes chargés dans la mémoire conventionnelle et dans la zone de mémoire haute. </dd>
+
+
+
+<dt><b>/?</b></dt><dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Notes</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	<noloc><span class="reuse" id="toolnot64">XOX</span></noloc>
+
+	</li>
+
+    <li>
+
+    Utilisation du paramètre <b>/program</b> 
+
+	<p>Vous ne pouvez pas utiliser <b>/program</b> avec <b>/debug</b> ou <b>/classify</b>. Vous pouvez abréger <b>/program</b> en <b>/p</b>.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation du paramètre <b>/debug</b> 
+
+	<p>Vous ne pouvez pas utiliser <b>/debug</b> avec <b>/program</b> ou <b>/classify</b>. Vous pouvez abréger <b>/debug</b> en <b>/d</b>.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation du paramètre <b>/classify</b> 
+
+    <p><b>/classify</b> affiche la taille de chaque programme en notation décimale et hexadécimale, résume l'usage de la mémoire et indique les plus grands blocs de mémoire disponibles. Vous ne pouvez pas utiliser <b>/classify</b> avec <b>/program</b> ou <b>/debug</b>. Vous pouvez abréger <b>/classify</b> en <b>/c</b>.</p>
+
+	</li>
+
+	<li>
+
+	Affichage de l'état de la mémoire
+
+	<p>Le sous-système <nobr>MS-DOS</nobr> n'affiche l'état de la mémoire étendue que si vous avez alloué de la mémoire au-dessus de 1&nbsp;mégaoctet (Mo). </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Supposons que votre sous-système <nobr>MS-DOS</nobr> soit configuré avec de la mémoire paginée. Pour afficher l'état de la mémoire totale du système (conventionnelle, paginée et étendue), ainsi qu'une liste des programmes actuellement chargés en mémoire, tapez&nbsp;: </p>
+
+<p>
+
+<b>mem /program</b> </p>
+
+<p>
+
+Les résultats de cette commande peuvent se présenter sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<pre><code>
+
+Adresse     Nom          Taille       Type
+
+  
+
+000000                   000400     Vecteur d'interruption
+
+000400                   000100     Zone de communication ROM
+
+000500                   000200     Zone de communication DOS</code></pre></p>
+
+<p>
+
+<pre><code>000700      ES           000310     Données système</code></pre></p>
+
+<p>
+
+<pre><code>000A10      MSDOS        0014D0     Données système</code></pre></p>
+
+<p>
+
+<pre><code>001EE0      ES           0018D0     Données système
+
+                KBD        000800      Programme système
+
+                HIMEM      000420      DEVICE=
+
+                         000340      FILES=
+
+                         000090      FCBS=
+
+                         000170      LASTDRIVE=
+
+                         000710      STACKS=
+
+0037C0      COMMANDE      000A40     Programme
+
+004210      MSDOS        000070     - Libre -
+
+004290      COMMANDE      0001F0     Environnement
+
+004490      MEM          0001D0     Environnement
+
+004670      MEM          017550     Programme
+
+01BBD0      MSDOS        084410     - Libre -
+
+09FFF0      SYSTEME       028000     Programme système</code></pre></p>
+
+<p>
+
+<pre><code>0C8000      ES           0083D0     Données système
+
+                SOURIS      0083C0      Programme système
+
+0D03E0      MSDOS        000050     - Libre -
+
+0D0440      REDIR        0009F0     Programme
+
+0D0E40      DOSX         007CA0     Programme
+
+0D8AF0      DOSX         001030     Données
+
+0D9B30      MSDOS        0164C0     - Libre -</code></pre></p>
+
+<p>
+
+<pre><code>
+
+    655360 octets de mémoire conventionnelle totale
+
+    655360 octets disponibles pour <nobr>MS-DOS</nobr>
+
+    Taille du plus grand programme exécutable 637296 </code></pre></p>
+
+<p>
+
+<pre><code>1048576 octets de mémoire paginée contiguë totale
+
+         0 octet de mémoire paginée contiguë disponible
+
+    405504 de mémoire XMS disponibles
+
+           <nobr>MS-DOS</nobr> résident dans la zone de mémoire haute
+
+</code></pre></p>
+
+<ul>
+
+<li>La mémoire conventionnelle totale correspond à la quantité de mémoire virtuelle allouée au sous-système <nobr>MS-DOS</nobr> jusqu'aux premiers 640 Ko.</li>
+
+<li>Les octets disponibles pour <nobr>MS-DOS</nobr>&nbsp;représentent la quantité de mémoire conventionnelle allouée, y compris la mémoire nécessaire à Cmd.exe. </li>
+
+<li>La taille du plus grand programme exécutable représente le plus grand bloc contigu de mémoire conventionnelle disponible pour un programme. </li>
+
+<li>La mémoire paginée totale (non indiquée dans l'exemple précédent) représente la quantité de mémoire paginée configurée pour le sous-système <nobr>MS-DOS</nobr>.</li>
+
+<li>La mémoire paginée disponible (non indiquée dans l'exemple précédent) représente la quantité de mémoire paginée disponible pour les programmes. </li>
+
+<li>
+
+La mémoire étendue contiguë totale représente la quantité de mémoire au-delà de 1 mégaoctet (Mo).</li>
+
+<li>La mémoire étendue contiguë disponible est la mémoire étendue disponible pour l'interface d'interruption 15h. Cette mémoire n'est pas gérée par un gestionnaire de mémoire étendue tel que Himem.sys. Certains anciens programmes utilisent ce modèle différent de mémoire étendue.</li> <li>La mémoire XMS disponible représente la mémoire gérée par un gestionnaire de mémoire étendue (tel que Himem.sys) et disponible pour les programmes qui peuvent l'utiliser. </li>
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><a href="ntcmds.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+ 
+

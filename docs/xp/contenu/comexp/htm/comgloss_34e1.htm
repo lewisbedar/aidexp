@@ -1,0 +1,810 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>COM+ Glossary</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comgloss_com_glossary"></a>Glossaire COM+</h1>
+<br><div id="buttonMenu" nowrap=""><b>&nbsp;&nbsp;<a href="#_comgloss_a">A</a>&nbsp;&nbsp;<a href="#_comgloss_b">B</a>&nbsp;&nbsp;<a href="#_comgloss_c">C</a>&nbsp;&nbsp;<a href="#_comgloss_d">D</a>&nbsp;&nbsp;<a href="#_comgloss_e">E</a>&nbsp;&nbsp;<a href="#_comgloss_f">F</a>&nbsp;&nbsp;<a href="#_comgloss_g">G</a>&nbsp;&nbspH;&nbsp;&nbsp;<a href="#_comgloss_i">I</a>&nbsp;&nbsp;<a href="#_comgloss_j">J</a>&nbsp;&nbspK;&nbsp;&nbsp;<a href="#_comgloss_l">L</a>&nbsp;&nbsp;<a href="#_comgloss_m">M</a>&nbsp;&nbsp;<a href="#_comgloss_n">N</a>&nbsp;&nbsp;<a href="#_comgloss_o">O</a>&nbsp;&nbsp;<a href="#_comgloss_p">P</a>&nbsp;&nbspQ;&nbsp;&nbsp;<a href="#_comgloss_r">R</a>&nbsp;&nbsp;<a href="#_comgloss_s">S</a>&nbsp;&nbsp;<a href="#_comgloss_t">T</a>&nbsp;&nbsp;<a href="#_comgloss_u">U</a>&nbsp;&nbspV;&nbsp;&nbspW;&nbsp;&nbspX;&nbsp;&nbspY;&nbsp;&nbspZ;&nbsp;&nbsp;</b></div><br><br>
+
+
+<h1><a name="_comgloss_a"></a>A</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_subscriber"></a><b>abonné</b></p>
+
+<p class="indent">Destinataire d'un événement. Dans l'architecture d'événements COM+, l'abonné reçoit les appels effectués par l'éditeur. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_publisher">éditeur</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_activation_"></a><b>activation</b></p>
+
+<p class="indent">La suite d'événements qui débouchent sur la création d'un objet COM et le renvoi d'un pointeur valide sur une interface de cet objet. Dans COM+, un objet devient activé dans son propre contexte ou dans celui de son créateur (un objet qui a demandé l'objet en cours d'activation). Les services COM+ sont basés sur l'activation appropriée d'un objet en fonction de sa configuration. Au cours de l'activation, le système détermine le contexte dans lequel s'exécute l'objet, initialise les propriétés du contexte, vérifie les autorisations d'accès et établit une identité de sécurité. <i>Voir aussi</i> <a href="#_comgloss_activation_security_">sécurité d'activation</a>, <a href="#_comgloss_activation_type">type d'activation</a>, <a href="#_comgloss_context">contexte</a>, <a href="#_comgloss_just_in_time_jit_activation_">activation Juste-à-temps (JAT)</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_just_in_time_jit_activation_"></a><b>activation Juste-à-temps (JAT)</b></p>
+
+<p class="indent">Service automatique fourni par COM+ qui permet d'utiliser les ressources serveur inactives de manière plus productive. Lorsqu'un composant est configuré comme activé JAT, COM+ peut désactiver une de ses instances pendant qu'un client détient toujours une référence active à l'objet. Lors d'un prochain appel de méthode sur l'objet par le client, COM+ active à nouveau l'objet de façon transparente pour le client, <i>juste à temps</i>. <i>Voir aussi</i> <a href="#_comgloss_activation_">activation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_activity"></a><b>activité</b></p>
+
+<p class="indent">Dans COM+, une thread logique constituée d'une ou plusieurs transactions et contenant un ensemble de composants regroupés dans une application COM+. Chaque objet COM appartient à une activité. L'association entre un objet et une activité ne peut être modifiée.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_library_application"></a><b>application bibliothèque COM+</b></p>
+
+<p class="indent">Application COM+ qui s'exécute dans le processus du client qui la crée. Les applications bibliothèque peuvent utiliser la sécurité basée sur les rôles mais ne prennent pas en charge l'accès distant ou les composants mis en file d'attente. <i>Voir aussi</i> <a href="#_comgloss_com_server_application">application serveur OM+</a>, <a href="#_comgloss_role_based_security_">sécurité basée sur les rôles</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_application"></a><b>application COM+</b></p>
+
+<p class="indent">Unité d'administration et de sécurité principale pour les Services de composants. Une application COM+ est un groupe de composants COM qui, en règle générale, remplissent leurs fonctions. Ces composants sont composés d'interfaces et de méthodes COM. <i>Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_method_gloss">méthode</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_transaction_processing_application_gloss"></a><b>application de traitement de transaction</b></p>
+
+<p class="indent">Ensemble d'opérations de transaction qui automatisent une tâche professionnelle spécifique.<i> Voir aussi</i> <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_processing_system_gloss">système de traitement des transactions</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_server_application"></a><b>application serveur COM+</b></p>
+
+<p class="indent">Application COM+ qui s'exécute dans son propre processus. Les applications serveur peuvent prendre en charge tous les services COM+. <i>Voir aussi</i> <a href="#_comgloss_com_library_application">application bibliothèque COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_commit_tree"></a><b>arborescence de validation</b></p>
+
+<p class="indent">Dans un système de transaction distribuée, il s'agit de la représentation conceptuelle d'une transaction basée sur les relations hiérarchiques entre les gestionnaires de transactions individuels qui participent à une transaction distribuée. Cette hiérarchie comprend les gestionnaires de ressources associés aux gestionnaires de transactions. <i>Voir aussi</i> <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>, <a href="#_comgloss_global_commit_coordinator">coordinateur global de validation</a>, <a href="#_comgloss_resource_manager">gestionnaire de ressources</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_manager_gloss">gestionnaire de transactions</a>.</p>
+
+<p class="dt"><b>arborescence de validation de transaction&nbsp;&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_commit_tree">arborescence de validation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_gloss_authentication"></a><b>authentification</b></p>
+
+<p class="indent">Processus de sécurité pour déterminer l'identité précisée par l'appelant d'une application — vérification de l'authenticité d'une identité déclarée. Pour les applications COM+, l'authentification peut être activée et configurée de façon administrative, elle fonctionne ensuite de manière transparente pour l'application.</p>
+
+
+
+<p class="dt"><a name="_comgloss_gloss_authorization"></a><b>autorisation</b></p>
+
+<p class="indent">Processus de sécurité pour déterminer si l'appelant d'une application est autorisé à effectuer ce qu'il demande de faire.</p>
+
+
+
+<p class="dt"><a name="_comgloss_stateful"></a><b>avec état</b></p>
+
+<p class="indent">Appartient ou provient d'un système ou processus qui gère tous les détails de l'état d'une activité à laquelle il participe. <i>Voir aussi</i> <a href="#_comgloss_stateless">sans état</a>.</p>
+
+
+
+<h1><a name="_comgloss_b"></a>B</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_failover_gloss"></a><b>basculement</b></p>
+
+<p class="indent">Il s'agit du processus de relocalisation d'une ressource surchargée ou qui a échoué, telle qu'un serveur, un lecteur de disque ou un réseau, sur son composant de sauvegarde. </p>
+
+
+
+<p class="dt"><a name="_comgloss_deadlock"></a><b>blocage</b> </p>
+
+<p class="indent">Dans des applications multithread, problème de thread qui se produit lorsque chaque membre d'un ensemble de threads attend un autre membre de l'ensemble.</p>
+
+
+
+<h1><a name="_comgloss_c"></a>C</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_com_catalog"></a><b>catalogue COM+</b></p>
+
+<p class="indent">Magasin de données qui contient des données de configuration COM+. Les performances des tâches d'administration COM+ requièrent la lecture et l'écriture des données stockées dans le catalogue. L'accès au catalogue s'effectue uniquement à travers l'outil d'administration Services de composants ou via la bibliothèque COMAdmin. </p>
+
+
+
+<p class="dt"><a name="_comgloss_com_class"></a><b>classe (COM)</b></p>
+
+<p class="indent">Implémentation nommée, concrète d'une ou plusieurs interfaces. Une classe COM est identifiée par un CLSID et, parfois, par un ProgID. <i>Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_method_gloss">méthode</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_queued_components_"></a><b>COM+ Queued Components</b></p>
+
+<p class="indent">Service COM+, basé sur Microsoft&reg; Message Queuing, qui fournit un moyen aisé pour appeler et exécuter des composants de manière asynchrone. Le traitement des messages peut s'effectuer indépendamment de la disponibilité ou de l'accessibilité de l'expéditeur ou du destinataire.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_component_gloss"></a><b>composant COM</b></p>
+
+<p class="indent">Unité binaire de code qui inclut le code d'empaquetage et d'inscription et crée des objets COM. Toutes les applications COM+ sont constituées d'un ou plusieurs composants COM.</p>
+
+
+
+<p class="dt"><a name="_comgloss_configured_component"></a><b>composant configuré</b></p>
+
+<p class="indent">Un composant COM qui a été installé dans une application COM+. Une fois installé, le composant est configuré au sein du catalogue COM+ pour utiliser les services COM+ disponibles. <i>Voir aussi</i> <a href="#_comgloss_com_component_gloss">composant COM</a>, <a href="#_comgloss_unconfigured_component">composant non configuré</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_legacy_component"></a><b>composant hérité</b></p>
+
+<p class="indent">Composant non configuré qui a été installé dans une application COM+. <i>Voir aussi</i> <a href="#_comgloss_com_component_gloss">composant COM</a>, <a href="#_comgloss_configured_component">composant configuré</a>, <a href="#_comgloss_unconfigured_component">composant non configuré</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_unconfigured_component"></a><b>composant non configuré</b></p>
+
+<p class="indent">Composant COM qui n'a pas été configuré dans le catalogue COM+. Les composants non configurés ne peuvent pas utiliser les services COM+. <i>Voir aussi</i> <a href="#_comgloss_com_component_gloss">composant COM</a>, <a href="#_comgloss_configured_component">composant configuré</a>.</p>
+
+<p class="dt"><b>composants en file d'attente</b><i>&nbsp;&nbsp;&nbsp;Voir</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_race_condition"></a><b>conflit d'accès</b></p>
+
+<p class="indent">Condition dans une application multithread qui se produit lorsque plusieurs threads accèdent à un élément de données sans coordination, ce qui risque de provoquer des résultats incohérents, selon la thread qui atteint l'élément de données en premier. COM propose certaines fonctions spécialement conçues pour éviter les conflits d'accès dans des serveurs qui n'appartiennent pas au processus. <i>Voir aussi</i> <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_context"></a><b>contexte</b></p>
+
+<p class="indent">Ensemble de propriétés d'exécution associées avec un ou plusieurs objets COM utilisés pour fournir des services à ces objets. Chaque objet COM s'exécute dans un contexte unique, de l'activation à la désactivation (toujours à l'intérieur du même cloisonnement). Initialisées lors de l'activation d'un objet, les propriétés de contexte, telles que celles du contexte de sécurité, représentent les besoins d'un objet quant à l'exécution. <i>Voir aussi</i> <a href="#_comgloss_activation_">activation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_global_commit_coordinator"></a><b>coordinateur de validation global</b></p>
+
+<p class="indent">Gestionnaire de transactions racine de l'arborescence de validation sur un système de transactions distribuées basé sur Microsoft Windows. Ce coordinateur décide de valider ou d'abandonner une transaction spécifique et n'est jamais incertain.<i> Voir aussi</i> <a href="#_comgloss_commit_tree">arborescence de validation</a>, <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_manager_gloss">gestionnaire de transactions</a>.</p>
+
+
+
+<h1><a name="_comgloss_d"></a>D</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_delegation_gloss"></a><b>délégation</b></p>
+
+<p class="indent">Forme d'emprunt d'identité qui autorise un serveur à agir de la part d'un client, ce qui lui permet d'emprunter l'identité de clients sur le réseau. <i>Voir aussi</i> <a href="#_comgloss_impersonation_gloss">emprunt d'identité</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_resource_dispenser"></a><b>distributeur de ressources</b></p>
+
+<p class="indent">Composant qui gère, dans le modèle de programmation COM+, un état partagé non durable de la part des composants d'une application au sein d'un processus. Les distributeurs de ressources sont semblables aux gestionnaires de ressources, mais sans la garantie de durabilité. <i>Voir aussi</i> <a href="#_comgloss_shared_property_manager">Shared Property Manager (SPM)</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_dtc_gloss"></a><b>DTC (Distributed Transaction Coordinator)</b></p>
+
+<p class="indent">Service système qui gère les transactions et les communications associées à des transactions distribuées à travers deux gestionnaires de ressources au moins, sur un ou plusieurs systèmes, pour assurer des transactions ACID correctes.<i> Voir aussi</i> <a href="#_comgloss_acid_properties_">propriétés ACID</a>, <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_manager_gloss">gestionnaire de transactions</a>.</p>
+
+
+
+<h1><a name="_comgloss_e"></a>E</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_listener"></a><b>écouteur</b></p>
+
+<p class="indent">Élément architectural du service COM+ Queued Components. L'écouteur est un objet COM qui ouvre la file d'attente de messages associée à son application hôte et qui attend l'arrivée des messages. Lorsque le message arrive, l'écouteur distribue les threads qui traitent les messages. <i>Voir aussi</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>, <a href="#_comgloss_message_mover">utilitaire de déplacement de messages</a>, <a href="#_comgloss_player">lecteur</a>, <a href="#_comgloss_recorder">enregistreur</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_publisher"></a><b>éditeur</b></p>
+
+<p class="indent">Expéditeur d'un événement. Dans l'architecture d'événements COM+, l'éditeur effectue l'appel de méthode pour démarrer un événement. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_subscriber">abonné</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_whereabouts"></a><b>emplacements</b></p>
+
+<p class="indent">Pour les transactions DTC, structure de données opaque représentant l'adresse du gestionnaire de transactions du gestionnaire de ressources. </p>
+
+
+
+<p class="dt"><a name="_comgloss_impersonation_gloss"></a><b>emprunt d'identité</b></p>
+
+<p class="indent">Capacité d'une thread de s'exécuter dans un contexte différent de celui du processus qui la possède. La thread du serveur utilise un jeton d'accès qui représente les informations d'identification du client, et avec celui-ci, elle peut accéder aux ressources auxquelles le client a accès. <i>Voir aussi</i> <a href="#_comgloss_access_token_">jeton d'accès</a>, <a href="#_comgloss_context">contexte</a>,<i> </i><a href="#_comgloss_impersonation_level_gloss">niveau d'emprunt d'identité</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_split_registration"></a><b>enregistrement partagé</b></p>
+
+<p class="indent">Concerne les composants qui constituent déjà des composants COM existants et sont utilisés dans l'environnement des services COM+, l'organisation de l'enregistrement contenant l'aspect COM de base de l'enregistrement est stockée dans le registre Windows et les nouveaux services et attributs COM+ (Queued Components, par exemple) sont stockés dans la base de données d'enregistrement COM+. Chaque attribut de composant est stocké dans le registre Windows ou la base de données d'enregistrement COM+. Les nouveaux composants COM sont exclusivement enregistrés dans la base de données d'enregistrement COM+, certains sont dupliqués dans le registre Windows afin que des outils existants puissent les utiliser.</p>
+
+
+
+<p class="dt"><a name="_comgloss_recorder"></a><b>enregistreur</b></p>
+
+<p class="indent">Élément architectural du service COM+ Queued Components qui marshale le contexte de sécurité du client dans un message et enregistre tous les appels de méthode pour un objet. L'enregistreur est un gestionnaire de proxy fourni par le système, qui sélectionne des interfaces à partir des interfaces pouvant être mises en file d'attente dans le catalogue COM+.<i> Voir aussi</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>, <a href="#_comgloss_com_catalog">catalogue COM+</a>, <a href="#_comgloss_listener">écouteur</a>, <a href="#_comgloss_message_mover">utilitaire de déplacement de messages</a>, <a href="#_comgloss_player">lecteur</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_event_gloss"></a><b>événement</b></p>
+
+<p class="indent">Action reconnue par un objet, telle qu'un clic de souris ou l'activation d'une touche et pour lequel vous pouvez écrire du code en réponse. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_loosely_coupled_event"></a><b>événement faiblement couplé</b></p>
+
+<p class="indent">Événement auquel l'expéditeur (éditeur) et le destinataire (abonné) ne sont pas étroitement liés. Dans un système d'événements faiblement couplés, comme les événements COM+, les informations d'événement provenant de différents éditeurs sont conservées dans un récepteur d'événements. Les abonnés interrogent ce récepteur et sélectionnent les événements qu'ils veulent recevoir. La sélection d'informations d'événement à partir du récepteur d'événements crée un abonnement. Lorsqu'un événement se produit, le système d'événements recherche les abonnés intéressés dans cette base de données, crée un nouvel objet de chaque classe intéressée et appelle une méthode sur cet objet. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_tightly_coupled_event">événement fortement couplé</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_tightly_coupled_event"></a><b>événement fortement couplé</b></p>
+
+<p class="indent">Événement auquel l'expéditeur (éditeur) et le destinataire (abonné) sont étroitement liés. Dans un système d'événements fortement couplés, l'éditeur est fourni avec une interface sur laquelle il est possible d'appeler une méthode lorsqu'une modification intervient. L'abonné sait auprès de quel éditeur demander une notification et les interfaces qui sont exposées. Un système d'événements fortement couplés nécessite l'exécution continue de l'éditeur et de l'abonné.<i> Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_loosely_coupled_event">événement faiblement couplé</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_events_gloss"></a><b>événements COM+</b></p>
+
+<p class="indent">Les événements COM+ mettent en correspondance et connectent les éditeurs et les abonnés par le biais d'un système d'événements faiblement couplés. Un éditeur effectue les appels de méthode pour initier un événement et un abonné reçoit ces appels par l'intermédiaire du système d'événements plutôt que directement de l'éditeur. Le service d'événements COM+ gère la liste des abonnés intéressés qui reçoivent les appels et dirige ces appels sans nécessiter que l'éditeur en ait connaissance. <i>Voir aussi</i> <a href="#_comgloss_loosely_coupled_event">événement faiblement couplé</a>, <a href="#_comgloss_publisher">éditeur</a>, <a href="#_comgloss_subscriber">abonné</a>, <a href="#_comgloss_tightly_coupled_event">événement fortement couplé</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_exception_gloss"></a><b>exception</b></p>
+
+<p class="indent">Condition anormale ou erreur qui se produit lors de l'exécution d'un programme et requiert l'exécution du logiciel à l'extérieur du flux de contrôle habituel.</p>
+
+
+
+<h1><a name="_comgloss_f"></a>F</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_.msi_file"></a><b>fichier .msi</b></p>
+
+<p class="indent">Fichier créé par l'outil d'administration Services de composants lorsque vous exportez une application COM+ ou un proxy d'application pour une installation sur un autre ordinateur. Le fichier .msi peut être installé sur n'importe quel client Windows à l'aide de l'installateur Windows. <i>Voir aussi</i> <a href="#_comgloss_application_proxy">proxy d'application</a>, <a href="#_comgloss_com_application">application COM+</a>, <a href="#_comgloss_component_services_administrative_tool">outil d'administration Services de composants</a>.</p>
+
+
+
+<h1><a name="_comgloss_g"></a>G</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_scm_gloss"></a><b>gestionnaire de contrôle des services</b></p>
+
+<p class="indent">Processus serveur Microsoft&nbsp;Windows&nbsp;NT qui gère tous les services dans le registre Windows&nbsp;NT.</p>
+
+
+
+<p class="dt"><a name="_comgloss_proxy_manager"></a><b>gestionnaire de proxy</b></p>
+
+<p class="indent">Dans un marshaling standard, c'est un composant qui gère tous les proxy d'interface pour un seul objet. <i>Voir aussi</i> <a href="#_comgloss_interface_proxy_gloss">proxy d'interface</a>, <a href="#_comgloss_marshaling_gloss">marshaling</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_resource_manager"></a><b>gestionnaire de ressources</b></p>
+
+<p class="indent">Service qui gère les données permanentes ou durables dans des bases de données, des files d'attente de messages durables, ou des systèmes de fichiers transactionnels. Il s'agit du gestionnaire de ressources qui sait gérer des données et effectuer une restauration après un incident grave. Les applications serveur COM+ utilisent des gestionnaires de ressources pour gérer l'état durable de l'application, comme par exemple l'enregistrement du stock disponible, les commandes en attente et les comptes à recevoir. Les gestionnaires de ressources collaborent avec Microsoft Distributed Transaction Coordinator (DTC) afin de garantir l'atomicité et l'isolation dans une application. <i>Voir aussi</i> <a href="#_comgloss_caching_resource_manager">gestionnaire de ressources de mise en cache</a>, <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_compensating_resource_manager_crm_"></a><b>gestionnaire de ressources de compensation (CRM, <i>Compensating Resource Manager</i>)</b></p>
+
+<p class="indent">Fonctionnalité COM+ qui permet à des ressources non transactionnelles de participer à une transaction de validation à deux phases avec Microsoft&reg; DTC (Distributed Transaction Coordinator). Les CRM ne possèdent généralement pas les fonctionnalités d'isolation des gestionnaires de ressources complets, mais ils offrent une atomicité et une durabilité transactionnelles par l'intermédiaire de l'écriture d'un journal. <i>Voir aussi</i> <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>, <a href="#_comgloss_resource_manager">gestionnaire de ressources</a>, <a href="#_comgloss_two_phase_commit">protocole de validation à deux phases</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_caching_resource_manager"></a><b>gestionnaire de ressources de mise en cache</b></p>
+
+<p class="indent">Gestionnaire de ressources agissant comme frontal vers un autre gestionnaire de ressources et mettant en cache les informations localement, ce qui réduit le coût de l'accès aux ressources sous-jacentes. Contrairement à un gestionnaire de ressources conventionnel, un gestionnaire de ressources de mise en cache ne participe pas à la récupération car il ne stocke jamai les données sous-jacentes de façon permanente. <i>Voir aussi</i> <a href="#_comgloss_resource_manager">gestionnaire de ressources</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_transaction_manager_gloss"></a><b>gestionnaire de transactions</b></p>
+
+<p class="indent">Partie de Microsoft Distributed Transaction Coordinator (DTC) qui est exécutée sur chaque ordinateur qui participe à une transaction distribuée et gère les activités associées à la validation ou à l'abandon de cette partie de la transaction. <i>Voir aussi</i> <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_root_transaction_manager"></a><b>gestionnaire de transactions racine</b></p>
+
+<p class="indent">Gestionnaire de transactions du système qui initie une transaction. La transaction n'est pas finalisée tant que le gestionnaire de transactions racine n'a pas déterminé l'état de la transaction (soit validée soit annulée). <i>Voir aussi</i> <a href="#_comgloss_dtc_gloss">DTC (Distributed Transaction Coordinator)</a>, <a href="#_comgloss_transaction_manager_gloss">gestionnaire de transactions</a>.</p>
+
+<p class="dt"><b>groupes de partitions</b>&nbsp;&nbsp;&nbsp;<i>Voir</i> <a href="#_comgloss_com_application_partition_sets">groupes de partitions COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_application_partition_sets"></a><b>groupes de partitions COM+</b></p>
+
+<p class="indent">Groupe de partitions COM+ mappé vers un ID utilisateur spécifique dans Active Directory.</p>
+
+
+
+<h1><a name="_comgloss_i"></a>I</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_interception_gloss"></a><b>interception</b></p>
+
+<p class="indent">Processus de gestion des appels effectués vers un objet activé dans un contexte précis provenant de l'extérieur des limites de ce contexte. Les appels effectués à travers un contexte sont gérés avec des proxy d'interface légers qui exécuteront cette tâche indépendamment de la médiation requise à l'ajustement de l'environnement d'exécution en fonction des besoins de l'appelant ou de ceux de l'appelé. <i>Voir aussi</i> <a href="#_comgloss_activation_">activation</a>, <a href="#_comgloss_context">contexte</a>, <a href="#_comgloss_interface_proxy_gloss">proxy d'interface</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_interface_gloss"></a><b>interface</b></p>
+
+<p class="indent">Dans la programmation basée sur COM, il s'agit d'une collection de fonctions publiques associées qui fournissent un accès à un objet COM. Le jeu d'interfaces sur un objet COM établit un contrat qui spécifie la manière dont les programmes et autres objets peuvent interagir avec l'objet COM. <i>Voir aussi</i> <a href="#_comgloss_com_class">classe (COM)</a>, <a href="#_comgloss_com_object_gloss">objet COM</a>, <a href="#_comgloss_method_gloss">méthode</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_phase_zero_notification_interfaces"></a><b>interface de notification de phase zéro</b></p>
+
+<p class="indent">interface COM+ qui permet aux applications de détecter qu'une transaction est prête à passer au protocole de validation à deux phases, de sorte qu'elles puissent exécuter la notification nécessaire et communiquer avec le gestionnaire de transactions lorsque les opérations sont terminées.<i> Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_two_phase_commit">protocole de validation à deux phases</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_persistent_interface"></a><b>interface d'objet persistant</b></p>
+
+<p class="indent">Interface COM implémentée par un objet persistant. Les clients utilisent des interfaces d'objet persistant pour indiquer à ces derniers où et quand enregistrer leur état.<i> Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_persistent_object">objet persistant</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_xa_interfaces"></a><b>interfaces XA</b></p>
+
+<p class="indent">Interfaces de programmation standard permettant aux développeurs d'applications COM+ d'accéder à des bases de données compatibles XA et de créer des gestionnaires de ressources qui fonctionnent avec les bases de données relationnelles, la mise en file d'attente de messages, les fichiers transactionnels et les bases de données orientées objet. Bien que Microsoft ne prenne pas directement en charge le protocole XA, Microsoft prend en charge des fonctionnalités de conversion entre les transactions OLE et XA. </p>
+
+
+
+<h1><a name="_comgloss_j"></a>J</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_access_token_"></a><b>jeton d'accès</b></p>
+
+<p class="indent">Objet qui décrit le contexte de sécurité d'un processus ou d'une thread. Les informations contenues dans un jeton incluent l'identité et les privilèges du compte d'utilisateur associé au processus ou à la thread. Lorsqu'un utilisateur ouvre une session, le système vérifie le mot de passe de l'utilisateur par rapport aux informations stockées dans une base de données de sécurité. Si le mot de passe est authentifié, le système produit un jeton d'accès. Chaque processus exécuté de la part de cet utilisateur possède une copie de ce jeton d'accès. <i>Voir aussi</i> <a href="#_comgloss_context">contexte</a>, <a href="#_comgloss_primary_access_token">jeton d'accès principal</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_primary_access_token"></a><b>jeton d'accès principal</b></p>
+
+<p class="indent">Décrit le contexte de sécurité du compte d'utilisateur associé à un processus. <i>Voir aussi</i> <a href="#_comgloss_access_token_">jeton d'accès</a>, <a href="#_comgloss_context">contexte</a>.</p>
+
+
+
+<p class="dt"><a name="_comglosstrace_log"></a><b>journal de suivi</b></p>
+
+<p class="indent">Fichier journal automatiquement généré par Microsoft Distributed Transaction Coordinator (DTC), qui affiche les données associées à une ou plusieurs transactions distribuées. L'ID, l'heure de la transaction et les messages qui indiquent l'issue de la transaction constituent des exemples de données contenues dans un journal de suivi.</p>
+
+
+
+<h1><a name="_comgloss_l"></a>L</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_player"></a><b>lecteur</b></p>
+
+<p class="indent">Élément architectural du service COM+ Queued Components qui extrait le message d'une file d'attente, puis charge l'objet serveur et les stubs d'interface standard afin de démarshaler les données et d'appeler des méthodes serveur. Le lecteur démarshale le contexte de sécurité du client côté serveur, puis appelle le composant serveur et effectue les mêmes appels de méthode. Les appels de méthode ne sont pas relus par le lecteur tant que le composant client n'a pas terminé et que la transaction qui a enregistré les appels de méthode n'ait été validée. <i>Voir aussi</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>, <a href="#_comgloss_listener">écouteur</a>, <a href="#_comgloss_message_mover">utilitaire de déplacement de messages</a>, <a href="#_comgloss_recorder">enregistreur</a>.</p>
+
+
+
+<h1><a name="_comgloss_m"></a>M</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_marshaling_gloss"></a><b>marshaling</b></p>
+
+<p class="indent">Processus d'empaquetage et de décompression des paramètres de méthode d'interface à travers les limites de thread ou de processus, afin qu'un appel de procédure distant puisse se produire.</p>
+
+
+
+<p class="dt"><a name="_comgloss_cloaking"></a><b>masquage</b></p>
+
+<p class="indent">Possibilité d'un serveur de masquer son identité lorsqu'il effectue des appels de la part d'un client. Lorsque le masquage est activé, les appels effectués par le serveur qui emprunte l'identité du client peuvent l'être sous l'identité du client. Lorsque le masquage est désactivé, les appels réalisés par le serveur sont effectués sous l'identité du serveur. <i>Voir aussi</i> <a href="#_comgloss_dynamic_cloaking">masquage dynamique</a>, <a href="#_comgloss_impersonation_gloss">emprunt d'identité</a>, <a href="#_comgloss_static_cloaking">masquage statique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_dynamic_cloaking"></a><b>masquage dynamique</b> </p>
+
+<p class="indent">Forme de masquage où l'identité du client d'origine est découverte lorsque le jeton d'accès à la thread serveur fait appel sur chaque méthode au serveur en aval. Bien que l'identité présentée puisse être déterminée de façon dynamique, la surcharge que suppose cette opération peut s'avérer particulièrement coûteuse. Dans le cas des applications COM+, la configuration par défaut utilise la fonctionnalité de masquage dynamique, car elle fournit la flexibilité généralement requise dans des circonstances qui nécessitent l'utilisation de l'emprunt d'identité au départ. <i>Voir aussi</i> <a href="#_comgloss_cloaking">masquage</a>, <a href="#_comgloss_impersonation_gloss">emprunt d'identité</a>, <a href="#_comgloss_static_cloaking">masquage statique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_static_cloaking"></a><b>masquage statique</b></p>
+
+<p class="indent">Forme de masquage où l'identité du client d'origine peut être présentée à une reprise à un serveur en aval, en définissant l'identité du client d'origine une fois sur le proxy. Cette identité du client est présentée en tant que jeton de thread de serveur qui sera utilisé pour les appels de méthode suivants. <i>Voir aussi</i> <a href="#_comgloss_cloaking">masquage</a>, <a href="#_comgloss_dynamic_cloaking">masquage dynamique</a>, <a href="#_comgloss_impersonation_gloss">emprunt d'identité</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_meta_event"></a><b>méta-événement</b></p>
+
+<p class="indent">Type d'événement utilisé par le système d'événements COM+ afin d'informer des abonnés intéressés lorsque que des objets de classe d'événement ou des abonnements sont créés, modifiés ou supprimés. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_event_gloss">événement</a>, <a href="#_comgloss_eventclass_object_gloss">objet de classe d'événement</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_method_gloss"></a><b>méthode</b></p>
+
+<p class="indent">Processus effectué par un objet COM lors de la réception d'un message dans une programmation basée sur COM. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>, <a href="#_comgloss_interface_gloss">interface</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_event_method_gloss"></a><b>méthode d'événement</b></p>
+
+<p class="indent">Méthode dans une interface COM+ qui identifie un événement COM+. Les méthodes d'événement doivent posséder un nom unique et contenir uniquement des paramètres d'entrée. La valeur de retour doit constituer un HRESULT. <i>Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_method_gloss">méthode</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_three_tier_architecture_gloss"></a><b>modèle architectural à trois niveaux</b></p>
+
+<p class="indent">Infrastructure fondamentale pour le modèle de conception logique, qui segmente les composants d'une application en trois niveaux de services, comme suit&nbsp;: niveau de présentation (ou services de l'utilisateur), niveau intermédiaire (ou services d'entreprise) et niveau de données (ou services de données). Ces niveaux ne correspondent pas forcément à des emplacements physiques sur les différents ordinateurs d'un réseau, mais plutôt à des couches logiques de l'application.<i> Voir aussi</i> <a href="#_comgloss_conceptual_model_gloss">modèle conceptuel</a>, <a href="#_comgloss_data_tier">niveau de données</a>, <a href="#_comgloss_logical_model_gloss">modèle logique</a>, <a href="#_comgloss_middle_tier">niveau intermédiaire</a>, <a href="#_comgloss_physical_model_gloss">modèle physique</a>, <a href="#_comgloss_presentation_tier">niveau de présentation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_conceptual_model_gloss"></a><b>modèle conceptuel</b></p>
+
+<p class="indent">Il s'agit de la première étape dans la phase de création de l'application COM+, où le développeur définit les problèmes de l'entreprise à résoudre et décide des composants et services requis. <i>Voir aussi</i> <a href="#_comgloss_logical_model_gloss">modèle logique</a>, <a href="#_comgloss_physical_model_gloss">modèle physique</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_multithreaded_apartment_gloss"></a><b>modèle de cloisonnement multithread</b></p>
+
+<p class="indent">Modèle de cloisonnement dans lequel toutes les threads du processus qui ont été initialisées comme libres de threads résident dans un seul cloisonnement. Par conséquent, aucun marshaling n'est requis entre les threads. Celles-ci n'ont pas besoin d'extraire et de distribuer les messages car COM n'utilise pas de messages de fenêtre dans ce modèle.<i> Voir aussi</i> <a href="#_comgloss_apartment_model_process">processus de modèle de cloisonnement</a>, <a href="#_comgloss_freethreaded_process_gloss">processus libre de threads</a>, <a href="#_comgloss_mixed_model_process">processus à modèle mixte</a>, <a href="#_comgloss_neutral_apartment_na_model">modèle de cloisonnement neutre</a>, <a href="#_comgloss_single_threaded_process">processus à thread unique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_neutral_apartment_na_model"></a><b>modèle de cloisonnement neutre</b></p>
+
+<p class="indent">Modèle de thread dans lequel les objets suivent des instructions pour les cloisonnements multithread mais peuvent être exécutés sur n'importe quel type de thread. Le modèle de cloisonnement neutre constitue le modèle de thread recommandé pour les composants COM et les applications COM+. <i>Voir aussi</i> <a href="#_comgloss_apartment_model_process">processus de modèle de cloisonnement</a>, <a href="#_comgloss_freethreaded_process_gloss">processus libre de threads</a>, <a href="#_comgloss_mixed_model_process">processus à modèle mixte</a>, <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>, <a href="#_comgloss_single_threaded_process">processus à thread unique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_logical_model_gloss"></a><b>modèle logique</b></p>
+
+<p class="indent">Il s'agit de la seconde étape du processus de conception d'une application COM+, où le modèle conceptuel est divisé en niveaux logiques de l'architecture à trois niveaux, comme suit&nbsp;: niveau de présentation (ou services de l'utilisateur), niveau intermédiaire (ou services d'entreprise) et niveau de données (ou services de données). <i>Voir aussi</i> <a href="#_comgloss_conceptual_model_gloss">modèle conceptuel</a>, <a href="#_comgloss_data_tier">niveau de données</a>, <a href="#_comgloss_middle_tier">niveau intermédiaire</a>, <a href="#_comgloss_physical_model_gloss">modèle physique</a>, <a href="#_comgloss_presentation_tier">niveau de présentation</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>. </p>
+
+
+
+<p class="dt"><a name="_comgloss_physical_model_gloss"></a><b>modèle physique</b></p>
+
+<p class="indent">Troisième et dernière étape du processus de conception d'une application COM+, où le développeur détermine où les composants résident physiquement et la manière dont ils doivent être codés. <i>Voir aussi</i> <a href="#_comgloss_conceptual_model_gloss">modèle conceptuel</a>, <a href="#_comgloss_logical_model_gloss">modèle logique</a>, <a href="#_comgloss_presentation_tier">niveau de présentation</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>.</p>
+
+
+
+<h1><a name="_comgloss_n"></a>N</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_data_tier"></a><b>niveau de données</b></p>
+
+<p class="indent">Dans le modèle architectural à trois niveaux pour les applications d'entreprise, il s'agit de la couche d'accès SGBD, accessible via le niveau intermédiaire (ou la couche des services d'entreprise) et à l'occasion via le niveau de présentation (ou la couche des services de l'utilisateur). Le niveau de données est constitué de composants d'accès aux données (plutôt que de connexions SGBD brutes) qui participent au partage de ressources et permettent de configurer les clients sans installer de bibliothèques SGBD ni de pilotes ODBC sur chaque client. <i>Également appelé </i>couche des services de données. <i>Voir aussi</i> <a href="#_comgloss_middle_tier">niveau intermédiaire</a>, <a href="#_comgloss_presentation_tier">niveau de présentation</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_presentation_tier"></a><b>niveau de présentation</b></p>
+
+<p class="indent">Dans le modèle d'architecture à trois niveaux pour les applications d'entreprise, il s'agit de la couche qui présente les données à l'utilisateur et permet éventuellement la manipulation et l'entrée de données. Les deux principaux types d'interface utilisateur pour le niveau de présentation sont l'application traditionnelle et celle basée sur le Web.<i> Également appelé </i>couche des services de l'utilisateur.<i> Voir aussi</i> <a href="#_comgloss_data_tier">niveau de données</a>, <a href="#_comgloss_middle_tier">niveau intermédiaire</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_impersonation_level_gloss"></a><b>niveau d'emprunt d'identité</b></p>
+
+<p class="indent">Paramètre utilisé par le client pour accorder au serveur un niveau spécifique d'autorité pour exécuter des actions en son nom. Dans COM+, cela peut être défini uniquement pour des applications serveur COM+.</p>
+
+
+
+<p class="dt"><a name="_comgloss_middle_tier"></a><b>niveau intermédiaire</b></p>
+
+<p class="indent">Dans un modèle d'architecture à trois niveaux pour les applications d'entreprise, il s'agit de la couche constituée de la logique d'entreprise et des règles de données. Les composants qui constituent le niveau intermédiaire peuvent être utilisés pour renforcer les règles d'entreprise, telles que les algorithmes d'entreprise, les réglementations légales ou gouvernementales et les règles de données, conçues pour assurer la cohérence des structures de données au sein d'une ou plusieurs bases de données. Ces composants de niveau intermédiaire ne sont pas liés à un client spécifique, ils peuvent donc être utilisés par toutes les applications et être déplacés vers différents emplacements en fonction du temps de réponse et d'autres règles. <i>Également appelé</i> couche des services d'entreprise <i>ou</i> niveau logique d'entreprise.<i> Voir aussi</i> <a href="#_comgloss_data_tier">niveau de données</a>, <a href="#_comgloss_presentation_tier">niveau de présentation</a>, <a href="#_comgloss_three_tier_architecture_gloss">modèle architectural à trois niveaux</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_moniker_gloss"></a><b>nom</b></p>
+
+<p class="indent">Nom unique qui identifie un objet COM. Un nom identifie un objet COM dans l'espace de noms d'un répertoire, comme un chemin d'accès identifie un fichier dans un système de fichiers.<i> Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_queue_moniker"></a><b>nom de file d'attente</b></p>
+
+<p class="indent">Nom utilisé pour activer un composant mis en file d'attente. <i>Voir aussi</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>, <a href="#_comgloss_moniker_gloss">nom</a>.</p>
+
+
+
+<h1><a name="_comgloss_o"></a>O</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_object"></a><b>objet&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_com_object_gloss">objet COM</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_object_gloss"></a><b>objet COM</b></p>
+
+<p class="indent">Dans le modèle de programmation COM, il s'agit d'une structure qui englobe les données et la fonctionnalité, qui sont définies et allouées en tant qu'unité unique et pour lesquelles les interfaces de la structure de programmation constituent l'unique accès public. Un objet COM doit au moins prendre en charge l'interface <b>IUnknown</b>, qui conserve l'existence de l'objet pendant qu'il est utilisé et fournit un accès aux autres interfaces de cet objet.<i> Voir aussi</i> <a href="#_comgloss_interface_gloss">interface</a>, <a href="#_comgloss_method_gloss">méthode</a>, <a href="#_comgloss_pseudo_object">pseudo-objet</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_subscription_object"></a><b>objet d'abonnement</b></p>
+
+<p class="indent">Dans le système d'événements COM+, il s'agit d'un objet créé par un abonné pour interroger et gérer l'envoi d'événements.<i> Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>, <a href="#_comgloss_subscriber">abonné</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_eventclass_object_gloss"></a><b>objet de classe d'événement</b></p>
+
+<p class="indent">Composant configuré qui fournit un enregistrement permanent dans le système d'événements COM+ afin de décrire les éditeurs et les interfaces de déclenchement associées à ces éditeurs. <i>Voir aussi</i> <a href="#_comgloss_com_events_gloss">événements COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_event_object_gloss"></a><b>objet d'événement</b></p>
+
+<p class="indent">Objet COM qui peut indiquer à une ou plusieurs threads qu'un événement s'est produit, il agit essentiellement comme un agent de la circulation. Toute thread située dans un processus peut créer un objet d'événement.<i> Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_enumerator_object_gloss"></a><b>objet énumérateur</b></p>
+
+<p class="indent">Active l'énumération des éléments d'une collection. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_interior_object"></a><b>objet intérieur</b></p>
+
+<p class="indent">N'importe quel objet situé sous l'objet racine dans une hiérarchie transactionnelle. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>, <a href="#_comgloss_root_object">objet racine</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_persistent_object"></a><b>objet persistant</b></p>
+
+<p class="indent">Objet COM qui peut enregistrer son état interne lorsqu'un client le lui demande et qui est conforme aux standards définis par COM à travers lesquels des clients peuvent demander l'initialisation, le chargement et la sauvegarde d'objets vers et à partir d'un magasin de données (fichier simple, stockage structuré ou mémoire, par exemple). La gestion de l'emplacement où les données de l'objet persistant sont conservées dépend du client, mais pas leur format. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>, <a href="#_comgloss_persistent_interface">interface d'objet persistant</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_root_object"></a><b>objet racine</b></p>
+
+<p class="indent">Premier objet d'une transaction, nommé racine de la transaction et toujours placé dans une nouvelle limite transactionnelle. Une transaction ne peut comporter qu'un objet racine. Tous les autres objets de la hiérarchie transactionnelle situés sous l'objet racine sont appelés objets <i>intérieurs</i>. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>, <a href="#_comgloss_interior_object">objet intérieur</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_component_services_administrative_tool"></a><b>outil d'administration Services de composants</b></p>
+
+<p class="indent">Composant logiciel enfichable d'interface utilisateur, intégré dans la version du système d'exploitation Microsoft Windows&reg;&nbsp;2000, qui permet aux administrateurs et aux développeurs de créer, de configurer et de gérer des applications COM+, ainsi que d'administrer des transactions distribuées et des bases de données résidant en mémoire. L'outil d'administration Services de composants peut également être utilisé pour afficher les événements du système et gérer les services système locaux de l'ordinateur sur lequel est installé l'outil.</p>
+
+
+
+<h1><a name="_comgloss_p"></a>P</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+<p class="dt"><b>partitions</b>&nbsp;&nbsp;&nbsp;<i>Voir</i> <a href="#_comgloss_application_partition_gloss">Partitions COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_application_partition_gloss"></a><b>Partitions COM+</b></p>
+
+<p class="indent">Service COM+ qui permet de créer, sur un seul ordinateur, des espaces d'exécution distincts pour les applications. </p>
+
+<p class="dt"><b>pool d'application&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_com_applicationpooling">pool d'application COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_applicationpooling"></a><b>pool d'application COM+</b></p>
+
+<p class="indent">Fonctionnalité des Services de composants qui permet la mise à l'échelle des processus à thread unique et peut également permettre une récupération en cas de défaillance dans des processus uniques en fournissant d'autres processus en cours d'exécution capables de traiter les activations.<i> Voir aussi </i><a href="#_comgloss_com_applicationrecycling">recyclage d'application COM+</a><i>.</i></p>
+
+
+
+<p class="dt"><a name="_comgloss_object_pooling_"></a><b>Pool d'objet COM+</b></p>
+
+<p class="indent">Service automatique fourni par COM+, qui vous permet de configurer un composant afin qu'il possède des instances de lui-même toujours actives dans un pool, prêtes à être utilisées par n'importe quel client qui demande le composant. </p>
+
+
+
+<p class="dt"><a name="_comgloss_objectpooling"></a><b>pool d'objet&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_object_pooling_">Pool d'objet COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_mixed_model_process"></a><b>processus à modèle mixte</b></p>
+
+<p class="indent">Processus avec un cloisonnement multithread et un ou plusieurs cloisonnements à thread unique. <i>Voir aussi</i> <a href="#_comgloss_apartment_model_process">processus de modèle de cloisonnement</a>, <a href="#_comgloss_freethreaded_process_gloss">processus libre de threads</a>, <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>, <a href="#_comgloss_neutral_apartment_na_model">modèle de cloisonnement neutre</a>, <a href="#_comgloss_single_threaded_process">processus à thread unique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_single_threaded_process"></a><b>processus à thread unique</b></p>
+
+<p class="indent">Processus constitué d'un seul cloisonnement à thread unique, constitué à son tour d'une thread. Tous les objets COM résidant dans un cloisonnement à thread unique peuvent recevoir des appels de méthode de la part de la thread qui appartient à ce cloisonnement.<i> Voir aussi</i> <a href="#_comgloss_apartment_model_process">processus de modèle de cloisonnement</a>, <a href="#_comgloss_freethreaded_process_gloss">processus libre de threads</a>, <a href="#_comgloss_mixed_model_process">processus à modèle mixte</a>, <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>, <a href="#_comgloss_neutral_apartment_na_model">modèle de cloisonnement neutre</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_apartment_model_process"></a><b>processus de modèle de cloisonnement</b></p>
+
+<p class="indent">Processus possédant au moins deux cloisonnements à thread unique et aucun multithread.<i> Voir aussi</i> <a href="#_comgloss_freethreaded_process_gloss">processus libre de threads</a>, <a href="#_comgloss_mixed_model_process">processus à modèle mixte</a>, <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>, <a href="#_comgloss_neutral_apartment_na_model">modèle de cloisonnement neutre</a>, <a href="#_comgloss_single_threaded_process">processus à thread unique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_freethreaded_process_gloss"></a><b>processus libre de threads</b></p>
+
+<p class="indent">Processus possédant un cloisonnement multithread et aucun à thread unique. <i>Voir aussi</i> <a href="#_comgloss_apartment_model_process">processus de modèle de cloisonnement</a>, <a href="#_comgloss_mixed_model_process">processus à modèle mixte</a>, <a href="#_comgloss_multithreaded_apartment_gloss">modèle de cloisonnement multithread</a>, <a href="#_comgloss_neutral_apartment_na_model">modèle de cloisonnement neutre</a>, <a href="#_comgloss_single_threaded_process">processus à thread unique</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_acid_properties_"></a><b>propriétés ACID</b></p>
+
+<p class="indent">Acronyme défini par les pionniers du traitement de transactions, qui signifie <b>a</b>tomique, <b>c</b>ohérent, <b>i</b>solé, et <b>d</b>urable. Ces propriétés garantissent un comportement prévisible, qui renforce le rôle des transactions en tant que propositions toutes ou aucune, conçues pour fournir des résultats cohérents et prévisibles dans un environnement distribué lorsque des échecs indépendants se produisent. </p>
+
+
+
+<p class="dt"><a name="_comgloss_two_phase_commit"></a><b>protocole de validation à deux phases</b></p>
+
+<p class="indent">Protocole utilisé uniquement dans les transactions distribuées, qui garantit que l'issue d'une transaction est cohérente à travers tous les gestionnaires de transactions qui participent à la transaction. Le protocole fonctionne d'après deux phases distinctes pour valider ou abandonner finalement une transaction&nbsp;: La première phase évalue la condition de chaque gestionnaire de ressources et la seconde termine la transaction.<i> Voir aussi</i> <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_resource_manager">gestionnaire de ressources</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_internet_protocol_tip_">Transaction Internet Protocol (TIP)</a>, <a href="#_comgloss_transaction_manager_gloss">gestionnaire de transactions</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_application_proxy"></a><b>proxy d'application</b></p>
+
+<p class="indent">Ensemble de fichiers contenant des informations d'inscription qui permettent à un client d'accéder à distance à une application serveur COM+. Lorsqu'il est installé sur un ordinateur client, un fichier proxy d'application écrit des informations concernant l'application serveur sur l'ordinateur client&nbsp;; le client peut ensuite accéder à distance à l'application serveur.</p>
+
+
+
+<p class="dt"><a name="_comgloss_interface_proxy_gloss"></a><b>proxy d'interface</b></p>
+
+<p class="indent">Objet spécifique à l'interface qui empaquette (marshale) des paramètres pour cette interface pour préparer un appel de méthode distant et dépaquette (démarshale) les valeurs de retour à partir du stub d'interface. Un proxy s'exécute dans l'espace d'adressage de l'expéditeur et communique avec un stub correspondant dans l'espace d'adressage du destinataire. <i>Voir aussi</i> <a href="#_comgloss_interface_stub_gloss">stub d'interface</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_pseudo_object"></a><b>pseudo-objet</b></p>
+
+<p class="indent">Type d'objet contenu, tel qu'une sélection d'utilisateur dans un document, une plage de cellules dans une feuille de calcul, ou de caractères dans un document composé de texte. Ce type d'objet est appelé pseudo-objet car il n'est pas traité en tant qu'objet distinct tant qu'un utilisateur ne marque pas la sélection. <i>Voir aussi</i> <a href="#_comgloss_com_object_gloss">objet COM</a>.</p>
+
+
+
+<h1><a name="_comgloss_r"></a>R</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+<p class="dt"><b>recyclage d'application&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_com_applicationrecycling">recyclage d'application COM+</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_applicationrecycling"></a><b>recyclage d'application COM+</b></p>
+
+<p class="indent">Fonctionnalité des Services de composants qui améliore sensiblement la stabilité générale de vos applications en vous permettant d'arrêter de manière appropriée un processus associé à une application, puis de le redémarrer.<i> Voir aussi</i> <a href="#_comgloss_com_applicationpooling">pool d'application COM+</a>.</p>
+
+
+
+<h1><a name="_comgloss_s"></a>S</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_stateless"></a><b>sans état</b></p>
+
+<p class="indent">Appartient ou provient d'un système ou processus qui participe à une activité sans gérer tous les détails de son état.<i> Voir aussi</i> <a href="#_comgloss_stateful">avec état</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_role_based_security_"></a><b>sécurité basée sur les rôles</b></p>
+
+<p class="indent">Service de sécurité COM+ fourni pour les applications COM+. Un rôle représente une catégorie d'utilisateurs définie pour une application COM+ dans le but de déterminer des autorisations d'accès aux ressources de l'application. Les rôles sont affectés par un développeur aux composants, interfaces et méthodes. Les utilisateurs sont affectés par un administrateur aux rôles appropriés, ce qui permet à un utilisateur dans un rôle donné d'accéder aux ressources auxquelles ce rôle est affecté.</p>
+
+
+
+<p class="dt"><a name="_comgloss_activation_security_"></a><b>sécurité d'activation</b></p>
+
+<p class="indent">Forme de protection de sécurité qui détermine la personne pouvant démarrer un serveur. La sécurité d'activation est automatiquement appliquée par le gestionnaire de contrôle des services d'un ordinateur particulier. Lors de la réception d'une demande d'un client pour activer un objet, le gestionnaire de contrôle des services vérifie la demande par rapport aux informations de sécurité d'activation stockées dans son registre. La sécurité d'activation est également vérifiée pour les activations d'un même ordinateur. <i>Également appelée</i> sécurité d'exécution. <i>Voir aussi</i> <a href="#_comgloss_activation_">activation</a>, <a href="#_comgloss_activation_type">type d'activation</a>, <a href="#_comgloss_call_security">sécurité d'appel</a>, <a href="#_comgloss_scm_gloss">gestionnaire de contrôle des services</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_call_security"></a><b>sécurité d'appel</b></p>
+
+<p class="indent">Forme de protection de la sécurité qui permet de contrôler l'accès aux méthodes d'un objet serveur une fois qu'un serveur a été exécuté. <i>Voir aussi</i> <a href="#_comgloss_activation_security_">sécurité d'activation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_launch_security"></a><b>sécurité d'exécution&nbsp;&nbsp;&nbsp;</b><i>Voir</i> <a href="#_comgloss_activation_security_">sécurité d'activation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_semaphore"></a><b>sémaphore</b></p>
+
+<p class="indent">Objet kernel utilisé pour arbitrer l'accès à une ressource partagée.</p>
+
+
+
+<p class="dt"><a name="_comgloss_xml_webservices"></a><b>services Web XML</b></p>
+
+<p class="indent">Unités de logique d'application fournissant des données et des services à d'autres applications. Les applications accèdent aux services Web XML par le biais de protocoles Web standard, tels que SOAP. <i>Voir aussi</i> <a href="#_comgloss_com_soap">SOAP COM+</a>, <a href="#_comgloss_soap">SOAP</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_shared_property_manager"></a><b>Shared Property Manager (SPM)</b></p>
+
+<p class="indent">Distributeur de ressources dans COM+, que vous pouvez utiliser pour partager un état non permanent entre plusieurs objets au sein d'un processus serveur. <i>Voir aussi</i> <a href="#_comgloss_resource_dispenser">distributeur de ressources</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_gloss_concurrency"></a><b>simultanéité</b></p>
+
+<p class="indent">Possibilité que possèdent au moins deux transactions ou processus d'accéder à des données identiques au même moment. En règle générale, COM+ gère la simultanéité par l'intermédiaire de la synchronisation. <i>Voir aussi</i> <a href="#_comgloss_synchronization">synchronisation</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_soap"></a><b>SOAP</b></p>
+
+<p class="indent">Protocole simple, basé sur XML, permettant l'échange d'informations structurées et de type sur le Web. Le protocole est dépourvu de sémantique d'application ou de transport, ce qui le rend très modulaire et extensible. <i>Voir aussi</i> <a href="#_comgloss_com_soap">SOAP COM+</a>, <a href="#_comgloss_xml_webservices">services Web XML</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_com_soap"></a><b>SOAP COM+</b></p>
+
+<p class="indent">Fonctionnalité des Services de composants qui vous permet d'afficher une application COM+ en tant que service Web XML. SOAP COM+ vous permet également d'utiliser un service Web XML en tant que composant COM. Voir aussi <a href="#_comgloss_soap">SOAP</a>, <a href="#_comgloss_xml_webservices">services Web XML</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_interface_stub_gloss"></a><b>stub d'interface</b></p>
+
+<p class="indent">Objet spécifique à l'interface qui dépaquette des paramètres marshalés, appelle la méthode requise et empaquette (marshale) des valeurs de retour à partir de la méthode appelée. Le stub est exécuté dans l'espace d'adressage de l'expéditeur et communique avec un proxy d'interface correspondant dans l'espace d'adressage du destinataire. <i>Voir aussi</i> <a href="#_comgloss_interface_proxy_gloss">proxy d'interface</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_synchronization"></a><b>synchronisation</b></p>
+
+<p class="indent">Service dans COM+ qui passe d'un composant à un autre et interdit à plus d'un appelant d'entrer à n'importe quel moment dans un composant. La synchronisation détermine lorsque les threads peuvent distribuer des messages à un objet.</p>
+
+
+
+<p class="dt"><a name="_comgloss_transaction_processing_system_gloss"></a><b>système de traitement des transactions</b></p>
+
+<p class="indent">Système complet, comprenant le matériel informatique et les logiciels, qui héberge une application de traitement des transactions pour effectuer des transactions habituelles, nécessaires au fonctionnement de l'entreprise. <i>Voir aussi</i> <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>, <a href="#_comgloss_transaction_gloss">transaction</a>, <a href="#_comgloss_transaction_processing_application_gloss">application de traitement des transactions</a>.</p>
+
+
+
+<h1><a name="_comgloss_t"></a>T</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_transaction_gloss"></a><b>transaction</b></p>
+
+<p class="indent">Unité de travail dans laquelle une série d'opérations associées se produit au cours du processus d'une application. Une transaction est exécuté une fois et est atomique, tout le travail est effectué ou rien. <i>Voir aussi</i> <a href="#_comgloss_distributed_transaction_gloss">transaction distribuée</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_distributed_transaction_gloss"></a><b>transaction distribuée</b></p>
+
+<p class="indent">Transaction qui implique plusieurs gestionnaires de ressources, lesquels peuvent se trouver sur un ou plusieurs ordinateurs. <i>Voir aussi</i> <a href="#_comgloss_transaction_gloss">transaction</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_nested_transaction"></a><b>transaction imbriquée</b></p>
+
+<p class="indent">Transaction secondaire initiée à partir d'une limite de transaction principale ou parente existante. La transaction principale n'est pas validée tant que l'ensemble de ses transactions subordonnées, ou imbriquées, ne sont pas validées. COM+ ne prend pas en charge les transactions imbriquées. <i>Voir aussi</i> <a href="#_comgloss_transaction_gloss">transaction</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_transaction_internet_protocol_tip_"></a><b>Transaction Internet Protocol (TIP)</b></p>
+
+<p class="indent">Transaction Internet Protocol est un protocole standard de validation à deux phases permettant aux gestionnaires de transactions hétérogènes de coordonner les transactions distribuées, en particulier sur Internet. Le protocole de validation à deux phases TIP est facile à implémenter et est indépendant du protocole de communication entre applications, de sorte qu'il peut être utilisé avec n'importe quel protocole d'application, en particulier HTTP. <i>Voir aussi</i> <a href="#_comgloss_two_phase_commit">protocole de validation à deux phases</a>.</p>
+
+
+
+<p class="dt"><a name="_comgloss_activation_type"></a><b>type d'activation</b></p>
+
+<p class="indent">Catégorie d'activation d'une application COM+ qui indique si l'application est exécutée à l'intérieur ou à l'extérieur de l'espace de processus de son client (selon qu'il s'agit d'une application bibliothèque ou serveur, respectivement) et si elle est exécutée en tant que service NT. <i>Voir aussi</i> <a href="#_comgloss_com_library_application">application bibliothèque COM+</a>, <a href="#_comgloss_com_server_application">application serveur COM+</a>.</p>
+
+
+
+<h1><a name="_comgloss_u"></a>U</h1>
+<a href="comgloss_34e1.htm">retour au début</a><br>
+
+
+<p class="dt"><a name="_comgloss_message_mover"></a><b>utilitaire de déplacement de messages</b></p>
+
+<p class="indent">Élément architectural du service COM+ Queued Components qui replace les messages qui ont échoué dans leur file d'attente d'entrée pour une nouvelle tentative. <i>Voir aussi</i> <a href="#_comgloss_queued_components_">COM+ Queued Components</a>, <a href="#_comgloss_listener">écouteur</a>, <a href="#_comgloss_player">lecteur</a>, <a href="#_comgloss_recorder">enregistreur</a>.</p>
+<br>
+</body>
+</html>

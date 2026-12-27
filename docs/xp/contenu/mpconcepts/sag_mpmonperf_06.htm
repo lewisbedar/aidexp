@@ -1,0 +1,258 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Objets et compteurs de performance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1>Objets et compteurs de performance</h1>
+
+<p>
+
+<noloc>Windows&nbsp;XP</noloc> obtient les données de performance des composants de votre ordinateur. Au fur et à mesure qu'un composant système travaille sur votre système, il génère des données de performances. Ces données sont décrites en tant qu'objet de performance et sont généralement nommées en fonction du composant qui les génère. Par exemple, l'objet Processeur est une collection de données de performances sur les processeurs présents sur votre système. </p>
+
+
+
+<p>Un certain nombre d'<a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, ensemble logique de compteurs associé à une ressource ou un service qui peut être analysé.">objets de performance</a> créés dans le système d'exploitation correspondent généralement aux principaux composants matériels de l'ordinateur (mémoire, processeurs, etc. ). D'autre programmes peuvent installer leurs propres objets de performance. Par exemple, des services tel que Windows Internet Name Service (WINS) ou des programmes serveur tel que Microsoft Exchange fournissent des objets de performance qui peuvent être analysés par les courbes et les journaux de performance.</p>
+
+<p>
+
+Chaque objet de performance fournit des <a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, élément de données associé à un objet de performance. Pour chaque compteur sélectionné, le Moniteur système présente une valeur correspondant à un aspect particulier des performances définies pour l&#x27;objet de performance.">compteurs</a> qui représentent des données sur des aspects spécifiques d'un système ou d'un service. Par exemple, le compteur Pages/s fourni par l'objet Mémoire effectue le suivi du taux de pagination de la mémoire.</p>
+
+<p>
+
+Bien que votre système puisse produire beaucoup plus d'objets, la liste suivante répertorie les objets par défaut les plus courants que vous utiliserez pour analyser les composants système : </p>
+
+<ul>
+
+<li>
+
+Cache</li>
+
+<li>
+
+Mémoire</li>
+
+<li>
+
+Objets</li>
+
+<li>
+
+Fichier d'échange</li>
+
+<li>
+
+Disque physique</li>
+
+<li>
+
+Processus</li>
+
+<li>
+
+Processeur</li>
+
+<li>
+
+Serveur</li>
+
+<li>
+
+Système</li>
+
+<li>
+
+Thread</li>
+
+</ul>
+
+<p>
+
+Les services ou fonctionnalités de <noloc>Windows&nbsp;XP</noloc> ci-dessous que vous pouvez utiliser dans votre configuration fournissent les objets de performance suivants: </p>
+
+
+
+<table>
+
+<tr>
+
+<th>
+
+Fonctionnalité ou service à analyser</th>
+
+<th>Objet de performance disponible</th>
+
+</tr>
+
+<tr>
+
+<td>TCP/IP</td>
+
+<td>Les objets ICMP (Internet Control Message Protocol), IP (Internet Protocol), NetBT (NetBIOS sur TCP/IP), TCP (Transmission Control Protocol) et UDP (User Datagram Protocol) </td>
+
+</tr>
+
+<tr>
+
+<td>Services Explorateur, Station de travail et Serveur</td>
+
+<td>Objets Explorateur, Redirecteur et Serveur</td>
+
+</tr>
+
+<tr>
+
+<td>Contrôle d'admission QoS</td>
+
+<td>Service de contrôle d'admission/Service RSVP et objets d'interface</td>
+
+</tr>
+
+<tr>
+
+<td>Service WINS (Windows Internet Name Service)</td>
+
+<td>Objet WINS</td>
+
+</tr><tr>
+
+<td>Services Connection Point</td>
+
+<td>Objet PBServer Monitor</td>
+
+</tr>
+
+<tr>
+
+<td>Service d'indexation</td>
+
+<td>Objets Service d'indexation, Filtre du service d'indexation et service d'indexation HTTP</td>
+
+</tr>
+
+<tr>
+
+<td>Service d'annuaire</td>
+
+<td>Objet NTDS (Service d'annuaire Windows NT)</td>
+
+</tr>
+
+<tr>
+
+<td>Activité du serveur d'impression</td>
+
+<td>Objet File d'attente d'impression</td>
+
+</tr>
+
+</table>
+
+
+
+<p>
+
+Pour obtenir une description des données fournies par un compteur particulier associé à un objet de performance, cliquez sur <b>Expliquer</b> dans la boîte de dialogue <b>Ajouter des compteurs</b>. Pour obtenir des informations sur l'ajout de compteurs, consultez <a id="specLoc" href="nt_sysmon_addcounters.htm">Pour ajouter des compteurs au Moniteur système</a>.
+
+</p>
+
+<p>
+
+Bien que certains objets (tels que Mémoire et Serveur) ne possèdent qu'une seule
+
+
+
+<a class="glossaire" role="button" tabindex="0" title="Dans le Moniteur système, terme utilisé pour différencier plusieurs objets de performance de même type sur un ordinateur.">instance</a>, certains objets de performance peuvent en avoir plusieurs. Si un objet possède plusieurs instances, vous pouvez ajouter des compteurs en vue d'effectuer le suivi des statistiques pour chacune des instances ou pour toutes les instances à la fois.</p>
+
+
+
+<p>
+
+En fonction de la façon dont vous avez défini le compteur, il peut prendre une des valeurs suivantes :</p>
+
+<ul>
+
+<li>
+
+La toute dernière mesure d'un aspect de l'utilisation des ressources. Ces compteurs sont aussi appelés compteurs instantanés.
+
+<p>
+
+Par exemple, le compteur Processus/Thread qui affiche le nombre de threads d'un processus particulier au moment de la dernière mesure effectuée.</p>
+
+</li>
+
+<li>
+
+La moyenne des deux dernières mesures pendant la période qui sépare les échantillons. (Dans la mesure où les compteurs ne sont jamais effacés, il s'agit en fait d'une moyenne de la différence entre les mesures.)
+
+<p>
+
+Par exemple, Mémoire\Pages/s qui affiche un taux par seconde calculé sur le nombre moyen de pages de mémoire au cours des deux dernier échantillons.</p>
+
+</li>
+
+<p>D'autres types de compteurs peuvent être définis, comme cela est indiqué dans le <i>Platform Software Development Kit</i>.</p>
+
+</ul>
+
+<p>La combinaison nom de l'ordinateur, objet, compteur, instance et index d'instance est connue sous le nom de <i>chemin du compteur</i>. Le chemin de compteur est généralement affiché dans les outils de la façon suivante :</p>
+
+<p class="indent">
+
+    <i>Nom_ordinateur</i><wbr>\<i>Nom_objet</i>(<i>Nom_instance</i>#<i>Numéro_index</i>)<wbr>\<i>Nom_compteur</i>
+
+</p>
+
+<p>Le <i>nom_ordinateur</i> est facultatif. Si vous n'indiquez pas de nom, <noloc>Windows&nbsp;XP</noloc> utilisera par défaut celui de l'ordinateur local.</p>
+
+</body>
+
+</html>
+
+
+
+
+

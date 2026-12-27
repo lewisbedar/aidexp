@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Fonctionnement de la sécurité lors de la connexion</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+ <a name="ras_security_connection">Fonctionnement de la sécurité lors de la connexion</a></h1>
+
+<p>
+Vous trouverez ci-après les différentes étapes de l'appel d'un <a class="glossaire" role="button" tabindex="0" title="Ordinateur Windows exécutant le service de routage et d&#x27;accès distant et configuré pour fournir un accès à distance.">serveur d'accès à distance</a>&nbsp;:</p>
+
+<ol>
+<li>L'ordinateur client d'accès à distance appelle un serveur d'accès à distance.</li>
+<li>Selon la méthode d'authentification sélectionnée, l'une des situations suivantes se présente&nbsp;:</li>
+<ul><li>Pour PAP ou SPAP&nbsp;:</li>
+<ul><li>Le client envoie son nom d'utilisateur et son mot de passe au serveur.</li>
+<li>Le serveur compare les informations d'identification du compte à la base de données des utilisateurs.</li>
+</ul>
+</ul>
+<ul><li>Pour CHAP ou <nobr>MS-CHAP</nobr>&nbsp;:</li>
+<ul><li>Le serveur envoie une interrogation (appelée défi) au client.</li>
+<li>Le client renvoie une réponse cryptée au serveur.</li>
+<li>Le serveur compare la réponse à la base de données des utilisateurs.</li>
+</ul>
+</ul>
+<ul><li>Si vous utilisez <nobr>MS-CHAP&nbsp;v2</nobr>&nbsp;:</li>
+<ul><li>Le serveur envoie une interrogation (appelée défi) au client.</li>
+<li>Le client renvoie une réponse cryptée et une interrogation au serveur.</li>
+<li>Le serveur contrôle la réponse cryptée du client par rapport à la base de données utilisateur et envoie au client sa propre réponse cryptée.</li>
+<li>Le client vérifie la réponse cryptée du serveur.</li>
+</ul>
+</ul>
+<ul><li>Si vous utilisez une authentification avec certificat&nbsp;:</li>
+<ul><li>Le serveur envoie son certificat d'ordinateur au client.</li>
+<li>S'il est configuré, le client valide le certificat serveur.</li>
+<li>Le client envoie son certificat d'utilisateur au serveur.</li>
+<li>Le serveur vérifie si le certificat est valide et s'il n'a pas été révoqué.</li>
+</ul>
+</ul>
+<li>Si la tentative de connexion est authentifiée des deux côtés (les informations d'identification de l'utilisateur sont valides, le compte d'utilisateur est activé et pas verrouillé, la connexion se produit pendant les heures d'ouverture de session autorisées) et autorisée (pour les connexions entrantes, le compte d'utilisateur dispose d'autorisation d'accès à distance), le serveur accepte la connexion d'accès à distance.</li>
+
+<p>Si le rappel est activé, le serveur rappelle votre ordinateur, puis répète les étapes&nbsp;2 à 3.</p></ol>
+
+<p class="note">Remarques</p>
+
+<ul>
+<li>
+Pour le service de routage et d'accès distant, l'autorisation de la connexion est déterminée par les propriétés d'accès à distance du compte d'utilisateur et les stratégies d'accès à distance. Les stratégies d'accès distant sont un ensemble de conditions et de paramètres de connexion qui confère aux administrateurs réseau davantage de flexibilité pour l'octroi des autorisations d'accès distant et leur utilisation. Si les paramètres de votre connexion ne correspondent pas à au moins une de vos stratégies d'accès distant s'appliquant à votre connexion, la tentative de connexion est rejetée quelles que soient les propriétés d'accès à distance du compte d'utilisateur.
+</li>
+<li>
+Les méthodes d'authentification de Connexions réseau contrôlent l'accès à votre réseau, mais pas à ses ressources. Une fois connecté à un réseau, le contrôle d'accès aux ressources est géré via les listes de contrôle d'accès des façons suivantes&nbsp;: Utilisateurs et groupes locaux, Active Directory, Stratégie de groupe, partage des fichiers et des imprimantes, etc.
+</li>
+<li>Les méthodes d'authentification sont conçues pour les environnements informatiques distants dans lesquels l'ordinateur distant ne peut pas accéder au réseau aussi longtemps que les informations d'identification, notamment le nom d'utilisateur et le mot de passe, n'ont pas été validées.</li>
+<li>
+Pour plus d'informations sur la configuration des options de sécurité pour vos connexions, notamment les protocoles d'authentification de l'identité et les paramètres de cryptage des données, consultez <a id="specLoc" href="ras_security_features.htm">Fonctionnalités de sécurité de Connexions réseau</a>.
+</li>
+<li>Si vous démarrez le service RRAS à partir de la ligne de commande, vous devez également configurer les ports dans le pare-feu Windows afin que RRAS fonctionne correctement. Pour ce faire, sous l'onglet <b>Exceptions</b> du pare-feu Windows, cliquez sur <b>Ajouter un port</b>, puis ouvrez les ports suivants&nbsp;: PPTP – TCP port 1723, L2TP – UDP port 1701 et IKE – UDP port 500. Pour ouvrir ces ports pour une connexion spécifique, utilisez <b>Paramètres de connexion réseau</b> sous l'onglet <b>Avancé</b>.
+</li>
+
+</ul>
+
+</body>
+</html>

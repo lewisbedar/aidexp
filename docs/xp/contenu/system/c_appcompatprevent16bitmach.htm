@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Empêcher l'accès aux applications 16 bits</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Empêcher l'accès aux applications 16 bits</h1>
+<h2>Configuration requise : Au minimum Microsoft Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Composants Windows\Compatibilité des applications\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Empêche ou non l'exécution du sous-système MS-DOS (ntvdm.exe) sur cet ordinateur. Ce paramètre affecte le lancement d'applications 16 bits dans le système d'exploitation. Par défaut, le sous-système MS-DOS fonctionne pour tous les utilisateurs sur cet ordinateur.</p><p>Vous pouvez utiliser ce paramètre pour désactiver le sous-système MS-DOS, ce qui permettra de réduire l'utilisation des ressources et d'empêcher les utilisateurs d'exécuter des applications 16 bits. Pour exécuter toute application 16 bits ou comportant des composants 16 bits, l'exécution de ntvdm.exe doit être autorisée. Le sous-système MS-DOS démarre lorsque la première application 16 bits est lancée. Lors de l'exécution du sous-système MS-DOS, toutes les applications 16 bits suivantes démarrent plus rapidement, mais l'utilisation globale des ressources du système augmente.</p><p>Si vous activez ce paramètre, ntvdm.exe ne peut pas être exécuté, ce qui empêche l'exécution de toutes les applications 16 bits. En outre, toutes les applications 32 bits comportant des installateurs ou autres composants 16 bits ne peuvent pas être exécutées.</p><p>Si vous désactivez ce paramètre, le paramètre par défaut s'applique et le sous-système MS-DOS fonctionne pour tous les utilisateurs sur cet ordinateur.</p><p>Si vous ne configurez pas ce paramètre, la valeur par défaut s'applique et ntvdm.exe est exécuté pour tous les utilisateurs. Toutefois, si un administrateur définit la valeur DWORD de Registre HKLM\System\CurrentControlSet\Control\WOW\DisallowedPolicyDefault sur 1, la valeur par défaut est modifiée pour empêcher l'exécution de toutes les applications 16 bits.</p><p>Remarque : ce paramètre s'affiche à la fois dans Configuration de l'ordinateur et Configuration de l'utilisateur. Si les deux paramètres sont configurés, le paramètre Configuration de l'ordinateur est prioritaire.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

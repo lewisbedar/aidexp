@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Impersonation and Delegation in COM+</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h2><a name="_comad_impersonation_in_com_"></a>Emprunt d'identité et délégation dans COM+</h2>
+
+<p>L'<i>emprunt d'identité</i> correspond au processus par lequel un serveur effectue un appel au nom d'un client et présente l'identité ainsi que les informations d'identification du client à la place de ses propres informations lorsque l'appel est effectué. Dans certaines circonstances, un serveur doit présenter l'identité d'un client à des ressources auxquelles il accède de la part du client, généralement pour entraîner des vérifications d'accès ou une authentification de l'identité du client.</p>
+
+<p>L'utilisation de l'emprunt d'identité garantit que le serveur peut effectuer exactement les mêmes tâches que le client. L'accès aux ressources peut être restreint ou étendu, selon les autorisations dont dispose le client.</p>
+
+<p>Vous pouvez faire en sorte qu'un serveur emprunte l'identité d'un client lors de la connexion à une base de données, de façon que la base de données puisse authentifier et autoriser ce client pour lui-même. Ou, si votre application accède à des fichiers qui sont protégés par un descripteur de sécurité et afin de garantir uniquement un accès autorisé du client aux informations contenues dans ces fichiers, l'application peut emprunter l'identité du client avant d'accéder aux fichiers.</p>
+
+<p>Lorsqu'une application COM+ effectue un appel à une autre application ou ressource, elle exprime un niveau d'emprunt d'identité. Pour les applications serveur COM+, vous pouvez définir administrativement un niveau d'emprunt d'identité. Les applications bibliothèque COM+ ne peuvent pas définir leur propre niveau d'emprunt d'identité&nbsp;; elles utilisent celui du processus hôte à la place.</p>
+
+<p><b>Conditions d'administration requises pour l'emprunt d'identité de niveau Délégué</b></p>
+
+<p>La <i>délégation</i> correspond à l'emprunt, par le serveur, de l'identité d'un client sur le réseau. En d'autres termes, l'application, comme un serveur, effectue des appels à d'autres applications situées sur des ordinateurs distants et utilise l'identité du client avec son autorisation. Dans la mesure où le comportement de délégation est un niveau d'autorité très puissant à accorder à une application, comportant des risques potentiels de sécurité, il est contrôlé administrativement par le biais du service Active Directory. Lorsqu'une application cliente accorde à un serveur l'autorisation de procéder à un emprunt d'identité de niveau Délégué, les deux conditions suivantes doivent être remplies pour que cela fonctionne&nbsp;:
+
+<ul type="disc">
+	<li>L'application serveur doit être exécutée sous une identité marquée comme étant «&nbsp;Approuvé pour la délégation&nbsp;» dans Active Directory.<br><br></li>
+
+	<li>L'application cliente doit être exécutée sous une identité qui ne porte pas le marquage «&nbsp;Le compte est sensible et ne peut pas être délégué&nbsp;» dans Active Directory.</li>
+</ul>
+
+<p>Pour obtenir une description des niveaux d'emprunt d'identité, consultez <a href="adcom_1lt8.htm">Niveau d'emprunt d'identité</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur le paramétrage du niveau d'emprunt d'identité des applications serveur COM+, consultez <a href="adsecuretasks_0q3j.htm">Paramétrage d'un niveau d'emprunt d'identité dans COM+</a>.</p>
+
+<p>Pour obtenir des instructions pas à pas sur la configuration de la délégation dans Active Directory, consultez <a href="adsecuretasks_7px5.htm">Configuration d'un compte pour la délégation avec Active Directory</a>.</p>
+<br>
+</body>
+</html>

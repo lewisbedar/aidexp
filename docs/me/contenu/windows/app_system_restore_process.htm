@@ -1,0 +1,230 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+<title>Guide de l'Assistant Restauration du système</title>
+
+<link rel="stylesheet" type="text/css" href="../shared/coua.css">
+
+
+</head>
+<body>
+
+<h1>Guide de l'Assistant Restauration du système
+</h1>
+
+<p>Les sections suivantes correspondent aux écrans de l'Assistant Restauration du système. Cette rubrique s'affiche lorsque vous cliquez sur le lien <b>Aide</b> d’un écran.
+</p>
+
+<h2><a name="About">Bienvenue dans Restauration du système</a>
+</h2>
+
+<p>Cet écran vous permet de démarrer l'Assistant Restauration du système et d'effectuer une restauration ou de créer un point de restauration que vous pouvez restaurer ultérieurement.
+</p>
+<p>Si vous avez effectué une restauration récemment, une troisième option vous permet d'annuler votre dernière restauration.
+</p>
+<p>Si vous souhaitez créer un point de restauration, annuler une restauration antérieure ou obtenir des informations supplémentaires sur Restauration du système, cliquez sur les liens suivants.
+</p>
+<ul>
+	<li><a href="app_system_restore_create.htm">Pour créer un point de restauration</a>
+	</li>
+	<li><a href="app_system_restore_undo.htm">Pour annuler une restauration</a>
+	</li>
+	<li><a href="app_system_restore.htm">Utilisation de Restauration du système pour annuler les modifications apportées à votre ordinateur</a>
+	</li>
+</ul>
+
+
+
+
+<h2><a name="Choose">Choisir un point de restauration</a>
+</h2>
+
+<p><a name="app_system_restore_pickpoint"></a>Dans cet écran, vous choisissez un jour contenant un point de restauration (en gras dans le calendrier), puis vous sélectionnez le point de restauration souhaité. La restauration du système essaie de stocker les points de restauration des deux dernières semaines environ. Le nombre exact des points de restauration enregistrés dépend de l'activité de votre ordinateur, de la taille du disque dur (ou de la partition qui contient votre dossier Windows) et de la quantité d'espace allouée au stockage des informations de restauration du système. Le calendrier affiche le mois en cours où le jour courant est sélectionné.
+</p>
+
+<p class="PROCLABEL">Pour choisir une date contenant un point de contrôle
+</p>
+
+<ol>
+	<li>Cliquez sur la date en gras la plus récente à laquelle votre ordinateur fonctionnait de manière satisfaisante.
+		<p>Si nécessaire, cliquez sur les flèches de part et d'autre du calendrier pour afficher un autre mois.
+		</p>
+	</li>
+	<li>Cliquez sur un point de restauration associé à cette date.
+		<p>La liste suivante décrit tous les types de points et indique comment la restauration du système fonctionne avec chacun d'eux.
+		</p>
+	</li>
+</ol>
+
+<p>	<a class="deplier" href="#"> Points de contrôle du système initial</a>
+</p>
+
+	<div class="expand">
+
+<p>Ce type de point de contrôle est créé lors du premier démarrage de votre ordinateur après la mise à niveau de Windows ou lors du premier démarrage d'un ordinateur neuf. Si vous sélectionnez ce point, Windows et les programmes reprennent l'état qu'ils avaient à ce moment-là. Les fichiers dont le nom présente une extension connue (comme .doc, .htm, .123, etc.) et les fichiers du dossier Mes documents ne sont pas restaurés.
+</p>
+
+<p>Si la restauration du système doit supprimer tous les anciens points de contrôle afin de libérer de l'espace pour de nouvelles modifications, un nouveau point de contrôle du système est créé et la création de points de contrôle reprend normalement à partir de là. Pour plus d'informations sur la détermination de l'espace utilisé par la restauration du système, cliquez sur <b>Voir aussi</b>.
+</p>
+
+	</div>
+
+<p><a class="deplier" href="#">Points de contrôle du système</a>
+</p>
+
+	<div class="expand">
+
+<p>La restauration du système crée des points de contrôle planifiés régulièrement, même si vous n'avez apporté aucune modification au système. La restauration du système crée automatiquement les points de contrôle suivants&nbsp;:</p>
+<ul>
+<li>toutes les périodes de 10&nbsp;heures de mise sous tension de l'ordinateur
+<p>et</p>
+</li>
+<li>toutes les périodes de 24&nbsp;heures en temps réel.
+</li>
+</ul>
+<p>Si l'ordinateur reste hors tension plus de 24&nbsp;heures, la restauration du système crée un point de contrôle lors de sa remise sous tension. L'ordinateur doit rester inactif pendant quelques minutes pour que la restauration du système crée un point de contrôle planifié. </p><p>Si vous sélectionnez un point de contrôle planifié, Windows et les programmes reprennent l'état qu'ils avaient à ce moment-là. Les fichiers dont le nom présente une extension connue (comme .doc, .htm, .123, etc.) et les fichiers du dossier Mes documents ne sont pas restaurés.
+</p>
+
+	</div>
+
+<p><a class="deplier" href="#">Points de restauration de l'installation des noms de programme</a>
+</p>
+
+	<div class="expand">
+
+<p>Lorsque vous installez un programme à l'aide des installateurs récents de Installshield (6.1 Pro ou version ultérieure) et de Windows Installer, la restauration du système crée un point de restauration. Utilisez ces points de restauration pour assurer le suivi des modifications apportées au système ou pour rétablir l'état de l'ordinateur antérieur à l'installation.
+</p>
+
+<p>Si vous sélectionnez ce point, les fichiers installés et les paramètres du Registre sont supprimés, tandis que les programmes et les fichiers système de Windows modifiés par l'installation sont restaurés. Les fichiers dont le nom présente une extension connue (comme .doc, .htm, .123, etc.) et les fichiers du dossier Mes documents ne sont pas restaurés.
+</p>
+
+<p>Pour annuler les modifications causées par un programme qui n'utilise pas l'un des installateurs spécifiés, sélectionnez le point de contrôle du système le plus récent antérieur à l'installation.
+</p>
+
+	</div>
+
+<p><a class="deplier" href="#">Points de restauration des mises à jour automatiques de Windows</a>
+</p>
+
+	<div class="expand">
+
+<p>Si vous utilisez les mises à jour automatiques de Windows et recevez automatiquement des mises à jour téléchargées, la restauration du système crée un point de restauration avant d'installer chaque mise à jour. Dans le cas où des éléments sont téléchargés, mais pas installés, aucun point de restauration n'est créé. Un point de restauration est créé uniquement lorsque les composants commencent à s'installer. Ces points permettent de suivre les modifications apportées au système ou les conflits, même s'ils sont rares, que ces mises à jour peuvent créer avec d'autres produits installés sur l'ordinateur.
+</p>
+
+	</div>
+
+<p><a class="deplier" href="#">Points de restauration créés manuellement</a>
+</p>
+
+	<div class="expand">
+
+<p>Vous pouvez créer vos propres points de restauration si vous le souhaitez. Lorsqu'un point de restauration manuel est répertorié, il porte le nom que vous lui avez attribué lors de sa création. Vous pouvez avoir intérêt à créer un point de restauration lorsque vous prévoyez d'apporter au système des modifications risquées ou susceptibles de rendre l'ordinateur instable.
+</p>
+
+	</div>
+<p class="note">Remarques
+</p>
+<ul>
+<li>Si vous effectuez un retour vers un point de restauration antérieur à l'installation d'un programme, ce programme ne fonctionne pas après la restauration. Pour utiliser ce programme, vous devez le réinstaller.
+</li>
+<li>La restauration du système ne remplace pas le processus de désinstallation d'un programme. Pour éliminer complètement les fichiers installés par un programme, vous devez supprimer ce programme, soit à l'aide de l'option Ajout/Suppression de programmes du Panneau de configuration, soit en exécutant le programme de désinstallation associé.
+
+</li>
+</ul>
+<h2><a name="Confirm">Confirmer la sélection du point de restauration</a>
+</h2>
+
+<p><b>Remarque</b>&nbsp;: lors de l'annulation d'une restauration, cet écran est intitulé <b>Confirmer l’annulation de la Restauration du système</b>.</p>
+<p>À ce stade, la restauration n'a pas commencé. Vous avez sélectionné le point de restauration et avez la possibilité d'annuler la restauration.
+</p>
+
+<p>Si vous avez travaillé sur d'autres fichiers ou programmes, enregistrez votre travail maintenant et fermez tous les autres programmes et fichiers.
+</p>
+
+<p>Après avoir fermé tous les autres programmes et fichiers et vérifié que le point de restauration sélectionné est bien celui auquel vous souhaitez ramener votre ordinateur, cliquez sur <b>Suivant</b>.
+</p>
+<h2>Restauration en cours</h2>
+<p><b>Remarque</b>&nbsp;: lors de l'annulation d'une restauration, cet écran est intitulé <b>Confirmer l’annulation de la Restauration du système</b>.</p>
+<p>Cet écran indique la progression de la restauration, puis l'ordinateur s'arrête. Au bout d'un certain temps, l'ordinateur redémarre automatiquement. </p>
+
+
+<h2><a name="Success">Restauration terminée</a></h2>
+
+<p><b>Remarque</b>&nbsp;: lors de l'annulation d'une restauration, cet écran est intitulé <b>Annulation terminée</b>.</p>
+
+<p>Lorsque la restauration du système est terminée et que votre ordinateur redémarre, l'utilitaire de restauration du système affiche un message indiquant le succès de la restauration.
+</p>
+
+<p>Dans certains cas, un second redémarrage est nécessaire pour parachever la restauration. Par exemple, si vous avez redémarré et que vos données vidéo ne s'affichent pas correctement, il suffit parfois de redémarrer à nouveau pour restaurer les paramètres vidéo.
+</p>
+
+<p>Quelquefois, un message s'affiche dans cet écran pour signaler que des dossiers ont été renommés. Cela se produit lors de la restauration d'un ou de plusieurs dossiers dans le cas où les dossiers restaurés portent le même nom que des dossiers existants. L'un des deux dossiers en double est renommé de manière à conserver le contenu du dossier actuel et du dossier restauré. Pour afficher les modifications effectuées, cliquez sur <b>Dossiers renommés</b> dans cet écran.
+</p>
+
+<p>Vous pouvez annuler cette restauration ou choisir un autre point de restauration en exécutant à nouveau la restauration du système si vous pensez que le niveau de performance ou de stabilité du système n'est pas statisfaisant.
+</p>
+
+<h2><a name="Failure">La restauration n’a pas réussi</a>
+</h2>
+<p><b>Remarque</b>&nbsp;: lors de l'annulation d'une restauration, cet écran est intitulé <b>L’annulation n’a pas réussi</b>.</p>
+
+<p><a name="app_system_restore_failed"></a>Si cet écran apparaît, cela signifie que votre ordinateur n'a subi aucune modification. Deux raisons peuvent expliquer l'échec d'une restauration du système.
+</p>
+
+<p><a class="deplier" href="#">Impossibilité de restaurer le point sélectionné</a>
+</p>
+
+	<div class="expand">
+<p>L'état de votre ordinateur au moment de la création du point de restauration n'était pas optimal ou suffisant pour le restaurer maintenant.
+</p>
+
+<p>Vous devez choisir un autre point de restauration. Choisissez un point aussi proche possible du premier point sélectionné et recommencez la procédure.
+</p>
+
+	</div>
+
+<p><a class="deplier" href="#">Espace disque insuffisant pour restaurer ce point</a>
+</p>
+
+	<div class="expand">
+
+<p>La restauration du système nécessite au moins 200&nbsp;Mo d'espace libre sur le disque dur (ou la partition où se trouve votre dossier système Windows). Certains gros programmes nécessitent plus de 200&nbsp;Mo d'espace libre pour stocker les informations qui permettront de restaurer le système après leur installation.
+</p>
+
+<p>Vous pouvez exécuter le Nettoyage de disque pour libérer de l'espace sur votre disque dur. Le Nettoyage de disque effectue des recherches sur votre disque dur, puis énumère les fichiers temporaires, les fichiers Internet temporaires et les fichiers de programme inutiles que vous pouvez supprimer en toute sécurité.
+</p>
+
+<p><a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Cliquez ici</a> pour démarrer le Nettoyage de disque.
+</p>
+
+<p>Pour plus d'informations sur la détermination de l'espace utilisé par la restauration du système, cliquez sur <b>Voir aussi</b> ci-dessous.
+</p>
+
+</div>
+
+<p class="note">Remarque
+</p>
+<ul>
+<li>Pour démarrer Restauration du système, cliquez sur <b>Démarrer</b>, pointez sur <b>Programmes</b>, sur <b>Accessoires</b>, sur <b>Outils système</b>, puis cliquez sur <b>Restauration du système</b>. Vous pouvez également démarrer ce programme à partir de l'écran principal du centre Aide et support en cliquant sur <b>Utiliser la Restauration du système</b> sous <b>Résoudre un problème</b>.
+</li>
+</ul>
+<p><span class="connexes">Voir aussi</span><ul><li><a href="app_system_restore.htm">Utilisation de la restauration du système pour annuler les modifications effectuées sur l&#x27;ordinateur</a></li><li><a href="app_system_restore_adjust_dskspace.htm">Pour que la restauration du système dispose de plus d&#x27;espace disque pour enregistrer les informations</a></li><li><a href="app_system_restore_enable.htm">Pour activer la restauration du système</a></li><li><a href="idh_waste_freeing_disk_space.htm">Pour libérer de l&#x27;espace disque</a></li></ul>
+</p>
+
+
+
+</body>
+</html>
+
+
+
+

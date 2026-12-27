@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>(Untitled)</title>
+<style>@import url("../stylesheets/msdn_ie4.css");</style>
+<link disabled="" rel="stylesheet" href="../stylesheets/msdn_ie3.css"></head>
+<body>
+
+
+
+<h2><a name="odbcvisualfoxprosetupdialogbox"></a>ODBC Visual FoxPro Setup Dialog Box </h2>
+
+<p>The <b>ODBC Visual FoxPro Setup</b> dialog box lets you add or change a Microsoft Visual FoxPro data source.</p>
+
+<table border="1" cellpadding="5" frame="below" rules="rows">
+
+<tr valign="top">
+<td class="label" width="41%"><b>Control</b></td>
+<td class="label" width="59%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Data Source Name</b></td>
+<td width="59%">The name you want to use for the data source. </td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Description</b></td>
+<td width="59%">Descriptive qualifiers for the data source.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Database type</b></td>
+<td width="59%">The database type to which you want your data source to connect.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Visual FoxPro database (.DBC)</b></td>
+<td width="59%">Specifies that the data source connects to a Visual FoxPro database (.dbc file) and all tables and local views in the database.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Free Table directory</b></td>
+<td width="59%">Specifies that the data source connects to a directory of free tables. Any database tables in the same directory are ignored by ODBC catalog functions such as <b>SQLColumns</b> or <b>SQLTables</b>. Database tables can be accessed by using SQL SELECT statements sent through <b>SQLExecute</b> and <b>SQLExecDirect</b>.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Path</b></td>
+<td width="59%">The path and name for the database or the directory of free tables to which the data source connects.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Browse</b></td>
+<td width="59%">Lets you search your system and network for the database or directory to which you want to connect the data source.</td>
+</tr>
+
+<tr valign="top">
+<td width="41%"><b>Options</b></td>
+<td width="59%">Expands the dialog box so that you can set the following Visual FoxPro ODBC Driver options:
+<ul type="disc">
+	<li><b>Collating sequence</b>&nbsp;&nbsp;&nbsp;The sequence in which fields are sorted. The default sequences are those supported by your language version of the operating system. For a list of supported collating sequences, see SET COLLATE.<br><br></li>
+
+	<li><b>Exclusive</b>&nbsp;&nbsp;&nbsp;Select for the driver to open the Microsoft Visual FoxPro database exclusively when you access data using the data source. Other users cannot access the database or the tables in the database while the database is opened exclusively. Tables within the exclusively opened database are opened as SHARED. To open a table exclusively, use the SET EXCLUSIVE command. This check box is disabled when the database type is set to <b>Free Table directory</b>.<br><br></li>
+
+	<li><b>Null&nbsp;&nbsp;</b>&nbsp;Determines whether columns created with ALTER TABLE and CREATE TABLE allow null values. If you set Null ON, INSERT – SQL inserts a null value into any column not included in an INSERT – SQL… VALUE clause. A blank is inserted if Null is OFF.<br><br></li>
+
+	<li><b>Deleted</b>&nbsp;&nbsp;&nbsp;Determines whether rows marked as deleted are returned.<br><br></li>
+
+	<li><b>Fetch data in background</b>&nbsp;&nbsp;&nbsp;Select for records to be fetched in the background (progressive fetching). If not selected, your application will not proceed until all records in the result set have been fetched.</li>
+</ul>
+</td>
+</tr>
+</table><br>
+
+<p class="indent"></p>
+
+<p class="indent"><b>Important</b>&nbsp;&nbsp;&nbsp;Detailed and programmatic information about the Visual FoxPro ODBC Driver is located at msdn.microsoft.com. (Open the MSDN Library Online and then the Platform SDK to find the MDAC SDK, which contains a section called ODBC Drivers.) </p>
+
+<p class="indent"></p>
+
+</body>
+</html>

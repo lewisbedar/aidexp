@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Pare-feu Windows : autoriser l'exception d'administration à distance</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Pare-feu Windows : autoriser l'exception d'administration à distance</h1>
+<h2>Configuration requise : Microsoft Windows XP Professionnel avec SP2 ou une version postérieure</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Réseau\Connexions réseau\Pare-feu Windows\Profil standard\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Autorise l'administration à distance de cet ordinateur à l'aide des outils d'administration tels que la console MMC (Microsoft Management Console) et WMI (Windows Management Instrumentation). Dans ce but, le Pare-feu Windows ouvre les ports TCP 135 et 445. Les services utilisent en général ces ports pour communiquer par RPC (Remote Procedure Calls) et par COM dynamique (DCOM). Ce paramètre de stratégie permet également à SVCHOST.EXE et LSASS.EXE de recevoir des messages non sollicités et permet aux services hébergés d'ouvrir des ports supplémentaires attribués dynamiquement, compris généralement entre 1024 et 1034.</p><p>Si vous activez ce paramètre de stratégie, le Pare-feu Windows autorise l'ordinateur à recevoir des messages non sollicités associés à l'administration à distance. Vous devez spécifier les adresses IP ou les sous-réseaux depuis lesquels les messages entrants sont autorisés.</p><p>Si vous désactivez ou ne configurez pas ce paramètre de stratégie, le Pare-feu Windows n'ouvre pas les ports 135 et 445. En outre, le Pare-feu Windows empêche SVCHOST.EXE et LSASS.EXE de recevoir des messages non sollicités, et empêche les services hébergés d'ouvrir des ports supplémentaires attribués dynamiquement. Étant donné que le fait de désactiver ce paramètre de stratégie ne bloque pas le port TCP 445, cela ne crée pas de conflit avec le paramètre de stratégie Par défaut Windows : Autoriser l'exception de partage de fichiers et d'imprimantes.</p><p>Remarque : les utilisateurs mal intentionnés tentent souvent d'attaquer les réseaux et les ordinateurs en utilisant RPC et DCOM. Nous vous recommandons de contacter les éditeurs de vos programmes critiques pour déterminer s'ils sont hébergés par SVCHOST.exe ou par LSASS.exe, ou s'ils requièrent RPC et DCOM. Si ce n'est pas le cas, n'activez pas ce paramètre de stratégie.</p><p>Remarque : si un paramètre de stratégie ouvre le port TCP 445, le Pare-feu Windows autorise les messages de requêtes d'écho ICMP entrants (les messages envoyés par l'utilitaire Ping), même si le paramètre de stratégie Pare-feu Windows : Autoriser les exceptions ICMP les bloque. Les paramètres de stratégie qui peuvent ouvrir le port TCP 445 incluent notamment Pare-feu Windows : Autoriser l'exception de partage de fichiers et d'imprimantes, Pare-feu Windows : Autoriser l'exception d'administration à distance et Pare-feu Windows : Définir les exceptions de ports.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

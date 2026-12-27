@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Enregistrements DNS du localisateur de contrôleurs de domaine non inscrit par les contrôleurs de domaine</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Enregistrements DNS du localisateur de contrôleurs de domaine non inscrit par les contrôleurs de domaine</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Ouverture de session réseau\Enregistrements DNS du localisateur de contrôleurs de domaine\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Détermine les enregistrements DNS du localisateur de contrôleurs de domaine qui ne sont pas enregistrés par le service d'ouverture de session réseau.</p><p>Pour activer ce paramètre, sélectionnez Activer et spécifiez une liste de mnémoniques (instructions) délimités par des espaces pour les enregistrements DNS du localisateur de contrôleurs de domaine qui ne seront pas enregistrés par les contrôleurs de domaine auquel ce paramètre est appliqué.</p><p>Sélectionnez les mnémoniques à partir de la liste suivante :</p><p>Mnémonique         Type  Enregistrement DNS</p><p>AdrIpLdap    A     &lt;NomDomaineDns&gt;\nLdap             SRV   _ldap._tcp.&lt;NomDomaineDns&gt;\nLdapAtSite       SRV   _ldap._tcp.&lt;NomSite&gt;._sites.&lt;NomDomaineDns&gt;\nPdc              SRV   _ldap._tcp.pdc._msdcs.&lt;NomDomaineDns&gt;\nGc               SRV   _ldap._tcp.gc._msdcs.&lt;NomForêtDns&gt;\nGcAtSite         SRV   _ldap._tcp.&lt;NomSite&gt;._sites.gc._msdcs.&lt;NomForêtDns&gt;\nDcByGuid         SRV   _ldap._tcp.&lt;GuidDomaine&gt;.domains._msdcs.&lt;NomForêtDns&gt;\nGcIpAddress      A     _gc._msdcs.&lt;NomForêtDns&gt;\nDsaCname         CNAME &lt;DsaGuid&gt;._msdcs.&lt;NomForêtDns&gt;\nKdc              SRV   _kerberos._tcp.dc._msdcs.&lt;NomDomaineDns&gt;\nKdcAtSite        SRV    _kerberos._tcp.dc._msdcs.&lt;NomSite&gt;._sites.&lt;NomDomaineDns&gt;\nDc               SRV   _ldap._tcp.dc._msdcs.&lt;NomDomaineDns&gt;\nDcAtSite         SRV   _ldap._tcp.&lt;NomSite&gt;._sites.dc._msdcs.&lt;NomDomaineDns&gt;\nRfc1510Kdc       SRV   _kerberos._tcp.&lt;NomDomaineDns&gt;\nRfc1510KdcAtSite SRV   _kerberos._tcp.&lt;NomSite&gt;._sites.&lt;NomDomaineDns&gt;\nGenericGc        SRV   _gc._tcp.&lt;NomForêtDns&gt;\nGenericGcAtSite  SRV   _gc._tcp.&lt;NomSite&gt;._sites.&lt;NomForêtDns&gt;\nRfc1510UdpKdc    SRV   _kerberos._udp.&lt;NomDomaineDns&gt;\nRfc1510Kpwd      SRV   _kpasswd._tcp.&lt;NomDomaineDns&gt;\nRfc1510UdpKpwd   SRV   _kpasswd._udp.&lt;NomDomaineDns&gt;</p><p>Si ce paramètre est désactivé, les contrôleurs de domaine configurés pour effectuer une inscription dynamique des enregistrements DNS du localisateur de contrôleurs de domaine enregistrent tous les enregistrements de ressource DNS du localisateur de contrôleur de domaine.</p><p>Si ce paramètre n'est pas appliqué aux contrôleurs de domaine, les contrôleurs de domaine utilisent leur configuration locale.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

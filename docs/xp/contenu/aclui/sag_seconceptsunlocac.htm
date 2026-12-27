@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<title>Vue d'ensemble du contrôle d'accès</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="a_sag_SEconceptsUnLocAC">Vue d'ensemble du contrôle d'accès</a></h1>
+
+
+
+<p>
+
+Le contrôle d'accès est le processus autorisant des utilisateurs, des groupes et des ordinateurs à accéder à des objets du réseau. Les concepts clés du contrôle d'accès sont les suivants&nbsp;: 
+
+</p>
+
+<h2>Autorisations</h2>
+
+<p>
+
+Les autorisations définissent le type d'accès accordé à un utilisateur ou à un groupe sur un objet ou une de ses propriétés. Par exemple, les autorisations Lire et Écrire sur le fichier <i>paye.dat</i> peuvent être accordées au groupe Comptabilité.</p>
+
+<p>
+
+Les autorisations s'appliquent à tous les objets sécurisés, comme les fichiers, les objets Active directory ou les objets du Registre.  Les autorisations peuvent être accordées à n'importe quel utilisateur, groupe ou ordinateur. Il est de bon usage d'affecter les autorisations aux groupes.</p>
+
+<p>
+
+Vous pouvez affecter des autorisations relatives à des objets à&nbsp;:
+
+<ul>
+
+<li>
+
+Des groupes, des utilisateurs et des <a id="specLoc" href="aclui_well_known_sid.htm#SID">identités spéciales</a> du domaine.</li>
+
+<li>
+
+Des groupes et des utilisateurs de ce domaine et des éventuels domaines approuvés.</li>
+
+<li>
+
+Des groupes et des utilisateurs locaux de l'ordinateur sur lequel l'objet réside.</li>
+
+</ul>
+
+</p>
+
+<p>
+
+Les autorisations attachées à un objet dépendent du type de ce dernier. Par exemple, les mêmes autorisations ne peuvent pas être attachées à un fichier et à une clé du Registre.  Cependant, certaines autorisations sont communes à la plupart des types d'objets. Ce sont&nbsp;:
+
+<ul>
+
+<li>Autorisations de lecture</li>
+
+<li>Autorisations de modification</li>
+
+<li>Changement de propriétaire</li>
+
+<li>Supprimer</li>
+
+</ul>
+
+</p>
+
+<p>Lorsque vous établissez des autorisations, vous définissez le niveau d'accès des groupes et des utilisateurs. Vous pouvez, par exemple, autoriser un utilisateur à lire le contenu d'un fichier, un autre à modifier ce fichier, et empêcher tous les autres utilisateurs d'y accéder. Vous pouvez établir des autorisations similaires dans le cas d'une imprimante afin que certains utilisateurs puissent la configurer et les autres uniquement imprimer des documents.</p>
+
+<p>
+
+Si vous avez besoin de modifier les autorisations d'un objet en particulier, il vous suffit de démarrer l'outil approprié et de modifier les propriétés de cet objet. Par exemple, pour modifier les autorisations d'un fichier, démarrez l'Explorateur Windows, cliquez avec le bouton droit sur le nom du fichier, puis cliquez sur <b>Propriétés</b>. Dans l'onglet <b>Sécurité</b>, vous pouvez modifier les autorisations du fichier.  Pour plus d'informations, consultez <a id="specLoc" href="sag_seconceptsunobject.htm">Autorisations</a>.</p>
+
+
+
+<b><a name="H2_30806453"></a>Appropriation des objets</b>
+
+<p>
+
+À la création d'un objet, le système lui affecte un propriétaire. Par défaut, il s'agit du créateur de l'objet.  Quelles que soient les autorisations définies sur un objet, le propriétaire de l'objet peut toujours les modifier.  Pour plus d'informations, consultez <a id="specLoc" href="sag_seconceptsunown.htm">Appropriation</a>.
+
+</p>
+
+
+
+<b><a name="H2_30807055"></a>Héritage des autorisations</b>
+
+<p>
+
+L'héritage permet aux administrateurs d'affecter et de gérer facilement les autorisations. Cette fonction permet aux objets d'un conteneur d'hériter automatiquement de toutes les autorisations héritables de ce conteneur. Par exemple, les fichiers d'un dossier peuvent hériter des autorisations de ce dossier lors de leur création.
+
+</p>
+
+
+
+
+
+
+
+<b><a name="H2_30807813"></a>Audit des objets</b>
+
+<p>
+
+Vous pouvez auditer l'accès des utilisateurs aux objets. Ensuite, vous pouvez utiliser l'Observateur d'événements pour consulter ces événements dans le journal de sécurité.  Pour plus d'informations, consultez <a id="specLoc" href="../audit/sag_seconceptsaudit.htm">Audit</a>.
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+

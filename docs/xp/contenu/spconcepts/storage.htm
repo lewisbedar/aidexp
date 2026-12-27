@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Stockage des objets de stratégie de groupe</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+ 
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="H1_52301056"></a>Stockage des objets de stratégie de groupe</h1>
+<p>Le stockage d'objets Stratégie de groupe est un détail d'implémentation qu'il n'est généralement pas nécessaire de surveiller, mais cette rubrique en offre une vue d'ensemble. </p>
+<p>Pour plus d'informations, consultez&nbsp;: </p>
+<ul>
+<li><a id="specLoc" href="gpe_gpo.htm">Objets Stratégie de groupe</a></li>
+<li><a id="specloc" href="gpe_resources.htm">Ressources</a> </li>
+<li><a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=203" title="http://www.microsoft.com/" target="_blank" rel="noopener">Livre blanc sur la Stratégie de groupe</a><span class="printOnly">(http://www.microsoft.com/)</span></li>
+</ul>
+
+<p>Chaque ordinateur exécutant Windows&nbsp;XP dispose d'exactement un <a class="glossaire" role="button" tabindex="0" title="Ensemble de paramètres de stratégie de groupe. Les objets Stratégie de groupe sont essentiellement des documents créés par le composant logiciel enfichable Stratégie de groupe (un utilitaire Windows). Les objets Stratégie de groupe sont stockés au niveau du domaine et affectent les utilisateurs et les ordinateurs contenus dans des sites, des domaines et des unités d&#x27;organisation. En outre, chaque ordinateur Windows possède exactement un groupe de paramètres qui sont stockés localement. Il s&#x27;agit de l&#x27;objet Stratégie de groupe local.">objet Stratégie de groupe</a> local. Il est stocké dans <nobr>%systemroot%</nobr>System32\GroupPolicy.</p>
+
+<p>Les objets Stratégie de groupe autres que l'objet Stratégie de groupe local sont composés de deux parties stockées séparément&nbsp;: le conteneur Stratégie de groupe et le modèle Stratégie de groupe. Les informations volumineuses ou souvent modifiées résident dans le conteneur Stratégie de groupe, tandis que les informations peu volumineuses et rarement modifiées résident dans le modèle Stratégie de groupe. L'interface utilisateur de Stratégie de groupe ne les affiche pas séparément. </p>
+<p>Pour plus d'informations sur l'objet Stratégie de groupe local, consultez <a id="specLoc" href="sag_spconcepts_26.htm">Stratégie de groupe locale</a>.</p>
+
+<h2><a name="H2_52301703"></a>Conteneur Stratégie de groupe</h2>
+<p>Le conteneur Stratégie de groupe est un objet du service de répertoire. Il inclut des sous-conteneurs pour les informations relatives à la Stratégie de groupe des ordinateurs et des utilisateurs. Vous trouverez dans le conteneur Stratégie de groupe les données suivantes&nbsp;:</p>
+<ul>
+<li><b>Informations de version&nbsp;:</b> Ces informations sont utilisées pour vérifier que les informations sont synchronisées avec celles du modèle Stratégie de groupe.</li>
+<li><b>Informations sur l'état&nbsp;:</b> Indique si l'objet Stratégie de groupe est activé ou désactivé pour ce <a class="glossaire" role="button" tabindex="0" title="Un ou plusieurs sous-réseaux TCP/IP correctement connectés (fiables et rapides). Un site permet aux administrateurs de configurer l&#x27;accès et la topologie de réplication Active Directory rapidement et facilement pour tirer avantage du réseau physique. Lorsque les utilisateurs ouvrent une session, les clients Active Directory recherchent les serveurs Active Directory sur le même site que l&#x27;utilisateur.">site</a>, ce <a class="glossaire" role="button" tabindex="0" title="Groupe d&#x27;ordinateurs faisant partie d&#x27;un réseau et partageant une même base de données d&#x27;annuaire. Un domaine est administré comme une unité régie par des règles et des procédures communes. Chaque domaine possède un nom unique. &lt;p&gt;Un domaine Active Directory est constitué d&#x27;un ensemble d&#x27;ordinateurs définis par l&#x27;administrateur d&#x27;un réseau Windows. Ces ordinateurs partagent une base de données d&#x27;annuaires commune, des stratégies de sécurité et des relations de sécurité avec d&#x27;autres domaines. Un domaine Active Directory fournit l&#x27;accès aux comptes de groupe et aux comptes d&#x27;utilisateur centralisés qui sont gérés par l&#x27;administrateur du domaine. Une forêt Active Directory se compose d&#x27;un ou plusieurs domaines, qui peuvent s&#x27;étendre sur plusieurs emplacements physiques.&lt;/p&gt; &lt;p&gt;Un domaine DNS est une arborescence ou sous-arborescence au sein de l&#x27;espace de noms DNS. Bien que les noms des domaines DNS correspondent souvent aux domaines Active Directory, les domaines DNS ne doivent pas être confondus avec les domaines Active Directory.&lt;/p&gt;">domaine</a> ou cette <a class="glossaire" role="button" tabindex="0" title="Objet conteneur Active Directory utilisé à l&#x27;intérieur des domaines. Les unités d&#x27;organisation sont des conteneurs logiques dans lesquels vous pouvez placer des utilisateurs, des groupes, des ordinateurs et d&#x27;autres unités d&#x27;organisation. Elles ne peuvent contenir que des objets de leur domaine parent. L&#x27;unité d&#x27;organisation est la plus petite étendue à laquelle un objet de stratégie de groupe peut être lié, ou sur laquelle une autorité administrative peut être déléguée.">unité d'organisation</a>.
+</li>
+<li><b>Liste des composants&nbsp;:</b> Spécifie quelles extensions à la <a class="glossaire" role="button" tabindex="0" title="Composant logiciel enfichable MMC (Microsoft Management Console) qui permet de modifier des objets Stratégie de groupe.">Stratégie de groupe</a> disposent de paramètres dans l'objet Stratégie de groupe.</li>
+</ul>
+
+<p>Le conteneur Stratégie de groupe stocke les informations des composants logiciels enfichables Installation de logiciel et Redirection de dossiers, qui sont deux extensions de Stratégie de groupe. Pour plus d'informations, consultez <a id="specLoc" href="ade.htm">Installation de logiciel</a> et <a id="specLoc" href="folder.htm">Redirection de dossiers</a>.</p>
+
+<h2><a name="H2_52302528"></a>Modèle Stratégie de groupe</h2>
+
+<p>Le modèle Stratégie de groupe est un dossier des contrôleurs de domaine destiné au domaine de stockage de l'objet Stratégie de groupe. Un dossier de modèle Stratégie de groupe se présente généralement de la manière suivante&nbsp;:</p>
+<p><i>racine_système</i>\Sysvol\SYSVOL\Streetmarket.com\Policies\ <br>{34975054-fd77-df75-54fe-074936850457}
+</p>
+
+<h2><a name="H2_52302883"></a>Sous-dossiers du modèle Stratégie de groupe</h2>
+<p>Le modèle Stratégie de groupe contient, entre autres, les sous-dossiers suivants&nbsp;:</p>
+
+<ul><li><b>adm&nbsp;:</b> Contient tous les fichiers .adm de ce modèle Stratégie de groupe.</li>
+<li><b>Scripts&nbsp;:</b> Contient tous les scripts et les fichiers associés à ce modèle Stratégie de groupe.</li>
+<li><b>User&nbsp;:</b> Inclut un fichier Registry.pol contenant les paramètres du Registre à appliquer aux utilisateurs. Lorsqu'un utilisateur ouvre une session sur un ordinateur, le fichier Registry.pol est téléchargé puis appliqué à la partie <b>HKEY_CURRENT_USER</b> du Registre. Le dossier Utilisateur contient un sous-dossier Applications.</li>
+</ul>
+<ul>
+<li><b>User\Applications&nbsp;:</b> Contient les fichiers .aas (scripts d'attribution des applications) utilisés par le service d'installation du système d'exploitation. Ces fichiers sont appliqués aux utilisateurs.
+</li>
+
+<li><b>Machine&nbsp;:</b> Inclut un fichier Registry.pol contenant les paramètres du Registre à appliquer aux ordinateurs. Au démarrage d'un ordinateur, le fichier Registry.pol est téléchargé puis appliqué à la partie <b>HKEY_LOCAL_MACHINE</b> du Registre. Le dossier Ordinateur contient un sous-dossier Applications.</li>
+
+<li><b>Machine\Applications&nbsp;:</b> Contient les fichiers .aas utilisés par le service d'installation du système d'exploitation. Ces fichiers sont appliqués aux ordinateurs.</li>  
+</ul>
+
+</body>
+</html>
+

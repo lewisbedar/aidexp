@@ -1,0 +1,189 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: s (search)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: s (search)</h1>
+
+
+
+<p>Cherche dans une plage d'adresses un modèle formé d'un ou de plusieurs octets.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>s</b> <i>plage liste</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>plage</i></dt>
+
+
+
+	<dd>Requis. Indique les adresses de début et de fin de la plage où vous voulez effectuer la recherche.</dd>
+
+
+
+	<dt><i>liste </i></dt>
+
+
+
+	<dd>Requis. Représente le modèle formé d'un ou de plusieurs octets ou la chaîne sur laquelle porte la recherche.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées de <i>plage</i> valides
+
+	<p>Utilisez <i>plage</i> avec une sous-commande <b>debug</b> pour spécifier une plage de mémoire. Vous pouvez choisir l'un des formats de <i>plage</i> suivants&nbsp;: une adresse de début et une adresse de fin ou une adresse de début et la longueur (représentée par <b>l</b>) de la plage. Les syntaxes suivantes, par exemple, spécifient toutes deux une plage de 16&nbsp;octets commençant à l'adresse CS:100&nbsp;: </p>
+
+<b><p>
+
+cs:100 10f</p>
+
+<p>
+
+cs:100 l 10</p></b>
+
+	</li>
+
+    <li>Utilisation de <i>liste</i>
+
+<p>    Lorsque vous utilisez le paramètre <i>liste</i>, séparez les octets par des espaces ou des virgules et encadrez les chaînes par des guillemets (<b>&quot;</b><i>chaîne</i><b>&quot;</b>). Si la <i>liste</i> contient plus d'une valeur d'octet, Debug.exe n'affiche que la première adresse où la valeur apparaît. Si la <i>liste</i> contient une valeur d'octet, Debug.exe affiche toutes les adresses où la valeur apparaît dans la plage spécifiée.</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour trouver toutes les adresses contenant la valeur 41 dans la plage CS:100 à CS:110, tapez&nbsp;: </p>
+
+<p>
+
+<b>scs:100 110 41 </b></p>
+
+<p>
+
+Debug.exe affiche les résultats sous la forme suivante&nbsp;: </p>
+
+<p>
+
+<code>04BA:0104 <br> 04BA:010D <br> - </code></p>
+
+<p>
+
+Pour chercher la chaîne «&nbsp;Ph&nbsp;» dans la plage CS:100 à CS:1A0, tapez&nbsp;: </p>
+
+<p>
+
+<b>scs:100 1a0 &quot;Ph&quot; </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug.htm">Debug</a></li><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 
+
+ 

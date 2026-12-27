@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Application de stratégies IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSecpolcy-rule">Application de stratégies IPSec</a></h1>
+
+<p>Les stratégies IPSec peuvent être appliquées à des ordinateurs locaux, à des domaines, à des sites, à des unités d'organisation ou à n'importe quel objet Stratégie de groupe d'Active Directory. Les stratégies IPSec de votre organisation doivent être basées sur les instructions écrites de votre organisation relatives aux opérations sécurisées. Elles peuvent contenir plusieurs règles, ce qui permet l'emploi d'une stratégie particulière pour gérer plusieurs types de trafic.</p>
+
+<p>Il existe deux emplacements de stockage des stratégies IPSec&nbsp;:</p>
+
+<ol>
+<li>Active Directory</li>
+<p>Si l'ordinateur est temporairement non connecté à un domaine Windows&nbsp;2000 approuvé, les informations relatives à la stratégie sont mises en cache dans le Registre local. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble d'Active Directory</a>.</p>
+<li>Ordinateur local</li>
+<p>Les stratégies IPSec locales sont définies dans le Registre des ordinateurs autonomes et de ceux qui ne font pas toujours partie d'un domaine Windows&nbsp;2000 approuvé.</p>
+</ol>
+
+<p><noloc>Windows&nbsp;XP</noloc> comprend des stratégies par défaut qui peuvent servir de point de référence en vue de créer vos propres stratégies personnalisées. Chaque stratégie définie doit s'appliquer à un scénario de votre plan de sécurité.</p>
+
+<h2><a name="H2_358269053">Stratégie de groupe</a></h2>
+
+<p>Les stratégies IPSec attribuées à un objet Stratégie de groupe d'Active Directory deviennent une partie intégrante de cette stratégie de groupe et, à chaque propagation de cette dernière, sont transmises aux ordinateurs membres. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Vue d'ensemble de la stratégie de groupe</a>.</p>
+
+<p>Lors de l'attribution d'une stratégie IPSec dans Active Directory, tenez compte des éléments suivants&nbsp;:</p>
+<ul>
+<li>Les stratégies IPSec qui sont appliquées au niveau du domaine sont prioritaires sur toute stratégie IPSec locale active lorsque cet ordinateur adhère au domaine. </li>
+<li>Les stratégies IPSec attribuées à une unité d'organisation sont prioritaires sur une stratégie IPSec attribuée au niveau du domaine, pour tout ordinateur membre de cette unité d'organisation. La stratégie IPSec attribuée à l'unité d'organisation du niveau le plus bas de la hiérarchie de domaine l'emporte sur toute stratégie IPSec attribuée à une unité d'organisation de niveau supérieur, pour tout ordinateur membre de cette unité d'organisation. Pour plus d'informations, consultez <a id="specLoc" href="sag_ipsecpolassign.htm#H2_358268273">Stratégies stockées dans Active Directory</a>.</li>
+</ul>
+
+<p>Pour plus d'informations sur la définition des stratégies IPSec, consultez <a id="specLoc" href="ipsec_sec_pol_create.htm">Pour ajouter ou modifier des stratégies IPSec</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>
+L'intégration de stratégies IPSec à Active Directory qui est décrite ici ne s'applique pas aux ordinateurs Windows&nbsp;XP Édition familiale.
+</li>
+<li>Vous ne pouvez pas administrer une stratégie IPSec basée sur Active Directory à partir d'un ordinateur Windows&nbsp;XP Édition familiale.</li>
+</ul>
+
+
+</body>
+</html>
+

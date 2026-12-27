@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+<title>Gestion des systèmes avec la ligne de commande WMI</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h1><a name="Reference">Gestion des systèmes avec la ligne de commande WMI</a></h1>
+
+
+
+<p>Les exemples et conseils pratiques suivants vous aideront à utiliser la ligne de commande WMI&nbsp;:</p>
+
+
+
+<ul>
+
+    <li>
+
+	<pre><code>process where (processID&gt;300) list brief</code></pre>
+
+	Le code ci-dessus illustre la possibilité d'obtenir la liste de tous les processus exécutés sur des ordinateurs spécifiés dont la valeur ProcessID est supérieure à 300, en limitant le résultat obtenu aux informations essentielles de ces processus.
+
+    </li>
+
+    <li>
+
+	<pre><code>/node:(ordinateur1),(ordinateur2),(ordinateur3)</code></pre>
+
+	Le code ci-dessus illustre la possibilité d'étoffer la liste des ordinateurs dont vous souhaitez extraire des informations (sous réserve que vous satisfassiez aux contraintes de sécurité).
+
+    </li>
+
+    <li>
+
+	<pre><code>class win32_processor get MaxClockSpeed</code></pre>
+
+	Le code ci-dessus illustre la possibilité d'obtenir une liste limitée aux propriétés particulièrement utiles d'une classe.
+
+    </li>
+
+    <li>
+
+	Création simplifiée de rapports&nbsp;: vous pouvez utiliser la ligne de commande WMI pour exécuter une requête permettant d'obtenir les données souhaitées puis communiquer les données mises en forme à un fichier HTM, qui peut être mis à la disposition des utilisateurs comme toute autre page Web. Vous pouvez automatiser cette opération en l'intégrant dans une procédure non interactive.
+
+    </li>
+
+    <li>
+
+	Requêtes rapides portant sur l'ordinateur en cours&nbsp;: vous pouvez obtenir des informations de dépannage utiles relatives à votre ordinateur, telles que les logiciels installés.
+
+    </li>
+
+    <li>
+
+	Transfert des données WMI d'un ordinateur à un autre&nbsp;: vous pouvez générer les données dans un fichier de format MOF puis utiliser Mofcomp.exe pour compiler le fichier sur un autre ordinateur, afin de l'y importer.
+
+    </li>
+
+    <li>
+
+	Surveillance à l'aide de l'option <b>/Every</b>&nbsp;: vous pouvez surveiller les processus dynamiques sur l'ordinateur, tels que les services en cours d'interruption.
+
+    </li>
+
+</ul>
+
+
+
+</body>
+
+</html>
+
+
+

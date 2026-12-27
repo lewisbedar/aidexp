@@ -1,0 +1,223 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Net continue</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Net continue</h1>
+
+
+
+<p>Relance l'ex&eacute;cution d'un service suspendue par la commande <b>net pause</b>.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>net continue</b> <i>service</i></nobr></p>
+
+
+
+<h2>Param&egrave;tres</h2>
+
+
+
+<dl>
+
+	<dt><i>service</i></dt>
+
+
+
+	<dd>Obligatoire. Sp&eacute;cifie le service dont vous souhaitez relancer l'ex&eacute;cution. Le tableau suivant r&eacute;pertorie l'ensemble des valeurs de <i>service</i>.
+
+
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>netlogon</b></td>
+
+<td>Red&eacute;marre le service Ouverture de session r&eacute;seau.</td>
+
+</tr>
+
+<tr>
+
+<td><b>&quot;nt lm security support provider&quot;</b></td>
+
+<td>Red&eacute;marre le service Fournisseur de la prise en charge de s&eacute;curit&eacute; LM NT.</td>
+
+</tr>
+
+<tr>
+
+<td><b>schedule</b></td>
+
+<td>Red&eacute;marre le service Planificateur de t&acirc;ches.</td>
+
+</tr>
+
+<tr>
+
+<td><b>server</b></td>
+
+<td>Red&eacute;marre le service Serveur.</td>
+
+</tr>
+
+<tr>
+
+<td><b>workstation</b></td>
+
+<td>Red&eacute;marre le service Station de travail.</td>
+
+</tr>
+
+</table>
+
+
+
+</dd>
+
+
+
+	<dt><b>net help</b> <i>commande</i></dt>
+
+<dd>Affiche l'aide pour la commande <b>net</b> sp&eacute;cifi&eacute;e. </dd>
+
+ 
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>
+
+	Pour apporter une correction mineure &agrave; une ressource, suspendez l'ex&eacute;cution du service.  Utilisez ensuite la commande <b>net continue</b> pour r&eacute;activer le service ou l'imprimante, sans annuler les connexions utilisateur.
+
+	</li>
+
+	<li>
+
+	Les effets de l'interruption et de la r&eacute;activation peuvent varier d'un service &agrave; l'autre.
+
+	</li>
+
+<li>Si le nom d'un service contient des espaces, entourez le texte de guillemets (comme dans <b>&quot;</b><i>nom service</i><b>&quot;</b>).</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>La commande suivante r&eacute;active le service Station de travail&nbsp;:</p>
+
+<p>
+
+<b>net continue workstation</b></p>
+
+<p>
+
+Si le nom du service se compose de deux mots ou davantage, vous devez le placer entre guillemets. Par exemple, tapez ceci pour relancer l'ex&eacute;cution du service Fournisseur de la prise en charge de s&eacute;curit&eacute; LM NT&nbsp;:</p>
+
+<p>
+
+<b>net continue &quot;nt lm security support provider&quot;</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="net_command_options.htm">Vue d&#x27;ensemble des services Net</a></li><li><a href="net_start.htm">Net start</a></li><li><a href="net_stop.htm">Net stop</a></li><li><a href="net_pause.htm">Net pause</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

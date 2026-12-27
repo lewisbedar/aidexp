@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Requ&ecirc;tes en texte libre et requ&ecirc;tes d'expressions</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_40">Requ&ecirc;tes en texte libre et requ&ecirc;tes d'expressions</a></h1>
+<h2><a name="H2_126333053"></a>Requ&ecirc;tes en texte libre</h2>
+<p>Les requ&ecirc;tes en texte libre permettent d'entrer un groupe de mots ou une phrase compl&egrave;te. Le service d'indexation trouve les pages qui correspondent le mieux aux mots et expressions de la requ&ecirc;te en texte libre. Ce r&eacute;sultat est obtenu gr&acirc;ce &agrave; une recherche des pages qui concordent avec la signification, plut&ocirc;t qu'avec le libell&eacute; exact, de la requ&ecirc;te. Le service d'indexation ne tient pas compte des op&eacute;rateurs bool&eacute;ens, de proximit&eacute; et g&eacute;n&eacute;riques.</p>
+<p>Les requ&ecirc;tes en texte libre permettent d'effectuer des recherches dans le contenu et dans les valeurs de propri&eacute;t&eacute;. Si vous soumettez le texte de la requ&ecirc;te sans indiquer le type de requ&ecirc;te ou la propri&eacute;t&eacute;, le service d'indexation effectue par d&eacute;faut une requ&ecirc;te en texte libre avec la propri&eacute;t&eacute; <b>Contents</b>.</p>
+<p>Les requ&ecirc;tes ci-dessous renvoient des documents contenant du texte correspondant le mieux possible &agrave; l'expression &laquo;&nbsp;Comment imprimer dans Microsoft Excel&nbsp;?&nbsp;&raquo;.</p>
+<table>
+<tr>
+<th>Forme longue</th>
+<th>Forme courte</th>
+</tr>
+<tr>
+<td>{freetext} {prop name=contents} Comment imprimer dans Microsoft Excel&nbsp;?</td>
+<td>Comment imprimer dans Microsoft Excel&nbsp;? <p>ou</p>
+<p>$contents Comment imprimer dans Microsoft Excel</p></td>
+</tr>
+</table>
+<h2><a name="ismain-concepts_42">Requ&ecirc;tes d'expressions</a></h2>
+<p>Pour rechercher une expression, placez-la entre guillemets ("&nbsp;") ou faites-la pr&eacute;c&eacute;der de la <a class="glossaire" role="button" tabindex="0" title="Pour le service d&#x27;indexation, un ou plusieurs termes qui identifient un élément dans une requête, par exemple un poids, une expression, une propriété ou une expression régulière. Par exemple, la balise {prop name=créé} spécifie la propriété &lt;b&gt;Créé&lt;/b&gt; dans une requête.">balise</a> <b>{phrase}</b>. Les mots d'une requ&ecirc;te d'expression doivent figurer, dans le document, selon l'ordre indiqu&eacute;, sans mots interm&eacute;diaires.</p>
+<p>Les expressions suivantes sont &eacute;quivalentes&nbsp;:</p> <pre><code>{phrase} gros camion rouge {/phrase}&nbsp;<br>
+"gros camion rouge"</code></pre>
+<p>Avec la balise Phrase, l'ordre et l'emplacement des mots sont pris en consid&eacute;ration pour d&eacute;terminer si un document r&eacute;pond &agrave; la requ&ecirc;te. Les balises <b>{phrase}</b> et <b>{freetext}</b> s'excluent l'une l'autre et ne peuvent pas &ecirc;tre incorpor&eacute;es ni imbriqu&eacute;es. Les requ&ecirc;tes d'expressions permettent d'effectuer des recherches dans le contenu et dans les valeurs de propri&eacute;t&eacute;.</p>
+<p>Le tableau ci-dessous fournit quelques exemples des formes longue et courte des balises Phrase.</p>
+<table>
+<tr>
+<th>Forme longue</th>
+<th>Forme courte</th>
+</tr>
+<tr>
+<td>{phrase} gros camion rouge {/phrase}&nbsp;</td>
+<td>"gros camion rouge"&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table>
+<p class="note">Remarque</p>
+<ul>
+<li> Les mots de la liste des exceptions sont consid&eacute;r&eacute;s comme des &eacute;l&eacute;ments de remplissage dans les requ&ecirc;tes d'expressions. Si, par exemple, vous recherchez &laquo;&nbsp;Word pour Windows&nbsp;&raquo;, vous pouvez obtenir les expressions &laquo;&nbsp;Word pour Windows&nbsp;&raquo; et &laquo;&nbsp;Word et Windows&nbsp;&raquo; du fait que &laquo;&nbsp;pour&nbsp;&raquo; figure dans la liste des exceptions.
+</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,705 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Doskey</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Doskey</h1>
+
+
+
+<p>Appelle Doskey.exe, qui rappelle les commandes <noloc>Windows&nbsp;XP</noloc>, édite les lignes de commande et crée des macros.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>doskey</b> {<b>/reinstall</b> | <wbr><b>/listsize=</b><i>taille</i> | <wbr><b>/macros:</b>[{<b>all </b>| <i>nom-exe</i>}] | <wbr><b>/history</b> | <wbr><b>/insert</b> | <b>/overstrike</b> | <wbr><b>/exename=</b><i>nom-exe</i> | <wbr><b>/macrofile=</b><i>NomFichier</i> |  <wbr><i>nom-macro</i><b>=</b>[<i>texte</i>]}</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/reinstall</b></dt>
+
+
+
+	<dd>Installe une nouvelle copie de Doskey.exe. Efface la mémoire tampon de l'historique de la commande.</dd>
+
+
+
+	<dt><b>/listsize=</b><i>taille</i></dt>
+
+
+
+	<dd>Indique le nombre maximal de commandes dans la zone tampon d'historique.</dd>
+
+	
+
+	<dt><b>/macros </b></dt>
+
+
+
+	<dd>Affiche la liste de toutes les macros <b>doskey</b>. Vous pouvez utiliser un symbole de redirection (&gt;) avec <b>/macros</b> pour rediriger la liste vers un fichier. Vous pouvez abréger <b>/macros</b> en <b>/m</b>.</dd>
+
+	
+
+	<dt><b>all</b></dt>
+
+
+
+	<dd>Affiche les macros <b>doskey</b> pour tous les exécutables.</dd>
+
+	
+
+	<dt><i>nom-exe</i></dt>
+
+
+
+	<dd>Affiche les macros <b>doskey</b> du fichier exécutable spécifié.</dd>
+
+	
+
+	<dt><b>/history</b></dt>
+
+
+
+	<dd>Affiche toutes les commandes stockées en mémoire. Vous pouvez utiliser un symbole de redirection (&gt;) avec <b>/history</b> pour rediriger la liste vers un fichier. Vous pouvez abréger <b>/history</b> en <b>/h</b>.</dd>
+
+	
+
+	<dt>{<b>/insert</b> | <b>/overstrike</b>}</dt>
+
+
+
+	<dd>Indique si le nouveau texte que vous tapez doit remplacer l'ancien. Si vous utilisez <b>/insert</b>, le nouveau texte que vous tapez sur une ligne est inséré à la place du texte existant (comme si vous appuyez sur la touche INSER). Si vous utilisez <b>/overstrike</b>, le nouveau texte remplace l'ancien. Le paramètre par défaut est <b>/overstrike</b>.</dd>
+
+	
+
+	<dt><b>/exename=</b><i>nom-exe</i></dt>
+
+
+
+	<dd>Spécifie le programme (c'est-à-dire, le fichier exécutable) dans lequel la macro <b>doskey</b> est exécutée.</dd>
+
+	
+
+	<dt><b>/macrofile=</b><i>NomFichier</i></dt>
+
+
+
+	<dd>Spécifie un fichier contenant les macros que vous voulez installer.</dd>
+
+	
+
+	<dt><i>nom_macro</i><b>=</b>[<i>texte</i>] </dt>
+
+
+
+	<dd>Crée une macro qui exécute les commandes spécifiées par le <i>texte</i>. Le <i>nom_macro</i> représente le nom à assigner à la macro. <i>Texte</i> spécifie les commandes à enregistrer. Si vous ne complétez pas le paramètre <i>texte</i>, toutes les commandes éventuellement assignées au <i>nom_macro</i> sont supprimées.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Utilisation de Doskey.exe
+
+	<p>Doskey.exe est toujours disponible pour tous les programmes de mode caractère et interactif (tels que des débogueurs de programmation ou des programmes de transfert de fichier), et maintient un tampon d'historique de commandes et des macros pour chaque programme qu'il démarre. Vous ne pouvez pas utiliser les options de ligne de commande <b>doskey</b> à partir d'un programme. Vous devez exécuter les options de ligne de commande <b>doskey</b> avant de démarrer un programme. Les assignations de touches de programme supplantent les assignations de touches <b>doskey</b>.</p>
+
+    </li>
+
+    <li>
+
+    Rappel d'une commande
+
+	<p>Pour rappeler une commande, vous pouvez utiliser n'importe quelle touche parmi les suivantes après avoir démarré Doskey.exe. Si vous utilisez Doskey.exe à l'intérieur d'un programme, les affectations de touches de ce programme ont priorité.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Touche</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>HAUT </td>
+
+<td>Rappelle la commande utilisée avant celle qui est affichée.</td>
+
+</tr>
+
+<tr>
+
+<td>BAS</td>
+
+<td>Rappelle la commande utilisée après celle qui est affichée.</td>
+
+</tr>
+
+<tr>
+
+<td>PG.PREC</td>
+
+<td>Rappelle la première commande utilisée pendant la session en cours.</td>
+
+</tr>
+
+<tr>
+
+<td>PG. SUIV</td>
+
+<td>Rappelle la dernière commande utilisée.</td>
+
+</tr>
+
+</table>
+
+    </li>
+
+    <li>
+
+    Modification de la ligne de commande
+
+	<p>
+
+Doskey.exe vous permet de modifier la ligne de commande en cours. Si vous utilisez Doskey.exe à partir d'un programme, les assignations de touches de ce programme sont prioritaires et certaines touches de modification Doskey.exe risquent de ne pas fonctionner. </p>
+
+<p>
+
+La liste ci-dessous décrit les touches d'édition de <b>doskey</b> et leurs fonctions&nbsp;:</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Touche ou combinaison de touches</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>GAUCHE</td>
+
+<td>Recule le point d'insertion d'un caractère. </td>
+
+</tr>
+
+<tr>
+
+<td>DROITE</td>
+
+<td>Avance le point d'insertion d'un caractère.</td>
+
+</tr>
+
+<tr>
+
+<td>CTRL+GAUCHE</td>
+
+<td>Recule le point d'insertion d'un mot.</td>
+
+</tr>
+
+<tr>
+
+<td>CTRL+DROITE</td>
+
+<td>Avance le point d'insertion d'un mot.</td>
+
+</tr>
+
+<tr>
+
+<td>ORIGINE</td>
+
+<td>Ramène le point d'insertion au début de la ligne.</td>
+
+</tr>
+
+<tr>
+
+<td>FIN</td>
+
+<td>Avance le point d'insertion à la fin de la ligne.</td>
+
+</tr>
+
+<tr>
+
+<td>ÉCHAP</td>
+
+<td>Efface la commande de l'affichage.</td>
+
+</tr>
+
+<tr>
+
+<td>F1</td>
+
+<td>Copie un caractère de la même colonne du modèle dans la même colonne de la fenêtre d'invite de commande. (Le modèle est une zone tampon qui conserve la dernière commande tapée.)</td>
+
+</tr>
+
+<tr>
+
+<td>F2</td>
+
+<td>Cherche vers l'avant du modèle la touche tapée après F2. Doskey.exe insère le texte du modèle jusqu'au caractère spécifié sans inclure ce dernier.</td>
+
+</tr>
+
+<tr>
+
+<td>F3</td>
+
+<td>Copie le reste du modèle sur la ligne de commande. Doskey.exe commence à copier les caractères à partir de la position du modèle qui correspond à celle indiquée par le point d'insertion sur la ligne de commande.</td>
+
+</tr>
+
+<tr>
+
+<td>F4</td>
+
+<td>Supprime des caractères depuis la position en cours du point d'insertion jusqu'à celui que vous spécifiez. Pour utiliser cette touche d'édition, appuyez sur F4 et tapez un caractère. Doskey.exe supprime les caractères à partir de la position en cours du point d'insertion jusqu'à la première lettre spécifiée.</td>
+
+</tr>
+
+<tr>
+
+<td>F5</td>
+
+<td>Copie le modèle dans la ligne de commande en cours.</td>
+
+</tr>
+
+<tr>
+
+<td>F6</td>
+
+<td>Place un caractère de fin de fichier (c'est-à-dire, CTRL+Z) à la position en cours du point d'insertion.</td>
+
+</tr>
+
+<tr>
+
+<td>F7</td>
+
+<td>Affiche toutes les commandes pour ce programme stockées en mémoire dans une boîte de message. Utilisez les touches HAUT et BAS pour sélectionner la commande souhaitée, puis appuyez sur la touche ENTRÉE pour exécuter la commande. Vous pouvez aussi noter le numéro qui précède la commande et utiliser ce numéro avec la touche F9.</td>
+
+</tr>
+
+<tr>
+
+<td>ALT+F7</td>
+
+<td>Supprime toutes les commandes stockées en mémoire pour la zone tampon d'historique en cours.</td>
+
+</tr>
+
+<tr>
+
+<td>F8</td>
+
+<td>Affiche toutes les commandes dans la zone tampon d'historique, en commençant par les caractères de la commande en cours.</td>
+
+</tr>
+
+<tr>
+
+<td>F9</td>
+
+<td>Vous demande un numéro de commande tampon d'historique, puis affiche la commande associée au numéro que vous tapez. Appuyez sur ENTRÉE pour exécuter la commande. Pour afficher tous les numéros ainsi que les commandes qui leur sont associées, appuyez sur F7.</td>
+
+</tr>
+
+<tr>
+
+<td>ALT+F10</td>
+
+<td>Supprime toutes les définitions de macro.</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+	<li>
+
+	Utilisation de <b>doskey</b> dans un programme
+
+	<p>
+
+Certains programmes interactifs en mode caractère, tels que des débogueurs de programmation ou des programmes de transfert de fichier (FTP), utilisent automatiquement Doskey.exe. Pour utiliser Doskey.exe, un programme doit être un processus de console et utiliser des informations stockées en mémoire tampon. Les assignations de touches de programme supplantent les assignations de touches <b>doskey</b>. Par exemple, si le programme utilise la touche F7 pour une fonction spécifique, vous ne pouvez pas afficher l'historique d'une commande <b>doskey</b> dans une boîte de message.</p>
+
+<p>
+
+Avec Doskey.exe, vous pouvez tenir à jour un historique de commande pour chaque programme que vous lancez, répéter et modifier les commandes précédentes à l'invite du programme, et lancer des macros <b>doskey</b> créées pour le programme. Si vous quittez, puis relancez un programme à partir de la même fenêtre d'invite de commandes, l'historique de commande de la session de programme précédente est disponible.</p>
+
+<p>
+
+Vous devez exécuter Doskey.exe avant de démarrer un programme. Vous ne pouvez pas utiliser des options de ligne de commande <b>doskey</b> à partir de l'invite de commandes d'un programme, même si le programme a une invite de commandes.</p>
+
+<p>
+
+Si vous voulez personnaliser la manière avec laquelle Doskey.exe fonctionne avec un programme et créer des macros <b>doskey</b> pour ce programme, vous pouvez créer un programme de commandes qui modifie Doskey.exe et démarre le programme.</p>
+
+	</li>
+
+	<li>
+
+	Sélection du mode insertion par défaut
+
+	<p>
+
+Si vous appuyez sur la touche INSERTION, vous pouvez taper le texte de la ligne de commande <b>doskey</b> au milieu de son texte existant sans remplacer ce dernier. Lorsque vous appuyez sur ENTRÉE, Doskey.exe remet cependant le clavier en mode remplacement. Pour revenir au mode insertion, vous devez réappuyer sur INSERTION. </p>
+
+<p>
+
+Utilisez <b>/insert</b> pour mettre votre clavier en mode insertion chaque fois que vous appuyez sur la touche ENTRÉE. Le clavier demeure ensuite en mode insertion jusqu'à ce que vous utilisiez <b>/overstrike</b>. Pour revenir temporairement au mode remplacement, appuyez sur la touche INSERTION&nbsp;; après avoir appuyé sur ENTRÉE, Doskey.exe remet cependant le clavier en mode insertion. </p>
+
+<p>
+
+Lorsque vous utilisez la touche INSERTION pour passer d'un mode à l'autre, le point d'insertion change de forme. </p>
+
+	</li>
+
+	<li>
+
+	Création d'une macro
+
+<p>
+
+Le programme Doskey.exe permet de créer des macros exécutant une ou plusieurs commandes. Le tableau suivant répertorie les caractères spéciaux que vous pouvez utiliser pour contrôler les opérations de commande lorsque vous définissez une macro.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Caractère</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>$G ou $g</td>
+
+<td>Redirige les données de sortie. Utilisez l'un ou l'autre de ces caractères spéciaux pour envoyer les données de sortie à un périphérique ou à un fichier au lieu de les diriger vers l'écran. Ces caractères sont équivalents au symbole de redirection des données de sortie (&gt;).</td>
+
+</tr>
+
+<tr>
+
+<td>$G$G ou $g$g</td>
+
+<td>Ajoute les données de sortie à la fin d'un fichier. Utilisez l'un ou l'autre de ces doubles caractères spéciaux pour ajouter les données de sortie à un fichier existant au lieu de les substituer aux informations du fichier. Ces doubles caractères sont équivalents au symbole de redirection d'ajout des données de sortie (&gt;&gt;).</td>
+
+</tr>
+
+<tr>
+
+<td>$L ou $l</td>
+
+<td>Redirige les données d'entrée. Utilisez l'un ou l'autre de ces caractères spéciaux pour lire les données d'entrée à partir d'un périphérique ou d'un fichier et non pas du clavier. Ces caractères sont équivalents au symbole de redirection des données d'entrée (&lt;).</td>
+
+</tr>
+
+<tr>
+
+<td>$B ou $b</td>
+
+<td>Envoie les données de sortie d'une macro à une commande. Ces caractères spéciaux correspondent à l'utilisation d'une barre verticale (|) dans une ligne de commande.</td>
+
+</tr>
+
+<tr>
+
+<td>$T ou $t </td>
+
+<td>Sépare des commandes. Utilisez l'un ou l'autre de ces caractères spéciaux pour séparer des commandes lorsque vous créez des macros ou que vous tapez des commandes sur la ligne de commande <b>doskey</b>. Ces caractères spéciaux correspondent à l'utilisation du symbole &amp; dans une ligne de commande.</td>
+
+</tr>
+
+<tr>
+
+<td>$$</td>
+
+<td>Indique le symbole du dollar ($).</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>$1 à $9</nobr></td>
+
+<td>Représente toute information de ligne de commande à spécifier lors de l'exécution de la macro. Les caractères spéciaux $1 à $9 sont des paramètres de commande qui vous permettent d'utiliser sur la ligne de commande des données différentes chaque fois que vous exécutez la macro. Le caractère $1 d'une commande <b>doskey</b> est semblable au caractère %1 d'un programme de commandes.</td>
+
+</tr>
+
+<tr>
+
+<td>$*</td>
+
+<td>Représente toutes les informations de ligne de commande que vous voulez indiquer lorsque vous tapez le nom de la macro. Le caractère spécial $* est un paramètre remplaçable semblable aux paramètres de commande $1 à $9, à une différence importante près&nbsp;: tout ce que vous tapez sur la ligne de commande à la suite du nom de la macro se substitue au $* de la macro.</td>
+
+</tr>
+
+</table>
+
+	</li>
+
+	<li>
+
+	Exécution d'une macro <b>doskey</b>
+
+	<p>
+
+Pour exécuter une macro, tapez son nom à partir de la première position de la ligne de commande. Si la macro a été définie avec $* ou n'importe quels paramètres de commande $1 à $9, utilisez un espace pour séparer les paramètres. Il vous est impossible d'exécuter une macro <b>doskey</b> à partir d'un programme de commandes. </p>
+
+	</li>
+
+	<li>
+
+	Création d'une macro portant le même nom qu'une commande <noloc>Windows&nbsp;XP</noloc>
+
+<p>
+
+Si vous utilisez toujours une commande particulière avec des options de ligne de commande spécifiques, vous pouvez créer une macro portant le même nom que la commande. Pour indiquer si vous voulez exécuter la macro ou la commande, suivez les directives ci-dessous&nbsp;: </p>
+
+
+
+<ul>
+
+<li>Pour exécuter la macro, commencez à taper son nom immédiatement après l'invite de commandes, sans laisser d'espace entre cette invite et le nom de la commande.</li> 
+
+<li>Pour exécuter la commande, insérez un ou plusieurs espaces entre l'invite de commandes et son nom.</li> 
+
+</ul>
+
+	</li>
+
+	<li>
+
+	Suppression d'une macro
+
+<p>
+
+Pour supprimer une macro, tapez&nbsp;: </p>
+
+<p>
+
+<b>doskey </b><i>nom-macro</i><b>=</b></p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Les options de ligne de commande <b>/macros</b> et <b>/history</b> sont utiles pour créer des programmes de commandes qui enregistrent des macros et des commandes. Par exemple, pour stocker toutes les macros <b>doskey</b> courantes, tapez&nbsp;: </p>
+
+<p>
+
+<b>doskey /macros &gt; macinit </b></p>
+
+<p>
+
+Pour utiliser les macros stockées dans Macinit, tapez&nbsp;:</p>
+
+<p>
+
+<b>doskey /macrofile=macinit</b></p>
+
+<p>
+
+Pour créer un programme de commandes nommé Tmp.bat contenant des commandes récemment utilisées, tapez&nbsp;: </p>
+
+<p>
+
+<b>doskey /history &gt;  tmp.bat </b></p>
+
+<p>
+
+Pour définir une macro de commandes multiples, utilisez <b>$t</b> pour séparer les commandes, comme indiqué ci-dessous&nbsp;: </p>
+
+<p>
+
+<b>doskey tx=cd temp$tdir/w $*</b></p>
+
+<p>
+
+Dans l'exemple précédent, la macro TX fait de Temp le répertoire en cours, puis affiche la liste d'un répertoire en format large. Vous pouvez utiliser  <b>$*</b> à la fin de la macro pour ajouter d'autres options de ligne de commande à la commande <b>dir</b> lors de l'exécution de TX. </p>
+
+<p>
+
+La macro suivante utilise un paramètre de commande comme nouveau nom de répertoire&nbsp;: </p>
+
+<p>
+
+<b>doskey mc=md $1$tcd $1 </b></p>
+
+
+
+<p>La macro crée un répertoire, puis passe du répertoire en cours à ce nouveau répertoire.</p>
+
+
+
+<p>
+
+Pour utiliser la macro ci-dessus en vue de créer un répertoire nommé Livres et de passer à ce répertoire, tapez&nbsp;: </p>
+
+<p>
+
+<b>mc livres </b></p>
+
+<p>
+
+Pour créer une macro <b>doskey</b> pour un programme appelé Ftp.exe, incluez <b>/exename</b> comme suit&nbsp;:</p>
+
+<p>
+
+<b>doskey /nom_exe:ftp.exe go=open 10.127.1.100$tmget *.txt  c:\reports$bye</b></p>
+
+<p>
+
+Pour utiliser la macro ci-dessus, lancez <b>ftp</b>. À l'invite <b>ftp</b>, tapez&nbsp;:</p>
+
+
+
+<p><b>go</b></p>
+
+
+
+<p><b>Ftp</b> exécute les commandes <b>open</b>, <b>mget</b> et <b>bye</b>.</p>
+
+
+
+<p>
+
+Pour créer une macro qui effectue un format de disque rapide et inconditionnel, tapez&nbsp;: </p>
+
+<p>
+
+<b>doskey qf=format $1 /q /u </b></p>
+
+
+
+<p>Pour formater rapidement et inconditionnellement une disquette dans le lecteur A, tapez&nbsp;: </p>
+
+<p>
+
+<b>qf a: </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="format.htm">Format</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 

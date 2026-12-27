@@ -1,0 +1,35 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">					  
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+<title>Affectation d'une limite &agrave; la taille des messages</title>
+
+<link rel="stylesheet" type="text/css" href="coua.css">
+
+
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><a name="mo4_settingmessagesizelimits"></a>Affectation d'une limite &agrave; la taille des messages</h3>
+<p>
+Il existe deux param&egrave;tres de limitation de la taille des messages. Le premier, <b>Limiter la taille des messages &agrave;</b>, est le param&egrave;tre par d&eacute;faut du serveur virtuel. C'est ce param&egrave;tre que le service SMTP Microsoft pr&eacute;sente comme taille maximale de message admise par le serveur virtuel SMTP (Simple Mail Transfer Protocol). Lorsqu'un client de messagerie envoie un message dont la taille exc&egrave;de cette limite, un message d'erreur lui est envoy&eacute;. Quand un serveur distant qui prend en charge EHLO se connecte au serveur virtuel SMTP, il d&eacute;tecte la taille maximale indiqu&eacute;e et ne tente pas de remettre les messages dont la taille d&eacute;passe la limite. Il envoie simplement un rapport de non-remise &agrave; l'exp&eacute;diteur du message. En revanche, un serveur distant ne prenant pas en charge EHLO essaie malgr&eacute; tout d'envoyer les messages trop volumineux m&ecirc;me si, au bout du compte, le message ne peut &ecirc;tre remis et son exp&eacute;diteur re&ccedil;oit un rapport de non-remise.</p> 
+<p>
+Le param&egrave;tre <b>Limiter la taille d'une session &agrave;</b> repr&eacute;sente la quantit&eacute; maximale de donn&eacute;es accept&eacute;e pour l'ensemble de la connexion. Il s'agit de la somme des tailles de tous les messages envoy&eacute;s au cours de la connexion (ceci s'applique uniquement au corps du message).</p>
+
+<h3>Pour d&eacute;finir la limite de taille des messages</h3>
+<ol>
+<li>
+Dans Microsoft Management Console, s&eacute;lectionnez le serveur virtuel SMTP, puis cliquez sur <b>Propri&eacute;t&eacute;s</b> dans le menu <b>Action</b>.</li>
+<li>
+Sous l'onglet <b>Messages</b>, activez <b>Limiter la taille des messages &agrave; (Ko)</b> et tapez une valeur (en kilo-octets) qui indique la taille maximale d'un message. La valeur par d&eacute;faut est de 2&nbsp;048&nbsp;Ko. La valeur minimale est de 1&nbsp;Ko.</li>
+<li>
+Sous l'onglet <b>Messages</b>, activez <b>Limiter la taille d'une session &agrave; (Ko)</b> et tapez une valeur qui indique la taille maximale globale (en kilo-octets) admise pour tous les messages envoy&eacute;s au cours d'une connexion donn&eacute;e. Faites preuve de prudence lorsque vous indiquez une valeur, car celle-ci doit toujours &ecirc;tre sup&eacute;rieure &agrave; la taille maximale des messages. En effet, l'Agent de transfert des messages (MTA, Message Transfer Agent) est susceptible de renvoyer le message en boucle. La taille par d&eacute;faut est de 10&nbsp;240&nbsp;Ko. Cette valeur doit &ecirc;tre sup&eacute;rieure ou &eacute;gale &agrave; la valeur saisie pour <b>Limiter la taille des messages &agrave; (Ko)</b>.</li>
+</ol>
+</body>
+</html>
+ 

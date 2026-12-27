@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Exécution d'une installation sans assistance de Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758331915">Exécution d'une installation sans assistance de Message Queuing</a></h1>
+
+<p>Vous pouvez utiliser l'installation sans assistance de <noloc>Windows</noloc> pour installer le logiciel Message Queuing à distance à l'aide d'un fichier de réponse. Ce fichier doit être situé dans le dossier d'installation de Message Queuing sur l'ordinateur source à partir duquel vous exécutez l'installation sans assistance ou dans le dossier système de <noloc>Windows</noloc> (en règle générale, C:\Windows) sur l'ordinateur source sur lequel vous installez Message Queuing.</p>
+
+<p>Lors d'une installation de Message Queuing sans assistance, aucun texte ou boîte de dialogue ne s'affiche. Les erreurs sont enregistrées dans le fichier Msmqinst.log situé dans le dossier système de <noloc>Windows</noloc> (en règle générale, C:\Windows) de l'ordinateur cible.</p>
+
+<p>Dans la mesure où le nom d'un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> en ligne est nécessaire pour certains types d'installation, il est plus aisé de créer et d'exécuter des scripts d'installation sans assistance séparés pour les ordinateurs de chaque site <noloc>Windows&nbsp;2000</noloc>. Vous pouvez utiliser un unique fichier script pour plusieurs sites, mais pour cela vous devez créer des entrées de fichier séparées pour chaque ordinateur qui ne se trouve pas sur le site spécifié (par défaut).</p>
+
+<p>Pour exécuter une installation de Message Queuing sans assistance, tapez la commande suivante à l'invite de commandes du dossier système de <noloc>Windows</noloc>&nbsp;:</p>
+
+<pre><code><b>sysocmgr.exe /i:sysoc.inf /u:</b><i>chemin et nom de fichier du fichier de réponse</i></code></pre>
+
+<h2><a name="wr_fileentries">Entrées du fichier de réponse</a></h2>
+
+<p>Le fichier de réponse spécifie les différents paramètres d'installation. Les paramètres pouvant être appliqués à Message Queuing sont décrits ci-dessous.</p>
+
+<p>Le programme d'installation consulte la section [Components] pour déterminer ce qu'il doit faire pour chaque sous-composant Message Queuing. Dans cette section, <b>ON</b> signifie installer le sous-composant, <b>OFF</b> signifie de le désinstaller, et l'absence d'entrée signifie que l'état du sous-composant ne sera pas modifié. Les clés apparaissant dans les entrées de cette section sont les suivantes&nbsp;:</p>
+
+<p><b>msmq_Core</b></p>
+
+<p>Une entrée <b>msmq_Core&nbsp;=&nbsp;ON</b> appelle l'installation du sous-composant Noyau qui exécute les opérations d'installation les plus importantes&nbsp;: crée et définit les clés de registre et fournit la fonctionnalité de <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, ordinateur qui nécessite l&#x27;accès synchrone à un serveur Message Queuing pour exécuter toutes les opérations standard de mise en file d&#x27;attente des messages, notamment l&#x27;envoi et la réception des messages ainsi que la création des files d&#x27;attente.">client dépendant</a>. Cette dernière est obligatoire si vous voulez installer Message Queuing. Pour installer un client dépendant, vous devez spécifier un serveur de prise en charge. Le serveur de prise en charge peut être n'importe quel serveur Message Queuing fonctionnant en mode de domaine avec au moins une fonctionnalité de client indépendant, préférablement dans le site local, mais aussi dans un site à proximité. Spécifiez son nom à l'aide de la clé <b>SupportingServer</b> de la section [msmq]. Aucun sous-composant supplémentaire ne peut être installé sur un client dépendant. Pour effectuer une désinstallation sans assistance du logiciel Message Queuing, insérez l'entrée <b>msmq_Core&nbsp;=&nbsp;OFF</b>. Tous les fichiers de messages et de journaux sont supprimés lors de la désinstallation de Message Queuing. Toutefois, aucun fichier Message Queuing n'est supprimé des dossiers \Windows\System32 et \Windows\System32\Drivers.</p>
+
+<p><b>msmq_LocalStorage</b></p>
+
+<p>Une entrée <b>msmq_LocalStorage&nbsp;=&nbsp;ON</b> appelle l'installation du sous-composant Stockage local, qui installe le service Message Queuing et assure la fonctionnalité de <a class="glossaire" role="button" tabindex="0" title="Ordinateur sur lequel Message Queuing est installé et capable d&#x27;héberger des files d&#x27;attente et de stocker localement des messages. Les clients independants ne nécessitent pas d&#x27;accès synchrone à un serveur Message Queuing pour envoyer et recevoir des messages, mais ils peuvent utiliser des serveurs Message Queuing avec routage activé pour plus d&#x27;efficacité dans le routage des messages.">client indépendant</a>. Cette entrée est obligatoire, si vous avez l'intention d'installer d'autres sous-composants. Le sous-composant Stockage local ne peut pas être installé sans le sous-composant Noyau. Par conséquent, si vous installez le sous-composant Stockage local, il est inutile d'inclure une entrée <b>msmq_Core&nbsp;=&nbsp;ON</b>. Ce sous-composant sera installé automatiquement. Lorsque le sous-composant Stockage local a été installé, il ne peut pas être supprimé sans désinstaller entièrement Message Queuing.</p>
+
+<p><b>msmq_ADIntegrated</b></p>
+
+<p>L'entrée <b>msmq_ADIntegrated&nbsp;=&nbsp;ON</b> appelle l'installation de sous-composant Intégration Active Directory, qui crée un objet msmq et (si nécessaire) un objet MSMQ Setting dans Active Directory assurant ainsi l'intégration à Active Directory dès que l'ordinateur appartient à un domaine. Si vous voulez utiliser un contrôleur de domaine spécifique, vous devez le spécifier à l'aide de la clé <b>ControllerServer</b> de la section [msmq]. Intégration Active Directory ne peut pas être installé sans les sous-composants Noyau et Stockage local. Par conséquent, si vous installez le sous-composant Intégration Active Directory, il est inutile d'inclure les entrées <b>msmq_Core&nbsp;=&nbsp;ON</b> et <b>msmq_LocalStorage&nbsp;=&nbsp;ON</b>. Les sous-composants applicables seront installés automatiquement.</p>
+
+<p>Vous pouvez inclure une entrée <b>msmq_ADIntegrated&nbsp;=&nbsp;ON</b> si vous installez Message Queuing dans un environnement de groupe de travail ou dans tout environnement qui n'a pas accès à Active Directory. Dans ce cas, l'entrée ControllerServer est ignorée et l'ordinateur n'essaiera jamais de se connecter à un contrôleur de domaine pour accéder à Active Directory. Un ordinateur de ce type requiert une connectivité directe avec d'autres ordinateurs pour envoyer et recevoir des messages. Cette entrée est applicable uniquement si vous installez une configuration avec fonctionnalité de client indépendant sur un contrôleur qui n'est pas un contrôleur de domaine.</p>
+
+<p><b>msmq_TriggersService</b></p>
+
+<p>Cette clé spécifie si le service Déclencheurs Message Queuing sera installé. Si vous spécifiez une entrée <b>msmq_TriggersService&nbsp;=&nbsp;ON</b>, le service sera installé. À l'inverse, si vous spécifiez une entrée <b>msmq_TriggersService&nbsp;=&nbsp;OFF</b>, le service sera désinstallé. Définir cette clé avec la valeur <b>ON</b> équivaut à sélectionner le sous-composant Déclencheurs au cours de l'installation de Message Queuing avec la fonctionnalité de client indépendant. Par conséquent, si vous installez le sous-composant Déclencheurs, il est inutile d'inclure les entrées <b>msmq_Core&nbsp;=&nbsp;ON</b> et <b>msmq_LocalStorage&nbsp;=&nbsp;ON</b>. Ces sous-composants seront installés automatiquement.</p>
+
+<p><b>msmq_HTTPSupport</b></p>
+
+<p>Cette clé spécifie si le sous-composant Prise en charge HTTP par MSMQ, qui installe Internet Information Services (IIS) et crée une extension IIS pour Message Queuing (MSMQ), sera installé. Si le fichier de réponse comprend une entrée <b>msmq_HTTPSupport&nbsp;=&nbsp;ON</b>, une extension IIS est créée. À l'inverse, si vous spécifiez l'entrée <b>msmq_HTTPSupport&nbsp;=&nbsp;OFF</b>, l'extension sera supprimée. Le sous-composant Prise en charge HTTP par MSMQ ne peut pas être installé sans les sous-composants Noyau et Stockage local. Par conséquent, si vous installez le sous-composant Prise en charge HTTP par MSMQ, il est inutile d'inclure les entrées <b>msmq_Core&nbsp;=&nbsp;ON</b> et <b>msmq_LocalStorage&nbsp;=&nbsp;ON</b>. Les sous-composants applicables seront installés automatiquement.</p>
+
+
+<p>Les clés apparaissant dans les entrées de la section [msmq] sont les suivantes&nbsp;:</p>
+
+<p><b>ControllerServer</b></p>
+
+<p>Cette clé est définie comme étant égale au nom NetBIOS ou DNS du contrôleur de domaine <noloc>Windows&nbsp;XP</noloc> ou <noloc>Windows&nbsp;2000</noloc> avec lequel le client indépendant ou le serveur de routage installé sur un ordinateur de domaine doit communiquer dans le site spécifié lorsque <b>msmq_ADIntegrated</b> est défini avec la valeur <b>ON</b>. Vous n'avez pas toujours besoin d'indiquer cette entrée. Le programme d'installation essaiera de trouver un contrôleur de domaine approprié via AD.lib automatiquement. Cependant, s'il ne le trouve pas, l'installation sans assistance ne se poursuivra pas. Si une entrée est spécifiée, l'installation sans assistance utilisera cette entrée et n'essaiera pas de trouver le serveur automatiquement.</p>
+
+<p>Ne spécifiez pas d'entrée avec cette clé si vous installez Message Queuing sur un contrôleur de domaine.</p>
+
+<p><b>SupportingServer</b></p> 
+
+<p>Cette entrée est définie comme étant égale au nom NetBIOS ou DNS d'un serveur Message Queuing qui sera utilisé pour prendre en charge le client dépendant qui est installé. Cette entrée est requise lorsque vous créez un client dépendant.</p>
+
+<p><b>ServerAuthenticationOnly</b></p>
+
+<p>Cette entrée peut être définie comme étant <b>TRUE</b> ou <b>FALSE</b>, la valeur par défaut étant <b>FALSE</b>. Incluez une entrée <b>ServerAuthenticationOnly&nbsp;= TRUE</b> uniquement pour les clients qui communiqueront avec les serveurs de contrôleurs MSMQ&nbsp;1.0 exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et qui devront authentifier un serveur de ce type. Cette clé n'a pas de signification lorsque Message Queuing est installé sur un contrôleur de domaine.</p>
+
+<p><b>Site</b></p>
+
+<p>Incluez une ligne avec cette clé si vous installez un serveur de routage Message Queuing. Le programme d'installation peut ne pas être en mesure de résoudre automatiquement le site adéquat si les sous-réseaux de votre réseau ne sont pas configurés correctement. Si tel est le cas, cette entrée devient obligatoire. Définissez la clé comme étant égale au site Active Directory par défaut qui contient le contrôleur de domaine avec lequel ce serveur communiquera.</p>
+
+<h2><a name="wr_sampleunattendedsetupfile">Exemple de fichier de réponse</a></h2>
+
+<p>Vous pouvez utiliser l'exemple de fichier de réponse suivant comme modèle. Utilisez un éditeur de texte pour modifier les entrées.</p>
+
+<p class="note">Remarques</p>
+<ul><a name="UL_758336934"></a>
+<li>
+L'installation sans assistance ignore les entrées de fichier qui commencent par un point-virgule (<b>;</b>). Vous pouvez les utiliser pour indiquer des commentaires dans votre fichier de réponse.
+</li>
+</ul> 
+
+<pre><code>
+  [Version]
+  Signature = "$Windows&nbsp;NT$"
+
+  [Global]
+  FreshMode = Custom
+  MaintenanceMode = RemoveAll
+  UpgradeMode =  UpgradeOnly
+
+  [Components]
+  msmq_Core = ON | OFF
+  msmq_LocalStorage = ON | OFF
+  msmq_ADIntegrated = ON | OFF
+  msmq_TriggersService = ON | OFF
+  msmq_HTTPSupport = ON | OFF
+
+  [Msmq]
+  ControllerServer = <i>MonContrôleurDeDomaine</i>
+  SupportingServer = <i>MonContrôleurDeDomaineOuServeurDeRoutage</i>
+  ServerAuthenticationOnly = FALSE | TRUE
+  Site = <i>NomDuPremierSiteParDéfaut</i>
+
+</code></pre>
+
+<p>Assurez-vous de tester votre script d'installation sans assistance avant le déploiement.</p>
+
+</body>
+</html>
+

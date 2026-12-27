@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Conversion d'un disque de base en disque dynamique</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="sag_diskconcepts_atag"></a>Conversion d'un disque de base en disque dynamique</h1>
+
+
+
+<p>Le programme d'installation de <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> et le compos	ant Gestion des disques garantissent que les disques initialisés par <noloc><span class="reuse" id="pro">XOX</span></noloc> puissent être convertis en disques dynamiques. Les disques dynamiques offrent des fonctionnalités que les disques de base ne possèdent pas, telles que la capacité à créer des volumes multi-disques, à savoir agrégés, en miroir ou RAID-5. Avant de convertir des disques, fermez tous les programmes s'exécutant à partir de ces disques.</p>
+
+
+
+<p>Après avoir converti un disque de base en disque dynamique, toutes les partitions existantes du disque de base deviennent des volumes simples (dynamiques). Vous ne pouvez pas remodifier les volumes dynamiques en partitions.</p>
+
+
+
+<p>Étant donné que les disques dynamiques ne sont pas directement accessibles à <noloc><nobr>MS-DOS</nobr></noloc>, <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc>, <noloc>Windows&nbsp;Millennium Edition</noloc>, <noloc>Windows&nbsp;NT</noloc> ou <noloc><span class="reuse" id="personal">XOX</span></noloc>, vous ne pouvez pas démarrer ces systèmes d'exploitation sur des disques dynamiques. Toutefois, les dossiers partagés sur les disques dynamiques sont accessible via un réseau aux ordinateurs exécutant tous ces systèmes d'exploitation.</p>
+
+
+
+<p>L'accès aux disques dynamiques présente une restriction supplémentaire avec le style de partition utilisé sur le disque dynamique&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Seuls les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Fait référence aux microprocesseurs qui possèdent ou émulent l&#x27;architecture 32 bits d&#x27;Intel.">x86</a> exécutant <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>, ou les ordinateurs Itanium exécutant <noloc><span class="reuse" id="windowsxp">XOX</span>&nbsp;64-bit Edition</noloc> peuvent accéder aux disques MBR dynamiques.</li>
+
+<li>Seuls les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a> exécutant <noloc><span class="reuse" id="windowsxp">XOX</span> 64-Bit Edition</noloc> peuvent accéder aux disques GPT (GUID partition table).</li>
+
+</ul>
+
+
+
+<p>Pour réussir à convertir un disque de base en disque dynamique&nbsp;:</p>
+
+
+
+<ul>
+
+<li>Les <b>disques MBR (Master Boot Record)</b> doivent avoir au moins 1 méga-octet (Mo) d'espace disque à la fin du disque pour la base de données des disques dynamiques. Le composant Gestion des disques et le programme d'installation réservent automatiquement cet espace disponible lors de la création de partitions ou de volumes sur un disque, mais les disques contenant des partitions ou des volumes créés par d'autres systèmes d'exploitation peuvent ne pas comporter cet espace disponible. Les disques GPT (GUID partition table) ne nécessitent pas cet espace non alloué de 1 Mo à la fin du disque. À la place, Gestion des disques utilise l'espace de la partition MSR (Microsoft Reserved) pour créer une partition séparée pour la base de données des disques dynamiques.</li>
+
+<li>Les <b>disques GPT (GUID partition table)</b> doivent posséder des partitions de données reconnues, contiguës et dotées de systèmes de fichiers <noloc><span class="reuse" id="windowsxp">XOX</span></noloc>. Si une partition non reconnue (créée par exemple par un autre système d'exploitation ou un utilitaire qui a utilisé des GUID de type de partition non pris en charge par <noloc><span class="reuse" id="windowsxp">XOX</span>&nbsp;64-Bit Edition</noloc>) existe entre deux partitions reconnues, vous ne pouvez pas convertir le disque GPT en dynamique.</li>
+
+<li><b>Le disque ne doit pas être un média amovible</b>. Vous ne pouvez pas convertir des médias amovibles en volumes dynamiques. Les médias amovibles ne peuvent contenir que des partitions principales.</li>
+
+<li><b>Le disque ne doit pas être un ordinateur portable</b>. <noloc><span class="reuse" id="pro">XOX</span></noloc> et <noloc><span class="reuse" id="windowsxp">XOX</span></noloc> ne prennent pas en charge les disques dynamiques dans les ordinateurs portables.</li>
+
+<li><b>La taille de secteur doit être de 512 octets</b>. Sans cela, vous ne pouvez pas convertir un disque de base en disque dynamique. Vous pouvez utiliser la commande <a id="specLoc" href="../ntcmds/chkdsk.htm"><b>chkdsk</b></a> pour déterminer la taille de secteur du disque.</li>
+
+</ul>
+
+<h2>Autres considérations relatives à la conversion</h2>
+
+
+
+<p>Convertir un disque de base en disque dynamique affecte également les éléments suivants&nbsp;:</p>
+
+
+
+<ul>
+
+<li><b>Réinstallation de <noloc><span class="reuse" id="pro">XOX</span></noloc></b>. Vous pouvez effectuer une nouvelle installation de <noloc><span class="reuse" id="pro">XOX</span></noloc> sur un volume dynamique uniquement si ce volume a été converti à partir d'un volume de base et qu'il a conservé une entrée dans la table de partition. Les volumes simples convertis à partir de disques de base sur <noloc><span class="reuse" id="pro">XOX</span></noloc> ne possèdent pas d'entrée dans la table de partition sauf s'ils étaient des volumes système ou d'amorçage avant la conversion. Ces informations sont nécessaires pour exécuter les nouvelles installations de <noloc><span class="reuse" id="pro">XOX</span></noloc> sur des volumes dynamiques.)</li>
+
+ 
+
+<li><b>Partitions de démarrage et système</b>. Vous pouvez convertir un disque de base contenant les partitions système ou d'amorçage en disque dynamique. Une fois le disque converti, ces partitions deviennent des volumes système ou d'amorçage simples (après redémarrage de l'ordinateur). Vous ne pouvez pas rendre actif un volume dynamique existant.  Vous pouvez convertir un disque de base contenant la partition de démarrage (laquelle contient le système d'exploitation <noloc><span class="reuse" id="pro">XOX</span></noloc>) en disque dynamique. Une fois le disque converti, la partition de démarrage devient un volume de démarrage simple (après redémarrage de l'ordinateur).</li>
+
+<li><b>Échecs des conversions</b>. Si vous convertissez un disque d'amorçage, ou si un volume ou une partition est en cours d'utilisation sur le disque que vous essayez de convertir, vous devez redémarrer l'ordinateur pour que la conversion réussisse. Si l'une des conditions suivantes se produit, la conversion risque d'échouer après le redémarrage de l'ordinateur&nbsp;:</li>
+
+<ul>
+
+<li>Si vous déconnectez tous les disques dynamiques existants pendant le redémarrage de l'ordinateur.</li>
+
+<li>Si vous remplacez un ou plusieurs disques destinés à être convertis, pendant le redémarrage de l'ordinateur. (Gestion des disques détecte une modification de disque qui peut provoquer l'échec de la conversion.)</li>
+
+<li>Si vous modifiez l'organisation du disque à convertir.</li>
+
+<li>Si le disque est l'objet d'erreurs E/S durant la conversion.</li>
+
+</ul>
+
+<li><b>Mise en miroir des volumes système et de démarrage</b>. Après avoir converti le disque contenant les partitions de démarrage et système en disque dynamique, vous pouvez mettre en miroir les volumes de démarrage et système sur un autre disque dynamique. Ainsi, si le disque contenant les volumes de démarrage et système est défaillant, vous pouvez démarrer l'ordinateur à partir du disque contenant les copies en miroir de ces volumes.</li>
+
+<li><b>Déroulement de la conversion</b>. Les partitions système et d'amorçage sont converties en volumes dynamiques après le redémarrage de l'ordinateur. Les autres partitions et volumes de base sont convertis immédiatement. Toutefois, si une partition ou un volume de base du disque que vous convertissez est en cours d'utilisation, un événement dénommé « démontage de force » se produira, ce qui signifie que tous les programmes utilisant le volume seront automatiquement déconnectés. Si le volume ne peut être démonté de force (par exemple, en raison d'un fichier d'échange actif sur le volume), la conversion du disque ne peut s'achever avant le redémarrage de l'ordinateur.</li>
+
+<li><b>Autres systèmes d'exploitation</b>. Si vous convertissez un disque avec une partition contenant un système d'exploitation autre que <noloc>Windows&nbsp;2000</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc>, vous ne pourrez pas démarrer l'ordinateur à partir de ce système d'exploitation une fois la conversion effectuée.</li>
+
+<li><b>Retour aux disques de base</b>. Après avoir converti un disque de base en disque dynamique, vous ne pouvez pas remodifier les volumes dynamiques en partitions. Vous devez plutôt supprimer tous les volumes dynamiques sur le disque puis utiliser la commande <b>Convertir en disque de base</b>.</li>
+
+</ul>
+
+
+
+<p>Pour une description de la procédure de conversion d'un disque de base en disque dynamique, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour mettre à niveau un disque de base en disque dynamique</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 

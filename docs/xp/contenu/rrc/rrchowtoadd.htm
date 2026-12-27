@@ -1,0 +1,268 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ajouter vos propres raisons d'arrêt</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+
+
+<p class="ProcLabel">Pour ajouter vos propres raisons d'arrêt</p>
+
+
+
+
+
+<ol>
+
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Éditeur du Registre</a>.</li>
+
+
+
+
+
+<p class="caution">Attention</p>
+
+<ul>
+
+<li>
+
+Une modification incorrecte du Registre peut endommager gravement votre système. Avant d'apporter des modifications au Registre, il est conseillé de sauvegarder les données importantes stockées dans l'ordinateur. Vous pouvez également utiliser l'option de démarrage <b>Dernière bonne configuration connue</b> si des problèmes surviennent après l'application de modifications manuelles.
+
+</li>
+
+</ul>
+
+
+
+<li>Dans l'Éditeur du Registre, recherchez la clé de Registre suivante&nbsp;:
+
+<p><b>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Reliability\UserDefined</b>
+
+</p></li>
+
+
+
+<li>Dans le menu <b>Edition</b>, cliquez sur <b>Nouveau</b> et sélectionnez <b>Valeur de chaînes multiples</b>. La nouvelle clé est créée et se voit attribuer temporairement le nom <b>Nouvelle valeur</b>.</li>
+
+
+
+<li>Remplacez ce nom par celui de votre choix en respectant le format suivant&nbsp;: 
+
+<p>
+
+<i>Indicateur de contrôle d'interface</i>;<i>Code raison principal</i>;<i>Code raison secondaire</i>
+
+</p>
+
+
+
+<p>Les <i>indicateurs de contrôle d'interface</i> peuvent contenir une ou plusieurs des valeurs suivantes&nbsp;:</p>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><b>P</b></td>
+
+<td>Raison&nbsp;: Arrêt planifié. Si aucune raison n'est indiquée, la raison par défaut est&nbsp;: Arrêt non planifié.</td>
+
+</tr>
+
+<tr>
+
+<td><b>C</b> ou <b>B</b></td>
+
+<td>Un commentaire est requis.</td>
+
+</tr><tr>
+
+<td><b>S</b></td>
+
+<td>Indique que la raison doit être affichée dans la boîte de dialogue qui s'affiche après un arrêt initié par l'utilisateur.</td>
+
+</tr><tr>
+
+<td><b>J</b></td>
+
+<td>Indique que la raison doit être affichée dans la boîte de dialogue qui s'affiche après un arrêt soudain.</td>
+
+</tr>
+
+</table>
+
+<p><b>Exemple&nbsp;:</b></p>
+
+Pour un arrêt planifié initié par l'utilisateur et pour lequel doivent être indiqués le code raison principal&nbsp;2 et le code raison secondaire&nbsp;2, tapez&nbsp;:
+
+<p><b>PCS;2;2</b></p>
+
+</li>
+
+
+
+<li>Une fois le nom de la nouvelle clé de Registre saisi, appuyez sur ENTRÉE.
+
+</li>
+
+
+
+<li>Double-cliquez sur la nouvelle clé et définissez la <b>donnée de la valeur</b> en utilisant le format suivant&nbsp;:
+
+<p><i>Titre</i></p>
+
+<p><i>Description</i></p>
+
+
+
+<p>Chaque valeur se compose de deux chaînes sur des lignes distinctes. La première chaîne correspond au titre, lequel est affiché dans la zone de liste déroulante. La seconde correspond à la description, qui s'affiche sous la raison sélectionnée.</p>
+
+
+
+<p><b>Exemple&nbsp;:</b></p>
+
+<p>Catastrophe naturelle (non planifié)</p>
+
+<p>Une inondation, un tremblement de terre, une tornade ou tout autre événement naturel non planifié requiert l'arrêt de l'ordinateur. Indiquez la nature de l'événement dans la zone de commentaire.</p>
+
+ 
+
+</li>
+
+<li>Fermez l'Éditeur du Registre.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+<li>Pour ouvrir l'Éditeur du Registre, cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b>, tapez <b>regedit</b> et enfin, cliquez sur <b>OK</b>.</li>
+
+    <li>Vous pouvez spécifier le paramètre <b>S</b> et le paramètre <b>D</b> mais vous devez utiliser au moins l'un des deux pour que la commande soit valide.
+
+    </li>
+
+    <li>
+
+Si la section <b>Indicateur de contrôle d'interface</b> contient des caractères autres que ceux indiqués précédemment ou bien, si certains contiennent plus de 5&nbsp;caractères, le message n'est pas valide et ne peut pas être affiché. Les caractères peuvent être utilisés dans n'importe quel ordre.
+
+    </li>
+
+<li>
+
+Le <b>code raison principal</b> est un nombre compris entre 0 et 255. Si vous n'indiquez rien, si le nombre est supérieur aux valeurs autorisées ou bien s'il ne s'agit pas d'un nombre entier, le message n'est pas valide et ne peut pas être affiché.
+
+</li>
+
+<li>
+
+Le <b>code raison secondaire</b> est un nombre compris entre 0 et 65536. Si vous n'indiquez rien, si le nombre est supérieur aux valeurs autorisées ou bien s'il ne s'agit pas d'un nombre entier, le message n'est pas valide et ne peut pas être affiché. 
+
+</li>
+
+
+
+<li>
+
+Les raisons personnalisées sont triées dans l'interface utilisateur par deux clés dans l'ordre suivant&nbsp;: <b>Code raison principal</b>, <b>Code raison secondaire</b>.
+
+</li>
+
+
+
+<li>
+
+La longueur maximale autorisée pour le titre est de 64&nbsp;caractères. La longueur maximale autorisée pour la description est de 696&nbsp;caractères. 
+
+</li>
+
+
+
+<li>
+
+Si vous affectez à la clé du Registre HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Reliability\ShutdownIgnorePredefinedReasons une valeur différente de zéro et si vous avez correctement défini au moins une raison personnalisée, les raisons Windows standard ne s'affichent pas dans la boîte de dialogue <b>Arrêt de Windows</b>. Pour plus d'informations sur la désactivation des raisons prédéfinies, consultez Rubriques connexes. 
+
+    </li>
+
+  
+
+
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="rrccmdline.htm">Arrêter un ordinateur et documenter la raison de sa mise hors tension</a></li><li><a href="rrcreasons.htm">Raisons prédéfinies et personnalisées pour les arrêts</a></li><li><a href="rrc_no_predefined.htm">Désactiver les raisons d&#x27;arrêt prédéfinies</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+ 
+

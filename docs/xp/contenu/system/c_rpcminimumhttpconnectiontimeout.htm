@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Délai d'attente minimal des connexions RPC/HTTP inactives</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Délai d'attente minimal des connexions RPC/HTTP inactives</h1>
+<h2>Configuration requise : Au moins Microsoft Windows XP Professionnel SP1 ou la famille Windows Server 2003</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\Appel de procédure distante\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Indique à l'exécution RPC de considérer le délai spécifié comme le délai d'attente des connexions inactives, même si le serveur IIS exécutant le proxy RPC HTTP est configuré avec un délai d'attente supérieur. Si le délai d'attente spécifié par le serveur IIS exécutant le proxy RPC HTTP est inférieur, il est appliqué. Ce délai est donné en secondes.</p><p>Ce paramètre est utile dans les cas où un agent réseau, tel qu'un routeur ou un proxy HTTP, utilise un délai d'attente des connexions inactives inférieur à celui du serveur IIS exécutant le proxy RPC HTTP. Dans de tels cas, les clients RPC sur HTTP peuvent rencontrer des erreurs, car les connexions auront expiré plus rapidement que prévu. Ce paramètre vous permet de forcer l'exécution RPC et le proxy RPC à utiliser un délai d'attente inférieur.</p><p>Ce paramètre ne s'applique que lorsque le client RPC, le serveur RPC et le proxy RPC HTTP exécutent tous un produite de la famille Windows Server 2003/Windows XP SP1 ou versions ultérieures. Si le client RPC, le serveur RPC ou le proxy RPC HTTP exécute une version antérieure de Windows, ce paramètre est ignoré.</p><p>La valeur minimale autorisée pour ce paramètre est 90 secondes. La valeur maximale est 7 200 secondes (2 heures).</p><p>Si vous désactivez ou ne configurez pas ce paramètre, le délai d'attente des connexions inactives sur le serveur IIS exécutant le proxy RPC HTTP est utilisé.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

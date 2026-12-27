@@ -1,0 +1,58 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Intégrité des données à l'aide de fonctions de hachage</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1>Intégrité des données à l'aide de fonctions de hachage</h1>
+
+<p>Les codes d'authentification de message de hachage (HMAC) signent les paquets afin de s'assurer que les informations reçues sont strictement identiques aux informations envoyées. Ce contrôle de l'intégrité est essentiel lorsque des données sont échangées via des médias non sécurisés.</p>
+
+<p>Les codes HMAC garantissent l'intégrité au moyen d'un hachage par clé, résultat d'un calcul mathématique réalisé sur un message au moyen d'une fonction de hachage (algorithme) combinée à une clé secrète partagée. Le hachage est fréquemment comparé à une signature apposée sur le paquet. Cependant, il diffère d'une signature numérique. En effet, il utilise une clé secrète partagée, tandis qu'une signature numérique emploie la technologie des clés publiques et la clé privée de l'ordinateur expéditeur. Contrairement au hachage, une signature numérique garantit la non-répudiation des messages. Les fonctions de hachage sont également appelées fonctions unidirectionnelles. Ces dernières permettent de déterminer facilement le hachage à partir du message, mais elles rendent mathématiquement impossible de déterminer le message à partir du hachage. Dans les fonctions bidirectionnelles, en revanche, le message d'origine peut être déterminé à partir du format converti. Les modèles de cryptage et de décryptage sont des exemples de fonctions bidirectionnelles.</p>
+
+<p>Le hachage est un total de contrôle cryptographique ou un code d'intégrité du message que chaque partie doit calculer pour vérifier le message. Par exemple, l'ordinateur expéditeur utilise une fonction de hachage et une clé partagée pour calculer le total de contrôle du message, en l'incluant dans le paquet. L'ordinateur destinataire doit soumettre le message reçu et la clé partagée à la même fonction de hachage, puis comparer le résultat à l'original (inclus dans le paquet de l'expéditeur). Si le message a changé pendant son transit, les valeurs de hachage diffèrent et le paquet est rejeté. </p>
+
+<p>Pour garantir l'intégrité, vous avez le choix entre deux fonctions de hachage lors de la définition de la stratégie&nbsp;:</p>
+
+<ul>
+<li>
+MD5
+</li>
+<p>
+Message Digest 5 (MD5) est fondé sur la RFC&nbsp;1&nbsp;321. Il a été mis au point en réponse à une faiblesse détectée dans MD4. MD5 réalise quatre passages sur les blocs de données (alors que MD4 n'en effectuait que trois), utilisant à chaque passage une constante numérique différente pour chaque mot du message. Le nombre de constantes de 32&nbsp;bits employées pendant le calcul réalisé par MD5 est égal à 64, ce qui produit au final un hachage de 128&nbsp;bits employé pour le contrôle d'intégrité. MD5 sollicite plus de ressources que MD4, mais il assure également une meilleure intégrité.
+</p>
+<li>
+SHA1
+</li>
+<p>
+Secure Hash Algorithm&nbsp;1 (SHA1) a été conçu par le National Institute of Standards and Technology (NIST) tel que le décrit la norme FIPS (Federal Information Processing Standard) PUB&nbsp;180-1. Le processus SHA utilise un modèle inspiré de MD5. Le calcul SHA1 donne pour résultat un hachage de 160&nbsp;bits utilisé pour le contrôle d'intégrité. SHA est plus puissant que MD5 dans la mesure où plus le hachage est long, plus la sécurité est renforcée. 
+</p>
+</ul>
+
+
+
+</body>
+</html>
+ 

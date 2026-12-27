@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exemples de lignes de commandes</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="ntbackup_command_line_examples">Exemples de lignes de commandes</a></h1>
+
+
+
+<p>Les exemples suivants montrent comment utiliser la commande <b>ntbackup</b> pour sauvegarder des fichiers et des dossiers à partir de la ligne de commande ou à l'aide d'un fichier de commandes.
+
+</p>
+
+
+
+<p><b>Exemple&nbsp;1&nbsp;:</b></p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup \\iggy-multi\c$ /m normal /j &quot;Mon travail&nbsp;1&quot; /p &quot;Utilitaire de sauvegarde&quot; /n &quot;Sauvegarde ligne de commande&nbsp;1&quot; /d &quot;Fonctionnalité ligne de commande&quot; /v:yes /r:no /l:s /rs:no /hc:on
+
+</b></code></pre>
+
+</p>
+
+
+
+<p>Cet exemple permet d'effectuer une <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie tous les fichiers sélectionnés et les marque comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive est désactivé). Pour les sauvegardes normales, vous n&#x27;avez besoin que de la copie la plus récente du fichier ou de la bande de sauvegarde afin de restaurer les fichiers. En règle générale, une sauvegarde normale s&#x27;effectue la première fois que vous créez un jeu de sauvegarde.">sauvegarde normale</a> appelée «&nbsp;Mon travail&nbsp;1&nbsp;» du partage distant \\iggy-multi\c$. Il permet d'extraire une bande du <a class="glossaire" role="button" tabindex="0" title="Ensemble logique de médias amovibles qui partagent les mêmes stratégies de gestion. Les applications utilisent les pools des médias pour contrôler l&#x27;accès à certaines bandes ou à certains disques au sein des bibliothèques gérées par le Stockage amovible. Il existe quatre pools de médias : non reconnu, d’importation, libre et spécifique à une application. Chaque pool de médias ne peut contenir que des médias ou d&#x27;autres pools de médias.">pool de médias</a> de sauvegarde et de la nommer «&nbsp;Sauvegarde ligne de commande&nbsp;1&nbsp;». «&nbsp;Fonctionnalité ligne de commande&nbsp;» correspond à la description de la sauvegarde. La sauvegarde est vérifiée une fois terminée, son accès n'est pas limité au propriétaire/administrateur, le niveau de journalisation résumée est défini, les données du <a class="glossaire" role="button" tabindex="0" title="Service de gestion des données utilisé pour faire migrer les fichiers faisant l&#x27;objet d&#x27;accès peu fréquents, du stockage local à un stockage distant. Les fichiers que l&#x27;on a fait migrer sont rappelés automatiquement et de manière transparente à la demande de l&#x27;utilisateur lorsque le fichier est ouvert.">Stockage étendu</a> ne sont pas sauvegardées et la <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité disponible sur certains périphériques à bande, qui compresse les données stockées sur le périphérique. Il s&#x27;agit généralement d&#x27;une option qui peut être activée ou désactivée dans le programme de sauvegarde.">compression matérielle</a> est activée.</p>
+
+
+
+<p>
+
+<b>Exemple&nbsp;2&nbsp;:</b>
+
+</p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup d:\ /j &quot;Mon travail&nbsp;2&quot; /a /t &quot;Sauvegarde ligne de commande&nbsp;1&quot; /m copy</b></code></pre>
+
+</p>
+
+
+
+<p>
+
+Cet exemple effectue une <a class="glossaire" role="button" tabindex="0" title="Sauvegarde qui copie tous les fichiers sélectionnés mais ne les marque pas comme ayant été sauvegardés (en d&#x27;autres termes, l&#x27;attribut archive n&#x27;est pas désactivé). La copie s&#x27;avère utile lorsque vous souhaitez sauvegarder des fichiers entre des sauvegardes normales et incrémentielles, car elle n&#x27;affecte pas ces autres opérations de sauvegarde.">sauvegarde de copie</a> appelée «&nbsp;Mon travail&nbsp;2&nbsp;» du lecteur local D:\. Les fichiers et les dossiers sauvegardés sont ajoutés à la bande nommée «&nbsp;Sauvegarde ligne de commande&nbsp;1&nbsp;». Par défaut, toutes les autres options sont celles spécifiées dans le programme de sauvegarde.
+
+</p>
+
+
+
+<p>
+
+<b>Exemple&nbsp;3&nbsp;:</b>
+
+</p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup &quot;@C:\Program Files\<noloc>Windows</noloc>&nbsp;NT\ntbackup\data\lignecommande.bks&quot; /j &quot;Mon travail&nbsp;3&quot; /t &quot;Sauvegarde ligne de commande&nbsp;1&quot; /n &quot;Sauvegarde ligne de commande&nbsp;2&quot;</b></code></pre></p>
+
+
+
+<p>
+
+Cet exemple permet d'effectuer une sauvegarde en fonction du <a class="glossaire" role="button" tabindex="0" title="Type qui détermine les données à sauvegarder ainsi que la manière de procéder. Il existe cinq types de sauvegardes : de copie, quotidienne, différentielle, incrémentielle et normale.">type de sauvegarde</a> spécifié dans le programme de sauvegarde. Il utilise le fichier de sélection de sauvegarde nommé Lignecommande.bks, situé dans le répertoire C:\Program Files\<noloc>Windows</noloc>&nbsp;NT\ntbackup\data\, afin de choisir les fichiers à sauvegarder. La sauvegarde est nommée «&nbsp;Mon travail&nbsp;3&nbsp;» et doit remplacer la bande nommée «&nbsp;Sauvegarde ligne de commande&nbsp;1&nbsp;» par «&nbsp;Sauvegarde ligne de commande&nbsp;2&nbsp;».</p>
+
+
+
+<p>
+
+<b>Exemple&nbsp;4&nbsp;:</b>
+
+</p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup \\iggy-multi\d$ /j &quot;Sauvegarde ligne de commande&nbsp;4&quot; /f &quot;D:\sauvegarde.bkf&quot;</b></code></pre></p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup \\iggy-multi\d$ /j &quot;Sauvegarde ligne de commande&nbsp;5&quot; /f &quot;D:\sauvegarde.bkf&quot; /a</b></code></pre></p>
+
+
+
+<p>
+
+
+
+<pre><code><b>ntbackup backup \\iggy-multi\d$ /j &quot;Sauvegarde ligne de commande&nbsp;6&quot; /f &quot;D:\sauvegarde.bkf&quot;
+
+</b></code></pre></p>
+
+
+
+<p>
+
+Les exemples ci-dessus montrent comment effectuer une sauvegarde dans un fichier à partir de l'invite de commandes. Dans ces trois exemples, le type de sauvegarde, le paramètre de vérification, le niveau de journalisation, la compression matérielle, et toutes les autres restrictions utilisées correspondent aux valeurs par défaut du programme de sauvegarde. Le premier exemple montre comment sauvegarder \\iggy-multi\d$ dans le fichier D:\sauvegarde.bkf. Le deuxième exemple montre comment ajouter la même sauvegarde au même fichier. Le troisième exemple montre comment remplacer ce fichier à partir de la même sauvegarde. Dans ces trois exemples, un <a class="glossaire" role="button" tabindex="0" title="Nom complet d&#x27;une ressource sur un réseau. Ce nom est conforme à la syntaxe &lt;i&gt;\\nomserveur\nompartage&lt;/i&gt;, où &lt;i&gt;nomserveur&lt;/i&gt; est le nom du serveur et &lt;i&gt;nompartage&lt;/i&gt; est le nom de la ressource partagée. Les noms UNC des répertoires ou des fichiers peuvent également inclure le chemin du répertoire sous le nom de partage, avec la syntaxe suivante : &lt;br&gt;&lt;/br&gt;\\servername\sharename\répertoire\nomfichier">nom UNC</a> complet peut remplacer la lettre de lecteur (en l'occurrence, au lieu de d:\sauvegarde.bkf, l'utilisateur peut spécifier \\iggy-multi\d$\sauvegarde.bkf comme destination de la sauvegarde).</p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntbackup_batch_file.htm">Utilisation de fichiers de commandes pour sauvegarder des données</a></li><li><a href="ntbackup_command_line_parameters.htm">Paramètres de la ligne de commande</a></li></ul>
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+

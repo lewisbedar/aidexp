@@ -1,0 +1,175 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Debug&nbsp;: f (fill)</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Debug&nbsp;: f (fill)</h1>
+
+
+
+<p>Remplit les adresses de la zone mémoire désignée à l'aide des valeurs que vous spécifiez.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>f </b><i>plage liste</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><i>plage</i></dt>
+
+
+
+	<dd>Requis. Indique les adresses de début et de fin de la zone mémoire à remplir ou son adresse de début et sa longueur.</dd>
+
+
+
+	<dt><i>liste </i></dt>
+
+
+
+	<dd>Requis. Spécifie les données à entrer.</dd>
+
+<dt><b>?</b></dt><dd>Affiche la liste des sous-commandes de <b>debug</b>.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc><span class="reuse" id="cmdnotavail">XOX</span></noloc></li>
+
+	<li>
+
+	Spécification d'entrées de <i>plage</i> valides
+
+	<p>Utilisez <i>plage</i> avec une sous-commande <b>debug</b> pour spécifier une plage de mémoire. Vous pouvez choisir l'un des formats de <i>plage</i> suivants&nbsp;: une adresse de début et une adresse de fin ou une adresse de début et la longueur (représentée par <b>l</b>) de la plage. Les syntaxes suivantes, par exemple, spécifient toutes deux une plage de 16&nbsp;octets commençant à l'adresse CS:100&nbsp;: </p>
+
+<b><p>
+
+cs:100 10f</p>
+
+<p>
+
+cs:100 l 10</p></b>
+
+	</li>
+
+    <li>Spécification des données
+
+    <p>Les données peuvent être spécifiées sous forme hexadécimale ou ASCII. Toutes les données précédemment stockées, le cas échéant, à l'adresse spécifiée sont perdues.</p>
+
+    </li>
+
+    <li>Utilisation de <i>liste</i>
+
+     
+
+<p>La <i>liste</i> peut être constituée de nombres hexadécimaux ou d'une chaîne encadrée par des guillemets (<b>&quot;</b><i>chaîne</i><b>&quot;</b>).</p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour remplir les emplacements mémoire 04BA:100 à 04BA:1FF à l'aide de cinq valeurs spécifiques (par exemple, 42, 45, 52, 54 et 41) et répéter les cinq valeurs jusqu'à ce que Debug.exe ait rempli les 100h octets, tapez&nbsp;:</p>
+
+<p>
+
+<b>f04ba:100l100 42 45 52 54 41 </b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="debug_subcmds.htm">Sous-commandes de Debug</a></li><li><a href="debug.htm">Debug</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

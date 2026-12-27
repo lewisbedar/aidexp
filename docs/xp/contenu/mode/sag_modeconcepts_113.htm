@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+ 
+<title>Compression des données</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="sag_MODEconcepts_113">Compression des données</a></h1>
+
+<p>La compression des données permet aux informations d'être transmises au-delà de la vitesse réelle de connexion. Les données, notamment les textes et les graphiques, contiennent généralement plusieurs séquences d'informations identiques. La compression des données consiste à remplacer les nombreux caractères d'informations répétées par quelques caractères seulement, et à transmettre une copie de ces séquences de données répétées.</p>
+
+<p>Les méthodes courantes de compression des données sont&nbsp;: MNP&nbsp;3, MNP&nbsp;4, MNP&nbsp;5 et V.42bis.</p>
+
+<p>L'efficacité de la compression varie selon la nature des données. Le taux de compression des textes et des graphiques peut s'avérer très important. La compression de données déjà compressées est parfois moins importante car le modem tente d'effectuer une opération déjà réalisée. Le protocole V.42bis est le plus apte à gérer les données compressées.</p>
+
+<p>Un protocole de correction d'erreur ou de compression de données ne peut fonctionner que s'il est pris en charge par les modems aux deux extrémités de la connexion. Une fois connectés, les deux modems négocient automatiquement pour déterminer le meilleur protocole commun. Par exemple, en cas d'échec du protocole V.42bis, la solution de repli est MNP 5, et en cas de nouvel échec, la solution de repli est &quot;sans compression.&quot;</p>
+
+<p>Pour atteindre les meilleurs taux de transfert des données, un contrôle de flux matériel est nécessaire, et la vitesse maximale du port doit être de deux ou quatre fois la vitesse standard du modem. En général, ces paramètres sont correctement configurés lors de l'installation d'un modem. Si vous connaissez le type de compression gérée par votre modem, vous pouvez calculer cette valeur en multipliant la vitesse du modem par le ratio ci-dessous. Par exemple, pour un modem à 14,4&nbsp;kilobits par seconde (kbits/s) fonctionnant avec la norme de compression V.42bis, le calcul est le suivant&nbsp;:</p>
+
+<p class="indent">14,4&nbsp;kbits/s&nbsp;x&nbsp;4&nbsp;=&nbsp;57,6&nbsp;kbits/s</p>
+
+<p>Cette valeur représente le taux maximal de transfert des données par le modem. Le débit réel dépend de la nature des données.</p>
+
+<h2><a name="H2_127819118"></a>Compression logicielle des données</h2>
+
+<p>Les logiciels de communication tels que <b>Connexions réseau&nbsp;</b> peuvent prendre en charge la compression des données.  Par exemple, à l'aide d'un modem 56&nbsp;kbits/s V.90, vous pouvez activer la compression logicielle, et obtenir un débit moyen de 44&nbsp;kbits/s. D'après des tests, la compression logicielle permet d'atteindre des taux de transfert des données plus élevés que la compression matérielle.</p>
+
+<p>Si vous utilisez la compression logicielle, vérifiez certains paramètres. Pour une compression logicielle optimale, vérifiez les propriétés suivantes de votre modem&nbsp;:</p>
+
+<ul>
+<li>Activez la correction d'erreurs par le modem, en définissant <b>Protocole données</b> à <b>EC standard</b> ou <b>EC forcé</b>.</li>
+<li>
+Désactivez la compression matérielle, en définissant <b>Compression</b> à <b>Désactivé</b>.</li>
+<li>Activez la compression logicielle à l'aide de votre logiciel de communication.</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_modeconcepts_001.htm">Vue d&#x27;ensemble du modem</a></li><li><a href="mode_data_connection_preferences.htm">Modifier les paramètres de données de connexion</a></li></ul></p>
+
+</body>
+</html>

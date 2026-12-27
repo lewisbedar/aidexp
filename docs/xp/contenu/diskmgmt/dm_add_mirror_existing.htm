@@ -1,0 +1,226 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Ajouter un miroir à un volume simple existant</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_add_mirror_existing">Pour ajouter un miroir à un volume simple existant</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+
+
+<p>Vous pouvez mettre des volumes en miroir uniquement sur les ordinateurs exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc> ou <noloc>Windows&nbsp;2000 Datacenter Server</noloc>.</p>
+
+
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Cliquez avec le bouton droit sur le volume simple que vous souhaitez mettre en miroir, cliquez sur <b>Ajouter un disque miroir</b>, puis suivez les instructions à l'écran.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Tout volume simple existant peut être mis en miroir sur un autre disque dynamique, tant que l'espace disponible sur ce disque est suffisant. Si vous n'avez pas un disque dynamique disposant de suffisamment d'espace non alloué, la commande de menu <b>Ajouter un disque miroir</b> est indisponible. (Pour vous assurer que vous disposez d'un espace disque suffisant, cliquez avec le bouton droit sur le disque, cliquez sur <b>Propriétés</b>, puis vérifiez la valeur indiquée dans la zone <b>Espace non alloué</b>. Cette valeur doit être légèrement inférieure à celle indiquée en modes graphique et liste.)</li>
+
+<li>Les volumes en miroir sont <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérants aux pannes</a> et utilisent RAID-1, qui assure la redondance en créant deux copies identiques d'un volume.</li>
+
+<li>Un volume simple ne peut pas être étendu après avoir été mis en miroir.</li>
+
+<li>Les deux copies (miroirs) du volume en miroir partagent la même lettre de lecteur.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list volume</b></p>
+
+
+
+<p>Notez le numéro du volume simple que vous voulez mettre en miroir sur un autre disque.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>select volume</b> <i>n</i></p>
+
+
+
+<p>Sélectionnez le volume simple, <i>n</i>, que vous voulez mettre en miroir sur un autre disque.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>list disk</b></p>
+
+
+
+<p>Notez le numéro du disque sur lequel vous voulez mettre le volume en miroir.</p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>add disk</b> <i>n</i></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list volume</b></nobr></td>
+
+<td>Affiche la liste des volumes <a class="glossaire" role="button" tabindex="0" title="Partition principale ou lecteur logique résidant sur un disque de base.">de base</a> et <a class="glossaire" role="button" tabindex="0" title="Volume qui réside sur un disque dynamique. Windows prend en charge cinq types de volumes dynamiques : simple, fractionné, agrégé par bandes, en miroir, et RAID-5. Un volume dynamique est formaté en utilisant un système de fichiers, tel que FAT ou NTFS. Une lettre de lecteur lui est attribué.">dynamiques</a> de tous les disques.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>select volume</b></nobr></td>
+
+<td>Sélectionne le volume spécifié, où <i>n</i> indique le numéro du volume, et lui transfère le focus. Si aucun volume n'est spécifié, la commande <b>select</b> répertorie le volume qui possède actuellement le focus. Vous pouvez spécifier le volume par numéro, par lettre de lecteur ou par chemin de point de montage. Sur un disque de base, sélectionner un volume donne également le focus à la partition correspondante.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>list disk</b></nobr></td>
+
+<td>Affiche la liste des disques et des informations sur ces disques, telles que leur taille, leur quantité d'espace disque disponible, leur nature (de base ou dynamique) et si le disque utilise le style de partition <a class="glossaire" role="button" tabindex="0" title="Premier secteur du disque dur, chargé du démarrage du processus d&#x27;amorçage de l&#x27;ordinateur. Le MBR contient la table de partition du disque et une petite quantité de code exécutable appelé code de démarrage principal.">MBR (Master Boot Record)</a> ou <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>. Le disque marqué d'un astérisque (*) a le focus.</td>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>add disk</b> <i>n</i></nobr></td>
+
+<td><a class="glossaire" role="button" tabindex="0" title="L&#x27;un des deux volumes qui composent un volume en miroir. Chaque miroir d&#x27;un volume en miroir réside sur un disque différent. Si un miroir devient indisponible (en raison d&#x27;une défaillance de disque, par exemple), Windows peut utiliser le miroir restant pour accéder aux données du volume.">Met en miroir</a> le <a class="glossaire" role="button" tabindex="0" title="Volume dynamique constitué de l&#x27;espace disque d&#x27;un seul disque dynamique. Un volume simple peut être constitué d&#x27;une seule région d&#x27;un disque ou de plusieurs régions du même disque, liées entre elles. Vous pouvez étendre un volume simple au sein du même disque ou sur des disques supplémentaires. Si vous étendez un volume simple sur plusieurs disques, il devient un volume fractionné. Vous pouvez créer des volumes simples uniquement sur des disques dynamiques. Les volumes siimples ne sont pas tolérants aux pannes, mais vous pouvez les configurer de manière à créer des volumes en miroir.">volume simple</a> qui a le focus, sur le disque spécifié. Le disque spécifié doit disposer d'un espace non alloué au moins égal à la taille du volume simple que vous voulez mettre en miroir.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Vous pouvez mettre des volumes en miroir uniquement sur les ordinateurs exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc> ou <noloc>Windows&nbsp;2000 Datacenter Server</noloc>.</li>
+
+<li>Les volumes en miroir sont <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérants aux pannes</a> et utilisent RAID-1, qui assure la redondance en créant deux copies identiques d'un volume.</li>
+
+<li>Un volume simple ne peut pas être étendu après avoir été mis en miroir.</li>
+
+<li>Les deux copies (miroirs) du volume en miroir partagent la même lettre de lecteur.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_diskconcepts_17.htm">Utilisation de volumes en miroir</a></li><li><a href="dm_split_mirror.htm">Décomposer un volume en miroir en deux volumes</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 
+

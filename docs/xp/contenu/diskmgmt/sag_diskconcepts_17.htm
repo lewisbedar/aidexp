@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Utilisation de volumes en miroir</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<h1><a name="wr_sag_diskconcepts_17"></a>Utilisation des volumes en miroir</h1>
+
+
+
+<p>Un <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes qui duplique les données sur deux disques physiques. Un volume en miroir assure la redondance des données à l&#x27;aide de deux volumes identiques, qui sont appelés miroirs, pour dupliquer les informations contenues dans le volume. Le miroir se trouve toujours sur un disque différent. En cas de défaillance d&#x27;un des disques physiques, les données qu&#x27;il contient ne sont plus disponibles, mais le système continue de fonctionner sur le miroir du disque restant. Vous pouvez créer des volumes miroir uniquement sur des disques dynamiques.">volume en miroir</a> est un volume à <a class="glossaire" role="button" tabindex="0" title="Capacité des composants matériels et logiciels d&#x27;un ordinateur à assurer l&#x27;intégrité des données en cas de défaillance matérielle. Les fonctionnalités de tolérance de pannes figurent dans de nombreux systèmes d&#x27;exploitation de serveur et comprennent les volumes en miroir, les volumes RAID-5 et les clusters de serveurs.">tolérance de pannes</a> qui assure la redondance des données en utilisant deux copies, ou miroirs, du volume pour dupliquer les données stockées sur le volume. Toutes les données écrites dans le volume en miroir sont écrites sur les deux miroirs, qui sont situés sur deux disques physiques distincts. En cas de défaillance d'un des disques physiques, les données qu'il contient ne sont plus disponibles, mais le système continue de fonctionner grâce au disque qui n'est pas affecté. Quand un des miroirs du volume en miroir est défaillant, vous devez scinder le volume en miroir pour rétablir le volume restant en tant que volume distinct, disposant de sa propre lettre de lecteur. Vous pouvez ensuite créer un nouveau volume en miroir avec autant ou plus d'espace libre que sur l'autre disque.</p>
+
+
+
+<p>Les volumes en miroir sont disponibles sur tous les ordinateurs exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc> et <noloc>Windows&nbsp;2000 Datacenter Server</noloc>. Les volumes en miroir ne sont pas disponibles sur les ordinateurs exécutant <noloc>Windows&nbsp;2000 Professional</noloc>, <noloc><span class="reuse" id="personal">XOX</span></noloc>, <noloc><span class="reuse" id="pro">XOX</span></noloc> ou <noloc><span class="reuse" id="windowsxp">XOX</span> 64-Bit Edition</noloc>. Toutefois, vous pouvez utiliser un ordinateur exécutant <noloc>Windows&nbsp;2000 Professional</noloc> ou <noloc><span class="reuse" id="pro">XOX</span></noloc> pour créer des volumes en miroir sur un ordinateur distant exécutant <noloc>Windows&nbsp;2000 Server</noloc>, <noloc>Windows&nbsp;2000 Advanced Server</noloc> ou <noloc>Windows&nbsp;2000 Datacenter Server</noloc>.</p>
+
+
+
+<p>Étant donné que les opérations d'écriture double peuvent affecter les performances du système, de nombreuses configurations en miroir utilisent la technique du duplex, où chaque disque du volume en miroir réside sur son propre contrôleur de disque. Un volume en miroir et en duplex offre la meilleurs fiabilité de données car l'ensemble du sous-système E/S est dupliqué&nbsp;: en cas de défaillance d'un contrôleur de disque, l'autre contrôleur (et le disque résidant sur ce contrôlant) continue à fonctionner normalement. Si vous n'utilisez pas deux contrôleurs, le contrôleur défaillant rend les deux miroirs du volume en miroir inaccessibles jusqu'au remplacement du contrôleur.</p>
+
+
+
+<p>Presque tous les volumes peuvent être mis en miroir, y compris les volumes système et d'amorçage. Vous ne pouvez pas étendre un volume en miroir pour augmenter la taille du volume ultérieurement. Sur les ordinateurs <a class="glossaire" role="button" tabindex="0" title="Microprocesseur Intel qui utilise un mode de calcul à base de jeux d&#x27;instructions explicitement parallèles et l&#x27;adressage de mémoire 64 bits.">Itanium</a>, vous ne pouvez pas mettre en miroir la <a class="glossaire" role="button" tabindex="0" title="Sur les ordinateurs de type Itanium, partie du disque GPT (GUID partition table) formatée en système de fichiers FAT et qui contient les fichiers nécessaires au démarrage. Tout ordinateur de type Itanium doit posséder au moins un disque GPT avec une partition système EFI. La partition système EFI remplit la même fonction que le volume système des ordinateurs de type x86.">partition Système EFI</a> sur les disques <a class="glossaire" role="button" tabindex="0" title="Schéma de partitionnement utilisé par l&#x27;interface EFI (Extensible Firmware Interface) sur les ordinateurs à processeur Itanium. La table GPT offre plus d&#x27;avantages que le partionnement d&#x27;enregistrement de démarrage principal (MBR, &lt;i&gt;Master Boot Record&lt;/i&gt;) car elle autorise plus de 128 partitions par disque, prend en charge des volumes à hauteur de 18 exaoctets en taille, des tables de partition principales et de sauvegarde pour les redondances, et des identificateurs uniques globaux (GUID).">GPT (GUID partition table)</a>.</p>
+
+
+
+<p>Lorsque vous mettez en miroir des volumes système ou d'amorçage, vous pouvez rendre la configuration plus tolérante aux pannes en utilisant un contrôleur de disque distinct par disque du volume en miroir. Cette approche permet à votre ordinateur de survivre à une panne de disque dur ou de contrôleur de disque. Pour créer des volumes en miroir, il est préférable d'employer des disques identiques en termes de taille, de modèle et de constructeur. Si vous utilisez la technique du duplex, il est recommandé d'utiliser des disques et des contrôleurs identiques, notamment si vous avez souhaitez mettre en miroir des volumes système ou d'amorçage.</p>
+
+
+
+<p class="important">Important</p>
+
+
+
+<ul>
+
+<li>Si vous mettez en miroir le volume système, vérifiez que vous pouvez démarrer <noloc><span class="reuse" id="pro">XOX</span></noloc> à partir de chaque miroir en cas de panne d'un des disques. Utilisez toujours des disques et des contrôleurs identiques pour éviter tout problème de démarrage.</li>
+
+</ul>
+
+<h3>Avantages des volumes en miroir</h3>
+
+
+
+<p>Les volumes en miroir, qui utilisent RAID-1, sont plus lents que les <a class="glossaire" role="button" tabindex="0" title="Volume à tolérance de pannes dont les données et la parité sont agrégées par bande de façon intermittente sur trois disques physiques ou davantage. La parité est une valeur calculée qui permet de reconstituer des données après une défaillance. Si une partie d&#x27;un disque physique présente une défaillance, Windows restaure les données de la partie endommagée grâce aux données restantes et au contrôle de parité. Vous ne pouvez créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; que sur des disques dynamiques et il n&#x27;est pas possible de créer des volumes &lt;nobr&gt;RAID-5&lt;/nobr&gt; étendus ou en miroir.">volumes RAID-5</a> dans les opérations de lecture, mais sont plus rapide dans les opérations d'écriture. Les opérations de lecture sur disque aléatoires sur les volumes en miroir sont plus efficaces que sur un volume simple et offrent des performances similaires à celles des volumes agrégés par bande. <noloc>Windows&nbsp;2000</noloc> a la capacité d'équilibrer la charge des opérations de lecture entre les disques physiques. Avec la technologie SCSI et Fibre Channel actuelle, deux opérations de lecture peuvent être exécutées simultanément.</p>
+
+
+
+<p>Contrairement aux volumes RAID-5, un volume en miroir qui perd la redondance affecte peu les performances du système car l'autre disque contient toutes les données&nbsp;et aucune données ne doit être recalculée pour exécuter le système. Lorsque vous configurez votre volume d'amorçage sur un volume en miroir, vous n'avez pas à réinstaller <noloc>Windows&nbsp;2000</noloc> pour redémarrer l'ordinateur après une panne de disque.</p>
+
+
+
+<p>En comparaison avec un volume RAID-5, un volume en miroir&nbsp;:</p>
+
+
+
+<ul>
+
+<li>A un coût moindre car il ne nécessite que deux disques. Un volume RAID-5 nécessite au moins trois disques.</li>
+
+<li>Nécessite moins de mémoire système.</li>
+
+<li>Offre de bonnes performances générales.</li>
+
+<li>N'affecte pas les performances en cas de panne sauf si des opérations de lecture de grande envergure sont en cours. Toutefois, si une seule erreur d'écriture se produit, la redondance est perdue.</li>
+
+</ul>
+
+<h3>Inconvénients des volumes en miroir</h3>
+
+
+
+<p>Dans les volumes en miroir, les opérations d'écriture sur disque sont moins efficaces car les données doivent être écrite sur les deux disques. Toutefois, cet inconvénient en matière de performance est relativisé par le fait que l'écriture sur les deux disques s'effectue généralement simultanément.</p>
+
+
+
+<p>Une autre pénalité de performance se produit lorsque le système resynchronise un volume en miroir. La resynchronisation est le processus qui permet aux deux miroirs du volume de contenir les mêmes données. Au cours de la resynchronisation, les performances sont affectées car l'ordinateur effectue de nombreuses opérations E/S pour copier les données.</p>
+
+
+
+<p>En comparaison avec un volume RAID-5, un volume en miroir&nbsp;:</p>
+
+
+
+<ul>
+
+<li>A un coût plus élevé par gigaoctet.</li>
+
+<li>N'offre pas l'utilisation de l'espace la plus efficace. Étant donné que les données sont dupliquées, les besoins d'espace d'un volume en miroir sont supérieurs à ceux d'un volume RAID-5.</li>
+
+</ul>
+
+
+
+<p>Pour connaître les procédures pas à pas pour créer, rompre ou réparer un volume en miroir, ou pour ajouter ou supprimer un miroir d'un volume en miroir existant, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gérer les volumes en miroir</a>.</p>
+
+
+
+</body>
+
+</html>
+
+ 
+

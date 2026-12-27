@@ -1,0 +1,147 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+<title>Exécution de composants logiciels enfichables 32&nbsp;bits et 64&nbsp;bits dans Win64</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css">  
+
+</head>
+
+
+
+<body>
+
+
+
+<h1><a name="mmc_using_64bit">Exécution de composants logiciels enfichables 32&nbsp;bits et 64&nbsp;bits dans Win64</a></h1>
+
+<p>Les systèmes d'exploitation Microsoft 64&nbsp;bits peuvent exécuter MMC 32&nbsp;bits (MMC32) et MMC 64&nbsp;bits (MMC64). MMC64 ne peut pas exécuter les composants logiciels enfichables 32&nbsp;bits, tandis que MMC32 ne peut pas exécuter les composants logiciels enfichables 64&nbsp;bits. Cette rubrique décrit comment déterminer et contrôler la version MMC exécutée dans un système d'exploitation 64&nbsp;bits.
+
+</p>
+
+
+
+<p>MMC peut être exécuté à l'aide de paramètres de ligne de commande, tel qu'un nom de fichier de console. En outre, les options de ligne de commande suivantes sont reconnues par MMC64.</p>
+
+
+
+<ul>
+
+	<li><noloc><b>/32</b></noloc></li>
+
+
+
+	<li><noloc><b>/64</b></noloc></li>
+
+</ul>
+
+
+
+<p>Si les deux options précédentes sont spécifiées sur la ligne de commande, celle située le plus à droite s'applique.</p>
+
+
+
+<h4>Conséquences sur le démarrage selon que l'option <b><noloc>/32</noloc></b> ou <b><noloc>/64</noloc></b> est appliquée.</h4>
+
+
+
+<p>Si MMC64 est démarré sans paramètre de ligne de commande ou avec l'option de ligne de commande <b><noloc>/64</noloc></b>, il s'exécute en tant qu'application MMC64. Si MMC64 est démarré avec l'option de ligne de commande <b><noloc>/32</noloc></b>, MMC32 est lancé à partir des mêmes paramètres que ceux initialement transmis à MMC64 (à l'exception de l'option de ligne de commande <b>/32</b>) et MMC64 s'arrête.</p>
+
+
+
+<h4>Conséquences sur le démarrage si un fichier de console est spécifié.</h4>
+
+
+
+<p>Si la ligne de commande MMC64 ne contient pas d'option de ligne de commande <b><noloc>/32</noloc></b> ou <b><noloc>/64</noloc></b> mais un nom de fichier de console, MMC64 examine le fichier de console afin de déterminer la version de MMC qui demeure en exécution. MMC64 utilise l'algorithme suivant.</p>
+
+
+
+<ol>
+
+	<li>Si tous les composants logiciels enfichables référencés par le fichier de console sont disponibles au format 64&nbsp;bits, MMC64 demeure la version exécutée (les étapes restantes de l'algorithme ne sont pas exécutées). Un composant logiciel enfichable est considéré comme disponible au format 64&nbsp;bits s'il existe en tant que clé <b>HKEY_CLASSES_ROOT</b>\<b>CLSID</b>\<i>CLID composant logiciel enfichable</i>\<b>InprocServer32</b> dans le registre, où <i>CLID composant logiciel enfichable</i> est l'identificateur de classe recensé du composant logiciel enfichable.</li>
+
+
+
+	<li>Si les composants logiciels enfichables référencés par le fichier de console ne sont pas tous disponibles au format 64&nbsp;bits mais le sont tous au format 32&nbsp;bits, MMC64 démarre MMC32. MMC32 s'exécute à partir du fichier de console indiqué sur la ligne de commande et MMC64 s'arrête (les étapes restantes de l'algorithme ne sont pas exécutées). Un composant logiciel enfichable est considéré comme disponible au format 32&nbsp;bits s'il existe en tant que clé <b>HKEY_CLASSES_ROOT</b>\<b>Wow6432Node</b>\<b>CLSID</b>\<i>CLID composant logiciel enfichable</i>\<b>InprocServer32</b> dans le registre, où <i>CLID composant logiciel enfichable</i> est l'identificateur de classe recensé du composant logiciel enfichable.</li>
+
+
+
+	<li>Si le nombre de composants logiciels enfichables 64&nbsp;bits non disponibles est un sous-ensemble des composants logiciels enfichables 32&nbsp;bits non disponibles, MMC64 demeure la version exécutée (les étapes restantes de l'algorithme ne sont pas exécutées).</li>
+
+
+
+	<li>Si le nombre de composants logiciels enfichables 32&nbsp;bits non disponibles est un sous-ensemble des composants logiciels enfichables 64&nbsp;bits non disponibles, MMC64 démarre MMC32 puis se ferme (l'étape restante de l'algorithme n'est pas exécutée).</li>
+
+
+
+	<li>Si aucune des étapes précédentes n'aboutit, une interface utilisateur s'affiche, invitant l'utilisateur à indiquer la version de MMC à exécuter (elle permet également à l'utilisateur d'annuler l'opération).</li>
+
+</ol>
+
+
+
+<p>Si MMC64 ne parvient pas à démarrer MMC32, MMC64 continue d'être exécuté. Une fois que MMC32 est correctement démarré par MMC64, MMC64 se ferme. Si une erreur survient par la suite, MMC64, entre-temps fermé, n'en est pas averti.</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 

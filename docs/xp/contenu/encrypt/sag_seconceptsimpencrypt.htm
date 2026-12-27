@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Cryptage et décryptage de données avec le système de fichiers de cryptage</title>
+
+ 
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+<h1><a name="H1_30804599"></a>Cryptage et décryptage de données avec le système de fichiers de cryptage</h1>
+
+<p>
+
+Vous pouvez utiliser le système de fichiers de cryptage pour&nbsp;:
+
+<ul>
+
+<li>Crypter des données</li>
+
+<li>Accéder à des données cryptées</li>
+
+<li>Copier, déplacer ou renommer des données cryptées</li>
+
+<li>Décrypter des données</li>
+
+</ul>
+
+</p>
+
+
+
+<h2><a name="H2_30804916"></a>Cryptage de données</h2>
+
+<p>
+
+La configuration par défaut du système de fichiers de cryptage ne requiert pas d'<nobr>effort</nobr> d'administration&nbsp;: les utilisateurs peuvent commencer à crypter leurs fichiers immédiatement. Le système de fichiers de cryptage génère automatiquement une paire de clés de cryptage pour un utilisateur s'il n'en existe pas encore.</p>
+
+<p>
+
+Le système de fichiers de cryptage utilise l'algorithme de cryptage DESX (Expanded Data Encryption Standard) ou 3DES (Triple-DES).
+
+</p>
+
+<p>
+
+Des services de cryptage sont disponibles à partir de l'Explorateur Windows. Les utilisateurs peuvent également crypter un fichier ou un dossier à l'aide de la fonction de ligne de commande <b>cipher</b>. Pour plus d'informations sur la commande <b>cipher</b>, tapez <b>cipher /?</b> à l'invite de commande.
+
+</p>
+
+
+
+<p>
+
+Les utilisateurs cryptent ou décryptent un dossier ou un fichier en définissant la propriété de cryptage pour les dossiers et les fichiers tout comme vous définiriez n'importe quel autre attribut, tel que lecture seule, compressé ou caché. Si un utilisateur crypte un dossier, tous les fichiers et sous-dossiers créés ou ajoutés dans le dossier crypté sont automatiquement cryptés. Il est recommandé d'effectuer le cryptage au niveau des dossiers.
+
+</p>
+
+<p>Les fichiers ou les dossiers qui sont compressés ne peuvent pas être cryptés.  Si l'utilisateur marque un fichier ou dossier compressé afin qu'il soit crypté, celui-ci sera décompressé. De même, les dossiers marqués pour être cryptés ne sont pas cryptés. Seuls les fichiers figurant dans le dossier sont cryptés, ainsi que tous les fichiers qui y sont créés ou déplacés.
+
+</p>
+
+
+
+<h2><a name="H2_30806102"></a>Accès à des données cryptées</h2>
+
+<p>
+
+Les utilisateurs accèdent à des fichiers cryptés tout comme ils le font pour des fichiers non cryptés. Ainsi, lorsqu'un utilisateur accède à un fichier crypté stocké sur un disque, il est en mesure de lire le contenu du fichier normalement. Lorsque l'utilisateur stocke de nouveau le fichier sur un disque, le système de fichiers de cryptage crypte de nouveau le fichier. 
+
+</p>
+
+
+
+
+
+<h2><a name="H2_30806718"></a>Copie, déplacement ou attribution d'un nouveau nom aux données cryptées</h2>
+
+<p>
+
+Lorsque des fichiers non cryptés sont copiés ou déplacés vers un dossier crypté, ils sont automatiquement cryptés dans celui-ci.  Néanmoins, l'opération inverse ne décrypte pas automatiquement des fichiers.  Les fichiers conservent leur propriété cryptée jusqu'à ce qu'ils soient explicitement décryptés ou déplacés dans un volume non-NTFS.  De même, un fichier crypté peut être renommé sans altérer son état crypté.
+
+</p>
+
+
+
+<h2><a name="H2_30807493"></a>Décryptage de données</h2>
+
+<p>
+
+Vous pouvez décrypter un fichier en désactivant la case à cocher <b>Cryptage</b> de la boîte de dialogue <b>Propriétés</b> du fichier. Une fois décrypté, le fichier reste décrypté jusqu'à ce que vous le cryptiez de nouveau.  Même s'il figure dans un répertoire marqué comme étant crypté, un fichier n'est pas automatiquement recrypté.
+
+</p>
+
+
+
+<p>
+
+Les utilisateurs peuvent décrypter un fichier en désactivant la case à cocher <b>Cryptage</b> de la boîte de dialogue <b>Propriétés</b> du fichier ou en utilisant la commande <b>cipher</b>.
+
+</p>
+
+
+
+
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Protocole EAP (Extensible Authentication Protocol)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css"></head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>
+<a name="auth_eap">Protocole EAP (Extensible Authentication Protocol)</a></h1>
+
+<p>EAP (Extensible Authentication Protocol) constitue une extension du protocole PPP (Point-to-Point Protocol) qui permet des méthodes arbitraires d'authentification qui utilisent des échanges d'informations d'authentification et d'autres informations de longueurs arbitraires. EAP a été développé en réponse à une demande croissante de méthodes d'authentification qui utilisent d'autres systèmes de sécurité et fournit une architecture considérée comme un standard dans l'industrie pour la prise en charge de méthodes supplémentaires d'authentification au sein de PPP.</p>
+
+<p>Grâce au protocole EAP, il est possible d'ajouter la prise en charge de plusieurs modèles d'authentification, connus sous le nom de types EAP, notamment les cartes à jeton, les mots de passe à usage unique et l'authentification par clé publique utilisant des <a class="glossaire" role="button" tabindex="0" title="Périphérique de la taille d&#x27;une carte de crédit utilisée avec un code confidentiel pour permettre l&#x27;authentification par certificats et la connexion individuelle à l&#x27;entreprise. Les cartes à puce stockent de manière sécurisée les certificats, les clés publiques et privées, les mots de passe et autres types d&#x27;informations personnelles. Un lecteur de carte à puce connecté à l&#x27;ordinateur lit les cartes à puces.">cartes à puce</a>, <a class="glossaire" role="button" tabindex="0" title="Document numérique communément employé pour l&#x27;authentification et la sécurisation des échanges d&#x27;infomations sur les réseaux ouverts tels que l&#x27;Internet, les extranets et les intranets. Un certificat lie de manière sécurisée une clé publique à l&#x27;entité qui possède la clé privée correspondante. Les certificats sont signés numériquement par l&#x27;Autorité de certification émettrice et peuvent être émis pour un utilisateur, un ordinateur ou un service. Le format de certificat le plus largement accepté est défini par la norme internationale &lt;nobr&gt;ITU-T&lt;/nobr&gt; X.509.">certificats</a>, etc. EAP, en conjonction avec des types EAP forts, constitue un composant technologique critique pour l'établissement de connexions de <a class="glossaire" role="button" tabindex="0" title="L&#x27;extension d&#x27;un réseau privé qui couvre des liaisons encapsulées, cryptées et authentifiées sur des réseaux partagés ou publics. Les connexions VPN peuvent offrir des connexions routées et des connexions d&#x27;accès distant à des réseaux privés par l&#x27;intermédiaire d&#x27;Internet.">réseau virtuel privé (VPN)</a> sécurisées. Les types EAP forts tels que ceux basés sur des certificats offrent une meilleure sécurité contre les tentatives de piratage en force ou les attaques utilisant des dictionnaires d'analyse, et les tentatives visant à deviner les mots de passe, que les protocoles d'authentification reposant sur les mots de passe, tels que CHAP ou MS-CHAP.</p>
+
+<p>Pour savoir si un type EAP est utilisé dans votre entreprise, contactez votre administrateur réseau.</p>
+
+<p><noloc><span class="reuse" id="windowsxp">XOX</span></noloc> inclut la prise en charge de deux types EAP&nbsp;:</p>
+<ul>
+<li>EAP-MD5 CHAP (équivalent au protocole d'authentification CHAP)</li>
+<li>EAP-TLS utilisé pour l'authentification reposant sur un certificat d'utilisateur. </li>
+</ul>
+<p>EAP-TLS est une méthode d'authentification mutuelle, ce qui signifie que le client et le serveur se prouvent respectivement leur identité. Lors de l'échange EAP-TLS, le client d'accès à distance envoie son certificat d'utilisateur et le serveur d'accès à distance envoie son certificat d'ordinateur. Si l'un quelconque des certificats n'est pas envoyé ou n'est pas valide, la connexion est interrompue.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>
+      Lors du processus d'authentification EAP-TLS, des clés de cryptage secrètes partagées pour MPPE (Microsoft Point-to-Point Encryption) sont générées.
+	</li>
+</ul>
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="howto_sec_vpn.htm">Configurer les paramètres de cryptage des données et d&#x27;authentification de l&#x27;identité pour une connexion VPN</a></li><li><a href="howto_sec_dialup.htm">Configurer les paramètres de cryptage des données et d&#x27;authentification de l&#x27;identité pour une connexion d&#x27;accès à distance</a></li></ul></p>
+
+</body>
+</html>

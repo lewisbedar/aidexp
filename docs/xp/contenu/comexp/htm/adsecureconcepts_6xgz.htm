@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html dir="LTR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../../commun/article.css">
+
+<title>Security Administration Concepts</title>
+
+
+
+
+<link rel="stylesheet" href="../scripts/coua.css">
+</head>
+<body>
+
+
+
+<h1><a name="_comad_security_administration_concepts"></a>Concepts d'administration de la sécurité</h1>
+
+<p>Le modèle de sécurité basée sur les rôles utilisé par les applications COM+ est construit au-dessus des mécanismes de sécurité de Microsoft&reg; Windows&reg; et de COM, notamment l'identification de l'utilisateur, les services d'authentification, l'emprunt d'identité et la délégation&nbsp;; ces mécanismes de sécurité continuent de fonctionner de manière transparente dans les couches sous-jacentes. Windows fournit une protection de base par le biais de l'identification de l'utilisateur lors des ouvertures de session, un accès contrôlé aux ressources système, des événements de sécurité audités par le biais des Utilisateurs et groupes locaux, ainsi que la protection des fichiers par le biais du système de fichiers NTFS. </p>
+
+<p>Vous devez connaître les fonctionnalités de sécurité de Windows lorsque vous administrez la sécurité des Services de composants. Pour plus d'informations, consultez la documentation Windows ainsi que le Kit de Ressources techniques Microsoft Windows pour avoir des informations de base. </p>
+
+<p><b>Administration de la sécurité des applications COM+</b></p>
+
+<p>Les tâches d'administration pour la sécurité des applications COM+ sont les suivantes&nbsp;:
+
+<ul type="disc">
+	<li>L'attribution de rôles prédéfinis à des groupes d'utilisateurs Windows pour l'application ou une partition COM+ spécifique, puis la gestion régulière de ces rôles. <br><br></li>
+
+	<li>La définition de l'identité de l'application lors de l'installation, généralement en lui attribuant la valeur d'un compte d'utilisateur sous lequel est exécutée l'application et que cette dernière utilise lorsqu'elle appelle d'autres applications et ressources. (Cette opération ne concerne que les applications serveur&nbsp;; elle n'est pas nécessaire pour les applications bibliothèque). </li>
+</ul>
+
+<p>L'administration de la sécurité basée sur les rôles nécessite en pratique une connaissance des besoins en matière de sécurité de l'application et de la manière dont ces besoins sont appliqués par l'intermédiaire des rôles. Il est essentiel que les utilisateurs soient attribués aux rôles qui leur sont appropriés, en fonction de la stratégie de sécurité de l'application.</p>
+
+<p class="indent"><b><b>Attention&nbsp;&nbsp;&nbsp;Il est fortement recommandé </b></b>de ne pas utiliser l'outil d'administration Services de composants pour modifier les paramètres de sécurité d'une application. Une application qui utilise la sécurité basée sur les rôles peut contenir du code reposant sur la vérification de l'adhésion aux rôles. Si vous modifiez ses paramètres de sécurité, l'application risque de ne plus fonctionner du tout, de ne pas fonctionner comme prévu ou de fonctionner de manière non sécurisée. </p>
+
+<p><b>Administration de la sécurité des applications COM</b></p>
+
+<p>Les applications COM utilisent de nombreuses propriétés de configuration de sécurité. Ces propriétés disposent de paramètres définis à l'échelle de l'ordinateur, qu'une application peut utiliser par défaut. Vous avez également la possibilité de personnaliser la configuration de la sécurité COM pour une application spécifique. Si une application ne possède pas de paramètres de sécurité personnalisés, elle utilise les paramètres définis pour l'ordinateur sur lequel elle réside. </p>
+
+<p>Vous pouvez utiliser l'outil d'administration Services de composants pour modifier les propriétés de sécurité à l'échelle de l'ordinateur COM et définir des propriétés de sécurité personnalisées pour une application COM particulière. Il n'est généralement pas nécessaire de modifier quoi que ce soit&nbsp;; toutefois, pour des applications ou des systèmes particuliers, les besoins de sécurité peuvent contraindre à des modifications. </p>
+
+<p>Pour plus d'informations sur la sécurité COM, consultez la section «&nbsp;Sécurité COM&nbsp;» sous «&nbsp;Services de composants&nbsp;» dans le Kit de développement de plate-forme Microsoft (Microsoft Platform SDK). </p>
+
+<p>Pour obtenir davantage d'informations de base sur l'administration de la sécurité des Services de composants, consultez les rubriques décrites dans le tableau suivant. </p>
+<table>
+
+<tr valign="top">
+<td class="label" width="33%"><b>Rubrique</b></td>
+<td class="label" width="67%"><b>Description</b></td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_9j3t.htm">Sécurité basée sur les rôles</a></td>
+<td width="67%">Propose une vue d'ensemble du fonctionnement de la sécurité basée sur les rôles.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_4x83.htm">Niveaux de sécurité pour les vérifications d'accès</a></td>
+<td width="67%">Décrit où sont effectuées les vérifications d'accès de sécurité.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_9rqx.htm">Stratégie de restriction logicielle</a></td>
+<td width="67%">Propose une vue d'ensemble de la stratégie de restriction logicielle et indique les raisons pour lesquelles vous devez l'utiliser.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_836n.htm">Authentification dans COM+</a></td>
+<td width="67%">Explique l'importance de l'authentification dans une stratégie de sécurité.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_1p27.htm">Emprunt d'identité et délégation dans COM+</a></td>
+<td width="67%">Explique l'utilité de l'emprunt d'identité et des restrictions associées à la délégation.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_5xtl.htm">Identité de l'application</a></td>
+<td width="67%">Propose une vue d'ensemble de l'utilisation de l'identité d'application.</td>
+</tr>
+
+<tr valign="top">
+<td width="33%"><a href="adsecureconcepts_0flf.htm">Sécurité de l'application bibliothèque</a></td>
+<td width="67%">Décrit les aspects spécifiques de sécurité des applications bibliothèque COM+. </td>
+</tr>
+</table>
+<br>
+</body>
+</html>

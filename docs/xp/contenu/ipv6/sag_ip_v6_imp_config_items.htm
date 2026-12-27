@@ -1,0 +1,78 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Éléments de configuration IPv6</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Éléments de configuration IPv6</h1>
+
+<p>Vous pouvez configurer les éléments suivants pour le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>&nbsp;:</p>
+
+<ul>
+<li>Adresse IPv6
+</li>
+<li>Routeur par défaut
+</li>
+</ul>
+
+<p>Pour résoudre les noms d'hôtes en adresses IPv6, vous devez ajouter des enregistrements de ressources AAAA (quadruple A) à votre infrastructure DNS et configurer le <b>protocole Internet (TCP/IP)</b> avec l'adresse IP d'au moins un serveur DNS.</p>
+
+<h2>Adresse IPv6</h2>
+
+<p>Par défaut, les adresses lien-local sont automatiquement configurées pour chaque interface de chaque nœud IPv6 (hôte ou routeur) avec une adresse IPv6 lien-local unique. Si vous souhaitez communiquer avec des nœuds IPv6 n'appartenant pas à des liaisons connectées, l'hôte doit posséder des adresses monodiffusion globales ou site-local supplémentaires. Les adresses supplémentaires des hôtes sont obtenues à partir d'annonces envoyées par un routeur ou affectées manuellement. Les adresses supplémentaires des routeurs doivent être affectées manuellement.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_addr3.htm">Adresses IPv6 monodiffusion</a>, <a id="specLoc" href="sag_ip_v6_conf_manual.htm">Pour configurer le protocole IPv6 avec des adresses manuelles</a> et <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</p>
+
+<h2>Routeur par défaut</h2>
+
+<p>Pour communiquer avec les nœuds IPv6 d'autres segments réseau, IPv6 doit utiliser un routeur par défaut. Un routeur par défaut est automatiquement affecté suite à la réception d'une annonce de routeur. Vous avez également la possibilité d'ajouter un itinéraire par défaut à la table de routage IPv6. Vous n'avez pas besoin de configurer un routeur par défaut pour un réseau constitué d'un seul segment.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a> et <a id="specLoc" href="sag_ip_v6_pro_rt_add.htm">Pour ajouter un itinéraire IPv6</a>.</p>
+
+<h2>Serveur DNS</h2>
+
+<p>Un serveur DNS (Domain Name System) permet de résoudre les noms d'hôtes en adresses IPv6. Lorsqu'un hôte IPv6 est configuré avec l'adresse d'un serveur DNS, il envoie les requêtes de nom DNS au serveur DNS afin que celui-ci les traite. La correspondance entre un nom d'hôte et son adresse IPv6 est fournie par les enregistrements de ressources AAAA (quadruple A) stockés sur les serveurs DNS.</p>
+
+<p>Dans le cas du protocole IPv6 de <noloc>Windows&nbsp;XP</noloc>, tout le trafic DNS de requête et de réponse est envoyé au moyen de IPv4, même si des adresses IPv6 sont en cours de résolution. Les adresses des serveurs DNS sont configurées par le biais des propriétés du protocole <b>TCP/IP (protocole Internet)</b> dans Connexions réseau. Vous avez également la possibilité de placer des correspondances entre noms d'hôtes et adresses IPv6 dans le fichier Hosts.</p>
+
+<p>Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_und_nr.htm">Résolution de noms</a> et <a id="specLoc" href="../tcpip/sag_tcpip_pro_usednsconfig.htm">Pour configurer TCP/IP pour utiliser DNS</a>.</p>
+
+<p>Vous pouvez configurer un ordinateur exécutant Windows&nbsp;2000 Server en tant que serveur DNS de stockage des enregistrements AAAA. Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Domain Name System (DNS)</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+ 
+ 

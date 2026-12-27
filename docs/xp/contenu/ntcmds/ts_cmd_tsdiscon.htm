@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Tsdiscon</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+<h1>Tsdiscon</h1>
+
+
+
+<p>Déconnecte une session d'un serveur Terminal Server.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+<p><nobr><b>tsdiscon</b> <wbr>[{<i>IDSession</i> | <i>NomSession</i>}] <wbr>[<b>/server:</b><i>NomServeur</i>] <wbr>[<b>/v</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><i>IDSession</i></dt>
+
+<dd>ID de la session à déconnecter.</dd>
+
+
+
+<dt><i>NomSession</i></dt>
+
+<dd>Nom de la session à déconnecter.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Indique le serveur Terminal Server qui contient la session à déconnecter. À défaut, c'est le serveur Terminal Server en cours qui est utilisé.</dd>
+
+
+
+<dt><b>/v</b></dt>
+
+<dd>Affiche des informations sur les actions en cours d'exécution.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+    <li>
+
+    Vous devez posséder l'autorisation Contrôle total pour déconnecter un autre utilisateur d'une session. 
+
+    </li>
+
+    <li>
+
+    Si aucun identificateur de session ou nom de session n'est indiqué, la commande <b>tsdiscon</b> déconnecte la session en cours.
+
+    </li>
+
+    <li>
+
+    Les applications qui étaient en cours d'exécution lorsque vous vous êtes déconnecté de la session, s'exécutent à nouveau automatiquement lorsque vous vous reconnectez à la session, sans perte de données. Utilisez la commande <b>reset session</b> pour arrêter l'exécution des applications de la session déconnectée, mais sachez que cela peut entraîner la perte de certaines données au cours de la session.
+
+ 	</li>
+
+	<li>
+
+    Le paramètre <b>/server</b> est obligatoire uniquement si vous exécutez la commande <b>tsdiscon</b> à partir d'un serveur distant.
+
+    </li>
+
+	<li>
+
+    La session de la console ne peut pas être déconnectée.
+
+    </li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+<p>Pour déconnecter la session en cours, tapez&nbsp;:</p>
+
+<p><b>tsdiscon</b></p>
+
+<p>Pour déconnecter la session 10, tapez&nbsp;:</p>
+
+<p><b>tsdiscon 10</b></p>
+
+<p>Pour déconnecter la session nommée TERM04, tapez&nbsp;:</p>
+
+<p><b>tsdiscon TERM04</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+

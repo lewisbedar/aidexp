@@ -1,0 +1,393 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Set</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Set</h1>
+
+
+
+<p>Permet d'afficher, de définir ou de supprimer des variables d'environnement.  Utilisée sans paramètres, la commande <b>set</b> affiche les paramètres d'environnement en cours.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>set </b>[[<b>/a</b> [<i>expression</i>]] [<b>/p</b> [<i>variable</i><b>=</b>]] <i>chaîne</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+	<dt><b>/a</b></dt>
+
+
+
+	<dd>Permet d'indiquer pour le paramètre <i>chaîne</i> une expression numérique qui est évaluée.</dd>
+
+
+
+	<dt><b>/p</b></dt>
+
+
+
+	<dd>Affecte au paramètre <i>variable</i> la valeur d'une ligne d'entrées.</dd>
+
+	
+
+	<dt><i>variable</i></dt>
+
+
+
+	<dd>Désigne la variable à définir ou à modifier.</dd>
+
+	
+
+	<dt><i>chaîne</i></dt>
+
+
+
+	<dd>Indique la chaîne à associer à la variable spécifiée.</dd>
+
+	
+
+	<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation de la commande <b>set</b> sur la console de récupération
+
+<p>La commande <b>set</b> est disponible, avec d'autres paramètres, à partir de la console de récupération.</p></li>
+
+	<li>Utilisation de caractères spéciaux
+
+<p>	Les caractères &lt;, &gt;, |, &amp;, ^ sont des caractères spéciaux de l'interpréteur de commandes et doivent être précédés soit de caractères d'échappement (^), soit être encadrés de guillemets lorsqu'ils sont utilisés dans le paramètre <i>chaîne</i> (par exemple lorsque le, <b>&quot;</b><i>Symbole<b>&amp;</b>EstContenuDansChaîne</i><b>&quot;</b>.  Si vous utilisez des guillemets pour encadrer une chaîne contenant l'un de ces caractères spéciaux, ces guillemets sont définis comme faisant partie de la valeur de la variable d'environnement.</p></li>
+
+	<li>Utilisation des variables d'environnement
+
+<p>    Les variables d'environnement sont utilisées pour contrôler le comportement de certains fichiers et programmes de commandes, ainsi que la présentation et le mode de fonctionnement de <noloc>Windows&nbsp;XP</noloc> et du sous-système <nobr>MS-DOS</nobr>. La commande <b>set</b> est souvent utilisée dans le fichier Autoexec.nt pour définir les variables d'environnement.</p> 
+
+    </li>
+
+    <li>
+
+    Affichage des paramètres d'environnement en cours
+
+	<p>Lorsque vous tapez la commande <b>set</b> sans paramètre, ce sont les paramètres d'environnement en cours qui sont affichés. Ceux-ci incluent généralement les variables d'environnement COMSPEC et PATH utilisées pour rechercher des programmes sur un disque. <noloc>Windows&nbsp;XP</noloc> utilise aussi les deux variables d'environnement PROMPT et DIRCMD.</p>
+
+    </li>
+
+    <li>
+
+    Utilisation de paramètres
+
+	<p>
+
+Lorsque vous spécifiez des valeurs pour une variable et une chaîne, la valeur de la variable indiquée est ajoutée à l'environnement et la chaîne est associée à cette variable. Si la variable existe déjà dans l'environnement, la nouvelle valeur de la chaîne se substitue à l'ancienne. </p>
+
+<p>
+
+Si vous ne spécifiez qu'une variable et un signe égal (sans chaîne) pour la commande <b>set</b>, la valeur de la chaîne associée à la variable est effacée (comme si la variable n'existait pas). </p>
+
+    </li>
+
+	<li>
+
+	Utilisation de l'option <b>/a</b> 
+
+	<p>
+
+Le tableau suivant présente les opérateurs autorisés avec l'option <b>/a</b> par ordre de priorité décroissante.</p>
+
+<table width="100%">
+
+<tr>
+
+<th>Opérateur</th>
+
+<th>Opération effectuée</th>
+
+</tr>
+
+<tr>
+
+<td>&lt; &gt;</td>
+
+<td>Groupement</td>
+
+</tr>
+
+<tr>
+
+<td>* / % + -</td>
+
+<td>Calcul</td>
+
+</tr>
+
+<tr>
+
+<td>&lt;&lt; &gt;&gt;</td>
+
+<td>Décalage logique</td>
+
+</tr>
+
+<tr>
+
+<td>&amp;</td>
+
+<td>ET au niveau du bit</td>
+
+</tr>
+
+<tr>
+
+<td>^</td>
+
+<td>OU exclusif au niveau du bit</td>
+
+</tr>
+
+<tr>
+
+<td>|</td>
+
+<td>OU au niveau du bit</td>
+
+</tr>
+
+<tr>
+
+<td><nobr>= *= /= %= += -= &amp;= ^= |= &lt;&lt;= &gt;&gt;=</nobr></td>
+
+<td>Attribution</td>
+
+</tr>
+
+<tr>
+
+<td>,</td>
+
+<td>Séparateur d'expression</td>
+
+</tr>
+
+</table>
+
+<p>
+
+Si vous utilisez des opérateurs logiques (&amp;&amp; ||) ou des nombres (%), vous devez mettre l'expression entre guillemets.  Toute chaîne non numérique dans l'expression est traitée comme un nom de variable d'environnement dont les valeurs sont converties en nombres avant d'être utilisées.  Si un nom de variable d'environnement est spécifié mais n'est pas défini dans l'environnement en cours, alors, la valeur zéro est allouée. Cela vous permet de faire des calculs avec les valeurs d'une variable d'environnement sans avoir à entrer le signe&nbsp;% pour obtenir ces valeurs.</p>
+
+<p>
+
+Si vous exécutez la commande <b>set /a</b> à partir de la ligne de commandes en dehors d'un script de commande, alors la valeur finale de l'expression est affichée.</p>
+
+<p>
+
+Les valeurs numériques sont des nombres décimaux, à moins qu'ils ne soient préfixés par 0&times; pour les valeurs hexadécimales ou par 0 pour la notation octale.  Donc, 0&times;12 équivaut à 18 et à 022. Notez que la notation octale peut être confuse. Par exemple, 08 et 09 ne sont pas valides car 8 et 9 ne sont pas des nombres valides en notation octale.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de l'option <b>/p</b> 
+
+	<p>
+
+	Vous n'êtes pas autorisé à inclure une chaîne d'invite de commandes.</p>
+
+	</li>
+
+	<li>
+
+	Prise en charge de l'expansion retardée de variables d'environnement
+
+	<p>
+
+La prise en charge de l'expansion retardée de variables d'environnement a été ajoutée.  Cette prise en charge est toujours désactivée par défaut mais elle peut être activée ou désactivée via l'option de ligne de commandes <b>cmd /v</b>.  </p>
+
+	</li>
+
+	<li>
+
+	Utilisation des extensions de commandes
+
+	<p>
+
+	Lorsque les extensions de commandes sont activées, ce qui est le cas par défaut, et que vous exécutez la commande <b>set</b> sans paramètres, celle-ci permet d'afficher toutes les variables d'environnement courantes. Si vous exécutez la commande <b>set</b> avec une valeur, elle affiche les variables qui correspondent à cette valeur.</p>
+
+	</li>
+
+	<li>
+
+	Utilisation de la commande <b>set</b> dans des fichiers de commandes
+
+	<p>
+
+Lorsque vous créez des fichiers de commandes, vous pouvez utiliser la commande <b>set </b> pour créer des variables et les utiliser tout comme vous utiliseriez des variables numérotées de <i>%0</i> à <i>%9</i>. Les variables <i>%0</i> à <i>%9</i> peuvent également être utilisées comme entrées pour la commande <b>set</b>. </p>
+
+	</li>
+
+	<li>
+
+	Appel d'une variable pour la commande <b>set</b> à partir d'un fichier de commandes
+
+	<p>
+
+Quand vous appelez une valeur de variable à partir d'un fichier de commandes, vous devez la placer entre des signes de pourcentage (%). Si, par exemple, votre programme de commandes crée une variable d'environnement nommée BAUD, vous pouvez utiliser la chaîne associée à BAUD comme un paramètre remplaçable, en tapant <b>%baud%</b> sur la ligne de commandes. </p>
+
+	</li>
+
+</ul>
+
+
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>
+
+Pour définir une variable d'environnement nommée TEST^1, tapez&nbsp;:</p>
+
+<p><b>set testVar=test^^1</b></p>
+
+<p>Pour définir une variable d'environnement nommées TEST&amp;1, tapez&nbsp;:</p>
+
+<p><b>set testVar=test^&amp;1</b></p>
+
+<p>La commande <b>Set</b> permet d'affecter à la valeur de la variable toutes les valeurs qui suivent le signe égal (=). Si vous tapez&nbsp;:</p>
+
+<p><b>set testVar=&quot;test^1&quot;</b></p>
+
+Vous obtenez le résultat suivant&nbsp;:
+
+<p><code>testVar=&quot;test^1&quot;</code></p>
+
+<p>
+
+Pour définir une variable d'environnement nommée INCLUDE de manière à lui associer la chaîne C:\Inc (répertoire Inc du disque&nbsp;C), tapez la commande suivante&nbsp;: </p>
+
+<p>
+
+<b>set include=c:\inc </b></p>
+
+<p>
+
+Pour utiliser la chaîne C:\Inc dans des fichiers de commandes, vous pouvez alors encadrer le nom INCLUDE par des signes de pourcentage (%). Incluez, par exemple, la commande suivante dans un fichier de commandes afin d'afficher le contenu du répertoire associé à la variable d'environnement INCLUDE&nbsp;: </p>
+
+<p>
+
+<b>dir %include% </b></p>
+
+<p>
+
+Lorsque cette commande est traitée, la chaîne C:\Inc se substitue à <b>%include%</b>. </p>
+
+<p>
+
+Vous pouvez aussi utiliser la commande <b>set</b> dans un programme de commandes qui ajoute un nouveau répertoire dans la variable d'environnement PATH. Par exemple&nbsp;:</p>
+
+<p><code>@echo off <br> rem ADDPATH.BAT ajoute un nouveau répertoire <br> rem à la variable d'environnement path. <br> set path=%1;%chemin% <br> set </code></p>
+
+<p>
+
+Lorsque les extensions de commandes sont activées, ce qui est le cas par défaut, et que vous exécutez la commande <b>set</b> avec une valeur, celle-ci permet d'afficher toutes les variables qui correspondent à cette valeur.  Par exemple, si vous tapez <b>set</b> <b>p</b> à l'invite de commandes, vous obtenez les résultats suivants&nbsp;:</p>
+
+<p><code>Path=C:\WINNT\system32;C:\WINNT;C:\WINNT\System32\Wbem<br> PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH<br> PROCESSOR_ARCHITECTURE=x86<br> PROCESSOR_IDENTIFIER=x86 Family 6 Model 8 Stepping 1, GenuineIntel<br> PROCESSOR_LEVEL=6<br> PROCESSOR_REVISION=0801<br> ProgramFiles=C:\Program Files<br> PROMPT=$P$G</code></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ntcmds_shelloverview.htm">Vue d&#x27;ensemble de l&#x27;interpréteur de commandes</a></li><li><a href="cmd.htm">Cmd</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+ 

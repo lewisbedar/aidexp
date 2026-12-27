@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Étiquetez-les</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Label</h1>
+
+
+
+<p>Crée, change ou supprime le nom de volume d'un disque.  Utilisé sans paramètres, <b>label</b> modifie le nom de volume en cours ou supprime le nom existant.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>label</b> [<i>Lecteur</i><b>:</b>][<i>Nom</i>]</nobr></p>
+
+
+
+<p><nobr><b>label</b> [<b>/MP</b>][<i>Volume</i>][<i>Nom</i>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+
+
+<dl>
+
+<dt><i>Lecteur</i><b>:</b></dt>
+
+
+
+<dd>Spécifie la lettre de lecteur (suivie d'un signe deux-points) du disque à nommer.</dd>
+
+
+
+<dt><i>Étiquette</i></dt>
+
+
+
+<dd>Spécifie le nom du volume.</dd>
+
+	
+
+<dt><b>/MP</b></dt>
+
+
+
+<dd>Spécifie que le volume doit être considéré comme un point de montage ou un nom de volume.</dd>
+
+	
+
+<dt><i>volume</i></dt>
+
+
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume. Si un nom de volume est spécifié, le paramètre <b>/MP</b> n'est pas nécessaire.</dd>
+
+	
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li><noloc>Windows</noloc> affiche le nom de volume dans la liste du répertoire. Si un numéro de série de volume existe, <noloc>Windows</noloc> l'affiche également.</li>
+
+<li>Messages de la commande Label
+
+<p>Si vous ne spécifiez pas de nom lorsque vous utilisez la commande <b>label</b>, celle-ci affiche un message au format suivant&nbsp;:</p>
+
+<code>
+
+<p>
+
+Le volume dans lecteur A est xxxxxxxxxxx <br> Le numéro de série du volume est xxxx-xxxx <br> Nom de volume (11 caractères, ENTRÉE pour ne rien mettre)&nbsp;?
+
+</p>
+
+</code>
+
+<p>Si le disque n'a pas de numéro de série, la partie &quot;Numéro de série du volume&quot; de ce message ne s'affiche pas.</p>
+
+<p>Vous pouvez taper le nom de volume souhaité ou appuyer sur ENTRÉE pour supprimer le nom existant. Si un disque est doté d'un nom et si vous appuyez sur ENTRÉE pour le supprimer, <b>label</b> affiche le message suivant&nbsp;:</p>
+
+<code>
+
+<p>Voulez-vous supprimer le nom du volume en cours (O/N) ?</p>
+
+<p>Appuyez sur O pour supprimer le nom ou sur N pour le conserver.</p></code>
+
+</li>
+
+<li>Restrictions applicables aux noms de volume
+
+<p>Un nom de volume peut comporter jusqu'à 32 caractères pour les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a> et jusqu'à 11 caractères pour les volumes <a class="glossaire" role="button" tabindex="0" title="Système de fichiers utilisé par MS-DOS et d&#x27;autres systèmes d&#x27;exploitation Windows pour organiser et gérer les fichiers. La table d&#x27;allocation de fichiers (FAT) est une structure de données créée par Windows lors du formatage d&#x27;un volume en utilisant les systèmes de fichiers FAT ou FAT32. Windows stocke les informations relatives à chaque fichier dans la FAT de façon à pouvoir retrouver le fichier ensuite.">FAT</a>. Il peut inclure des espaces, mais pas de tabulations.</p>
+
+<p>Les noms de volume FAT ne peuvent contenir aucun des caractères suivants&nbsp;:</p>
+
+<p><code>* ? / \ | . , ; : + =   [ ] &lt; &gt; &quot;</code></p>
+
+<p>Cette restriction ne s'applique pas aux volumes NTFS.</p>
+
+<p>Pour les volumes FAT, les noms de volumes sont stockés en majuscules même s'ils contiennent des lettres minuscules. Les noms de volume NTFS respectent et affichent la casse utilisée lors de la création du nom.</p></li>
+
+</ul>
+
+
+
+
+
+<h2>Exemple</h2>
+
+
+
+<p>Pour nommer une disquette placée dans le lecteur&nbsp;A et contenant des informations sur les ventes de juillet, tapez&nbsp;:</p>
+
+<p><b>label a:ventes-juillet</b></p>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="dir.htm">Dir</a></li><li><a href="vol.htm">Vol</a></li></ul></p>
+
+
+
+</body>
+
+</html>

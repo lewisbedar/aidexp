@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+    <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+        <title>Vue d'ensemble de la mise à niveau pour Message Queuing</title>
+        
+        
+        
+        
+        
+        
+        <link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+            <link rel="stylesheet" media="print" type="text/css" href="couaprint.css">
+                
+    </head>
+    <body>
+        <div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+        <h1><a name="H1_758331225"></a>Vue d'ensemble de la mise à niveau pour Message Queuing</h1>
+        <p>Cette rubrique offre une vue d'ensemble de la mise à niveau en Message Queuing&nbsp;3.0 à partir de MSMQ&nbsp;1.0, qui s'exécute sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> et <noloc>Windows&nbsp;95</noloc>, et à partir de Message Queuing&nbsp;2.0, qui s'exécute sur <noloc>Windows&nbsp;2000</noloc>.</p>
+        <p>Sur tous les ordinateurs <noloc>Windows&nbsp;95</noloc>, <noloc>Windows&nbsp;98</noloc> et <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, à l'exception des serveurs de contrôleurs MSMQ&nbsp;1.0, ainsi que sur les clients <noloc>Windows&nbsp;2000</noloc> et <noloc>Windows</noloc>, le logiciel Message Queuing est automatiquement mis à niveau au cours de l'installation de <noloc>Windows&nbsp;XP</noloc>. Le contrôleur principal d'entreprise (PEC) et les contrôleurs principaux de site (PSC) MSMQ&nbsp;1.0 sont mis à niveau à l'aide de l'Assistant Mise à niveau de Message Queuing, qui démarre automatiquement après l'exécution du programme d'installation de <noloc>Windows&nbsp;2000</noloc> Server et s'arrête avec l'Assistant Configurer Votre Serveur.</p>
+        <p class="important">Important</p>
+        <ul>
+            <li>
+                Avant d'utiliser l'Assistant Mise à niveau de Message Queuing, prenez connaissance de la configuration requise pour la mise à niveau et des remarques. Commencez en particulier par consulter <a id="specLoc" href="sag_msmqconcepts3_9.htm">Configuration requise et considérations concernant la mise à niveau de Message Queuing</a>, puis <a id="specLoc" href="sag_msmqconcepts3_10.htm#wr_UpgradingMSMQ10ControllerServers">Utilisation de l'Assistant Mise à niveau de Message Queuing</a>.</li>
+        </ul>
+        <p>Comme Message Queuing&nbsp;2.0, Message Queuing&nbsp;3.0 est compatible avec MSMQ&nbsp;1.0. Le <i>fonctionnement en mode mixte</i> fait référence à l'exécution concurrente de serveurs de contrôleurs MSMQ&nbsp;1.0 et de versions plus récentes du logiciel serveur dans un domaine après mise à niveau du PEC. Le processus de mise à niveau de tous les serveurs de contrôleurs MSMQ&nbsp;1.0 (PEC, PSC et BSC et des contrôleurs secondaires de site (BSC)) en serveurs Message Queuing dans votre société est appelé <i>migration</i>.</p>
+        <p>Certains éléments de MSMQ&nbsp;1.0 ont des homologues portant d'autres noms dans Message Queuing&nbsp;2.0 et 3.0. Le tableau suivant répertorie ces éléments et leurs homologues dans la version actuelle de Message Queuing&nbsp;:</p>
+        <table>
+            <tr>
+                <th>
+                    Version pour <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>
+                </th>
+                <th>
+                    Version actuelle</th>
+                <th>
+                    Commentaires</th>
+            </tr>
+            <tr>
+                <td><noloc>Microsoft</noloc> Message Queue Server (MSMQ) ou MSMQ&nbsp;1.0</td>
+                <td>Message Queuing&nbsp;3.0</td>
+                <td>Message Queuing&nbsp;3.0 peut être appelé MSMQ&nbsp;3.0 dans la documentation et les sources externes.</td>
+            </tr>
+            <tr>
+                <td>Entreprise MSMQ</td>
+                <td>Forêt <noloc>Windows&nbsp;2000</noloc></td>
+                <td>Vous ne pouvez pas effectuer la migration de plusieurs entreprises MSMQ&nbsp;1.0 vers une seule forêt <noloc>Windows&nbsp;2000</noloc>.</td>
+            </tr>
+            <tr>
+                <td>Site MSMQ</td>
+                <td>Site <noloc>Windows&nbsp;2000</noloc></td>
+                <td>Il n'existe plus de sites spécifiques à MSMQ.</td>
+            </tr>
+            <tr>
+                <td>Liaison de site MSMQ</td>
+                <td>Lien de routage</td>
+                <td>Un lien de routage définit l'itinéraire de connectivité entre deux sites.</td>
+            </tr>
+            <tr>
+                <td>MQIS</td>
+                <td>Active Directory</td>
+                <td>Message Queuing est désormais entièrement intégré à Active Directory.</td>
+            </tr>
+            <tr>
+                <td>Réseau connecté</td>
+                <td><i>aucun</i></td>
+                <td>Les réseaux connectés ne sont plus utilisés.</td>
+            </tr>
+            <tr>
+                <td>réseau étranger connecté</td>
+                <td><i>site étranger</i></td>
+                <td>Un réseau étranger connecté est mis à niveau en site étranger sur <noloc>Windows&nbsp;2000</noloc>.</td>
+            </tr>
+            <tr>
+                <td>Serveur des contrôleurs MSMQ (ou MQIS)</td>
+                <td>Serveur Message Queuing avec routage activé, ou serveur de routage</td>
+                <td>Les serveurs de contrôleurs MSMQ, qui assuraient à la fois les services de routage et d'annuaire, comprenaient le contrôleur principal d'entreprise (PEC), les contrôleurs principaux de site (PSC), et les contrôleurs secondaires de site (BSC). Un serveur Message Queuing doit s'exécuter sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> si vous devez fournir des services d'annuaire pour les objets Message Queuing à des ordinateurs exécutant MSMQ&nbsp;1.0 et&nbsp;2.0.</td>
+            </tr>
+            <tr>
+                <td>Serveur de routage MSMQ</td>
+                <td>Serveur Message Queuing avec routage activé, ou serveur de routage</td>
+                <td>Les serveurs de routage peuvent être configurés en tant que serveurs de routage d'entrée ou de sortie ou encore de portails de site.</td>
+            </tr>
+            <tr>
+                <td>Client indépendant MSMQ (s'exécutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> Server)</td>
+                <td>Serveur Message Queuing sans routage activé</td>
+                <td>Un serveur Message Queuing sans routage activé sur un contrôleur qui n'est pas un contrôleur de domaine fournit la même fonctionnalité qu'un client indépendant MSMQ s'exécutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> Server.</td>
+            </tr>
+            <tr>
+                <td>Client indépendant MSMQ (s'exécutant sur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> Workstation, <noloc>Windows&nbsp;95</noloc> ou <noloc>Windows&nbsp;98</noloc>)</td>
+                <td>Client indépendant</td>
+                <td>Seul un client indépendant peut être installé sur des ordinateurs qui exécutent <noloc>Windows&nbsp;XP Professional</noloc>.</td>
+            </tr>
+            <tr>
+                <td>Client dépendant MSMQ</td>
+                <td>Client dépendant</td>
+                <td>Les nouvelles fonctions proposées par la version actuelle, telles que le transport HTTP, les déclencheurs Message Queuing et l'envoi de messages vers plusieurs destinations, ne sont pas accessibles aux clients dépendants.</td>
+            </tr>
+            <tr>
+                <td>Explorateur MSMQ</td>
+                <td><a class="glossaire" role="button" tabindex="0" title="Type d&#x27;outil que vous pouvez ajouter à une console prise en charge par la console MMC (Microsoft Management Console). Un composant logiciel enfichable autonome peut être ajouté de lui-même tandis qu&#x27;un composant logiciel enfichable d&#x27;extension ne peut être ajouté que pour étendre la fonction d&#x27;un autre composant logiciel enfichable.">Composants logiciels enfichables</a> <noloc>Microsoft</noloc> Management Console (MMC)</td>
+                <td>Les composants logiciels enfichables utilisés pour l'administration de Message Queuing comprennent la Gestion de l'ordinateur, les Utilisateurs et ordinateurs Active Directory et les Sites et services Active Directory.</td>
+            </tr>
+        </table>
+        <p>Pour plus d'informations sur les termes et les concepts utilisés dans MSMQ&nbsp;1.0, consultez <i><noloc>Microsoft</noloc> Message Queue Server Administrator's Guide</i>.</p>
+        <p class="note">Remarque</p>
+        <ul>
+            <a name="UL_758335197"></a>
+            <li>
+                Pour obtenir des informations sur les considérations relatives au pare-feu Windows pour Message&nbsp;Queuing, consultez <a id="specLoc" href="sag_msmqconcepts3_1a.htm">Pare-feu Windows et Message&nbsp;Queuing</a>.
+            </li>
+        </ul>
+    </body>
+</html>

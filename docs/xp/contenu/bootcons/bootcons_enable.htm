@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Enable</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+<a name="bootcons_enable"></a>
+
+<h1>Enable</h1>
+
+<p>
+
+Active un <a class="glossaire" role="button" tabindex="0" title="Programme, routine ou processus qui exécute une fonction système déterminée en vue de prendre en charge d&#x27;autres programmes, plus particulièrement à un bas niveau (proche du matériel). Lorsque des services sont fournis par l&#x27;intermédiaire d&#x27;un réseau, ils peuvent être publiés dans Active Directory, afin de faciliter l&#x27;utilisation et l&#x27;administration assujetties à un service. Parmi les services, citons le service Gestionnaire de comptes de sécurité, le service de réplication de fichiers et le service de routage et d&#x27;accès distant.">service</a> du système Windows&nbsp;XP, Windows&nbsp;2000 ou Windows&nbsp;NT&nbsp;4.0  ou un <a class="glossaire" role="button" tabindex="0" title="Programme qui permet à un périphérique spécifique, comme un modem, un adaptateur réseau ou une imprimante de communiquer avec le système d&#x27;exploitation. Tout périphérique installé sur votre système ne peut être utilisé par Windows que lorsque le pilote approprié a été installé et configuré. &lt;p&gt;Si un périphérique est répertorié dans la liste de compatibilité matérielle (HCL), un pilote est généralement fourni avec Windows. Les pilotes de périphériques se chargent automatiquement (pour tous les périphériques activés) au démarrage de l&#x27;ordinateur, et s&#x27;exécutent ensuite de manière invisible.&lt;/p&gt;">pilote de périphérique</a>. La commande <b>enable</b> n'est disponible que si vous utilisez la <a class="glossaire" role="button" tabindex="0" title="Interface de ligne de commande qui propose un jeu restreint de commandes d&#x27;administration utiles pour réparer un ordinateur.">console de récupération</a>.</p>
+
+<p>
+
+<b>enable</b> {<i>nom_du_service</i> | <i>nom_du_pilote_de_périphérique</i>} [<i>type_de_démarrage</i>]</p>
+
+<p>
+
+<b>Paramètres</b></p>
+
+<p>
+
+<i>nom_du_service</i></p>
+
+<p>
+
+Nom du service système que vous souhaitez activer.</p>
+
+<p>
+
+<i>nom_du_pilote_de_périphérique</i></p>
+
+<p>
+
+Nom du pilote de périphérique que vous souhaitez activer.</p>
+
+<p>
+
+<i>type_de_démarrage</i></p>
+
+<p>
+
+Type de démarrage que vous souhaitez désigner pour le service ou le pilote de périphérique. Les types de démarrage valides sont&nbsp;:</p>
+
+<ul>
+
+<li>SERVICE_BOOT_START</li>
+
+<li>SERVICE_SYSTEM_START</li>
+
+<li>SERVICE_AUTO_START </li>
+
+<li>SERVICE_DEMAND_START</li>
+
+</ul>
+
+<p><b>Exemple</b></p>
+
+<p>L'exemple suivant définit le type de démarrage Automatique ou SERVICE_AUTO_START&nbsp;pour le service Eventlog&nbsp;:</p>
+
+<p><b>enable eventlog service_auto_start</b></p>
+
+
+
+<p class="note">Remarques</p>
+
+<ul>
+
+    <li>
+
+    Si vous n'indiquez pas de type de démarrage, la commande <b>enable</b> prend en compte le type de démarrage en cours pour le service ou le pilote de périphérique que vous avez spécifié dans <i>nom_du_service</i>.
+
+    </li>
+
+	
+
+	<li>Lorsque vous utilisez la commande <b>enable</b> pour changer un type de démarrage, le nom du type de démarrage précédent s'affiche à l'écran. Il est recommandé de noter ce nom quelque part pour le cas où vous seriez contraint de restaurer le type de démarrage d'origine.</li>
+
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="recovery_console_overview.htm">Vue d&#x27;ensemble de la console de récupération</a></li><li><a href="recovery_run_console.htm">Démarrer l&#x27;ordinateur et utiliser la console de récupération</a></li><li><a href="recovery_install_console.htm">Installer la console de récupération comme option de démarrage</a></li><li><a href="recovery_delete_console.htm">Supprimer la console de récupération</a></li><li><a href="../ntcmds/ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

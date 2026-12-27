@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Type et remise de messages</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758327221"></a>Type et remise de messages</h1>
+
+<p>Dans le contexte de Message Queuing, les messages se composent d'un corps et d'un ensemble de propriétés. Les corps des messages peuvent contenir du texte ou toute autre forme d'informations binaires et peuvent être cryptés. La plupart des propriétés du message sont indiquées par un programme par les applications Message Queuing. Certaines propriétés, par exemple l'<a class="glossaire" role="button" tabindex="0" title="Structure de données de longueur variable qui identifie les comptes d&#x27;utilisateur, de groupe et d&#x27;ordinateur. Chaque compte du réseau reçoit un SID personnel au moment de sa création. Les processus internes de Windows se réfèrent au SID d&#x27;un compte plutôt qu&#x27;à son nom d&#x27;utilisateur ou de groupe.">ID de sécurité (SID)</a> et l'ID de message, sont spécifiées par Message Queuing. Les propriétés du message ne peuvent pas être cryptées. Un message, y compris le corps et toutes les propriétés spécifiées, ne peut pas avoir une taille supérieure à 4&nbsp;mégaoctets (Mo).</p>
+
+<p>Les messages peuvent être authentifiés ainsi que cryptés. Pour plus d'informations sur l'authentification des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_4.htm#wr_messageauthentication">Authentification du message</a>. Pour plus d'informations sur le cryptage des messages, consultez <a id="specLoc" href="sag_msmqconcepts5_5.htm">Cryptage pour Message Queuing</a>.</p> 
+
+<p>Les messages peuvent être différenciés selon leur type, la priorité et la méthode de remise. Les sections suivantes décrivent ces concepts.</p>
+
+<h2><a name="wr_messageclass">Type de message</a></h2>
+
+<p>Le type du message, également appelé classe du message, indique la fonction ou la disposition d'un message. Les types de messages suivants sont pris en charge&nbsp;:</p>
+<ul>
+<li><b>Messages normaux</b>. Tous les messages créés par les applications Message Queuing sont des messages normaux. Les messages normaux peuvent être envoyés à des files d'attente publiques, privées ou de lettres mortes transactionnelles et non transactionnelles, et les copies des messages normaux, qui sont elles-mêmes des messages normaux, peuvent être envoyées aux journaux lorsque la journalisation source ou cible est activée. Les messages normaux ne contiennent pas d'informations sur l'état&nbsp;; ces informations sont contenues dans les messages d'accusé de réception, de rapport ou de réponse.</li>
+
+<li><b>Messages d'accusé de réception</b>. Les messages d'accusé de réception indiquent l'état des messages normaux. Ces messages sont des messages non transactionnels qui sont envoyés aux <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui stocke les messages d&#x27;accusé de réception.">files d'attente d'administration</a> spécifiées dans les messages d'origine par l'application émettrice. Les messages d'accusé de réception peuvent être positifs ou négatifs. Un message d'accusé de réception positif indique que le message d'origine est arrivé dans la file d'attente cible et/ou qu'il a été reçu (c'est-à-dire supprimé par l'application réceptrice). Un message d'accusé de réception négatif indique le message d'origine n'a pas atteint la file d'attente cible avant l'expiration de son TTRQ (délai pour atteindre la file d'attente) ou qu'il n'a pas atteint la file d'attente cible pour une raison particulière et/ou qu'il n'a pas été reçu avant l'expiration de son TTBR (délai imparti pour la réception) ou qu'il n'a pas été reçu pour une raison particulière.</li>
+
+<li><b>Messages de rapport</b>. Les messages de rapport indiquent la route suivie par un message entre l'ordinateur source (avec suivi de routage activé) et sa destination sur un ordinateur distant. Les messages de rapport sont envoyés à la <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente contenant les messages des rapports sur l&#x27;ordinateur source. Les files d&#x27;attente de rapports peuvent être utilisés lors de l&#x27;envoi de messages tests et de recherche de routes de messages.">file d'attente de rapports</a> d'un ordinateur source pour tous les messages envoyés depuis cet ordinateur avec l'indicateur de suivi de routage activé, ou les messages de test uniquement.</li>
+<li><b>Messages de réponses</b>. Les messages de réponses sont des messages envoyés par une application réceptrice aux <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente crée par l&#x27;application émettrice et utilisée par l&#x27;application réceptrice pour répondre aux messages. Une application peut, par exemple, envoyer un message de réponse à une file d&#x27;attente de réponses chaque fois qu&#x27;elle reçoit un message.">files d'attente de réponses</a> spécifiées par une application émettrice.</li>
+</ul>
+
+<p>Pour plus d'informations sur les différents types de files d'attente vers lesquelles les messages peuvent être envoyés, consultez <a id="specLoc" href="sag_msmqconcepts1_3.htm">Type de file d'attente</a>.</p>
+
+<p>Pour plus d'informations sur les différentes raisons qui peuvent être spécifiées dans la classe du message pour expliquer pourquoi les messages n'atteignent pas leur file d'attente cible ou ne sont pas reçus, consultez le Message Queuing SDK. Pour plus d'informations sur l'accès à Message Queuing SDK, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts_other_info.htm#wr_msmqsdk">Kit de développement de plate-forme <noloc>Microsoft</noloc></a>.</p>
+
+<h2><a name="H2_758335026"></a><a name="wr_Messageroutingpriority">Priorité du message</a></h2>
+
+<p>L'ordre dans lequel les messages sont envoyés à une file d'attente sur l'ordinateur de destination, leur <i>priorité</i>, est déterminé par la priorité de la file d'attente (également appelée <a class="glossaire" role="button" tabindex="0" title="Priorité qui détermine l&#x27;ordre de planification des threads d&#x27;un processus pour le processeur. Utilisez le Gestionnaire des tâches pour afficher et modifier les priorités de base. &lt;p&gt;Pour Message Queuing, une propriété qui spécifie la priorité de la file d&#x27;attente dans une file d&#x27;attente publique. Vous pouvez définir la priorité de base entre -32 768 et 32 767 ; la priorité par défaut étant 0. Les files d&#x27;attente privées ne prennent pas en charge la priorité de base. Message Queuing achemine et remet d&#x27;abord les messages par rapport à la priorité de base, puis ensuite par rapport à la priorité des messages.&lt;/p&gt;">priorité de base</a>), puis par la priorité du message. La priorité de la file d'attente pour les files d'attente publiques répertoriées dans Active Directory peut être comprise entre -32768 et 32767. La priorité par défaut de la file d'attente est égale à&nbsp;0. Les applications Message Queuing définissent la priorité des messages non transactionnels entre 0 et 7, où 7 représente la priorité la plus élevée. Le niveau de priorité des messages transactionnels est toujours égal à la valeur par défaut (0).</p>
+
+<p>Les messages sont envoyés sur des files d'attente publiques en fonction de la somme de la priorité de la file d'attente de destination et de la priorité de chaque message. Les messages dont la valeur résultante de la priorité est la plus élevée sont envoyés en premier.</p>
+
+<p>Les <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing, file d&#x27;attente qui n&#x27;est pas publiée dans Active Directory et qui n&#x27;est accessible qu&#x27;aux applications qui peuvent accéder au nom de format complet du nom de la file d&#x27;attente.">files d'attente privées</a> ne prennent pas en charge la priorité de la file d'attente. Les messages sont envoyés aux files d'attente privées en fonction de la priorité du message.</p>
+
+<h2><a name="wr_expressandrecoverabledelivery">Remise du message</a></h2>
+
+<p>Deux méthodes élémentaires de remise des messages sont prises en charge&nbsp;: rapide et récupérable. Le choix entre ces méthodes dépend de ce vous souhaitez obtenir&nbsp;: performances accrues avec une utilisation minimale des ressources (remise rapide) ou fiabilité et récupération après une défaillance (remise récupérable). La méthode de remise des messages est définie à l'aide d'un programme par l'application émettrice. La messagerie récupérable peut également être divisée entre messagerie transactionnelle et non transactionnelle.</p>
+
+<h3><a name="wr_expressmessages">Messagerie rapide</a></h3>
+
+<p>L'utilisation de la messagerie rapide signifie que les messages sont stockés dans la mémoire vive lors du routage et de la remise, ce qui permet d'obtenir des performances très rapides mais aucune récupération si l'un des ordinateurs par lequel le message transite subit une défaillance. Il est à noter que les messages rapides sont perdus lorsque le service Message Queuing est arrêté.</p>
+
+<p>L'accumulation de trop de messages rapides dans la mémoire vive pourrait provoquer une surutilisation des fichiers d'échange, ce qui peut entraîner la dégradation des performances. Il n'est pas recommandé de stocker un nombre de messages rapides supérieur au nombre que la mémoire physique peut contenir.</p>
+
+<p>Cependant, les messages rapides peuvent subsister après une panne réseau. Par exemple, si une application Message Queuing envoie des messages rapides par l'intermédiaire d'un <a class="glossaire" role="button" tabindex="0" title="Pour Message Queuing (également appelé MSMQ), ordinateur qui offre la mise en file d&#x27;attente des messages, le routage et les services d&#x27;annuaires aux ordinateurs clients. Les serveurs Message Queuing permettent de : &lt;ul&gt; &lt;li&gt;offrir le routage des messages et la concentration des sessions aux clients indépendants ;&lt;/li&gt; &lt;li&gt;offrir le routage des messages entre les sites sur des liens de routage ;&lt;/li&gt; &lt;li&gt;créer des files d&#x27;attente et stocker les messages pour les clients dépendants ;&lt;/li&gt; &lt;li&gt;accéder aux informations dans Active Directory (en cas d&#x27;installation sur un contrôleur de domaine Windows).&lt;/li&gt; &lt;/ul&gt;">serveur Message Queuing</a> et que la liaison réseau entre le serveur Message Queuing et l'ordinateur de destination échoue, le serveur Message Queuing continue de stocker les messages en mémoire. Toutefois, si un serveur Message Queuing tombe en panne avant que la liaison ait pu être rétablie, les messages rapides sont perdus.</p>
+
+<p class="caution">Attention</p>
+<ul>
+    <li>Si vous exécutez Message Queuing dans un cluster serveur, les messages rapides seront perdus au cours du basculement d'un nœud à un autre.</li>
+</ul>
+
+<h3><a name="wr_recoverablemessages">Message récupérable</a></h3>
+
+<p>La messagerie récupérable signifie que les messages sont écrits sur le disque au cours du routage et de la remise, ce qui ralentit la remise par rapport à la messagerie rapide, mais qui est utile lorsque les pannes ne sont pas tolérées ou lorsque les ordinateurs s'arrêtent alors que les messages se trouvent toujours dans les files d'attente (par exemple, pour les clients mobiles sur des ordinateurs portables). Si un ordinateur tombe en panne ou est arrêté lors de l'envoi d'un message, le message est stocké sur le disque. Lorsque l'ordinateur est redémarré et que le service Message Queuing redémarre, le processus d'envoi est automatiquement repris.</p>
+
+<p>Tous les messages récupérables sont stockés sur disque dans des fichiers mappés en mémoire. Des gains de performance peuvent être réalisés en utilisant plusieurs disques physiques pour stocker les messages récupérables. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts2_2.htm#wr_disksubsystemrequirements">Considérations relatives au disque</a>.</p>
+
+<h3><a name="wr_transactionalmessaging">Messagerie transactionnelle</a></h3>
+
+<p>Les messages transactionnels sont des messages envoyés ou reçus au cours d'une transaction. Une transaction est une action ou une série d'actions qui fait passer un système d'un état cohérent à un autre. Les transactions sont caractérisées par leur propriétés ACID (atomicité, cohérence, isolation, durabilité).</p>
+<ul>
+<li><b>Atomicité.</b> L'atomicité fait référence au comportement «&nbsp;tout ou rien&nbsp;» de la transaction. Lorsqu'une transaction se compose d'une série d'actions, toutes les actions sont traitées comme une seule opération qui est soit exécutée avec succès soit pas exécutée du tout.</li>
+<li><b>Cohérence.</b> Les transactions font passer un système d'un état valide à un autre.</li>
+<li><b>Isolation.</b> Plusieurs transactions exécutées simultanément n'ont pas d'effet l'une sur l'autre au cours de leur exécution. Pour chaque transaction, les autres transactions sont exécutées avant ou après elle.</li>
+<li><b>Durabilité.</b> Une fois les transactions exécutées, leurs effets sont permanents malgré les éventuelles pannes systèmes ou réseau.</li> 
+</ul>
+
+<p>Dans Message Queuing, une transaction ne peut comprendre qu'une seule <i>unité de travail</i>, comme envoyer des messages ou recevoir des messages. Par conséquent, le même message ne peut pas être envoyé et reçu au cours d'une seule transaction.</p>
+
+<p>Toutes les transactions Message Queuing nécessitent l'exécution du <i>protocole de validation à deux phases</i>. Prenons par exemple une transaction de messagerie simple composée de toutes les actions devant être effectuées lorsqu'une application émettrice envoie un message à une file d'attente de destination. Au cours de la première phase, Message Queuing vérifie si toutes les actions peuvent être effectuées ou non. Si tel est le cas, Message Queuing <i>valide</i> la transaction et envoie le message à la file d'attente. Dans le cas contraire, si l'une de ces actions ne peut pas être effectuée, Message Queuing <i>abandonne</i> la transaction et annule tous les effets de la transaction. Lorsque la transaction est validée, le message est mis en attente de livraison. Le message est ensuite remis à la file d'attente de destination une seule fois.</p>
+
+<p>Une transaction peut également consister en l'envoi de plusieurs messages. Dans ce cas, tous les messages sont transmis dans l'ordre dans lequel ils ont été envoyés (si la transaction est validée), ou aucun des messages n'est transmis (si la transaction est abandonnée). Si plusieurs messages sont envoyés à la même file d'attente, Message Queuing garantit qu'ils arrivent à la file d'attente de destination en une seule fois et dans l'ordre dans lequel ils ont été envoyés au cours de la transaction.</p>
+
+<p>Les messages devant être livrés dans l'ordre dans lequel ils ont été envoyés appartiennent au même <i>flux de messages</i>. Tous les messages d'un flux possèdent un <i>numéro de séquence</i>, identifiant le message au sein du flux, et un numéro précédent identifiant le message précédent dans le flux. Le numéro précédent du premier message du flux est toujours égal à zéro.</p>
+
+<p>De même, une transaction peut consister à supprimer plusieurs messages dans une file d'attente. Les messages sont supprimés de la file d'attente uniquement si et lorsque la transaction a été validée. Dans le cas contraire, ils sont renvoyés à la file d'attente où ils pourront être lus au cours d'une autre transaction.</p>
+
+<p>De plus, Message Queuing garantit que les messages envoyés au cours de transactions successives initiées à partir du même ordinateur vers la même file d'attente de destination arriveront dans l'ordre dans lequel les transactions ont été validées. Par ailleurs, à l'instar de l'envoi des messages transactionnels, chaque message, s'il arrive à la file de destination, arrivera exactement une fois.</p>
+
+<p>La messagerie transactionnelle est plus lente que la messagerie non transactionnelle car les messages sont écrits sur le disque plusieurs fois et davantage de ressources sont nécessaires. Les messages transactionnels ne peuvent être envoyés que dans des files d'attente transactionnelles sur l'ordinateur local ou distant (et les messages non transactionnels ne peuvent pas être envoyés dans des files d'attente transactionnelles). Les messages reçus au cours d'une transaction ne peuvent être récupérés qu'à partir d'une file d'attente transactionnelle locale. Toutefois, les messages peuvent être récupérés dans des opérations non transactionnelles à partir de files d'attente transactionnelles locales et distantes.</p>
+
+<p>En règle générale, l'implémentation d'une messagerie transactionnelle&nbsp;peut se faire de deux manières&nbsp;:</p>
+<ul>
+<li>Sous forme de transactions externes (en deux phases), qui sont coordonnées par <a class="glossaire" role="button" tabindex="0" title="Gestionnaire de transactions qui coordonne les transactions réparties entre plusieurs gestionnaires de ressources, notamment Message Queuing et Microsoft SQL Server. MS DTC est automatiquement installé en même temps que Message Queuing."><noloc>Microsoft</noloc> Distributed Transaction Coordinator (DTC)</a>, qui fait désormais partie des Component Services (anciennement appelé Transaction Server). Le DTC est automatiquement installé sur chaque ordinateur lors de l'installation de Message Queuing.</li>
+
+<li>Sous forme de transactions internes (une seule phase), qui sont coordonnées par Message Queuing.</li>
+</ul>
+
+<p>Les transactions externes sont utilisées si des ressources autres que celles pouvant être fournies par Message Queuing doivent faire partie de la transaction. Message Queuing sert alors de <i>gestionnaire des ressources</i> contrôlé par le DTC. En utilisant le DTC comme <i>gestionnaire des transactions</i> pour Message Queuing, des applications basées sur les transactions peuvent être implémentées, garantissant que les actions échouent ou réussissent toutes. Par exemple, une application Message Queuing peut envoyer un message et mettre à jour une base de données dans la même transaction. Le DTC garantit que les deux actions réussiront (les deux actions sont validées) ou qu'aucune des deux actions ne sera exécutée (les deux actions sont abandonnées).</p>
+
+<p>Vous pouvez utiliser des transactions externes pour envoyer ou recevoir un message qui fait partie d'une opération de ressource compatible COM et envoyer ou recevoir plusieurs messages qui font partie d'une seule transaction.</p>
+
+<p>Dans la mesure où la surcharge est moindre, les transactions internes s'exécutent plus rapidement que les transactions externes coordonnées par le DTC. Il est conseillé d'utiliser les transactions internes si vous n'avez pas besoin de coordonner les opérations Message Queuing avec des opérations impliquant des ressources externes nécessitant l'utilisation du DTC. Message Queuing fournit un coordinateur de transactions qui ne prend en charge que lui-même en tant que gestionnaire de ressources.</p>
+
+<p>Vous pouvez utiliser des transactions internes pour&nbsp;effectuer les opérations suivantes&nbsp;:</p>
+<ul><a name="UL_758337548"></a>
+<li>Assurer qu'un message est remis une seule fois (<i>transaction unique</i>).</li>
+<li>Assurer que tous les messages envoyés par un ordinateur à un autre ordinateur sont remis dans l'ordre (<i>remise dans l'ordre</i>).</li>
+
+<li>En utilisant des accusés de réception, confirmer que la transaction est réussie (les messages ont été reçus). Vous pouvez également utiliser des accusés de réception pour confirmer que les messages ont atteint (ou ont été supprimés) la file d'attente de destination.</li>
+</ul>
+
+<p>Pour plus d'informations sur <noloc>Microsoft</noloc> DTC, consultez&nbsp;<a id="specLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisation des services de composants</a>.</p> 
+
+<p>Lorsque des messages transactionnels sont envoyés par transport HTTP depuis le réseau interne d'une société vers l'Internet, la file d'attente locale de commande de l'expéditeur doit être mappée sur un nom externe pour diriger les messages d'accusé de réception de commande des destinataires vers leur destination appropriée.</p>
+
+
+</body>
+</html>

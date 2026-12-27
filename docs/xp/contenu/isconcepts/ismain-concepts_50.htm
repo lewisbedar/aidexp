@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+           "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+<title>Op&eacute;rateurs relationnels</title> <link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"> <link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+<body>
+<h1><a name="ismain-concepts_50">Op&eacute;rateurs relationnels</a></h1>
+<p>Vous pouvez, dans vos requ&ecirc;tes, utiliser des op&eacute;rateurs relationnels pour trouver des documents dont les valeurs de propri&eacute;t&eacute; correspondent &agrave; une relation d&eacute;finie. Par exemple, vous pouvez utiliser des requ&ecirc;tes relationnelles pour trouver tous les documents dont la taille d&eacute;passe 100&nbsp;000&nbsp;octets ou qui ont &eacute;t&eacute; cr&eacute;&eacute;s jusqu'au 1er janvier 1999 inclus.</p>
+<p>Le tableau suivant fournit une explication sur les op&eacute;rateurs relationnels.</p>
+<table>
+<tr>
+<th>Op&eacute;rateur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>&nbsp;&lt;</td>
+<td>Inf&eacute;rieur &agrave;</td>
+</tr>
+<tr>
+<td>&nbsp;&lt;=</td>
+<td>Inf&eacute;rieur ou &eacute;gal &agrave;</td>
+</tr>
+<tr>
+<td>&nbsp;=</td>
+<td>&Eacute;gal &agrave;</td>
+</tr>
+<tr>
+<td>&nbsp;&gt;=</td>
+<td>Sup&eacute;rieur ou &eacute;gal &agrave;</td>
+</tr>
+<tr>
+<td>&nbsp;&gt;</td>
+<td>Sup&eacute;rieur &agrave;</td>
+</tr>
+<tr>
+<td>&nbsp;!=</td>
+<td>Diff&eacute;rent de</td>
+</tr>
+</table>
+<p>Le tableau ci-dessous fournit quelques exemples des formes longue et courte de requ&ecirc;tes utilisant des op&eacute;rateurs relationnels.</p>
+<table>
+<tr>
+<th>Forme longue</th>
+<th>Forme courte</th>
+<th>R&eacute;sultat</th></tr>
+<tr>
+<td>{prop name=DocPageCount} &gt;6 {/prop}</td>
+<td>@DocPageCount&gt;6</td>
+<td>Documents comportant plus de 6 pages.</td>
+</tr>
+</table>
+<p class="note">Remarque</p>
+<ul>
+<li> Dans le service d'indexation, la requ&ecirc;te <b>@contents&nbsp;=&nbsp;text</b> est incorrecte dans la mesure o&ugrave; la propri&eacute;t&eacute; <b>Contents</b> ne prend pas en charge les requ&ecirc;tes relationnelles.
+</li>
+</ul>
+<p>Les comparaisons relationnelles s'appliquent &agrave; la plus r&eacute;cente propri&eacute;t&eacute; d&eacute;finie. Les requ&ecirc;tes suivantes sont &eacute;quivalentes&nbsp;:</p> <b>@DocPageCount&gt;6AND&lt;10<br> @DocPageCount&gt;6AND@DocPageCount&lt;10</b>
+<h2><a name="H2_126334918"></a>Op&eacute;rateurs relationnels et vecteurs</h2>
+<p>Lorsque les op&eacute;rateurs relationnels sont utilis&eacute;s avec des suites de valeurs plac&eacute;es dans un ordre donn&eacute;, appel&eacute;es vecteurs, la condition d&eacute;finie par l'op&eacute;rateur est appliqu&eacute;e &agrave; chacun des &eacute;l&eacute;ments du vecteur. La relation entre les vecteurs est vraie (elle produit des r&eacute;sultats) si toutes les comparaisons prises individuellement sont accept&eacute;es.</p>
+<p>Voyons, par exemple, les deux vecteurs suivants&nbsp;:</p>
+<p class="indent2"> A (a1; a2; a3)
+</p>
+<p class="indent2"> B (b1; b2; b3)
+</p>
+<p>La relation A&gt;B est vraie uniquement si les conditions a1&gt;b1, a2&gt;b2 et a3&gt;b3 sont remplies.</p>
+<p>Si un vecteur comporte un plus grand nombre d'&eacute;l&eacute;ments que l'autre, la comparaison n'est effectu&eacute;e que sur les &eacute;l&eacute;ments correspondants. Il n'est pas tenu compte des autres.</p>
+<h2><a name="H2_126335545"></a>Op&eacute;rateurs AllOf et SomeOf</h2>
+<p>Vous pouvez utiliser les op&eacute;rateurs <b>AllOf</b> (<b>^a</b>) et <b>SomeOf</b> (<b>^s</b>) conjointement aux op&eacute;rateurs relationnels lorsque vous effectuez des comparaisons de propri&eacute;t&eacute;s vectorielles. Avec l'op&eacute;rateur AllOf, la comparaison entre tous les &eacute;l&eacute;ments du vecteur situ&eacute; &agrave; gauche de l'op&eacute;rateur relationnel et tous les &eacute;l&eacute;ments du vecteur situ&eacute; du c&ocirc;t&eacute; droit doit &ecirc;tre accept&eacute;e. Avec l'op&eacute;rateur SomeOf, la condition doit &ecirc;tre remplie pour au moins un des &eacute;l&eacute;ments de vecteur pour que la proposition soit accept&eacute;e.</p>
+<p>Voyons les exemples suivants&nbsp;:</p>
+<table>
+<tr>
+<th>Condition</th>
+<th>R&eacute;sultat</th>
+</tr>
+<tr>
+<td>(1,2,3)^a&gt;(1,2)</td>
+<td>L'in&eacute;galit&eacute; n'est pas vraie parce que le premier &eacute;l&eacute;ment du c&ocirc;t&eacute; gauche n'est pas sup&eacute;rieur au premier &eacute;l&eacute;ment du c&ocirc;t&eacute; droit.</td>
+</tr>
+<tr>
+<td>(1,2,3)^a&gt;(2,1)</td>
+<td>L'in&eacute;galit&eacute; est vraie parce que le troisi&egrave;me &eacute;l&eacute;ment du c&ocirc;t&eacute; gauche est sup&eacute;rieur au premier &eacute;l&eacute;ment du c&ocirc;t&eacute; droit.</td>
+</tr>
+</table>
+<h2><a name="H2_126336466"></a>Comparaison de bits</h2>
+<p>Outre les op&eacute;rateurs relationnels classiques, vous avez la possibilit&eacute; d'utiliser, dans vos requ&ecirc;tes, des op&eacute;rateurs de comparaison de bits. Les op&eacute;rateurs <b>AllOf</b> et <b>SomeOf</b> permettent de comparer bit &agrave; bit des valeurs de propri&eacute;t&eacute; &agrave; une configuration d&eacute;termin&eacute;e de bits.</p>
+<table>
+<tr>
+<th>Op&eacute;rateur</th>
+<th>Exemple</th>
+<th>Remarque</th>
+</tr>
+<tr>
+<td>^a</td>
+<td>@attrib^a 0x820</td>
+<td>Dans cet exemple, le service d'indexation recherche uniquement des documents compress&eacute;s dont l'attribut bit d'archive est activ&eacute;.</td>
+</tr>
+<tr>
+<td>^s</td>
+<td>@attrib^s 0x20</td>
+<td>Dans cet exemple, le service d'indexation recherche des documents compress&eacute;s et des documents dont l'attribut bit d'archive est activ&eacute;.</td>
+</tr>
+</table>
+</body>
+</html>

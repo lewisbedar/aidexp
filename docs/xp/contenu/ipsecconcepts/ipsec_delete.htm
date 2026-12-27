@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Supprimer une stratégie IPSec</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<p class="proclabel">Pour supprimer une stratégie IPSec</p>
+
+<ol>
+<li>Dans Stratégies de sécurité IP, cliquez avec le bouton droit sur la stratégie à supprimer, puis cliquez sur <b>Supprimer</b>.</li>
+<li>Lorsque le système vous le demande, cliquez sur <b>Oui</b>.</li>
+</ol>
+
+<p class="important">Important</p>
+<ul>
+<li>Dans le cas d'une stratégie IPSec basée sur Active Directory, la stratégie peut demeurer active même après sa suppression. Vous devez par conséquent supprimer l'attribution de la stratégie IPSec avant de supprimer celle-ci. Pour éviter tout problème, procédez comme suit&nbsp;:</li>
+
+<ol>
+<li>
+Supprimez l'attribution de la stratégie IPSec dans l'objet Stratégie de groupe.
+</li>
+<li>
+Attendez 24&nbsp;heures, pour être certain que la modification a été propagée.
+</li>
+<li>
+Supprimez la stratégie IPSec.
+</li>
+</ol>
+
+<p>Si vous supprimez la stratégie IPSec sans respecter cette procédure, les ordinateurs qui figurent dans le conteneur Active Directory auquel est attribuée la stratégie IPSec risquent de considérer que celle-ci est impossible à localiser et de continuer à utiliser une copie en cache.</p>
+</ul>
+
+
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour définir une stratégie IPSec basée sur Active Directory, vous devez disposer des autorisations d'administration sur les stratégies de groupe. Pour gérer une stratégie IPSec locale ou distante pour un ordinateur, vous devez être membre du groupe Administrateurs sur l'ordinateur local ou distant.</li>
+<li>Pour ouvrir Stratégies de sécurité IP, consultez Rubriques connexes.</li>
+</ul>
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ipsec_start_snap-in.htm">Démarrer le composant logiciel enfichable Stratégies de sécurité IP</a></li><li><a href="ipsec_sec_pol_create.htm">Ajouter ou modifier des stratégies IPSec</a></li><li><a href="ipsec_refresh_list.htm">Actualiser la liste des stratégies IPSec</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 

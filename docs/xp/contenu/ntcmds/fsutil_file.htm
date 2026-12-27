@@ -1,0 +1,269 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Fsutil: file</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Fsutil: file</h1>
+
+<p>Généralement utilisé par les personnels de support technique. Recherche un fichier à partir de l'identificateur de sécurité, interroge les plages allouées d'un fichier, définit le nom court, la longueur de données valides ou les données égales à zéro d'un fichier, ou crée un fichier.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>fsutil file</b> [<b>createnew</b>] <i>Chemin</i> <i>Longueur</i></nobr></p>
+
+<p><nobr><b>fsutil file</b> [<b>findbysid</b>] <i>Utilisateur</i> <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil file</b> [<b>queryallocranges</b>] <b>offset=</b><i>Offset</i> <b>length=</b><i>Longueur</i> <i>Chemin</i></nobr></p>
+
+<p><nobr><b>fsutil file</b> [<b>setshortname</b>] <i>Chemin</i> <i>NomCourt</i></nobr></p>
+
+<p><nobr><b>fsutil file</b> [<b>setvaliddata</b>] <i>Chemin</i> <i>LongueurDonnées</i></nobr></p>
+
+<p><nobr><b>fsutil file</b> [<b>setzerodata</b>] <b>offset=</b><i>Offset</i> <b>length=</b><i>Longueur</i> <i>Chemin</i></nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt><b>createnew</b></dt>
+
+<dd>Crée un fichier avec un nom et une taille spécifiques, dont le contenu se compose de zéros.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><i>Longueur</i></dt>
+
+<dd>Spécifie la longueur de données valides du fichier.</dd>
+
+
+
+<dt><b>findbysid</b></dt>
+
+<dd>Recherche des fichiers sur les volumes NTFS appartenant à un utilisateur spécifique. Cet utilisateur est identifié par son SID (identificateur de sécurité).</dd>
+
+
+
+<dt><i>Utilisateur</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur ou son nom d'ouverture de session.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><b>queryallocranges</b></dt>
+
+<dd>Interroge les plages allouées d'un fichier sur un volume NTFS. Cette option s'avère très utile pour déterminer si un fichier comporte des zones fragmentées.</dd>
+
+
+
+<dt><b>offset=</b><i>Offset</i></dt>
+
+<dd>Spécifie le début de la plage à laquelle des zéros doivent être attribués.</dd>
+
+
+
+<dt><b>length=</b><i>Longueur</i></dt>
+
+<dd>Spécifie la longueur de la plage, en octets.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><b>setshortname</b></dt>
+
+<dd>Définit le nom court (nom de fichier de 8.3 caractères) d'un fichier situé sur un volume NTFS.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><i>NomCourt</i></dt>
+
+<dd>Spécifie le nom court du fichier.</dd>
+
+
+
+<dt><b>setvaliddata</b></dt>
+
+
+
+<dd>Définit la longueur de données valides pour un fichier situé sur un volume NTFS.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+
+
+<dt><i>LongueurDonnées</i></dt>
+
+<dd>Spécifie la longueur du fichier, en octets. </dd>
+
+
+
+<dt><b>setzerodata</b></dt>
+
+<dd>Attribue des zéros à une plage (spécifiée par <i>Offset</i> et <i>Longueur</i>) d'un fichier, ce qui permet de le vider. S'il s'agit d'un fichier fragmenté, les unités d'allocation sous-jacentes sont rendues non valides.</dd>
+
+
+
+<dt><b>offset=</b><i>Offset</i></dt>
+
+<dd>Spécifie l'offset du fichier, c'est-à-dire le début de la plage qui doit être définie à l'aide de zéros.</dd>
+
+
+
+<dt><b>length=</b><i>Longueur</i></dt>
+
+<dd>Spécifie la longueur de la plage à laquelle des zéros doivent être attribués.</dd>
+
+
+
+<dt><i>Chemin</i></dt>
+
+<dd>Spécifie la lettre de lecteur (suivie de deux points), le point de montage ou le nom de volume.</dd>
+
+</dl>
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+<li>Utilisation de <b>setvaliddata</b> 
+
+<p>Dans NTFS, il existe deux concepts importants en matière de longueur de fichier&nbsp;: le marqueur de fin de fichier (EOF) et la longueur de données valides (VDL). Le marqueur de fin de fichier (EOF) indique la longueur réelle du fichier. La longueur de données valides identifie la longueur des données valides présentes sur le disque. Les lectures effectuées entre la longueur de données valides et la fin de fichier retournent automatiquement 0 afin de garantir la nécessité de réutilisation de l'objet C2.</p>
+
+
+
+<p>Le paramètre <b>setvaliddata</b> n'est disponible que pour les administrateurs car il nécessite le privilège de gestion de volume. Cette fonctionnalité n'est requise que dans le cadre d'une utilisation avancée du multimédia ou des réseaux système (SAN).</p></li>
+
+</ul>
+
+
+
+<h2>Exemples</h2>
+
+
+
+<p>Pour rechercher l'utilisateur scottb sur le lecteur C à partir de son SID, tapez&nbsp;:</p>
+
+<p><b>fsutil file findbysid scottb C:\utilisat</b></p>
+
+
+
+<p>Pour interroger les plages allouées d'un fichier sur un volume NTFS, tapez&nbsp;:</p>
+
+<p><b>fsutil file queryallocranges offset=1024 length=64 C:\Temp\exemple.txt</b></p>
+
+
+
+<p>Pour attribuer le nom court <i>FichLong.txt</i> au fichier <i>NomFichierLong.txt</i> présent sur le lecteur C, tapez&nbsp;:</p>
+
+<p><b>fsutil file setshortname C:\NomFichierLong.txt FichLong.txt</b></p>
+
+
+
+<p>Pour définir la longueur de données valides pour un fichier situé sur un volume NTFS, tapez&nbsp;:</p>
+
+<p><b>fsutil file setvaliddata C:\FichTest.txt 4096</b></p>
+
+
+
+<p>Pour attribuer des zéros à une plage d'un fichier situé sur un volume NTFS dans le but de vider le fichier, tapez&nbsp;:</p>
+
+<p><b>fsutil file setzerodata offset=100 length=150 C:\Temp\Exemple.txt</b></p>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="fsutil.htm">Fsutil</a></li><li><a href="fsutil_behavior.htm">Fsutil: behavior</a></li><li><a href="fsutil_dirty.htm">Fsutil: dirty</a></li><li><a href="fsutil_fsinfo.htm">Fsutil: fsinfo</a></li><li><a href="fsutil_hardlink.htm">Fsutil: hardlink</a></li><li><a href="fsutil_objectid.htm">Fsutil: objectid</a></li><li><a href="fsutil_quota.htm">Fsutil: quota</a></li><li><a href="fsutil_reparsepoint.htm">Fsutil: reparsepoint</a></li><li><a href="fsutil_sparse.htm">Fsutil: sparse</a></li><li><a href="fsutil_usn.htm">Fsutil: usn</a></li><li><a href="fsutil_volume.htm">Fsutil: volume</a></li><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 

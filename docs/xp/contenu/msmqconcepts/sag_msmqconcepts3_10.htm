@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Mise à niveau de vos ordinateurs MSMQ&nbsp;1.0</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+<h1>Mise à niveau de vos ordinateurs MSMQ&nbsp;1.0</h1>
+
+<p>Dans une entreprise <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, le contrôleur principal d'entreprise (PEC) et chaque contrôleur principal de site (PSC) sont mis à niveau à l'aide de l'Assistant Mise à niveau de Message Queuing, qui est disponible après l'exécution du programme d'installation de <noloc>Windows&nbsp;2000</noloc> Server à partir de l'Assistant Configurer Votre Serveur. D'autres composants logiciels MSMQ&nbsp;1.0 sont automatiquement mis à niveau à partir de <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> au cours de l'installation de <noloc>Windows&nbsp;2000</noloc>.</p>
+
+<p>Pour mettre à niveau tous les serveurs de contrôleurs MSMQ&nbsp;1.0 de votre entreprise, vous devez procéder dans l'ordre suivant&nbsp;:
+<ol>
+<li>Mettre à niveau le contrôleur principal d'entreprise (PEC).</li>
+<li>Mettre à niveau tous les contrôleurs secondaires de site (BSC) dans un site.</li>
+<li>Mettre à niveau le contrôleur principal de site (PSC) du même site.</li>
+<li>Répétez les étapes 2 et 3 dans chaque site jusqu'à ce que tous les serveurs de contrôleurs soient mis à niveau.</li>
+</ol></p>
+
+<p>Vous n'avez pas besoin de terminer la mise à niveau des ordinateurs sur un site avant de commencer le processus de mise à niveau sur un autre site. Vous pouvez mettre à niveau plusieurs sites à la fois à condition que tous les BSC d'un site donné soient mis à niveau avant le PSC de ce site.</p>
+
+
+<h2><a name="wr_UpgradingMSMQ10ControllerServers">Utilisation de l'Assistant Mise à niveau de Message Queuing</a></h2>
+
+<p>Cette section se rapporte à l'utilisation de l'Assistant Mise à niveau de Message Queuing pour mettre à niveau le PEC et chaque PSC de votre société. Avant d'utiliser l'Assistant Mise à niveau de Message Queuing, consultez <a id="specLoc" href="sag_msmqconcepts3_9.htm">Configuration requise et considérations concernant la mise à niveau de Message QueuingTAG</a>.</p>
+
+<p class="important">Important</p>
+<ul>
+    <li>Vous devez disposer des autorisations d'administration d'entreprise ou appartenir au groupe Administrateurs de l'entreprise pour exécuter l'Assistant Mise à niveau de Message Queuing.
+    </li>
+</ul>
+
+<p>Une fois que vous avez rempli les spécifications de mise à niveau, que vous avez promu le serveur de contrôleurs MSMQ au rang de contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> configuré en tant que serveur de catalogue global et que vous avez ouvert une session en tant que membre du groupe Administrateurs de l'entreprise, vous pouvez exécuter l'Assistant Mise à niveau de Message Queuing. Cet Assistant transfère dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a> les informations contenues dans la base de données MQIS. Le service Message Queuing situé sur l'ordinateur mis à niveau est démarré une fois que vous avez terminé d'utiliser l'Assistant Mise à niveau de Message Queuing.</p>
+
+<p>Cet Assistant recherche les erreurs et les incohérences de la base de données MQIS et enregistre les résultats dans un fichier journal que vous pouvez analyser. La base de données MQIS est ensuite importée dans Active Directory. Il est fortement recommandé de sélectionner l'option d'analyse de la base de données lorsque l'Assistant vous le demande et de sélectionner un type de journalisation. Cela vous permet d'analyse le fichier journal et de décider de poursuivre ou d'annuler l'exécution de l'Assistant à cette étape.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Pour exécuter une deuxième fois l'Assistant sur un ordinateur, vous devez d'abord arrêter et désactiver le service Message Queuing et le service de réplication de Message Queuing avant de ré-exécuter l'Assistant. Lorsque l'Assistant a terminé, vous pouvez redémarrer le service Message Queuing.
+    </li>
+</ul> 
+
+<h3><a name="wr_upgradingpec">Mise à niveau du contrôleur principal d'entreprise MSMQ</a></h3>
+
+<p>Le contrôleur principal d'entreprise (PEC) est le premier ordinateur qui est mis à niveau à l'aide de l'Assistant Mise à niveau de Message Queuing. Cet ordinateur doit tout d'abord être promu au titre de contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>, configuré en tant que serveur de catalogue global approuvé pour la délégation.</p>
+
+<p>Pour plus d'informations sur la configuration d'un ordinateur en tant que contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>, consultez «&nbsp;Aide-mémoire&nbsp;: Installation d'un contrôleur de domaine&nbsp;» dans l'Aide de <noloc>Windows&nbsp;2000</noloc> Server. Pour plus d'informations sur la configuration d'un contrôleur de domaine en tant que serveur de catalogue global, consultez&nbsp;<a id="specLoc" href="msmq_inst_set_gc.htm">Configuration d'un contrôleur de domaine en tant que serveur de catalogue global</a>. Pour plus d'informations sur la définition d'une approbation de délégation, consultez&nbsp;<a id="specLoc" href="msmq_comp_set_delegation_trust.htm">Pour définir l'approbation de la délégation pour un contrôleur de domaine</a>.</p>
+
+<p>Le service de réplication Message Queuing, qui synchronise les données entre Active Directory et la base de données MQIS sur tous les autres serveurs de contrôleurs MSMQ&nbsp;1.0, démarre uniquement sur l'ordinateur PEC mis à niveau. Le service Message Queuing sur l'ordinateur PEC mis à niveau doit également doit être en cours d'exécution pour que la réplication ait lieu. Par défaut, la réplication a lieu toutes les 15 minutes. Vous ne pouvez pas désinstaller Message Queuing sur cet ordinateur tant que le service de réplication Message Queuing est en cours d'exécution. (Certains PSC ou BSC ne sont pas encore mis à niveau.) Le service de réplication Message Queuing s'arrête automatiquement, lorsque le dernier serveur de contrôleurs de votre société a été mis à niveau.</p>
+
+<p>Si votre organisation se compose de plusieurs domaines <noloc>Windows</noloc>, le service de réplication Message Queuing doit s'exécuter sous un compte d'administrateurs de l'entreprise (ou appartenir au groupe Administrateurs de l'entreprise). Pour plus d'informations sur la modification du compte sous lequel s'exécute un service, consultez&nbsp;<a id="specLoc" href="msmq_sec_change_user_account.htm">Modification du compte du service Message Queuing</a>. Lorsque vous êtes prêt, double-cliquez sur <b>Réplication Message Queuing</b> (au lieu de <b>Message Queuing</b>) dans le volet Détails.</p>
+
+<p>Pour prendre en charge des ordinateurs MSMQ&nbsp;1.0 en environnement de mode mixte, où l'on trouve au moins un serveur de contrôleurs <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> et au moins un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> configuré en serveur de catalogue global et hébergeant un serveur Message Queuing, l'Assistant Mise à niveau de Message Queuing abaisse automatiquement le niveau de sécurité pour Active Directory sur l'ordinateur PEC mis à niveau. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts5_1.htm#wr_Relaxedsecuritymodeconsiderations">Considérations relatives à la sécurité assouplie</a>.</p>
+
+<h3><a name="wr_upgradingbsc">Mise à niveau des contrôleurs secondaires de site MSMQ</a></h3>
+
+<a name="UL_758337412"></a>
+<p>Pour chaque site, les BSC doivent être mis à niveau avant les PSC (à l'exception du site contenant le PEC, qui est également le PSC pour ce site).</p>
+
+<p>Les contrôleurs secondaires de site (BSC) sont automatiquement mis à niveau lors de l'installation de <noloc>Windows&nbsp;2000</noloc> Server en serveurs Message Queuing avec routage activé, sans interaction de votre part. Si vous promouvez l'ordinateur au titre de contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> au cours de la mise à niveau du système d'exploitation, le serveur mis à niveau fournira l'accès à Active Directory. Dans ce cas, l'ordinateur doit être approuvé pour la délégation, comme précédemment expliqué.</p>
+
+<h3><a name="wr_upgradingpsc">Mise à niveau des contrôleurs principaux de site MSMQ</a></h3>
+
+<a name="UL_758336884"></a>
+<p>Pour chaque site, les BSC doivent être mis à niveau avant le PSC (à l'exception du site contenant le PEC, qui est également le PSC pour ce site). Chaque ordinateur PSC doit être promu au titre de contrôleur de domaine <noloc>Windows&nbsp;2000</noloc>, l'approbation de la délégation doit être activée et il doit être configuré en tant que serveur de catalogue global (s'il n'existe pas d'autre serveur Message Queuing s'exécutant sur un contrôleur de domaine configuré en tant que serveur de catalogue global sur le site local).</p>
+
+<p>L'Assistant Mise à niveau de Message Queuing compare la base de données MQIS du PSC avec Active Directory et corrige les incohérences entre les deux. Si des incohérences sont détectées entre le MQIS sur le PSC et Active Directory, Active Directory est modifié pour correspondre au MQIS sur l'ordinateur PSC. C'est pourquoi il est important que tous les serveurs de contrôleurs MSMQ&nbsp;1.0 soient synchronisés avant de commencer le processus de mise à niveau.</p>
+
+<h2><a name="wr_upgradingroutingserver">Mise à niveau des serveurs de routage MSMQ&nbsp;1.0 et des clients MSMQ&nbsp;1.0</a></h2>
+
+<p>Les serveurs de routage MSMQ 1.0 et les clients MSMQ 1.0 indépendants et dépendants sont automatiquement mis à niveau lors de l'exécution du programme d'installation de <noloc>Windows&nbsp;2000</noloc>, sans interaction de votre part. Au cours de l'installation, si vous y êtes invité, tapez le nom d'un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> (d'un serveur de prise en charge pour un client dépendant) se trouvant dans le site local.</p>
+
+<p>Vous n'avez pas besoin de mettre à niveau ces ordinateurs dans un ordre particulier.</p>
+
+<p>Le Connecteur MSMQ Exchange n'est plus pris en charge dans <noloc>Windows&nbsp;XP</noloc>.</p>
+
+</body>
+</html>
+

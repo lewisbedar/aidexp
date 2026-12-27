@@ -1,0 +1,51 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Audit&nbsp;: Arrêter immédiatement le système s'il n'est pas possible de se connecter aux audits de sécurité</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Audit&nbsp;: Arrêter immédiatement le système s'il n'est pas possible de se connecter aux audits de sécurité</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+<p>Détermine si le système s'arrête dans le cas où il ne peut pas consigner les événements liés à la sécurité.</p>
+
+<p>Si cette stratégie est activée, le système s'arrête si, pour une quelconque raison, un audit de sécurité ne peut pas être consigné. Généralement, un événement ne peut pas être consigné quand le journal d'audit est saturé et que la méthode de conservation qui est spécifiée pour le journal de sécurité est «&nbsp;Ne pas remplacer les événements&nbsp;» ou «&nbsp;Remplacer les événements par jours&nbsp;». </p>
+
+<p>Si le journal de sécurité est saturé, qu'une entrée existante ne peut pas être remplacée et que cette option de sécurité est activée, le message d'erreur d'arrêt suivant apparaît&nbsp;:</p>
+<center><b>STOP: C0000244 {L'audit a échoué}</b>
+
+<br><b>Une tentative de génération d'un audit de sécurité a échoué.</b></center>
+
+<p>Pour récupérer le système, un administrateur doit ouvrir une session, archiver le journal (facultatif), effacer le journal et redéfinir cette option comme il le souhaite.</p>
+
+<p><b>Valeur par défaut&nbsp;:</b> Désactivé.</p>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

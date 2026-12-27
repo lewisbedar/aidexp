@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Tester une configuration TCP/IP &agrave; l'aide de la commande ping</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="sag_TCPIP_pro_Ping">Pour tester une configuration TCP/IP &agrave; l'aide de la commande ping</a></p>
+
+
+
+<ol>
+
+<li>Pour obtenir rapidement la configuration <a class="glossaire" role="button" tabindex="0" title="Ensemble de protocoles réseau largement utilisés sur Internet qui assurent les communications entre des réseaux interconnectés d&#x27;ordinateurs possédant des architectures matérielles et des systèmes d&#x27;exploitation différents. TCP/IP comprend des normes qui régissent la manière dont les ordinateurs communiquent ainsi que des conventions relatives à la connexion des réseaux et au routage du trafic.">TCP/IP</a> d'un ordinateur, ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">invite de commandes</a> et tapez <b>ipconfig</b>. D'apr&egrave;s les informations affich&eacute;es par la commande <b>ipconfig</b>, assurez-vous que la carte r&eacute;seau de la configuration <nobr>TCP/IP</nobr> que vous testez ne pr&eacute;sente pas l'&eacute;tat <b>M&eacute;dia d&eacute;connect&eacute;</b>.</li>
+
+<li>
+
+&Agrave; l'invite de commandes, ex&eacute;cutez la commande ping sur l'adresse de bouclage en tapant <b>ping 127.0.0.1</b>.
+
+</li>
+
+<li>
+
+Ex&eacute;cutez ping sur l'<a class="glossaire" role="button" tabindex="0" title="Adresse 32 bits utilisée pour identifier un nœud au sein d&#x27;un réseau d&#x27;interconnexion IP. Chaque nœud du réseau d&#x27;interconnexion IP doit posséder une adresse IP unique, composée de l&#x27;ID réseau et d&#x27;un ID hôte unique. En règle générale, la valeur décimale de chaque octet est séparée par un point (par exemple, 192.168.7.27). Dans cette version de Windows, vous pouvez configurer l&#x27;adresse IP de manière statique ou dynamique par l&#x27;intermédiaire de DHCP.">adresse IP</a> de l'ordinateur.
+
+</li>
+
+<li>
+
+Ex&eacute;cutez ping sur l'<a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">adresse IP</a> de la passerelle par d&eacute;faut.
+
+</li>
+
+
+
+<p>Si la commande <b>ping</b> &eacute;choue, assurez-vous que l'adresse IP de la passerelle par d&eacute;faut est correcte et que la passerelle (routeur) est op&eacute;rationnelle.</p>
+
+
+
+<li>
+
+Ex&eacute;cutez ping sur l'adresse IP d'un h&ocirc;te distant (h&ocirc;te situ&eacute; sur un sous-r&eacute;seau diff&eacute;rent).
+
+</li>
+
+
+
+<p>Si la commande <b>ping</b> &eacute;choue, assurez-vous que l'adresse IP de l'h&ocirc;te distant est correcte, que l'h&ocirc;te distant est op&eacute;rationnel et que toutes les passerelles (routeurs) s&eacute;parant votre ordinateur de l'h&ocirc;te distant sont op&eacute;rationnelles.</p>
+
+
+
+<li>
+
+Ex&eacute;cutez ping sur l'adresse IP du <a class="glossaire" role="button" tabindex="0" title="Service qui maintient les informations à propos d&#x27;une partie de la base de données DNS (Domain Name System) et répond aux requêtes DNS pour les résoudre. Un ordinateur exécutant ce service est également appelé serveur DNS.">serveur DNS</a>.
+
+</li>
+
+
+
+<p>Si la commande <b>ping</b> &eacute;choue, assurez-vous que l'adresse IP du serveur DNS est correcte, que le serveur DNS est op&eacute;rationnel et que toutes les passerelles (routeurs) s&eacute;parant votre ordinateur du serveur DNS sont op&eacute;rationnelles.</p>
+
+
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li>Si la commande <b>ping</b> est introuvable ou qu'elle &eacute;choue, vous pouvez, &agrave; l'aide de l'Observateur d'&eacute;v&eacute;nements, examiner le journal syst&egrave;me afin de rechercher si des probl&egrave;mes ont &eacute;t&eacute; signal&eacute;s par le programme d'installation ou le service Protocole Internet <nobr>(TCP/IP)</nobr>.</li>
+
+<li>La commande ping utilise des messages de demande et de r&eacute;ponse d'&eacute;cho ICMP (Internet Control Message Protocol). La transmission de ce trafic peut &ecirc;tre entrav&eacute;e par des strat&eacute;gies de filtrage des paquets &eacute;ventuellement d&eacute;finies sur les routeurs, les pare-feu ou autres types de passerelles de s&eacute;curit&eacute;.</li>
+
+<li>La commande ipconfig est l'&eacute;quivalent pour la ligne de commande de la commande winipcfg, disponible dans Windows&nbsp;Millennium Edition, Windows&nbsp;98 et Windows&nbsp;95. <noloc><span class="reuse" id="Windowsxp">XOX</span></noloc> ne propose pas d'outil graphique &eacute;quivalent &agrave; la commande winipcfg. Vous pouvez toutefois obtenir des fonctionnalit&eacute;s &eacute;quivalentes d'affichage et de renouvellement d'une adresse IP en ouvrant les <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexions réseau</a>, en cliquant avec le bouton droit sur une connexion r&eacute;seau, en cliquant sur <b>&Eacute;tat</b> puis sur l'onglet <b>Prise en charge</b>.</li>
+
+
+
+<p>Utilis&eacute;e sans param&egrave;tre, la commande ipconfig affiche l'adresse IP, le masque de sous-r&eacute;seau et la passerelle par d&eacute;faut de toutes les cartes.</p>
+
+
+
+<li>Pour ex&eacute;cuter ipconfig, ouvrez l'invite de commandes et tapez ensuite <b>ipconfig</b>.</li>
+
+<li><noloc><span class="smart" id="netcfg1">XOX</span></noloc></li>
+
+</ul>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_tcpip_pro_pingconnect.htm">Tester les connexions TCP/IP à l&#x27;aide des commandes ping et net view</a></li><li><a href="../howto/snap_event_viewer.htm">Utilisation de l&#x27;Observateur d&#x27;événements</a></li><li><a href="../ntcmds/ipconfig.htm">Ipconfig</a></li><li><a href="../ntcmds/ping.htm">Ping</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

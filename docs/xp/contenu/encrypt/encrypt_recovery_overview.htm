@@ -1,0 +1,116 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Restauration des données</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Graphique Microsoft Windows"></span></div>
+
+
+
+<h1>Restauration des données</h1>
+
+
+
+<p>
+
+Après le départ d&rsquo;un employé, il est important de pouvoir récupérer des données qu&rsquo;il avait cryptées ou de retrouver la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a> d&rsquo;un utilisateur qui l&rsquo;a perdue. La récupération de données est disponible par le biais du <a class="glossaire" role="button" tabindex="0" title="Fonctionnalité de cette version de Windows qui permet aux utilisateurs de crypter des fichiers et des dossiers sur un disque comportant un volume NTFS afin d&#x27;être protégé contre les intrus.">Encrypting File System (EFS)</a> dans le cadre de la stratégie de sécurité globale du système. Par exemple, s'il vous arrivait de perdre votre certificat de cryptage de fichier et la clé privée associée à cause d'une défaillance du disque, d'un incendie ou pour toute autre raison, la personne qui a été désignée comme <a class="glossaire" role="button" tabindex="0" title="Personne qui reçoit un certificat de clé publique en vue de récupérer des données utilisateur cryptées avec EPS (Encrypting File System).">agent de récupération</a> est en mesure de récupérer les données. Dans un environnement commercial, une entreprise peut récupérer les données cryptées par un employé après le départ de ce dernier.</p>
+
+
+
+<h2>Stratégie de récupération</h2>
+
+
+
+<p>Le système de fichiers EFS utilise des stratégies de récupération pour offrir une récupération de données intégrée. Une <i>stratégie de récupération</i> est un type de stratégie de clé publique qui permet de désigner un ou plusieurs comptes d'utilisateur comme agents de récupération. </p>
+
+
+
+<p>Une stratégie de récupération est configurée localement pour les ordinateurs autonomes. Dans le cas des ordinateurs connectés en réseau, une stratégie de récupération est configurée au niveau du domaine, de l'unité d'organisation ou au niveau des ordinateurs individuels, et elle s'applique à l'ensemble des ordinateurs exécutant <noloc>Windows&nbsp;XP</noloc> concernés. Une Autorité de certification émet des certificats de récupération, que vous gérez avec le composant logiciel enfichable Certificats.</p>
+
+
+
+<p>Dans un domaine, <noloc>Windows&nbsp;XP</noloc> met en œuvre une stratégie de récupération par défaut pour le domaine lors de l'installation du premier contrôleur de domaine. L'administrateur du domaine reçoit le certificat auto-signé qui le désigne comme étant l'agent de récupération. Pour modifier la stratégie de récupération par défaut pour un domaine, connectez-vous au premier contrôleur de domaine en tant qu'administrateur. Des agents de récupération supplémentaires peuvent être ajoutés à cette stratégie et l'agent de récupération initial peut être retiré à tout moment.</p>
+
+
+
+<p>Comme le sous-système de sécurité <noloc>Windows&nbsp;XP</noloc> assure l&rsquo;application, la réplication et la mise en cache de la stratégie de récupération, les utilisateurs peuvent mettre le cryptage de fichiers en œuvre sur un système temporairement hors connexion, comme un ordinateur portable. Ils suivent alors un processus similaire à une ouverture de session sur leur compte de domaine avec utilisation des informations d&rsquo;identification mises en cache. Pour plus d'informations, consultez <a id="specLoc" href="encrypt_to_change_policy.htm">Pour modifier la stratégie de récupération pour l'ordinateur local</a> et <a id="specLoc" href="sag_seprocschangerecpol.htm">Pour modifier la stratégie de récupération pour un domaine</a>.
+
+</p>
+
+
+
+<h2>Agents de récupération</h2>
+
+
+
+<p>Un agent de récupération est une personne autorisée à décrypter des données cryptées par quelqu&rsquo;un d&rsquo;autre. Les agents de récupération n'ont besoin d'aucune autre autorisation pour remplir ce rôle. Les agents de récupération prennent leur utilité, par exemple, lorsqu&rsquo;un employé quitte la société et que les données laissées après son départ doivent être décryptées. Avant d&rsquo;ajouter un agent de récupération pour un domaine, assurez-vous qu&rsquo;il a bien reçu un certificat <a class="glossaire" role="button" tabindex="0" title="Version 3 de la recommandation X.509 de l&#x27;&lt;nobr&gt;ITU-T&lt;/nobr&gt; relative à la syntaxe et au format des certificats. Il s&#x27;agit du format standard des certificats utilisés par les processus de Windows XP. &lt;p&gt;Un certificat X.509 comprend la clé publique et des informations sur la personne ou l&#x27;entité à laquelle le certificat est délivré, des informations relatives au certificat, ainsi que des informations facultatives sur l&#x27;Autorité de certification qui délivre le certificat.&lt;/p&gt;">X.509v3</a>. </p>
+
+
+
+<p>Chaque agent de récupération possède un certificat spécial et une clé privée associée qui lui permettent de récupérer des données dans la limite du champ d'application de la stratégie de récupération. Si vous êtes l'agent de récupération, vous devez veiller à utiliser la commande <b>Exportation</b> depuis le composant logiciel enfichable Certificats dans Microsoft Management Console (MMC) pour sauvegarder le certificat de récupération et la clé privée associée et les stocker dans un emplacement sécurisé. Une fois cette sauvegarde effectuée, utilisez les Certificats pour supprimer le certificat de récupération. Par la suite, lorsque vous aurez besoin d'effectuer une opération de récupération pour un utilisateur, vous devrez préalablement restaurer le certificat de récupération et la clé privée associée en utilisant la commande <b>Importation</b> dans Certificats. Après avoir récupéré les données, vous devrez à nouveau supprimer le certificat de récupération. Il n'est pas nécessaire de répéter le processus d'exportation.</p>
+
+
+
+<p>Pour ajouter des agents de récupération pour un domaine, ajoutez leurs certificats à la stratégie de récupération existante. Pour savoir comment ajouter des agents de récupération à un domaine, consultez <a id="specLoc" href="sag_seprocsaddrecagent.htm">Pour ajouter un agent de récupération pour un domaine</a>.</p>
+
+
+
+<p>
+
+Les informations d'agent de récupération qui ont été ajoutées et supprimées ne sont pas automatiquement mises à jour dans les fichiers EFS existants. Les informations contenues dans ces fichiers sont mises à jour dès que le système accède à ceux-ci. Les nouveaux fichiers utilisent toujours les informations d'agent de récupération en cours.
+
+</p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

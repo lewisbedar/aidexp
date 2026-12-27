@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de l'Observateur d'événements</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<h1><a name="event_overview_01"></a>Présentation de l'Observateur d'événements</h1>
+<p>Grâce aux journaux des événements de l'Observateur d'événements, vous pouvez rassembler des informations sur les problèmes liés au matériel, au logiciel et au système. Vous pouvez également surveiller les événements de sécurité de <noloc>Windows&nbsp;XP</noloc>. </p>
+<p>Un ordinateur fonctionnant sous n'importe quelle version de <noloc>Windows&nbsp;XP</noloc> enregistre les événements dans trois types de journaux&nbsp;:</p>
+
+<p><a class="deplier" href="#">Journal des applications</a></p>
+<div class="expand">
+<p>Il contient les événements enregistrés par les applications ou les programmes. Par exemple, un programme de base de données peut enregistrer une erreur de fichier dans le journal des applications. Les développeurs de programmes décident quels événements seront surveillés.</p>
+</div>
+<p><a class="deplier" href="#">Journal de sécurité</a></p>
+<div class="expand">
+<p>Le journal de sécurité enregistre les événements tels que les tentatives valides et non valides d'ouverture de session ainsi que les événements liés à l'utilisation d'une ressource, comme la création, l'ouverture ou la suppression de fichiers ou autres objets. Un administrateur peut spécifier les types d'événements à enregistrer dans le journal de sécurité. Par exemple, si vous avez activé l'audit des ouvertures de session, les tentatives de connexion au système sont enregistrées dans ce journal.</p>
+</div>
+<p><a class="deplier" href="#">Journal système</a></p>
+<div class="expand">
+<p>Il contient les événements enregistrés par les composants système de <noloc>Windows&nbsp;XP</noloc>. L'échec du chargement d'un pilote ou d'un autre composant du système lors du démarrage, par exemple, est consigné dans le journal système. Les types d'événements enregistrés par les composants système sont déterminés à l'avance par <noloc>Windows&nbsp;XP</noloc>.</p>
+</div>
+
+<p>Un ordinateur fonctionnant avec <noloc>Windows</noloc> configuré comme un contrôleur de domaine enregistre les événements dans deux journaux supplémentaires&nbsp;: </p>
+
+<p><a class="deplier" href="#">Journal du service d'annuaire</a></p>
+<div class="expand">
+<p>Il contient les événements enregistrés par le service d'annuaire de <noloc>Windows</noloc>. Par exemple, les problèmes de connexion entre le serveur et le catalogue global sont enregistrés dans le journal du service d'annuaire.</p>
+</div>
+<p><a class="deplier" href="#">Journal du service de réplication de fichiers</a></p>
+<div class="expand">
+<p>Il contient les événements enregistrés par le service de réplication de fichiers de <noloc>Windows</noloc>. Par exemple, les échecs de réplication de fichiers et les événements qui se produisent lors de la mise à jour des contrôleurs de domaine avec des informations sur les modifications sysvol sont enregistrés dans le journal du service de réplication de fichiers. </p>
+</div>
+<p>Un ordinateur fonctionnant avec <noloc>Windows</noloc> configuré comme un serveur DNS (Domain Name System) enregistre les événements dans un journal supplémentaire&nbsp;: </p>
+
+<p><a class="deplier" href="#">Journal du serveur DNS</a></p>
+<div class="expand">
+<p>Il contient les événements enregistrés par le service DNS de <noloc>Windows</noloc>. Les événements associés à la résolution des noms DNS en adresses IP (Internet Protocol) sont enregistrés dans ce journal.</p>
+</div>
+
+<p>L'Observateur d'événements affiche les types d'événements suivants&nbsp;:</p>
+<p><a class="deplier" href="#">Erreur</a></p>
+<div class="expand">
+<p>Problème important tel qu'une perte de données ou une perte de fonctions. Par exemple, si un service n'a pas pu être chargé au démarrage, un événement de type Erreur est enregistré.</p>
+</div>
+<p><a class="deplier" href="#">Avertissement</a></p>
+<div class="expand">
+<p>Événement qui n'est pas nécessairement significatif mais qui peut annoncer des problèmes ultérieurs. Par exemple, lorsque l'espace disque disponible est faible, un événement de type Avertissement est enregistré.</p>
+</div>
+<p><a class="deplier" href="#">Informations</a></p>
+<div class="expand">
+<p>Événement qui décrit le fonctionnement correct d'une application, d'un pilote ou d'un service. Par exemple, lorsqu'un pilote réseau est chargé correctement, un événement de type Informations est enregistré.</p>
+</div>
+<p><a class="deplier" href="#">Audit des succès</a></p>
+<div class="expand">
+<p>Tentative d'accès de sécurité auditée qui a réussi. Par exemple, la tentative réussie d'ouverture d'une session sur le système par un utilisateur est enregistrée en tant qu'événement de type Audit des succès.</p>
+</div>
+<p><a class="deplier" href="#">Audit des échecs</a></p>
+<div class="expand">
+<p>Tentative d'accès de sécurité auditée qui a échoué. Par exemple, si un utilisateur tente d'accéder à un lecteur réseau sans y parvenir, la tentative est enregistrée en tant qu'événement de type Audit des échecs.</p>
+</div>
+<p>Le service Journal des événements démarre automatiquement lorsque <noloc>Windows</noloc> est démarré. Tous les utilisateurs peuvent afficher les journaux des applications et système. Seuls les administrateurs peuvent accéder aux journaux de sécurité.</p>
+<p>Par défaut, l'enregistrement de sécurité est désactivé. Vous pouvez utiliser la stratégie de groupe pour activer l'enregistrement de sécurité. L'administrateur peut aussi définir les stratégies d'audit dans le Registre, qui provoquent l'arrêt du système lorsque le journal de sécurité est plein.</p>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p>
+
+
+
+<ul>
+<li><a id="specLoc" href="nt_viewdetail_how_ev.htm">Afficher des détails supplémentaires sur un événement</a></li>
+<li><a id="specLoc" href="nt_archivelog_how_ev.htm">Archiver un journal des événements</a></li>
+<li><a id="specLoc" href="nt_eventsettings_how_ev.htm">Définir les options d'enregistrement des événements</a></li>
+<li><a id="specLoc" href="sag_evmonevents_5.htm">Description d'un événement</a></li>
+<li><a id="specLoc" href="sag_evmonevents_13.htm">Définition des options pour l'enregistrement des événements</a></li>
+</ul>
+
+</body>
+</html>
+
+
+
+ 
+ 
+ 
+ 

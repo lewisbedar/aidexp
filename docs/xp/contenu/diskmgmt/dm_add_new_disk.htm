@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+<title>Détecte de nouveaux disques</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+<p class="proclabel"><a name="dm_add_new_disk">Pour détecter de nouveaux disques</a></p>
+
+
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+
+
+
+<div class="expand">
+
+<ol>
+
+<li><noloc><span class="reuse" id="diskmgmt1">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="devmgr1">XOX</span></noloc></li>
+
+<li>Dans le menu <b>Action</b>, cliquez sur <b>Rechercher les modifications sur le matériel</b>.</li>
+
+<li><noloc><span class="reuse" id="diskmgmt2">XOX</span></noloc></li>
+
+<li>Dans le menu <b>Action</b>, cliquez sur <b>Analyser les disques de nouveau</b>.</li>
+
+</ol>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="para6">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Si Gestion des disques ne détecte pas le nouveau disque après que vous avez cliqué sur <b>Analyser les disques de nouveau</b>, vous devrez peut-être redémarrer votre ordinateur. Les nouveaux disques apparaissent comme <b>Non initialisés</b>. Avant de pouvoir utiliser un disque, vous devez l'initialiser. Pour plus d'informations sur la procédure d'initialisation d'un disque, cliquez sur <b>Rubriques connexes</b>. Si vous démarrez Gestion des disques après avoir ajouté un disque, l'Assistant Initialisation de disque apparaît pour vous permettre d'initialiser le disque.</li>
+
+<li>Vous pouvez convertir les nouveaux disques en <a class="glossaire" role="button" tabindex="0" title="Disque physique auquel seuls Windows 2000 et Windows XP. peuvent accéder. Les disques dynamiques fournissent des fonctionnalités que les disques de base n&#x27;offrent pas, telle que la prise en charge des volumes fractionnés sur plusieurs disques. Les disques dynamiques utilisent une base de données cachée pour conserver les informations relatives aux volumes dynamiques sur le disque et aux autres disques dynamiques de l&#x27;ordinateur. Vous pouvez convertir des disques de base en disques dynamiques grâce au composant Gestion de disques ou à l&#x27;utilitaire de ligne de commande DiskPart. Lors de la conversion d&#x27;un disque de base en disque dynamique, tous les volumes de base existants deviennent des volumes dynamiques.">disques dynamiques</a>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+
+
+<div class="expand">	
+
+<ol>
+
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+
+<li>Tapez :
+
+<p><b>diskpart</b></p></li>
+
+<li>À l'invite <b>DISKPART</b>, tapez&nbsp;:
+
+<p><b>rescan</b></p></li>
+
+</ol>
+
+<table width="90%">
+
+<tr>
+
+<th>Valeur</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td><nobr><b>rescan</b></nobr></td>
+
+<td>Repère les nouveaux disques qui peuvent avoir été ajoutés dans l'ordinateur.</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="note">Remarques</p>
+
+
+
+<ul>
+
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="para10">XOX</span></noloc></li>
+
+<li>Utilisez le Gestionnaire de périphériques pour détecter les changements matériels opérés sur votre ordinateur. Utilisez ensuite la commande <b>DiskPart rescan</b> si la configuration de votre disque a changé mais que les modifications n'ont pas été répercutées dans Gestion des disques. Pour plus d'informations sur le Gestionnaire de périphériques, cliquez sur <b>Rubriques connexes</b>.</li>
+
+<li>Lorsque DiskPart analyse à nouveau les disques, il recherche sur les disques liés toutes les modifications apportées à la configuration. Il met à jour également les informations sur les médias amovibles, les lecteurs de CD-ROM, les volumes de base, les systèmes de fichiers et les lettres de lecteur.</li>
+
+<li>Une nouvelle analyse des disques peut prendre plusieurs minutes, selon le nombre de périphériques matériels installés.</li>
+
+<li>Pour plus d'informations sur <b>DiskPart</b>, consultez <b>Rubriques connexes</b>.</li>
+
+</ul>
+
+</div>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="dm_initialize_disk.htm">Initialiser de nouveaux disques</a></li><li><a href="dm_rescan_disk.htm">Mettre à jour les informations du disque</a></li><li><a href="dm_upgrade.htm">Convertir un disque de base en disque dynamique</a></li><li><a href="sag_diskconcepts_04a.htm">Types de stockage et styles de partition</a></li><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../ntcmds/diskpart.htm">DiskPart</a></li><li><a href="../devmgr/devmgr_reinstall_device.htm">Réinstaller un périphérique Plug-and-Play</a></li><li><a href="../devmgr/devmgr_overview_01.htm">Vue d&#x27;ensemble du Gestionnaire de périphériques</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+
+ 
+
+ 

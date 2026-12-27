@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+<title>Périphériques&nbsp;: Empêcher les utilisateurs d'installer des pilotes d'imprimante</title>
+</head>
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Périphériques&nbsp;: Empêcher les utilisateurs d'installer des pilotes d'imprimante</h1>
+<p>Configuration ordinateur\Paramètres Windows\Paramètres de sécurité\Stratégies locales\Options de sécurité</p>
+
+<h2>Description</h2>
+
+<p>Pour qu'un ordinateur imprime sur une imprimante réseau, le pilote de cette imprimante réseau doit être installé sur l'ordinateur local. Ce paramètre de sécurité détermine qui est autorisé à installer un pilote d'imprimante dans le cadre de l'ajout d'une imprimante réseau. Si ce paramètre est activé, seuls les Administrateurs et les Utilisateurs avec pouvoir peuvent installer un pilote d'imprimante dans le cadre de l'ajout d'une imprimante réseau. Si ce paramètre est désactivé, tous les utilisateurs peuvent installer un pilote d'imprimante dans le cadre de l'ajout d'une imprimante réseau. Ce paramètre peut être utilisé pour empêcher des utilisateurs sans privilège de télécharger et d'installer des pilotes d'imprimante non approuvés.</p>
+
+<p><b>Valeur par défaut&nbsp;:</b></p>
+<ul>
+    <li>Activé sur les serveurs.</li>
+    <li>Désactivé sur les stations de travail.</li>
+</ul>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Si un administrateur a configuré un chemin d'accès approuvé pour le téléchargement de pilotes, ce paramètre n'a pas d'impact. Quand des chemins d'accès approuvés sont utilisés, le sous-système d'impression tente d'utiliser le chemin d'accès approuvé pour télécharger le pilote. Si le téléchargement via le chemin d'accès approuvé réussit, le pilote est installé pour le compte de n'importe quel utilisateur. Si le téléchargement via le chemin d'accès approuvé échoue, le pilote n'est pas installé et l'imprimante réseau ne peut pas être ajoutée.</li>
+	<li>Si ce paramètre est activé mais que le pilote de l'imprimante réseau existe déjà sur la machine locale, les utilisateurs peuvent dans ce cas ajouter l'imprimante réseau.</li>
+	<li>Ce paramètre n'affecte pas la possibilité d'ajouter une imprimante locale.</li>
+</ul>
+
+<p>Pour plus d'informations, consultez&nbsp;:</p><ul><li><a id="specLoc" href="../sceconcepts/all_tools.htm">Outils du Gestionnaire de configuration de sécurité</a></li></ul></body>
+</html>
+
+

@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configuration de l'infrastructure</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Configuration de l'infrastructure</h1>
+
+<p>L'infrastructure du réseau de l'atelier de test IPv6 comprend cinq ordinateurs, décrits ci-après&nbsp;:</p>
+
+<ul>
+<li>
+Un ordinateur exécutant Windows&nbsp;2000 Server utilisé comme serveur DNS (Domain Name System). Cet ordinateur est appelé DNS1.
+</li>
+<li>
+Un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme client. Cet ordinateur est appelé CLIENT1.
+</li>
+<li>
+Un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme routeur. Cet ordinateur est appelé ROUTEUR1.
+</li>
+<li>
+Un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme routeur. Cet ordinateur est appelé ROUTEUR2.
+</li>
+<li>
+Un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme client. Cet ordinateur est appelé CLIENT2.
+</li>
+</ul>
+
+<p>L'illustration suivante montre la configuration de l'atelier de test IPv6.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Configuration de l'atelier de test IPv6</a></span>
+
+<span class="printonly"><img src="../ntart/s14ag_ip6.gif"></span>
+
+<p>Il existe trois segments réseau&nbsp;:</p>
+
+<ul>
+<li>
+Un segment réseau appelé sous-réseau&nbsp;1 utilisant l'ID réseau IP privé 10.0.1.0/24 et le sous-réseau site-local FEC0:0:0:1::/64.
+</li>
+<li>
+Un segment réseau appelé sous-réseau&nbsp;2 utilisant l'ID réseau IP privé 10.0.2.0/24 et le sous-réseau site-local FEC0:0:0:2::/64.
+</li>
+<li>
+Un segment réseau appelé sous-réseau&nbsp;3 utilisant l'ID réseau IP privé 10.0.3.0/24 et le sous-réseau site-local FEC0:0:0:3::/64.
+</li>
+</ul>
+
+<p>Tous les ordinateurs de chaque sous-réseau sont connectés à un commutateur couche 2 ou concentrateur commun indépendant. Les deux ordinateurs routeurs, ROUTEUR1 et ROUTEUR2, possèdent deux cartes réseau.</p>
+
+<p>Pour la configuration IPv4, chaque ordinateur est configuré manuellement avec l'adresse IP, le masque de sous-réseau, la passerelle par défaut et l'adresse IP serveur DNS appropriés. Les serveurs DHCP (Dynamic Host Configuration Protocol) et WINS (Windows Internet Name Service) ne sont pas utilisés. Pour la configuration IPv6, des adresses lien-local sont initialement utilisées.</p>
+
+<p>Les sections suivantes décrivent la configuration de chacun des ordinateurs de l'atelier de test. Pour reconstruire ce laboratoire de test, veuillez configurer les ordinateurs dans l'ordre présenté.</p>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    <noloc><span class="reuse" id="testlab1">XOX</span></noloc>
+    </li>
+</ul>
+
+<h2>DNS1</h2>
+
+<p>DNS1 est un ordinateur exécutant Windows&nbsp;2000 Server. Il fournit des services Serveur DNS pour le domaine DNS testlab.microsoft.com. Pour configurer DNS1 pour ce service, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Installez Windows&nbsp;2000 Server en attribuant à DNS1 la qualité de serveur autonome. Définissez le mot de passe Administrateur.
+</li>
+<li>
+Après avoir redémarré l'ordinateur, ouvrez une session en tant qu'Administrateur.
+</li>
+<li>
+Installez le protocole IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>.
+</li>
+<li>
+Installez le service Serveur DNS (Domain Name System). Pour plus d'informations, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Pour installer un serveur DNS</a>. 
+</li>
+<li>
+Configurez le protocole TCP/IP avec l'adresse IP 10.0.1.2, le masque de sous-réseau 255.255.255.0 et la passerelle par défaut 10.0.1.1. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a>.
+</li>
+</ol>
+
+<h2>CLIENT1</h2>
+
+<p>CLIENT1 est un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme client. Pour configurer CLIENT1 en tant qu'ordinateur client, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur CLIENT1, installez <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> en tant qu'ordinateur de groupe de travail. Définissez le mot de passe Administrateur.
+</li>
+<li>
+Après avoir redémarré l'ordinateur, ouvrez une session en tant qu'Administrateur.
+</li>
+<li>
+Installez le protocole IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>.
+</li>
+<li>
+Configurez le protocole TCP/IP avec l'adresse IP 10.0.1.3, le masque de sous-réseau 255.255.255.0, une passerelle par défaut 10.0.1.1 et l'adresse IP serveur DNS 10.0.1.2. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a> et <a id="specLoc" href="../tcpip/sag_tcpip_pro_usednsconfig.htm">Pour configurer TCP/IP pour utiliser DNS</a>.
+</li>
+</ol>
+
+<h2>ROUTEUR1</h2>
+
+<p>ROUTEUR1 est un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme routeur entre le sous-réseau&nbsp;1 et le sous-réseau&nbsp;2. Pour configurer ROUTEUR1 en tant que routeur, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur ROUTEUR1, installez <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> en tant qu'ordinateur de groupe de travail. Définissez le mot de passe Administrateur.
+</li>
+<li>
+Après avoir redémarré l'ordinateur, ouvrez une session en tant qu'Administrateur.
+</li>
+<li>
+Installez le protocole IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>.
+</li>
+<li>
+Pour l'interface du sous-réseau&nbsp;1, configurez le protocole TCP/IP avec l'adresse IP 10.0.1.1, le masque de sous-réseau 255.255.255.0 et l'adresse IP serveur DNS 10.0.1.2. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a> et <a id="specLoc" href="../tcpip/sag_tcpip_pro_usednsconfig.htm">Pour configurer TCP/IP pour utiliser DNS</a>.
+</li>
+<li>
+Pour l'interface du sous-réseau&nbsp;2, configurez le protocole TCP/IP avec l'adresse IP 10.0.2.1, le masque de sous-réseau 255.255.255.0 et une passerelle par défaut 10.0.2.2. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a>.
+</li>
+<li>
+Activez le transfert IP. 
+</li>
+</ol>
+
+<h2>ROUTEUR2</h2>
+
+<p>ROUTEUR2 est un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme routeur entre le sous-réseau&nbsp;2 et le sous-réseau&nbsp;3. Pour configurer ROUTEUR2 en tant que routeur, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur ROUTEUR2, installez <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> en tant qu'ordinateur de groupe de travail. Définissez le mot de passe Administrateur.
+</li>
+<li>
+Après avoir redémarré l'ordinateur, ouvrez une session en tant qu'Administrateur.
+</li>
+<li>
+Installez le protocole IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>.
+</li>
+<li>
+Pour l'interface du sous-réseau&nbsp;2, configurez le protocole TCP/IP avec l'adresse IP 10.00,10,2, le masque de sous-réseau 255.255.255.0 et une passerelle par défaut 10.0.2.2. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a>.
+</li>
+<li>
+Pour l'interface du sous-réseau&nbsp;3, configurez le protocole TCP/IP avec l'adresse IP 10.0.3.1 et le masque de sous-réseau 255.255.255.0. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a>.
+</li>
+<li>
+Activez le transfert IP. 
+</li>
+</ol>
+
+<h2>CLIENT2</h2>
+
+<p>CLIENT2 est un ordinateur exécutant <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> utilisé comme client. Pour configurer CLIENT2 en tant qu'ordinateur client, procédez comme suit&nbsp;:</p>
+
+<ol>
+<li>
+Sur CLIENT2, installez <noloc>Windows&nbsp;XP Édition familiale</noloc> ou <noloc>Windows&nbsp;XP Professionnel</noloc> en tant qu'ordinateur de groupe de travail. Définissez le mot de passe Administrateur.
+</li>
+<li>
+Après avoir redémarré l'ordinateur, ouvrez une session en tant qu'Administrateur.
+</li>
+<li>
+Installez le protocole IPv6. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_pro_inst.htm">Pour installer le protocole IPv6</a>.
+</li>
+<li>
+Configurez le protocole TCP/IP avec l'adresse IP 10.0.3.2, le masque de sous-réseau 255.255.255.0 et une passerelle par défaut 10.0.3.1. Pour plus d'informations, consultez <a id="specLoc" href="../tcpip/sag_tcpip_pro_manualconfig.htm">Pour configurer TCP/IP pour l'adressage statique</a>.
+</li>
+<li>
+Vérifiez l'intégrité de l'infrastructure de routage IPv4 en exécutant une commande ping en direction de l'adresse 10.0.1.3 à partir de l'ordinateur CLIENT2.
+</li>
+</ol>
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+</body>
+</html>
+ 

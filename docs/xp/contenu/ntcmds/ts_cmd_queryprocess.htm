@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Query process (Interroger le processus)</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css"><link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+
+
+
+
+
+<h1>Query process (Interroger le processus)</h1>
+
+
+
+<p>Affiche des informations sur les processus en cours d'exécution sur un serveur Terminal Server. Vous pouvez utiliser cette commande pour connaître les programmes qu'un utilisateur en particulier exécute et savoir également quels sont les utilisateurs qui exécutent un programme déterminé.</p>
+
+
+
+<h2>Syntaxe</h2>
+
+
+
+<p><nobr><b>query process</b> <wbr>[{ *|<i>IDProcessus</i>|<i>NomUtilisateur</i>|<i>NomSession</i>|<b>/id:</b><i>nn</i>|<i>NomProgramme</i>}] <wbr>[<b>/server:</b><i>NomServeur</i>] <wbr>[<b>/system</b>]</nobr></p>
+
+
+
+<h2>Paramètres</h2>
+
+<dl>
+
+<dt>*</dt>
+
+<dd>Énumère les processus pour toutes les sessions.</dd>
+
+
+
+<dt><i>IDProcessus</i></dt>
+
+<dd>Spécifie l'ID numérique qui identifie le processus que vous souhaitez interroger.</dd>
+
+
+
+<dt><i>NomUtilisateur</i></dt>
+
+<dd>Spécifie le nom de l'utilisateur dont vous souhaitez énumérer les processus.</dd>
+
+
+
+<dt><i>NomSession</i></dt>
+
+<dd>Spécifie le nom de la session pour laquelle vous souhaitez énumérer les processus.</dd>
+
+
+
+<dt><b>/id:</b><i>nn</i></dt>
+
+<dd>Spécifie l'ID de la session pour laquelle vous souhaitez énumérer les processus.</dd>
+
+
+
+<dt><i>NomProgramme</i></dt>
+
+<dd>Spécifie le nom du programme dont vous souhaitez interroger les processus. L'extension .exe est obligatoire.</dd>
+
+
+
+<dt><b>/server:</b><i>NomServeur</i></dt>
+
+<dd>Indique le serveur Terminal Server dont vous souhaitez énumérer les processus. Si ce paramètre n'est pas spécifié, c'est le serveur auquel vous êtes actuellement connecté qui est utilisé.</dd>
+
+
+
+<dt><b>/system</b></dt>
+
+<dd>Indique que les informations courantes sur les processus système sont affichées. Si vous ne souhaitez pas que les processus système soient affichés, n'utilisez pas ce paramètre.</dd>
+
+
+
+<dt><b>/?</b></dt>
+
+<dd>Affiche l'aide à l'invite de commandes.</dd>
+
+</dl>
+
+
+
+
+
+
+
+<h2>Remarques</h2>
+
+<ul>
+
+	<li>Les administrateurs disposent d'un accès total à l'ensemble des fonctions de la commande <b>query process</b>.</li>
+
+    <li>
+
+    Si vous n'indiquez pas les paramètres <i>NomUtilisateur</i>, <i>NomSession</i>, <b>/id:</b>:<i>IDSession</i>, <i>NomProgramme</i> ou *, la commande <b>query process</b> n'affiche que les processus appartenant à l'utilisateur en cours.</li>
+
+	<li>Si une session est indiquée, elle doit identifier une session active. Vous pouvez utiliser des caractères génériques pour identifier le processus.
+
+	</li>
+
+    <li>
+
+    <b>Query process</b> renvoie les informations suivantes&nbsp;:
+
+	<ul>
+
+	<li>Utilisateur propriétaire du processus</li>
+
+	<li>Session d'origine du processus</li>
+
+	<li>ID de la session</li>
+
+	<li>Nom du processus</li>
+
+	<li>État du processus</li>
+
+	<li>ID du processus</li>
+
+	</ul>
+
+	</li>
+
+	<li>Lorsque la commande <b>query process</b> renvoie des informations, le symbole supérieur à (&gt;) s'affiche devant chaque processus appartenant à la session en cours.
+
+	</li>	
+
+</ul>
+
+
+
+<noloc><span class="reuse" id="cmdformat">XOX</span></noloc>
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="ntcmds.htm">Références de A à Z de la ligne de commande</a></li><li><a href="ts_cmds.htm">Commandes des services Terminal Server</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Point de terminaison du tunnel</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+
+<h1><a name="a_sag_IPSectunnelUI">Point de terminaison du tunnel</a></h1>
+
+<p>Comme le décrit la rubrique <a id="specLoc" href="sag_ipsectunnel.htm">Création d'un réseau privé virtuel avec IPSec</a>, IPSec peut mettre en œuvre le tunneling de couche&nbsp;3 lorsque L2TP ne peut pas être utilisé. Si vous employez L2TP pour les communications à distance, une configuration en tunnel n'est pas nécessaire car les composants client et serveur VPN de <noloc>Windows&nbsp;XP</noloc> créent automatiquement les règles adéquates pour sécuriser le trafic L2TP.</p>
+
+<p>Pour créer un tunnel de couche&nbsp;3 à l'aide d'IPSec, utilisez les composants logiciels enfichables Stratégies de sécurité IP et Stratégie de groupe pour configurer et activer les deux règles suivantes dans les stratégies pertinentes&nbsp;:</p>
+
+<ol>
+<li>
+Règle pour le trafic sortant du tunnel
+</li>
+<p>
+La règle du trafic sortant comprend une liste de filtres décrivant le trafic qui doit être envoyé par le tunnel et un point de terminaison du tunnel correspondant à une adresse IP configurée sur l'homologue du tunnel IPSec (c'est-à-dire l'ordinateur ou le routeur situé à l'autre extrémité du tunnel).
+</p>
+<li>
+Règle pour le trafic entrant du tunnel
+</li>
+<p>
+La règle du trafic entrant comporte une liste de filtres décrivant le trafic qui doit être reçu par le tunnel et un point de terminaison du tunnel correspondant à une adresse IP locale (c'est-à-dire celle de l'ordinateur ou du routeur situé du côté local du tunnel).
+</p>
+</ol>
+
+<p>Pour chaque règle, vous devez également préciser des actions de filtrage, des méthodes d'authentification et d'autres paramètres.</p>
+
+<p>Pour plus d'informations sur la configuration des points de terminaison d'un tunnel IPSec, consultez <a id="specLoc" href="ipsec_tunneling.htm">Pour spécifier un tunnel IPSec</a>. Pour plus d'informations sur le mode de tunnel IPSec, consultez <a id="specLoc" href="sag_ipsec_und11.htm">Mode de tunnel</a>.</p>
+
+<p>Pour plus d'informations sur la configuration des tunnels IPSec, consultez l'article&nbsp;252735, «&nbsp;How to Configure IPSec Tunneling in Windows&nbsp;2000&nbsp;», de la <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=300" title="http://search.support.microsoft.com/kb/" target="_blank" rel="noopener">base de connaissances Microsoft</a>.<span class="printOnly">(http://search.support.microsoft.com/kb/)</span></p>
+
+</body>
+</html>

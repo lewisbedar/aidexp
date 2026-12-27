@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+<title>Définir les exemptions de vérification de la sécurité à l'activation</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+
+
+<h1>Définir les exemptions de vérification de la sécurité à l'activation</h1>
+<h2>Configuration requise : Microsoft Windows XP Professionnel avec SP2 ou une version postérieure</h2>
+<h2>Emplacement&nbsp;: Configuration ordinateur\Système\COM distribué\Paramètres de compatibilité des applications\</h2>
+
+<p>
+<br>
+<b>Description&nbsp;:</b>
+<br>
+Vous permet d'afficher et de modifier la liste des identificateurs d'applications serveur DCOM (appids) qui sont exemptés des tests de sécurité d'activation DCOM. DCOM gère deux de ces listes : la première est configurée via la Stratégie de groupe par le biais de ce paramètre de stratégie, la seconde est définie par les actions des administrateurs des ordinateurs locaux. DCOM ignore la seconde liste lorsque ce paramètre de stratégie est configuré, sauf si la stratégie Autoriser les exemptions locales de tests de sécurité d'activation est activée.</p><p>Les identificateurs d'applications serveur DCOM ajoutés à cette stratégie doivent être placés entre crochets. Par exemple : {b5dcb061-cefb-42e0-a1be-e6a6438133fe}. Si vous entrez un identificateur inexistant ou mal formaté, DCOM l'ajoute à la liste sans signaler d'erreur.</p><p>Si vous activez ce paramètre de stratégie, vous pouvez afficher et modifier la liste des exemptions de tests de sécurité d'activation DCOM définie par les paramètres de stratégie de groupe. Si vous ajoutez un identificateur d'application à cette liste et lui donnez la valeur 1, DCOM n'applique pas le test de sécurité d'activation à ce serveur DCOM.  Si vous ajoutez un identificateur d'application à cette liste et lui donnez la valeur 0, DCOM applique toujours le test de sécurité d'activation à ce serveur DCOM, quels que soient les paramètres locaux.</p><p>Si vous désactivez ce paramètre de stratégie, la liste des exemptions d'identificateurs de programmes définie par la stratégie de groupe est effacée, et celle qui est définie par les administrateurs locaux est utilisée.</p><p>Si vous ne configurez pas ce paramètre de stratégie, la liste d'exemptions d'identificateurs d'application définie par les administrateurs d'ordinateurs locaux est utilisée.</p><p>Notes :</p><p>Le test de sécurité d'activation DCOM est effectué après le démarrage du processus serveur DCOM, mais avant que la demande d'activation d'un objet ne soit transmise au processus serveur.  Ce test d'accès est effectué par rapport au descripteur de sécurité d'autorisation de lancement personnalisé du serveur DCOM (s'il existe), ou par rapport aux valeurs par défaut configurées.</p><p>Si l'autorisation de lancement personnalisé du serveur DCOM contient des entrées DENY explicites, ceci peut signifier que les activations d'objets qui auraient précédemment réussi pour ces utilisateurs spécifiés risquent, une fois que le processus serveur DCOM est en service, d'échouer.  La solution, dans ce cas, consiste à reconfigurer les autorisations de lancement personnalisé du serveur DCOM en modifiant les paramètres de sécurité, mais ce paramètre de stratégie peut être utilisé à court terme comme aide au déploiement de compatibilité des applications.</p><p>Les serveurs DCOM ajoutés à cette liste d'exemptions ne sont exemptés que si leurs autorisations de lancement personnalisé ne contiennent pas d'entrées LocalLaunch, RemoteLaunch, LocalActivate ou RemoteActivate 'Grant' ou 'Deny' pour un utilisateur ou un groupe. Notez également que les exemptions des identificateurs d'applications serveur DCOM ajoutées à cette liste s'appliquent aux versions 32 et 64 bits du serveur.
+</p>
+
+<h2>Fichier ADM&nbsp;: system.adm</h2>
+</body>
+</html>

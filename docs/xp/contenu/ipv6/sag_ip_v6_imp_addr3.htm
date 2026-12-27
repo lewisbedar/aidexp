@@ -1,0 +1,192 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Adresses IPv6 monodiffusion</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Adresses IPv6 monodiffusion</h1>
+
+<p>Une adresse monodiffusion identifie une interface unique au sein de l'étendue du type d'adresse monodiffusion. Associés à la topologie de routage monodiffusion appropriée, les paquets destinés à une adresse monodiffusion sont livrés à une interface unique. Les types d'adresses suivants sont des adresses IPv6 monodiffusion&nbsp;:</p>
+
+<ul>
+<li>
+Adresses monodiffusion globales agrégeables
+</li>
+<li>
+Adresses lien-local
+</li>
+<li>
+Adresses site-local
+</li>
+<li>
+Adresses spéciales
+</li>
+<li>
+Adresses de compatibilité
+</li>
+<li>
+Adresses NSAP
+</li>
+</ul>
+	
+<h2>Adresses monodiffusion globales agrégeables</h2>
+
+<p>Les adresses monodiffusion globales agrégeables, identifiées par le préfixe de format 001, sont équivalentes aux adresses IPv4 publiques. Elles sont globalement routables et accessibles sur la portion IPv6 d'Internet appelée 6bone (IPv6 backbone). Les adresses monodiffusion globales agrégeables sont également appelées adresses globales.</p>
+
+<p>Comme leur nom le laisse supposer, les adresses monodiffusion globales agrégeables sont conçues pour être agrégées ou résumées afin de générer une infrastructure de routage efficace. À la différence de l'infrastructure Internet actuellement basée sur IPv4, qui combine routage non hiérarchique et routage hiérarchique, l'infrastructure Internet IPv6 a été conçue dès le départ pour prendre en charge un adressage et un routage hiérarchiques efficaces. Dans le cas d'une adresse monodiffusion globale agrégeable, l'étendue (région du réseau d'interconnexion IPv6 dans laquelle l'adresse est unique) correspond à la totalité de l'infrastructure Internet IPv6.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Structure d'une adresse monodiffusion globale agrégeable</a></span>
+
+<span class="printonly"><img src="../ntart/s04ag_ip6.gif"></span>
+
+<p>Les champs de l'adresse monodiffusion globale agrégeable sont les suivants&nbsp;:</p>
+
+<ul>
+<li>
+TLA ID
+</li>
+<p>Le champ TLA ID indique le TLA (Top Level Aggregator) de l'adresse. La taille de ce champ est de 13&nbsp;bits. Le TLA identifie le niveau le plus élevé dans la hiérarchie du routage. Les TLA sont administrés par IANA et alloués aux registres Internet locaux qui, à leur tour, allouent des TLA ID individuels aux fournisseurs de services Internet de taille importante. Un champ de 13&nbsp;bits permet de représenter jusqu'à 8&nbsp;192 TLA ID différents. Les routeurs du niveau le plus élevé de la hiérarchie du routage Internet IPv6 (appelés routeurs indépendants) n'ont pas d'itinéraire par défaut, uniquement des itinéraires dont les préfixes 16&nbsp;bits correspondent aux TLA alloués.</p>
+
+<li>
+Rés
+</li>
+<p>Le champ Rés est réservé à une augmentation future de la taille du TLA ID ou du NLA ID. La taille de ce champ est de 8&nbsp;bits.</p>
+
+<li>
+NLA ID
+</li>
+<p>Le champ NLA ID indique le NLA (Next Level Aggregator) de l'adresse. NLA ID permet d'identifier un site client spécifique. La taille de ce champ est de 24&nbsp;bits. NLA ID permet à un fournisseur de services Internet de créer plusieurs niveaux de hiérarchie d'adressage afin d'organiser l'adressage et le routage et d'identifier les sites. Les routeurs indépendants ne perçoivent pas la structure du réseau du fournisseur de services Internet.</p>
+<li>
+SLA ID
+</li>
+<p>Le champ SLA ID indique le SLA (Site Level Aggregator) de l'adresse. SLA ID permet à une entreprise d'identifier des sous-réseaux au sein de son site. La taille de ce champ est de 16&nbsp;bits. L'entreprise peut utiliser ces 16&nbsp;bits au sein de son site pour créer 65&nbsp;536 sous-réseaux ou plusieurs niveaux de hiérarchie d'adressage et une infrastructure de routage efficace. Grâce à la souplesse de création de sous-réseaux offerte par ces 16&nbsp;bits, l'affectation d'un préfixe monodiffusion global agrégeable à une entreprise est équivalente à l'allocation d'un ID de réseau IPv4 de classe A (sous réserve que le dernier octet soit utilisé pour l'identification des nœuds des sous-réseaux). Le fournisseur de services Internet ne perçoit pas la structure du réseau du client.</p>
+<li>
+ID d'interface
+</li>
+<p>Le champ ID d'interface indique l'interface d'un nœud d'un sous-réseau spécifique. La taille de ce champ est de 64&nbsp;bits.</p>
+</ul>
+ 
+<p>L'illustration suivante montre la création d'une structure topologique à trois niveaux par les champs de l'adresse monodiffusion globale agrégeable.</p>
+
+<span class="webonly"><a id="thumbnail" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Structure à trois niveaux de l'adresse monodiffusion globale agrégeable</a></span>
+
+<span class="printonly"><img src="../ntart/s05ag_ip6.gif"></span>
+
+<p>La topologie publique regroupe les fournisseurs de services Internet plus ou moins importants qui offrent un accès à l'infrastructure Internet IPv6. La topologie de site regroupe les sous-réseaux du site d'une entreprise. L'identificateur d'interface identifie une interface spécifique sur un sous-réseau au sein du site d'une entreprise. Pour plus d'informations sur les adresses monodiffusion globales agrégeables, consultez le document RFC&nbsp;2374, «&nbsp;An IPv6 Aggregatable Global Unicast Address Format&nbsp;».</p>
+
+<h2>Adresses monodiffusion à usage local</h2>
+
+<p>Il existe deux types d'adresses monodiffusion à usage local&nbsp;:</p>
+
+<ol>
+<li>
+Les adresses lien-local, utilisées entre voisins sur une liaison et pour les processus de découverte des voisins.
+</li>
+<li>
+Les adresses site-local, utilisées entre nœuds d'un même site communiquant entre eux.
+</li>
+</ol>
+
+<h3>Adresses lien-local</h3>
+
+<p>Les adresses lien-local, identifiées par le préfixe de format 1111 1110 10, sont utilisées par des nœuds communiquant avec des nœuds voisins appartenant à la même liaison. Par exemple, sur un réseau IPv6 à une seule liaison et dépourvu de routeur, les adresses lien-local permettent aux hôtes de la liaison de communiquer entre eux. Les adresses lien-local sont équivalentes aux adresses IPv4 APIPA (Automatic Private IP Addressing) (utilisation du préfixe 169.254.0.0/16). L'étendue d'une adresse lien-local est la liaison locale. Une adresse lien-local est requise pour les processus de découverte des voisins et est toujours automatiquement configurée, même en l'absence de toutes les autres adresses monodiffusion. Pour plus d'informations sur la configuration automatique des adresses lien-local, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</p>
+
+<p>Les adresses lien-local commencent toujours par FE80. Avec l'identificateur d'interface 64&nbsp;bits, le préfixe des adresses lien-local est toujours FE80::/64. Un routeur IPv6 ne transmet jamais du trafic lien-local au-delà de celle-ci.</p>
+
+<p>Pour plus d'informations sur l'utilisation des adresses lien-local, consultez <a id="specLoc" href="sag_ip_v6_imp_conf1.htm">Sous-réseau unique avec adresses lien-local</a>.</p>
+
+<h3>Adresses site-local</h3>
+
+<p>Les adresses site-local, identifiées par le préfixe de format 1111 1110 11, sont équivalentes à l'espace d'adressage privé IPv4 (10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16). Par exemple, les intranets privés dépourvus d'une connexion routée directe à l'infrastructure Internet IPv6 peuvent utiliser des adresses site-local sans entrer en conflit avec des adresses monodiffusion globales agrégeables. Les adresses site-local sont inaccessibles à partir d'autres sites et les routeurs ne doivent pas transmettre le trafic site-local hors de celui-ci. Les adresses site-local peuvent être utilisées en plus des adresses monodiffusion globales agrégeables. L'étendue d'une adresse site-local est le site (réseau d'interconnexion de l'entreprise).</p>
+
+<p>À la différence des adresses lien-local, les adresses site-local ne sont pas automatiquement configurées et doivent être affectées par le biais d'un processus de configuration d'adresse sans état ou à mémoire d'état. Pour plus d'informations, consultez <a id="specLoc" href="sag_ip_v6_imp_aa.htm">Configuration automatique des adresses IPv6</a>.</p>
+
+<p>Les 48 premiers bits sont toujours fixes pour les adresses site-local et commencent par FEC0::/48. Après les 48&nbsp;bits fixes figure un identificateur de sous-réseau 16&nbsp;bits (champ ID de sous-réseau) qui fournit 16&nbsp;bits permettant de créer des sous-réseaux au sein de l'entreprise. À partir de 16&nbsp;bits, vous pouvez compter jusqu'à 65&nbsp;536 sous-réseaux dans une structure de sous-réseaux non hiérarchique ou subdiviser les bits de poids fort du champ ID de sous-réseau pour créer une infrastructure de routage hiérarchique et agrégeable. Après le champ ID de sous-réseau figure un champ ID d'interface de 64&nbsp;bits qui identifie une interface spécifique sur un sous-réseau. </p>
+
+<p>L'adresse monodiffusion globale agrégeable et l'adresse site-local partagent la même structure au-delà des 48 premiers bits. Dans les adresses monodiffusion globales agrégeables, SLA ID identifie le sous-réseau au sein d'une entreprise. Dans le cas des adresses site-local, l'ID de sous-réseau effectue la même fonction. Par conséquent, vous pouvez affecter un numéro de sous-réseau spécifique pour identifier un sous-réseau utilisé à la fois pour les adresses site-local et les adresses monodiffusion globales agrégeables.</p>
+
+<h2>Adresses spéciales</h2>
+
+<p>Les adresses IPv6 suivantes sont des adresses spéciales&nbsp;:</p>
+
+<ul>
+<li>
+Adresse non spécifiée
+</li>
+<p>L'adresse non spécifiée (0:0:0:0:0:0:0:0 ou ::) n'est utilisée que pour indiquer l'absence d'adresse. Elle est équivalente à l'adresse IPv4 non spécifiée 0.0.0.0. L'adresse non spécifiée est généralement utilisée comme adresse source pour les paquets qui essaient de vérifier l'unicité d'une adresse en tentative. L'adresse non spécifiée n'est jamais affectée à une interface ou utilisée comme adresse de destination.</p>
+<li>
+Adresse de bouclage
+</li>
+<p>L'adresse de bouclage (0:0:0:0:0:0:0:1 ou ::1) permet d'identifier une interface de bouclage afin qu'un nœud puisse s'envoyer des paquets à lui-même. Elle est équivalente à l'adresse de bouclage IPv4 127.0.0.1. Les paquets destinés à l'adresse de bouclage ne sont jamais envoyés sur une liaison ou transmis par un routeur IPv6.</p>
+</ul>
+
+<h2>Adresses de compatibilité</h2>
+
+<p>Les adresses suivantes facilitent la migration de IPv4 vers IPv6 et la coexistence des deux types d'hôtes&nbsp;:</p>
+
+<ul>
+<li>
+Adresse compatible IPv4
+</li>
+<p>L'adresse compatible IPv4, 0:0:0:0:0:0:w.x.y.z ou ::w.x.y.z (où w.x.y.z est la représentation décimal à points d'une adresse IPv4), est utilisée par les nœuds à double pile qui communiquent avec IPv6 via une infrastructure IPv4. Les nœuds à double pile sont des nœuds qui utilisent les deux protocoles IPv4 et IPv6. Lorsque l'adresse compatible IPv4 est utilisée comme destination IPv6, le trafic IPv6 est automatiquement encapsulé avec un en-tête IPv4 puis envoyé à la destination à l'aide de l'infrastructure IPv4.</p>
+<li>
+Adresse mappée IPv4
+</li>
+<p>L'adresse mappée IPv4, 0:0:0:0:0:FFFF:w.x.y.z ou ::FFFF:w.x.y.z, représente un nœud exclusivement IPv4 en un nœud IPv6. Elle est uniquement utilisée à des fins de représentation interne. Elle n'est jamais utilisée comme adresse source ou de destination d'un paquet IPv6. Le protocole IPv6 de <noloc>Windows&nbsp;XP</noloc> ne prend pas en charge l'utilisation d'adresses mappées IPv4.</p>
+<li>
+Adresse 6to4
+</li>
+<p>L'adresse 6to4 permet à deux nœuds exécutant IPv4 et IPv6 de communiquer via une infrastructure de routage IPv4. L'adresse 6to4, constituée à partir du préfixe 2002::/16 et des 32&nbsp;bits de l'adresse IPv4 publique du nœud, forme un préfixe de 48&nbsp;bits. Par exemple, pour l'adresse IPv4 131.107.0.1, le préfixe d'adresse 6to4 est 2002:836B:1::/48. Pour plus d'informations sur 6to4, consultez <a id="specLoc" href="sag_ip_v6_imp_conf2.htm">Trafic IPv6 entre nœuds dans des sites différents par Internet&nbsp;(6to4)</a>.</p>
+</ul>
+
+
+<h2>Adresses NSAP</h2>
+
+<p>Pour que les adresses NSAP (Network Service Access Point) puissent être mappées en adresses IPv6, les adresses NSAP utilisent le préfixe de format 0000001 et mappent les 121 derniers bits de l'adresse IPv6 en une adresse NSAP. Pour plus d'informations sur les quatre types de mappages d'adresses NSAP, consultez le document RFC&nbsp;1888, «&nbsp;OSI NSAPs and IPv6&nbsp;».</p>
+
+
+<p class="important">Important</p>
+<ul>
+<li>
+<noloc><span class="reuse" id="IPv6disc">XOX</span></noloc>
+</li>
+</ul>
+
+<p class="note">Remarque</p>
+<ul>
+    <li>
+    IPv6 est une norme évoluant rapidement. Les documents RFC indiqués ont peut-être été rendus caducs par des documents RFC plus récents.
+    </li>
+</ul>
+
+</body>
+</html>
+ 
+ 

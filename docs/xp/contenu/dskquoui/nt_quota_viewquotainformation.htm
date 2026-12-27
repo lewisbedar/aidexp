@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+<title>Afficher les informations relatives au quota de disque pour les utilisateurs du volume</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<a name="nt_quota_viewquotainformation"></a><p class="PROCLABEL">Pour afficher les informations relatives au quota de disque pour les utilisateurs du volume</p>
+
+<p><a class="deplier" href="#">Utilisation de l'interface Windows</a></p>
+<div class="expand">
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Poste de travail</a>.</li>
+
+<li>Cliquez avec le bouton droit sur le volume dont vous souhaitez afficher les entrées de quota, puis cliquez sur <b>Propriétés</b>.</li>
+
+<li>Dans la boîte de dialogue <b>Propriétés</b>, cliquez sur l'onglet <a id="wPopup" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Quota</a>.</li>
+
+<li>Dans la page de propriétés <b>Quota</b>, cliquez sur <b>Entrées de quota</b>.</li>
+<p>La fenêtre <b>Entrées de quota</b> apparaît. Chaque ligne contient des informations sur un utilisateur du volume.</p>
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+
+<li><noloc><span class="smart" id="para14">XOX</span></noloc></li>
+
+<li><noloc><span class="reuse" id="quota1">XOX</span></noloc></li>
+
+<li>Lors de la première ouverture de la fenêtre <b>Entrées de quota</b>, Windows doit demander les informations de quota de volume au <a class="glossaire" role="button" tabindex="0" title="Dans un environnement de domaine Windows, ordinateur qui exécute Active Directory et gère l&#x27;accès des utilisateurs au réseau, ce qui comprend l&#x27;ouverture de session, l&#x27;authentification et l&#x27;accès à l&#x27;annuaire et aux ressources partagées.">contrôleur de domaine</a> réseau. Ces informations sont remplies dynamiquement au fur et à mesure de leur obtention, puis enregistrées, si bien qu'elles seront disponibles immédiatement à la prochaine ouverture de la fenêtre <b>Entrées de quota</b>.</li>
+</ul>
+</div>
+
+<p><a class="deplier" href="#">Utilisation d'une ligne de commande</a></p>
+
+<div class="expand">	
+<ol>
+<li>Ouvrez l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Invite de commandes</a>.</li>
+<li>Tapez la commande&nbsp;:
+<p><nobr><b>fsutil quota query</b> [<i>chemin_volume</i>]</nobr></p>
+</li>
+</ol>
+
+<table width="90%">
+<tr>
+<th>Valeur</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><i>chemin_volume</i></td>
+<td>Lettre de lecteur du volume, par exemple, C:</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li><noloc><span class="smart" id="command">XOX</span></noloc></li>
+<li>Pour permettre l'affichage des informations sur les quotas, le volume doit être au format <a class="glossaire" role="button" tabindex="0" title="Système de fichiers avancé qui offre des performances, une sécurité, une fiabilité et des fonctionnalités avancées qui ne se retrouvent dans aucune version de FAT. Par exemple, NTFS garantit la cohérence des volumes en utilisant des techniques standard d&#x27;ouverture de transaction et de restauration. Si un système présente une défaillance, NTFS utilise son fichier journal et ses information de points de vérification pour restaurer la cohérence du système de fichiers. Dans Windows 2000 et Windows XP, NTFS fournit également des fonctionnalités avancées telles que les autorisations sur fichiers et dossiers, le cryptage, les quotas de disque et la compression.">NTFS</a>.</li>
+<li>Pour afficher la syntaxe complète de cette commande, à l'invite de commandes, tapez&nbsp;:<br>
+<p><b>fsutil /?</b></p>
+<p>Pour plus d'informations sur <b>fsutil</b>, consultez Rubriques connexes.</p></li>
+</ul>
+</div>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="nt_quota_addnewuserentries.htm">Ajouter de nouvelles entrées de quota</a></li><li><a href="../ntcmds/fsutil.htm">Fsutil</a></li></ul></p>
+</body>
+</html>
+
+
+
+ 
+ 

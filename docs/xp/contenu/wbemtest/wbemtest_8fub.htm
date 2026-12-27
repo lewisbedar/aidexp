@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+
+
+<html dir="LTR">
+
+
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Exécution de requêtes de classe et de données</title>
+
+
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Logo Microsoft Windows"></span></div>
+
+
+
+<h2>Exécution de requêtes de classe et de données</h2>
+
+
+
+<p>Vous pouvez exécuter des requêtes de classe (schéma) et de données l'aide du bouton <b>Requête</b> de la boîte de dialogue <b>Testeur WMI</b>.</p>
+
+
+
+<p><b>Pour exécuter une requête </b></p>
+
+
+
+<ol>
+
+	<li>Cliquez sur <b>Requête</b> dans la boîte de dialogue <b>Testeur WMI</b>. 
+
+<p>La boîte de dialogue <b>Requête</b> s'affiche.</p>
+
+</li>
+
+
+
+	<li>Dans la zone <b>Entrez une requête</b>, tapez votre requête.
+
+<p>L'exemple suivant illustre une requête qui recherche les instances de Win32_Logicaldisk dont l'identificateur de périphérique est «&nbsp;C:&nbsp;» ou «&nbsp;D:&nbsp;» et correspond à un lecteur disposant d'au moins 560&nbsp;Mo d'espace disque disponible&nbsp;:</p>
+
+
+
+<pre>SELECT * FROM Win32_LogicalDisk WHERE (Name = &quot;C:&quot; OR Name = &quot;D:&quot;) AND FreeSpace &gt; 560000000 </pre>
+
+</li>
+
+
+
+	<li>Si vous souhaitez afficher uniquement la définition d'une classe, activez la case à cocher <b>Récupérer le prototype de classe</b>. 
+
+<p>Si vous n'activez pas cette case à cocher, des instances sont renvoyées sauf si vous construisez une requête de schéma.</p>
+
+</li>
+
+
+
+	<li>Cliquez sur <b>Appliquer</b> pour exécuter la requête. 
+
+<p>La boîte de dialogue <b>Résultat de requête</b> s'affiche. WBEMTest renvoie les instances de classe correspondant aux critères spécifiés. </p>
+
+</li>
+
+</ol>
+
+
+
+<p class="note">Remarque</p>
+
+<ul>
+
+<li>L'option de requête vous permet de créer des requêtes de données et de schéma. Toutetois, vous ne pouvez pas l'utiliser pour créer des requêtes de notification d'événements. 
+
+</li>
+
+</ul>
+
+
+
+<p>
+
+Pour plus d'informations, consultez <a id="specLoc" href="wbemtest_24z8.htm">Exécution d'une requête de notification avec WBEMTest</a>, <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=155" title="http://www.microsoft.com/" target="_blank" rel="noopener">Langage de requête WMI</a>, <span class="printOnly">(http://www.microsoft.com/)</span> et <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkId=156" title="http://www.microsoft.com/" target="_blank" rel="noopener">Requêtes de schéma</a>. <span class="printOnly">(http://www.microsoft.com/)</span> </p>.
+
+
+
+
+
+
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="wbemtest_7d4o.htm">Vue d&#x27;ensemble de la boîte de dialogue Testeur WMI</a></li><li><a href="wbemtest_0ks8.htm">Boîte de dialogue Résultat de requête</a></li></ul></p>
+
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,114 @@
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Différences des paramètres de sécurité par défaut</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">  
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+ 
+
+</head>
+
+
+
+<body>
+
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Différences des paramètres de sécurité par défaut</h1>
+
+<p>Le groupe <b>Ouverture de session anonyme</b> n'est plus membre du groupe <b>Tout le monde</b>. Cette modification a un impact sur les utilisateurs anonymes qui tentent d'accéder aux ressources hébergées sur des ordinateurs exécutant Windows XP Professionnel. </p>
+
+<p>Tout utilisateur qui accède à un ordinateur et à ses ressources via le réseau, sans nom de compte, mot de passe ou domaine est un membre du groupe de sécurité intégré Ouverture de session anonyme. Dans les précédentes versions de Windows, les membres du groupe de sécurité Ouverture de session anonyme avaient accès à un grand nombre de ressources en raison de leur appartenance au groupe Tout le monde.  Étant donné que les Administrateurs n'ont pas réalisé que les utilisateurs anonymes étaient membres du groupe Tout le monde, il se peut qu'ils leur aient accordé par inadvertance l'accès à des ressources destinées uniquement aux utilisateurs authentifiés. </p>
+
+
+
+<p>Lorsqu'un système Windows 2000 est mis à niveau vers Windows XP Professionnel, les ressources disposant d'entrées d'autorisation pour le groupe Tout le monde (et non explicitement pour le groupe Ouverture de session anonyme) ne seront plus disponibles pour les Utilisateurs anonymes après la mise à niveau. Dans la plupart des cas, c'est une restriction appropriée pour l'accès anonyme. Il peut s'avérer nécessaire d'autoriser l'accès anonyme, afin de prendre en charge les applications préexistantes qui en ont besoin. Si vous devez accorder un accès au groupe Ouverture de session anonyme, vous devez ajouter explicitement le groupe de sécurité Ouverture de session anonyme et ses autorisations.</p>
+
+<p>Toutefois, dans le cas où il peut s'avérer difficile de déterminer et de modifier les entrées d'autorisation sur les ressources hébergées sur les ordinateurs Windows XP Professionnel, vous pouvez changer le paramètres de sécurité <a id="specLoc" href="../spolsconcepts/616.htm">Accès réseau : Permettre aux autorisations Tout le monde de s'appliquer aux utilisateurs anonymes</a>.</p>
+
+
+
+
+
+  <p>Pour plus d'informations, consultez <a id="specLoc" href="../secsetconcepts/secset_editsetting.htm">Pour modifier un paramètre de sécurité pour un objet Stratégie de groupe</a> ou <a id="specLoc" href="../lpeconcepts/loc_sec_set.htm">Pour modifier la sécurité de l'ordinateur local</a>.</p>
+
+
+
+<h2>Différences importantes entre Windows NT 40 et Windows XP Professionnel</h2>
+
+
+
+<p>Windows XP Professionnel comporte trois groupes dont l'appartenance est contrôlée par l'administrateur : Utilisateurs, Utilisateurs avec pouvoir et Administrateurs. Le groupe dont les membres sont contrôlés par le système d'exploitation ou le domaine est Utilisateurs authentifiés. Ce groupe est identique au groupe Tout le monde, excepté le fait qu'il ne contient pas d'utilisateur ou d'invité anonyme.</p>
+
+<p>Contrairement au groupe Tout le monde de Windows&nbsp;NT&nbsp;4.0, le groupe Utilisateurs authentifiés n'est pas utilisé pour affecter des autorisations. Seuls les groupes contrôlés par l'administrateur (principalement Utilisateurs, Utilisateurs avec pouvoir et les membres du groupe Administrateur), servent à attribuer des autorisations.  
+
+</p>
+
+
+
+<p>Par défaut, tout utilisateur authentifié est membre du groupe Utilisateurs. Les Utilisateurs avec pouvoir bénéficient des mêmes possibilités dont bénéficiaient les Utilisateurs Windows NT 4.0.  Ceci garantit une compatibilité amont avec Windows&nbsp;NT&nbsp;4.0. Si un administrateur souhaite implémenter une sécurité plus approfondie sur un ordinateur, les Utilisateurs authentifiés doivent devenir membres du groupe Utilisateurs uniquement.</p>
+
+<p>Lorsqu'un ordinateur Professionnel ou Server est relié à un domaine, les groupes de domaine ajoutés à l'ordinateur sont les mêmes que ceux qui ont été ajoutés à l'ordinateur Windows NT 4.0.  Les administrateurs de domaine sont ajoutés au groupe local Administrateurs et les utilisateurs du domaine sont ajoutés au groupe local Utilisateurs.</p>
+
+
+
+<h2>Propriétaire par défaut des objets créés par les membres du groupe Administrateurs</h2>
+
+<p>Vous pouvez indiquer si le groupe Administrateurs ou un créateur d'objet sera le propriétaire par défaut des objets système créés.  Dans Windows XP Professionnel, par défaut, le créateur qui est propriétaire. </p>
+
+
+
+
+
+<p><a href="windows_security_default_settings.htm">Rubriques connexes</a></p>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+ 
+

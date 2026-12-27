@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Remise de messages par transport HTTP</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+
+<h1><a name="wr_httptransport">Remise de messages par transport HTTP</a></h1>
+
+<p>Message Queuing prend en charge la remise des messages par le biais du transport&nbsp;HTTP. Ainsi, les messages peuvent &ecirc;tre envoy&eacute;s et re&ccedil;us &agrave; partir de files d'attente sur le transport&nbsp;HTTP comme dans le mod&egrave;le de programmation traditionnel de Message&nbsp;Queuing. Les files d'attente peuvent &ecirc;tre trait&eacute;es en fonction de noms d'URL, aussi bien au sein de l'intranet que sur Internet. L'exp&eacute;diteur et le destinataire peuvent &ecirc;tre situ&eacute;s dans diff&eacute;rentes for&ecirc;ts ou organisations. Un protocole ouvert reposant sur&nbsp;XML, appel&eacute;&nbsp;SRMP (SOAP-Reliable&nbsp;Messaging&nbsp;Protocol) est d&eacute;fini et impl&eacute;ment&eacute;. La messagerie asynchrone, notamment la messagerie B2B asynchrone, est activ&eacute;e avec une solution pour les pare-feu. Pour une &eacute;volutivit&eacute; et une disponibilit&eacute; optimis&eacute;es, Message&nbsp;Queuing s'int&egrave;gre aux syst&egrave;mes communs d'&eacute;quilibrage de charge r&eacute;seau&nbsp;; NBL (Network&nbsp;Load&nbsp;Balancing), NAT, Cisco&nbsp;LocalDirector et DNS&nbsp;round-robin. Pour plus d'informations sur les fermes Web d'&eacute;quilibrage de charge, consultez <a id="specLoc" href="sag_msmqconcepts1_6.htm#wr_NLBclusters">Clusters NBL pour Message Queuing</a>.</p>
+
+<p>Les messages peuvent &ecirc;tre envoy&eacute;s via le transport&nbsp;HTTP vers des files d'attente sur Internet ou un intranet avec des noms de format de type&nbsp;URL, lesquels sont d&eacute;crits dans la section suivante. Pour que Message&nbsp;Queuing puisse envoyer des messages via le transport&nbsp;HTTP, le sous-composant MSMQ&nbsp;HTTP&nbsp;Support doit &ecirc;tre install&eacute;. Ce sous-composant, qui n'est pas s&eacute;lectionn&eacute; par d&eacute;faut lors de l'installation sur <noloc>Windows&nbsp;XP Professional</noloc>, installe les services IIS (Internet Information Services) et cr&eacute;e une extension IIS pour Message Queuing.</p>
+
+<h2><a name="wr_urlnamequeue">Noms d'URL des files d'attente</a></h2>
+
+<p>Les noms de format directs, priv&eacute;s et publics des files d'attente d'administration ou de r&eacute;ponse peuvent &ecirc;tre inclus dans les messages envoy&eacute;s via le transport&nbsp;HTTP. Inversement, les noms de files d'attente de r&eacute;ponse ou d'administration au format HTTP peuvent &ecirc;tre inclus dans les messages envoy&eacute;s via le transport ordinaire (non&nbsp;HTTP). Cependant, l'utilisation des listes de distribution et des noms de format &agrave; plusieurs &eacute;l&eacute;ments ne sont pas reconnus &agrave; ces fins.</p>
+
+<p>Le nom de l'h&ocirc;te et la ressource dans l'en-t&ecirc;te&nbsp;HTTP sont convertis au format&nbsp;UTF-8. Il est ainsi possible d'envoyer des messages&nbsp;HTTP aux ordinateurs et aux files d'attente avec des noms Unicode qui ne sont pas en anglais.</p>
+
+<p>Pour plus d'informations sur les noms de format directs utilis&eacute;s pour les files d'attente avec des noms d'URL, consultez <a id="specLoc" href="sag_msmqconcepts_queue_names.htm#wr_directformatnames">Noms de format directs</a>.</p>
+
+
+<h2><a name="wr_nlbexpressrecov">Messages Express/r&eacute;cup&eacute;rables envoy&eacute;s via le transport HTTP</a></h2>
+
+<p>Lorsque des messages sont envoy&eacute;s via le transport HTTP, le destinataire ne doit pas n&eacute;cessairement conserver un &eacute;tat interne, et Message&nbsp;Queuing ne garantit pas une seule remise des messages&nbsp;(EOD), en d&eacute;pit de la tentative qui est effectu&eacute;e par le biais d'un m&eacute;canisme de suppression de doublons. Lorsqu'une session entre un client et l'un des noeuds est d&eacute;connect&eacute;e et le client dirig&eacute; vers un autre noeud pour la session suivante, les messages pour lesquels un accus&eacute; de r&eacute;ception de session n'a pas &eacute;t&eacute; envoy&eacute; auparavant sont envoy&eacute;s de nouveau par le client et accept&eacute;s par le nouveau noeud (ce qui peut g&eacute;n&eacute;rer des doublons). Cependant, dans la mesure o&ugrave; une seule remise n'est pas garantie, l'application qui re&ccedil;oit le message peut soit traiter les doublons, soit ignorer le probl&egrave;me.</p>
+
+<p>Les noms de format directs sous la forme <code>DIRECT=TCP:<i>ClusterIP</i>\<i>NomFileD'attente</i></code> sont utilis&eacute;s pour envoyer des messages &agrave; un seveur virtuel&nbsp;NLB.</p>
+
+
+<h2><a name="wr_firewalldmz">Message Queuing via un r&eacute;seau DMZ</a></h2>
+
+<p>La plupart des entreprises se connectent &agrave; Internet par le biais d'un r&eacute;seau DMZ prot&eacute;g&eacute; par des pare-feu avec des serveurs proxy. Un serveur proxy agit comme une liaison entre le r&eacute;seau intranet et le monde Internet. Il cr&eacute;e un canal prot&eacute;g&eacute; pour la transmission des informations entre le r&eacute;seau priv&eacute; et Internet, et permet une mise en cache. Message&nbsp;Queuing utilise un proxy&nbsp;HTTP pour la connexion aux adresses Web afin de remettre les messages&nbsp;HTTP. Message Queuing doit donc conna&icirc;tre le nom du serveur proxy et le port auxquels se connecter. Parall&egrave;lement, pour certains noms cibles, la connexion au proxy est ignor&eacute;e&nbsp;; par exemple les adresses&nbsp;Web auxquelles il n'est pas n&eacute;cessaire d'acc&eacute;der par le biais du serveur proxy. Une tentative d'&eacute;tablissement de connexion directe avec ces cibles est effectu&eacute;e. Toutes les informations concernant les serveurs proxy sont stock&eacute;es dans les cl&eacute;s du registre.</p>
+
+<p>Vous pouvez utiliser l'utilitaire Configuration du proxy pour configurer un serveur proxy. Pour configurer un serveur proxy, tapez la commande suivante &agrave; l'invite de commande&nbsp;:</p>
+
+<pre><code><b>proxycfg.exe -p <i>NomServeurProxy</i>:<i>Num&eacute;roPort</i> <i>CiblesIgnor&eacute;es</i></b></code></pre> 
+
+<p>Sachez que les caract&egrave;res g&eacute;n&eacute;riques peuvent &ecirc;tre utilis&eacute;s pour d&eacute;finir une liste de cibles ignor&eacute;es.</p>
+
+<p>L'envoi d'une nouvelle requ&ecirc;te avant que toutes les r&eacute;ponses des requ&ecirc;tes pr&eacute;c&eacute;dentes ne soient lues s'appelle le <i>traitement pipeline</i>. Les serveurs proxy ne g&egrave;rent pas toujours le traitement pipeline et HTTPS&nbsp;IIS ne le g&egrave;re pas&nbsp;; par cons&eacute;quent, les modes pipeline de la remise HTTP et HTTPS sont contr&ocirc;l&eacute;s par deux sous-cl&eacute;s, <b>HttpPipeLine</b> et <b>HttpsPipeline</b> (de type DWORD), sous l'entr&eacute;e du registre <b>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSMQ\Parameters</b>. Lorsque les sous-cl&eacute;s correspondent &agrave;&nbsp;1, le traitement pipeline est activ&eacute;. Par d&eacute;faut, la remise HTTP fonctionne en mode pipeline, contrairement &agrave; la remise HTTPS.</p>
+
+<h2><a name="wr_extintqueuename">Noms de files d'attente internes et externes</a></h2>
+
+<p>Lorsque des messages sont envoy&eacute;s par transport HTTP, les noms r&eacute;seau des ordinateurs au sein d'une organisation et ceux des files d'attente qu'elle h&eacute;berge n'ont pas besoin d'&ecirc;tre divulgu&eacute;s aux exp&eacute;diteurs se trouvant en dehors de l'organisation. Les noms internes des files d'attente et des ordinateurs h&ocirc;tes peuvent &ecirc;tre mapp&eacute;s aux noms ou alias externes. Ainsi, les messages envoy&eacute;s par transport HTTP vers le nom au format HTTP externe d'une file d'attente peuvent &ecirc;tre dirig&eacute;s vers la file d'attente correspondante h&eacute;berg&eacute;e sur un ordinateur au sein de l'ordinateur.</p>
+
+<p>Les messages transactionnels doivent &ecirc;tre remis une fois pr&eacute;cis&eacute;ment, et en respectant l'ordre d'envoi. Lorsque des messages transactionnels sont envoy&eacute;s par transport HTTP depuis le r&eacute;seau interne d'une organisation vers Internet, le nom interne de la file d'attente d'ordre de l'exp&eacute;diteur doit &ecirc;tre traduite en nom de file d'attente externe &agrave; l'aide d'un mappage afin de rediriger les messages d'acceptation d'ordre depuis l'ordinateur de r&eacute;ception (qui se trouve en dehors de l'organisation de l'exp&eacute;diteur) vers la file d'attente d'ordre de l'exp&eacute;diteur. Le message d'accus&eacute; de r&eacute;ception est envoy&eacute; dans l'enveloppe SRMP.</p>
+
+<p>Les mappages des noms internes de files d'attente vers des noms de files d'attente externes sont cr&eacute;&eacute;s manuellement dans des fichiers de mappage XML. Les noms de files d'attente internes et externes doivent &ecirc;tre r&eacute;dig&eacute;s comme des noms de format HTTP. Par exemple, le nom interne d'une file d'attente d'ordre doit &ecirc;tre r&eacute;dig&eacute; avec le nom r&eacute;seau interne de l'h&ocirc;te local (http://<i>H&ocirc;teLocal</i>\msmq\priv&eacute;$\file_d'attente_d'ordre$). Respectez le sens des barres obliques. Ci-dessous figure un exemple de fichier de mappage XML avec les mappages du nom interne d'une file d'attente d'application h&eacute;berg&eacute;e sur un ordinateur au sein d'une organisation vers un nom de file d'attente externe correspondant et du nom interne d'une file d'attente d'ordre vers un nom de file d'attente externe:</p>
+
+<pre><code>
+&lt;mapping host=&quot;h&ocirc;telocal&quot; xmlns=&quot;msmq-queue-mapping.xml&quot;&gt;
+
+   &lt;queue&gt;
+       &lt;name&gt;http://nom_r&eacute;seau_interne\msmq\file_d'attente_interne&lt;/name&gt;
+       &lt;alias&gt;http://nom_r&eacute;seau_externe\msmq\file_d'attente_externe&lt;/alias&gt;
+   &lt;/queue&gt;
+
+    &lt;queue&gt;
+        &lt;name&gt;http://nom_r&eacute;seau_interne\msmq\priv&eacute;$\file_d'attente_d'ordre$&lt;/name&gt;
+        &lt;alias&gt;http://nom_r&eacute;seau_externe\msmq\priv&eacute;$\file_d'attente_d'ordre$&lt;/alias&gt;
+    &lt;/queue&gt;
+
+&lt;/mapping&gt;
+</code></pre>
+
+<p>Ces fichiers de mappage XML doivent &ecirc;tre stock&eacute;s dans le dossier \Windows\System32\Msmq\Mapping.</p>
+
+<h2><a name="wr_httpsmsg">Massages HTTPS</a></h2>
+
+<p>Lorsque des messages sont envoy&eacute;s par transport HTTPS, une connexion SSL (Secure Sockets Layer) doit &ecirc;tre &eacute;tablie entre l'exp&eacute;diteur et le destinataire. L'exp&eacute;diteur est toujours consid&eacute;r&eacute; comme le client SSL, et le destinataire comme le serveur SSL, que les ordinateurs ex&eacute;cutent un serveur Message Queuing ou un logiciel client.</p>
+
+<p>Avant qu'une connexion SSL puisse &ecirc;tre &eacute;tablie pour l'envoi de messages, IIS doit, du c&ocirc;t&eacute; du destinataire, envoyer le certificat du serveur de ce dernier &agrave; l'exp&eacute;diteur pour l'authentification. Ce certificat de serveur, qui contient la signature de l'autorit&eacute; de certification, la cl&eacute; publique du destinataire, des informations compl&eacute;mentaires sur le destinataire, ainsi qu'une date d'expiration, doit provenir d'une autorit&eacute; de certification (AC) qu'approuve l'exp&eacute;diteur. Lorsqu'un ordinateur approuve un AC particulier, il poss&egrave;de un certificat provenant d'une AC contenant la signature de cette derni&egrave;re et la cl&eacute; publique dans l'espace de stockage <b>Autorit&eacute;s de certification racines de confiance</b> sous <b>Certificats (ordinateur local)</b> dans le composant logiciel enfichable Certificats. Le certificat de serveur doit r&eacute;sider dans l'espace de stockage <b>Personnel</b>, sous <b>Certificats (ordinateur local)</b> dans le composant logiciel enfichable Certificats sur l'ordinateur de destination. Pour authentifier l'ordinateur du destinataire, l'exp&eacute;diteur v&eacute;rifie qu'il approuve l'AC et valide la signature dans le certificat de serveur du destinataire.</p>
+
+<p>Pour obtenir des informations d&eacute;taill&eacute;es sur l'obtention d'un certificat de serveur aupr&egrave;s d'un AC et sur son installation, consultez <a id="3PartyUrl" href="http://localhost/iishelp/iis/htm/core/iiocrsc.htm" title="Lien vers l&#x27;obtention d&#x27;un certificat de serveur" target="_blank" rel="noopener">Obtention d'un certificat de serveur</a> dans la documentation de IIS&nbsp;6.0.</p>
+
+<p>Un composant de s&eacute;curit&eacute; optionnel suppl&eacute;mentaire peut &ecirc;tre requis pour les sessions SSL, si IIS requiert &eacute;galement le certificat client de l'exp&eacute;diteur pour l'authentification du c&ocirc;t&eacute; du destinataire. Les certificats clients s'obtiennent &eacute;galement aupr&egrave;s d'une AC approuv&eacute;e et sont stock&eacute;s dans le magasin <b>MSMQ\Personnel</b>, sous <b>Certificats - Service (Message Queuing) sur l'ordinateur local</b> dans la composant logiciel enfichable Certificats sur l'ordinateur d'exp&eacute;dition.</p>
+
+<p>Pour utiliser un certificat client, suivez la proc&eacute;dure suivante sur les ordinateurs d'exp&eacute;dition et de destination&nbsp;:</p>
+<ul>
+<li>Sur l'ordinateur d'exp&eacute;dition, effectuez les t&acirc;ches suivantes&nbsp;:
+<ol>
+<li>Dans votre navigateur Web, ouvrez le formulaire pour demander un certificat aupr&egrave;s de votre AC.</li>
+
+<li>Cliquez sur <b>Demander un certificat</b>, puis sur <b>Requ&ecirc;tes de certificat avanc&eacute;es</b>, et enfin sur <b>Cr&eacute;er et soumettre une demande de requ&ecirc;te aupr&egrave;s de cette Autorit&eacute; de certification</b>.</li>
+
+<li>Tapez les informations requises, et sous <b>Type de certificat n&eacute;cessaire</b>, s&eacute;lectionnez <b>Certificat d'authentification de client</b>.</li>
+
+<li>Activez les cases &agrave; cocher <b>Utiliser le magasin de l'ordinateur local</b> et <b>Marquer les cl&eacute;s comme &eacute;tant exportables</b>, cliquez sur <b>Submit</b>, puis sur <b>Installer</b>.</li>
+
+<li>Ouvrez le composant logiciel enfichable Certificats en cliquant sur <b>D&eacute;marrer</b>, sur <b>Ex&eacute;cuter</b>, en tapant <b>mmc</b>, puis en cliquant sur <b>OK</b>.</li>
+
+<li>Dans le menu <b>Fichier</b>, cliquez sur <b>Ajouter/supprimer un composant logiciel enfichable</b>.</li>
+
+<li>Dans la bo&icirc;te de dialogue <b>Ajouter/Supprimer un composant logiciel enfichable</b>, cliquez sur <b>Ajouter</b>, s&eacute;lectionnez <b>Certificats</b>, puis cliquez sur <b>Ajouter</b>.</li>
+
+<li>S&eacute;lectionnez <b>Le compte de l'ordinateur</b>, cliquez sur <b>Suivant</b>, puis sur <b>Terminer</b>.</li>
+
+<li>Dans la bo&icirc;te de dialogue <b>Ajout d'un composant logiciel enfichable autonome</b>, cliquez sur <b>Ajouter</b>, s&eacute;lectionnez <b>Le compte du service</b>, cliquez sur <b>Suivant</b>, et &agrave; nouveau sur <b>Suivant</b>.</li>
+
+<li>Sous <b>Le compte du service</b>, s&eacute;lectionnez <b>Message Queuing</b>, cliquez sur <b>Terminer</b>, sur <b>Fermer</b>, puis sur <b>OK</b>.
+
+<li>Recherchez le certificat client install&eacute; automatiquement dans le magasin <b>Personnel</b>.</li> 
+<p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Racine de la console</li>
+			<li class="branch">Certificats (ordinateur local)
+			<li class="branch">Personnel</li>
+			<li class="branch">Certificats</li>
+		</ul>
+	</div>
+
+<li>Faites glisser le certificat avec votre souris pour le copier dans le magasin <b>MSMQ\Personnel</b>, sous <b>Certificats - Service (Message Queuing) sur l'ordinateur local</b> dans le composant logiciel enfichable.</li>
+
+<p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Racine de la console</li>
+			<li class="branch">Certificats - Service (Message Queuing) sur l'ordinateur local</li>
+			<li class="branch">MSMQ\Personnel</li>
+			<li class="branch">Certificats</li>
+		</ul>
+	</div>
+
+</ol></li>
+
+<li>Sur l'ordinateur de destination, effectuez les t&acirc;ches suivantes&nbsp;:
+<ol>
+<li>Ouvrez la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Gestion de l'ordinateur</a>.</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Site Web par d&eacute;faut</b>.</li>
+
+<p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Gestion de l'ordinateur</li>
+			<li class="branch">Services et applications</li> 
+			<li class="branch">Services Internet (IIS)</li>  
+			<li class="branch">Sites Web</li>
+			<li class="branch">Site Web par d&eacute;faut</li> 
+		</ul>
+	</div>
+	
+<li>Cliquez sur <b>Propri&eacute;t&eacute;s</b>.</li>
+
+<li>Sur la page <b>S&eacute;curit&eacute; de r&eacute;pertoire</b>, sous <b>Communications s&eacute;curis&eacute;es</b>, cliquez sur <b>Modifier</b>.</li>
+
+<li>Dans la bo&icirc;te de dialogue <b>Communications s&eacute;curis&eacute;es</b>, s&eacute;lectionnez <b>Accepter les certificats client</b>.</li>
+</ol></li>
+</ul>
+
+
+<p>Lorsque toutes les conditions de IIS sont satisfaites, l'exp&eacute;diteur et le destinataire cr&eacute;ent et &eacute;changent des cl&eacute;s de session SSL, utilis&eacute;es pour crypter tous les paquets envoy&eacute;s via la connexion SSL. Pour plus d'informations sur les certificats et les connexions SSL, consultez <a id="3PartyUrl" href="http://localhost/iishelp" title="Lien vers la documentation IIS 6.0" target="_blank" rel="noopener">la documentation IIS&nbsp;6.0</a>.</p>
+
+<p>Un certificat de serveur obtenu aupr&egrave;s d'un AC peut &ecirc;tre d&eacute;livr&eacute; au nom Netbios ou au nom DNS complet d'un ordinateur. Cependant, lorsque des messages HTTPS sont envoy&eacute;s, la destination sp&eacute;cifi&eacute;e dans les messages doit &ecirc;tre identique au nom de l'ordinateur figurant dans le certificat de serveur du destinataire. Ainsi, lorsque seul le nom Netbios de destination (par exemple, avec un nom de format direct sous la forme DIRECT=HTTPS://msmqserv/msmq/priv&eacute;$/q1) est utilis&eacute; pour envoyer des messages au sein de la m&ecirc;me for&ecirc;t par un r&eacute;seau intranet vers un ordinateur dont le certificat de serveur contient le nom DNS complet, l'authentification &eacute;choue. Lorsque Message Queuing tente de cr&eacute;er une session SSL, il re&ccedil;oit donc un avertissement qui sp&eacute;cifie que le nom indiqu&eacute; dans le certificat ne correspond pas &agrave; celui de destination, et que les messages envoy&eacute;s de cette mani&egrave;re s'accumulent dans la file d'attente sortante.</p>
+
+<p>Dans le contexte de Message Queuing, IIS peut authentifier l'ordinateur d'envoi, mais pas les utilisateurs individuels qui exp&eacute;dient des messages. La section suivante d&eacute;crit comment les utilisateurs qui envoient des messages authentifi&eacute;s par transport HTTP/HTTPS peuvent &ecirc;tre valid&eacute;s.</p>
+
+<h2><a name="wr_msgauthenication">Authentification de messages HTTP/HTTPS</a></h2>
+
+<p>Lorsque des messages envoy&eacute;s par transport HTTP/HTTPS sont authentifi&eacute;s, l'exp&eacute;diteur joint une signature num&eacute;rique XML et un certificat utilisateur, qui contiennent le nom de l'utilisateur, la cl&eacute; publique de l'utilisateur et la signature de l'&eacute;metteur. Un utilisateur peut obtenir un certificat utilisateur externe aupr&egrave;s d'une Autorit&eacute; de certification (AC), telle que VeriSign ou les services de certificats <noloc>Microsoft</noloc>, ou utiliser le certificat d'utilisateur interne cr&eacute;&eacute; sur l'ordinateur local au cours de l'installation, et qui est automatiquement enregistr&eacute; lors de la premi&egrave;re ouverture de session de l'utilisateur sur l'ordinateur. Si un certificat d'utilisateur externe est utilis&eacute;, celui-ci doit enregistrer ce certificat dans Active Directory, dans la for&ecirc;t interne &agrave; l'aide de l'interface utilisateur Message Queuing.</p>
+
+<p>Lorsqu'un message n&eacute;cessitant une authentification est envoy&eacute; dans la m&ecirc;me for&ecirc;t, le destinataire d&eacute;crypte la signature num&eacute;rique, la valide &agrave; l'aide de la cl&eacute; publique de l'exp&eacute;diteur et tente de localiser le certificat utilisateur dans Active Directory en fonction de son GUID. Si le certificat utilisateur est trouv&eacute;, la signature de l'&eacute;metteur (AC) est valid&eacute; &agrave; l'aide de sa cl&eacute; publique, qui est stock&eacute;e sur n'importe quel ordinateur qui approuve l'&eacute;metteur. Cependant, si le certificat utilisateur n'est pas trouv&eacute; dans Active Directory, Message Queuing teste le certificat pour v&eacute;rifier s'il s'est lui-m&ecirc;me attribu&eacute; la sign	ature (un certificat d'utilisateur interne), et si le texte s'av&egrave;re positif, le message est rejet&eacute;. N&eacute;anmois, si le certificat utilisateur n'est pas trouv&eacute; dans Active Directory et qu'il ne s'est pas sign&eacute; lui-m&ecirc;me, l'exp&eacute;diteur est consid&eacute;r&eacute; comme un utilisateur anonyme et est donc autoris&eacute; &agrave; acc&eacute;der &agrave; la file d'attente.</p>
+
+<p>Lorsque des messages sont envoy&eacute;s par transport HTTP/HTTPS entre diff&eacute;rentes for&ecirc;ts, le destinataire ne peut rechercher le certificat dans Active Directory, dans la for&ecirc;t de l'exp&eacute;diteur. Afin de r&eacute;soudre ce probl&egrave;me et d'utiliser le m&ecirc;me certificat d'utilisateur pour authentifier les messages envoy&eacute;s entre diff&eacute;rentes for&ecirc;ts, vous devez suivre les &eacute;tapes suivantes&nbsp;:</p>
+<ol>
+<li>exportez le certificat d'utilisateur de l'exp&eacute;diteur vers un fichier&nbsp;;</li>
+<li>envoyez le fichier &agrave; la for&ecirc;t du destinataire&nbsp;;</li>
+<li>dans la for&ecirc;t du destinataire, cr&eacute;ez un pseudo-utilisateur pour repr&eacute;senter l'exp&eacute;diteur ou le groupe de l'exp&eacute;diteur&nbsp;;</li>
+<li>importez le certificat dans le magasin de certificats personnel du pseudo-utilisateur&nbsp;;</li>
+<li>utilisez l'interface utilisateur de Message Queuing pour enregistrer le certificat dans Active Directory pour le pseudo-utilisateur&nbsp;;</li>
+<li>accordez les autorisations d'&eacute;crire dans les files d'attente Message Queuing au pseudo-utilisateur.</li>
+</ol>
+
+<p>Le destinataire peut maintenant authentifier les messages envoy&eacute;s entre des for&ecirc;ts en interrogeant Active Directory dans la for&ecirc;t locale, comme dans le cas de messages envoy&eacute;s par transport HTTP/HTTPS au sein d'une for&ecirc;t unique.</p>
+
+<p>Pour plus d'informations sur l'enregistrement d'un certificat d'utilisateur, consultez&nbsp;<a id="specLoc" href="msmq_sec_register_certificate.htm">Enregistrer des certificats pour Message Queuing</a>.</p>
+
+</body>
+</html>
+

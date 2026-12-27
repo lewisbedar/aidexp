@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+ 
+<title>Importer un certificat</title>
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+
+
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel"><a name="a_sag_CMprocsImport">Pour importer un certificat</a></p>
+
+<ol>
+<li>
+Ouvrez le composant Certificats.
+</li>
+<li>Dans l'arborescence de la console, cliquez sur le magasin logique où vous souhaitez importer le certificat.
+
+<p class="navTree"><a class="deplier" href="#">Où&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Certificats &ndash; <i>Compte géré</i></li>
+
+			<li class="branch"><i>Magasin logique</i></li> 
+		</ul>
+	</div>
+	</li>
+<li>
+Dans le menu <b>Action</b>, pointez sur <b>Toutes les tâches</b>, puis cliquez sur <b>Importer</b> pour lancer l'Assistant Importation de certificat.</li>
+<li>Tapez le nom du fichier contenant le certificat à importer. (Vous pouvez aussi cliquer sur <b>Parcourir</b> et naviguer jusqu'au fichier.)</li>
+<li>
+S'il s'agit d'un fichier <a class="glossaire" role="button" tabindex="0" title="Personal Information Exchange Syntax Standard, développé et géré par RSA Data Security, Inc. Cette norme de syntaxe spécifie un format portable pour le stockage ou le transport des clés privées, des certificats et de divers secrets d&#x27;un utilisateur.">PKCS&nbsp;#12</a>, procédez comme suit&nbsp;:
+<ul>
+<li>
+Tapez le mot de passe utilisé pour crypter la <a class="glossaire" role="button" tabindex="0" title="Moitié secrète d&#x27;une paire de clés cryptographiques utilisée avec un algorithme de clé publique. Les clés privées permettent généralement de décrypter une clé de session symétrique, de signer numériquement des données ou de décrypter des données qui ont été cryptées avec la clé publique correspondante.">clé privée</a>.
+</li>
+<li>
+(Facultatif) Si vous voulez être en mesure d'utiliser la protection renforcée de la clé privée, activez la case à cocher <b>Activer la protection renforcée de clés privées</b>.
+</li>
+<li>
+(Facultatif) Si vous voulez sauvegarder ou transporter vos clés ultérieurement, activez la case à cocher <b>Marquer cette clé comme exportable</b>.
+</li>
+</ul>
+</li>
+<li>Effectuez l'une des actions suivantes&nbsp;:
+<ul>
+
+<li>Si le certificat doit être automatiquement placé dans un <a class="glossaire" role="button" tabindex="0" title="En général, stockage permanent qui renferme les certificats, les listes de révocation de certificats et les listes de certificats de confiance.">magasin de certificats</a> en fonction de son type, sélectionnez <b>Sélectionner automatiquement le magasin de certificats selon le type de certificat</b>.</li>
+
+<li>Pour spécifier l'emplacement de stockage du certificat, sélectionnez <b>Placer tous les certificats dans le magasin suivant</b>, cliquez sur <b>Parcourir</b> et sélectionnez le magasin de certificats à utiliser.</li>
+
+</ul>
+</li>
+</ol>
+<p class="note">Remarques</p>
+<ul>
+
+<li>
+Pour ouvrir le composant Certificats, cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b>, tapez <b>mmc</b> et cliquez sur <b>OK</b>. Dans le menu <b>Fichier</b>, cliquez sur <b>Ouvrir</b>, puis cliquez sur la console à ouvrir et sur <b>Ouvrir</b>. Dans l'arborescence de la console, cliquez sur <b>Certificats</b>.
+</li>
+
+<li>
+Si vous n'avez pas encore créé une console MMC contenant le composant Certificats, consultez les Rubriques connexes.
+</li>
+
+<li>
+Pour effectuer cette procédure, utilisez le mode d'affichage Magasins de certificats logiques. Consultez les Rubriques connexes.
+</li>
+
+<li>
+Vous pouvez importer un certificat dans n'importe quel magasin logique.  Dans la plupart des cas, vous importerez des certificats dans le magasin personnel ou dans le magasin d'autorités de certification racine approuvées, selon que le certificat vous est destiné ou qu'il s'agit d'un certificat d'autorité de certification racine.
+</li>
+
+<li>
+L'activation de la protection renforcée de clés privées garantit que le système vous invitera à entrer un mot de passe à chaque utilisation de la clé privée.  Vous vous assurez ainsi que la clé privée ne sera pas utilisée à votre insu.
+</li>
+
+<li>
+Pour lancer l'Assistant Importation de certificat, vous pouvez ouvrir l'<a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Explorateur Windows</a>. Si vous utilisez un fichier DER (.cer), Base-64 (.cer) ou <a class="glossaire" role="button" tabindex="0" title="Standard de syntaxe de message cryptographique. Il s&#x27;agit d&#x27;une syntaxe générale, développée et gérée par RSA Data Security, Inc., pour les données auxquelles la cryptographie peut être appliquée, notamment les signatures numériques et le cryptage. Fournit également une syntaxe pour la dissémination des certificats ou des listes de révocation de certificats.">PKCS&nbsp;#7</a> (.p7b), cliquez avec le bouton droit sur le fichier et cliquez sur <b>Installer le certificat</b>. Dans le cas d'un fichier PKCS&nbsp;#12 (.pfx), cliquez avec le bouton droit sur le fichier, puis cliquez sur <b>Installer PFX</b>.
+</li>
+<li>
+<p><noloc><span class="smart" id="para15">XOX</span></noloc></p>
+</li>
+<li>
+Le fichier à partir duquel vous importez les certificats restera inchangé après l'importation. Vous pouvez utiliser l'Explorateur Windows pour supprimer le fichier une fois que vous n'en avez plus besoin.
+</li>
+</ul>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="sag_cmimportexport.htm">Importation et exportation de certificats</a></li><li><a href="sag_cmprocsstartcm.htm">Gérer les certificats de votre compte d&#x27;utilisateur</a></li><li><a href="sag_cmprocsmngcompcerts.htm">Gérer les certificats d&#x27;un ordinateur</a></li><li><a href="sag_cmprocsmngservicecerts.htm">Gérer les certificats d&#x27;un service</a></li><li><a href="sag_cmprocsviewstores.htm">Afficher les magasins de certificats en mode Magasin logique</a></li><li><a href="sag_cmprocsexport.htm">Exporter un certificat</a></li><li><a href="sag_cmprocsmove.htm">Déplacer un certificat</a></li></ul></p>
+
+</body>
+</html>
+
+
+

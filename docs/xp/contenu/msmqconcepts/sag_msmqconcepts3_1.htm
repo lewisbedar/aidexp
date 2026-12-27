@@ -1,0 +1,330 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>Vue d'ensemble de l'installation pour Message Queuing</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Logo Microsoft Windows"></span></div>
+
+<h1><a name="H1_758330976">Vue d'ensemble de l'installation pour Message Queuing</a></h1>
+
+<p>Message Queuing n'est pas installé par défaut au cours de l'installation de <noloc>Windows&nbsp;XP</noloc>, mais les fichiers nécessaires à son installation et ses sous-composants sont copiés sur l'ordinateur au cours du processus. Vous pouvez installer Message Queuing sur un ordinateur en utilisant les méthodes suivantes&nbsp;:</p>
+
+<ul>
+<li>Activez la case à cocher <b>Message Queuing</b> et les sous-composants Message Queuing au cours de l'installation de <noloc>Windows&nbsp;XP</noloc>. L'installation de Message Queuing lors de l'installation de <noloc>Windows&nbsp;XP</noloc> est un processus en deux étapes. La première étape, qui est effectuée au cours de chaque installation de <noloc>Windows&nbsp;XP</noloc>, mais pas de <noloc>Windows&nbsp;XP</noloc> Édition Personnelle, consiste à copier les fichiers programmes sur votre disque local. La seconde étape, qui a lieu une fois <noloc>Windows&nbsp;XP</noloc> installé et après votre première ouverture de session, termine l'installation de Message Queuing.</li>
+
+<li><b>Ajouter ou supprimer des programmes</b> dans le Panneau de configuration, une fois <noloc>Windows&nbsp;XP</noloc> installé. Dans ce cas, le processus d'installation est entièrement automatisé, et la fenêtre de l'Assistant Configurer votre serveur n'apparaît pas.</li>
+</ul>
+
+<p>Dans les deux cas, les sous-composants Message Queuing requis peuvent être choisis dans l'Assistant Composants de <noloc>Windows</noloc> en activant la case à cocher <b>Message Queuing</b>, en cliquant sur le bouton <b>Détails</b> et en activant ou en désactivant les cases à cocher voulues. Si vous sélectionnez la combinaison de sous-composants qui crée un client indépendant, vous pouvez également installer plusieurs sous-composants facultatifs supplémentaires.</p>
+
+<p>La deuxième méthode peut être utilisée pour installer à tout moment le nouveau logiciel Message Queuing sur vos ordinateurs. À quelques exceptions près (consultez <a id="specLoc" href="#wr_Installationrestrictions">Restrictions d'installation</a>), d'autres sous-composants peuvent être installés, et supprimés ultérieurement, par cette méthode d'utilisation de l'Assistant Composants de <noloc>Windows</noloc>.</p>
+
+<p>Lorsque Message Queuing est installé sur un ordinateur, <a class="glossaire" role="button" tabindex="0" title="Gestionnaire de transactions qui coordonne les transactions réparties entre plusieurs gestionnaires de ressources, notamment Message Queuing et Microsoft SQL Server. MS DTC est automatiquement installé en même temps que Message Queuing."><noloc>Microsoft</noloc> Distributed Transaction Coordinator (DTC)</a> est également installé par défaut. Le DTC est obligatoire pour la messagerie transactionnelle et pour créer une ressource DTC sur un serveur virtuel dans un cluster de serveurs.</p>
+
+<p>Étant donné que les fichiers Message Queuing sont copiés sur l'ordinateur au cours de l'installation de <noloc>Windows</noloc> même lorsque Message Queuing n'est pas installé, aucun disque supplémentaire n'est occupé lorsque Message Queuing est installé.</p>
+
+<h2><a name="wr_subcomponentinstall">Sous-composants pour l'installation de Message Queuing</a></h2>
+
+<p>Le tableau suivant répertorie les sous-composants de Message Queuing pouvant être installés sur <noloc>Windows&nbsp;XP</noloc> 32 bits, leurs dépendances vis-à-vis d'autres sous-composants et leurs noms dans le fichier .inf&nbsp;:</p>
+
+<table>
+<tr>
+<th>Nom du composant ou du sous-composant</th>
+<th>Description et étapes d'installation</th>
+<th>Dépend de</th>
+<th>Nom dans le fichier .inf</th>
+</tr>
+<tr>
+<td>Message Queuing</td>
+<td>parent pour tous les sous-composants</td>
+<td>DTC</td>
+<td>msmq</td>
+</tr>
+<tr>
+<td>Commun</td>
+<td>exécute les tâches d'installation communes&nbsp;: parent pour les sous-composants Noyau et Stockage local</td>
+<td>aucun</td>
+<td>msmq_Common</td>
+</tr>
+<tr>
+<td>Noyau</td>
+<td>exécute les opérations d'installation essentielles&nbsp;: crée et définit les clés de registre et fournit la fonctionnalité de client dépendant</td>
+<td>aucun</td>
+<td>msmq_Core</td>
+</tr>
+<tr>
+<td>Stockage local</td>
+<td>crée et installe le service Message Queuing et fournit la fonctionnalité de client indépendant</td>
+<td>Noyau</td>
+<td>msmq_LocalStorage</td>
+</tr>
+<tr>
+<td>Intégration Active Directory</td>
+<td>crée un objet msmq et (au besoin) un objet MSMQ Setting dans Active Directory, assurant ainsi l'intégration avec Active Directory dès que l'ordinateur appartient à un domaine</td>
+<td>Stockage local</td>
+<td>msmq_ADIntegrated</td>
+</tr>
+<tr>
+<td>Déclencheurs</td>
+<td>installe le service Déclencheurs Message Queuing</td>
+<td>Stockage local</td>
+<td>msmq_TriggersService</td>
+</tr>
+<tr>
+<td>Prise en charge HTTP par MSMQ</td>
+<td>crée une extension IIS pour Message Queuing (appelé MSMQ)</td>
+<td>Stockage local, IIS (le service de publication sur le World Wide Web)</td>
+<td>msmq_HTTPSupport</td>
+</tr>
+</table>
+
+<p>L'arborescence des sous-composants de Message Queuing présente la forme suivante&nbsp;:</p>
+
+<p class="indent">Message Queuing<br> <img src="../msmq/brancht.gif">Commun<br> <img src="../msmq/branchi.gif"><img src="../msmq/brancht.gif">Noyau<br> <img src="../msmq/branchi.gif"><img src="../msmq/elle.gif">Stockage local<br> <img src="../msmq/brancht.gif">Intégration Active Directory<br> <img src="../msmq/brancht.gif">Déclencheurs<br> <img src="../msmq/elle.gif">Prise en charge HTTP par MSMQ<br>
+</p>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Sur la plate-forme 64 bits, les sous-composants Noyau et Stockage local sont combinés dans un sous-composant unique, appelé Noyau, qui, dans ce cas, fournit la fonctionnalité de client indépendant.</li>
+</ul>
+
+<h3><a name="wr_defaultoptions">Options par défaut</a></h3>
+
+<p>Lorsque vous sélectionnez Message Queuing dans l'Assistant Composants de <noloc>Windows</noloc> sur des ordinateurs exécutant <noloc>Windows&nbsp;XP Professionnel</noloc>, les sous-composants suivants sont sélectionnés par défaut&nbsp;:</p>
+<ul>
+<li>Noyau</li>
+<li>Stockage local</li>
+<li>Intégration Active Directory</li>
+<li>Déclencheurs</li>
+</ul>
+<p>Cela signifie que, par défaut, un client indépendant capable de s'intégrer à Active Directory (dès que l'ordinateur appartient à un domaine) sera installé et que le service Déclencheurs Message Queuing sera installé et démarré sur les ordinateurs exécutant <noloc>Windows&nbsp;XP Professionnel</noloc>.</p>
+
+<p>Si un ordinateur appartient à un groupe de travail (sur <noloc>Windows&nbsp;XP Professionnel</noloc> ou autre plate-forme de serveur), le sous-composant Intégration Active Directory est sélectionné par défaut. En mode de groupe de travail, la présence de ce sous-composant permet à l'ordinateur de se joindre à un domaine et d'essayer de s'intégrer à Active Directory chaque fois que le service Message Queuing est démarré (c'est-à-dire, qu'il essaiera de créer un objet msmq dans Active Directory, etc.). Tant que l'ordinateur reste en mode de groupe de travail, aucun objet msmq n'est créé dans Active Directory, seuls les messages directs peuvent être envoyés et seules les files d'attentes privées peuvent être créées ou supprimées.</p>
+
+<h3><a name="wr_win64setup">Ordinateurs exécutés sur des plates-formes 64 bits</a></h3>
+
+<p>Un client dépendant ne peut pas être installé sur un ordinateur exécuté sur la version 64 bits de <noloc>Windows&nbsp;XP</noloc>. Par conséquent, nous pouvons simplifier la liste des sous-composants Message Queuing destinés aux ordinateurs 64 bits en combinant les sous-composants Noyau et Stockage local en un composant Commun unique qui élimine la nécessité des deux niveaux de sous-composants Message Queuing. L'arborescence des sous-composants pour ordinateurs 64 bits présente la forme suivante&nbsp;:</p>
+
+<p class="indent">Message Queuing<br> <img src="../msmq/brancht.gif">Noyau<br> <img src="../msmq/brancht.gif">Intégration Active Directory<br> <img src="../msmq/brancht.gif">Déclencheurs<br> <img src="../msmq/elle.gif">Prise en charge HTTP par MSMQ<br>
+</p>
+
+<p>Le tableau suivant présente les dépendances des sous-composants pour ordinateurs 64 bits&nbsp;:</p>
+
+<table>
+<tr>
+<th>Nom du sous-composant</th>
+<th>Dépend de</th>
+<th>Commentaire</th>
+</tr>
+<tr>
+<td>Message Queuing</td>
+<td>DTC</td>
+<td>parent</td>
+</tr>
+<tr>
+<td>Noyau</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Intégration Active Directory</td>
+<td>Noyau</td>
+<td></td>
+</tr>
+<tr>
+<td>Déclencheurs</td>
+<td>Noyau</td>
+<td></td>
+</tr>
+<tr>
+<td>Prise en charge HTTP par MSMQ</td>
+<td>Noyau, IIS (le service de publication sur le World Wide Web)</td>
+<td></td>
+</tr>
+</table>
+
+<h2><a name="wr_setupregistry">Clés de registre</a></h2>
+
+<p>Une clé de registre est créée dans le dossier HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSMQ\Setup pour chaque sous-composant installé et sa valeur est égale à 0x1. La présence de cette clé indique que le sous-composant a été installé sans problème sur l'ordinateur. L'absence de la clé signifie que le sous-composant n'a pas été installé. La liste suivante répertorie les noms de ces clés de registre.</p>
+
+<ul>
+<li>msmq_Core</li>
+<li>msmq_LocalStorage</li>
+<li>msmq_ADIntegrated</li>
+<li>msmq_TriggersService</li>
+<li>msmq_HTTPSupport</li>
+<li>msmq_RoutingSupport</li>
+<li>msmq_MQDSService</li>
+</ul>
+
+<h2><a name="wr_accessmode">Mode d'accès</a></h2>
+
+<p>Si vous installez la configuration par défaut de Message Queuing sur un ordinateur qui est membre d'un groupe de travail <noloc>Windows&nbsp;XP</noloc>, un client indépendant fonctionnant en mode de groupe de travail sera installé, et le service Déclencheurs Message Queuing installé et démarré. Le mode Groupe de travail signifie que l'ordinateur est incapable d'accéder à Active Directory. Bien que le sous-composant Intégration Active Directory sera également installé dans la configuration par défaut, l'ordinateur ne sera pas capable d'accéder à Active Directory et continuera à fonctionner en mode de groupe de travail jusqu'à ce qu'il rejoigne un domaine. Une fois qu'un ordinateur de ce type a rejoint un domaine, lorsque vous le redémarrez, ou que vous l'arrêtez et redémarrez le service Message Queuing, Message Queuing essaie automatiquement d'accéder à Active Directory via un contrôleur de domaine dans le domaine local et de créer un objet msmq.</p>
+
+<p>Si vous installez Message Queuing sur un ordinateur qui est membre d'un domaine <noloc>Windows&nbsp;2000</noloc>, vous pouvez tout de même spécifier si l'ordinateur fonctionnera en mode de domaine (en installant le sous-composant Intégration Active Directory) ou en mode de groupe de travail (en n'installant pas le sous composant Intégration Active Directory). Dans le contexte de Message Queuing, tout mode de fonctionnement qui ne permet pas l'accès à un service d'annuaire est appelé mode de groupe de travail, même si l'ordinateur concerné appartient à un domaine. Le mode de fonctionnement en groupe de travail requiert une connectivité directe pour envoyer des messages.</p>
+
+<p>Si vous installez Message Queuing sur un ordinateur appartenant à un domaine et que vous sélectionnez le sous-composant Intégration Active Directory (comme dans la configuration par défaut), le programme d'installation essaie de contacter un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> du site local ou d'un site voisin. S'il y parvient, l'ordinateur fonctionnera en mode de domaine, ce qui signifie que l'accès à Active Directory sera activé et qu'un objet msmq sera créé dans Active Directory. Si tel n'est pas le cas, vous serez invité à indiquer le nom d'un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> ou d'un PEC ou PSC MSMQ&nbsp;1.0 (dans une entreprise <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>) dans le site local. Si le programme d'installation échoue à nouveau à entrer en contact avec l'ordinateur spécifié, il est recommandé d'annuler le processus d'installation et d'installer Message Queuing sans le sous-composant Intégration Active Directory. Dans ce cas, Message Queuing sera installé en mode de groupe de travail.</p>
+
+<p>Si vous n'installez pas le sous-composant Intégration Active Directory, l'ordinateur fonctionnera en mode de groupe de travail, ce qui signifie que l'accès à Active Directory sera désactivé. Vous pouvez choisir d'avoir un ordinateur opérant en mode de groupe de travail si les contrôleurs de domaine sont actuellement indisponibles ou s'ils ne sont pas encore déployés dans votre société. Toutefois, un ordinateur de ce type n'essaiera jamais d'accéder au service d'annuaire ou de fonctionner en mode de domaine. Réciproquement, si un ordinateur est membre d'un domaine et que le sous-composant Intégration Active Directory est installé mais que l'ordinateur est temporairement dans l'incapacité d'accéder à un contrôleur de domaine après l'installation, il fonctionnera en mode hors connexion. Toutefois, lorsque vous redémarrerez un ordinateur dans cette situation, ou que vous l'arrêterez et redémarrerez le service Message Queuing, Message Queuing essaiera automatiquement de contacter un contrôleur de domaine du domaine local. Si un contrôleur de domaine est disponible que le contact est établi, l'ordinateur fonctionnera désormais en mode de domaine. Pour plus d'informations sur les caractéristiques du mode de groupe de travail, du mode de domaine et du mode hors connexion, consultez <a id="specLoc" href="sag_msmqconcepts1_1.htm">Topologie de réseau</a>.</p>
+
+
+<h2><a name="wr_InstallationRequirements">Configuration d'installation requise</a></h2>
+
+<p>Que vous effectuiez une nouvelle installation de Message Queuing ou une mise à niveau d'une version antérieure, la configuration requise suivante est nécessaire avant de pouvoir installer Message Queuing sur un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc>&nbsp;:</p>
+<ul>
+<li>Vous devez avoir ouvert une session avec les <a class="glossaire" role="button" tabindex="0" title="Règle associée à un objet en vue de déterminer les utilisateurs qui peuvent accéder à l&#x27;objet et la manière qu&#x27;ils doivent employer. Les autorisations sont accordées ou refusées par le propriétaire de l&#x27;objet.">autorisations</a> d'administration appropriées pour l'ordinateur sur lequel vous souhaitez installer ou mettre à niveau Message Queuing. Pour plus d'informations sur les autorisations nécessaires pour l'installation, consultez <a id="specLoc" href="#wr_Installationpermissions">Autorisations d'installation</a>.</li>
+
+<li>Vous devez disposer de la connectivité réseau si vous souhaitez installer ou mettre à jour Message Queuing sur un ordinateur qui fait partie d'un domaine <noloc>Windows&nbsp;2000</noloc>.</li>
+
+<li>Avant de pouvoir installer ou mettre à niveau Message Queuing sur un ordinateur pré-<noloc>Windows&nbsp;XP</noloc> dans un domaine <noloc>Windows&nbsp;2000</noloc>, vous devez installer un serveur Message Queuing&nbsp;2.0 sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> du domaine local. Cette configuration ne s'applique pas si vous installez ou mettez à niveau Message Queuing sur un ordinateur qui fait partie d'un domaine <noloc>Windows&nbsp;NT&nbsp;4.0 </noloc> qui contient des serveurs de contrôleurs MSMQ&nbsp;1.0, tels que des PEC ou des PSC.</li>
+
+<li>Si l'accès à un contrôleur de domaine du site local ou d'un site voisin est impossible ou si aucun contrôleur de domaine n'existe, le processus d'installation peut se poursuivre si le sous-composant Intégration Active Directory n'est pas sélectionné. Message Queuing sera installé en mode de groupe de travail, même si l'ordinateur sur lequel Message Queuing est en cours d'installation appartient à un domaine.</li>
+</ul>
+
+<h2><a name="wr_Installationrestrictions">Restrictions relatives à l'installation</a></h2>
+
+<p>Pour installer ou mettre à niveau avec succès Message Queuing, les restrictions suivantes doivent être respectées&nbsp;:</p>
+<ul>
+<li>N'installez pas Message Queuing 2.0 simultanément sur plusieurs contrôleurs de domaine <noloc>Windows&nbsp;2000</noloc>. Dans <a class="glossaire" role="button" tabindex="0" title="Le service d&#x27;annuaire qui renferme des informations relatives aux objets d&#x27;un réseau et met celles-ci à la disposition des utilisateurs et des administrateurs réseau. Active Directory permet aux utilisateurs réseau d&#x27;accéder aux ressources autorisées partout sur le réseau à l&#x27;aide d&#x27;une simple procédure d&#x27;ouverture de session. Il fournit aux administrateurs réseau une vue hiérarchique intuitive du réseau et un point d&#x27;administration unique de l&#x27;ensemble des objets du réseau.">Active Directory</a>, la création d'un <a class="glossaire" role="button" tabindex="0" title="Entité, par exemple un fichier, un dossier, un dossier partagé, une imprimante ou un objet Active Directory, identifiée par un jeu nommé et distinct d&#x27;attributs. Les attributs d&#x27;un objet Fichier, par exemple, couvrent son nom, son emplacement et sa taille tandis que les attributs d&#x27;un objet Utilisateur Active Directory peuvent comporter le prénom, le nom et l&#x27;adresse de &lt;nobr&gt;messagerie&lt;/nobr&gt; de l&#x27;utilisateur. &lt;p&gt;Pour OLE et ActiveX, un objet peut aussi être n&#x27;importe quel élément d&#x27;information qui peut être lié (incorporé) à un autre objet.&lt;/p&gt;">objet</a> avec le même nom en même temps sur plusieurs contrôleurs de domaine peut entraîner la modification des noms d'objets. Cela peut se produire car les modifications apportées prennent un certain temps à être répliquées sur les contrôleurs de domaine.</li>
+
+<li>Ne créez pas manuellement des objets Message Queuing (par exemple l'objet msmq) dans Active Directory avant d'installer ou de mettre à jour Message Queuing.</li>
+</ul>
+
+<p>En outre, les restrictions suivantes s'appliquent à des configurations de sous-composants spécifiques&nbsp;:</p>
+<ul>
+<li>Un client dépendant ne peut pas être installé en mode de groupe de travail. Par conséquent, le sous-composant Noyau ne peut pas être installé sans le sous-composant Stockage local en mode de groupe de travail.</li>
+<li>Une fois Message Queuing installé, le sous-composant Stockage local ne peut pas être ajouté ou supprimé.</li>
+<li>Une fois le sous-composant Intégration Active Directory installé, il ne peut plus être supprimé.</li>
+<li>Le contrôleur de domaine qu'un client indépendant essaie de contacter au cours de l'installation ne peut pas être défini par avance dans une installation manuelle. Si vous devez spécifier le contrôleur de domaine, vous devez exécuter le programme d'installation en mode manuel et inclure une entrée <b>ControllerServer</b> dans la section [msmq].</li>
+<li>Aucun sous-composant supplémentaire ne peut être installé sur un client dépendant. Pour ajouter un sous-composant, vous devez d'abord désinstaller Message Queuing et l'installer à nouveau en tant que client indépendant.</li>
+</ul>
+
+<p>Enfin, certaines restrictions existent sur la création de files d'attente sur des ordinateurs qui sont spécifiées pendant l'installation de Message Queuing. Pour plus d'informations, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm#wr_Securitydescriptorsformsmqobjects">Descripteurs de sécurité pour les objets msmq</a>.</p>
+
+<h2><a name="wr_Installationplatforms">Plates-formes d'installation</a></h2>
+
+<p>Le tableau suivant indique quels types d'ordinateurs Message Queuing peuvent être créés sur quelles plates-formes <noloc>Windows</noloc>&nbsp;:</p>
+
+<table>
+<tr>
+<th>Type d'ordinateur Message Queuing</th>
+<th>Plate-forme <noloc>Windows</noloc></th>
+</tr>
+<tr>
+<td>Serveur Message Queuing</td>
+<td>la famille <noloc>Windows&nbsp;2000</noloc> Server</td>
+</tr>
+<tr>
+<td>Client indépendant</td>
+<td><noloc>Windows&nbsp;XP Professionnel</noloc> 32 bits et 64 bits, mais pas <noloc>Windows&nbsp;XP</noloc> Édition Personnelle</td>
+</tr>
+<tr>
+<td>Client dépendant</td>
+<td><noloc>Windows&nbsp;XP Professionnel</noloc> 32 bits, mais pas <noloc>Windows&nbsp;XP</noloc> Édition Personnelle</td>
+</tr>
+</table>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Seul un client indépendant, les sous-composants Intégration Active Directory, Déclencheurs et Prise en charge HTTP par MSMQ peuvent être installés sur un ordinateur exécutant <noloc>Windows&nbsp;XP Professionnel</noloc>.</li>
+<li>Un client dépendant ne peuvent pas être installés sur un ordinateur fonctionnant en mode groupe de travail ou sur un ordinateur 64 bits.</li>
+</ul>
+
+<h2><a name="wr_Installationpermissions">Autorisations d'installation</a></h2>
+
+<p>L'utilisateur installant un client indépendant ou un client dépendant sur un ordinateur <noloc>Windows&nbsp;XP</noloc> soit disposer d'autorisations administratives locales (ou appartenir au groupe Administrateurs local). Par défaut, l'ouverture de session à l'aide d'un compte disposant de ces autorisations permet aux objets Message Queuing applicables d'être créés dans Active Directory au cours du programme d'installation de Message Queuing.</p>
+
+<p>Pour plus d'informations sur les groupes d'administration pour <noloc>Windows&nbsp;XP</noloc>, consultez <a id="altLoc" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Groupes intégrés et prédéfinis</a>.</p>
+
+<p>Si vous ne souhaitez pas accorder aux utilisateurs des autorisations aussi étendues pour installer Message Queuing, vous pouvez accorder des autorisations pour créer les objets qui sont nécessaires à la création des différents ordinateurs Message Queuing. Le tableau suivant répertorie les <a class="glossaire" role="button" tabindex="0" title="Objet qui réside dans un autre objet. Un objet enfant implique une relation. Un fichier, par exemple, est un objet enfant qui réside dans un dossier (objet parent).">objets enfants</a> spécifiques dans Active Directory pour lesquels vous devez disposer des autorisations nécessaires à leur création afin que l'installation de Message Queuing soit complète.</p>
+
+<table>
+<tr>
+<th>Ordinateur Message Queuing</th>
+<th>Autorisations spécifiques requises</th>
+<th>Pour l'objet</th>
+</tr>
+<tr>
+<td>Client indépendant</td>
+<td>Créer des objets de configuration de MSMQ </td>
+<td>Ordinateur applicable situé dans Utilisateurs et Ordinateurs Active Directory</td>
+</tr>
+<tr>
+<td>Client dépendant</td>
+<td>aucun</td>
+<td>non applicable</td>
+</tr>
+</table>
+
+<p>Vous pouvez accorder ces autorisations spécifiques à certains utilisateurs ou à tous les utilisateurs d'un domaine à l'aide de l'Assistant Délégation de contrôle.</p>
+
+<p>Pour plus d'informations sur les objets Message Queuing, leur emplacement de création et leur emplacement dans Active Directory, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a>.</p>
+
+<p>Pour plus d'informations sur les autorisations relatives aux objets, consultez <a id="specLoc" href="sag_msmqconcepts5_2.htm">Contrôle d'accès pour Message Queuing</a>.</p>
+
+<p>Pour obtenir un exemple de la manière d'accorder des autorisations à l'aide de l'Assistant Délégation de contrôle, consultez <a id="specLoc" href="msmq_sec_delegate_control.htm">Définition des autorisations d'installation pour MSMQ&nbsp;1.0</a>.</p>
+
+
+<p class="note">Remarques</p>
+<ul>
+<li>Pour installer Message Queuing, vous devrez peut-être disposer également de l'autorisation Supprimer des Objets de Configuration MSMQ, car si le programme d'installation trouve un objet msmq (MSMQ Configuration) dans Active Directory, il devra le supprimer avant d'en créer un nouveau.</li>
+<li>Pour désinstaller Message Queuing, vous devez disposer de l'autorisation Supprimer des Objets de Configuration MSMQ.</li>
+</ul>
+
+<h2><a name="wr_otherinstallationconsiderations">Scénarios d'installation</a></h2>
+
+<p>Les rubriques suivantes décrivent certains scénarios d'installation qui peuvent se produire.</p>
+
+<h3><a name="H3_52622267"></a>Échec de l'essai d'installation</h3>
+
+<p>Si l'installation de Message Queuing échoue pour une raison ou pour une autre, le programme d'installation essaie de supprimer l'objet msmq (MSMQ Configuration) ainsi que tous les objets appropriés dans Active Directory avant d'en créer de nouveaux au cours d'une nouvelle installation. Toutefois, vous devrez parfois supprimer manuellement les objets concernés avant d'exécuter à nouveau le programme d'installation. Si vous n'effectuez pas cette procédure, il existera des objets créés avec le même nom dans Active Directory et cela pourra avoir des effets imprévisibles. Pour plus d'informations sur les objets Message Queuing, leur emplacement de création et leur emplacement dans Active Directory, consultez&nbsp;<a id="specLoc" href="sag_msmqconcepts1_7.htm">Objets Message Queuing dans Active Directory</a>.</p>
+
+<p>Pour plus d'informations sur la suppression des objets pour Message Queuing dans Active Directory, consultez&nbsp;<a id="specLoc" href="msmq_comp_remove_computer.htm">Pour supprimer des objets Message Queuing de Active Directory</a>.</p>
+
+<p class="note">Remarques</p>
+<ul>
+    <li>Vous ne devez pas supprimer les objets MsmqServices sauf si vous supprimez Message Queuing de tous les ordinateurs de votre société. Cet objet est l'objet «&nbsp;entreprise&nbsp;» pour Message Queuing.
+    </li>
+</ul>
+
+<h3><a name="H3_52623376"></a>Installation de Message Queuing à l'aide d'un compte d'utilisateur <noloc>Windows&nbsp;NT&nbsp;4.0</noloc></h3>
+
+<p>Lorsque vous installez Message Queuing sur un ordinateur exécutant <noloc>Windows&nbsp;XP</noloc> et que vous avez ouvert une session à l'aide d'un compte d'utilisateur de domaine <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, vous devez disposer d'au moins un serveur exécuté sur un contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> qui se trouve dans le même domaine que celui dans lequel vous procédez à l'installation. Sans cela, vous serez invité à spécifier le nom d'un contrôleur principal de site (PSC) dans un domaine <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> au cours de l'installation.</p>
+
+<h3><a name="H3_52623883"></a>Installation de MSMQ 1.0 dans un domaine <noloc>Windows&nbsp;2000</noloc></h3>
+
+<p>Les éléments suivants s'appliquent si vous installez MSMQ 1.0 sur un ordinateur exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc>, <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc> dans un domaine <noloc>Windows&nbsp;2000</noloc>&nbsp;:</p>
+
+<p>Lorsque le système vous demande le nom du contrôleur principal de site (PSC) au cours du programme d'installation, vous devez entrer le nom d'un contrôleur de domaine à la place. Ce contrôleur de domaine <noloc>Windows&nbsp;2000</noloc> doit exécuter un serveur Message Queuing, doit être configuré en tant que serveur de catalogue global et doit se trouver dans le même site et dans le même domaine que celui dans lequel vous installez MSMQ&nbsp;1.0.</p>
+
+<p>Si vous avez l'intention d'installer MSMQ&nbsp;1.0 sur des ordinateurs exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> dans un nouveau domaine <noloc>Windows&nbsp;2000</noloc>, vous devez installer un serveur Message Queuing sur le premier contrôleur de domaine du nouveau domaine. Si vous installez MSMQ&nbsp;1.0 sur des ordinateurs exécutant  <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> dans un domaine <noloc>Windows&nbsp;2000</noloc> existant, vérifiez que le groupe Tout le monde a été ajouté au groupe «&nbsp;Pre-<noloc>Windows&nbsp;2000</noloc> Compatible Access&nbsp;» pour le domaine. Pour ce faire, ouvrez Utilisateurs et ordinateurs Active Directory. Dans l'arborescence de la console, double-cliquez sur <b>Builtin</b>, cliquez avec le bouton droit sur <b>Pre-<noloc>Windows&nbsp;2000</noloc> Compatible Access</b>, cliquez sur <b>Propriétés</b>, puis dans la page <b>Membres</b>, vérifiez que le groupe Tout le monde est répertorié. Sinon, cliquez sur <b>Ajouter</b>, puis sélectionnez <b>Tout le monde</b>.</p>
+
+<p>De plus, les clients dépendants exécutant <noloc>Windows&nbsp;NT&nbsp;4.0</noloc> doivent utiliser le Service Pack&nbsp;4 (SP4) de <noloc>Windows&nbsp;NT</noloc> ou version ultérieure. SP4 ou une version supérieure est nécessaire pour la messagerie transactionnelle.</p>
+
+<p>De plus, pour les ordinateurs exécutant <noloc>Windows&nbsp;98</noloc> ou <noloc>Windows&nbsp;95</noloc>, vous devez disposer de l'autorisation Créer des Objets Ordinateur pour l'objet Conteneur d'ordinateurs dans Active Directory dans la mesure où l'objet Ordinateur pour ces ordinateurs, n'existe pas dans Active Directory.</p>
+
+<p>Pour permettre aux utilisateurs d'installer MSMQ 1.0 dans un domaine <noloc>Windows&nbsp;2000</noloc>, vous devez utiliser l'Assistant Délégation de contrôle pour accorder des autorisations spécifiques à tous les utilisateurs du domaine. Pour plus d'informations, consultez <a id="specLoc" href="msmq_sec_delegate_control.htm">Définition des autorisations d'installation pour Message Queuing&nbsp;1.0</a>.</p>
+
+</body>
+</html>

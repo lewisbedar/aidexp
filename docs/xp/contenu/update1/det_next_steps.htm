@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+ 
+<title>Que faire lorsque la prévention de l'exécution des données ferme un programme&nbsp;?</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="../ntshared/coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="../ntshared/couaprint.css">
+</head>
+
+<body>
+<div class="Uabrand"><span class="WebOnly"><img src="../ntdef/uabrand.gif" class="Uabrand" alt="Image Microsoft Windows"></span></div>
+
+<h1>Que faire lorsque la prévention de l'exécution des données ferme un programme&nbsp;?</h1>
+
+<p>Suivez les cinq premières étapes indiquées ci-dessous pour savoir si votre ordinateur est sujet à une attaque. Si tel n'est pas le cas, les sections restantes ci-dessous vous indiquent comment continuer à utiliser le programme.</p>
+
+<p><noloc><span class="reuse" id="Para10">XOX</span></noloc></p>
+
+<h2>Vérifiez vos principaux paramètres de sécurité</h2>
+
+<p>Les trois meilleures façons de protéger votre ordinateur consistent à utiliser un logiciel antivirus, à activer un pare-feu et à obtenir les mises à jour les plus récentes pour <noloc>Windows</noloc> (pour plus d'informations, consultez <b>Rubriques connexes</b>). Dans <noloc><span class="reuse" id="sp2full">XOX</span></noloc>, le Centre de sécurité est l'emplacement approprié pour vérifier ces paramètres fondamentaux. Il se peut que vous deviez ouvrir une session en tant qu'administrateur sur votre ordinateur afin d'effectuer cette procédure. </p>
+
+<ol>
+	<li><noloc><span class="smart" id="secctr">XOX</span></noloc></li>
+	<li>Assurez-vous de disposer d'un pare-feu et que celui-ci soit allumé. (Le pare-feu Windows est activé par défaut lorsque vous installez <noloc><span class="reuse" id="sp2part">XOX</span></noloc>, mais vous pouvez installer et exécuter le pare-feu de votre choix.)</li>
+	<li>Activez les mises à jour automatiques si elles ne le sont pas. Vous pouvez obtenir les mises à jour les plus récentes pour votre ordinateur en consultant le <a id="MSUrl" href="http://go.microsoft.com/fwlink/?LinkID=3326" title="Allez sur le http://www.microsoft.com/" target="_blank" rel="noopener">site Web Windows Update</a><span class="printOnly">(http://www.microsoft.com/)</span>.</li>
+	<li>Vérifiez que votre logiciel antivirus est à jour. (La plupart des éditeurs fournissent des mises à jour automatiquement ou vous conseillent de les rechercher lorsque vous démarrez votre ordinateur.)</li>
+	<li>Recherchez les virus et les autres menaces de la sécurité et procédez comme suit&nbsp;:
+	<ul>
+		<li>Si votre logiciel antivirus détecte une menace, suivez les instructions fournies pour la supprimer en toute sécurité. Ne modifiez pas vos paramètres DEP.</li>
+		<li>Si aucune menace n'est détectée, et si vous utilisez les paramètres de sécurité recommandés, votre ordinateur est probablement sécurisé. Dans ce cas, le programme peut ne pas s'exécuter correctement lorsque DEP est activé et il est conseillé d'essayer de vous procurer une version compatible DEP du programme si elle existe.</li>
+	</ul></li>
+</ol>
+
+<p><a class="deplier" href="#">Que faire si je ne trouve pas les paramètres du Centre de sécurité&nbsp;?</a></p>
+
+<div class="expand">	
+
+<p>Si votre ordinateur fait partie d'un domaine (un groupe d'ordinateurs sur un réseau) et qu'un administrateur gère les paramètres de la sécurité pour vous, ces paramètres sont masqués.  Pour afficher ou modifier les paramètres de la sécurité, vous devez contacter votre administrateur réseau.</p>
+
+<p>Cependant, si l'administrateur réseau n'a pas défini une stratégie pour l'utilisation du Centre de sécurité et si vous avez ouvert une session en tant qu'administrateur de l'ordinateur, vous pouvez utiliser l'Assistant Stratégie de groupe pour activer le Centre de sécurité. Cette procédure requiert le redémarrage de votre ordinateur, il est donc conseillé d'enregistrer votre travail avant de commencer.</p>
+
+<p class="procLabel"><a name="DET_turn_off_system">Pour activer le Centre de sécurité</a></p>
+
+<ol>
+	<li>Cliquez sur <b>Démarrer</b>, puis sur <b>Exécuter</b>. Dans la zone <b>Ouvrir</b>, tapez <b>gpedit.msc</b>.</li>
+	<li>Dans la boîte de dialogue <b>Stratégie de groupe</b>, sous Configuration ordinateur, double-cliquez sur <b>Modèles d'administration</b>.</li>
+	<li>Double-cliquez sur <b>Composants Windows</b>, puis cliquez sur <b>Centre de sécurité</b>.</li> 
+	<li>Dans le volet Centre de sécurité, double-cliquez sur <b>Activer le Centre de sécurité (ordinateurs appartenant à un domaine uniquement)</b>.</li>
+	<li>Dans la boîte de dialogue <b>Propriétés de Activer le Centre de sécurité (ordinateurs appartenant à un domaine uniquement)</b>, sous l'onglet Paramètre, sélectionnez <b>Activé</b>, puis cliquez sur <b>OK</b>.</li>
+	<li>Redémarrez votre ordinateur.</li>
+	<li><noloc><span class="smart" id="sysprop">XOX</span></noloc></li>
+</ol>
+</div>
+
+
+<h2>Recherchez une version mise à jour du programme</h2>
+
+<p>Si vous utilisez les paramètres de la sécurité recommandés et que votre logiciel antivirus n'a pas détecté une menace, votre ordinateur n'est probablement pas menacé. Dans ce cas, il se peut que le programme fermé par DEP ne fonctionne pas correctement lorsque DEP est activé. Pour savoir si une version compatible DEP est disponible pour le programme, visitez le site Web de l'éditeur du logiciel. </p>
+
+<h2>Décidez s'il est prudent de modifier vos paramètres DEP</h2>
+
+<p>Si vous utilisez les paramètres de sécurité recommandés et si l'éditeur n'a pas fourni une version mise à jour du programme, vous pouvez désactiver DEP pour le programme qui a été fermé. Vous serez en mesure d'utiliser le programme, mais il sera vulnérable à une attaque qui pourrait se propager à d'autres programmes et fichiers. Si vous choisissez de désactiver DEP pour un programme, il est conseillé de vérifier régulièrement si une version mise à jour du programme n'existe pas et d'activer de nouveau DEP une fois la nouvelle version du programme installée. Pour plus d'informations sur la modification des paramètres DEP, cliquez sur <b>Rubriques connexes</b>.</p>
+
+<p><span class="connexes">Rubriques connexes</span><ul><li><a href="det_overview.htm">Présentation de la prévention de l&#x27;exécution des données</a></li><li><a href="det_next_steps.htm">Que faire lorsque la prévention de l&#x27;exécution des données ferme un programme ?</a></li><li><a href="../netcfg/hnw_enable_firewall.htm">Activer ou désactiver le pare-feu Windows</a></li><li><a href="../wschelp/wsc_au.htm">Utilisation de Mises à jour automatiques pour protéger votre ordinateur</a></li><li><a href="../wschelp/wsc_av_find_howto.htm">Déterminer si votre ordinateur dispose d&#x27;un antivirus</a></li></ul></p>
+
+</body>
+</html>

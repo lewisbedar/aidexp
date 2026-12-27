@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+
+<html dir="LTR">
+
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../../../commun/article.css">
+
+
+
+
+
+
+
+
+
+
+
+<title>D&eacute;finir les autorisations d'installation pour Message Queuing&nbsp;1.0</title>
+
+<link rel="stylesheet" media="screen" type="text/css" href="coua.css">
+<link rel="stylesheet" media="print" type="text/css" href="couaprint.css"> 
+
+
+</head>
+
+
+<body>
+
+<div class="UAbrand"><span class="webonly"><img src="../ntdef/uabrand.gif" class="UAbrand" alt="Image Microsoft Windows"></span></div>
+<p class="proclabel">Pour d&eacute;finir les autorisations d'installation pour Message Queuing&nbsp;1.0</p>
+
+<ol>
+<li>Ouvrez <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Utilisateurs et ordinateurs Active Directory</a>.</li>
+
+<li>Dans l'arborescence de la console, cliquez avec le bouton droit sur <b>Ordinateurs</b> (ou toute unit&eacute; d'organisation appropri&eacute;e).</li>
+
+<ol><p class="navTree"><a class="deplier" href="#">O&ugrave;&nbsp;?</a></p>
+
+	<div class="expand">
+		<ul class="navTree">
+			<li class="branch">Utilisateurs et ordinateurs Active Directory</li>
+
+			<li class="branch"><i>VotreDomaine</i></li>  
+
+			<li class="branch"><i>VotreUnit&eacute;D'organisation</i> (par exemple Ordinateurs ou Contr&ocirc;leurs de domaine)</li>  
+	
+		</ul>
+	</div></ol>
+	
+
+       
+<li>Cliquez sur <b>D&eacute;l&eacute;gation de contr&ocirc;le…</b> pour d&eacute;marrer l'Assistant D&eacute;l&eacute;gation de contr&ocirc;le, puis sur <b>Suivant</b>.</li>
+
+<li>Sur la page <b>S&eacute;lection d'un groupe ou d'un utilisateur</b>, cliquez sur <b>Ajouter</b>.</li>
+<li>Sur la page <b>S&eacute;lectionner des ordinateurs ou des groupes</b>, effectuez les op&eacute;rations suivantes&nbsp;:
+<ul>
+<li>Pour autoriser les utilisateurs authentifi&eacute;s &agrave; installer Message Queuing, sous <b>Nom</b>, tapez&nbsp;: <p><b>Utilisateurs authentifi&eacute;s</b></p>
+Puis, cliquez sur <b>OK</b>.</li>
+<li>Pour autoriser tous les utilisateurs &agrave; installer Message Queuing, sous <b>Nom</b>, tapez&nbsp;:
+<p><b>Tout le monde</b></p>
+Puis, cliquez sur <b>OK</b>.</li>
+</ul></li>
+
+<li>Sur la page <b>Utilisateurs ou groupes</b>, cliquez sur <b>Suivant</b>.</li>
+<li>Sur la page <b>Type d'objet Active Directory</b>, cliquez sur <b>Seulement des objets suivants dans le dossier</b>, activez la case &agrave; cocher <b>Objets Ordinateur</b>, puis cliquez sur <b>Suivant</b>.</li>
+<li>Sur la page <b>Autorisations</b>, sous <b>Afficher ces autorisations</b>, d&eacute;sactivez la case &agrave; cocher <b>G&eacute;n&eacute;rales</b>, puis activez la case &agrave; cocher <b>Cr&eacute;ation/suppression d'objets enfants sp&eacute;cifiques</b>.</li>
+<li>Sous <b>Autorisations</b>, activez la case &agrave; cocher <b>Cr&eacute;er des objets de Configuration MSMQ</b> ainsi que la case &agrave; cocher <b>Supprimer des objets configuration MSMQ</b>, cliquez ensuite sur <b>Suivant</b>, puis sur <b>Terminer</b>.</li>
+
+</ol>
+
+<p class="note">Remarques</p>
+<ul>
+<li>Vous pouvez d&eacute;marrer Utilisateurs et ordinateurs Active Directory en ouvrant la <a id="shortcut" class="indisponible" title="Cette fonction n&#x27;est disponible que dans Windows">Connexion au Bureau &agrave; distance</a> sur votre ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel pour acc&eacute;der aux services Terminal Server sur un contr&ocirc;leur de domaine ou un serveur membre <noloc>Windows&nbsp;2000</noloc> disposant du composant logiciel enfichable. Le composant logiciel enfichable Utilisateurs et ordinateurs Active Directory n'est pas livr&eacute; avec <noloc>Windows&nbsp;XP</noloc> Professionnel et ne peut pas &ecirc;tre install&eacute; sur un ordinateur <noloc>Windows&nbsp;XP</noloc> Professionnel &agrave; partir de l'installation des Outils d'administration <noloc>Windows&nbsp;2000</noloc>. Pour plus d'informations, consultez la section Rubriques connexes.</li>
+<li>Utilisez l'Assistant D&eacute;l&eacute;gation de contr&ocirc;le pour accorder les autorisations appropri&eacute;es aux utilisateurs qui souhaitent installer MSMQ 1.0 sur un ordinateur qui fait partie d'un domaine qui ex&eacute;cute <noloc>Windows&nbsp;2000</noloc>.</li>
+<li>Sur la page <b>S&eacute;curit&eacute;</b> de la bo&icirc;te de dialogue <b>Propri&eacute;t&eacute;s</b>, les cases &agrave; cocher des autorisations accord&eacute;es &agrave; l'aide de l'Assistant D&eacute;l&eacute;gation de contr&ocirc;le ou via les autorisations h&eacute;rit&eacute;es sont gris&eacute;es.</li>
+<li>L'autorisation /Supprimer des Objets de Configuration MSMQ est n&eacute;cessaire pour d&eacute;sinstaller Message Queuing.</li>
+</ul>
+
+<p>
+<span class="connexes">Rubriques connexes</span><ul><li><a href="../mmc/open_mmc_consoles.htm">Utilisation des fichiers de console MMC</a></li><li><a href="../misc/admin_tools_pack.htm">Outils d&#x27;administration</a></li></ul>
+</p>
+
+</body>
+</html>
+
