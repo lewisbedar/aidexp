@@ -10,6 +10,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 import convertir as c  # noqa: E402
+from depanneurs import Reseau  # noqa: E402
 
 CHMCMD = shutil.which("chmcmd") or shutil.which("chmcmd-3.2.2")
 
@@ -52,6 +53,64 @@ class Liens(unittest.TestCase):
         self.assertIn('title="Une &quot;définition&quot;">x</a>', doc)
         self.assertIn('class="indisponible"', doc)
         self.assertIn('<a class="deplier" href="#">Voir</a><div class="expand">Texte</div>', doc)
+
+
+DSC = '''network
+{
+  HXTITLETxt: "Dépanneur d\\'essai\\r";
+}
+
+node Cable
+{
+  type: discrete[2] = {"a", "b"};
+  MS_label: fixobs;
+  MS_cost_fix: 1.0;
+}
+node Carte
+{
+  type: discrete[2] = {"a", "b"};
+  MS_label: fixobs;
+  MS_cost_fix: 10.0;
+}
+node Panne
+{
+  type: discrete[2] = {"a", "b"};
+  MS_label: problem;
+}
+probability(Cable)
+{
+  0.9, 0.1;
+}
+probability(Carte)
+{
+  0.9, 0.1;
+}
+probability(Panne | Cable, Carte)
+{
+  function: max;
+  (0, 0): 1.0, 0.0;
+  (0, 1): 0.0, 1.0;
+  (1, 0): 0.0, 1.0;
+}
+'''
+
+
+class Depanneurs(unittest.TestCase):
+    def test_sequences(self):
+        r = Reseau(DSC)
+        # La séquence de Microsoft est reprise telle quelle
+        self.assertEqual(r.sequences("MAPFROM 2:1\nMAPTO 1,0\n"), ({"2:1": [1, 0]}, False))
+        # Un cache périmé (nœud 9 inexistant) est recalculé : à chances égales, le moins coûteux d'abord
+        cache, recalcule = r.sequences("MAPFROM 2:1\nMAPTO 9,0\n")
+        self.assertTrue(recalcule)
+        self.assertEqual(cache["2:1"], [0, 1])
+        self.assertEqual(cache["0:0,2:1"], [1])
+        self.assertEqual(r.exporter("", lambda x: x)["titre"], "Dépanneur d'essai")
+
+    def test_textes_communs(self):
+        textes = {"os": "Windows XP", "menu_smsimple": 'Menu de <span class="reuse" id="os">X</span>'}
+        self.assertEqual(c.inserer_textes('<span class="smart" id="Menu">XOX</span>', textes),
+                         '<span class="smart" id="Menu">Menu de <span class="reuse" id="os">Windows XP</span></span>')
 
 
 @unittest.skipUnless(CHMCMD and shutil.which("gcab") and shutil.which("7z"), "outils absents")

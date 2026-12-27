@@ -9,23 +9,29 @@
 <body>
 <p id="bandeau"><span>Archive non officielle. Contenu d'aide © Microsoft.</span> <a href="../">Autres versions</a> <a id="infotheque" hidden>Retour à Infothèque</a></p>
 <div id="fenetre">
-  <header id="titre"><span>Aide et support</span><button id="plein" type="button" title="Plein écran" aria-label="Plein écran">□</button></header>
+  <header id="titre"><span>Aide et support</span><button id="plein" type="button" title="Plein écran" aria-label="Plein écran">□</button><a href="../" title="Fermer (autres versions)" aria-label="Fermer">✕</a></header>
+  <form id="recherche" role="search">
+    <div id="logo"><small>Microsoft</small><strong>Aide et support</strong></div>
+    <div><label for="q">Rechercher</label><input id="q" type="search" autocomplete="off"><button>OK</button></div>
+  </form>
   <nav id="barre" aria-label="Navigation">
-    <button type="button" id="precedent">◄ Précédent</button>
-    <button type="button" id="suivant" aria-label="Suivant">►</button>
+    <button type="button" id="precedent" title="Précédent"><img src="images/back.gif" alt="Précédent"></button>
+    <button type="button" id="suivant" title="Suivant"><img src="images/forward.gif" alt="Suivant"></button>
     <a href="#/">Accueil</a>
     <a href="#index">Index</a>
-    <a href="#favoris">Favoris</a>
-    <button type="button" id="ajouter" disabled>Ajouter aux Favoris</button>
+    <hr>
+    <a href="#support">Assistance par Internet</a>
+    <hr>
+    <a href="#visites">Visites guidées et didacticiels</a>
+    <span id="outils" hidden><button type="button" id="ajouter"><span>Ajouter aux Favoris</span></button> <button type="button" id="imprimer">Imprimer</button></span>
+    <a href="#favoris" id="lien-favoris">Favoris</a>
   </nav>
-  <form id="recherche" role="search">
-    <label for="q">Rechercher</label><input id="q" type="search" autocomplete="off"><button aria-label="Lancer la recherche">➜</button>
-    <strong>Aide et support</strong>
-  </form>
   <main>
     <aside id="volet"></aside>
-    <section id="page"></section>
-    <iframe id="article" title="Article" hidden></iframe>
+    <div id="droite">
+      <section id="page"></section>
+      <iframe id="article" title="Article" hidden></iframe>
+    </div>
   </main>
 </div>
 <script src="../commun/app.js"></script>

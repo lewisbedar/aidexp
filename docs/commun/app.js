@@ -19,7 +19,7 @@ function el(nom, props, ...enfants) {
 const lien = (page, titre) => el('a', { href: '#/' + page }, titre);
 const liste = elements => el('ul', {}, ...elements.map(x => el('li', {}, x)));
 const volet = (titre, ...contenu) =>
-  { $('volet').replaceChildren(el('h2', {}, titre), ...contenu); $('volet').dataset.liste = ''; };
+  { $('volet').replaceChildren(el('h2', {}, titre), ...contenu); $('volet').dataset.liste = ''; $('volet').className = ''; };
 
 /* ---------- Favoris (dans le navigateur du visiteur) ---------- */
 function favoris() {
@@ -33,9 +33,21 @@ function basculerFavori() {
   if (location.hash === '#favoris') afficher();
 }
 function majFavori() {
-  $('ajouter').disabled = !courant;
-  $('ajouter').textContent = favoris().includes(courant) ? 'Retirer des Favoris' : 'Ajouter aux Favoris';
+  $('outils').hidden = !courant;
+  $('ajouter').querySelector('span').textContent = favoris().includes(courant) ? 'Retirer des Favoris' : 'Ajouter aux Favoris';
 }
+
+/* ---------- Historique de la visite ---------- */
+function historique() {
+  try { return JSON.parse(sessionStorage.getItem(`aide-${VERSION}-historique`)) || []; } catch { return []; }
+}
+function retenir(page) {
+  try {
+    sessionStorage.setItem(`aide-${VERSION}-historique`,
+      JSON.stringify([page, ...historique().filter(p => p !== page)].slice(0, 50)));
+  } catch { /* stockage refusé */ }
+}
+const liensHistorique = n => liste(historique().filter(p => titres.has(p)).slice(0, n).map(p => lien(p, titres.get(p))));
 
 /* ---------- Sommaire ---------- */
 // t titre, n nom de rubrique, p page, u adresse web, e contenu, k genre, g groupe d'accueil
@@ -72,7 +84,7 @@ function voletRubrique(chemin) {
 function article(n) {
   if (n.p) return lien(n.p, n.t);
   if (n.u) return el('a', { href: n.u, target: '_blank', rel: 'noopener', title: "Lien externe d'époque, peut-être disparu" }, n.t + ' ↗');
-  return el('span', { className: 'sans-lien', title: "Cette fonction n'est disponible que dans Windows" }, n.t);
+  return inerte(n.t);
 }
 function ouvrirRubrique(nom) {
   const chemin = trouver(sommaire, n => n.n === nom);
@@ -91,6 +103,8 @@ function ouvrirRubrique(nom) {
   montrerPage(...contenu);
   document.title = `${n.t} - ${TITRE}`;
 }
+/* Fonctions de Windows que ce site ne peut pas lancer */
+const inerte = t => el('span', { className: 'sans-lien', title: "Cette fonction n'est disponible que dans Windows" }, t);
 function introuvable(quoi) {
   voletRubrique([]);
   montrerPage(el('h1', {}, 'Page introuvable'), el('p', {}, `Rien à l'adresse « ${quoi} ».`));
@@ -118,7 +132,7 @@ async function chercher(q) {
 /* ---------- Affichage ---------- */
 function montrerPage(...contenu) {
   courant = null;
-  $('page').className = '';
+  $('fenetre').className = '';
   $('page').scrollTop = 0;
   $('article').hidden = true;
   $('page').hidden = false;
@@ -137,6 +151,8 @@ function ouvrirArticle(cible, chemin) {
   if ($('volet').dataset.liste !== 'resultats' || !$('volet').querySelector(`a[href^="#/${CSS.escape(page)}"]`)) voletRubrique(chemin);
   rubrique = chemin.length ? chemin : null;
   courant = page;
+  retenir(page);
+  $('fenetre').classList.remove('accueil');
   $('page').hidden = true;
   $('article').hidden = false;
   // replace : une seule entrée d'historique par article
@@ -152,6 +168,10 @@ function ouvrirArticle(cible, chemin) {
 
 async function afficher() {
   const n = ++numero;
+  for (const a of $('barre').querySelectorAll('a')) {
+    if (a.getAttribute('href') === (location.hash || '#/')) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
   let h = location.hash.slice(1);
   try { h = decodeURIComponent(h); } catch { /* adresse mal formée : gardée telle quelle */ }
   if (h.length > 1 && h[0] === '/') return ouvrirArticle(h.slice(1));
@@ -194,16 +214,76 @@ async function afficher() {
     return montrerPage(el('h1', {}, `Recherche : ${q}`),
       el('p', {}, r.length ? 'Choisissez un résultat dans la liste.' : 'Aucun article ne correspond.'));
   }
+  if (h === 'historique') {
+    volet('Historique', historique().length ? liensHistorique(50) : 'Aucune page lue pendant cette visite.');
+    $('volet').dataset.liste = 'resultats';
+    return montrerPage(el('h1', {}, 'Historique'), el('p', {}, 'Les articles que vous avez lus pendant cette visite, du plus récent au plus ancien.'));
+  }
+  if (h === 'support') return support();
+  if (h === 'visites') {
+    const visites = [], parcourir = ns => ns.forEach(x => { if (x.k === 5) visites.push(x); parcourir(x.e || []); });
+    parcourir(sommaire);
+    voletRubrique([]);
+    const vus = new Set(), uniques = visites.filter(v => !vus.has(v.t) && vus.add(v.t));
+    return montrerPage(el('h1', {}, 'Visites guidées et didacticiels'), liste(uniques.map(article)));
+  }
+  accueil();
+}
+
+function support() {
+  if (VERSION === 'me') {
+    voletRubrique([]);
+    return montrerPage(el('h1', {}, 'Assistance par Internet'),
+      el('p', {}, "Cette page mettait en relation avec le support de Microsoft. Elle ne fonctionnait que dans Windows Me."));
+  }
+  volet('Support', liste(["Demandez de l'aide à un ami", "Obtenir de l'assistance de Microsoft",
+    'Aller sur un forum de site Web Windows'].map(inerte)),
+  el('h2', {}, 'Voir aussi'), liste(['À propos du Support', 'Informations sur le Poste de travail',
+    'Informations système détaillées', 'Utilitaire de configuration système'].map(inerte)));
+  $('volet').classList.add('support');
+  montrerPage(el('h1', {}, 'Assistance à distance'),
+    el('p', {}, "Inviter une personne à laquelle vous faites confiance pour vous aider. En utilisant une connexion Internet, tout utilisateur de Windows XP peut converser avec vous, afficher votre écran et, avec votre autorisation, travailler sur votre ordinateur."),
+    el('ul', { className: 'taches' }, el('li', {}, inerte("Inviter quelqu'un pour vous aider")), el('li', {}, inerte("Afficher le statut de l'invitation (0)"))),
+    el('p', {}, 'Ces fonctions ne sont disponibles que dans Windows.'));
+}
+
+function accueil() {
   rubrique = null;
   voletRubrique([]);
-  const groupes = [...new Set(sommaire.map(n => n.g))].map(g => {
-    const bloc = el('div', { className: 'groupe' }, liste(sommaire.filter(n => n.g === g).map(lienRubrique)));
-    if (g) bloc.style.backgroundImage = `url(images/groupe${g}.png)`;
-    return bloc;
-  });
-  montrerPage(el('h1', {}, VERSION === 'me' ? "Quel type d'aide souhaitez-vous ?" : "Choisir une rubrique d'aide"),
-    el('div', { id: 'groupes' }, ...groupes));
-  $('page').className = 'accueil';
+  if (VERSION === 'me') {
+    montrerPage(el('div', { className: 'colonne' },
+      el('h1', {}, "Quel type d'aide souhaitez-vous ?"), liste(sommaire.map(lienRubrique)),
+      el('h2', {}, 'Résoudre un problème'), liste([inerte('Utiliser la Restauration du système'),
+        el('a', { href: '#support' }, "Accéder à l'Assistance par Internet")]),
+      el('h2', {}, 'Ressources supplémentaires'), liste([el('a', { href: '#index' }, "Recherche d'une rubrique dans l'index"),
+        el('a', { href: '#visites' }, 'Afficher les visites guidées et les didacticiels'),
+        inerte('Rechercher dans le support en ligne')])),
+    el('div', { className: 'colonne cote' },
+      el('h2', {}, 'À propos du programme Aide et support'),
+      el('p', {}, 'Les ressources de ce centre vous aideront à en savoir plus sur votre ordinateur et à trouver les réponses à vos questions.'),
+      el('p', {}, "Vous trouverez des visites guidées, des instructions pas à pas, des dépanneurs et des liens vers le Web vous donnant accès aux dernières informations en date."),
+      el('p', {}, 'Essayez les liens à gauche ou la recherche par mot clé pour trouver rapidement ce que vous cherchez.'),
+      ...(historique().length ? [el('h2', {}, "Dernières rubriques d'aide visualisées"), liensHistorique(5)] : [])));
+  } else {
+    const groupes = [...new Set(sommaire.map(n => n.g))].map(g => {
+      const bloc = el('div', { className: 'groupe' }, liste(sommaire.filter(n => n.g === g).map(lienRubrique)));
+      if (g) bloc.style.backgroundImage = `url(images/groupe${g}.png)`;
+      return bloc;
+    });
+    // Textes d'origine ; ces tâches lançaient des programmes de Windows
+    const taches = textes => el('ul', { className: 'taches' }, ...textes.map(t => el('li', {}, inerte(t))));
+    montrerPage(el('div', { className: 'colonne' }, el('h1', {}, "Choisir une rubrique d'aide"), ...groupes),
+      el('div', { className: 'colonne cote' }, el('h1', {}, "Demandez de l'assistance"),
+        el('ul', { className: 'taches' },
+          el('li', {}, el('a', { href: '#support' }, "Invitez un ami à se connecter à votre ordinateur avec l'", el('b', {}, 'assistance à distance'))),
+          el('li', {}, el('a', { href: '#support' }, "Obtenir de l'", el('b', {}, 'aide'), ', ou rechercher des informations dans des ', el('b', {}, 'groupes de discussion Windows XP')))),
+        el('h1', {}, 'Choisissez une tâche'),
+        taches(['Maintenez votre ordinateur à jour avec Windows Update',
+          'Rechercher du matériel et des logiciels compatibles avec Windows XP',
+          'Annulez les modifications de votre ordinateur avec la Restauration du système',
+          'Utilisez Outils pour afficher les informations concernant votre ordinateur et diagnostiquer les problèmes'])));
+  }
+  $('fenetre').className = 'accueil';
 }
 const lancer = () => afficher().catch(e => {
   console.error(e);
@@ -244,22 +324,116 @@ function clicArticle(e) {
   // Les liens passent par l'adresse principale, pour l'historique et le partage
   location.hash = reste.startsWith('contenu/') ? '/' + reste.slice(8) : reste.split('#')[1] || '/';
 }
-$('article').addEventListener('load', () => {
-  const doc = $('article').contentDocument;
-  if (!doc) return;
-  // Un bloc sans lien pour l'ouvrir reste visible
+/* Un bloc sans lien pour l'ouvrir reste visible */
+function preparerBlocs(doc) {
   const liens = [...doc.querySelectorAll('a.deplier')], pilotes = new Set(liens.map(bloc));
   for (const d of doc.querySelectorAll('div.expand')) if (!pilotes.has(d)) d.classList.add('ouvert');
   if (liens.length) doc.documentElement.classList.add('pliable');
+}
+$('article').addEventListener('load', () => {
+  const doc = $('article').contentDocument;
+  if (!doc) return;
+  preparerBlocs(doc);
   doc.addEventListener('click', clicArticle);
   doc.addEventListener('keydown', e => {
     if (e.key === 'Escape') doc.getElementById('infobulle')?.remove();
     if (e.key === 'Enter' && e.target.matches?.('a.glossaire')) { doc.getElementById('infobulle')?.remove(); infobulle(e.target); }
   });
+  if (doc.body?.dataset.depanneur) depanneur(doc, courant).catch(e => {
+    console.error(e);
+    doc.body.append('Le dépanneur n\'a pas pu être chargé. Rechargez la page.');
+  });
 });
+
+/* ---------- Dépanneurs ---------- */
+// Réponses déjà données, par page : on les retrouve en revenant d'un lien
+const parcours = new Map();
+
+/* Étape suivante. reponses : [[nœud, état]], état null pour une étape ignorée.
+   d.suites donne l'ordre des étapes pour chaque suite de réponses ; quand une suite
+   n'y figure pas (étape ignorée, réponse peu courante), on poursuit la dernière connue. */
+function prochaine(d, reponses) {
+  if (!reponses.length) return { genre: 'problemes' };
+  const faits = new Map(), ignores = new Set();
+  let suite = [];
+  for (const [i, etat] of reponses) {
+    if (etat === null) { ignores.add(i); continue; }
+    if (d.noeuds[i]?.f && etat > 0) return { genre: 'bye' };
+    faits.set(i, etat);
+    const cle = [...faits].sort((a, b) => a[0] - b[0]).map(x => x.join(':')).join();
+    if (Object.hasOwn(d.suites, cle)) suite = d.suites[cle];
+  }
+  const i = suite.find(x => !faits.has(x) && !ignores.has(x));
+  if (i !== undefined) return { genre: 'etape', i };
+  return { genre: [...ignores].some(x => !faits.has(x)) ? 'service' : 'echec' };
+}
+
+async function depanneur(doc, page) {
+  const d = await json(`donnees/depanneurs/${doc.body.dataset.depanneur}.json`);
+  if (doc !== $('article').contentDocument) return;
+  const direct = doc.body.dataset.probleme;
+  if (!parcours.has(page)) parcours.set(page, direct === undefined ? [] : [[+direct, 1]]);
+  const creer = (nom, props, ...enfants) => { const e = Object.assign(doc.createElement(nom), props); e.append(...enfants); return e; };
+  // Le HTML des étapes a été nettoyé par convertir.py, et l'article interdit tout script
+  const html = (nom, source, classe = '') => creer(nom, { innerHTML: source, className: classe });
+  const aller = reponses => { parcours.set(page, reponses); montrer(true); };
+
+  function montrer(deplacer) {
+    const reponses = parcours.get(page), etape = prochaine(d, reponses);
+    const corps = [html('h1', d.titre)], choix = [];
+    if (etape.genre === 'problemes') {
+      corps.push(html('div', d.intro), html('h4', d.question));
+      for (const [i, texte, cache] of d.problemes) if (!cache) choix.push([texte, [[i, 1]]]);
+    } else if (etape.genre === 'etape') {
+      const n = d.noeuds[etape.i];
+      corps.push(html('h4', n.h), html('div', n.t));
+      n.r.forEach((texte, etat) => choix.push([texte, [...reponses, [etape.i, etat]]]));
+      if (n.u) choix.push([n.u, [...reponses, [etape.i, null]]]);
+    } else {
+      const [titre, texte] = d[etape.genre];
+      corps.push(html('h4', titre), html('div', texte));
+      if (etape.genre === 'service') choix.push([d.reprendre, reponses.filter(x => x[1] !== null)]);
+    }
+    const [avant, apres, debut] = d.boutons;
+    const suivant = creer('button', { type: 'submit', disabled: true }, apres);
+    const form = creer('form', { className: 'depanneur' }, ...corps);
+    const options = choix.map(([texte], k) => {
+      const radio = creer('input', { type: 'radio', name: 'choix', value: k });
+      radio.addEventListener('change', () => { suivant.disabled = false; });
+      return creer('label', { className: 'answer' }, radio, html('span', texte));
+    });
+    form.append(...options, creer('p', { className: 'boutons' },
+      ...(choix.length ? [suivant] : []),
+      ...(reponses.length ? [
+        creer('button', { type: 'button', onclick: () => aller(reponses.slice(0, -1)) }, avant),
+        creer('button', { type: 'button', onclick: () => aller([]) }, debut)] : [])));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const k = form.querySelector('input:checked')?.value;
+      if (k !== undefined) aller(choix[k][1]);
+    });
+    doc.body.replaceChildren(form);
+    preparerBlocs(doc);
+    if (deplacer) {
+      doc.defaultView.scrollTo(0, 0);
+      const titre = form.querySelector('h4');
+      if (titre) { titre.tabIndex = -1; titre.focus({ preventScroll: true }); }
+    }
+  }
+  montrer(false);
+}
+
 $('precedent').addEventListener('click', () => history.back());
 $('suivant').addEventListener('click', () => history.forward());
 $('ajouter').addEventListener('click', basculerFavori);
+$('imprimer').addEventListener('click', () => $('article').contentWindow.print());
+$('affichage')?.addEventListener('click', () => $('fenetre').classList.toggle('reduit'));
+$('localiser')?.addEventListener('click', () => {
+  if (!courant) return;
+  const page = courant;
+  voletRubrique(trouver(sommaire, n => n.p?.split('#')[0] === page) || []);
+  $('fenetre').classList.remove('reduit');
+});
 $('plein').addEventListener('click', () =>
   document.fullscreenElement ? document.exitFullscreen() : $('fenetre').requestFullscreen?.());
 $('recherche').addEventListener('submit', e => {

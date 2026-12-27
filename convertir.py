@@ -27,6 +27,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote_to_bytes
 
+from depanneurs import Reseau
+
 PAGES = {".htm", ".html"}
 MEDIAS = {".gif", ".jpg", ".jpeg", ".png", ".bmp", ".ico", ".css"}
 ARCHIVES = {b"MSCF": "cab", b"ITSF": "chm", b"SZDD": "szdd", b"KWAJ": "kwaj"}
@@ -95,7 +97,8 @@ class Collecte:
         self.sommaires, self.index, self.taxonomies = [], [], []
         self.alertes, self.ignores = [], Counter()
         self.base, self.index_officiel, self.glossaires = None, None, []
-        self.imbriques, self.depanneurs = [], set()
+        self.imbriques, self.depanneurs = [], {}
+        self.reutilisables, self.textes_depanneurs = None, {}
 
     def tout(self, dossier):
         self.ajouter(dossier)
@@ -124,6 +127,11 @@ class Collecte:
             if nom == "merged.hhk":
                 self.index_officiel = ("helpctr/x", f)
                 continue
+            if nom == "reusable.xml":
+                self.reutilisables = f
+            if nom in ("tshoottext.xml", "tshoottext.js"):
+                if nom.endswith(".xml") or prefixe not in self.textes_depanneurs:
+                    self.textes_depanneurs[prefixe] = f
             if nom == "glossary.xml":
                 self.glossaires.append((prefixe, f))
             espace, interne = prefixe, rel
@@ -159,7 +167,7 @@ class Collecte:
         ext = f.suffix.lower()
         ident = f"{espace}/{adresse(rel)}"
         if ext == ".dsc":   # réseau de décision d'un dépanneur interactif
-            self.depanneurs.add(espace)
+            self.depanneurs[ident.removesuffix(".dsc")] = f
         if ext == ".hhc":
             self.sommaires.append((espace, ident, f))
         elif ext == ".hhk":
@@ -471,6 +479,44 @@ def lire_glossaire(chemin):
     return entrees
 
 
+REUTILISABLE = re.compile(
+    r"""(<(span|div)\b(?=[^>]*\bclass\s*=\s*["']?(?:reuse2?|smart)\b)[^>]*\bid\s*=\s*["']?([\w-]+)[^>]*>)[^<]*(</\2>)""", re.I)
+
+
+def inserer_textes(source, textes):
+    """Phrases communes que Windows insérait par script (class reuse, reuse2 et smart).
+
+    Les textes « smart » dépendent du menu Démarrer : on prend celui de XP par défaut.
+    """
+    def f(m):
+        cle = m.group(3).lower()
+        for suffixe in ("", "_smsimple_cpsimple", "_smsimple"):
+            if cle + suffixe in textes:
+                return m.group(1) + textes[cle + suffixe] + m.group(4)
+        return m.group(1) + m.group(4)
+    for _ in range(3):   # un texte inséré peut en contenir d'autres
+        nouveau = REUTILISABLE.sub(f, source)
+        if nouveau == source:
+            break
+        source = nouveau
+    return source
+
+
+def lire_textes_depanneur(chemin):
+    """TshootText : tshoot1, tshoot2… en XML (XP) ou en affectations JavaScript (ME)."""
+    if chemin.suffix.lower() == ".xml":
+        racine = ET.fromstring(chemin.read_bytes())
+        return {e.tag.lower(): "".join(e.itertext()) for e in racine}
+    brut = chemin.read_bytes()
+    try:
+        source = brut.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        source = brut.decode("cp1252", "replace")
+    chaine = r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')"
+    return {m.group(1).lower(): "".join(re.sub(r"\\(.)", r"\1", x[1:-1]) for x in re.findall(chaine, m.group(2)))
+            for m in re.finditer(rf"var\s+(tshoot\d+)\s*=\s*({chaine}(?:\s*\+\s*{chaine})*)", source)}
+
+
 def page_glossaire(entrees):
     corps = "".join(f'<dt><a name="{html.escape(i)}">{html.escape(t)}</a></dt><dd>'
                     + "".join(f"<p>{html.escape(p)}</p>" for p in d.split("\n")) + "</dd>"
@@ -693,10 +739,66 @@ def index_hhk(fichiers, connus):
 
 # ---------- Programme principal ----------
 
-DEPANNEUR = """<html><head><title>Utilitaire de résolution des problèmes</title>
-<link rel="stylesheet" href="coua.css"></head><body><h1>Utilitaire de résolution des problèmes</h1>
-<p><b>Note de l'archive :</b> cette page posait des questions successives au moyen d'un composant
-propre à Windows. Elle ne fonctionne pas dans cette archive.</p></body></html>"""
+
+def page_technique(ident, depanneurs):
+    """Pages de service des dépanneurs : pilotage de l'ActiveX et détection du matériel."""
+    return any(ident.startswith(d.split("/")[0] + "/") for d in depanneurs) and \
+        bool(re.search(r"/tsctl\w*\.htm$|_sniff\.htm$", ident))
+
+
+class Depanneur:
+    def __init__(self, reseau, tsc, textes):
+        self.reseau, self.tsc, self.textes = reseau, tsc, textes
+
+    def exporter(self, page, ctx):
+        def nettoyer(source):
+            n = Nettoyeur(page, ctx)
+            n.feed(inserer_textes(source, self.textes))
+            n.close()
+            return "".join(n.sortie) + (n.apres_lien or "")
+        return self.reseau.exporter(self.tsc, nettoyer)
+
+
+def charger_depanneurs(c, sources):
+    """Lit les .dsc et remplace leurs pages, faites de cadres vides, par un point d'entrée."""
+    out = {}
+    textes = {espace: lire_textes_depanneur(f) for espace, f in c.textes_depanneurs.items()}
+    for ident, f in sorted(c.depanneurs.items()):
+        tsc = next((x for x in f.parent.iterdir() if x.name.lower() == f.stem.lower() + ".tsc"), None)
+        out[ident] = Depanneur(Reseau(f.read_bytes().decode("cp1252", "replace")),
+                               tsc.read_text("cp1252") if tsc else "", textes.get(ident.split("/")[0], {}))
+    problemes = {}   # nom d'un problème → (dépanneur, nœud), pour les raccourcis vers un problème précis
+    for ident, d in out.items():
+        for i, nom in enumerate(d.reseau.noms):
+            if d.reseau.genre[i] == "problem":
+                problemes.setdefault((ident.split("/")[0], nom.lower()), []).append((ident, i))
+    for page in list(sources):
+        espace, base = page.split("/")[0], re.sub(r"(_result)?\.html?$", "", page)
+        if base in out:
+            sources[page] = page_depanneur(base, out[base].reseau)
+            continue
+        if not page.endswith("_result.htm") or not any(d.startswith(espace + "/") for d in out):
+            continue
+        paires = dict((a.lower(), b) for a, b in re.findall(r'SetPair\("(\w+)"\s*,\s*"(\w+)"', sources[page]))
+        choix = problemes.get((espace, paires.get("tshootproblem", "").lower()), [])
+        choix = [x for x in choix if x[0] == f"{espace}/{paires.get('topic', '').lower()}"] or choix
+        if choix:
+            for p in (page, base + ".htm"):
+                if p in sources:
+                    sources[p] = page_depanneur(choix[0][0], out[choix[0][0]].reseau, choix[0][1])
+    return out
+
+
+def page_depanneur(ident, reseau, probleme=None):
+    d = reseau.exporter(None, lambda x: x)
+    titre = d["titre"] or "Utilitaire de résolution des problèmes"
+    choix = [t for i, t, cache in d["problemes"] if i == probleme or probleme is None and not cache]
+    if probleme is not None:
+        titre += " : " + choix[0]
+    attr = "" if probleme is None else f' data-probleme="{probleme}"'
+    return (f'<html><head><title>{titre}</title><link rel="stylesheet" href="tshoot.css"></head>'
+            f'<body data-depanneur="{ident}"{attr}><h1>{d["titre"]}</h1><h4>{d["question"]}</h4><ul>'
+            + "".join(f"<li>{t}</li>" for t in choix) + "</ul></body></html>")
 
 
 def mots(texte):
@@ -716,13 +818,17 @@ def convertir(source, sortie):
         c = Collecte(Path(tmp))
         c.tout(source)
         alertes = c.alertes
-        connus = set(c.fichiers)
+        connus = {i for i in c.fichiers if not page_technique(i, c.depanneurs)}
         pages = sorted(i for i in connus if Path(i).suffix in PAGES)
         if not pages:
             sys.exit("Aucune page trouvée : rien n'a été modifié.\n" + "\n".join(alertes))
 
         # Premier passage : titres, identifiants et glossaire, dont dépendent les liens
         sources = {i: lire_texte(c.fichiers[i]) for i in pages}
+        if c.reutilisables:
+            communs = {i.lower(): t for i, _, t in lire_glossaire(c.reutilisables)}
+            sources = {i: inserer_textes(t, communs) for i, t in sources.items()}
+        depanneurs = charger_depanneurs(c, sources)
         glossaire = {}
         # Le glossaire commun (ntshared) l'emporte sur ceux propres à un .chm
         for espace, f in sorted(c.glossaires, key=lambda x: x[0] != "ntshared"):
@@ -770,15 +876,14 @@ def convertir(source, sortie):
                 doc, titre, texte = convertir_page(ident, sources[ident], ctx)
                 if not texte:   # cadres, image seule ou page entièrement scriptée
                     sans_texte += 1
-                    if ident.split("/")[0] in c.depanneurs:
-                        titre = "Utilitaire de résolution des problèmes"
-                        doc = convertir_page(ident, DEPANNEUR, ctx)[0]
                     articles.append([ident, titre or Path(ident).stem])
                     dest.write_text(doc, "utf-8")
                     continue
                 dest.write_text(doc, "utf-8")
-                for m in mots(titre + " " + texte):
-                    inverse[m].append(len(articles))
+                # La page « _result » d'un dépanneur double sa page principale
+                if not (ident.endswith("_result.htm") and ident[:-11] + ".htm" in connus):
+                    for m in mots(titre + " " + texte):
+                        inverse[m].append(len(articles))
                 if not titre:   # à défaut : le premier intertitre, ou le début du texte
                     m = re.search(r"<h[1-3][^>]*>(.*?)</h[1-3]>", doc, re.I | re.S)
                     titre = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split()) if m else ""
@@ -790,6 +895,11 @@ def convertir(source, sortie):
             else:
                 shutil.copyfile(c.fichiers[ident], dest)
 
+        recalcules = []
+        for ident, d in depanneurs.items():
+            donnee = d.exporter(ident + ".htm", ctx)
+            recalcules += [ident] if donnee.pop("recalcule") else []
+            ecrire_json(donnees / "depanneurs" / f"{ident}.json", donnee)
         index = index_hhk([c.index_officiel] if c.index_officiel else c.index, connus)
 
     ecrire_json(donnees / "sommaire.json", plan)
@@ -806,6 +916,7 @@ def convertir(source, sortie):
     print(f"{sum(morts.values())} liens désactivés ({len(morts)} différents), les plus fréquents :")
     for u, n in morts.most_common(15):
         print(f"  {n:5} × {u}")
+    print(f"{len(depanneurs)} dépanneurs", f"(ordre recalculé : {', '.join(recalcules)})" if recalcules else "")
     if c.ignores:
         print("Fichiers ignorés :", ", ".join(f"{n} {e}" for e, n in c.ignores.most_common(15)))
     for a in alertes:

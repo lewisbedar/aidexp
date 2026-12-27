@@ -9,6 +9,7 @@ Projet non officiel, sans lien avec Microsoft. **Les textes et images d'aide res
 - `docs/xp/`, `docs/me/` : les deux sites. `contenu/` et `donnees/` sont générés, ne les modifiez pas à la main.
 - `docs/commun/` : interface partagée. L'adresse d'Infothèque se règle dans `config.json` ; le lien de retour apparaît dès qu'elle est remplie.
 - `convertir.py` : produit les sites à partir des fichiers d'origine.
+- `depanneurs.py` : lecture des dépanneurs (`.dsc`, `.tsc`). `node tests/parcours.js` les parcourt tous.
 - `exemple/` : petite aide fictive, utilisée par les tests.
 
 ## Mettre en ligne
@@ -50,7 +51,8 @@ python3 -m unittest discover tests
 
 ## Limites connues
 
-- Les dépanneurs interactifs (son, modem, réseau…) affichent une note à la place des questions.
+- Les dépanneurs interactifs ne détectent pas le matériel : ils posent toutes leurs questions.
+- L'ordre de leurs étapes est celui de Microsoft, sauf pour trois dépanneurs de Windows XP (DVD, périphériques d'entrée, démarrage et arrêt), livrés avec un ordre périmé. Il est recalculé à partir de leurs probabilités. Si on ignore une étape, la séquence en cours continue sans elle.
 - Les liens qui lançaient un programme Windows sont désactivés.
 - Les fichiers `.hlp` ne sont pas convertis ; certaines définitions de Windows Me manquent donc.
 - Les visites guidées en Flash et `.hta` sont absentes.

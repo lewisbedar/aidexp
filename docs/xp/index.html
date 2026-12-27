@@ -9,23 +9,35 @@
 <body>
 <p id="bandeau"><span>Archive non officielle. Contenu d'aide © Microsoft.</span> <a href="../">Autres versions</a> <a id="infotheque" hidden>Retour à Infothèque</a></p>
 <div id="fenetre">
-  <header id="titre"><span>Centre d'aide et de support</span><button id="plein" type="button" title="Plein écran" aria-label="Plein écran">□</button></header>
+  <header id="titre"><span>Centre d'aide et de support</span><button id="plein" type="button" title="Plein écran" aria-label="Plein écran">□</button><a href="../" title="Fermer (autres versions)" aria-label="Fermer">✕</a></header>
   <nav id="barre" aria-label="Navigation">
-    <button type="button" id="precedent">◄ Précédent</button>
-    <button type="button" id="suivant" aria-label="Suivant">►</button>
-    <a href="#/">Accueil</a>
-    <a href="#index">Index</a>
-    <a href="#favoris">Favoris</a>
-    <button type="button" id="ajouter" disabled>Ajouter aux Favoris</button>
+    <button type="button" id="precedent"><img src="images/precedent.png" alt=""><span>Précédent</span></button>
+    <button type="button" id="suivant" title="Suivant"><img src="images/suivant.png" alt=""></button>
+    <a href="#/" title="Démarrage" aria-label="Démarrage"><img src="images/accueil.png" alt=""></a>
+    <hr>
+    <a href="#index"><img src="images/index.png" alt=""><span>Index</span></a>
+    <a href="#favoris"><img src="images/favoris.png" alt=""><span>Favoris</span></a>
+    <a href="#historique"><img src="images/historique.png" alt=""><span>Historique</span></a>
+    <hr>
+    <a href="#support"><img src="images/support.png" alt=""><span>Support</span></a>
+    <span class="inerte" title="Les options ne sont disponibles que dans Windows"><img src="images/options.png" alt=""><span>Options</span></span>
   </nav>
   <form id="recherche" role="search">
-    <label for="q">Rechercher</label><input id="q" type="search" autocomplete="off"><button aria-label="Lancer la recherche">➜</button>
-    <strong>Centre d'aide et de support</strong>
+    <label for="q">Rechercher</label><input id="q" type="search" autocomplete="off"><button aria-label="Lancer la recherche"><img src="images/fleche.png" alt=""></button>
+    <div id="logo"><strong><img src="images/logo.png" alt=""> Centre d'aide et de support</strong><small>Windows XP Professionnel</small></div>
   </form>
   <main>
     <aside id="volet"></aside>
-    <section id="page"></section>
-    <iframe id="article" title="Article" hidden></iframe>
+    <div id="droite">
+      <div id="outils" hidden>
+        <button type="button" id="ajouter"><img src="images/ajouter.png" alt=""><span>Ajouter aux Favoris</span></button>
+        <button type="button" id="affichage"><img src="images/reduire.png" alt=""><span>Modifier l'affichage</span></button>
+        <button type="button" id="imprimer"><img src="images/imprimer.png" alt=""><span>Imprimer...</span></button>
+        <button type="button" id="localiser"><img src="images/localiser.png" alt=""><span>Rechercher dans le sommaire</span></button>
+      </div>
+      <section id="page"></section>
+      <iframe id="article" title="Article" hidden></iframe>
+    </div>
   </main>
 </div>
 <script src="../commun/app.js"></script>
